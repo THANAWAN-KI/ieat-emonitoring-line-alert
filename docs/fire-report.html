@@ -4580,14 +4580,14 @@ html:is(.fire-document-page,.fire-inline-report-open) body #riskmapReportPanel #
   html body #riskmapReportPanel :is(#dashboardDownloadImage,#dashboardEditReportText,#riskMapLineCopy,#riskMapCase) {
     min-height:44px!important;
   }
-  html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView {
-    height:clamp(320px,58svh,500px)!important;min-width:0;
+  html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel #coverageMapView {
+    height:clamp(190px,30svh,250px)!important;min-width:0;
   }
-  html.fire-analysis-page body #riskmapOverviewPanel #coverageMap:has(.fire-map-detail > :not([hidden])) {
-    --fire-map-detail-height:96px;
+  html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel #coverageMap:has(.fire-map-detail > :not([hidden])) {
+    --fire-map-detail-height:72px;
   }
-  html.fire-analysis-page body #riskmapOverviewPanel #coverageMap .fire-map-detail:has(> :not([hidden])) {
-    width:min(128px,45%);
+  html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel #coverageMap .fire-map-detail:has(> :not([hidden])) {
+    width:min(104px,40%);
   }
   html body #riskmapReportPanel :is(#emergencyReportPage,#emergencyReportFrame,#riskMapLinePanel) {
     min-width:0!important;max-width:100%!important;box-sizing:border-box;
