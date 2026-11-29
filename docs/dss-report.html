@@ -1599,8 +1599,11 @@ async function downloadReportPng(){
   if(new URLSearchParams(location.search).get('embedded')==='dashboard'&&parent.ieatCoverageReport&&parent.ieatCoverageReport.status!=='ready')throw Error('กรุณารอผลค้นหาและรายงานอัปเดตครบก่อนดาวน์โหลด');
   if(window.dssIncidentContextPending)throw Error('กำลังอัปเดตรายงานตามผลค้นหา กรุณารอสักครู่');
   if(!validPoint()||(state.company===defaults.company&&state.positionSource!=='manual'))throw Error('กรุณาเลือกโรงงานก่อนดาวน์โหลด');
-  await loadWeather();
-  if(!state.weatherTime)throw Error('ยังโหลดสภาพอากาศล่าสุดไม่ได้ กรุณาลองดาวน์โหลดอีกครั้ง');
+  const fireSnapshot=new URLSearchParams(location.search).get('embedded')==='dashboard'&&parent.ieatCoverageReport?.mapImage;
+  if(!fireSnapshot){
+   await loadWeather();
+   if(!state.weatherTime)throw Error('ยังโหลดสภาพอากาศล่าสุดไม่ได้ กรุณาลองดาวน์โหลดอีกครั้ง');
+  }
   state.date=new Date().toLocaleString('th-TH',{timeZone:'Asia/Bangkok'});
   if(window.dssLoadReportChemicals)await window.dssLoadReportChemicals();
   if(window.dssRefreshPageTwo)await window.dssRefreshPageTwo();
@@ -1688,6 +1691,7 @@ async function downloadReportPng(){
    context.strokeRect(width/2,width/2,canvas.width-width,canvas.height-width);
   }
   const blobs=await Promise.all(reportCanvases.map(canvas=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('ไม่สามารถสร้างภาพรายงานได้')),'image/png'))));
+  if(activeReport&&(parent.ieatCoverageReport!==activeReport||activeReport.status!=='ready'))throw Error('ผลวิเคราะห์เปลี่ยนระหว่างสร้างภาพ กรุณาดาวน์โหลดอีกครั้ง');
   for(let index=0;index<blobs.length;index++){
    const url=URL.createObjectURL(blobs[index]),name='IEAT-DSS-'+(state.reportNo||Date.now())+'-page-'+(index+1)+'.png';window.ieatReportDownloads.push({url,name});const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
    if(index===0)await new Promise(resolve=>setTimeout(resolve,500));
