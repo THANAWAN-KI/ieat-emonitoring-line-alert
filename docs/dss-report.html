@@ -3166,8 +3166,12 @@ html body #report.dss-field-export #dssFieldBrief .fb-data-box{font-size:14px!im
   const query=String(state.registration||'').split(' / ')[0].trim();
   if(state.company&&state.company!=='บริษัท / โรงงานที่เกิดเหตุ')url.searchParams.set('registration',query&&query!=='—'?query:'');url.searchParams.set('company',state.company);url.searchParams.set('estate',state.estate==='—'?'':state.estate);
   
-  const link=document.getElementById('fbFullLink');link.href=url.href;
-  if(lastQr!==url.href&&typeof qrcode==='function'){try{const qr=qrcode(0,'M');qr.addData(url.href);qr.make();document.getElementById('fbQr').src=qr.createDataURL(3,8);lastQr=url.href}catch(error){document.getElementById('fbQr').alt='เปิดรายละเอียดจากลิงก์'}}
+  const link=document.getElementById('fbFullLink'),qrImage=document.getElementById('fbQr');
+  if(link)link.href=url.href;
+  if(qrImage&&lastQr!==url.href&&typeof qrcode==='function'){
+    try{const qr=qrcode(0,'M');qr.addData(url.href);qr.make();qrImage.src=qr.createDataURL(3,8);lastQr=url.href;}
+    catch{qrImage.alt='เปิดรายละเอียดจากลิงก์';}
+  }
  }
  const previous=render;render=function(){const result=previous.apply(this,arguments);paint();return result};
  const actions=document.querySelector('.top-actions'),button=el('button','ดูข้อมูลฉบับเต็ม');button.type='button';button.className='secondary';button.setAttribute('data-export-exclude','');
