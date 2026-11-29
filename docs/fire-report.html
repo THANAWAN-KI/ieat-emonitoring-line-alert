@@ -710,7 +710,7 @@ html body.fire-rail-collapsed #fireAlertSlot #hub-alert-button { font-size:0; }
  const sub=document.createElement('p');sub.textContent='เลือกประเภทเหตุและค้นหาบริษัท เพื่อจัดทำรายงานในหน้านี้';
  heading.append(title,sub);
  frame.loading='lazy';frame.style.height='1800px';
- function reportUrl(){const url=new URL('./dss-report.html',location.href);url.searchParams.set('embedded','dashboard');url.searchParams.set('v','20261129-fire-line-export');url.searchParams.set('theme','fire-purple');const selected=estate?.selectedOptions[0];if(estate?.value&&selected)url.searchParams.set('estate',selected.textContent.trim());return url.href}
+ function reportUrl(){const url=new URL('./dss-report.html',location.href);url.searchParams.set('embedded','dashboard');url.searchParams.set('v','20261129-fire-line-export-r2');url.searchParams.set('theme','fire-purple');const selected=estate?.selectedOptions[0];if(estate?.value&&selected)url.searchParams.set('estate',selected.textContent.trim());return url.href}
  // Load the embedded report only in the data workspace or on explicit report navigation.
  if(new URLSearchParams(location.search).get('view')==='data')frame.src=reportUrl();
  link.addEventListener('click',event=>{event.preventDefault();const url=reportUrl();if(frame.src!==url)frame.src=url;section.scrollIntoView({behavior:'smooth',block:'start'});});
@@ -3628,11 +3628,16 @@ html body #riskMapLinePanel#riskMapLinePanel p{margin:0!important;color:#17201d!
 (() => {
   const line=document.getElementById('riskMapLinePanel');
   if(!line)return;
+  const compact=matchMedia('(max-width:600px)');
   const place=()=>{
     const auxiliary=document.querySelector('#riskmapOverviewPanel .dss-auxiliary-search');
     if(document.documentElement.matches('.fire-document-page,.fire-inline-report-open')){
       const report=document.getElementById('riskmapReportPanel');
-      if(report&&line.parentElement!==report)report.append(line);
+      const toolbar=report?.querySelector('.report-download-toolbar');
+      if(compact.matches&&toolbar){
+        const anchor=document.getElementById('dashboardExportFeedback')||toolbar;
+        if(anchor.nextElementSibling!==line)anchor.after(line);
+      }else if(report&&line.parentElement!==report)report.append(line);
     }else if(auxiliary&&auxiliary.nextElementSibling!==line)auxiliary.after(line);
   };
   place();
@@ -3645,6 +3650,7 @@ html body #riskMapLinePanel#riskMapLinePanel p{margin:0!important;color:#17201d!
     observer.observe(workspace,{childList:true,subtree:true});
     observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   }
+  compact.addEventListener('change',place);
   document.addEventListener('DOMContentLoaded',place,{once:true});
   document.getElementById('emergencyReportFrame')?.addEventListener('load',place);
 })();
