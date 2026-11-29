@@ -403,17 +403,19 @@ html body.fire-rail-collapsed #fireAlertSlot #hub-alert-button { font-size:0; }
   const systems = rail.querySelector('details');
   const dashboard = systems.querySelector('summary');
   const compact = matchMedia('(max-width:900px)');
+  const phone = matchMedia('(max-width:767px), (max-width:900px) and (pointer:coarse)');
 
   function setCollapsed(collapsed) {
     document.body.classList.toggle('fire-rail-collapsed', collapsed);
     toggle.setAttribute('aria-expanded', String(!collapsed));
-    toggle.title = collapsed ? 'ขยายเมนูด้านข้าง' : 'ย่อเมนูด้านข้าง';
+    toggle.title = phone.matches ? (collapsed ? 'เปิดเมนู' : 'ปิดเมนู') : (collapsed ? 'ขยายเมนูด้านข้าง' : 'ย่อเมนูด้านข้าง');
     toggle.setAttribute('aria-label', toggle.title);
     if (collapsed) systems.open = false;
   }
 
   setCollapsed(compact.matches||document.documentElement.classList.contains('fire-analysis-page'));
   compact.addEventListener('change', event => setCollapsed(event.matches||document.documentElement.classList.contains('fire-analysis-page')));
+  phone.addEventListener('change', () => setCollapsed(true));
   toggle.addEventListener('click', () => setCollapsed(!document.body.classList.contains('fire-rail-collapsed')));
   dashboard.addEventListener('click', () => {
     if (document.body.classList.contains('fire-rail-collapsed')) setCollapsed(false);
@@ -3628,7 +3630,7 @@ html body #riskMapLinePanel#riskMapLinePanel p{margin:0!important;color:#17201d!
 (() => {
   const line=document.getElementById('riskMapLinePanel');
   if(!line)return;
-  const compact=matchMedia('(max-width:600px)');
+  const compact=matchMedia('(max-width:767px), (max-width:900px) and (pointer:coarse)');
   const place=()=>{
     const auxiliary=document.querySelector('#riskmapOverviewPanel .dss-auxiliary-search');
     if(document.documentElement.matches('.fire-document-page,.fire-inline-report-open')){
@@ -4556,10 +4558,34 @@ html:is(.fire-document-page,.fire-inline-report-open) body #riskmapReportPanel #
 html:is(.fire-document-page,.fire-inline-report-open) body #riskmapReportPanel #riskMapLinePanel#riskMapLinePanel h3{font-size:16px!important;font-weight:700!important}
 </style>
 <style id="fire-mobile-workspace">
-@media (max-width: 600px) {
-  body { --fire-rail-inset:48px; }
-  html body > main.page { width:auto!important;min-width:0!important;padding-inline:8px!important; }
-  html.fire-analysis-page body #riskmapOverviewPanel .coverage-map-layout { gap:10px!important; }
+@media (max-width:767px), (max-width:900px) and (pointer:coarse) {
+  body { --fire-rail-inset:0px; }
+  html body > main.page {
+    width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box;
+    margin-inline:0!important;padding-inline:12px!important;
+  }
+  html body #fireNavigation {
+    position:sticky;inset:0 auto auto;width:100%;height:auto;max-height:85dvh;
+    padding:4px 12px;gap:4px;border-inline-end:0;border-bottom:1px solid #e5e7eb;
+  }
+  html body #fireNavigation .fire-rail-heading {
+    justify-content:space-between;min-height:48px;margin:0;padding:0;
+  }
+  html body #fireNavigation .fire-rail-brand {
+    display:block;order:-1;font-size:16px;
+  }
+  html body #fireRailToggle { width:44px;height:44px; }
+  html body.fire-rail-collapsed #fireNavigation > :not(.fire-rail-heading) { display:none; }
+  html body #fireNavigation :is(summary,a,#fireDownload) { min-height:44px; }
+  html body #fireNavigation .fire-system-tree { max-height:35dvh;overflow:auto; }
+  html body .riskmap-shared-workspace { display:block;min-width:0; }
+  html.fire-analysis-page body #riskmapOverviewPanel .coverage-map-layout {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+    border:0!important;box-shadow:none!important;overflow:visible;
+  }
+  html.fire-analysis-page body #riskmapOverviewPanel :is(#riskCoverage,#coverageMap),
+  html body #riskmapReportPanel { scroll-margin-top:64px; }
+  html body #riskmapReportPanel { width:100%;max-width:100%;min-width:0;box-sizing:border-box; }
   html.fire-analysis-page body #riskmapOverviewPanel :is(#riskCoverage,#coverageMap) { padding:10px!important;min-width:0!important; }
   html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .coverage-incident-controls {
     grid-template-columns:minmax(0,1fr)!important;
