@@ -693,7 +693,7 @@
     if(placeInput)selectPlace(event.mapPoint,'จุดเกิดเหตุ ('+event.mapPoint.latitude.toFixed(5)+', '+event.mapPoint.longitude.toFixed(5)+')');
     else place(event.mapPoint,name||'จุดเกิดเหตุ');
   });
-  async function syncReport(manual=true,inlineReport=false){
+  async function syncReport(manual=true,inlineReport=document.documentElement.classList.contains('fire-inline-report-open')){
     if(!origin||(!selectedFactory&&!independent)){message.textContent='เลือกโรงงานก่อนเปิดรายงาน';return;}
     if(!form.reportValidity())return;
     const button=$('coverageOpenReport'),frame=$('emergencyReportFrame');
@@ -701,6 +701,10 @@
     const km=Number(radius.value),incidentType=type.value;
     const revision=incidentRevision;
     let externalReady;
+    if(inlineReport||fireReportPage){
+      window.ieatCoverageReport={company:name,point,km,incidentType,status:'loading'};
+      window.dispatchEvent(new Event('ieat-coverage-context-updated'));
+    }
     if(fireSources){
       window.ieatIncidentChosen=true;
       externalReady=Promise.allSettled([refreshFireWind(),refreshExternal()]);
@@ -742,13 +746,15 @@
       if(!doc?.getElementById('pngBtn')?.onclick||!doc.getElementById('bufferKm1'))throw Error('รายงานยังโหลดไม่เสร็จ');
       if(revision!==incidentRevision)return;
       window.ieatIncidentChosen=true;
-      const context={id:String(Date.now())+'-'+revision,company:name,point,km,incidentType,rows,attributes:attrs,independentLocation:independent,windReading:fireSources?windWeather:null,status:'loading'};
+      const context={id:String(Date.now())+'-'+revision,company:name,point,km,incidentType,rows,attributes:attrs,independentLocation:independent,windReading:fireSources?windWeather:null,analysisPlaces:fireSources?bufferRecords.map(({category,name,distance,intersection})=>({category:category.label,name,distance,intersection})):null,status:'loading'};
       window.ieatCoverageReport=context;
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
       if(typeof frame.contentWindow.dssApplyIncidentContext!=='function')throw Error('รายงานเวอร์ชันใหม่ยังไม่พร้อม กรุณารีเฟรชหน้า');
       const summary=await frame.contentWindow.dssApplyIncidentContext(context);
       if(revision!==incidentRevision||!summary)return;
       context.summary=summary;
+      context.status='rendering-map';
+      window.dispatchEvent(new Event('ieat-coverage-context-updated'));
       if(fireReportPage&&fireSources&&!windWeather&&summary.weather){
         const reading=summary.weather,windSpeed=Number(reading.windSpeed),windDegrees=Number(reading.windDegrees);
         if(reading.windSpeed!==''&&reading.windSpeed!=null&&Number.isFinite(windSpeed)&&
@@ -759,12 +765,12 @@
       }else if(!fireSources)showWind(summary.weather);
       await window.ieatMonitoringReport?.update(context);
       if(revision!==incidentRevision)return;
-      context.status='rendering-map';
       draw();
       const mapImage=await window.ieatCaptureCoverageMap({transfer:inlineReport});
       if(!mapImage)throw Error('ยังบันทึกภาพแผนที่ไม่ได้');
       if(revision!==incidentRevision)return;
       frame.contentWindow.dssSetCoverageMapImage(mapImage,context.id);
+      if(fireSources)context.mapImage=mapImage;
       context.status='ready';
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
       if(manual)$('dashboardDownloadImage')?.focus({preventScroll:true});
