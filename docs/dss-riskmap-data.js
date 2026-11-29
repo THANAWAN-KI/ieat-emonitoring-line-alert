@@ -1331,6 +1331,7 @@
       ]}]}
     }))).catch(error=>console.warn('Monitoring stations',error));
     const view=new MapView({container:host,map,center:[101,14],zoom:5});
+    const detailBasemap=dedicatedFireAnalysis?'streets':'satellite';
     let detailView,detailPin,detailLabel,detailPoint;
     const positionDetailLabel=()=>{
       const screen=detailView.toScreen(detailPoint);
@@ -1352,7 +1353,7 @@
         detailLabel.hidden=true;
         panel.append(detailLabel);
         detailGraphics.add(detailPin);
-        const detailMap=new ArcMap({basemap:'satellite',layers:[detailGraphics]});
+        const detailMap=new ArcMap({basemap:detailBasemap,layers:[detailGraphics]});
         panel.hidden=false;
         detailView=new MapView({container:$('fireIncidentInsetView'),map:detailMap,center:point,zoom:17,
           ui:{components:['attribution']},constraints:{rotationEnabled:false}});
@@ -1559,7 +1560,7 @@
         ctx.strokeStyle='#A5ADB5';ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
         ctx.fillStyle='#fff';ctx.fillRect(x,y+h-16,w,16);
         ctx.fillStyle='#52616B';ctx.font='10px Sarabun, sans-serif';
-        const attribution=detailView.container.querySelector('.esri-attribution')?.innerText.replace(/\s+/g,' ').trim()||'Esri World Imagery';
+        const attribution=detailView.container.querySelector('.esri-attribution')?.innerText.replace(/\s+/g,' ').trim()||(detailBasemap==='streets'?'Esri World Street Map':'Esri World Imagery');
         ctx.fillText(attribution,x+4,y+h-5,w-8);
       }
       if(!callout){ctx.restore();return canvas.toDataURL('image/jpeg',.9);}
