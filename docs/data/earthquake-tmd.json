@@ -3,13 +3,36 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-11-29T16:57:12.769360+00:00",
+    "fetchedAt": "2026-11-30T00:19:26.827150+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1795829558000,
-    "latestEvent": 1795969867000
+    "oldestEvent": 1795830140000,
+    "latestEvent": 1795997086000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17513",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.796,
+          14.798,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 4.2,
+        "place": "ประเทศเวียดนาม",
+        "time": 1795997086000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17513",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17512",
@@ -210,29 +233,6 @@
         "place": "มณฑลยูนนาน, ประเทศจีน",
         "time": 1795830140000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17504",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17503",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          101.556,
-          22.3,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 3.1,
-        "place": "มณฑลยูนนาน, ประเทศจีน",
-        "time": 1795829558000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17503",
         "source": "TMD",
         "types": "",
         "detail": null,
