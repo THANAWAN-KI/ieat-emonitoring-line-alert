@@ -2,7 +2,7 @@
   "schema_version": 1,
   "period": "48h",
   "date": "2026-11-30",
-  "time": "02:00:00",
+  "time": "08:00:00",
   "type": "พื้นที่เฝ้าระวังพิเศษ ล่วงหน้า 48 ชม. เสี่ยงน้ำท่วมจากฝนตกสะสม",
   "source_url": "https://api.hii.or.th/v2/4UQaYnf0Bx4fXPYyCdDRbqHyXH9Ixvd2nVUjaN1cLBY=/warning/flashflood-48h",
   "area_count": 1,
@@ -18,8 +18,8 @@
       "station": "ชุมชนตำบลคลองสระ (น้ำตกภูริน)",
       "latitude": 8.993955,
       "longitude": 99.65859,
-      "sum_rainfall_mm": 170.6,
-      "observed_at": "2026-11-30T01:00:00+07:00",
+      "sum_rainfall_mm": 176.20000000000002,
+      "observed_at": "2026-11-30T07:00:00+07:00",
       "geometry": {
         "rings": [
           [
@@ -559,8 +559,8 @@
       "station": "บ้านคลองสระ*",
       "latitude": 9.037549,
       "longitude": 99.628744,
-      "sum_rainfall_mm": 37.5,
-      "observed_at": "2026-11-30T00:00:00+07:00",
+      "sum_rainfall_mm": 43.5,
+      "observed_at": "2026-11-30T06:00:00+07:00",
       "geometry": {
         "rings": [
           [
@@ -1098,8 +1098,8 @@
       "station": "บ้านมะขาม",
       "latitude": 9.149392,
       "longitude": 99.629586,
-      "sum_rainfall_mm": 32.0,
-      "observed_at": "2026-11-30T00:00:00+07:00",
+      "sum_rainfall_mm": 33.0,
+      "observed_at": "2026-11-30T06:00:00+07:00",
       "geometry": {
         "rings": [
           [
@@ -1737,8 +1737,8 @@
       "station": "บ้านหัวเตย",
       "latitude": 9.040798,
       "longitude": 99.711619,
-      "sum_rainfall_mm": 79.5,
-      "observed_at": "2026-11-30T00:00:00+07:00",
+      "sum_rainfall_mm": 87.5,
+      "observed_at": "2026-11-30T06:00:00+07:00",
       "geometry": {
         "rings": [
           [
@@ -2376,8 +2376,8 @@
       "station": "บ้านวัดสวาด",
       "latitude": 9.026226,
       "longitude": 99.560952,
-      "sum_rainfall_mm": 38.0,
-      "observed_at": "2026-11-30T00:00:00+07:00",
+      "sum_rainfall_mm": 39.0,
+      "observed_at": "2026-11-30T06:00:00+07:00",
       "geometry": {
         "rings": [
           [
@@ -2751,8 +2751,8 @@
       "station": "บ้านคีรีรอบ",
       "latitude": 8.982562,
       "longitude": 99.527717,
-      "sum_rainfall_mm": 36.5,
-      "observed_at": "2026-11-30T00:00:00+07:00",
+      "sum_rainfall_mm": 38.5,
+      "observed_at": "2026-11-30T06:00:00+07:00",
       "geometry": {
         "rings": [
           [
@@ -3127,7 +3127,7 @@
       "latitude": 9.044243,
       "longitude": 99.542865,
       "sum_rainfall_mm": 22.0,
-      "observed_at": "2026-11-30T00:00:00+07:00",
+      "observed_at": "2026-11-30T06:00:00+07:00",
       "geometry": {
         "rings": [
           [
