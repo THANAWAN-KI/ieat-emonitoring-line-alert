@@ -106,11 +106,33 @@ header .modes button[aria-pressed=true]{background:#e0eaca;color:#324c35}
 .workspace{height:max(540px,62dvh);border:1px solid #b9ab82;border-radius:0}
 @media(max-width:800px){main{width:100%;margin:0;padding:12px}header{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}header .fold-legend{grid-column:1/-1;border-left:0!important;padding-left:0!important}.fold-legend ul{display:flex;flex-wrap:wrap;gap:4px 14px}}
 @media(max-width:505px){header{display:block}header .side-section+.side-section{border-left:0;padding-left:0}.workspace{height:65dvh;min-height:380px}}
+
+body{background:#f4f5f2}
+main{width:100%;margin:0;padding:0;box-shadow:none}
+.workspace{height:100vh;height:100dvh;min-height:540px;border:0;background:#edf0ec}
+header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;pointer-events:none}
+.plan-overlay .overview-title,.plan-overlay .side-section{position:absolute;margin:0;padding:12px;border:1px solid #bdc8c0;background:#fffffff2;pointer-events:auto;color:#243b33}
+.plan-overlay .overview-title{top:14px;right:96px;width:min(290px,33vw);text-align:center}
+.plan-overlay .overview-title h1{font-size:clamp(19px,2vw,31px)}
+.plan-overlay .fold-legend{top:14px;left:14px;width:195px}
+.plan-overlay .fold-legend ul{display:block}
+.plan-overlay .side-section:nth-of-type(1){left:14px;bottom:78px;width:min(230px,35vw);max-height:32vh;overflow:auto}
+.plan-overlay .side-section:nth-of-type(2){right:70px;bottom:22px;width:min(290px,42vw);max-height:38vh;overflow:auto}
+.plan-overlay .side-section h2{border-color:#86a48b}
+.map-info{display:none}
+@media(max-width:680px){
+ .workspace{height:auto;min-height:0;display:grid;grid-template-rows:minmax(480px,65dvh) auto}
+ .canvas{position:relative;grid-row:1}
+ header.plan-overlay{position:static;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px}
+ .plan-overlay .overview-title,.plan-overlay .side-section{position:static;width:auto;max-height:none;text-align:left}
+ .view-switch{top:390px;bottom:auto}
+}
 </style>
 </head>
 <body>
 <main>
-<header><div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a></div><section class="side-section"><h2>ระบบสาธารณูปโภค</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
+<div class="workspace">
+<header class="plan-overlay"><div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a></div><section class="side-section"><h2>ระบบสาธารณูปโภค</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
 <button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
 <button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
 <div class="dataset-row"><button data-mode="water" aria-pressed="false" disabled>ท่อประปา</button><details id="details-water"><summary>ดูรายการข้อมูล</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
@@ -121,7 +143,6 @@ header .modes button[aria-pressed=true]{background:#e0eaca;color:#324c35}
 <h2>สัญลักษณ์ขอบเขตนิคมฯ</h2>
 <ul><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li></ul>
 </section></header>
-<div class="workspace">
 <nav class="tool-dock" aria-label="เครื่องมือแผนที่">
 <button data-panel="layer-panel" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">▱</span>ชั้นข้อมูล</button>
 <button data-panel="legend" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">☷</span>สัญลักษณ์</button>
