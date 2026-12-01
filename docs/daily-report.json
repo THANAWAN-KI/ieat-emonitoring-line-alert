@@ -1,14 +1,14 @@
 {
-  "report_date": "2026-11-30",
-  "generated_at": "2026-11-30T15:52:11+07:00",
-  "generated_at_th": "30/11/2026 15:52 น.",
+  "report_date": "2026-12-01",
+  "generated_at": "2026-12-01T23:28:46+07:00",
+  "generated_at_th": "01/12/2026 23:28 น.",
   "station_summary": {
     "available": true,
-    "total": 183,
-    "online": 117,
-    "offline": 66,
-    "alert": 25,
-    "updated_at": "3 พ.ย. 2569 เวลา 09:30 น."
+    "total": 189,
+    "online": 131,
+    "offline": 58,
+    "alert": 26,
+    "updated_at": "1 ธ.ค. 2569 เวลา 16:30 น."
   },
   "sources": [
     {
@@ -76,11 +76,11 @@
     {
       "source": "แผ่นดินไหว กรมอุตุนิยมวิทยา",
       "url": "https://earthquake.tmd.go.th/inside-info.html",
-      "title": "แผ่นดินไหว ประเทศเมียนมา (22.513,96.192) ขนาด 4.1 วันที่ 30 พฤศจิกายน 2569 เวลา 13:31 น. ตามเวลาประเทศไทย [TMD] #แผ่นดินไหว #กองเฝ้าระวังแผ่นดินไหว #earthquaketmd",
-      "summary": "2026-11-30 13:31:35 น. Lat. 22.513 , Long. 96.192 ขนาด 4.1",
+      "title": "แผ่นดินไหว ประเทศเมียนมา (21.833,98.989) ขนาด 2.9 วันที่ 1 ธันวาคม 2569 เวลา 18:05 น. ตามเวลาประเทศไทย [TMD] #แผ่นดินไหว #กองเฝ้าระวังแผ่นดินไหว #earthquaketmd",
+      "summary": "2026-12-01 18:05:31 น. Lat. 21.833 , Long. 98.989 ขนาด 2.9",
       "image": "",
       "category": "แผ่นดินไหวและภัยพิบัติ",
-      "published_date": "Mon, 30 Nov 2026 13:31:35 +0700",
+      "published_date": "Tue, 01 Dec 2026 18:05:31 +0700",
       "available": true
     },
     {
@@ -90,7 +90,7 @@
       "summary": "กรณ์อากาศราย 3 เดือน คาดหมายอากาศรายฤดู เตือนภัยและแผ่&",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -100,7 +100,7 @@
       "summary": "ายอากาศรายฤดู เตือนภัยและแผ่นดินไหว ประกาศเตือนภัย",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -110,7 +110,7 @@
       "summary": "#xE31;ยและแผ่นดินไหว ประกาศเตือนภัย แผนที่สภาพอากาศ <li class=\"list-group-item linkA",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -120,7 +120,7 @@
       "summary": "d-events/warning-storm\">ประกาศเตือนภัย แผนที่สภาพอากาศ เส้นทางเดินพายุ <li class=\"list-group-item linkA",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -130,7 +130,7 @@
       "summary": "a href=\"/storms\">เส้นทางเดินพายุ รายงานแผ่นดินไหว สภาพอากาศ <li cla",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -140,7 +140,7 @@
       "summary": "#xE15;ุนิยมวิทยาอุทก การคาดการณ์พื้นที่เสี่ยงภัยน้ำท่วมฉับพลัน ข้&",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -150,7 +150,7 @@
       "summary": "=\"/climate/hightemperaturemap\">สถิติอุณหภูมิ แผนภูมิข้อมูลภูมิอากาศ สถิติพายุหมุนเขตร",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -160,7 +160,7 @@
       "summary": "39;มิข้อมูลภูมิอากาศ สถิติพายุหมุนเขตร้อน อื่น ๆ <li class=\"list-group-item linkA borde",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -170,7 +170,7 @@
       "summary": "พยากรณ์อากาศ เตือนภัยและแผ่นดินไหว",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -180,7 +180,7 @@
       "summary": "f=\"/forecast/forecastWarning\">เตือนภัยและแผ่นดินไหว ประกาศเตือนภัย ประกาศเตือนภ",
       "image": "",
       "category": "แผ่นดินไหวและภัยพิบัติ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -190,7 +190,7 @@
       "summary": "#xE15;ุนิยมวิทยาอุทก การคาดการณ์พื้นที่เสี่ยงภัยน้ำท่วมฉับพลัน ข้&",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -200,7 +200,7 @@
       "summary": "4C;อากาศประจำวัน พยากรณ์อากาศ 7 วัน PM 2.5",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -210,7 +210,127 @@
       "summary": "d.go.th/wi.htm\"> PM 2.5 พื้นที่เสี่ยงฝนตกหนัก เตือนภัย</di",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "กองเฝ้าระวังแผ่นดินไหว",
+      "url": "https://earthquake.tmd.go.th/inside.html",
+      "title": "แผ่นดินไหวในประเทศและใกล้เคียงทั้งหมด",
+      "summary": "=\"0\"> แผ่นดินไหวในประเทศและใกล้เคียงทั้งหมด <font style=\"font-family: 'Kanit',",
+      "image": "",
+      "category": "แผ่นดินไหวและภัยพิบัติ",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "กองเฝ้าระวังแผ่นดินไหว",
+      "url": "https://eq.tmd.go.th",
+      "title": "https://eq.tmd.go.th",
+      "summary": "go.th\" target=\"_blank\">https://earthquake.tmd.go.th Website: https://eq.tmd.go.th สายด่วน แผ่นดินไหว 1182 กด 3",
+      "image": "",
+      "category": "แผ่นดินไหวและภัยพิบัติ",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "url": "https://www.ieat.go.th/th",
+      "title": "การนิคมอุตสาหกรรมแห่งประเทศไทย (กนอ.) Industrial Estate Authority of Thailand",
+      "summary": "parentNode.insertBefore(s, x); })(); การนิคมอุตสาหกรรมแห่งประเทศไทย (กนอ.) Industrial Estate Authority of Thailand <div class=\"item\"",
+      "image": "",
+      "category": "นิคมฯ และโรงงาน",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "url": "https://www.ieat.go.th/th/ieat-news",
+      "title": "การจัดตั้งนิคมอุตสาหกรรม",
+      "summary": "การจัดตั้งนิคมอุตสาหกรรม",
+      "image": "",
+      "category": "นิคมฯ และโรงงาน",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "url": "https://www.ieat.go.th/th/ieat-law",
+      "title": "พระราชบัญญัติการนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "summary": "พระราชบัญญัติการนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "image": "",
+      "category": "นิคมฯ และโรงงาน",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "url": "https://www.ieat.go.th/th/industrial-estate-development-establishment",
+      "title": "การจัดตั้ง/พัฒนานิคมอุตสาหกรรม",
+      "summary": "การจัดตั้ง/พัฒนานิคมอุตสาหกรรม",
+      "image": "",
+      "category": "นิคมฯ และโรงงาน",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "url": "https://www.ieat.go.th/th/business-operations-in-the-industrial-estate",
+      "title": "การประกอบกิจการในนิคมอุตสาหกรรม",
+      "summary": "การประกอบกิจการในนิคมอุตสาหกรรม",
+      "image": "",
+      "category": "นิคมฯ และโรงงาน",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "url": "https://www.ieat.go.th/th/benefits-in-industrial-estates",
+      "title": "สิทธิประโยชน์ในนิคมอุตสาหกรรม",
+      "summary": "สิทธิประโยชน์ในนิคมอุตสาหกรรม",
+      "image": "",
+      "category": "นิคมฯ และโรงงาน",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "url": "https://www.ieat.go.th/th/industrial-estate-establishment-process",
+      "title": "กระบวนการจัดตั้งนิคมอุตสาหกรรม",
+      "summary": "กระบวนการจัดตั้งนิคมอุตสาหกรรม <a data-mid=\"8207\" href=\"https://www.ieat.go.th/th/getting-approval-i",
+      "image": "",
+      "category": "นิคมฯ และโรงงาน",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "url": "https://www.ieat.go.th/th/getting-approval-in-principle",
+      "title": "การขออนุมัติในหลักการ",
+      "summary": "นการจัดตั้งนิคมอุตสาหกรรม การขออนุมัติในหลักการ <a data-mid=\"8206\" href=\"https://www.ieat.go.th/th/manual-of-applicat",
+      "image": "",
+      "category": "นิคมฯ และโรงงาน",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "url": "https://www.ieat.go.th/th/ieathandbook",
+      "title": "การขอประกอบกิจการในนิคมอุตสาหกรรม",
+      "summary": "้านบริการ การขอประกอบกิจการในนิคมอุตสาหกรรม <a data-mid=\"8194\" href=\"https://www.ieat.go.th/th/se",
+      "image": "",
+      "category": "นิคมฯ และโรงงาน",
+      "published_date": "2026-12-01",
+      "available": true
+    },
+    {
+      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
+      "url": "https://www.ieat.go.th/th/eia-ehia",
+      "title": "โครงการนิคมอุตสาหกรรมที่ได้รับความเห็นชอบรายงาน EIA/EHIA",
+      "summary": "ISO 14001 โครงการนิคมอุตสาหกรรมที่ได้รับความเห็นชอบรายงาน EIA/EHIA <a data-mid=\"8394\" href=\"https://ehia.ieat.go.th/th\"",
+      "image": "",
+      "category": "นิคมฯ และโรงงาน",
+      "published_date": "2026-12-01",
       "available": true
     },
     {
@@ -234,132 +354,12 @@
       "available": true
     },
     {
-      "source": "กองเฝ้าระวังแผ่นดินไหว",
-      "url": "https://earthquake.tmd.go.th/inside.html",
-      "title": "แผ่นดินไหวในประเทศและใกล้เคียงทั้งหมด",
-      "summary": "t> Myanmar แผ่นดินไหวในประเทศและใกล้เคียงทั้งหมด <font style=\"font-family: 'Kanit',",
-      "image": "",
-      "category": "แผ่นดินไหวและภัยพิบัติ",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
-      "source": "กองเฝ้าระวังแผ่นดินไหว",
-      "url": "https://eq.tmd.go.th",
-      "title": "https://eq.tmd.go.th",
-      "summary": "go.th\" target=\"_blank\">https://earthquake.tmd.go.th Website: https://eq.tmd.go.th สายด่วน แผ่นดินไหว 1182 กด 3",
-      "image": "",
-      "category": "แผ่นดินไหวและภัยพิบัติ",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
       "source": "GISTDA Disaster Platform",
       "url": "https://disaster.gistda.or.th/landing/news",
       "title": "Disaster Platform | Gistda",
       "summary": "ระบบสนับสนุนการตัดสินใจเพื่อบริหารจัดการภัยพิบัติ",
       "image": "https://disaster.gistda.or.th/metadata/landing.png",
       "category": "แผ่นดินไหวและภัยพิบัติ",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
-      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "url": "https://www.ieat.go.th/th",
-      "title": "การนิคมอุตสาหกรรมแห่งประเทศไทย (กนอ.) Industrial Estate Authority of Thailand",
-      "summary": "parentNode.insertBefore(s, x); })(); การนิคมอุตสาหกรรมแห่งประเทศไทย (กนอ.) Industrial Estate Authority of Thailand <div class=\"item\"",
-      "image": "",
-      "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
-      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "url": "https://www.ieat.go.th/th/ieat-news",
-      "title": "การจัดตั้งนิคมอุตสาหกรรม",
-      "summary": "การจัดตั้งนิคมอุตสาหกรรม",
-      "image": "",
-      "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
-      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "url": "https://www.ieat.go.th/th/ieat-law",
-      "title": "พระราชบัญญัติการนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "summary": "พระราชบัญญัติการนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "image": "",
-      "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
-      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "url": "https://www.ieat.go.th/th/industrial-estate-development-establishment",
-      "title": "การจัดตั้ง/พัฒนานิคมอุตสาหกรรม",
-      "summary": "การจัดตั้ง/พัฒนานิคมอุตสาหกรรม",
-      "image": "",
-      "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
-      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "url": "https://www.ieat.go.th/th/business-operations-in-the-industrial-estate",
-      "title": "การประกอบกิจการในนิคมอุตสาหกรรม",
-      "summary": "การประกอบกิจการในนิคมอุตสาหกรรม",
-      "image": "",
-      "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
-      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "url": "https://www.ieat.go.th/th/benefits-in-industrial-estates",
-      "title": "สิทธิประโยชน์ในนิคมอุตสาหกรรม",
-      "summary": "สิทธิประโยชน์ในนิคมอุตสาหกรรม",
-      "image": "",
-      "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
-      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "url": "https://www.ieat.go.th/th/industrial-estate-establishment-process",
-      "title": "กระบวนการจัดตั้งนิคมอุตสาหกรรม",
-      "summary": "กระบวนการจัดตั้งนิคมอุตสาหกรรม <a data-mid=\"8207\" href=\"https://www.ieat.go.th/th/getting-approval-i",
-      "image": "",
-      "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
-      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "url": "https://www.ieat.go.th/th/getting-approval-in-principle",
-      "title": "การขออนุมัติในหลักการ",
-      "summary": "นการจัดตั้งนิคมอุตสาหกรรม การขออนุมัติในหลักการ <a data-mid=\"8206\" href=\"https://www.ieat.go.th/th/manual-of-applicat",
-      "image": "",
-      "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
-      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "url": "https://www.ieat.go.th/th/ieathandbook",
-      "title": "การขอประกอบกิจการในนิคมอุตสาหกรรม",
-      "summary": "้านบริการ การขอประกอบกิจการในนิคมอุตสาหกรรม <a data-mid=\"8194\" href=\"https://www.ieat.go.th/th/se",
-      "image": "",
-      "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-11-30",
-      "available": true
-    },
-    {
-      "source": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
-      "url": "https://www.ieat.go.th/th/eia-ehia",
-      "title": "โครงการนิคมอุตสาหกรรมที่ได้รับความเห็นชอบรายงาน EIA/EHIA",
-      "summary": "ISO 14001 โครงการนิคมอุตสาหกรรมที่ได้รับความเห็นชอบรายงาน EIA/EHIA <a data-mid=\"8394\" href=\"https://ehia.ieat.go.th/th\"",
-      "image": "",
-      "category": "นิคมฯ และโรงงาน",
       "published_date": "2026-11-30",
       "available": true
     },
@@ -637,7 +637,7 @@
     }
   ],
   "news_total": 53,
-  "new_today": 28,
+  "new_today": 25,
   "categories": {
     "แผ่นดินไหวและภัยพิบัติ": 29,
     "น้ำและสภาพอากาศ": 12,
