@@ -53,6 +53,28 @@ summary{cursor:pointer}
  main{height:auto;padding:0}.workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(420px,62dvh) auto;border:0;border-radius:0}
  .canvas{grid-column:1;grid-row:1}.plan-overlay{grid-column:1;grid-row:2;overflow:visible;border-right:0;border-top:1px solid var(--edge);padding:15px}
 }
+
+:root{--edge:#c7cbcb;--ink:#222e30;--accent:#215363;--soft:#85cfdf}
+body{background:#fff}
+.workspace{grid-template-columns:minmax(300px,36%) minmax(0,1fr)}
+.plan-overlay{padding:10px clamp(14px,1.35vw,26px) 18px;scrollbar-color:#bfc5c5 transparent}
+.overview-title{background:#ffbf32;border:2px solid #2e3431;padding:10px 12px;box-shadow:2px 3px #deded5}
+.overview-title h1{color:#26302a}.overview-title p,.overview-title .source{color:#343c34}
+.plan-overlay section{padding-top:10px;border-top:1px solid var(--edge);margin-top:14px}
+.plan-overlay h2{font-size:15px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.modes button:last-child{grid-column:1/-1}
+.plan-overlay button,.view-switch button{border:1px solid #555d5b;border-radius:0;background:#f8f6ed;color:#263034;min-height:36px}
+.plan-overlay button[aria-pressed=true],.view-switch button[aria-pressed=true]{background:var(--soft);color:#183e49;border-color:#416770}
+.directory-disclosure,.legend-disclosure{border-radius:0}
+.directory-disclosure>summary,.legend-disclosure>summary{background:#f1f4f2}
+.directory-columns>details>summary{color:#245063}
+.directory-columns input{accent-color:#307c91}
+.view-switch{flex-direction:column;right:12px;bottom:103px;border-radius:0;padding:4px;gap:4px}
+#plan-scale{position:absolute;z-index:2;left:12px;bottom:28px;padding:4px 8px;background:#fffffff0;color:#304045;pointer-events:none}
+#plan-scale .esri-widget{background:none}
+.notice{bottom:65px}
+@media(max-width:680px){.workspace{grid-template-columns:minmax(0,1fr)}.view-switch{bottom:96px}}
 </style>
 </head>
 <body>
@@ -60,7 +82,7 @@ summary{cursor:pointer}
 <div class="workspace">
 <header class="plan-overlay" id="data-panel">
 <div class="plan-brand">
-<div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a><div id="plan-scale" aria-label="มาตราส่วนแผนที่"></div></div>
+<div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a></div>
 <section class="utility-controls"><h2>ระบบสาธารณูปโภค</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
 <button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
 <button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
@@ -81,7 +103,7 @@ summary{cursor:pointer}
 </details></section>
 </header>
 
-<section class="canvas" aria-label="แผนที่บางปู"><div id="map" tabindex="-1"></div><div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="3d" aria-pressed="false" disabled>มุมเอียง 3D</button><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
+<section class="canvas" aria-label="แผนที่บางปู"><div id="map" tabindex="-1"></div><div id="plan-scale" aria-label="มาตราส่วนแผนที่"></div><div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="3d" aria-pressed="false" disabled>มุมเอียง 3D</button><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
 </div>
 </main>
 <script>
