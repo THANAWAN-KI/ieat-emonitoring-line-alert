@@ -6,16 +6,37 @@
 <title>ผังนิคมอุตสาหกรรมบางปู | EMCC</title>
 <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
 <style>
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:#183143;background:#f0f5f4;font:14px/1.5 "Noto Sans Thai",Tahoma,sans-serif}main{height:100dvh;min-height:440px;display:grid;grid-template-rows:auto 1fr}header{display:flex;align-items:center;gap:14px;padding:13px 22px;background:#092c36;color:#fff}.brand{color:#aee5cb;border:1px solid #51887c;border-radius:8px;padding:7px;font:bold 12px sans-serif;letter-spacing:1px}h1,h2,p{margin:0}h1{font-size:clamp(17px,2.2vw,24px)}header p{color:#bcd6d6;font-size:12px}.workspace{min-height:0;display:grid;grid-template-columns:285px minmax(0,1fr)}aside{background:#f7fbfa;overflow:auto;padding:18px;border-right:1px solid #ccdbd9}h2{font-size:15px;margin-bottom:8px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:16px}button{font:inherit;cursor:pointer;background:white;color:#173b43;border:1px solid #c6d9d5;border-radius:7px;padding:8px}button[aria-pressed=true]{background:#126857;color:white;border-color:#126857}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #e3a927;outline-offset:2px}details{border-top:1px solid #cddfda;padding:9px 0}summary{font-weight:bold;cursor:pointer}details>div{margin-top:8px}.canvas{position:relative;min-height:0;background:#d1ddd5}#map{position:absolute;inset:0}.notice{position:absolute;left:14px;right:58px;bottom:28px;width:fit-content;max-width:calc(100% - 72px);padding:10px 13px;border-radius:8px;background:#fff;color:#233e44;box-shadow:0 3px 16px #062e3855}.notice a{color:#126857}.sidebar-toggle{display:none}
-@media(max-width:680px){header{padding:10px 12px;gap:8px}.brand{display:none}.sidebar-toggle{display:block;margin-left:auto;flex:none}.workspace{position:relative;display:block}.canvas{height:100%}aside{position:absolute;z-index:2;top:10px;left:10px;width:min(290px,calc(100% - 65px));max-height:calc(100% - 44px);border:1px solid #bdcfca;border-radius:10px;box-shadow:0 3px 20px #123d4355}aside[data-mobile=closed]{display:none}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:#34382b;background:#eeede8;font:14px/1.45 "Noto Sans Thai",Tahoma,sans-serif}
+main{height:100dvh;min-height:330px;display:grid;grid-template-rows:auto 1fr;padding:10px 13px;gap:4px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 14px;background:white;border:1px solid #787a66}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,2.2vw,33px);font-weight:500;color:#3f492c}h2{font-size:15px;margin-bottom:8px}
+.workspace{min-height:0;position:relative;border:1px solid #787a66}.canvas,#map{position:absolute;inset:0}.canvas{background:#d1ddd5}
+.tool-dock,aside{position:absolute;z-index:2;left:clamp(10px,4.2vw,78px);background:white;box-shadow:0 3px 12px #18201332}
+.tool-dock{top:clamp(10px,4.5vh,42px);display:flex;gap:3px;padding:8px}
+button{font:inherit;cursor:pointer;background:white;color:#34382b;border:1px solid #d3d4c8;border-radius:3px;padding:7px}
+button:disabled{opacity:.55;cursor:default}button[aria-pressed=true],button[aria-expanded=true]{background:#f2e3ed;color:#6e1058}
+button:focus-visible,a:focus-visible{outline:3px solid #cc9010;outline-offset:2px}
+.tool-dock button{display:grid;justify-items:center;gap:5px;border:0;min-width:65px;padding:5px 6px;font-size:12px}
+.icon{display:grid;place-items:center;width:38px;height:38px;background:#790c64;color:#fff;font:22px/1 sans-serif}
+aside{top:calc(clamp(10px,4.5vh,42px) + 86px);width:min(335px,calc(100% - 70px));max-height:calc(100% - 140px);overflow:auto;padding:12px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.notice{position:absolute;left:12px;bottom:28px;max-width:calc(100% - 70px);padding:9px 12px;background:#fff;box-shadow:0 3px 12px #18201332}.notice a{color:#6e1058}
+.source{color:#465032;text-decoration:none;font-size:21px;padding:0 5px}
+@media(max-width:520px){main{padding:5px}header{padding:5px 9px}.tool-dock{padding:5px}.tool-dock button{min-width:60px}}
 </style>
 </head>
 <body>
 <main>
-<header><span class="brand">EMCC</span><div><h1>ผังนิคมอุตสาหกรรมบางปู</h1><p>บางปู · บางปู (เหนือ) · บางปูใหม่</p></div><button class="sidebar-toggle" aria-controls="tools" aria-expanded="false">ชั้นข้อมูล</button></header>
+<header><h1>ผังแบบภาพรวม</h1><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">↗</a></header>
 <div class="workspace">
-<aside id="tools" data-mobile="closed" aria-label="เครื่องมือแผนที่">
-<h2>เลือกข้อมูลบนแผนที่</h2>
+<nav class="tool-dock" aria-label="เครื่องมือแผนที่">
+<button data-panel="layer-panel" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">▱</span>ชั้นข้อมูล</button>
+<button data-panel="legend" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">☷</span>สัญลักษณ์</button>
+<button data-panel="basemaps" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">▦</span>แผนที่ฐาน</button>
+</nav>
+<aside id="tools" hidden aria-label="เครื่องมือแผนที่">
+<div id="layer-panel" hidden><h2>เลือกข้อมูลบนแผนที่</h2>
 <div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
 <button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
 <button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
@@ -23,22 +44,34 @@
 <button data-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button>
 <button data-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button>
 </div>
-<details><summary>เปิด–ปิดชั้นข้อมูล</summary><div id="layers"></div></details>
-<details><summary>คำอธิบายสัญลักษณ์</summary><div id="legend"></div></details>
-<details><summary>เปลี่ยนแผนที่ฐาน</summary><div id="basemaps"></div></details>
+<div id="layers"></div></div>
+<div id="legend" hidden></div>
+<div id="basemaps" hidden></div>
 </aside>
 <section class="canvas" aria-label="แผนที่บางปู"><div id="map"></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
 </div>
 </main>
 <script>
 const toolsPanel = document.getElementById("tools");
-const toggle = document.querySelector(".sidebar-toggle");
+const panels = [...document.querySelectorAll("[data-panel]")];
 const buttons = [...document.querySelectorAll("[data-mode]")];
 const notice = document.getElementById("notice");
-toggle.addEventListener("click", () => {
-  const open = toolsPanel.dataset.mobile === "closed";
-  toolsPanel.dataset.mobile = open ? "open" : "closed";
-  toggle.setAttribute("aria-expanded", String(open));
+function selectPanel(selected) {
+  for (const button of panels) {
+    const isOpen = button === selected;
+    button.setAttribute("aria-expanded", String(isOpen));
+    document.getElementById(button.dataset.panel).hidden = !isOpen;
+  }
+  toolsPanel.hidden = !selected;
+}
+for (const button of panels) {
+  button.addEventListener("click", () => selectPanel(button.getAttribute("aria-expanded") === "true" ? null : button));
+}
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || toolsPanel.hidden) return;
+  const active = panels.find(button => button.getAttribute("aria-expanded") === "true");
+  selectPanel(null);
+  active?.focus();
 });
 function showError() {
   notice.hidden = false;
