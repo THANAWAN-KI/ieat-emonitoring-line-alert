@@ -13,11 +13,8 @@
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;color:var(--ink);background:#dceee3;font:14px/1.5 var(--page-font)}
 main{height:100vh;height:100dvh;min-height:340px;padding:0}
-.workspace{display:grid;grid-template-columns:55px clamp(280px,28vw,410px) minmax(0,1fr);width:100%;height:100%;overflow:hidden;background:#fff}
-.map-rail{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 5px;border-right:1px solid var(--edge);background:#fdfdfd}
-.map-rail strong{font-size:11px;color:var(--ink);letter-spacing:.04em}
-.map-rail a{padding:6px 3px;min-width:42px;text-align:center;border-radius:6px;color:var(--accent);background:var(--soft);font-size:11px;text-decoration:none}
-.plan-overlay{grid-column:2;grid-row:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:22px clamp(14px,2vw,25px);border-right:1px solid var(--edge)}
+.workspace{display:grid;grid-template-columns:clamp(280px,28vw,410px) minmax(0,1fr);width:100%;height:100%;overflow:hidden;background:#fff}
+.plan-overlay{grid-column:1;grid-row:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:22px clamp(14px,2vw,25px);border-right:1px solid var(--edge)}
 .plan-overlay h1,.plan-overlay h2,.plan-overlay p{margin:0}
 .overview-title h1{font-size:clamp(23px,2.5vw,34px);font-weight:700;line-height:1.2}
 .overview-title p{margin:5px 0;color:var(--sub)}
@@ -46,7 +43,7 @@ summary{cursor:pointer}
 .swatch.industrial{background:#ab63bb}.swatch.free-zone{background:#ffe34f}.swatch.green{background:#53a546}.swatch.utility{background:#3cbad0}
 .swatch.office{background:#2c2240;border-radius:50%}.tree-key{background:#126646;clip-path:polygon(50% 0,100% 77%,61% 77%,61% 100%,39% 100%,39% 77%,0 77%)}
 #utility-legend .esri-legend{font-size:12px}
-.canvas{grid-column:3;grid-row:1;position:relative;min-width:0;min-height:0;background:#edf1ee}
+.canvas{grid-column:2;grid-row:1;position:relative;min-width:0;min-height:0;background:#edf1ee}
 #map{position:absolute;inset:0}.esri-widget,.esri-widget button{font-family:var(--page-font)}
 .view-switch,.notice{position:absolute;z-index:2;background:#fff;border:1px solid var(--edge);border-radius:8px;box-shadow:0 3px 12px #26375622}
 .view-switch{right:12px;bottom:82px;display:flex;gap:4px;padding:4px}
@@ -54,14 +51,13 @@ summary{cursor:pointer}
 .notice a{color:var(--accent)}
 @media(max-width:680px){
  main{height:auto;padding:0}.workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(420px,62dvh) auto;border:0;border-radius:0}
- .map-rail{display:none}.canvas{grid-column:1;grid-row:1}.plan-overlay{grid-column:1;grid-row:2;overflow:visible;border-right:0;border-top:1px solid var(--edge);padding:15px}
+ .canvas{grid-column:1;grid-row:1}.plan-overlay{grid-column:1;grid-row:2;overflow:visible;border-right:0;border-top:1px solid var(--edge);padding:15px}
 }
 </style>
 </head>
 <body>
 <main>
 <div class="workspace">
-<nav class="map-rail" aria-label="เมนูผัง"><strong>EMCC</strong><a href="#map">แผนที่</a><a href="#data-panel">ข้อมูล</a></nav>
 <header class="plan-overlay" id="data-panel">
 <div class="plan-brand">
 <div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a><div id="plan-scale" aria-label="มาตราส่วนแผนที่"></div></div>
