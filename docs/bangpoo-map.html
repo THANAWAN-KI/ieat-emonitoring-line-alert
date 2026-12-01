@@ -29,32 +29,50 @@ h2{font-size:16px;margin-bottom:9px}.modes{display:grid;grid-template-columns:1f
 .view-switch{left:12px;bottom:29px;display:flex;gap:4px;padding:4px}
 .notice{left:12px;bottom:82px;max-width:calc(100% - 80px);padding:9px 12px}.source,.notice a{color:#315cbe;font-size:12px}
 @media(max-width:580px){header{padding:8px 10px}.tool-dock{right:5px}.tool-dock button{min-width:56px}aside{right:75px;width:min(300px,calc(100% - 82px));padding:9px}}
+
+main{grid-template-columns:64px minmax(275px,340px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+header{grid-column:2;grid-row:1;display:block;padding:24px 18px;border-right:1px solid #e5e2ee;overflow:auto;background:#fff}
+header h1{font-size:22px;color:#251b45}header p{margin:4px 0 12px}
+.workspace{grid-column:3;grid-row:1}
+.rail{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 4px;color:white;background:#291b51}
+.rail strong{font-size:11px}.rail button{padding:6px 3px;color:white;background:#47356d;border:0;font-size:11px}
+.side-section{margin-top:20px}.side-section h2{font-size:14px;color:#53466e}
+.modes{display:flex;flex-direction:column}.modes button{text-align:left;border-color:transparent;background:#f5f2fa;color:#32264e;border-left:3px solid #9b85c8}
+.modes button[data-mode=water]{background:#e9f6fa;border-left-color:#569fb6}
+.modes button[data-mode=sewer]{background:#f8f3e6;border-left-color:#bfa056}
+.modes button[data-mode=gas]{background:#f1ebfa;border-left-color:#8a6abd}
+.modes button[aria-pressed=true]{border-color:#8066ae}
+.estate-list{display:grid;gap:6px}.estate-list button{text-align:left}
+.map-info{position:absolute;z-index:2;right:16px;bottom:110px;max-width:min(280px,calc(100% - 32px));padding:13px;background:#fff;border:1px solid #e5dfef;border-radius:10px;box-shadow:0 5px 20px #291b5120}
+.map-info small{display:block;color:#645579}.map-info strong{display:block;overflow-wrap:anywhere}
+@media(max-width:740px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(220px,1fr)}.rail{display:none}header{grid-column:1;grid-row:1;max-height:42dvh;padding:10px}header p{margin-bottom:4px}.workspace{grid-column:1;grid-row:2}.side-section{margin-top:8px}.modes,.estate-list{display:flex;flex-wrap:wrap;gap:4px;margin:0}.modes button,.estate-list button{font-size:11px;padding:4px 6px}.map-info{bottom:78px}}
 </style>
 </head>
 <body>
 <main>
-<header><div><h1>ผังนิคมอุตสาหกรรมบางปู</h1><p>บางปู · บางปู (เหนือ) · บางปูใหม่</p></div><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a></header>
+<div class="rail" aria-label="EMCC"><strong>EMCC</strong><button id="home-overview" disabled>ภาพรวม</button></div><header><div><h1>ผังนิคมอุตสาหกรรมบางปู</h1><p>บางปู · บางปู (เหนือ) · แพรกษา</p></div><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a><section class="side-section"><h2>ระบบสาธารณูปโภค</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
+<button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
+<button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
+<button data-mode="water" aria-pressed="false" disabled>ท่อประปา</button>
+<button data-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button>
+<button data-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button>
+</div></section>
+<section class="side-section"><h2>นิคมอุตสาหกรรมและตำแหน่ง</h2><div id="estate-list" class="estate-list"></div></section></header>
 <div class="workspace">
 <nav class="tool-dock" aria-label="เครื่องมือแผนที่">
 <button data-panel="layer-panel" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">▱</span>ชั้นข้อมูล</button>
 <button data-panel="legend" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">☷</span>สัญลักษณ์</button>
 <button data-panel="basemaps" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">▦</span>แผนที่ฐาน</button>
 </nav>
-<div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="3d" aria-pressed="true" disabled>มุมเอียง 3D</button><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div>
+<div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="3d" aria-pressed="false" disabled>มุมเอียง 3D</button><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div>
 <aside id="tools" hidden aria-label="เครื่องมือแผนที่">
-<div id="layer-panel" hidden><h2>เลือกข้อมูลบนแผนที่</h2>
-<div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
-<button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
-<button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
-<button data-mode="water" aria-pressed="false" disabled>ท่อประปา</button>
-<button data-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button>
-<button data-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button>
-</div>
+<div id="layer-panel" hidden><h2>ชั้นข้อมูล ArcGIS</h2>
+
 <div id="layers"></div></div>
 <div id="legend" hidden></div>
 <div id="basemaps" hidden></div>
 </aside>
-<section class="canvas" aria-label="แผนที่บางปู"><div id="map"></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
+<section class="canvas" aria-label="แผนที่บางปู"><div id="map"></div><div class="map-info" aria-live="polite"><small>พื้นที่บนแผนที่</small><strong id="map-selection">บางปู · บางปู (เหนือ) · แพรกษา</strong></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
 </div>
 </main>
 <script>
@@ -157,6 +175,38 @@ function startMap() {
         ["ผังท่อประปา","water"],
         ["แนวท่อโครงข่ายก๊าซธรรมชาติ","gas"]
       ]);
+      const locationLayer = map.layers.find(layer => layer.title?.replace(/\s+/g," ").trim() === "Location Industrial Estate");
+      const estates = overview.layers.filter(layer => [
+        "Praksa Industrial Estate","Bang Poo North Industrial Estate","Bang Poo Industrial Estate"
+      ].includes(layer.title));
+      const selection = document.getElementById("map-selection");
+      const homeOverview = document.getElementById("home-overview");
+      for (const layer of [...estates, ...(locationLayer ? [locationLayer] : [])]) {
+        const item = document.createElement("button");
+        item.textContent = layer.title.replace(/\s+/g," ");
+        item.addEventListener("click", async () => {
+          overview.visible = true;
+          layer.visible = true;
+          selection.textContent = item.textContent;
+          try {
+            const query = layer.createQuery();
+            const result = await layer.queryExtent(query);
+            if (selection.textContent !== item.textContent) return;
+            if (result.extent) await view.goTo({target: result.extent.expand(1.2)});
+            else selection.textContent = item.textContent + " · ไม่พบตำแหน่ง";
+          } catch (error) {
+            if (error.name !== "AbortError" && selection.textContent === item.textContent) {
+              selection.textContent = item.textContent + " · ซูมไปยังพื้นที่ไม่ได้";
+            }
+          }
+        });
+        document.getElementById("estate-list").append(item);
+      }
+      homeOverview.addEventListener("click", () => {
+        buttons[0].click();
+        selection.textContent = "บางปู · บางปู (เหนือ) · แพรกษา";
+        view.goTo({target:{type:"point",longitude:center[0],latitude:center[1]},scale}).catch(() => {});
+      });
       const operationalLayers = [...map.layers, ...overview.layers];
       const initial = new Map(operationalLayers.map(layer => [layer, layer.visible]));
       buttons[0].setAttribute("aria-pressed", "true");
@@ -172,7 +222,7 @@ function startMap() {
               layer.visible = group ? group === mode : initial.get(layer);
             }
             for (const layer of map.layers) {
-              if (layer !== overview) layer.visible = false;
+              if (layer !== overview && layer !== locationLayer) layer.visible = false;
             }
           }
           for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
@@ -185,8 +235,8 @@ function startMap() {
         map.basemap = map.basemap === satellite ? "gray-vector" : satellite;
       });
       map.watch("basemap", value => imagery.setAttribute("aria-pressed",String(value === satellite)));
-      await switchView("3d");
-      if (matchMedia("(min-width: 960px)").matches) selectPanel(panels[0]);
+      await switchView("2d");
+      homeOverview.disabled = false;
     }).catch(showError);
   },showError);
 }
