@@ -82,11 +82,33 @@ main{padding:0}
  .workspace{grid-template-columns:minmax(0,1fr);border:0;border-radius:0}
  .plan-overlay{padding:16px}
 }
+
+.workspace{grid-template-columns:66px clamp(275px,25%,370px) minmax(0,1fr)}
+.map-pages{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:5px;align-items:stretch;padding:13px 5px;border-right:1px solid var(--edge);background:#fcfcfe;overflow:auto}
+.map-pages a{display:grid;justify-items:center;gap:2px;border-radius:7px;padding:6px 2px;color:#434c65;text-decoration:none;font-size:11px;white-space:nowrap}
+.map-pages a span{font-size:19px;line-height:1.15}
+.map-pages a:hover,.map-pages a[aria-current=page]{background:var(--soft);color:var(--accent)}
+.map-pages a[aria-current=page]{font-weight:700}
+.plan-overlay{grid-column:2}.canvas{grid-column:3}
+.emergency-links a{display:block;padding:9px 10px;margin:0 0 6px;color:var(--accent);border:1px solid var(--edge);text-decoration:none;border-radius:6px}
+.emergency-links span{display:block;color:var(--sub);font-size:12px}
+@media(max-width:680px){
+ .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(420px,62dvh) auto}
+ .map-pages{grid-column:1;grid-row:1;flex-direction:row;justify-content:space-around;padding:5px;border-right:0;border-bottom:1px solid var(--edge)}
+ .map-pages a{padding:4px 7px}.canvas{grid-column:1;grid-row:2}.plan-overlay{grid-column:1;grid-row:3}
+}
 </style>
 </head>
 <body>
 <main>
 <div class="workspace">
+<nav class="map-pages" aria-label="หน้าผังบางปู">
+<a href="?page=all" data-page="all"><span aria-hidden="true">▦</span>ภาพรวม</a>
+<a href="?page=water" data-page="water"><span aria-hidden="true">◇</span>ประปา</a>
+<a href="?page=sewer" data-page="sewer"><span aria-hidden="true">≋</span>น้ำเสีย</a>
+<a href="?page=gas" data-page="gas"><span aria-hidden="true">↝</span>ท่อก๊าซ</a>
+<a href="?page=emergency" data-page="emergency"><span aria-hidden="true">✚</span>ฉุกเฉิน</a>
+</nav>
 <header class="plan-overlay" id="data-panel">
 <div class="plan-brand">
 <div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a></div>
@@ -108,6 +130,11 @@ main{padding:0}
 <details class="legend-disclosure"><summary>คำอธิบายสัญลักษณ์</summary>
 <ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li><li><span class="tree-key" aria-hidden="true"></span>ต้นไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul><div id="utility-legend"></div>
 </details></section>
+<section id="emergency-links" class="emergency-links" hidden>
+<h2>เครื่องมือสนับสนุนเหตุฉุกเฉิน</h2>
+<a href="./dss.html"><strong>ระบบ DSS</strong><span>ข้อมูลสารเคมี บุคลากร และผังโรงงาน</span></a>
+<a href="./hub.html"><strong>ศูนย์ข้อมูล GIS</strong><span>แผนที่ความเสี่ยงและข้อมูลสนับสนุนของ EMCC</span></a>
+</section>
 </header>
 
 <section class="canvas" aria-label="แผนที่บางปู"><div id="map" tabindex="-1"></div><div id="plan-scale" aria-label="มาตราส่วนแผนที่"></div><div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="3d" aria-pressed="false" disabled>มุมเอียง 3D</button><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
@@ -115,6 +142,26 @@ main{padding:0}
 </main>
 <script>
 const buttons = [...document.querySelectorAll("[data-mode]")];
+const pageLinks = [...document.querySelectorAll("[data-page]")];
+const requestedPage = new URLSearchParams(location.search).get("page");
+const currentPage = pageLinks.find(link => link.dataset.page === requestedPage) ?? pageLinks[0];
+const page = currentPage.dataset.page;
+currentPage.setAttribute("aria-current", "page");
+const titles = {
+  water: "ผังท่อประปา",
+  sewer: "แนวท่อและบ่อพักน้ำเสีย",
+  gas: "แนวท่อโครงข่ายก๊าซธรรมชาติ",
+  emergency: "ข้อมูลสนับสนุนเหตุฉุกเฉิน"
+};
+if (page !== "all") {
+  document.querySelector(".overview-title h1").textContent = titles[page];
+  document.title = titles[page] + " | ผังบางปู";
+  document.querySelector(".utility-controls").hidden = true;
+}
+if (page === "emergency") {
+  document.querySelector(".plan-directory").hidden = true;
+  document.getElementById("emergency-links").hidden = false;
+}
 const notice = document.getElementById("notice");
 function showError() {
   notice.hidden = false;
@@ -379,7 +426,7 @@ function startMap() {
       for (const layer of estates) layer.visible = true;
       if (locationLayer) locationLayer.visible = true;
       for (const {layer} of layerToggles) layer.visible = true;
-      selectMode("all");
+      selectMode(page === "emergency" ? "area" : page);
       map.add(trees);
       for (const layer of estates) {
         const renderer = layer.renderer;
