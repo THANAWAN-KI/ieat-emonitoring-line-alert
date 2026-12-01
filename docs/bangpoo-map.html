@@ -39,8 +39,6 @@ header .source{color:#685681;text-decoration-color:#c5b9d6;text-underline-offset
 .modes button:hover:not(:disabled),.estate-list button:hover{background:#f8f5fb;border-color:#cfc3df}
 .modes button[aria-pressed=true]{color:#4e386e;background:#f0eaf7;border-color:#b9a8cf;font-weight:700}
 .estate-list{display:grid;gap:5px}
-.map-info{position:absolute;z-index:2;right:16px;bottom:110px;max-width:min(280px,calc(100% - 32px));padding:13px;background:#fff;border:1px solid #e5dfef;border-radius:10px;box-shadow:0 5px 20px #291b5120}
-.map-info small{display:block;color:#645579}.map-info strong{display:block;overflow-wrap:anywhere}
 @media(max-width:740px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(220px,1fr)}header{grid-column:1;grid-row:1;max-height:42dvh;padding:10px}header p{margin-bottom:4px}.workspace{grid-column:1;grid-row:2}.side-section{margin-top:8px}.modes,.estate-list{display:flex;flex-wrap:wrap;gap:4px;margin:0}.modes button,.estate-list button{font-size:11px;padding:4px 6px}.map-info{bottom:78px}}
 .dataset-card{min-width:0;width:100%}.dataset-card>button{width:100%}
 .dataset-card details{margin:0 0 2px;padding:0 8px;font-size:12px;color:#625476}
@@ -116,7 +114,6 @@ header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;
 .plan-overlay .side-section:nth-of-type(1){left:14px;bottom:78px;width:min(230px,35vw);max-height:32vh;overflow:auto}
 .plan-overlay .side-section:nth-of-type(2){right:70px;bottom:22px;width:min(290px,42vw);max-height:38vh;overflow:auto}
 .plan-overlay .side-section h2{border-color:#86a48b}
-.map-info{display:none}
 @media(max-width:680px){
  .workspace{height:auto;min-height:0;display:grid;grid-template-rows:minmax(480px,65dvh) auto}
  .canvas{position:relative;grid-row:1}
@@ -138,12 +135,10 @@ header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;
 .plan-brand .modes button{padding:4px 7px;font-size:12px}
 .plan-brand .modes button[data-mode="area"]{grid-column:auto;grid-row:auto}
 .plan-brand .modes button:last-child{grid-column:1/-1}
-.plan-overlay .plan-directory{right:58px;bottom:22px;width:min(380px,40vw);max-height:38dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:#aabcb0 transparent}
+.plan-overlay .plan-directory{left:14px;bottom:78px;width:min(380px,40vw);max-height:38dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:#aabcb0 transparent}
 .directory-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:start}
 .directory-columns details{font-size:12px;min-width:0}.directory-columns summary{cursor:pointer;font-weight:700}
 .directory-columns ul{margin:5px 0;padding-left:16px;overflow-wrap:anywhere}.directory-columns li+li{margin-top:3px}
-.directory-estates{margin-top:9px;padding-top:8px;border-top:1px solid #d2dad3}
-.plan-directory .map-info{position:static;display:block;max-width:none;margin-top:7px;padding:0;border:0;box-shadow:none;background:none}
 .swatch.office{background:#2c2240;border:2px solid #fff;outline:1px solid #2c2240;border-radius:50%}
 @media(max-width:680px){
  .plan-overlay .plan-brand,.plan-overlay .plan-directory{position:static;width:auto;max-height:none}
@@ -175,8 +170,6 @@ header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;
 <div class="directory-columns"><details open id="details-water"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
 <details open id="details-sewer"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
 <details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
-<section class="directory-estates"><h2>นิคมอุตสาหกรรมและตำแหน่ง</h2><div class="estate-search"><input id="estate-search" type="search" placeholder="ค้นหานิคมฯ" aria-label="ค้นหานิคมฯ"><button id="estate-reset" type="button">ทุกนิคมฯ</button></div><div id="estate-list" class="estate-list"></div><p id="estate-empty" role="status" hidden>ไม่พบนิคมฯ ที่ตรงกับคำค้น</p></section>
-<div class="map-info" aria-live="polite"><small>พื้นที่บนแผนที่</small><strong id="map-selection">บางปู · บางปู (เหนือ) · แพรกษา</strong></div>
 </section>
 </header>
 <div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="3d" aria-pressed="false" disabled>มุมเอียง 3D</button><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div>
@@ -343,61 +336,6 @@ function startMap() {
         }
         renderer.defaultSymbol = estateFill("");
         layer.renderer = renderer;
-      }
-      const estateList = document.getElementById("estate-list");
-      const search = document.getElementById("estate-search");
-      const empty = document.getElementById("estate-empty");
-      function filterEstates() {
-        const term = search.value.trim().toLowerCase();
-        let shown = 0;
-        for (const item of estateList.children) {
-          item.hidden = !item.textContent.toLowerCase().includes(term) && !item.dataset.thai.includes(term);
-          if (!item.hidden) shown++;
-        }
-        empty.hidden = shown > 0;
-      }
-      search.addEventListener("input", filterEstates);
-      document.getElementById("estate-reset").addEventListener("click", () => {
-        search.value = "";
-        filterEstates();
-      });
-      const selection = document.getElementById("map-selection");
-      for (const layer of [...estates, ...(locationLayer ? [locationLayer] : [])]) {
-        const item = document.createElement("button");
-        const title = layer.title.replace(/\s+/g," ");
-        const thai = {
-          "Bang Poo Industrial Estate":"บางปู",
-          "Bang Poo North Industrial Estate":"บางปู (เหนือ)",
-          "Praksa Industrial Estate":"แพรกษา"
-        }[title];
-        item.dataset.thai = thai ? thai.replace(/[()]/g,"") : "ตำแหน่งนิคม";
-        if (thai) {
-          item.className = "estate-card";
-          const name = document.createElement("strong");
-          name.textContent = "นิคมอุตสาหกรรม" + thai;
-          const subtitle = document.createElement("span");
-          subtitle.textContent = title;
-          item.append(name, subtitle);
-        } else {
-          item.textContent = title;
-        }
-        item.addEventListener("click", async () => {
-          overview.visible = true;
-          layer.visible = true;
-          selection.textContent = title;
-          try {
-            const query = layer.createQuery();
-            const result = await layer.queryExtent(query);
-            if (selection.textContent !== title) return;
-            if (result.extent) await view.goTo({target: result.extent.expand(1.2)});
-            else selection.textContent = title + " · ไม่พบตำแหน่ง";
-          } catch (error) {
-            if (error.name !== "AbortError" && selection.textContent === title) {
-              selection.textContent = title + " · ซูมไปยังพื้นที่ไม่ได้";
-            }
-          }
-        });
-        estateList.append(item);
       }
       const operationalLayers = [...map.layers, ...overview.layers];
       const initial = new Map(operationalLayers.map(layer => [layer, layer.visible]));
