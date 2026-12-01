@@ -46,6 +46,11 @@ header h1{font-size:22px;color:#251b45}header p{margin:4px 0 12px}
 .map-info{position:absolute;z-index:2;right:16px;bottom:110px;max-width:min(280px,calc(100% - 32px));padding:13px;background:#fff;border:1px solid #e5dfef;border-radius:10px;box-shadow:0 5px 20px #291b5120}
 .map-info small{display:block;color:#645579}.map-info strong{display:block;overflow-wrap:anywhere}
 @media(max-width:740px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(220px,1fr)}.rail{display:none}header{grid-column:1;grid-row:1;max-height:42dvh;padding:10px}header p{margin-bottom:4px}.workspace{grid-column:1;grid-row:2}.side-section{margin-top:8px}.modes,.estate-list{display:flex;flex-wrap:wrap;gap:4px;margin:0}.modes button,.estate-list button{font-size:11px;padding:4px 6px}.map-info{bottom:78px}}
+.dataset-card{min-width:0;width:100%}.dataset-card>button{width:100%}
+.dataset-card details{margin:3px 0 5px;padding:0 8px;font-size:13px;color:#53466e}
+.dataset-card summary{cursor:pointer;padding:5px 2px}
+.dataset-card ul{margin:0 0 8px;padding-left:20px;overflow-wrap:anywhere}
+.dataset-card li+li{margin-top:4px}
 </style>
 </head>
 <body>
@@ -53,9 +58,9 @@ header h1{font-size:22px;color:#251b45}header p{margin:4px 0 12px}
 <div class="rail" aria-label="EMCC"><strong>EMCC</strong><button id="home-overview" disabled>ภาพรวม</button></div><header><div><h1>ผังนิคมอุตสาหกรรมบางปู</h1><p>บางปู · บางปู (เหนือ) · แพรกษา</p></div><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a><section class="side-section"><h2>ระบบสาธารณูปโภค</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
 <button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
 <button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
-<button data-mode="water" aria-pressed="false" disabled>ท่อประปา</button>
-<button data-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button>
-<button data-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button>
+<div class="dataset-card"><button data-mode="water" aria-pressed="false" disabled>ท่อประปา</button><details id="details-water"><summary>ดูรายการข้อมูล</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
+<div class="dataset-card"><button data-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button><details id="details-sewer"><summary>ดูรายการข้อมูล</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
+<div class="dataset-card"><button data-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button><details id="details-gas"><summary>ดูรายการข้อมูล</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
 </div></section>
 <section class="side-section"><h2>นิคมอุตสาหกรรมและตำแหน่ง</h2><div id="estate-list" class="estate-list"></div></section></header>
 <div class="workspace">
@@ -175,6 +180,32 @@ function startMap() {
         ["ผังท่อประปา","water"],
         ["แนวท่อโครงข่ายก๊าซธรรมชาติ","gas"]
       ]);
+      function listLayers(group, list) {
+        for (const layer of group.layers) {
+          const item = document.createElement("li");
+          item.textContent = layer.title || "ชั้นข้อมูลไม่มีชื่อ";
+          if (layer.layers?.length) {
+            const children = document.createElement("ul");
+            listLayers(layer, children);
+            item.append(children);
+          }
+          list.append(item);
+        }
+      }
+      for (const [title, mode] of groupModes) {
+        const details = document.getElementById("details-" + mode);
+        const list = details.querySelector("ul");
+        const group = overview.layers.find(layer => layer.title?.trim() === title);
+        list.replaceChildren();
+        if (group?.layers?.length) {
+          listLayers(group, list);
+          details.querySelector("summary").textContent = "ดูรายการข้อมูล (" + group.layers.length + " ชั้น)";
+        } else {
+          const item = document.createElement("li");
+          item.textContent = "ไม่พบชั้นข้อมูลย่อยใน Web Map";
+          list.append(item);
+        }
+      }
       const locationLayer = map.layers.find(layer => layer.title?.replace(/\s+/g," ").trim() === "Location Industrial Estate");
       const estates = overview.layers.filter(layer => [
         "Praksa Industrial Estate","Bang Poo North Industrial Estate","Bang Poo Industrial Estate"
