@@ -130,12 +130,26 @@ main{padding:0}
 .plan-overlay .directory-disclosure[open]>summary,.plan-overlay .legend-disclosure[open]>summary{border-radius:9px 9px 0 0}
 .plan-overlay .directory-columns>details>summary{background:#f4f7fc}
 @media(max-width:680px){.plan-overlay{box-shadow:0 -4px 14px #263b5c18}.map-pages{box-shadow:none}}
+
+#panel-toggle{display:grid;justify-items:center;flex:none;gap:2px;padding:5px 1px;color:#243b71;background:#fff;border-color:#b9c8e0;font-size:10px;white-space:nowrap}
+#panel-toggle>span:first-child{font-size:21px;line-height:1}
+@media(min-width:681px){
+ .workspace.panel-collapsed{grid-template-columns:66px minmax(0,1fr)}
+ .workspace.panel-collapsed .canvas{grid-column:2}
+}
+@media(max-width:680px){
+ .workspace.panel-collapsed{height:100dvh;grid-template-rows:auto minmax(0,1fr)}
+ .map-pages{justify-content:flex-start;gap:3px}
+ .map-pages a{flex:none;padding-inline:5px}
+ #panel-toggle{padding-inline:4px}
+}
 </style>
 </head>
 <body>
 <main>
 <div class="workspace">
 <nav class="map-pages" aria-label="หน้าผังบางปู">
+<button id="panel-toggle" type="button" aria-controls="data-panel" aria-expanded="true"><span aria-hidden="true">‹</span><span class="panel-toggle-label">ซ่อนข้อมูล</span></button>
 <a href="?page=all" data-page="all"><span aria-hidden="true">▦</span>ภาพรวม</a>
 <a href="?page=water" data-page="water"><svg class="water-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(1 1)" stroke="#000" stroke-width="17" stroke-linejoin="round"><path fill="#a5c500" d="M58.733 17Q58.733 7.533 69 7.533H169Q178.2 7.533 178.2 17V493Q178.2 502.467 169 502.467H69Q58.733 502.467 58.733 493Z"/><path fill="#a5c500" d="M178.2 195.267H281.453V314.734H178.2Z"/><rect fill="#a5c500" x="24.6" y="75.8" width="187.733" height="51.2" rx="9.387"/><rect fill="#a5c500" x="24.6" y="383" width="187.733" height="51.2" rx="9.387"/><circle cx="374.467" cy="255" r="110.933" fill="#06bcfe"/><circle cx="374.467" cy="255" r="68.267" fill="#fff"/><path fill="none" stroke-linecap="round" d="M374.467 186.733V255L323.267 289.133M374.467 255L425.667 289.133"/><circle cx="374.467" cy="255" r="25.6" fill="#06bcfe"/></g></svg>ประปา</a>
 <a href="?page=sewer" data-page="sewer"><span aria-hidden="true">≋</span>น้ำเสีย</a>
@@ -174,6 +188,17 @@ main{padding:0}
 </div>
 </main>
 <script>
+const panelToggle = document.getElementById("panel-toggle");
+const dataPanel = document.getElementById("data-panel");
+const workspace = dataPanel.closest(".workspace");
+panelToggle.addEventListener("click", () => {
+  const expanded = dataPanel.hidden;
+  dataPanel.hidden = !expanded;
+  workspace.classList.toggle("panel-collapsed", !expanded);
+  panelToggle.setAttribute("aria-expanded", String(expanded));
+  panelToggle.firstElementChild.textContent = expanded ? "‹" : "›";
+  panelToggle.querySelector(".panel-toggle-label").textContent = expanded ? "ซ่อนข้อมูล" : "แสดงข้อมูล";
+});
 const buttons = [...document.querySelectorAll("[data-mode]")];
 const pageLinks = [...document.querySelectorAll("[data-page]")];
 const requestedPage = new URLSearchParams(location.search).get("page");
