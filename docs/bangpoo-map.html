@@ -97,6 +97,22 @@ main{padding:0}
  .map-pages{grid-column:1;grid-row:1;flex-direction:row;justify-content:space-around;padding:5px;border-right:0;border-bottom:1px solid var(--edge)}
  .map-pages a{padding:4px 7px}.canvas{grid-column:1;grid-row:2}.plan-overlay{grid-column:1;grid-row:3}
 }
+
+.plan-overlay{background:#f3f6fa;color:#24344b}
+.overview-title{padding:3px 2px 9px}
+.overview-title p{margin-bottom:9px}
+.plan-overlay .utility-controls,.plan-overlay .estate-controls,.plan-overlay .emergency-links{
+ padding:12px;background:#fff;border:1px solid #e1e7f0;border-radius:10px;box-shadow:0 2px 7px #2339540e
+}
+.utility-controls h2,.estate-controls h2,.emergency-links h2{font-size:15px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;border:0}
+.modes button,.modes button[aria-pressed=true]{text-align:left;border:1px solid #e1e7f0;border-radius:6px;background:#f4f7fc;padding:6px 8px}
+.modes button[aria-pressed=true]{border-color:#abb9e8;background:#e5ebff;color:#263a8a}
+#estate-zoom button{background:#f4f7fc;border-color:#dce4f0}
+.directory-disclosure,.legend-disclosure{border-radius:10px;border-color:#e1e7f0;box-shadow:0 2px 7px #2339540e}
+.directory-disclosure>summary,.legend-disclosure>summary{background:transparent;color:#24344b;font-size:15px}
+.directory-columns>details>summary{background:#f7f9fc}
+.directory-columns label{padding:5px 0}
 </style>
 </head>
 <body>
@@ -112,7 +128,7 @@ main{padding:0}
 <header class="plan-overlay" id="data-panel">
 <div class="plan-brand">
 <div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a></div>
-<section class="utility-controls"><h2>ระบบสาธารณูปโภค</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
+<section class="utility-controls"><h2>เลือกข้อมูลบนแผนที่</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
 <button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
 <button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
 <button data-mode="water" aria-pressed="false" disabled>ท่อประปา</button>
@@ -121,7 +137,7 @@ main{padding:0}
 </div></section><section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"></div></section>
 </div>
 <section class="plan-directory" aria-label="รายการรายละเอียดข้อมูล">
-<details class="directory-disclosure" open><summary>รายการรายละเอียดข้อมูล</summary>
+<details class="directory-disclosure" open><summary>เปิด–ปิดชั้นข้อมูล</summary>
 <div class="directory-columns"><details open id="details-water"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
 <details open id="details-sewer"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
 <details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
@@ -416,6 +432,7 @@ function startMap() {
         }
         for (const {layer,toggle} of layerToggles) toggle.checked = layer.visible;
         for (const item of buttons) item.setAttribute("aria-pressed", String(item.dataset.mode === mode));
+        document.querySelector(".plan-directory").hidden = mode === "area";
         updateLegend();
       }
       for (const button of buttons) {
