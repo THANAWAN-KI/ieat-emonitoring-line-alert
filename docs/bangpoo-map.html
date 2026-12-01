@@ -18,17 +18,14 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 h1,h2,p{margin:0}h1{font-size:clamp(16px,2vw,23px);font-weight:700}header p{font-size:12px;color:#536277}
 .workspace{position:relative;min-width:0;min-height:0;overflow:hidden;background:#f4f5f7}
 .canvas,#map{position:absolute;inset:0}
-.tool-dock,aside,.view-switch,.notice{position:absolute;z-index:2;background:#fff;border:1px solid #dbe1e8;box-shadow:0 5px 19px #25374a20;border-radius:10px}
-.tool-dock{top:12px;right:12px;display:grid;gap:4px;padding:4px}
+.view-switch,.notice{position:absolute;z-index:2;background:#fff;border:1px solid #dbe1e8;box-shadow:0 5px 19px #25374a20;border-radius:10px}
 button{font:inherit;cursor:pointer;background:#fff;color:#233145;border:1px solid #dbe1e8;border-radius:6px;padding:7px 9px}
 button:disabled{opacity:.55;cursor:default}button[aria-pressed=true],button[aria-expanded=true]{background:#e9efff;color:#224997;border-color:#b9cbef}
 button:focus-visible,a:focus-visible{outline:3px solid #315cbe;outline-offset:2px}
-.tool-dock button{display:grid;justify-items:center;min-width:68px;padding:4px;font-size:11px}.icon{font:20px/1.1 sans-serif;color:#315cbe}
-aside{top:12px;right:101px;width:min(328px,calc(100% - 115px));max-height:calc(100% - 76px);overflow:auto;padding:14px}
 h2{font-size:16px;margin-bottom:9px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
 .view-switch{left:12px;bottom:29px;display:flex;gap:4px;padding:4px}
 .notice{left:12px;bottom:82px;max-width:calc(100% - 80px);padding:9px 12px}.source,.notice a{color:#315cbe;font-size:12px}
-@media(max-width:580px){header{padding:8px 10px}.tool-dock{right:5px}.tool-dock button{min-width:56px}aside{right:75px;width:min(300px,calc(100% - 82px));padding:9px}}
+@media(max-width:580px){header{padding:8px 10px}}
 
 main{grid-template-columns:minmax(275px,340px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 header{grid-column:1;grid-row:1;display:block;padding:24px 18px;border-right:1px solid #e9e5ef;overflow:auto;scrollbar-width:thin;scrollbar-color:#c9c0d7 transparent;background:#fff}
@@ -176,52 +173,21 @@ header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;
 <div class="map-info" aria-live="polite"><small>พื้นที่บนแผนที่</small><strong id="map-selection">บางปู · บางปู (เหนือ) · แพรกษา</strong></div>
 </section>
 </header>
-<nav class="tool-dock" aria-label="เครื่องมือแผนที่">
-<button data-panel="layer-panel" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">▱</span>ชั้นข้อมูล</button>
-<button data-panel="legend" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">☷</span>สัญลักษณ์</button>
-<button data-panel="basemaps" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">▦</span>แผนที่ฐาน</button>
-</nav>
 <div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="3d" aria-pressed="false" disabled>มุมเอียง 3D</button><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div>
-<aside id="tools" hidden aria-label="เครื่องมือแผนที่">
-<div id="layer-panel" hidden><h2>ชั้นข้อมูล ArcGIS</h2>
-
-<div id="layers"></div></div>
-<div id="legend" hidden></div>
-<div id="basemaps" hidden></div>
-</aside>
 <section class="canvas" aria-label="แผนที่บางปู"><div id="map"></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
 </div>
 </main>
 <script>
-const toolsPanel = document.getElementById("tools");
-const panels = [...document.querySelectorAll("[data-panel]")];
 const buttons = [...document.querySelectorAll("[data-mode]")];
 const notice = document.getElementById("notice");
-function selectPanel(selected) {
-  for (const button of panels) {
-    const isOpen = button === selected;
-    button.setAttribute("aria-expanded", String(isOpen));
-    document.getElementById(button.dataset.panel).hidden = !isOpen;
-  }
-  toolsPanel.hidden = !selected;
-}
-for (const button of panels) {
-  button.addEventListener("click", () => selectPanel(button.getAttribute("aria-expanded") === "true" ? null : button));
-}
-document.addEventListener("keydown", event => {
-  if (event.key !== "Escape" || toolsPanel.hidden) return;
-  const active = panels.find(button => button.getAttribute("aria-expanded") === "true");
-  selectPanel(null);
-  active?.focus();
-});
 function showError() {
   notice.hidden = false;
   notice.querySelector("span").textContent = "โหลดผังไม่ได้ กรุณาตรวจการเชื่อมต่อและการรองรับ WebGL2";
   notice.querySelector("a").hidden = false;
 }
 function startMap() {
-  require(["esri/WebMap","esri/views/MapView","esri/views/SceneView","esri/widgets/LayerList","esri/widgets/Legend","esri/widgets/BasemapGallery","esri/widgets/Home","esri/widgets/Fullscreen","esri/symbols/SimpleFillSymbol"], 
-    (WebMap, MapView, SceneView, LayerList, Legend, BasemapGallery, Home, Fullscreen, SimpleFillSymbol) => {
+  require(["esri/WebMap","esri/views/MapView","esri/views/SceneView","esri/widgets/Home","esri/widgets/Fullscreen","esri/symbols/SimpleFillSymbol"], 
+    (WebMap, MapView, SceneView, Home, Fullscreen, SimpleFillSymbol) => {
     const map = new WebMap({portalItem:{id:"8894da8f95ea425fba171dc68ce4cc6b",portal:{url:"https://ieat.maps.arcgis.com"}}});
     const container = document.getElementById("map");
     const viewButtons = [...document.querySelectorAll("[data-view]")];
@@ -236,11 +202,6 @@ function startMap() {
       for (const widget of widgets) widget.destroy();
       widgets = [];
       if (view) view.container = null;
-    }
-    function widgetHost(id) {
-      const host = document.createElement("div");
-      document.getElementById(id).replaceChildren(host);
-      return host;
     }
     async function switchView(mode) {
       for (const button of viewButtons) button.disabled = true;
@@ -264,10 +225,7 @@ function startMap() {
         view.ui.move("zoom","bottom-right");
         const home = new Home({view});
         const fullscreen = new Fullscreen({view});
-        const list = new LayerList({view,container:widgetHost("layers")});
-        const legend = new Legend({view,container:widgetHost("legend")});
-        const gallery = new BasemapGallery({view,container:widgetHost("basemaps")});
-        widgets = [home,fullscreen,list,legend,gallery];
+        widgets = [home,fullscreen];
         view.ui.add(home,"bottom-right");
         view.ui.add(fullscreen,"bottom-right");
         notice.hidden = true;
