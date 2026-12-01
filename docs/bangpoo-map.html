@@ -126,14 +126,19 @@ header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;
 }
 
 .plan-overlay .plan-brand,.plan-overlay .plan-directory{position:absolute;padding:12px;background:#fffffff5;border:1px solid #bdc8c0;pointer-events:auto;color:#243b33}
-.plan-overlay .plan-brand{top:14px;right:96px;width:min(300px,33vw);max-height:46vh;overflow:auto}
+.plan-overlay .plan-brand{top:14px;right:14px;width:clamp(226px,22vw,286px);max-height:43dvh;overflow:auto}
+.plan-overlay .plan-brand,.plan-overlay .plan-directory,.plan-overlay .fold-legend{border-radius:9px;box-shadow:0 3px 12px #243b3317}
+.plan-overlay .fold-legend{width:auto;max-width:190px}
+.plan-overlay .fold-legend li{margin:4px 0;font-size:12px}
 .plan-brand .overview-title{position:static;width:auto;padding:0 0 8px;border:0;background:transparent;text-align:center}
-.ieat-logo{display:block;width:52px;height:52px;object-fit:contain;margin:0 auto 4px}
+.ieat-logo{display:block;width:44px;height:44px;object-fit:contain;margin:0 auto 4px}
 .utility-controls h2,.plan-directory h2{margin:0 0 7px;font-size:14px}
 .plan-brand .utility-controls h2{padding-top:7px;border-top:1px solid #d2dad3}
-.plan-brand .modes{display:flex;flex-wrap:wrap}
+.plan-brand .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .plan-brand .modes button{padding:4px 7px;font-size:12px}
-.plan-overlay .plan-directory{right:70px;bottom:22px;width:min(490px,46vw);max-height:43vh;overflow:auto}
+.plan-brand .modes button[data-mode="area"]{grid-column:auto;grid-row:auto}
+.plan-brand .modes button:last-child{grid-column:1/-1}
+.plan-overlay .plan-directory{right:58px;bottom:22px;width:min(380px,40vw);max-height:38dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:#aabcb0 transparent}
 .directory-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:start}
 .directory-columns details{font-size:12px;min-width:0}.directory-columns summary{cursor:pointer;font-weight:700}
 .directory-columns ul{margin:5px 0;padding-left:16px;overflow-wrap:anywhere}.directory-columns li+li{margin-top:3px}
@@ -142,7 +147,8 @@ header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;
 .swatch.office{background:#2c2240;border:2px solid #fff;outline:1px solid #2c2240;border-radius:50%}
 @media(max-width:680px){
  .plan-overlay .plan-brand,.plan-overlay .plan-directory{position:static;width:auto;max-height:none}
- .plan-brand{grid-row:1}.directory-columns{grid-template-columns:minmax(0,1fr)}
+ .plan-brand{grid-row:1}.plan-overlay .fold-legend{max-width:none}.directory-columns{grid-template-columns:minmax(0,1fr)}
+ .view-switch{top:calc(max(480px,65dvh) - 61px)}
 }
 </style>
 </head>
