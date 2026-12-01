@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ผังนิคมอุตสาหกรรมบางปู | EMCC</title>
+<title>ผังแบบภาพรวม | EMCC</title>
 <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,31 +62,42 @@ header{padding:0 clamp(14px,2.6vw,48px) 18px;scrollbar-color:#bcc2c6 transparent
 .modes button[data-mode=area]{grid-column:1/-1;grid-row:2}
 .modes button[aria-pressed=true]{background:#83cfde;border-color:#3a6870;color:#183940}
 .estate-search{display:flex;gap:7px;margin-top:9px}.estate-search input{flex:1;min-width:0;padding:8px;background:#f8f6ee;border:1px solid #555f62;font:inherit}
-.overview-counts{display:grid;grid-template-columns:1fr 1fr}.overview-counts>div{padding:5px 10px;border-bottom:3px solid #83cfde}.overview-counts>div+div{border-left:1px solid #c7cdd0}
-.overview-counts strong{display:block;text-align:right;font-size:30px;color:#235d6a}
 .dataset-card details{border:1px solid #d4dbdd;margin:0 0 5px;color:#35444b}.dataset-card summary{font-weight:600}
 @media(max-width:740px){main{grid-template-columns:minmax(0,1fr)}header{padding:8px 10px;max-height:48dvh}.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}}
 .estate-list .estate-card{display:grid;gap:3px;width:100%;padding:12px 14px;border:1px solid #abb6b8;border-left:4px solid #83cfde;border-radius:0;color:#263438;background:#fff;font-size:13px}
 .estate-card strong{font-size:16px;font-weight:700}
 .estate-card>span{color:#57666a}
-.estate-card .estate-card-action{justify-self:start;margin-top:4px;padding:2px 8px;background:#e5f3f5;color:#24535c;font-weight:600}
 .estate-list .estate-card:hover{background:#f5fafb;border-color:#6797a0}
+header{padding-top:20px}
+.overview-title{padding:0;background:transparent;border:0;color:#253035}
+.overview-title p{margin:5px 0 8px;color:#536277}
+.side-section{border:0;padding:0;margin-top:18px}
+header .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+header .modes button[data-mode=area]{grid-column:auto;grid-row:auto}
+header .modes button{border:0;border-radius:6px;background:#f3f5f6;text-align:left}
+header .modes button[aria-pressed=true]{background:#e3f3f6;color:#204e59}
+.dataset-row{grid-column:1/-1;min-width:0}
+.dataset-row>button{width:100%}
+.dataset-row details{padding:3px 10px;color:#52636b;font-size:12px}
+.dataset-row summary{cursor:pointer;padding:3px 0}
+.dataset-row ul{margin:4px 0;padding-left:18px;overflow-wrap:anywhere}
+.estate-search{margin:0 0 7px}
+.estate-search input,.estate-search button{border:0;border-radius:6px;background:#f3f5f6}
+.estate-list button,.estate-list .estate-card{border:0;background:#f7f8f9;border-radius:6px;padding:7px 9px}
+.estate-list .estate-card:hover,.estate-list button:hover{background:#eaf3f5}
+@media(max-width:740px){header{padding-top:10px}}
 </style>
 </head>
 <body>
 <main>
-<header><div class="overview-title"><h1>ผังนิคมอุตสาหกรรมบางปู</h1><p>บางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a></div><section class="side-section"><h2>ระบบสาธารณูปโภค</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
+<header><div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a></div><section class="side-section"><h2>ระบบสาธารณูปโภค</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
 <button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
 <button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
-<button data-mode="water" aria-pressed="false" disabled>ท่อประปา</button>
-<button data-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button>
-<button data-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button>
-</div><div class="estate-search"><input id="estate-search" type="search" placeholder="ค้นหานิคมฯ" aria-label="ค้นหานิคมฯ"><button id="estate-reset" type="button">ทุกนิคมฯ</button></div></section>
-<section class="side-section overview-counts" aria-label="สรุปข้อมูล"><div><h2>ขอบเขตนิคมฯ</h2><strong id="estate-count">–</strong></div><div><h2>ชุดข้อมูลสาธารณูปโภค</h2><strong id="utility-count">–</strong></div></section>
-<section class="side-section"><h2>รายละเอียดชั้นข้อมูล</h2><div class="dataset-card"><details id="details-water"><summary>ดูรายการข้อมูล</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
-<details id="details-sewer"><summary>ดูรายการข้อมูล</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
-<details id="details-gas"><summary>ดูรายการข้อมูล</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div></section>
-<section class="side-section"><h2>นิคมอุตสาหกรรมและตำแหน่ง</h2><div id="estate-list" class="estate-list"></div><p id="estate-empty" role="status" hidden>ไม่พบนิคมฯ ที่ตรงกับคำค้น</p></section></header>
+<div class="dataset-row"><button data-mode="water" aria-pressed="false" disabled>ท่อประปา</button><details id="details-water"><summary>ดูรายการข้อมูล</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
+<div class="dataset-row"><button data-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button><details id="details-sewer"><summary>ดูรายการข้อมูล</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
+<div class="dataset-row"><button data-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button><details id="details-gas"><summary>ดูรายการข้อมูล</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
+</div></section>
+<section class="side-section"><h2>นิคมอุตสาหกรรมและตำแหน่ง</h2><div class="estate-search"><input id="estate-search" type="search" placeholder="ค้นหานิคมฯ" aria-label="ค้นหานิคมฯ"><button id="estate-reset" type="button">ทุกนิคมฯ</button></div><div id="estate-list" class="estate-list"></div><p id="estate-empty" role="status" hidden>ไม่พบนิคมฯ ที่ตรงกับคำค้น</p></section></header>
 <div class="workspace">
 <nav class="tool-dock" aria-label="เครื่องมือแผนที่">
 <button data-panel="layer-panel" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">▱</span>ชั้นข้อมูล</button>
@@ -223,7 +234,7 @@ function startMap() {
         list.replaceChildren();
         if (group?.layers?.length) {
           listLayers(group, list);
-          details.querySelector("summary").textContent = group.title + " (" + group.layers.length + " ชั้น)";
+          details.querySelector("summary").textContent = "ชั้นข้อมูลย่อย (" + group.layers.length + " ชั้น)";
         } else {
           const item = document.createElement("li");
           item.textContent = "ไม่พบชั้นข้อมูลย่อยใน Web Map";
@@ -291,8 +302,6 @@ function startMap() {
         renderer.defaultSymbol = estateFill("");
         layer.renderer = renderer;
       }
-      document.getElementById("estate-count").textContent = estates.length;
-      document.getElementById("utility-count").textContent = [...overview.layers].filter(layer => groupModes.has(layer.title?.trim())).length;
       const estateList = document.getElementById("estate-list");
       const search = document.getElementById("estate-search");
       const empty = document.getElementById("estate-empty");
@@ -326,10 +335,7 @@ function startMap() {
           name.textContent = "นิคมอุตสาหกรรม" + thai;
           const subtitle = document.createElement("span");
           subtitle.textContent = title;
-          const badge = document.createElement("span");
-          badge.className = "estate-card-action";
-          badge.textContent = "ดูขอบเขตบนแผนที่";
-          item.append(name, subtitle, badge);
+          item.append(name, subtitle);
         } else {
           item.textContent = title;
         }
@@ -358,6 +364,9 @@ function startMap() {
         button.disabled = false;
         button.addEventListener("click", () => {
           const mode = button.dataset.mode;
+          for (const details of document.querySelectorAll(".dataset-row details")) {
+            details.open = details.id === "details-" + mode;
+          }
           for (const layer of operationalLayers) layer.visible = initial.get(layer);
           if (mode !== "all") {
             overview.visible = true;
