@@ -102,7 +102,7 @@ header .modes button,.estate-list button,.estate-list .estate-card{background:#f
 header .modes button[aria-pressed=true]{background:#e0eaca;color:#324c35}
 .estate-list .estate-card{gap:0;padding:5px 8px}.estate-card strong{font-size:14px}.estate-card>span{font-size:11px}
 .fold-legend ul{list-style:none;padding:0;margin:0}.fold-legend li{display:flex;align-items:center;gap:8px;margin:7px 0}
-.swatch{width:14px;height:14px;border:1px solid #514655;border-radius:2px;flex:none}.swatch.industrial{background:#b67bc9}.swatch.green{background:#9db991}.swatch.utility{background:#78b4d1}
+.swatch{width:14px;height:14px;border:1px solid #304c3a;border-radius:2px;flex:none}.swatch.industrial{background:#cec6ad}.swatch.green{background:#6aa048}.swatch.utility{background:#86b5c4}.swatch.free-zone{background:#d4b47a}
 .workspace{height:max(540px,62dvh);border:1px solid #b9ab82;border-radius:0}
 @media(max-width:800px){main{width:100%;margin:0;padding:12px}header{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}header .fold-legend{grid-column:1/-1;border-left:0!important;padding-left:0!important}.fold-legend ul{display:flex;flex-wrap:wrap;gap:4px 14px}}
 @media(max-width:505px){header{display:block}header .side-section+.side-section{border-left:0;padding-left:0}.workspace{height:65dvh;min-height:380px}}
@@ -119,7 +119,7 @@ header .modes button[aria-pressed=true]{background:#e0eaca;color:#324c35}
 </div></section>
 <section class="side-section"><h2>นิคมอุตสาหกรรมและตำแหน่ง</h2><div class="estate-search"><input id="estate-search" type="search" placeholder="ค้นหานิคมฯ" aria-label="ค้นหานิคมฯ"><button id="estate-reset" type="button">ทุกนิคมฯ</button></div><div id="estate-list" class="estate-list"></div><p id="estate-empty" role="status" hidden>ไม่พบนิคมฯ ที่ตรงกับคำค้น</p></section><section class="side-section fold-legend" aria-label="คำอธิบายสัญลักษณ์ขอบเขต">
 <h2>สัญลักษณ์ขอบเขตนิคมฯ</h2>
-<ul><li><span class="swatch industrial"></span>เขตอุตสาหกรรม</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li></ul>
+<ul><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li></ul>
 </section></header>
 <div class="workspace">
 <nav class="tool-dock" aria-label="เครื่องมือแผนที่">
@@ -303,12 +303,13 @@ function startMap() {
         "Praksa Industrial Estate","Bang Poo North Industrial Estate","Bang Poo Industrial Estate"
       ].includes(layer.title));
       function estateFill(label) {
-        let color = [155, 69, 181, 0.71];
-        if (label.includes("พื้นที่สีเขียว")) color = [119, 159, 103, 0.72];
-        if (label.includes("ระบบสาธารณูปโภค")) color = [62, 153, 197, 0.73];
+        let color = [199, 190, 163, 0.90];
+        if (label.includes("พื้นที่สีเขียว")) color = [94, 153, 62, 0.94];
+        else if (label.includes("ระบบสาธารณูปโภค")) color = [119, 173, 189, 0.90];
+        else if (label.includes("เขตประกอบการเสรี")) color = [206, 170, 104, 0.89];
         return new SimpleFillSymbol({
           color,
-          outline: {color:[61, 50, 68, 0.91], width:0.85}
+          outline: {color:[48, 76, 58, 0.95], width:1.25}
         });
       }
       for (const layer of estates) {
@@ -412,6 +413,7 @@ function startMap() {
       });
       map.watch("basemap", value => imagery.setAttribute("aria-pressed",String(value === satellite)));
       await switchView("2d");
+      buttons.find(button => button.dataset.mode === "area")?.click();
     }).catch(showError);
   },showError);
 }
