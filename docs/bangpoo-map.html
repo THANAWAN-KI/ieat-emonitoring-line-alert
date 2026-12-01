@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผังนิคมอุตสาหกรรมบางปู | EMCC</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:#183143;background:#f0f5f4;font:14px/1.5 "Noto Sans Thai",Tahoma,sans-serif}main{height:100dvh;min-height:440px;display:grid;grid-template-rows:auto 1fr}header{display:flex;align-items:center;gap:14px;padding:13px 22px;background:#092c36;color:#fff}.brand{color:#aee5cb;border:1px solid #51887c;border-radius:8px;padding:7px;font:bold 12px sans-serif;letter-spacing:1px}h1,h2,p{margin:0}h1{font-size:clamp(17px,2.2vw,24px)}header p{color:#bcd6d6;font-size:12px}.workspace{min-height:0;display:grid;grid-template-columns:285px minmax(0,1fr)}aside{background:#f7fbfa;overflow:auto;padding:18px;border-right:1px solid #ccdbd9}h2{font-size:15px;margin-bottom:8px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:16px}button{font:inherit;cursor:pointer;background:white;color:#173b43;border:1px solid #c6d9d5;border-radius:7px;padding:8px}button[aria-pressed=true]{background:#126857;color:white;border-color:#126857}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #e3a927;outline-offset:2px}details{border-top:1px solid #cddfda;padding:9px 0}summary{font-weight:bold;cursor:pointer}details>div{margin-top:8px}.canvas{position:relative;min-height:0;background:#d1ddd5}#map{position:absolute;inset:0}.notice{position:absolute;left:14px;right:58px;bottom:28px;width:fit-content;max-width:calc(100% - 72px);padding:10px 13px;border-radius:8px;background:#fff;color:#233e44;box-shadow:0 3px 16px #062e3855}.notice a{color:#126857}.sidebar-toggle{display:none}
+@media(max-width:680px){header{padding:10px 12px;gap:8px}.brand{display:none}.sidebar-toggle{display:block;margin-left:auto;flex:none}.workspace{position:relative;display:block}.canvas{height:100%}aside{position:absolute;z-index:2;top:10px;left:10px;width:min(290px,calc(100% - 65px));max-height:calc(100% - 44px);border:1px solid #bdcfca;border-radius:10px;box-shadow:0 3px 20px #123d4355}aside[data-mobile=closed]{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">EMCC</span><div><h1>ผังนิคมอุตสาหกรรมบางปู</h1><p>บางปู · บางปู (เหนือ) · บางปูใหม่</p></div><button class="sidebar-toggle" aria-controls="tools" aria-expanded="false">ชั้นข้อมูล</button></header>
+<div class="workspace">
+<aside id="tools" data-mobile="closed" aria-label="เครื่องมือแผนที่">
+<h2>เลือกข้อมูลบนแผนที่</h2>
+<div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
+<button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
+<button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
+<button data-mode="water" aria-pressed="false" disabled>ท่อประปา</button>
+<button data-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button>
+<button data-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button>
+</div>
+<details><summary>เปิด–ปิดชั้นข้อมูล</summary><div id="layers"></div></details>
+<details><summary>คำอธิบายสัญลักษณ์</summary><div id="legend"></div></details>
+<details><summary>เปลี่ยนแผนที่ฐาน</summary><div id="basemaps"></div></details>
+</aside>
+<section class="canvas" aria-label="แผนที่บางปู"><div id="map"></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
+</div>
+</main>
+<script>
+const toolsPanel = document.getElementById("tools");
+const toggle = document.querySelector(".sidebar-toggle");
+const buttons = [...document.querySelectorAll("[data-mode]")];
+const notice = document.getElementById("notice");
+toggle.addEventListener("click", () => {
+  const open = toolsPanel.dataset.mobile === "closed";
+  toolsPanel.dataset.mobile = open ? "open" : "closed";
+  toggle.setAttribute("aria-expanded", String(open));
+});
+function showError() {
+  notice.hidden = false;
+  notice.querySelector("span").textContent = "โหลดผังไม่ได้ กรุณาตรวจการเชื่อมต่อและการรองรับ WebGL2";
+  notice.querySelector("a").hidden = false;
+}
+function startMap() {
+  require(["esri/WebMap","esri/views/MapView","esri/widgets/LayerList","esri/widgets/Legend","esri/widgets/BasemapGallery","esri/widgets/Home","esri/widgets/Fullscreen"], 
+    (WebMap, MapView, LayerList, Legend, BasemapGallery, Home, Fullscreen) => {
+    const map = new WebMap({portalItem:{id:"8894da8f95ea425fba171dc68ce4cc6b",portal:{url:"https://ieat.maps.arcgis.com"}}});
+    const view = new MapView({container:"map",map});
+    view.ui.move("zoom","bottom-right");
+    view.ui.add(new Home({view}),"bottom-right");
+    view.ui.add(new Fullscreen({view}),"top-right");
+    view.when(() => {
+      const overview = map.layers.find(layer => layer.type === "group" && layer.title.trim() === "ภาพรวม");
+      if (!overview) throw new Error("Missing overview layers");
+      const groupModes = new Map([
+        ["แนวเส้นท่อและบ่อพักน้ำเสีย","sewer"],
+        ["ผังท่อประปา","water"],
+        ["แนวท่อโครงข่ายก๊าซธรรมชาติ","gas"]
+      ]);
+      const operationalLayers = [...map.layers, ...overview.layers];
+      const initial = new Map(operationalLayers.map(layer => [layer, layer.visible]));
+      buttons[0].setAttribute("aria-pressed", "true");
+      for (const button of buttons) {
+        button.disabled = false;
+        button.addEventListener("click", () => {
+          const mode = button.dataset.mode;
+          for (const layer of operationalLayers) layer.visible = initial.get(layer);
+          if (mode !== "all") {
+            overview.visible = true;
+            for (const layer of overview.layers) {
+              const group = groupModes.get(layer.title.trim());
+              layer.visible = group ? group === mode : initial.get(layer);
+            }
+            for (const layer of map.layers) {
+              if (layer !== overview) layer.visible = false;
+            }
+          }
+          for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+        });
+      }
+      new LayerList({view,container:"layers"});
+      new Legend({view,container:"legend"});
+      new BasemapGallery({view,container:"basemaps"});
+      notice.hidden = true;
+    }).catch(showError);
+  },showError);
+}
+</script>
+<script src="https://js.arcgis.com/4.34/" onload="startMap()" onerror="showError()"></script>
+</body>
+</html>
