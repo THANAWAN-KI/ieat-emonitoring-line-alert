@@ -9,188 +9,60 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
 <style>
-:root{--page-font:"Sarabun","Segoe UI",Tahoma,sans-serif}
+:root{--ink:#171f32;--sub:#46536a;--edge:#dce1eb;--accent:#394bb6;--soft:#eef0ff;--page-font:"Sarabun","Segoe UI",Tahoma,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#e9edf1;color:#233145;font:14px/1.5 var(--page-font)}
-main{width:100%;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:#fff}
-.esri-widget,.esri-widget button,.esri-widget input,.esri-widget select{font-family:var(--page-font)}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(12px,2vw,24px);border-bottom:1px solid #dce2e8}
-h1,h2,p{margin:0}h1{font-size:clamp(16px,2vw,23px);font-weight:700}header p{font-size:12px;color:#536277}
-.workspace{position:relative;min-width:0;min-height:0;overflow:hidden;background:#f4f5f7}
-.canvas,#map{position:absolute;inset:0}
-.view-switch,.notice{position:absolute;z-index:2;background:#fff;border:1px solid #dbe1e8;box-shadow:0 5px 19px #25374a20;border-radius:10px}
-button{font:inherit;cursor:pointer;background:#fff;color:#233145;border:1px solid #dbe1e8;border-radius:6px;padding:7px 9px}
-button:disabled{opacity:.55;cursor:default}button[aria-pressed=true],button[aria-expanded=true]{background:#e9efff;color:#224997;border-color:#b9cbef}
-button:focus-visible,a:focus-visible{outline:3px solid #315cbe;outline-offset:2px}
-h2{font-size:16px;margin-bottom:9px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
-.view-switch{left:12px;bottom:29px;display:flex;gap:4px;padding:4px}
-.notice{left:12px;bottom:82px;max-width:calc(100% - 80px);padding:9px 12px}.source,.notice a{color:#315cbe;font-size:12px}
-@media(max-width:580px){header{padding:8px 10px}}
-
-main{grid-template-columns:minmax(275px,340px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
-header{grid-column:1;grid-row:1;display:block;padding:24px 18px;border-right:1px solid #e9e5ef;overflow:auto;scrollbar-width:thin;scrollbar-color:#c9c0d7 transparent;background:#fff}
-header h1{font-size:22px;line-height:1.3;color:#251b45}header p{margin:5px 0 10px;color:#625970}
-header .source{color:#685681;text-decoration-color:#c5b9d6;text-underline-offset:3px}
-.workspace{grid-column:2;grid-row:1}
-.side-section{margin-top:18px;padding-top:13px;border-top:1px solid #eeeaf3}
-.side-section h2{font-size:13px;font-weight:700;color:#574a6a;margin-bottom:8px}
-.modes{display:flex;flex-direction:column;gap:5px;margin:0}
-.modes button,.estate-list button{text-align:left;padding:6px 9px;color:#332747;background:#fff;border:1px solid #e9e4ef;border-radius:6px}
-.modes button:hover:not(:disabled),.estate-list button:hover{background:#f8f5fb;border-color:#cfc3df}
-.modes button[aria-pressed=true]{color:#4e386e;background:#f0eaf7;border-color:#b9a8cf;font-weight:700}
-.estate-list{display:grid;gap:5px}
-@media(max-width:740px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(220px,1fr)}header{grid-column:1;grid-row:1;max-height:42dvh;padding:10px}header p{margin-bottom:4px}.workspace{grid-column:1;grid-row:2}.side-section{margin-top:8px}.modes,.estate-list{display:flex;flex-wrap:wrap;gap:4px;margin:0}.modes button,.estate-list button{font-size:11px;padding:4px 6px}.map-info{bottom:78px}}
-.dataset-card{min-width:0;width:100%}.dataset-card>button{width:100%}
-.dataset-card details{margin:0 0 2px;padding:0 8px;font-size:12px;color:#625476}
-.dataset-card summary{cursor:pointer;padding:5px 2px}
-.dataset-card summary::marker{color:#837096}
-.dataset-card ul{margin:0 0 8px;padding:5px 0 5px 17px;border-left:1px solid #e9e4ef;overflow-wrap:anywhere}
-.dataset-card li+li{margin-top:4px}
-
-main{grid-template-columns:minmax(320px,39.5%) minmax(0,1fr)}
-header{padding:0 clamp(14px,2.6vw,48px) 18px;scrollbar-color:#bcc2c6 transparent}
-.overview-title{background:#ffbf31;color:#222b2e;border:1px solid #343b3e;padding:11px 14px}
-.overview-title h1{color:inherit;font-size:clamp(20px,2vw,30px)}.overview-title p{color:inherit;margin:3px 0}.overview-title .source{color:#303537}
-.side-section{margin-top:14px;padding-top:10px;border-color:#c7cdd0}.side-section h2{color:#283438}
-.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.modes button,.estate-search button{background:#f8f6ee;border:1px solid #555f62;color:#253035;border-radius:0;text-align:center}
-.modes button[data-mode=area]{grid-column:1/-1;grid-row:2}
-.modes button[aria-pressed=true]{background:#83cfde;border-color:#3a6870;color:#183940}
-.estate-search{display:flex;gap:7px;margin-top:9px}.estate-search input{flex:1;min-width:0;padding:8px;background:#f8f6ee;border:1px solid #555f62;font:inherit}
-.dataset-card details{border:1px solid #d4dbdd;margin:0 0 5px;color:#35444b}.dataset-card summary{font-weight:600}
-@media(max-width:740px){main{grid-template-columns:minmax(0,1fr)}header{padding:8px 10px;max-height:48dvh}.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}}
-.estate-list .estate-card{display:grid;gap:3px;width:100%;padding:12px 14px;border:1px solid #abb6b8;border-left:4px solid #83cfde;border-radius:0;color:#263438;background:#fff;font-size:13px}
-.estate-card strong{font-size:16px;font-weight:700}
-.estate-card>span{color:#57666a}
-.estate-list .estate-card:hover{background:#f5fafb;border-color:#6797a0}
-header{padding-top:20px}
-.overview-title{padding:0;background:transparent;border:0;color:#253035}
-.overview-title p{margin:5px 0 8px;color:#536277}
-.side-section{border:0;padding:0;margin-top:18px}
-header .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-header .modes button[data-mode=area]{grid-column:auto;grid-row:auto}
-header .modes button{border:0;border-radius:6px;background:#f3f5f6;text-align:left}
-header .modes button[aria-pressed=true]{background:#e3f3f6;color:#204e59}
-.dataset-row{grid-column:1/-1;min-width:0}
-.dataset-row>button{width:100%}
-.dataset-row details{padding:3px 10px;color:#52636b;font-size:12px}
-.dataset-row summary{cursor:pointer;padding:3px 0}
-.dataset-row ul{margin:4px 0;padding-left:18px;overflow-wrap:anywhere}
-.estate-search{margin:0 0 7px}
-.estate-search input,.estate-search button{border:0;border-radius:6px;background:#f3f5f6}
-.estate-list button,.estate-list .estate-card{border:0;background:#f7f8f9;border-radius:6px;padding:7px 9px}
-.estate-list .estate-card:hover,.estate-list button:hover{background:#eaf3f5}
-@media(max-width:740px){header{padding-top:10px}}
-
-/* The guide sits above the map, like the information panels of a folded map. */
-body{background:#dce4e7}
-main{width:min(calc(100% - 40px),1580px);height:auto;margin:22px auto;display:block;padding:clamp(14px,2vw,32px);background:#fffef9;box-shadow:0 8px 30px #27384226}
-header{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.75fr);gap:0 20px;padding:0 0 16px;overflow:visible;max-height:none;border:0;background:transparent}
-.overview-title{grid-column:1/-1;padding:0 0 13px;border-bottom:1px solid #b9ab82;color:#263331}
-.overview-title h1{font-size:clamp(30px,4.2vw,64px);line-height:1.15;font-weight:700}
-.overview-title p{margin:4px 0;color:#40524d}
-header .side-section{margin-top:14px;padding:0 10px 0 0;min-width:0}
-header .side-section+.side-section{border-left:1px dashed #d6cdb5;padding-left:18px}
-header .side-section h2{padding-bottom:4px;border-bottom:2px solid #bd9f5b;font-size:14px;color:#34463d}
-header .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
-header .modes button,.estate-list button,.estate-list .estate-card{background:#f3f1e7;color:#34463d}
-header .modes button[aria-pressed=true]{background:#e0eaca;color:#324c35}
-.estate-list .estate-card{gap:0;padding:5px 8px}.estate-card strong{font-size:14px}.estate-card>span{font-size:11px}
-.fold-legend ul{list-style:none;padding:0;margin:0}.fold-legend li{display:flex;align-items:center;gap:8px;margin:7px 0}
-.swatch{width:14px;height:14px;border:1px solid #304c3a;border-radius:2px;flex:none}.swatch.industrial{background:#cec6ad}.swatch.green{background:#6aa048}.swatch.utility{background:#86b5c4}.swatch.free-zone{background:#d4b47a}
-.workspace{height:max(540px,62dvh);border:1px solid #b9ab82;border-radius:0}
-@media(max-width:800px){main{width:100%;margin:0;padding:12px}header{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}header .fold-legend{grid-column:1/-1;border-left:0!important;padding-left:0!important}.fold-legend ul{display:flex;flex-wrap:wrap;gap:4px 14px}}
-@media(max-width:505px){header{display:block}header .side-section+.side-section{border-left:0;padding-left:0}.workspace{height:65dvh;min-height:380px}}
-
-body{background:#f4f5f2}
-main{width:100%;margin:0;padding:0;box-shadow:none}
-.workspace{height:100vh;height:100dvh;min-height:540px;border:0;background:#edf0ec}
-header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;pointer-events:none}
-.plan-overlay .overview-title,.plan-overlay .side-section{position:absolute;margin:0;padding:12px;border:1px solid #bdc8c0;background:#fffffff2;pointer-events:auto;color:#243b33}
-.plan-overlay .overview-title{top:14px;right:96px;width:min(290px,33vw);text-align:center}
-.plan-overlay .overview-title h1{font-size:clamp(19px,2vw,31px)}
-.plan-overlay .fold-legend{top:14px;left:14px;width:195px}
-.plan-overlay .fold-legend ul{display:block}
-.plan-overlay .side-section:nth-of-type(1){left:14px;bottom:78px;width:min(230px,35vw);max-height:32vh;overflow:auto}
-.plan-overlay .side-section:nth-of-type(2){right:70px;bottom:22px;width:min(290px,42vw);max-height:38vh;overflow:auto}
-.plan-overlay .side-section h2{border-color:#86a48b}
-@media(max-width:680px){
- .workspace{height:auto;min-height:0;display:grid;grid-template-rows:minmax(480px,65dvh) auto}
- .canvas{position:relative;grid-row:1}
- header.plan-overlay{position:static;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px}
- .plan-overlay .overview-title,.plan-overlay .side-section{position:static;width:auto;max-height:none;text-align:left}
- .view-switch{top:390px;bottom:auto}
-}
-
-.plan-overlay .plan-brand,.plan-overlay .plan-directory{position:absolute;padding:12px;background:#fffffff5;border:1px solid #bdc8c0;pointer-events:auto;color:#243b33}
-.plan-overlay .plan-brand{top:14px;right:14px;width:clamp(226px,22vw,286px);max-height:43dvh;overflow:auto}
-.plan-overlay .plan-brand,.plan-overlay .plan-directory,.plan-overlay .fold-legend{border-radius:9px;box-shadow:0 3px 12px #243b3317}
-.plan-overlay .fold-legend{width:auto;max-width:190px}
-.plan-overlay .fold-legend li{margin:4px 0;font-size:12px}
-.plan-brand .overview-title{position:static;width:auto;padding:0 0 8px;border:0;background:transparent;text-align:center}
-.ieat-logo{display:block;width:44px;height:44px;object-fit:contain;margin:0 auto 4px}
-.utility-controls h2,.plan-directory h2{margin:0 0 7px;font-size:14px}
-.plan-brand .utility-controls h2{padding-top:7px;border-top:1px solid #d2dad3}
-.plan-brand .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-.plan-brand .modes button{padding:4px 7px;font-size:12px}
-.plan-brand .modes button[data-mode="area"]{grid-column:auto;grid-row:auto}
-.plan-brand .modes button:last-child{grid-column:1/-1}
-.plan-overlay .plan-directory{left:14px;bottom:78px;width:min(380px,40vw);max-height:38dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:#aabcb0 transparent}
-.directory-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:start}
-.directory-columns details{font-size:12px;min-width:0}.directory-columns summary{cursor:pointer;font-weight:700}
-.directory-columns ul{margin:5px 0;padding-left:16px;overflow-wrap:anywhere}.directory-columns li+li{margin-top:3px}
-.swatch.office{background:#2c2240;border:2px solid #fff;outline:1px solid #2c2240;border-radius:50%}
-@media(max-width:680px){
- .plan-overlay .plan-brand,.plan-overlay .plan-directory{position:static;width:auto;max-height:none}
- .plan-brand{grid-row:1}.plan-overlay .fold-legend{max-width:none}.directory-columns{grid-template-columns:minmax(0,1fr)}
- .view-switch{top:calc(max(480px,65dvh) - 61px)}
-}
-
-.view-switch{left:auto;right:14px;bottom:84px}
-.plan-overlay .plan-brand{max-height:51dvh}
-.plan-overlay .fold-legend{max-height:45dvh;overflow:auto}
-#plan-scale{display:flex;justify-content:center;margin:8px 0 0;color:#34463d}
-#plan-scale .esri-widget{background:transparent}
-.estate-controls{border-top:1px solid #d2dad3;margin-top:9px;padding-top:7px}
-.estate-controls h2{font-size:14px;margin:0 0 5px}
-#estate-zoom{display:flex;flex-wrap:wrap;gap:4px}
-#estate-zoom button{padding:4px 7px;font-size:12px}
-.directory-columns label{display:flex;align-items:flex-start;gap:5px;cursor:pointer}
-.directory-columns input{margin-top:3px;accent-color:#28664f}
-.tree-key{width:14px;height:14px;flex:none;background:#126646;clip-path:polygon(50% 0,86% 52%,70% 52%,100% 81%,60% 81%,60% 100%,40% 100%,40% 81%,0 81%,30% 52%,14% 52%)}
-#utility-legend .esri-legend{background:transparent;font-size:12px}
-#utility-legend .esri-legend__service{padding:6px 0}
+body{margin:0;color:var(--ink);background:#dceee3;font:14px/1.5 var(--page-font)}
+main{height:100vh;height:100dvh;min-height:340px;padding:clamp(0px,1.6vw,24px)}
+.workspace{display:grid;grid-template-columns:55px clamp(280px,28vw,410px) minmax(0,1fr);height:100%;overflow:hidden;background:#fff;border:1px solid #d8e2dc;border-radius:15px}
+.map-rail{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 5px;border-right:1px solid var(--edge);background:#fdfdfd}
+.map-rail strong{font-size:11px;color:var(--ink);letter-spacing:.04em}
+.map-rail a{padding:6px 3px;min-width:42px;text-align:center;border-radius:6px;color:var(--accent);background:var(--soft);font-size:11px;text-decoration:none}
+.plan-overlay{grid-column:2;grid-row:1;min-height:0;overflow:auto;scrollbar-width:thin;padding:22px clamp(14px,2vw,25px);border-right:1px solid var(--edge)}
+.plan-overlay h1,.plan-overlay h2,.plan-overlay p{margin:0}
+.overview-title h1{font-size:clamp(23px,2.5vw,34px);font-weight:700;line-height:1.2}
+.overview-title p{margin:5px 0;color:var(--sub)}
+.source{color:var(--accent);font-size:12px;text-underline-offset:3px}
+#plan-scale{margin-top:7px;color:var(--sub)}
+.plan-overlay section{margin-top:16px}
+.plan-overlay h2{margin-bottom:7px;font-size:14px}
+button{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--edge);border-radius:6px;padding:6px 9px;cursor:pointer}
+button:hover:not(:disabled){background:#f4f6ff}
+button:disabled{opacity:.58;cursor:default}
+button[aria-pressed=true]{background:var(--soft);border-color:#a9b3ef;color:#283ba0;font-weight:700}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #6578e0;outline-offset:2px}
+.modes,#estate-zoom{display:flex;flex-wrap:wrap;gap:5px}
+.directory-disclosure,.legend-disclosure{border:1px solid var(--edge);border-radius:8px;background:#fff}
+summary{cursor:pointer}
+.directory-disclosure>summary,.legend-disclosure>summary{padding:10px 12px;font-weight:700}
+.directory-columns>details{border-top:1px solid var(--edge);font-size:13px}
+.directory-columns>details>summary{padding:9px 12px;font-weight:700}
+.directory-columns ul{list-style:none;margin:0;padding:0 10px 8px 12px;overflow-wrap:anywhere}
+.directory-columns ul ul{padding-left:14px}
+.directory-columns label{display:flex;align-items:flex-start;gap:7px;padding:3px 0;cursor:pointer}
+.directory-columns input{margin:4px 0 0;accent-color:var(--accent)}
+.fold-legend ul{list-style:none;padding:0 12px;margin:0 0 7px}
+.fold-legend li{display:flex;align-items:center;gap:7px;padding:3px 0;font-size:12px}
+.swatch,.tree-key{width:13px;height:13px;flex:none;border-radius:3px}
 .swatch.industrial{background:#ab63bb}.swatch.free-zone{background:#ffe34f}.swatch.green{background:#53a546}.swatch.utility{background:#3cbad0}
-@media(max-width:680px){.view-switch{top:calc(max(480px,65dvh) - 66px);bottom:auto;right:8px}.plan-overlay .fold-legend,.plan-overlay .plan-brand{max-height:none}}
-
-.plan-overlay{--panel-ink:#203b34;--panel-edge:#d5e2db;--panel-active:#dcefe4}
-.plan-overlay .plan-brand,.plan-overlay .plan-directory,.plan-overlay .fold-legend{
- background:#fbfdfaf7;border:1px solid var(--panel-edge);border-radius:14px;color:var(--panel-ink);
- box-shadow:0 6px 22px #17382a19
+.swatch.office{background:#2c2240;border-radius:50%}.tree-key{background:#126646;clip-path:polygon(50% 0,100% 77%,61% 77%,61% 100%,39% 100%,39% 77%,0 77%)}
+#utility-legend .esri-legend{font-size:12px}
+.canvas{grid-column:3;grid-row:1;position:relative;min-width:0;min-height:0;background:#edf1ee}
+#map{position:absolute;inset:0}.esri-widget,.esri-widget button{font-family:var(--page-font)}
+.view-switch,.notice{position:absolute;z-index:2;background:#fff;border:1px solid var(--edge);border-radius:8px;box-shadow:0 3px 12px #26375622}
+.view-switch{right:12px;bottom:82px;display:flex;gap:4px;padding:4px}
+.notice{left:12px;bottom:28px;padding:8px 10px;max-width:calc(100% - 32px)}
+.notice a{color:var(--accent)}
+@media(max-width:680px){
+ main{height:auto;padding:0}.workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(420px,62dvh) auto;border:0;border-radius:0}
+ .map-rail{display:none}.canvas{grid-column:1;grid-row:1}.plan-overlay{grid-column:1;grid-row:2;overflow:visible;border-right:0;border-top:1px solid var(--edge);padding:15px}
 }
-.plan-overlay .plan-brand{width:clamp(244px,23vw,312px);padding:14px}
-.plan-brand .overview-title h1{font-size:clamp(22px,2vw,30px);color:#133c31}
-.plan-brand .overview-title p{font-size:12px;line-height:1.6}
-.plan-brand .modes button,#estate-zoom button{min-height:31px;border:1px solid #dce7de;background:#f0f5f0;color:#284438}
-.plan-brand .modes button:hover:not(:disabled),#estate-zoom button:hover{background:#e6f0e8}
-.plan-brand .modes button[aria-pressed=true]{background:var(--panel-active);border-color:#79aa91;color:#174f3a}
-.plan-overlay .plan-directory{width:min(365px,42vw)}
-.directory-disclosure>summary{cursor:pointer;font-weight:700;padding:2px 0;color:#1b4437}
-.directory-disclosure[open]>summary{margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--panel-edge)}
-.directory-columns details{background:#f2f7f2;border-radius:7px;padding:6px 8px}
-.fold-legend .swatch{border-radius:4px}
-.view-switch{background:#fbfdfaf7;border-color:#d5e2db;border-radius:10px}
-@media(max-width:680px){.plan-overlay .plan-brand,.plan-overlay .plan-directory{width:auto}}
 </style>
 </head>
 <body>
 <main>
 <div class="workspace">
-<header class="plan-overlay">
-<section class="side-section fold-legend" aria-label="คำอธิบายสัญลักษณ์ขอบเขต">
-<h2>คำอธิบายสัญลักษณ์</h2>
-<ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li><li><span class="tree-key" aria-hidden="true"></span>ต้นไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul><div id="utility-legend"></div>
-</section>
+<nav class="map-rail" aria-label="เมนูผัง"><strong>EMCC</strong><a href="#map">แผนที่</a><a href="#data-panel">ข้อมูล</a></nav>
+<header class="plan-overlay" id="data-panel">
 <div class="plan-brand">
 <div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a><div id="plan-scale" aria-label="มาตราส่วนแผนที่"></div></div>
 <section class="utility-controls"><h2>ระบบสาธารณูปโภค</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
@@ -207,9 +79,13 @@ header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;
 <details open id="details-sewer"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
 <details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
 </details></section>
+<section class="side-section fold-legend" aria-label="คำอธิบายสัญลักษณ์ขอบเขต">
+<details class="legend-disclosure"><summary>คำอธิบายสัญลักษณ์</summary>
+<ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li><li><span class="tree-key" aria-hidden="true"></span>ต้นไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul><div id="utility-legend"></div>
+</details></section>
 </header>
-<div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="3d" aria-pressed="false" disabled>มุมเอียง 3D</button><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div>
-<section class="canvas" aria-label="แผนที่บางปู"><div id="map"></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
+
+<section class="canvas" aria-label="แผนที่บางปู"><div id="map" tabindex="-1"></div><div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="3d" aria-pressed="false" disabled>มุมเอียง 3D</button><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
 </div>
 </main>
 <script>
