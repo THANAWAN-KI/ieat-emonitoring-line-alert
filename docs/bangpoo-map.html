@@ -132,8 +132,8 @@ function showError() {
   notice.querySelector("a").hidden = false;
 }
 function startMap() {
-  require(["esri/WebMap","esri/views/MapView","esri/views/SceneView","esri/widgets/LayerList","esri/widgets/Legend","esri/widgets/BasemapGallery","esri/widgets/Home","esri/widgets/Fullscreen"], 
-    (WebMap, MapView, SceneView, LayerList, Legend, BasemapGallery, Home, Fullscreen) => {
+  require(["esri/WebMap","esri/views/MapView","esri/views/SceneView","esri/widgets/LayerList","esri/widgets/Legend","esri/widgets/BasemapGallery","esri/widgets/Home","esri/widgets/Fullscreen","esri/symbols/SimpleFillSymbol"], 
+    (WebMap, MapView, SceneView, LayerList, Legend, BasemapGallery, Home, Fullscreen, SimpleFillSymbol) => {
     const map = new WebMap({portalItem:{id:"8894da8f95ea425fba171dc68ce4cc6b",portal:{url:"https://ieat.maps.arcgis.com"}}});
     const container = document.getElementById("map");
     const viewButtons = [...document.querySelectorAll("[data-view]")];
@@ -234,6 +234,24 @@ function startMap() {
       const estates = overview.layers.filter(layer => [
         "Praksa Industrial Estate","Bang Poo North Industrial Estate","Bang Poo Industrial Estate"
       ].includes(layer.title));
+      function estateFill(label) {
+        let color = [155, 69, 181, 0.71];
+        if (label.includes("พื้นที่สีเขียว")) color = [119, 159, 103, 0.72];
+        if (label.includes("ระบบสาธารณูปโภค")) color = [62, 153, 197, 0.73];
+        return new SimpleFillSymbol({
+          color,
+          outline: {color:[61, 50, 68, 0.91], width:0.85}
+        });
+      }
+      for (const layer of estates) {
+        const renderer = layer.renderer?.clone();
+        if (renderer?.type !== "unique-value") continue;
+        for (const info of renderer.uniqueValueInfos) {
+          info.symbol = estateFill(info.label || "");
+        }
+        renderer.defaultSymbol = estateFill("");
+        layer.renderer = renderer;
+      }
       document.getElementById("estate-count").textContent = estates.length;
       document.getElementById("utility-count").textContent = [...overview.layers].filter(layer => groupModes.has(layer.title?.trim())).length;
       const estateList = document.getElementById("estate-list");
