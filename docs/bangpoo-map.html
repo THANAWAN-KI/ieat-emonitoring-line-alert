@@ -66,6 +66,11 @@ header{padding:0 clamp(14px,2.6vw,48px) 18px;scrollbar-color:#bcc2c6 transparent
 .overview-counts strong{display:block;text-align:right;font-size:30px;color:#235d6a}
 .dataset-card details{border:1px solid #d4dbdd;margin:0 0 5px;color:#35444b}.dataset-card summary{font-weight:600}
 @media(max-width:740px){main{grid-template-columns:minmax(0,1fr)}header{padding:8px 10px;max-height:48dvh}.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}}
+.estate-list .estate-card{display:grid;gap:3px;width:100%;padding:12px 14px;border:1px solid #abb6b8;border-left:4px solid #83cfde;border-radius:0;color:#263438;background:#fff;font-size:13px}
+.estate-card strong{font-size:16px;font-weight:700}
+.estate-card>span{color:#57666a}
+.estate-card .estate-card-action{justify-self:start;margin-top:4px;padding:2px 8px;background:#e5f3f5;color:#24535c;font-weight:600}
+.estate-list .estate-card:hover{background:#f5fafb;border-color:#6797a0}
 </style>
 </head>
 <body>
@@ -251,26 +256,39 @@ function startMap() {
       const selection = document.getElementById("map-selection");
       for (const layer of [...estates, ...(locationLayer ? [locationLayer] : [])]) {
         const item = document.createElement("button");
-        item.textContent = layer.title.replace(/\s+/g," ");
-        item.dataset.thai = ({
+        const title = layer.title.replace(/\s+/g," ");
+        const thai = {
           "Bang Poo Industrial Estate":"บางปู",
-          "Bang Poo North Industrial Estate":"บางปู เหนือ",
-          "Praksa Industrial Estate":"แพรกษา",
-          "Location Industrial Estate":"ตำแหน่งนิคม"
-        })[item.textContent] || "";
+          "Bang Poo North Industrial Estate":"บางปู (เหนือ)",
+          "Praksa Industrial Estate":"แพรกษา"
+        }[title];
+        item.dataset.thai = thai ? thai.replace(/[()]/g,"") : "ตำแหน่งนิคม";
+        if (thai) {
+          item.className = "estate-card";
+          const name = document.createElement("strong");
+          name.textContent = "นิคมอุตสาหกรรม" + thai;
+          const subtitle = document.createElement("span");
+          subtitle.textContent = title;
+          const badge = document.createElement("span");
+          badge.className = "estate-card-action";
+          badge.textContent = "ดูขอบเขตบนแผนที่";
+          item.append(name, subtitle, badge);
+        } else {
+          item.textContent = title;
+        }
         item.addEventListener("click", async () => {
           overview.visible = true;
           layer.visible = true;
-          selection.textContent = item.textContent;
+          selection.textContent = title;
           try {
             const query = layer.createQuery();
             const result = await layer.queryExtent(query);
-            if (selection.textContent !== item.textContent) return;
+            if (selection.textContent !== title) return;
             if (result.extent) await view.goTo({target: result.extent.expand(1.2)});
-            else selection.textContent = item.textContent + " · ไม่พบตำแหน่ง";
+            else selection.textContent = title + " · ไม่พบตำแหน่ง";
           } catch (error) {
-            if (error.name !== "AbortError" && selection.textContent === item.textContent) {
-              selection.textContent = item.textContent + " · ซูมไปยังพื้นที่ไม่ได้";
+            if (error.name !== "AbortError" && selection.textContent === title) {
+              selection.textContent = title + " · ซูมไปยังพื้นที่ไม่ได้";
             }
           }
         });
