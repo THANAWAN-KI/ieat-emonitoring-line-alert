@@ -231,6 +231,40 @@ function startMap() {
         }
       }
       const locationLayer = map.layers.find(layer => layer.title?.replace(/\s+/g," ").trim() === "Location Industrial Estate");
+      if (locationLayer) {
+        const renderer = locationLayer.renderer?.clone();
+        if (renderer?.type === "simple" && renderer.symbol?.type === "cim") {
+          const symbol = renderer.symbol.clone();
+          const data = JSON.parse(JSON.stringify(symbol.data));
+          for (const marker of data.symbol.symbolLayers) {
+            for (const graphic of marker.markerGraphics ?? []) {
+              for (const paint of graphic.symbol.symbolLayers ?? []) {
+                if (paint.type === "CIMSolidFill" && paint.color?.[0] === 131) {
+                  paint.color = [44, 34, 64, 255];
+                }
+                if (paint.type === "CIMSolidStroke" && paint.width > 0) {
+                  paint.color = [255, 255, 255, 255];
+                  paint.width = 1.2;
+                }
+              }
+            }
+          }
+          symbol.data = data;
+          renderer.symbol = symbol;
+          locationLayer.renderer = renderer;
+        }
+        locationLayer.labelingInfo = locationLayer.labelingInfo?.map(original => {
+          const label = original.clone();
+          label.deconflictionStrategy = "static";
+          label.symbol.color = [42, 33, 58, 1];
+          label.symbol.haloColor = [255, 255, 255, 1];
+          label.symbol.haloSize = 1.8;
+          label.symbol.horizontalAlignment = "center";
+          label.symbol.yoffset = 0;
+          label.symbol.font = {family:"Sarabun",size:11,weight:"bold"};
+          return label;
+        }) ?? [];
+      }
       const estates = overview.layers.filter(layer => [
         "Praksa Industrial Estate","Bang Poo North Industrial Estate","Bang Poo Industrial Estate"
       ].includes(layer.title));
