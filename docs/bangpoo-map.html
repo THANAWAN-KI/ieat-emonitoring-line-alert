@@ -7,34 +7,35 @@
 <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;color:#34382b;background:#eeede8;font:14px/1.45 "Noto Sans Thai",Tahoma,sans-serif}
-main{height:100dvh;min-height:330px;display:grid;grid-template-rows:auto 1fr;padding:10px 13px;gap:4px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 14px;background:white;border:1px solid #787a66}
-h1,h2,p{margin:0}h1{font-size:clamp(22px,2.2vw,33px);font-weight:500;color:#3f492c}h2{font-size:15px;margin-bottom:8px}
-.workspace{min-height:0;position:relative;border:1px solid #787a66}.canvas,#map{position:absolute;inset:0}.canvas{background:#d1ddd5}
-.tool-dock,aside{position:absolute;z-index:2;left:clamp(10px,4.2vw,78px);background:white;box-shadow:0 3px 12px #18201332}
-.tool-dock{top:clamp(10px,4.5vh,42px);display:flex;gap:3px;padding:8px}
-button{font:inherit;cursor:pointer;background:white;color:#34382b;border:1px solid #d3d4c8;border-radius:3px;padding:7px}
-button:disabled{opacity:.55;cursor:default}button[aria-pressed=true],button[aria-expanded=true]{background:#f2e3ed;color:#6e1058}
-button:focus-visible,a:focus-visible{outline:3px solid #cc9010;outline-offset:2px}
-.tool-dock button{display:grid;justify-items:center;gap:5px;border:0;min-width:65px;padding:5px 6px;font-size:12px}
-.icon{display:grid;place-items:center;width:38px;height:38px;background:#790c64;color:#fff;font:22px/1 sans-serif}
-aside{top:calc(clamp(10px,4.5vh,42px) + 86px);width:min(335px,calc(100% - 70px));max-height:calc(100% - 140px);overflow:auto;padding:12px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
-.notice{position:absolute;left:12px;bottom:28px;max-width:calc(100% - 70px);padding:9px 12px;background:#fff;box-shadow:0 3px 12px #18201332}.notice a{color:#6e1058}
-.source{color:#465032;text-decoration:none;font-size:21px;padding:0 5px}
-@media(max-width:520px){main{padding:5px}header{padding:5px 9px}.tool-dock{padding:5px}.tool-dock button{min-width:60px}}
+body{margin:0;background:#e9edf1;color:#233145;font:14px/1.5 "Noto Sans Thai",Tahoma,sans-serif}
+main{width:min(1720px,96vw);height:calc(100dvh - 42px);min-height:440px;margin:21px auto;padding:0 12px 12px;display:grid;grid-template-rows:auto 1fr;border:1px solid #f9fafb;border-radius:17px;background:#fff;box-shadow:0 18px 55px #25374a25}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 6px}
+h1,h2,p{margin:0}h1{font-size:clamp(16px,2vw,23px);font-weight:650}header p{font-size:12px;color:#536277}
+.workspace{position:relative;min-height:0;border:1px solid #dce2e8;border-radius:11px;overflow:hidden;background:#f4f5f7}
+.canvas,#map{position:absolute;inset:0}
+.tool-dock,aside,.view-switch,.notice{position:absolute;z-index:2;background:#fff;border:1px solid #dbe1e8;box-shadow:0 5px 19px #25374a20;border-radius:10px}
+.tool-dock{top:12px;right:12px;display:grid;gap:4px;padding:4px}
+button{font:inherit;cursor:pointer;background:#fff;color:#233145;border:1px solid #dbe1e8;border-radius:6px;padding:7px 9px}
+button:disabled{opacity:.55;cursor:default}button[aria-pressed=true],button[aria-expanded=true]{background:#e9efff;color:#224997;border-color:#b9cbef}
+button:focus-visible,a:focus-visible{outline:3px solid #315cbe;outline-offset:2px}
+.tool-dock button{display:grid;justify-items:center;min-width:68px;padding:4px;font-size:11px}.icon{font:20px/1.1 sans-serif;color:#315cbe}
+aside{top:12px;right:101px;width:min(328px,calc(100% - 115px));max-height:calc(100% - 76px);overflow:auto;padding:14px}
+h2{font-size:16px;margin-bottom:9px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.view-switch{left:12px;bottom:29px;display:flex;gap:4px;padding:4px}
+.notice{left:12px;bottom:82px;max-width:calc(100% - 80px);padding:9px 12px}.source,.notice a{color:#315cbe;font-size:12px}
+@media(max-width:580px){main{width:auto;height:100dvh;margin:0;padding:0 5px 5px;border-radius:0}header{padding:8px 4px}.tool-dock{right:5px}.tool-dock button{min-width:56px}aside{right:75px;width:min(300px,calc(100% - 82px));padding:9px}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>ผังแบบภาพรวม</h1><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">↗</a></header>
+<header><div><h1>ผังนิคมอุตสาหกรรมบางปู</h1><p>บางปู · บางปู (เหนือ) · บางปูใหม่</p></div><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a></header>
 <div class="workspace">
 <nav class="tool-dock" aria-label="เครื่องมือแผนที่">
 <button data-panel="layer-panel" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">▱</span>ชั้นข้อมูล</button>
 <button data-panel="legend" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">☷</span>สัญลักษณ์</button>
 <button data-panel="basemaps" aria-controls="tools" aria-expanded="false"><span class="icon" aria-hidden="true">▦</span>แผนที่ฐาน</button>
 </nav>
+<div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="3d" aria-pressed="true" disabled>มุมเอียง 3D</button><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div>
 <aside id="tools" hidden aria-label="เครื่องมือแผนที่">
 <div id="layer-panel" hidden><h2>เลือกข้อมูลบนแผนที่</h2>
 <div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
@@ -79,14 +80,69 @@ function showError() {
   notice.querySelector("a").hidden = false;
 }
 function startMap() {
-  require(["esri/WebMap","esri/views/MapView","esri/widgets/LayerList","esri/widgets/Legend","esri/widgets/BasemapGallery","esri/widgets/Home","esri/widgets/Fullscreen"], 
-    (WebMap, MapView, LayerList, Legend, BasemapGallery, Home, Fullscreen) => {
+  require(["esri/WebMap","esri/views/MapView","esri/views/SceneView","esri/widgets/LayerList","esri/widgets/Legend","esri/widgets/BasemapGallery","esri/widgets/Home","esri/widgets/Fullscreen"], 
+    (WebMap, MapView, SceneView, LayerList, Legend, BasemapGallery, Home, Fullscreen) => {
     const map = new WebMap({portalItem:{id:"8894da8f95ea425fba171dc68ce4cc6b",portal:{url:"https://ieat.maps.arcgis.com"}}});
-    const view = new MapView({container:"map",map});
-    view.ui.move("zoom","bottom-right");
-    view.ui.add(new Home({view}),"bottom-right");
-    view.ui.add(new Fullscreen({view}),"top-right");
-    view.when(() => {
+    const container = document.getElementById("map");
+    const viewButtons = [...document.querySelectorAll("[data-view]")];
+    const imagery = document.getElementById("imagery");
+    let view;
+    let widgets = [];
+    let satellite;
+    const views = {};
+    const center = [100.656079,13.539835];
+    const scale = 25000;
+    function clearView() {
+      for (const widget of widgets) widget.destroy();
+      widgets = [];
+      if (view) view.container = null;
+    }
+    function widgetHost(id) {
+      const host = document.createElement("div");
+      document.getElementById(id).replaceChildren(host);
+      return host;
+    }
+    async function switchView(mode) {
+      for (const button of viewButtons) button.disabled = true;
+      imagery.disabled = true;
+      notice.hidden = true;
+      clearView();
+      try {
+        const isNew = !views[mode];
+        if (isNew) {
+          views[mode] = mode === "3d" ? new SceneView({
+            container,map,viewingMode:"local",qualityProfile:"medium",
+            environment:{background:{type:"color",color:[238,241,245,1]},starsEnabled:false,atmosphereEnabled:false}
+          }) : new MapView({container,map,center,scale});
+        }
+        view = views[mode];
+        view.container = container;
+        await view.when();
+        if (isNew && mode === "3d") await view.goTo({target:{type:"point",longitude:center[0],latitude:center[1]},scale,heading:315,tilt:48},{animate:false});
+        view.ui.move("zoom","bottom-right");
+        const home = new Home({view});
+        const fullscreen = new Fullscreen({view});
+        const list = new LayerList({view,container:widgetHost("layers")});
+        const legend = new Legend({view,container:widgetHost("legend")});
+        const gallery = new BasemapGallery({view,container:widgetHost("basemaps")});
+        widgets = [home,fullscreen,list,legend,gallery];
+        view.ui.add(home,"bottom-right");
+        view.ui.add(fullscreen,"bottom-right");
+        notice.hidden = true;
+        for (const button of viewButtons) button.setAttribute("aria-pressed",String(button.dataset.view === mode));
+      } catch (error) {
+        if (mode === "3d") return switchView("2d");
+        throw error;
+      } finally {
+        if (view?.ready) {
+          for (const button of viewButtons) button.disabled = false;
+          imagery.disabled = false;
+        }
+      }
+    }
+    map.load().then(async () => {
+      satellite = map.basemap;
+      map.basemap = "gray-vector";
       const overview = map.layers.find(layer => layer.type === "group" && layer.title.trim() === "ภาพรวม");
       if (!overview) throw new Error("Missing overview layers");
       const groupModes = new Map([
@@ -115,10 +171,15 @@ function startMap() {
           for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
         });
       }
-      new LayerList({view,container:"layers"});
-      new Legend({view,container:"legend"});
-      new BasemapGallery({view,container:"basemaps"});
-      notice.hidden = true;
+      for (const button of viewButtons) button.addEventListener("click", () => {
+        if (button.getAttribute("aria-pressed") !== "true") switchView(button.dataset.view).catch(showError);
+      });
+      imagery.addEventListener("click", () => {
+        map.basemap = map.basemap === satellite ? "gray-vector" : satellite;
+      });
+      map.watch("basemap", value => imagery.setAttribute("aria-pressed",String(value === satellite)));
+      await switchView("3d");
+      if (matchMedia("(min-width: 960px)").matches) selectPanel(panels[0]);
     }).catch(showError);
   },showError);
 }
