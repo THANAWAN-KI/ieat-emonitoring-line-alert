@@ -145,6 +145,23 @@ header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;
  .plan-brand{grid-row:1}.plan-overlay .fold-legend{max-width:none}.directory-columns{grid-template-columns:minmax(0,1fr)}
  .view-switch{top:calc(max(480px,65dvh) - 61px)}
 }
+
+.view-switch{left:auto;right:14px;bottom:84px}
+.plan-overlay .plan-brand{max-height:51dvh}
+.plan-overlay .fold-legend{max-height:45dvh;overflow:auto}
+#plan-scale{display:flex;justify-content:center;margin:8px 0 0;color:#34463d}
+#plan-scale .esri-widget{background:transparent}
+.estate-controls{border-top:1px solid #d2dad3;margin-top:9px;padding-top:7px}
+.estate-controls h2{font-size:14px;margin:0 0 5px}
+#estate-zoom{display:flex;flex-wrap:wrap;gap:4px}
+#estate-zoom button{padding:4px 7px;font-size:12px}
+.directory-columns label{display:flex;align-items:flex-start;gap:5px;cursor:pointer}
+.directory-columns input{margin-top:3px;accent-color:#28664f}
+.tree-key{width:14px;height:14px;flex:none;background:#126646;clip-path:polygon(50% 0,86% 52%,70% 52%,100% 81%,60% 81%,60% 100%,40% 100%,40% 81%,0 81%,30% 52%,14% 52%)}
+#utility-legend .esri-legend{background:transparent;font-size:12px}
+#utility-legend .esri-legend__service{padding:6px 0}
+.swatch.industrial{background:#ab63bb}.swatch.free-zone{background:#ffe34f}.swatch.green{background:#53a546}.swatch.utility{background:#3cbad0}
+@media(max-width:680px){.view-switch{top:calc(max(480px,65dvh) - 66px);bottom:auto;right:8px}.plan-overlay .fold-legend,.plan-overlay .plan-brand{max-height:none}}
 </style>
 </head>
 <body>
@@ -153,17 +170,17 @@ header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;
 <header class="plan-overlay">
 <section class="side-section fold-legend" aria-label="คำอธิบายสัญลักษณ์ขอบเขต">
 <h2>คำอธิบายสัญลักษณ์</h2>
-<ul><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li></ul>
+<ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li><li><span class="tree-key" aria-hidden="true"></span>ต้นไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul><div id="utility-legend"></div>
 </section>
 <div class="plan-brand">
-<div class="overview-title"><img class="ieat-logo" alt="โลโก้การนิคมอุตสาหกรรมแห่งประเทศไทย" src="data:image/png;base64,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"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a></div>
+<div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a><div id="plan-scale" aria-label="มาตราส่วนแผนที่"></div></div>
 <section class="utility-controls"><h2>ระบบสาธารณูปโภค</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
 <button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
 <button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
 <button data-mode="water" aria-pressed="false" disabled>ท่อประปา</button>
 <button data-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button>
 <button data-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button>
-</div></section>
+</div></section><section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"></div></section>
 </div>
 <section class="plan-directory" aria-label="รายการรายละเอียดข้อมูล">
 <h2>รายการรายละเอียดข้อมูล</h2>
@@ -185,8 +202,8 @@ function showError() {
   notice.querySelector("a").hidden = false;
 }
 function startMap() {
-  require(["esri/WebMap","esri/views/MapView","esri/views/SceneView","esri/widgets/Home","esri/widgets/Fullscreen","esri/symbols/SimpleFillSymbol"], 
-    (WebMap, MapView, SceneView, Home, Fullscreen, SimpleFillSymbol) => {
+  require(["esri/WebMap","esri/views/MapView","esri/views/SceneView","esri/widgets/Home","esri/widgets/Fullscreen","esri/symbols/SimpleFillSymbol","esri/widgets/ScaleBar","esri/widgets/Legend","esri/layers/GraphicsLayer","esri/Graphic"], 
+    (WebMap, MapView, SceneView, Home, Fullscreen, SimpleFillSymbol, ScaleBar, Legend, GraphicsLayer, Graphic) => {
     const map = new WebMap({portalItem:{id:"8894da8f95ea425fba171dc68ce4cc6b",portal:{url:"https://ieat.maps.arcgis.com"}}});
     const container = document.getElementById("map");
     const viewButtons = [...document.querySelectorAll("[data-view]")];
@@ -194,12 +211,26 @@ function startMap() {
     let view;
     let widgets = [];
     let satellite;
+    let legendWidget;
+    let activeMode = "all";
+    const utilityGroups = new Map();
+    const trees = new GraphicsLayer({title:"สัญลักษณ์ต้นไม้ในแปลงสีเขียว",listMode:"hide"});
+    const legendHost = document.getElementById("utility-legend");
+    const scaleHost = document.getElementById("plan-scale");
+    function updateLegend() {
+      if (!legendWidget) return;
+      const groups = [...utilityGroups].filter(([mode]) => activeMode === "all" || mode === activeMode);
+      document.getElementById("area-legend").hidden = activeMode !== "all" && activeMode !== "area";
+      legendHost.hidden = groups.length === 0;
+      legendWidget.layerInfos = groups.map(([,layer]) => ({layer}));
+    }
     const views = {};
     const center = [100.656079,13.539835];
     const scale = 25000;
     function clearView() {
       for (const widget of widgets) widget.destroy();
       widgets = [];
+      legendWidget = null;
       if (view) view.container = null;
     }
     async function switchView(mode) {
@@ -224,7 +255,16 @@ function startMap() {
         view.ui.move("zoom","bottom-right");
         const home = new Home({view});
         const fullscreen = new Fullscreen({view});
+        const legendContainer = document.createElement("div");
+        const scaleContainer = document.createElement("div");
+        legendHost.replaceChildren(legendContainer);
+        scaleHost.replaceChildren(scaleContainer);
         widgets = [home,fullscreen];
+        legendWidget = new Legend({view,container:legendContainer});
+        widgets.push(legendWidget);
+        updateLegend();
+        if (mode === "2d") widgets.push(new ScaleBar({view,container:scaleContainer,unit:"metric",style:"ruler"}));
+        else scaleContainer.textContent = "มาตราส่วนแสดงในแผนที่ 2D";
         view.ui.add(home,"bottom-right");
         view.ui.add(fullscreen,"bottom-right");
         notice.hidden = true;
@@ -249,10 +289,18 @@ function startMap() {
         ["ผังท่อประปา","water"],
         ["แนวท่อโครงข่ายก๊าซธรรมชาติ","gas"]
       ]);
+      const layerToggles = [];
       function listLayers(group, list) {
         for (const layer of group.layers) {
           const item = document.createElement("li");
-          item.textContent = layer.title || "ชั้นข้อมูลไม่มีชื่อ";
+          const label = document.createElement("label");
+          const toggle = document.createElement("input");
+          toggle.type = "checkbox";
+          toggle.checked = layer.visible;
+          toggle.addEventListener("change", () => { layer.visible = toggle.checked; });
+          layerToggles.push({layer,toggle});
+          label.append(toggle, layer.title || "ชั้นข้อมูลไม่มีชื่อ");
+          item.append(label);
           if (layer.layers?.length) {
             const children = document.createElement("ul");
             listLayers(layer, children);
@@ -267,6 +315,7 @@ function startMap() {
         const group = overview.layers.find(layer => layer.title?.trim() === title);
         list.replaceChildren();
         if (group?.layers?.length) {
+          utilityGroups.set(mode, group);
           listLayers(group, list);
           details.querySelector("summary").textContent = group.title + " (" + group.layers.length + " ชั้น)";
         } else {
@@ -314,13 +363,13 @@ function startMap() {
         "Praksa Industrial Estate","Bang Poo North Industrial Estate","Bang Poo Industrial Estate"
       ].includes(layer.title));
       function estateFill(label) {
-        let color = [199, 190, 163, 0.90];
-        if (label.includes("พื้นที่สีเขียว")) color = [94, 153, 62, 0.94];
-        else if (label.includes("ระบบสาธารณูปโภค")) color = [119, 173, 189, 0.90];
-        else if (label.includes("เขตประกอบการเสรี")) color = [206, 170, 104, 0.89];
+        let color = [158, 73, 176, 0.82];
+        if (label.includes("พื้นที่สีเขียว")) color = [83, 165, 70, 0.94];
+        else if (label.includes("ระบบสาธารณูปโภค")) color = [60, 186, 208, 0.93];
+        else if (label.includes("เขตประกอบการเสรี")) color = [255, 227, 79, 0.95];
         return new SimpleFillSymbol({
           color,
-          outline: {color:[48, 76, 58, 0.95], width:1.25}
+          outline: {color:[63, 45, 72, 0.93], width:1}
         });
       }
       for (const layer of estates) {
@@ -337,26 +386,70 @@ function startMap() {
         renderer.defaultSymbol = estateFill("");
         layer.renderer = renderer;
       }
-      const operationalLayers = [...map.layers, ...overview.layers];
-      const initial = new Map(operationalLayers.map(layer => [layer, layer.visible]));
-      buttons[0].setAttribute("aria-pressed", "true");
+      const estateNames = {
+        "Bang Poo Industrial Estate":"บางปู",
+        "Bang Poo North Industrial Estate":"บางปู (เหนือ)",
+        "Praksa Industrial Estate":"แพรกษา"
+      };
+      const estateZoom = document.getElementById("estate-zoom");
+      let zoomRequest = 0;
+      for (const layer of estates) {
+        const button = document.createElement("button");
+        button.textContent = estateNames[layer.title];
+        button.addEventListener("click", async () => {
+          const request = ++zoomRequest;
+          try {
+            const {extent} = await layer.queryExtent(layer.createQuery());
+            if (extent && request === zoomRequest) await view.goTo({target:extent.expand(1.18)});
+          } catch {
+            if (request === zoomRequest && view?.ready) await view.goTo({target:layer.fullExtent ?? center}).catch(() => {});
+          }
+        });
+        estateZoom.append(button);
+      }
+
+      function selectMode(mode) {
+        activeMode = mode;
+        for (const [key, group] of utilityGroups) {
+          group.visible = mode === "all" || key === mode;
+          const details = document.getElementById("details-" + key);
+          details.hidden = !group.visible;
+          details.open = group.visible;
+        }
+        for (const {layer,toggle} of layerToggles) toggle.checked = layer.visible;
+        for (const item of buttons) item.setAttribute("aria-pressed", String(item.dataset.mode === mode));
+        updateLegend();
+      }
       for (const button of buttons) {
         button.disabled = false;
-        button.addEventListener("click", () => {
-          const mode = button.dataset.mode;
-          for (const layer of operationalLayers) layer.visible = initial.get(layer);
-          if (mode !== "all") {
-            overview.visible = true;
-            for (const layer of overview.layers) {
-              const group = groupModes.get(layer.title?.trim());
-              layer.visible = group ? group === mode : initial.get(layer);
-            }
-            for (const layer of map.layers) {
-              if (layer !== overview && layer !== locationLayer) layer.visible = false;
-            }
+        button.addEventListener("click", () => selectMode(button.dataset.mode));
+      }
+      overview.visible = true;
+      for (const layer of estates) layer.visible = true;
+      if (locationLayer) locationLayer.visible = true;
+      for (const {layer} of layerToggles) layer.visible = true;
+      selectMode("all");
+      map.add(trees);
+      for (const layer of estates) {
+        const renderer = layer.renderer;
+        const field = renderer?.field;
+        const values = (renderer?.uniqueValueInfos ?? [])
+          .filter(info => info.label?.includes("พื้นที่สีเขียว"))
+          .map(info => "'" + String(info.value).replace(/'/g, "''") + "'");
+        if (!field || !/^[\p{L}\p{N}_]+$/u.test(field) || !values.length) continue;
+        const query = layer.createQuery();
+        query.where = "(" + (query.where || "1=1") + ") AND " + field + " IN (" + values.join(",") + ")";
+        query.returnGeometry = true;
+        layer.queryFeatures(query).then(({features}) => {
+          for (const feature of features) {
+            const point = feature.geometry?.centroid;
+            if (!point || !feature.geometry.contains(point)) continue;
+            trees.add(new Graphic({geometry:point,symbol:{
+              type:"simple-marker",style:"path",path:"M 12 1 L 21 13 H 17 L 23 20 H 14 V 24 H 10 V 20 H 1 L 7 13 H 3 Z",
+              size:12,color:"#126646",outline:{color:"#eff9df",width:1}
+            }}));
           }
-          for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
-        });
+        }).catch(() => {});
       }
       for (const button of viewButtons) button.addEventListener("click", () => {
         if (button.getAttribute("aria-pressed") !== "true") switchView(button.dataset.view).catch(showError);
@@ -366,7 +459,7 @@ function startMap() {
       });
       map.watch("basemap", value => imagery.setAttribute("aria-pressed",String(value === satellite)));
       await switchView("2d");
-      buttons.find(button => button.dataset.mode === "area")?.click();
+
     }).catch(showError);
   },showError);
 }
