@@ -116,21 +116,14 @@ main{padding:0}
 .water-icon{width:21px;height:21px;display:block;flex:none}
 .modes button[data-mode="water"]{display:flex;align-items:center;gap:7px}
 
-/* Give the navigation, sidebar and individual controls distinct surfaces. */
-.map-pages{background:#e5ecf7;border-right:1px solid #cbd6e7;box-shadow:inset -4px 0 8px #263b5c0c}
-.map-pages a{background:#f5f8fd;border:1px solid #dce4f0;box-shadow:0 2px 4px #22365013;margin-bottom:3px}
-.map-pages a[aria-current=page]{background:#334a86;color:#fff;border-color:#334a86;box-shadow:0 3px 7px #263e7e42}
-.plan-overlay{position:relative;z-index:1;background:linear-gradient(155deg,#edf3fc,#f8fafd 72%);border-right:1px solid #cbd6e7;box-shadow:5px 0 18px #263b5c21}
-.plan-overlay .overview-title{padding:16px;background:linear-gradient(135deg,#fdfefe,#e4edfa);border:1px solid #d6e1f1;border-left:4px solid #435f9e;border-radius:11px;box-shadow:0 4px 10px #263b5c17}
-.plan-overlay .overview-title h1{color:#213760}
-.plan-overlay .utility-controls,.plan-overlay .estate-controls,.plan-overlay .emergency-links,.plan-overlay .directory-disclosure,.plan-overlay .legend-disclosure{border-color:#d5dfef;box-shadow:0 3px 0 #dce5f2,0 6px 12px #263b5c11}
-.plan-overlay .modes button,#estate-zoom button{background:linear-gradient(#fff,#eef3fb);box-shadow:0 2px 3px #263b5c18}
-.plan-overlay .modes button[aria-pressed=true]{background:#dce7fe;border-color:#829bd0;box-shadow:inset 0 1px 3px #284c8425;color:#233e78}
-.plan-overlay .directory-disclosure>summary,.plan-overlay .legend-disclosure>summary{background:#e8effa;border-radius:9px}
-.plan-overlay .directory-disclosure[open]>summary,.plan-overlay .legend-disclosure[open]>summary{border-radius:9px 9px 0 0}
-.plan-overlay .directory-columns>details>summary{background:#f4f7fc}
-@media(max-width:680px){.plan-overlay{box-shadow:0 -4px 14px #263b5c18}.map-pages{box-shadow:none}}
-
+.map-pages,.plan-overlay{background:#fff}
+.map-pages a,.map-pages a:hover,.map-pages a[aria-current=page]{background:#fff;box-shadow:none}
+.map-pages a[aria-current=page]{outline:1px solid #425a91;outline-offset:-1px}
+.plan-overlay .plan-brand{padding:14px;background:#fff;border:1px solid #dadddf;border-radius:10px;box-shadow:0 3px 0 #e5e7ea,0 6px 14px #23395414}
+.plan-overlay .utility-controls,.plan-overlay .estate-controls,.plan-overlay .emergency-links,.plan-overlay .directory-disclosure,.plan-overlay .legend-disclosure{box-shadow:none}
+.plan-overlay .modes button,.plan-overlay .modes button:hover,.plan-overlay .modes button[aria-pressed=true],#estate-zoom button,#estate-zoom button:hover,.plan-overlay .directory-columns>details>summary,.plan-overlay .directory-columns label:hover{background:#fff;box-shadow:none}
+.plan-overlay .modes button[aria-pressed=true]{border-color:#425a91;color:#263a8a}
+  
 #panel-toggle{display:grid;justify-items:center;flex:none;gap:2px;padding:5px 1px;color:#243b71;background:#fff;border-color:#b9c8e0;font-size:10px;white-space:nowrap}
 #panel-toggle>span:first-child{font-size:21px;line-height:1}
 @media(min-width:681px){
