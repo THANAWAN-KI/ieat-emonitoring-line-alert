@@ -75,10 +75,6 @@ body{background:#fff}
 #plan-scale .esri-widget{background:none}
 .notice{bottom:65px}
 @media(max-width:680px){.workspace{grid-template-columns:minmax(0,1fr)}.view-switch{bottom:96px}}
-body{background:#cce9d5}
-main{padding:clamp(10px,2.2vw,32px)}
-.workspace{border-radius:14px}
-@media(max-width:680px){main{padding:8px}.workspace{border-radius:10px}}
 </style>
 </head>
 <body>
@@ -128,6 +124,7 @@ function startMap() {
     let view;
     let widgets = [];
     let satellite;
+    const streetBasemap = "streets-navigation-vector";
     let legendWidget;
     let activeMode = "all";
     const utilityGroups = new Map();
@@ -198,7 +195,7 @@ function startMap() {
     }
     map.load().then(async () => {
       satellite = map.basemap;
-      map.basemap = "gray-vector";
+      map.basemap = streetBasemap;
       const overview = map.layers.find(layer => layer.type === "group" && layer.title?.trim() === "ภาพรวม");
       if (!overview) throw new Error("Missing overview layers");
       const groupModes = new Map([
@@ -372,7 +369,7 @@ function startMap() {
         if (button.getAttribute("aria-pressed") !== "true") switchView(button.dataset.view).catch(showError);
       });
       imagery.addEventListener("click", () => {
-        map.basemap = map.basemap === satellite ? "gray-vector" : satellite;
+        map.basemap = map.basemap === satellite ? streetBasemap : satellite;
       });
       map.watch("basemap", value => imagery.setAttribute("aria-pressed",String(value === satellite)));
       await switchView("2d");
