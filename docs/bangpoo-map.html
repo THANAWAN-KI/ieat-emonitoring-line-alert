@@ -249,6 +249,11 @@ function startMap() {
         for (const info of renderer.uniqueValueInfos) {
           info.symbol = estateFill(info.label || "");
         }
+        for (const group of renderer.uniqueValueGroups ?? []) {
+          for (const entry of group.classes) {
+            entry.symbol = estateFill(entry.label || "");
+          }
+        }
         renderer.defaultSymbol = estateFill("");
         layer.renderer = renderer;
       }
