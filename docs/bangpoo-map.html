@@ -162,6 +162,25 @@ header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;
 #utility-legend .esri-legend__service{padding:6px 0}
 .swatch.industrial{background:#ab63bb}.swatch.free-zone{background:#ffe34f}.swatch.green{background:#53a546}.swatch.utility{background:#3cbad0}
 @media(max-width:680px){.view-switch{top:calc(max(480px,65dvh) - 66px);bottom:auto;right:8px}.plan-overlay .fold-legend,.plan-overlay .plan-brand{max-height:none}}
+
+.plan-overlay{--panel-ink:#203b34;--panel-edge:#d5e2db;--panel-active:#dcefe4}
+.plan-overlay .plan-brand,.plan-overlay .plan-directory,.plan-overlay .fold-legend{
+ background:#fbfdfaf7;border:1px solid var(--panel-edge);border-radius:14px;color:var(--panel-ink);
+ box-shadow:0 6px 22px #17382a19
+}
+.plan-overlay .plan-brand{width:clamp(244px,23vw,312px);padding:14px}
+.plan-brand .overview-title h1{font-size:clamp(22px,2vw,30px);color:#133c31}
+.plan-brand .overview-title p{font-size:12px;line-height:1.6}
+.plan-brand .modes button,#estate-zoom button{min-height:31px;border:1px solid #dce7de;background:#f0f5f0;color:#284438}
+.plan-brand .modes button:hover:not(:disabled),#estate-zoom button:hover{background:#e6f0e8}
+.plan-brand .modes button[aria-pressed=true]{background:var(--panel-active);border-color:#79aa91;color:#174f3a}
+.plan-overlay .plan-directory{width:min(365px,42vw)}
+.directory-disclosure>summary{cursor:pointer;font-weight:700;padding:2px 0;color:#1b4437}
+.directory-disclosure[open]>summary{margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--panel-edge)}
+.directory-columns details{background:#f2f7f2;border-radius:7px;padding:6px 8px}
+.fold-legend .swatch{border-radius:4px}
+.view-switch{background:#fbfdfaf7;border-color:#d5e2db;border-radius:10px}
+@media(max-width:680px){.plan-overlay .plan-brand,.plan-overlay .plan-directory{width:auto}}
 </style>
 </head>
 <body>
@@ -183,11 +202,11 @@ header.plan-overlay{position:absolute;inset:0;z-index:3;display:block;padding:0;
 </div></section><section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"></div></section>
 </div>
 <section class="plan-directory" aria-label="รายการรายละเอียดข้อมูล">
-<h2>รายการรายละเอียดข้อมูล</h2>
+<details class="directory-disclosure" open><summary>รายการรายละเอียดข้อมูล</summary>
 <div class="directory-columns"><details open id="details-water"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
 <details open id="details-sewer"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
 <details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
-</section>
+</details></section>
 </header>
 <div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="3d" aria-pressed="false" disabled>มุมเอียง 3D</button><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div>
 <section class="canvas" aria-label="แผนที่บางปู"><div id="map"></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
