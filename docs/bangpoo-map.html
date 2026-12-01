@@ -113,6 +113,8 @@ main{padding:0}
 .directory-disclosure>summary,.legend-disclosure>summary{background:transparent;color:#24344b;font-size:15px}
 .directory-columns>details>summary{background:#f7f9fc}
 .directory-columns label{padding:5px 0}
+.water-icon{width:21px;height:21px;display:block;flex:none}
+.modes button[data-mode="water"]{display:flex;align-items:center;gap:7px}
 </style>
 </head>
 <body>
@@ -120,7 +122,7 @@ main{padding:0}
 <div class="workspace">
 <nav class="map-pages" aria-label="หน้าผังบางปู">
 <a href="?page=all" data-page="all"><span aria-hidden="true">▦</span>ภาพรวม</a>
-<a href="?page=water" data-page="water"><span aria-hidden="true">◇</span>ประปา</a>
+<a href="?page=water" data-page="water"><svg class="water-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(1 1)" stroke="#000" stroke-width="17" stroke-linejoin="round"><path fill="#a5c500" d="M58.733 17Q58.733 7.533 69 7.533H169Q178.2 7.533 178.2 17V493Q178.2 502.467 169 502.467H69Q58.733 502.467 58.733 493Z"/><path fill="#a5c500" d="M178.2 195.267H281.453V314.734H178.2Z"/><rect fill="#a5c500" x="24.6" y="75.8" width="187.733" height="51.2" rx="9.387"/><rect fill="#a5c500" x="24.6" y="383" width="187.733" height="51.2" rx="9.387"/><circle cx="374.467" cy="255" r="110.933" fill="#06bcfe"/><circle cx="374.467" cy="255" r="68.267" fill="#fff"/><path fill="none" stroke-linecap="round" d="M374.467 186.733V255L323.267 289.133M374.467 255L425.667 289.133"/><circle cx="374.467" cy="255" r="25.6" fill="#06bcfe"/></g></svg>ประปา</a>
 <a href="?page=sewer" data-page="sewer"><span aria-hidden="true">≋</span>น้ำเสีย</a>
 <a href="?page=gas" data-page="gas"><span aria-hidden="true">↝</span>ท่อก๊าซ</a>
 <a href="?page=emergency" data-page="emergency"><span aria-hidden="true">✚</span>ฉุกเฉิน</a>
@@ -131,7 +133,7 @@ main{padding:0}
 <section class="utility-controls"><h2>เลือกข้อมูลบนแผนที่</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
 <button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
 <button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
-<button data-mode="water" aria-pressed="false" disabled>ท่อประปา</button>
+<button data-mode="water" aria-pressed="false" disabled><svg class="water-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(1 1)" stroke="#000" stroke-width="17" stroke-linejoin="round"><path fill="#a5c500" d="M58.733 17Q58.733 7.533 69 7.533H169Q178.2 7.533 178.2 17V493Q178.2 502.467 169 502.467H69Q58.733 502.467 58.733 493Z"/><path fill="#a5c500" d="M178.2 195.267H281.453V314.734H178.2Z"/><rect fill="#a5c500" x="24.6" y="75.8" width="187.733" height="51.2" rx="9.387"/><rect fill="#a5c500" x="24.6" y="383" width="187.733" height="51.2" rx="9.387"/><circle cx="374.467" cy="255" r="110.933" fill="#06bcfe"/><circle cx="374.467" cy="255" r="68.267" fill="#fff"/><path fill="none" stroke-linecap="round" d="M374.467 186.733V255L323.267 289.133M374.467 255L425.667 289.133"/><circle cx="374.467" cy="255" r="25.6" fill="#06bcfe"/></g></svg>ท่อประปา</button>
 <button data-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button>
 <button data-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button>
 </div></section><section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"></div></section>
