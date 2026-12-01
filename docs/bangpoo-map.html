@@ -144,6 +144,24 @@ main{padding:0}
 .map-pages a[aria-current=page]{background:#e5f0eb;color:#23473d;outline-color:#b4cec2}
 #panel-toggle{display:grid;place-items:center;align-self:center;width:36px;height:36px;border:1px solid #e3e6e4;background:#f8f9f8;color:#647069;padding:0}
 #panel-toggle svg{width:21px;height:21px;display:block}
+
+.plan-overlay .modes button[aria-pressed=true]{background:#e0efe8;border-color:#9cbfaf;color:#244a3d}
+.plan-overlay{display:flex;flex-direction:column;gap:10px;padding:clamp(12px,1.4vw,22px)}
+.plan-overlay>section{margin:0}
+.plan-overlay .plan-brand{flex:none;padding:10px}
+.plan-overlay .overview-title{padding:0 2px 4px}
+.plan-overlay .overview-title p{margin-bottom:2px}
+.plan-overlay .utility-controls,.plan-overlay .estate-controls{margin-top:8px;padding:8px}
+.plan-overlay .modes button{min-height:32px;padding-block:4px}
+.plan-directory,.fold-legend{display:flex;flex-direction:column;min-height:52px}
+.plan-directory{flex:1 1 190px}
+.fold-legend{flex:1 1 155px}
+.directory-disclosure,.legend-disclosure{display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:hidden}
+.directory-disclosure>summary,.legend-disclosure>summary{flex:none;padding:7px 10px}
+.directory-columns,.legend-results{min-height:0;max-height:calc(5 * 33px);overflow:auto;scrollbar-width:thin;scrollbar-gutter:stable}
+.directory-columns label{min-height:33px;padding:5px 0}
+.legend-results li{min-height:27px}
+@media(max-width:680px){.plan-directory,.fold-legend{flex:none}}
 </style>
 </head>
 <body>
@@ -159,7 +177,7 @@ main{padding:0}
 </nav>
 <header class="plan-overlay" id="data-panel">
 <div class="plan-brand">
-<div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p><a class="source" href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b" aria-label="เปิดผังต้นฉบับ กนอ." title="เปิดผังต้นฉบับ กนอ.">ผังต้นฉบับ ↗</a></div>
+<div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p></div>
 <section class="utility-controls"><h2>เลือกข้อมูลบนแผนที่</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
 <button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
 <button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
@@ -175,8 +193,8 @@ main{padding:0}
 <details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
 </details></section>
 <section class="side-section fold-legend" aria-label="คำอธิบายสัญลักษณ์ขอบเขต">
-<details class="legend-disclosure"><summary>คำอธิบายสัญลักษณ์</summary>
-<ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li><li><span class="tree-key" aria-hidden="true"></span>ต้นไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul><div id="utility-legend"></div>
+<details class="legend-disclosure" open><summary>คำอธิบายสัญลักษณ์</summary>
+<div class="legend-results"><ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li><li><span class="tree-key" aria-hidden="true"></span>ต้นไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul><div id="utility-legend"></div></div>
 </details></section>
 <section id="emergency-links" class="emergency-links" hidden>
 <h2>เครื่องมือสนับสนุนเหตุฉุกเฉิน</h2>
