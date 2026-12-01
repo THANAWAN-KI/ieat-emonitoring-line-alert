@@ -115,8 +115,8 @@ function showError() {
   notice.querySelector("a").hidden = false;
 }
 function startMap() {
-  require(["esri/WebMap","esri/views/MapView","esri/views/SceneView","esri/widgets/Home","esri/widgets/Fullscreen","esri/symbols/SimpleFillSymbol","esri/widgets/ScaleBar","esri/widgets/Legend","esri/layers/GraphicsLayer","esri/Graphic"], 
-    (WebMap, MapView, SceneView, Home, Fullscreen, SimpleFillSymbol, ScaleBar, Legend, GraphicsLayer, Graphic) => {
+  require(["esri/WebMap","esri/views/MapView","esri/views/SceneView","esri/widgets/Home","esri/widgets/Fullscreen","esri/symbols/SimpleFillSymbol","esri/widgets/ScaleBar","esri/widgets/Legend","esri/layers/GraphicsLayer","esri/Graphic","esri/Basemap"], 
+    (WebMap, MapView, SceneView, Home, Fullscreen, SimpleFillSymbol, ScaleBar, Legend, GraphicsLayer, Graphic, Basemap) => {
     const map = new WebMap({portalItem:{id:"8894da8f95ea425fba171dc68ce4cc6b",portal:{url:"https://ieat.maps.arcgis.com"}}});
     const container = document.getElementById("map");
     const viewButtons = [...document.querySelectorAll("[data-view]")];
@@ -124,7 +124,36 @@ function startMap() {
     let view;
     let widgets = [];
     let satellite;
-    const streetBasemap = "streets-navigation-vector";
+    const streetBasemap = Basemap.fromId("streets-navigation-vector");
+    async function styleStreetBasemap() {
+      await streetBasemap.load();
+      for (const layer of [...streetBasemap.baseLayers, ...streetBasemap.referenceLayers]) {
+        if (layer.type !== "vector-tile") continue;
+        await layer.load();
+        for (const style of layer.currentStyleInfo?.style?.layers ?? []) {
+          const id = style.id;
+          const paint = style.paint ?? {};
+          let property;
+          let color;
+          if (style.type === "background") {
+            property = "background-color";
+            color = "#fbfbf9";
+          } else if (style.type === "fill" && paint["fill-color"]) {
+            property = "fill-color";
+            if (/^(Land\/Not ice|Urban area|Industry|Retail|Transportation|Port)$/.test(id)) color = "#fafaf8";
+            else if (/park|forest|vegetation|green openspace|grass|golf|cemetery|football field/i.test(id)) color = "#cce8d3";
+            else if (/^(Water area|Marine area|Bathymetry)|\/Water$/.test(id)) color = "#dfe4f5";
+            else if (id === "Building") color = "#eeefeb";
+            else if (id === "Building/shadow") color = "#dedfda";
+          } else if (style.type === "line" && paint["line-color"]) {
+            property = "line-color";
+            if (/^Road(?: tunnel)?\//.test(id)) color = id.endsWith("/1") ? "#d4d7d3" : "#ffffff";
+            else if (/^Water line/.test(id)) color = "#c8d4eb";
+          }
+          if (color) layer.setPaintProperties(id, {...paint, [property]:color});
+        }
+      }
+    }
     let legendWidget;
     let activeMode = "all";
     const utilityGroups = new Map();
@@ -195,6 +224,7 @@ function startMap() {
     }
     map.load().then(async () => {
       satellite = map.basemap;
+      await styleStreetBasemap().catch(error => console.warn("Basemap style:", error));
       map.basemap = streetBasemap;
       const overview = map.layers.find(layer => layer.type === "group" && layer.title?.trim() === "ภาพรวม");
       if (!overview) throw new Error("Missing overview layers");
