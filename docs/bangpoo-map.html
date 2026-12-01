@@ -54,27 +54,35 @@ summary{cursor:pointer}
  .canvas{grid-column:1;grid-row:1}.plan-overlay{grid-column:1;grid-row:2;overflow:visible;border-right:0;border-top:1px solid var(--edge);padding:15px}
 }
 
-:root{--edge:#c7cbcb;--ink:#222e30;--accent:#215363;--soft:#85cfdf}
-body{background:#fff}
-.workspace{grid-template-columns:minmax(300px,36%) minmax(0,1fr)}
-.plan-overlay{padding:10px clamp(14px,1.35vw,26px) 18px;scrollbar-color:#bfc5c5 transparent}
-.overview-title{background:#fff;border:2px solid #2e3431;padding:10px 12px;box-shadow:2px 3px #deded5}
-.overview-title h1{color:#26302a}.overview-title p,.overview-title .source{color:#343c34}
-.plan-overlay section{padding-top:10px;border-top:1px solid var(--edge);margin-top:14px}
-.plan-overlay h2{font-size:15px}
-.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.modes button:last-child{grid-column:1/-1}
-.plan-overlay button,.view-switch button{border:1px solid #555d5b;border-radius:0;background:#f8f6ed;color:#263034;min-height:36px}
-.plan-overlay button[aria-pressed=true],.view-switch button[aria-pressed=true]{background:var(--soft);color:#183e49;border-color:#416770}
-.directory-disclosure,.legend-disclosure{border-radius:0}
-.directory-disclosure>summary,.legend-disclosure>summary{background:#f1f4f2}
-.directory-columns>details>summary{color:#245063}
-.directory-columns input{accent-color:#307c91}
-.view-switch{flex-direction:column;right:12px;bottom:103px;border-radius:0;padding:4px;gap:4px}
+:root{--edge:#e0e4ec;--ink:#171e30;--accent:#3a49ad;--soft:#edf0ff}
+body{background:#1b2034}
+main{padding:clamp(14px,3vw,48px) clamp(16px,5.2vw,96px)}
+.workspace{
+ grid-template-columns:clamp(275px,25%,370px) minmax(0,1fr);
+ border:1px solid #e1e4eb;border-radius:20px;box-shadow:0 12px 36px #0c122d59
+}
+.plan-overlay{padding:clamp(16px,2vw,28px);scrollbar-color:#c2c9d9 transparent;background:#fff}
+.overview-title h1{font-size:clamp(24px,2.1vw,34px)}
+.overview-title p{margin:6px 0;color:#505a6d}
+.plan-overlay section{margin-top:14px}
+.utility-controls h2,.estate-controls h2{color:#354159}
+.modes{gap:0;border-bottom:1px solid var(--edge)}
+.modes button{flex:1 0 auto;border:0;border-radius:0;border-bottom:2px solid transparent;padding:7px 6px;font-size:13px;min-height:36px}
+.modes button[aria-pressed=true]{background:transparent;color:var(--accent);border-bottom-color:var(--accent)}
+#estate-zoom button{font-size:13px;background:#f8f9fc}
+#estate-zoom button:hover{background:var(--soft)}
+.directory-disclosure,.legend-disclosure{border-color:#d8dce7;border-radius:7px}
+.directory-disclosure>summary,.legend-disclosure>summary{background:#f8f9fc}
+.directory-columns>details[open]>summary{color:#283a91}
+.directory-columns label:hover{background:#f3f5fc}
 #plan-scale{position:absolute;z-index:2;left:12px;bottom:28px;padding:4px 8px;background:#fffffff0;color:#304045;pointer-events:none}
 #plan-scale .esri-widget{background:none}
 .notice{bottom:65px}
-@media(max-width:680px){.workspace{grid-template-columns:minmax(0,1fr)}.view-switch{bottom:96px}}
+@media(max-width:680px){
+ main{padding:0}
+ .workspace{grid-template-columns:minmax(0,1fr);border:0;border-radius:0}
+ .plan-overlay{padding:16px}
+}
 </style>
 </head>
 <body>
