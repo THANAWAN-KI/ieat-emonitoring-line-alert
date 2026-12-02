@@ -281,6 +281,11 @@ main{padding:0}
 #estate-zoom button{min-height:34px;padding:5px 9px;border-radius:7px;color:#3a5249;background:#fff;border:1px solid #dce5df}
 #estate-zoom button:hover:not(:disabled){background:#f0f6f2;border-color:#afc5b7}
 #estate-zoom #reset-map-view{margin-inline-start:4px;background:#eaf2ee;border-color:#c7dace;color:#2f5345}
+
+#estate-zoom{gap:3px;padding:4px;background:#f4f7f5;border:1px solid #e7ede9;border-radius:9px}
+#estate-zoom button{flex:1 0 auto;border:1px solid transparent;background:transparent;color:#32483e;font-size:13px}
+#estate-zoom button[aria-pressed=true]{background:#e0eee6;border-color:#aec7b8;color:#244b3d;font-weight:700}
+#estate-zoom #reset-map-view{flex:0 0 auto;margin-inline-start:3px;background:#fff;border-color:#d9e5dd;color:#416151}
 </style>
 </head>
 <body>
@@ -572,16 +577,30 @@ function startMap() {
       const estateZoom = document.getElementById("estate-zoom");
       let zoomRequest = 0;
       const resetView = document.getElementById("reset-map-view");
+      const estateButtons = [];
+      function markEstate(selected) {
+        for (const item of estateButtons) item.setAttribute("aria-pressed", String(item === selected));
+      }
       for (const layer of estates) {
         const button = document.createElement("button");
+        button.type = "button";
         button.textContent = estateNames[layer.title];
+        button.setAttribute("aria-pressed", "false");
+        estateButtons.push(button);
         button.addEventListener("click", async () => {
           const request = ++zoomRequest;
           try {
             const {extent} = await layer.queryExtent(layer.createQuery());
-            if (extent && request === zoomRequest) await view.goTo({target:extent.expand(1.18)});
-          } catch {
-            if (request === zoomRequest && view?.ready) await view.goTo({target:layer.fullExtent ?? center}).catch(() => {});
+            if (extent && request === zoomRequest) {
+              await view.goTo({target:extent.expand(1.18)});
+              if (request === zoomRequest) markEstate(button);
+            }
+          } catch (error) {
+            if (error.name !== "AbortError" && request === zoomRequest && view?.ready && layer.fullExtent) {
+              await view.goTo({target:layer.fullExtent}).then(() => {
+                if (request === zoomRequest) markEstate(button);
+              }).catch(() => {});
+            }
           }
         });
         estateZoom.insertBefore(button, resetView);
@@ -744,8 +763,10 @@ function startMap() {
       const initialViewpoint = view.viewpoint.clone();
       resetView.disabled = false;
       resetView.addEventListener("click", () => {
-        ++zoomRequest;
-        view.goTo(initialViewpoint.clone()).catch(() => {});
+        const request = ++zoomRequest;
+        view.goTo(initialViewpoint.clone()).then(() => {
+          if (request === zoomRequest) markEstate(null);
+        }).catch(() => {});
       });
 
     }).catch(showError);
