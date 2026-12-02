@@ -252,7 +252,11 @@ main{padding:0}
 
 #reset-map-view{margin-top:7px;color:#35554a;border-color:#dce7e0}
 #reset-map-view:hover:not(:disabled){background:#f0f6f1}
-.overview-map-layout .directory-columns{max-height:min(34dvh,340px)}
+.overview-map-layout .plan-overlay .plan-directory{flex:none;min-height:auto}
+.overview-map-layout .plan-directory .directory-disclosure[open]{display:block;max-height:none}
+.overview-map-layout .directory-disclosure .directory-columns{max-height:min(34dvh,340px);overflow:auto}
+.overview-map-layout .directory-columns>details:not(.fold-legend)>ul{max-height:135px;overflow:auto}
+
 </style>
 </head>
 <body>
