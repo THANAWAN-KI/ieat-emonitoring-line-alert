@@ -171,17 +171,23 @@ main{padding:0}
 }
 @media(max-width:680px){.map-page-links{flex-direction:row;gap:3px}}
 
-.plan-overlay .plan-directory{flex:0 1 auto;min-height:0}
-.directory-columns{max-height:min(48dvh,420px)}
+.plan-overlay .plan-directory{flex:1 1 0;min-height:44px}
+.plan-directory .directory-disclosure[open]{flex:1;min-height:0}
+.directory-disclosure .directory-columns{flex:1;max-height:none;overflow:auto}
+@media(max-width:680px){
+ .plan-overlay .plan-directory{flex:none}
+ .directory-disclosure .directory-columns{max-height:60dvh}
+}
+
 .group-symbols{margin:0 10px 10px;padding:7px 0 0;border-top:1px solid var(--edge)}
 .group-symbols h3{margin:0 0 4px;font-size:12px;color:var(--sub)}
 .group-symbols .esri-legend{font-size:12px;background:#fff}
 
-.directory-columns>details:not(.fold-legend)>ul{max-height:165px;overflow:auto;scrollbar-width:thin;padding-block:4px}
+.directory-columns>details:not(.fold-legend)>ul{padding-block:4px}
 .directory-columns>details:not(.fold-legend)>summary{background:#f1f5fa}
 .group-symbols{margin:0;padding:8px 12px 10px;background:#fafbfc}
 .group-symbols h3{color:#263951;font-size:13px}
-.group-symbols>div{max-height:135px;overflow:auto;scrollbar-width:thin}
+
 </style>
 </head>
 <body>
