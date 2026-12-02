@@ -244,6 +244,11 @@ main{padding:0}
  .overview-map-layout .directory-columns>details:not([hidden]){animation:dataset-reveal 220ms ease-out both}
  @keyframes dataset-reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 }
+
+#overview-system-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.overview-map-layout .overview-system{display:block;min-height:37px;border:1px solid #dce6e0;text-align:left;background:#fff;color:#29473a}
+.overview-map-layout .overview-system[aria-pressed=true]{background:#e6f1eb;border-color:#9ebbae;color:#254d3e;font-weight:700}
+.overview-map-layout .overview-system:last-child{border-bottom:1px solid #dce6e0}
 </style>
 </head>
 <body>
@@ -266,7 +271,7 @@ main{padding:0}
 </div>
 <section class="overview-systems" id="overview-systems" hidden aria-labelledby="overview-systems-title">
 <h2 id="overview-systems-title">ระบบบนแผนที่</h2>
-<div id="overview-system-list"></div>
+<div id="overview-system-list" role="group" aria-label="กรองระบบบนแผนที่"></div>
 </section>
 <section class="plan-directory" aria-label="รายการรายละเอียดข้อมูล">
 <details class="directory-disclosure" open><summary>ชั้นข้อมูลและคำอธิบายสัญลักษณ์</summary>
@@ -571,14 +576,14 @@ function startMap() {
           details.open = group.visible;
         }
         for (const {layer,toggle} of layerToggles) toggle.checked = layer.visible;
-        document.querySelector(".plan-directory").hidden = mode === "area";
+        document.querySelector(".plan-directory").hidden = page === "all" || mode === "area";
         document.getElementById("area-key").hidden = mode !== "all" && mode !== "area";
       }
       overview.visible = true;
       for (const layer of estates) layer.visible = true;
       if (locationLayer) locationLayer.visible = true;
       for (const {layer} of layerToggles) layer.visible = true;
-      selectMode(page === "emergency" || page === "all" ? "area" : page);
+      selectMode(page === "emergency" ? "area" : page);
       if (page === "emergency") {
         const controls = [...document.querySelectorAll("[data-emergency-mode]")];
         for (const control of controls) {
@@ -593,37 +598,30 @@ function startMap() {
         }
       }
       if (page === "all") {
-        const names = {water:"ท่อประปา",sewer:"ท่อและบ่อพักน้ำเสีย",gas:"ท่อก๊าซธรรมชาติ"};
+        const names = {
+          all:"แสดงทุกระบบ",
+          water:"ท่อประปา",
+          sewer:"ท่อและบ่อพักน้ำเสีย",
+          gas:"ท่อก๊าซธรรมชาติ"
+        };
         const list = document.getElementById("overview-system-list");
         const controls = [];
-        const directory = document.querySelector(".plan-directory");
-        const disclosure = directory.querySelector(".directory-disclosure");
-        for (const key of ["water","sewer","gas"]) {
-          if (!utilityGroups.has(key)) continue;
-          const row = document.createElement("label");
-          row.className = "overview-system";
-          const title = document.createElement("span");
-          title.textContent = names[key];
-          const toggle = document.createElement("input");
-          toggle.type = "checkbox";
-          toggle.setAttribute("role","switch");
-          toggle.setAttribute("aria-label","แสดง" + names[key] + "บนแผนที่");
-          toggle.setAttribute("aria-controls","details-" + key);
-          controls.push({key,toggle,row});
-          toggle.addEventListener("change", () => {
-            const mode = toggle.checked ? key : "area";
+        for (const key of ["all","water","sewer","gas"]) {
+          if (key !== "all" && !utilityGroups.has(key)) continue;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "overview-system";
+          button.textContent = names[key];
+          button.setAttribute("aria-pressed", String(key === "all"));
+          controls.push({key,button});
+          button.addEventListener("click", () => {
+            const mode = key === activeMode ? "all" : key;
             selectMode(mode);
-            for (const {key: controlKey,toggle: input,row: item} of controls) {
-              input.checked = controlKey === mode;
-              item.classList.toggle("is-selected", input.checked);
-            }
-            if (mode !== "area") {
-              disclosure.open = true;
-              directory.querySelector(".directory-columns").scrollTop = 0;
+            for (const item of controls) {
+              item.button.setAttribute("aria-pressed", String(item.key === mode));
             }
           });
-          row.append(title,toggle);
-          list.append(row);
+          list.append(button);
         }
       }
       for (const {layer} of layerToggles) {
