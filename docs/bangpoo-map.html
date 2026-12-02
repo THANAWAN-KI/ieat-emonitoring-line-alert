@@ -249,6 +249,10 @@ main{padding:0}
 .overview-map-layout .overview-system{display:block;min-height:37px;border:1px solid #dce6e0;text-align:left;background:#fff;color:#29473a}
 .overview-map-layout .overview-system[aria-pressed=true]{background:#e6f1eb;border-color:#9ebbae;color:#254d3e;font-weight:700}
 .overview-map-layout .overview-system:last-child{border-bottom:1px solid #dce6e0}
+
+#reset-map-view{margin-top:7px;color:#35554a;border-color:#dce7e0}
+#reset-map-view:hover:not(:disabled){background:#f0f6f1}
+.overview-map-layout .directory-columns{max-height:min(34dvh,340px)}
 </style>
 </head>
 <body>
@@ -267,7 +271,7 @@ main{padding:0}
 <header class="plan-overlay" id="data-panel">
 <div class="plan-brand">
 <div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p></div>
-<section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"></div></section>
+<section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"></div><button id="reset-map-view" type="button" disabled>↶ กลับมุมมองเริ่มต้น</button></section>
 </div>
 <section class="overview-systems" id="overview-systems" hidden aria-labelledby="overview-systems-title">
 <h2 id="overview-systems-title">ระบบบนแผนที่</h2>
@@ -320,7 +324,6 @@ if (page === "all") workspace.classList.add("overview-map-layout");
 if (page === "all") {
   dataPanel.classList.add("overview-home");
   document.getElementById("overview-systems").hidden = false;
-  document.querySelector(".plan-directory").hidden = true;
 }
 currentPage.setAttribute("aria-current", "page");
 const titles = {
@@ -543,6 +546,7 @@ function startMap() {
       };
       const estateZoom = document.getElementById("estate-zoom");
       let zoomRequest = 0;
+      const resetView = document.getElementById("reset-map-view");
       for (const layer of estates) {
         const button = document.createElement("button");
         button.textContent = estateNames[layer.title];
@@ -576,7 +580,7 @@ function startMap() {
           details.open = group.visible;
         }
         for (const {layer,toggle} of layerToggles) toggle.checked = layer.visible;
-        document.querySelector(".plan-directory").hidden = page === "all" || mode === "area";
+        document.querySelector(".plan-directory").hidden = mode === "area";
         document.getElementById("area-key").hidden = mode !== "all" && mode !== "area";
       }
       overview.visible = true;
@@ -673,6 +677,12 @@ function startMap() {
         }));
       }
       await switchView("2d");
+      const initialViewpoint = view.viewpoint.clone();
+      resetView.disabled = false;
+      resetView.addEventListener("click", () => {
+        ++zoomRequest;
+        view.goTo(initialViewpoint.clone()).catch(() => {});
+      });
 
     }).catch(showError);
   },showError);
