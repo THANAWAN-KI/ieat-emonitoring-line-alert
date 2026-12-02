@@ -41,7 +41,7 @@ summary{cursor:pointer}
 .fold-legend li{display:flex;align-items:center;gap:7px;padding:3px 0;font-size:12px}
 .swatch,.tree-key{width:13px;height:13px;flex:none;border-radius:3px}
 .swatch.industrial{background:#8e80aa}.swatch.free-zone{background:#ffe34f}.swatch.green{background:#53a546}.swatch.utility{background:#3cbad0}
-.swatch.office{background:#2c2240;border-radius:50%}.tree-key{background:#126646;clip-path:polygon(50% 0,100% 77%,61% 77%,61% 100%,39% 100%,39% 77%,0 77%)}
+.swatch.office{background:#2c2240;border-radius:50%}.tree-key{background:#126646;width:26px;height:24px;clip-path:path("M 3 19 C 0 19 0 14 4 13 C 3 9 7 6 10 8 C 10 3 17 3 18 8 C 22 7 25 11 23 14 C 27 16 24 20 21 20 H 4 Z");transform:scale(.55);margin-inline:-6px}
 #utility-legend .esri-legend{font-size:12px}
 .canvas{grid-column:2;grid-row:1;position:relative;min-width:0;min-height:0;background:#edf1ee}
 #map{position:absolute;inset:0}.esri-widget,.esri-widget button{font-family:var(--page-font)}
@@ -233,7 +233,7 @@ main{padding:0}
 <details class="directory-disclosure" open><summary>ชั้นข้อมูลและคำอธิบายสัญลักษณ์</summary>
 <div class="directory-columns"><details open id="details-water"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul><div class="group-symbols"><h3>คำอธิบายสัญลักษณ์</h3><div id="symbols-water"></div></div></details>
 <details open id="details-sewer"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul><div class="group-symbols"><h3>คำอธิบายสัญลักษณ์</h3><div id="symbols-sewer"></div></div></details>
-<details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul><div class="group-symbols"><h3>คำอธิบายสัญลักษณ์</h3><div id="symbols-gas"></div></div></details><details id="area-key" class="fold-legend" open><summary>ขอบเขตนิคมฯ · คำอธิบายสัญลักษณ์</summary><ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li><li><span class="tree-key" aria-hidden="true"></span>ต้นไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul></details></div>
+<details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul><div class="group-symbols"><h3>คำอธิบายสัญลักษณ์</h3><div id="symbols-gas"></div></div></details><details id="area-key" class="fold-legend" open><summary>ขอบเขตนิคมฯ · คำอธิบายสัญลักษณ์</summary><ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li><li><span class="tree-key" aria-hidden="true"></span>พุ่มไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul></details></div>
 </details></section>
 
 <section id="emergency-links" class="emergency-links" hidden>
@@ -331,7 +331,7 @@ function startMap() {
     }
     let activeMode = "all";
     const utilityGroups = new Map();
-    const trees = new GraphicsLayer({title:"สัญลักษณ์ต้นไม้ในแปลงสีเขียว",listMode:"hide"});
+    const trees = new GraphicsLayer({title:"สัญลักษณ์พุ่มไม้ในแปลงสีเขียว",listMode:"hide"});
     const scaleHost = document.getElementById("plan-scale");
     const views = {};
     const center = [100.656079,13.539835];
@@ -590,7 +590,7 @@ function startMap() {
             const point = feature.geometry?.centroid;
             if (!point || !feature.geometry.contains(point)) continue;
             trees.add(new Graphic({geometry:point,symbol:{
-              type:"simple-marker",style:"path",path:"M 12 1 L 21 13 H 17 L 23 20 H 14 V 24 H 10 V 20 H 1 L 7 13 H 3 Z",
+              type:"simple-marker",style:"path",path:"M 3 19 C 0 19 0 14 4 13 C 3 9 7 6 10 8 C 10 3 17 3 18 8 C 22 7 25 11 23 14 C 27 16 24 20 21 20 H 4 Z",
               size:12,color:"#126646",outline:{color:"#eff9df",width:1}
             }}));
           }
