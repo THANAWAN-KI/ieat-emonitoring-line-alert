@@ -271,6 +271,25 @@ main{padding:0}
 #estate-zoom button{flex:1 0 auto;border:1px solid transparent;background:transparent;color:#32483e;font-size:13px}
 #estate-zoom button[aria-pressed=true]{background:#e0eee6;border-color:#aec7b8;color:#244b3d;font-weight:700}
 #estate-zoom #reset-map-view{flex:0 0 auto;margin-inline-start:3px;background:#fff;border-color:#d9e5dd;color:#416151}
+
+#overview-system-list{grid-template-columns:minmax(0,1fr);gap:6px}
+.overview-map-layout #overview-system-list .overview-system{position:relative;display:grid;gap:1px;padding:8px 30px 8px 12px;border:1px solid #e1e9e5;border-radius:9px;background:#fff}
+.overview-system strong{font-size:14px;color:#254238}
+.overview-system small{color:#536961;font-size:11px}
+.overview-map-layout #overview-system-list .overview-system::after{content:"›";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#557668;font-size:20px}
+.overview-map-layout #overview-system-list .overview-system:hover{background:#f1f7f4}
+#overview-system-list .system-water{border-left:3px solid #71a6bd}
+#overview-system-list .system-sewer{border-left:3px solid #b9a380}
+#overview-system-list .system-gas{border-left:3px solid #8e9bbb}
+#return-overview{margin:0 0 8px;padding:4px 7px;color:#315b4a;background:#f0f6f3;border-color:#dbe9e1}
+.directory-columns .map-layer-card{margin:4px 0;padding:3px 6px;border:1px solid #e7edeb;border-radius:7px}
+.layer-card-heading{display:flex;align-items:center;gap:6px}
+.layer-card-heading label{flex:1;min-width:0}
+.layer-locate{flex:none;padding:2px 7px;color:#355e4d}
+@media(prefers-reduced-motion:no-preference){
+ .system-detail .overview-title,.system-detail .plan-directory{animation:system-card-in .26s ease-out both}
+ @keyframes system-card-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
 </style>
 </head>
 <body>
@@ -281,7 +300,7 @@ main{padding:0}
 </nav>
 <header class="plan-overlay overview-home" id="data-panel">
 <div class="plan-brand">
-<div class="overview-title"><h1>ผังแบบภาพรวม</h1></div>
+<div class="overview-title"><button id="return-overview" type="button" hidden>← กลับภาพรวม</button><h1 id="overview-title">ผังแบบภาพรวม</h1></div>
 <section class="estate-controls" aria-label="ซูมไปยังนิคมฯ"><div id="estate-zoom"><button id="reset-map-view" type="button" disabled aria-label="กลับมุมมองเริ่มต้น" title="กลับมุมมองเริ่มต้น">↶ เริ่มต้น</button></div></section>
 </div>
 <section class="overview-systems" id="overview-systems" aria-labelledby="overview-systems-title">
@@ -437,7 +456,33 @@ function startMap() {
           const preview = document.createElement("div");
           preview.className = "layer-symbols";
           layerToggles.push({layer,toggle,preview});
-          item.append(label,preview);
+          item.className = "map-layer-card";
+          const heading = document.createElement("div");
+          heading.className = "layer-card-heading";
+          heading.append(label);
+          if (typeof layer.queryExtent === "function") {
+            const locate = document.createElement("button");
+            locate.type = "button";
+            locate.className = "layer-locate";
+            locate.textContent = "›";
+            locate.setAttribute("aria-label","ซูมไปยัง " + layer.title);
+            locate.title = "ซูมไปยังชั้นข้อมูล";
+            locate.addEventListener("click", async () => {
+              const request = ++zoomRequest;
+              try {
+                const {extent} = await layer.queryExtent(layer.createQuery());
+                if (!extent || request !== zoomRequest || !view?.ready) return;
+                layer.visible = true;
+                toggle.checked = true;
+                const target = extent.width || extent.height ? extent.expand(1.2) : {target:extent.center,scale:4500};
+                await view.goTo(target);
+              } catch (error) {
+                if (error.name !== "AbortError") console.warn("Layer extent:", layer.title, error);
+              }
+            });
+            heading.append(locate);
+          }
+          item.append(heading,preview);
           if (layer.layers?.length) {
             const children = document.createElement("ul");
             listLayers(layer, children);
@@ -568,7 +613,6 @@ function startMap() {
       for (const layer of estates) layer.visible = true;
       if (locationLayer) locationLayer.visible = true;
       for (const {layer} of layerToggles) layer.visible = true;
-      selectMode("all");
       const names = {
         all:"แสดงทุกระบบ",
         water:"ท่อประปา",
@@ -576,22 +620,43 @@ function startMap() {
         gas:"ท่อก๊าซธรรมชาติ"
       };
       const list = document.getElementById("overview-system-list");
-      const controls = [];
-      for (const key of ["all","water","sewer","gas"]) {
-        if (key !== "all" && !utilityGroups.has(key)) continue;
+      const systems = document.getElementById("overview-systems");
+      const returnOverview = document.getElementById("return-overview");
+      const title = document.getElementById("overview-title");
+      const directory = dataPanel.querySelector(".directory-columns");
+      function openSystem(mode) {
+        ++zoomRequest;
+        selectMode(mode);
+        const detail = mode !== "all";
+        systems.hidden = detail;
+        returnOverview.hidden = !detail;
+        title.textContent = detail ? names[mode] : "ผังแบบภาพรวม";
+        dataPanel.classList.toggle("system-detail", detail);
+        directory.scrollTop = 0;
+      }
+      openSystem("all");
+      const overviewButtons = new Map();
+      returnOverview.addEventListener("click", () => {
+        const previous = activeMode;
+        openSystem("all");
+        overviewButtons.get(previous)?.focus();
+      });
+      for (const key of ["water","sewer","gas"]) {
+        const group = utilityGroups.get(key);
+        if (!group) continue;
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "overview-system";
-        button.textContent = names[key];
-        button.setAttribute("aria-pressed", String(key === "all"));
-        controls.push({key,button});
+        button.className = "overview-system system-" + key;
+        const name = document.createElement("strong");
+        name.textContent = names[key];
+        const count = document.createElement("small");
+        count.textContent = group.layers.length + " ชั้นข้อมูล";
+        button.append(name,count);
         button.addEventListener("click", () => {
-          const mode = key === activeMode ? "all" : key;
-          selectMode(mode);
-          for (const item of controls) {
-            item.button.setAttribute("aria-pressed", String(item.key === mode));
-          }
+          openSystem(key);
+          returnOverview.focus();
         });
+        overviewButtons.set(key,button);
         list.append(button);
       }
       for (const {layer} of layerToggles) {
