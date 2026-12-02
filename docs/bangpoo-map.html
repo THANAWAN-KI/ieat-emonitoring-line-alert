@@ -290,6 +290,13 @@ main{padding:0}
  .system-detail .overview-title,.system-detail .plan-directory{animation:system-card-in .26s ease-out both}
  @keyframes system-card-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 }
+
+#clear-layer-focus{align-self:flex-start;margin:6px;color:#315b4a;background:#f0f6f3;border-color:#dbe9e1}
+.layer-card-heading label{flex:none;min-width:auto;padding-inline:4px}
+.layer-card-target{flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:5px 6px}
+.layer-card-target:not(:disabled)::after{content:" ›";color:#557668}
+.directory-columns .layer-focused{border-color:#a9c7b7;background:#edf6f0}
+.map-layer-card .layer-symbols:not(:empty){cursor:pointer}
 </style>
 </head>
 <body>
@@ -308,7 +315,7 @@ main{padding:0}
 <div id="overview-system-list" role="group" aria-label="กรองระบบบนแผนที่"></div>
 </section>
 <section class="plan-directory" aria-label="รายการรายละเอียดข้อมูล">
-<div class="directory-disclosure">
+<div class="directory-disclosure"><button id="clear-layer-focus" type="button" hidden>← แสดงทุกชั้นในมุมมองนี้</button>
 <div class="directory-columns"><details open id="details-water"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
 <details open id="details-sewer"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
 <details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details><details id="area-key" class="fold-legend" open><summary>ขอบเขตนิคมฯ · คำอธิบายสัญลักษณ์</summary><ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ที่ตั้งนิคมอุตสาหกรรม</li><li><span class="tree-key" aria-hidden="true"></span>พุ่มไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul></details></div>
@@ -443,49 +450,47 @@ function startMap() {
         ["แนวท่อโครงข่ายก๊าซธรรมชาติ","gas"]
       ]);
       const layerToggles = [];
-      function listLayers(group, list) {
+      function listLayers(group, list, mode, parents = []) {
         for (const layer of group.layers) {
           const item = document.createElement("li");
           const label = document.createElement("label");
           const toggle = document.createElement("input");
           toggle.type = "checkbox";
           toggle.checked = layer.visible;
-          toggle.addEventListener("change", () => { layer.visible = toggle.checked; });
 
-          label.append(toggle, layer.title || "ชั้นข้อมูลไม่มีชื่อ");
+
+          label.append(toggle);
+          label.setAttribute("aria-label","เปิด–ปิด " + (layer.title || "ชั้นข้อมูล"));
           const preview = document.createElement("div");
           preview.className = "layer-symbols";
-          layerToggles.push({layer,toggle,preview});
           item.className = "map-layer-card";
           const heading = document.createElement("div");
           heading.className = "layer-card-heading";
-          heading.append(label);
+          const locate = document.createElement("button");
+          locate.type = "button";
+          locate.className = "layer-card-target";
+          locate.textContent = layer.title || "ชั้นข้อมูลไม่มีชื่อ";
+          locate.setAttribute("aria-pressed","false");
+          const entry = {layer,toggle,preview,mode,parents,item,locate};
+          layerToggles.push(entry);
           if (typeof layer.queryExtent === "function") {
-            const locate = document.createElement("button");
-            locate.type = "button";
-            locate.className = "layer-locate";
-            locate.textContent = "›";
-            locate.setAttribute("aria-label","ซูมไปยัง " + layer.title);
-            locate.title = "ซูมไปยังชั้นข้อมูล";
-            locate.addEventListener("click", async () => {
-              const request = ++zoomRequest;
-              try {
-                const {extent} = await layer.queryExtent(layer.createQuery());
-                if (!extent || request !== zoomRequest || !view?.ready) return;
-                layer.visible = true;
-                toggle.checked = true;
-                const target = extent.width || extent.height ? extent.expand(1.2) : {target:extent.center,scale:4500};
-                await view.goTo(target);
-              } catch (error) {
-                if (error.name !== "AbortError") console.warn("Layer extent:", layer.title, error);
-              }
-            });
-            heading.append(locate);
+            locate.title = "แสดงเฉพาะชั้นนี้และซูมแผนที่";
+            locate.addEventListener("click", () => focusLayer(entry));
+            preview.addEventListener("click", () => focusLayer(entry));
+          } else {
+            locate.disabled = true;
           }
+          toggle.addEventListener("change", () => {
+            const checked = toggle.checked;
+            if (focusedLayer) clearLayerFocus();
+            layer.visible = checked;
+            toggle.checked = checked;
+          });
+          heading.append(label,locate);
           item.append(heading,preview);
           if (layer.layers?.length) {
             const children = document.createElement("ul");
-            listLayers(layer, children);
+            listLayers(layer, children, mode, [...parents,layer]);
             item.append(children);
           }
           list.append(item);
@@ -498,7 +503,7 @@ function startMap() {
         list.replaceChildren();
         if (group?.layers?.length) {
           utilityGroups.set(mode, group);
-          listLayers(group, list);
+          listLayers(group, list, mode);
           details.querySelector("summary").textContent = group.title + " (" + group.layers.length + " ชั้น)";
         } else {
           const item = document.createElement("li");
@@ -624,7 +629,52 @@ function startMap() {
       const returnOverview = document.getElementById("return-overview");
       const title = document.getElementById("overview-title");
       const directory = dataPanel.querySelector(".directory-columns");
+      const clearFocusButton = document.getElementById("clear-layer-focus");
+      let focusedLayer;
+      let visibilityBeforeFocus;
+      function clearLayerFocus() {
+        if (!focusedLayer) return;
+        ++zoomRequest;
+        if (originalPointScales.has(focusedLayer.layer)) applyPointScale(focusedLayer.layer, originalPointScales.get(focusedLayer.layer));
+        focusedLayer.item.classList.remove("layer-focused");
+        focusedLayer.locate.setAttribute("aria-pressed","false");
+        for (const [layer,visible] of visibilityBeforeFocus) layer.visible = visible;
+        for (const {layer,toggle} of layerToggles) toggle.checked = layer.visible;
+        focusedLayer = null;
+        visibilityBeforeFocus = null;
+        clearFocusButton.hidden = true;
+      }
+      clearFocusButton.addEventListener("click", () => {
+        const previous = focusedLayer?.locate;
+        clearLayerFocus();
+        previous?.focus();
+      });
+      async function focusLayer(entry) {
+        if (!view?.ready) return;
+        clearLayerFocus();
+        const request = ++zoomRequest;
+        visibilityBeforeFocus = new Map([...utilityGroups.values(), ...layerToggles.map(item => item.layer)].map(layer => [layer,layer.visible]));
+        focusedLayer = entry;
+        for (const [key,group] of utilityGroups) group.visible = key === entry.mode;
+        for (const {layer,toggle} of layerToggles) {
+          layer.visible = layer === entry.layer || entry.parents.includes(layer);
+          toggle.checked = layer.visible;
+        }
+        if (originalPointScales.has(entry.layer)) entry.layer.minScale = 0;
+        entry.item.classList.add("layer-focused");
+        entry.locate.setAttribute("aria-pressed","true");
+        clearFocusButton.hidden = false;
+        try {
+          const {extent} = await entry.layer.queryExtent(entry.layer.createQuery());
+          if (!extent || request !== zoomRequest) return;
+          const target = extent.width || extent.height ? extent.expand(1.2) : {target:extent.center,scale:4500};
+          await view.goTo(target);
+        } catch (error) {
+          if (error.name !== "AbortError") console.warn("Layer extent:", entry.layer.title, error);
+        }
+      }
       function openSystem(mode) {
+        clearLayerFocus();
         ++zoomRequest;
         selectMode(mode);
         const detail = mode !== "all";
@@ -668,7 +718,8 @@ function startMap() {
           layer.opacity *= 0.85;
           const originalScale = layer.minScale || 0;
           originalPointScales.set(layer, originalScale);
-          applyPointScale(layer, originalScale);
+          if (focusedLayer?.layer === layer) layer.minScale = 0;
+          else applyPointScale(layer, originalScale);
         }).catch(error => console.warn("Utility layer:", layer.title, error));
       }
       map.add(trees);
