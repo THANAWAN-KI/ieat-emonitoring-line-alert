@@ -276,6 +276,11 @@ main{padding:0}
 #estate-zoom{flex-wrap:nowrap;align-items:center;overflow-x:auto;padding:3px;scrollbar-width:thin}
 #estate-zoom button{flex:none;white-space:nowrap;padding-inline:6px}
 #estate-zoom #reset-map-view{margin-top:0}
+
+#estate-zoom{gap:5px;align-items:stretch}
+#estate-zoom button{min-height:34px;padding:5px 9px;border-radius:7px;color:#3a5249;background:#fff;border:1px solid #dce5df}
+#estate-zoom button:hover:not(:disabled){background:#f0f6f2;border-color:#afc5b7}
+#estate-zoom #reset-map-view{margin-inline-start:4px;background:#eaf2ee;border-color:#c7dace;color:#2f5345}
 </style>
 </head>
 <body>
@@ -294,7 +299,7 @@ main{padding:0}
 <header class="plan-overlay" id="data-panel">
 <div class="plan-brand">
 <div class="overview-title"><h1>ผังแบบภาพรวม</h1></div>
-<section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"><button id="reset-map-view" type="button" disabled>↶ กลับมุมมองเริ่มต้น</button></div></section>
+<section class="estate-controls" aria-label="ซูมไปยังนิคมฯ"><div id="estate-zoom"><button id="reset-map-view" type="button" disabled aria-label="กลับมุมมองเริ่มต้น" title="กลับมุมมองเริ่มต้น">↶ เริ่มต้น</button></div></section>
 </div>
 <section class="overview-systems" id="overview-systems" hidden aria-labelledby="overview-systems-title">
 <h2 id="overview-systems-title">ระบบบนแผนที่</h2>
