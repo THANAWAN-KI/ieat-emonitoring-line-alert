@@ -205,6 +205,20 @@ main{padding:0}
 .overview-system input::before{content:"";position:absolute;width:14px;height:14px;top:3px;left:3px;border-radius:50%;background:#fff}
 .overview-system input:checked::before{left:17px}
 .overview-system input:focus-visible{outline:2px solid #334a86;outline-offset:3px}
+
+.plan-overlay.emergency-home{gap:12px}
+.emergency-home .plan-brand{padding:14px 15px;border-color:#dce7e3}
+.emergency-home .overview-title h1{font-size:clamp(22px,1.9vw,30px);line-height:1.25;color:#203f37}
+.emergency-home .estate-controls{padding:9px 0 0;border:0;border-top:1px solid #e4ebe7;border-radius:0}
+.emergency-home #estate-zoom button{color:#234a3c;border-color:#d6e2db}
+.emergency-home #emergency-map-controls,.emergency-home #emergency-links{padding:11px 12px;border:1px solid #dce7e3;border-radius:9px;background:#fff;flex:none}
+.emergency-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.emergency-modes button{text-align:left;padding:5px 7px;background:#f7faf8;border-color:#dce7e3}
+.emergency-modes button[aria-pressed=true]{background:#dfefe7;color:#244b3d;border-color:#9cbdad}
+.emergency-home .emergency-links a{position:relative;padding:6px 22px 6px 8px;margin-bottom:5px;color:#275245}
+.emergency-home .emergency-links a:last-child{margin-bottom:0}
+.emergency-home .emergency-links a::after{content:"↗";position:absolute;right:8px;top:8px}
+.emergency-home .emergency-links a:hover{background:#f1f7f3}
 </style>
 </head>
 <body>
@@ -236,8 +250,17 @@ main{padding:0}
 <details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul><div class="group-symbols"><h3>คำอธิบายสัญลักษณ์</h3><div id="symbols-gas"></div></div></details><details id="area-key" class="fold-legend" open><summary>ขอบเขตนิคมฯ · คำอธิบายสัญลักษณ์</summary><ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li><li><span class="tree-key" aria-hidden="true"></span>พุ่มไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul></details></div>
 </details></section>
 
+<section id="emergency-map-controls" hidden aria-labelledby="emergency-map-title">
+<h2 id="emergency-map-title">ข้อมูลบนแผนที่</h2>
+<div class="emergency-modes" role="group" aria-label="เลือกชุดข้อมูลแผนที่">
+<button type="button" data-emergency-mode="area" aria-pressed="true" disabled>ขอบเขตนิคมฯ</button>
+<button type="button" data-emergency-mode="water" aria-pressed="false" disabled>ท่อประปา</button>
+<button type="button" data-emergency-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button>
+<button type="button" data-emergency-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button>
+</div>
+</section>
 <section id="emergency-links" class="emergency-links" hidden>
-<h2>เครื่องมือสนับสนุนเหตุฉุกเฉิน</h2>
+<h2>เปิดระบบสนับสนุน</h2>
 <a href="./dss.html"><strong>ระบบ DSS</strong><span>ข้อมูลสารเคมี บุคลากร และผังโรงงาน</span></a>
 <a href="./hub.html"><strong>ศูนย์ข้อมูล GIS</strong><span>แผนที่ความเสี่ยงและข้อมูลสนับสนุนของ EMCC</span></a>
 </section>
@@ -281,7 +304,10 @@ if (page !== "all") {
 }
 if (page === "emergency") {
   document.querySelector(".plan-directory").hidden = true;
+  dataPanel.classList.add("emergency-home");
   document.getElementById("emergency-links").hidden = false;
+  document.getElementById("emergency-map-controls").hidden = false;
+  dataPanel.querySelector(".plan-directory").before(document.getElementById("emergency-map-controls"), document.getElementById("emergency-links"));
 }
 const notice = document.getElementById("notice");
 function showError() {
@@ -544,6 +570,19 @@ function startMap() {
       if (locationLayer) locationLayer.visible = true;
       for (const {layer} of layerToggles) layer.visible = true;
       selectMode(page === "emergency" ? "area" : page);
+      if (page === "emergency") {
+        const controls = [...document.querySelectorAll("[data-emergency-mode]")];
+        for (const control of controls) {
+          const mode = control.dataset.emergencyMode;
+          control.disabled = mode !== "area" && !utilityGroups.has(mode);
+          control.addEventListener("click", () => {
+            selectMode(mode);
+            for (const item of controls) {
+              item.setAttribute("aria-pressed", String(item === control));
+            }
+          });
+        }
+      }
       if (page === "all") {
         const names = {water:"ท่อประปา",sewer:"ท่อและบ่อพักน้ำเสีย",gas:"ท่อก๊าซธรรมชาติ"};
         const list = document.getElementById("overview-system-list");
