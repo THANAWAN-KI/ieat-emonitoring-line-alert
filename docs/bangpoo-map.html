@@ -172,7 +172,7 @@ main{padding:0}
 @media(max-width:680px){.map-page-links{flex-direction:row;gap:3px}}
 
 .plan-overlay .plan-directory{flex:1 1 0;min-height:44px}
-.plan-directory .directory-disclosure[open]{flex:1;min-height:0}
+.plan-directory .directory-disclosure{flex:1;min-height:0}
 .directory-disclosure .directory-columns{flex:1;max-height:none;overflow:auto}
 @media(max-width:680px){
  .plan-overlay .plan-directory{flex:none}
@@ -253,7 +253,7 @@ main{padding:0}
 #reset-map-view{margin-top:7px;color:#35554a;border-color:#dce7e0}
 #reset-map-view:hover:not(:disabled){background:#f0f6f1}
 .overview-map-layout .plan-overlay .plan-directory{flex:none;min-height:auto}
-.overview-map-layout .plan-directory .directory-disclosure[open]{display:block;max-height:none}
+.overview-map-layout .plan-directory .directory-disclosure{display:block;max-height:none}
 .overview-map-layout .directory-disclosure .directory-columns{max-height:min(34dvh,340px);overflow:auto}
 .overview-map-layout .directory-columns>details:not(.fold-legend)>ul{max-height:135px;overflow:auto}
 
@@ -263,7 +263,7 @@ main{padding:0}
 @media(min-width:681px){
  .overview-map-layout .plan-overlay{align-self:stretch;min-height:0;max-height:none}
  .overview-map-layout .plan-overlay .plan-directory{flex:1 1 auto;min-height:44px}
- .overview-map-layout .plan-directory .directory-disclosure[open]{display:flex;flex:1;min-height:0;max-height:100%}
+ .overview-map-layout .plan-directory .directory-disclosure{display:flex;flex:1;min-height:0;max-height:100%}
  .overview-map-layout .directory-disclosure .directory-columns{flex:1;min-height:0;max-height:none}
 }
 
@@ -297,11 +297,11 @@ main{padding:0}
 <div id="overview-system-list" role="group" aria-label="กรองระบบบนแผนที่"></div>
 </section>
 <section class="plan-directory" aria-label="รายการรายละเอียดข้อมูล">
-<details class="directory-disclosure" open><summary>ชั้นข้อมูลและคำอธิบายสัญลักษณ์</summary>
+<div class="directory-disclosure">
 <div class="directory-columns"><details open id="details-water"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
 <details open id="details-sewer"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
 <details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details><details id="area-key" class="fold-legend" open><summary>ขอบเขตนิคมฯ · คำอธิบายสัญลักษณ์</summary><ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ที่ตั้งนิคมอุตสาหกรรม</li><li><span class="tree-key" aria-hidden="true"></span>พุ่มไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul></details></div>
-</details></section>
+</div></section>
 
 <section id="emergency-map-controls" hidden aria-labelledby="emergency-map-title">
 <h2 id="emergency-map-title">ข้อมูลบนแผนที่</h2>
@@ -697,11 +697,20 @@ function startMap() {
         layer.load().then(async () => {
           const renderer = layer.renderer;
           if (!renderer || !preview.isConnected) return;
-          const entries = renderer.symbol ? [{symbol:renderer.symbol}] :
+          let entries = renderer.symbol ? [{symbol:renderer.symbol}] :
             [...(renderer.uniqueValueInfos ?? renderer.classBreakInfos ?? [])];
-          if (!renderer.symbol && renderer.defaultSymbol) {
-            entries.push({symbol:renderer.defaultSymbol,label:renderer.defaultLabel || "อื่น ๆ"});
+          if (renderer.type === "unique-value") {
+            const field = renderer.field?.toLowerCase();
+            const filter = layer.definitionExpression?.trim().match(/^([\p{L}\p{N}_]+)\s*(?:=\s*(N?'(?:[^']|'')*'|[-\d.]+)|IN\s*\((.+)\))$/iu);
+            if (field && filter?.[1].toLowerCase() === field) {
+              const selected = (filter[2] ?? filter[3]).match(/N?'(?:[^']|'')*'|[-\d.]+/gi) ?? [];
+              const values = new Set(selected.map(value => value.replace(/^N?'|'$/gi,"").replace(/''/g,"'")));
+              entries = entries.filter(entry => values.has(String(entry.value)));
+            } else if (layer.definitionExpression) {
+              entries = entries.filter(entry => entry.label?.trim().toLowerCase() === layer.title?.trim().toLowerCase());
+            }
           }
+          if (!entries.length && renderer.defaultSymbol) entries = [{symbol:renderer.defaultSymbol}];
           for (const entry of entries) {
             if (!entry.symbol) continue;
             try {
