@@ -235,6 +235,15 @@ main{padding:0}
   @keyframes overview-panel-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
  }
 }
+
+.overview-map-layout .overview-system{padding-inline:8px;border-radius:7px;cursor:pointer}
+.overview-map-layout .overview-system:hover{background:#f3f7f5}
+.overview-map-layout .overview-system.is-selected{background:#e6f1eb;color:#254d3e;font-weight:700}
+.overview-map-layout .directory-columns{max-height:42dvh}
+@media(prefers-reduced-motion:no-preference){
+ .overview-map-layout .directory-columns>details:not([hidden]){animation:dataset-reveal 220ms ease-out both}
+ @keyframes dataset-reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+}
 </style>
 </head>
 <body>
@@ -562,14 +571,14 @@ function startMap() {
           details.open = group.visible;
         }
         for (const {layer,toggle} of layerToggles) toggle.checked = layer.visible;
-        document.querySelector(".plan-directory").hidden = page === "all" || mode === "area";
+        document.querySelector(".plan-directory").hidden = mode === "area";
         document.getElementById("area-key").hidden = mode !== "all" && mode !== "area";
       }
       overview.visible = true;
       for (const layer of estates) layer.visible = true;
       if (locationLayer) locationLayer.visible = true;
       for (const {layer} of layerToggles) layer.visible = true;
-      selectMode(page === "emergency" ? "area" : page);
+      selectMode(page === "emergency" || page === "all" ? "area" : page);
       if (page === "emergency") {
         const controls = [...document.querySelectorAll("[data-emergency-mode]")];
         for (const control of controls) {
@@ -584,24 +593,36 @@ function startMap() {
         }
       }
       if (page === "all") {
-        for (const group of utilityGroups.values()) group.visible = false;
         const names = {water:"ท่อประปา",sewer:"ท่อและบ่อพักน้ำเสีย",gas:"ท่อก๊าซธรรมชาติ"};
         const list = document.getElementById("overview-system-list");
+        const controls = [];
+        const directory = document.querySelector(".plan-directory");
+        const disclosure = directory.querySelector(".directory-disclosure");
         for (const key of ["water","sewer","gas"]) {
-          const group = utilityGroups.get(key);
-          if (!group) continue;
-          const row = document.createElement("div");
+          if (!utilityGroups.has(key)) continue;
+          const row = document.createElement("label");
           row.className = "overview-system";
-          const link = document.createElement("a");
-          link.href = "?page=" + key;
-          link.textContent = names[key];
+          const title = document.createElement("span");
+          title.textContent = names[key];
           const toggle = document.createElement("input");
           toggle.type = "checkbox";
           toggle.setAttribute("role","switch");
           toggle.setAttribute("aria-label","แสดง" + names[key] + "บนแผนที่");
-          toggle.checked = group.visible;
-          toggle.addEventListener("change", () => { group.visible = toggle.checked; });
-          row.append(link,toggle);
+          toggle.setAttribute("aria-controls","details-" + key);
+          controls.push({key,toggle,row});
+          toggle.addEventListener("change", () => {
+            const mode = toggle.checked ? key : "area";
+            selectMode(mode);
+            for (const {key: controlKey,toggle: input,row: item} of controls) {
+              input.checked = controlKey === mode;
+              item.classList.toggle("is-selected", input.checked);
+            }
+            if (mode !== "area") {
+              disclosure.open = true;
+              directory.querySelector(".directory-columns").scrollTop = 0;
+            }
+          });
+          row.append(title,toggle);
           list.append(row);
         }
       }
