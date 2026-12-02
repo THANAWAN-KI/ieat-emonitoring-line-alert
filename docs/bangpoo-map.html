@@ -90,8 +90,6 @@ main{padding:0}
 .map-pages a:hover,.map-pages a[aria-current=page]{background:var(--soft);color:var(--accent)}
 .map-pages a[aria-current=page]{font-weight:700}
 .plan-overlay{grid-column:2}.canvas{grid-column:3}
-.emergency-links a{display:block;padding:9px 10px;margin:0 0 6px;color:var(--accent);border:1px solid var(--edge);text-decoration:none;border-radius:6px}
-.emergency-links span{display:block;color:var(--sub);font-size:12px}
 @media(max-width:680px){
  .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(420px,62dvh) auto}
  .map-pages{grid-column:1;grid-row:1;flex-direction:row;justify-content:space-around;padding:5px;border-right:0;border-bottom:1px solid var(--edge)}
@@ -163,11 +161,10 @@ main{padding:0}
 .legend-results li{min-height:27px}
 @media(max-width:680px){.plan-directory,.fold-legend{flex:none}}
 
-.map-page-links{display:flex;flex-direction:column;gap:5px}
 @media(min-width:681px){
  .map-pages{display:grid;grid-template-rows:minmax(36px,1fr) auto minmax(0,1fr);align-items:start}
  .map-pages #panel-toggle{align-self:start;justify-self:center}
- .map-page-links{grid-row:2}
+
 }
 @media(max-width:680px){.map-page-links{flex-direction:row;gap:3px}}
 
@@ -207,18 +204,6 @@ main{padding:0}
 .overview-system input:focus-visible{outline:2px solid #334a86;outline-offset:3px}
 
 .plan-overlay.emergency-home{gap:12px}
-.emergency-home .plan-brand{padding:14px 15px;border-color:#dce7e3}
-.emergency-home .overview-title h1{font-size:clamp(22px,1.9vw,30px);line-height:1.25;color:#203f37}
-.emergency-home .estate-controls{padding:9px 0 0;border:0;border-top:1px solid #e4ebe7;border-radius:0}
-.emergency-home #estate-zoom button{color:#234a3c;border-color:#d6e2db}
-.emergency-home #emergency-map-controls,.emergency-home #emergency-links{padding:11px 12px;border:1px solid #dce7e3;border-radius:9px;background:#fff;flex:none}
-.emergency-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.emergency-modes button{text-align:left;padding:5px 7px;background:#f7faf8;border-color:#dce7e3}
-.emergency-modes button[aria-pressed=true]{background:#dfefe7;color:#244b3d;border-color:#9cbdad}
-.emergency-home .emergency-links a{position:relative;padding:6px 22px 6px 8px;margin-bottom:5px;color:#275245}
-.emergency-home .emergency-links a:last-child{margin-bottom:0}
-.emergency-home .emergency-links a::after{content:"↗";position:absolute;right:8px;top:8px}
-.emergency-home .emergency-links a:hover{background:#f1f7f3}
 
 .overview-map-layout .plan-overlay .overview-title h1{color:#24465a;font-size:clamp(21px,2vw,29px)}
 .overview-map-layout .plan-overlay .plan-brand{padding:0;border:0;box-shadow:none}
@@ -290,23 +275,16 @@ main{padding:0}
 </head>
 <body>
 <main>
-<div class="workspace">
+<div class="workspace overview-map-layout">
 <nav class="map-pages" aria-label="หน้าผังบางปู">
 <button id="panel-toggle" type="button" aria-controls="data-panel" aria-expanded="true" aria-label="ซ่อนข้อมูล" title="ซ่อนข้อมูล"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6h14M5 12h14M5 18h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-<div class="map-page-links">
-<a href="?page=all" data-page="all"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g stroke="#151b20" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path fill="#a5c500" d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path fill="none" d="M9 4v14m6-12v14"/><circle cx="15" cy="10" r="2.5" fill="#06bcfe"/></g></svg>ภาพรวม</a>
-<a href="?page=water" data-page="water"><svg class="water-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(1 1)" stroke="#000" stroke-width="17" stroke-linejoin="round"><path fill="#a5c500" d="M58.733 17Q58.733 7.533 69 7.533H169Q178.2 7.533 178.2 17V493Q178.2 502.467 169 502.467H69Q58.733 502.467 58.733 493Z"/><path fill="#a5c500" d="M178.2 195.267H281.453V314.734H178.2Z"/><rect fill="#a5c500" x="24.6" y="75.8" width="187.733" height="51.2" rx="9.387"/><rect fill="#a5c500" x="24.6" y="383" width="187.733" height="51.2" rx="9.387"/><circle cx="374.467" cy="255" r="110.933" fill="#06bcfe"/><circle cx="374.467" cy="255" r="68.267" fill="#fff"/><path fill="none" stroke-linecap="round" d="M374.467 186.733V255L323.267 289.133M374.467 255L425.667 289.133"/><circle cx="374.467" cy="255" r="25.6" fill="#06bcfe"/></g></svg>ประปา</a>
-<a href="?page=sewer" data-page="sewer"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g stroke="#151b20" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3" fill="#a5c500"/><path fill="#06bcfe" d="M3 12c3-3 6 3 9 0s6 3 9 0v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/></g></svg>น้ำเสีย</a>
-<a href="?page=gas" data-page="gas"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g stroke="#151b20" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path fill="#a5c500" d="M3 10h5V6h8v4h5v6h-5v4H8v-4H3z"/><path fill="#ffb13b" d="M12 3c1.5 3 4 4.5 4 7a4 4 0 1 1-8 0c0-2 2.5-3 4-7z"/></g></svg>ท่อก๊าซ</a>
-<a href="?page=emergency" data-page="emergency"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g stroke="#151b20" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3" fill="#06bcfe"/><path fill="#fff" d="M9 5V3h6v2m-5 4h4v3h3v3h-3v3h-4v-3H7v-3h3z"/></g></svg>ฉุกเฉิน</a>
-</div>
 </nav>
-<header class="plan-overlay" id="data-panel">
+<header class="plan-overlay overview-home" id="data-panel">
 <div class="plan-brand">
 <div class="overview-title"><h1>ผังแบบภาพรวม</h1></div>
 <section class="estate-controls" aria-label="ซูมไปยังนิคมฯ"><div id="estate-zoom"><button id="reset-map-view" type="button" disabled aria-label="กลับมุมมองเริ่มต้น" title="กลับมุมมองเริ่มต้น">↶ เริ่มต้น</button></div></section>
 </div>
-<section class="overview-systems" id="overview-systems" hidden aria-labelledby="overview-systems-title">
+<section class="overview-systems" id="overview-systems" aria-labelledby="overview-systems-title">
 <h2 id="overview-systems-title">ระบบบนแผนที่</h2>
 <div id="overview-system-list" role="group" aria-label="กรองระบบบนแผนที่"></div>
 </section>
@@ -317,20 +295,6 @@ main{padding:0}
 <details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details><details id="area-key" class="fold-legend" open><summary>ขอบเขตนิคมฯ · คำอธิบายสัญลักษณ์</summary><ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ที่ตั้งนิคมอุตสาหกรรม</li><li><span class="tree-key" aria-hidden="true"></span>พุ่มไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul></details></div>
 </div></section>
 
-<section id="emergency-map-controls" hidden aria-labelledby="emergency-map-title">
-<h2 id="emergency-map-title">ข้อมูลบนแผนที่</h2>
-<div class="emergency-modes" role="group" aria-label="เลือกชุดข้อมูลแผนที่">
-<button type="button" data-emergency-mode="area" aria-pressed="true" disabled>ขอบเขตนิคมฯ</button>
-<button type="button" data-emergency-mode="water" aria-pressed="false" disabled>ท่อประปา</button>
-<button type="button" data-emergency-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button>
-<button type="button" data-emergency-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button>
-</div>
-</section>
-<section id="emergency-links" class="emergency-links" hidden>
-<h2>เปิดระบบสนับสนุน</h2>
-<a href="./dss.html"><strong>ระบบ DSS</strong><span>ข้อมูลสารเคมี บุคลากร และผังโรงงาน</span></a>
-<a href="./hub.html"><strong>ศูนย์ข้อมูล GIS</strong><span>แผนที่ความเสี่ยงและข้อมูลสนับสนุนของ EMCC</span></a>
-</section>
 </header>
 
 <section class="canvas" aria-label="แผนที่บางปู"><div id="map" tabindex="-1"></div><div id="plan-scale" aria-label="มาตราส่วนแผนที่"></div><div class="view-switch" role="group" aria-label="มุมมองแผนที่"><button data-view="2d" aria-pressed="false" disabled>แผนที่ 2D</button><button id="imagery" aria-pressed="false" disabled>ดาวเทียม</button></div><div id="notice" class="notice" role="status"><span>กำลังโหลดผังจาก ArcGIS…</span> <a hidden href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=8894da8f95ea425fba171dc68ce4cc6b">เปิดแผนที่ต้นฉบับ</a></div></section>
@@ -349,33 +313,6 @@ panelToggle.addEventListener("click", () => {
   panelToggle.setAttribute("aria-label", label);
   panelToggle.title = label;
 });
-const pageLinks = [...document.querySelectorAll("[data-page]")];
-const requestedPage = new URLSearchParams(location.search).get("page");
-const currentPage = pageLinks.find(link => link.dataset.page === requestedPage) ?? pageLinks[0];
-const page = currentPage.dataset.page;
-if (page === "all") workspace.classList.add("overview-map-layout");
-if (page === "all") {
-  dataPanel.classList.add("overview-home");
-  document.getElementById("overview-systems").hidden = false;
-}
-currentPage.setAttribute("aria-current", "page");
-const titles = {
-  water: "ผังท่อประปา",
-  sewer: "แนวท่อและบ่อพักน้ำเสีย",
-  gas: "แนวท่อโครงข่ายก๊าซธรรมชาติ",
-  emergency: "ข้อมูลสนับสนุนเหตุฉุกเฉิน"
-};
-if (page !== "all") {
-  document.querySelector(".overview-title h1").textContent = titles[page];
-  document.title = titles[page] + " | ผังบางปู";
-}
-if (page === "emergency") {
-  document.querySelector(".plan-directory").hidden = true;
-  dataPanel.classList.add("emergency-home");
-  document.getElementById("emergency-links").hidden = false;
-  document.getElementById("emergency-map-controls").hidden = false;
-  dataPanel.querySelector(".plan-directory").before(document.getElementById("emergency-map-controls"), document.getElementById("emergency-links"));
-}
 const notice = document.getElementById("notice");
 function showError() {
   notice.hidden = false;
@@ -631,46 +568,31 @@ function startMap() {
       for (const layer of estates) layer.visible = true;
       if (locationLayer) locationLayer.visible = true;
       for (const {layer} of layerToggles) layer.visible = true;
-      selectMode(page === "emergency" ? "area" : page);
-      if (page === "emergency") {
-        const controls = [...document.querySelectorAll("[data-emergency-mode]")];
-        for (const control of controls) {
-          const mode = control.dataset.emergencyMode;
-          control.disabled = mode !== "area" && !utilityGroups.has(mode);
-          control.addEventListener("click", () => {
-            selectMode(mode);
-            for (const item of controls) {
-              item.setAttribute("aria-pressed", String(item === control));
-            }
-          });
-        }
-      }
-      if (page === "all") {
-        const names = {
-          all:"แสดงทุกระบบ",
-          water:"ท่อประปา",
-          sewer:"ท่อและบ่อพักน้ำเสีย",
-          gas:"ท่อก๊าซธรรมชาติ"
-        };
-        const list = document.getElementById("overview-system-list");
-        const controls = [];
-        for (const key of ["all","water","sewer","gas"]) {
-          if (key !== "all" && !utilityGroups.has(key)) continue;
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "overview-system";
-          button.textContent = names[key];
-          button.setAttribute("aria-pressed", String(key === "all"));
-          controls.push({key,button});
-          button.addEventListener("click", () => {
-            const mode = key === activeMode ? "all" : key;
-            selectMode(mode);
-            for (const item of controls) {
-              item.button.setAttribute("aria-pressed", String(item.key === mode));
-            }
-          });
-          list.append(button);
-        }
+      selectMode("all");
+      const names = {
+        all:"แสดงทุกระบบ",
+        water:"ท่อประปา",
+        sewer:"ท่อและบ่อพักน้ำเสีย",
+        gas:"ท่อก๊าซธรรมชาติ"
+      };
+      const list = document.getElementById("overview-system-list");
+      const controls = [];
+      for (const key of ["all","water","sewer","gas"]) {
+        if (key !== "all" && !utilityGroups.has(key)) continue;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "overview-system";
+        button.textContent = names[key];
+        button.setAttribute("aria-pressed", String(key === "all"));
+        controls.push({key,button});
+        button.addEventListener("click", () => {
+          const mode = key === activeMode ? "all" : key;
+          selectMode(mode);
+          for (const item of controls) {
+            item.button.setAttribute("aria-pressed", String(item.key === mode));
+          }
+        });
+        list.append(button);
       }
       for (const {layer} of layerToggles) {
         if (layer.type !== "feature") continue;
