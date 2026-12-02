@@ -188,6 +188,23 @@ main{padding:0}
 .group-symbols{margin:0;padding:8px 12px 10px;background:#fafbfc}
 .group-symbols h3{color:#263951;font-size:13px}
 
+
+.plan-overlay.overview-home{gap:14px;background:#fff}
+.overview-home .plan-brand{border:1px solid #e3e8e5;border-radius:12px;padding:16px;box-shadow:0 4px 14px #243a3310}
+.overview-home .overview-title h1{color:#253d34;letter-spacing:-.02em}
+.overview-home .estate-controls{border:0;border-top:1px solid #e6ebe8;border-radius:0;padding:10px 0 0;margin-top:12px}
+.overview-home #estate-zoom button{border-color:#e0e7e2;color:#35554a}
+.overview-home #estate-zoom button:hover{background:#f0f6f1}
+.overview-home .overview-systems h2{color:#344b42;font-size:14px;margin:0 0 5px}
+.overview-system{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid #e7ebe9}
+.overview-system a{color:#2c463c;font-weight:600;text-decoration:none;padding:7px 0}
+.overview-system a::after{content:" ›";color:#61776d}
+.overview-system a:hover{text-decoration:underline}
+.overview-system input{appearance:none;width:34px;height:20px;flex:none;margin:0 2px 0 0;border-radius:12px;background:#7c8d84;cursor:pointer;position:relative}
+.overview-system input:checked{background:#467461}
+.overview-system input::before{content:"";position:absolute;width:14px;height:14px;top:3px;left:3px;border-radius:50%;background:#fff}
+.overview-system input:checked::before{left:17px}
+.overview-system input:focus-visible{outline:2px solid #334a86;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -208,6 +225,10 @@ main{padding:0}
 <div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p></div>
 <section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"></div></section>
 </div>
+<section class="overview-systems" id="overview-systems" hidden aria-labelledby="overview-systems-title">
+<h2 id="overview-systems-title">ระบบบนแผนที่</h2>
+<div id="overview-system-list"></div>
+</section>
 <section class="plan-directory" aria-label="รายการรายละเอียดข้อมูล">
 <details class="directory-disclosure" open><summary>ชั้นข้อมูลและคำอธิบายสัญลักษณ์</summary>
 <div class="directory-columns"><details open id="details-water"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul><div class="group-symbols"><h3>คำอธิบายสัญลักษณ์</h3><div id="symbols-water"></div></div></details>
@@ -242,6 +263,11 @@ const pageLinks = [...document.querySelectorAll("[data-page]")];
 const requestedPage = new URLSearchParams(location.search).get("page");
 const currentPage = pageLinks.find(link => link.dataset.page === requestedPage) ?? pageLinks[0];
 const page = currentPage.dataset.page;
+if (page === "all") {
+  dataPanel.classList.add("overview-home");
+  document.getElementById("overview-systems").hidden = false;
+  document.querySelector(".plan-directory").hidden = true;
+}
 currentPage.setAttribute("aria-current", "page");
 const titles = {
   water: "ผังท่อประปา",
@@ -510,7 +536,7 @@ function startMap() {
           details.open = group.visible;
         }
         for (const {layer,toggle} of layerToggles) toggle.checked = layer.visible;
-        document.querySelector(".plan-directory").hidden = mode === "area";
+        document.querySelector(".plan-directory").hidden = page === "all" || mode === "area";
         document.getElementById("area-key").hidden = mode !== "all" && mode !== "area";
       }
       overview.visible = true;
@@ -518,6 +544,27 @@ function startMap() {
       if (locationLayer) locationLayer.visible = true;
       for (const {layer} of layerToggles) layer.visible = true;
       selectMode(page === "emergency" ? "area" : page);
+      if (page === "all") {
+        const names = {water:"ท่อประปา",sewer:"ท่อและบ่อพักน้ำเสีย",gas:"ท่อก๊าซธรรมชาติ"};
+        const list = document.getElementById("overview-system-list");
+        for (const key of ["water","sewer","gas"]) {
+          const group = utilityGroups.get(key);
+          if (!group) continue;
+          const row = document.createElement("div");
+          row.className = "overview-system";
+          const link = document.createElement("a");
+          link.href = "?page=" + key;
+          link.textContent = names[key];
+          const toggle = document.createElement("input");
+          toggle.type = "checkbox";
+          toggle.setAttribute("role","switch");
+          toggle.setAttribute("aria-label","แสดง" + names[key] + "บนแผนที่");
+          toggle.checked = group.visible;
+          toggle.addEventListener("change", () => { group.visible = toggle.checked; });
+          row.append(link,toggle);
+          list.append(row);
+        }
+      }
       for (const {layer} of layerToggles) {
         if (layer.type !== "feature") continue;
         layer.load().then(() => {
