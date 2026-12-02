@@ -542,7 +542,7 @@ function startMap() {
         else if (label.includes("เขตประกอบการเสรี")) color = [255, 227, 79, 0.95];
         return new SimpleFillSymbol({
           color,
-          outline: {color:[63, 45, 72, 0.93], width:1}
+          outline: {color:[83, 74, 91, 0.76], width:0.72}
         });
       }
       for (const layer of estates) {
@@ -586,12 +586,12 @@ function startMap() {
       const overviewPointScale = 8000;
       const originalPointScales = new Map();
       function applyPointScale(layer, originalScale) {
-        layer.minScale = activeMode === "all"
-          ? Math.min(originalScale || overviewPointScale, overviewPointScale)
-          : originalScale;
+        const detailScale = activeMode === "all" ? overviewPointScale : 11000;
+        layer.minScale = Math.min(originalScale || detailScale, detailScale);
       }
       function selectMode(mode) {
         activeMode = mode;
+        for (const layer of estates) layer.opacity = mode === "area" ? 1 : 0.57;
         for (const [layer, originalScale] of originalPointScales) applyPointScale(layer, originalScale);
         for (const [key, group] of utilityGroups) {
           group.visible = mode === "all" || key === mode;
@@ -651,7 +651,10 @@ function startMap() {
       for (const {layer} of layerToggles) {
         if (layer.type !== "feature") continue;
         layer.load().then(() => {
+          if (layer.geometryType === "polygon") layer.opacity *= 0.25;
+          if (layer.geometryType === "polyline") layer.opacity *= 0.78;
           if (layer.geometryType !== "point" && layer.geometryType !== "multipoint") return;
+          layer.opacity *= 0.85;
           const originalScale = layer.minScale || 0;
           originalPointScales.set(layer, originalScale);
           applyPointScale(layer, originalScale);
