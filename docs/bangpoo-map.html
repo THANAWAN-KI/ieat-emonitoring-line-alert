@@ -40,8 +40,8 @@ summary{cursor:pointer}
 .fold-legend ul{list-style:none;padding:0 12px;margin:0 0 7px}
 .fold-legend li{display:flex;align-items:center;gap:7px;padding:3px 0;font-size:12px}
 .swatch,.tree-key{width:13px;height:13px;flex:none;border-radius:3px}
-.swatch.industrial{background:#ab63bb}.swatch.free-zone{background:#ffe34f}.swatch.green{background:#53a546}.swatch.utility{background:#3cbad0}
-.swatch.office{background:#2c2240;border-radius:50%}.tree-key{background:#126646;clip-path:polygon(50% 0,100% 77%,61% 77%,61% 100%,39% 100%,39% 77%,0 77%)}
+.swatch.industrial{background:#e6dfef}.swatch.free-zone{background:#eee1ba}.swatch.green{background:#cfe4cf}.swatch.utility{background:#cee3e9}
+.swatch.office{background:#2c2240;border-radius:50%}.tree-key{background:#527e64;clip-path:polygon(50% 0,100% 77%,61% 77%,61% 100%,39% 100%,39% 77%,0 77%)}
 #utility-legend .esri-legend{font-size:12px}
 .canvas{grid-column:2;grid-row:1;position:relative;min-width:0;min-height:0;background:#edf1ee}
 #map{position:absolute;inset:0}.esri-widget,.esri-widget button{font-family:var(--page-font)}
@@ -376,7 +376,7 @@ function startMap() {
         ["แนวท่อโครงข่ายก๊าซธรรมชาติ","gas"]
       ]);
       const layerToggles = [];
-      function listLayers(group, list) {
+      function listLayers(group, list, mode) {
         for (const layer of group.layers) {
           const item = document.createElement("li");
           const label = document.createElement("label");
@@ -384,12 +384,12 @@ function startMap() {
           toggle.type = "checkbox";
           toggle.checked = layer.visible;
           toggle.addEventListener("change", () => { layer.visible = toggle.checked; });
-          layerToggles.push({layer,toggle});
+          layerToggles.push({layer,toggle,mode});
           label.append(toggle, layer.title || "ชั้นข้อมูลไม่มีชื่อ");
           item.append(label);
           if (layer.layers?.length) {
             const children = document.createElement("ul");
-            listLayers(layer, children);
+            listLayers(layer, children, mode);
             item.append(children);
           }
           list.append(item);
@@ -402,7 +402,7 @@ function startMap() {
         list.replaceChildren();
         if (group?.layers?.length) {
           utilityGroups.set(mode, group);
-          listLayers(group, list);
+          listLayers(group, list, mode);
           details.querySelector("summary").textContent = group.title + " (" + group.layers.length + " ชั้น)";
         } else {
           const item = document.createElement("li");
@@ -449,13 +449,13 @@ function startMap() {
         "Praksa Industrial Estate","Bang Poo North Industrial Estate","Bang Poo Industrial Estate"
       ].includes(layer.title));
       function estateFill(label) {
-        let color = [151, 94, 169, 0.65];
-        if (label.includes("พื้นที่สีเขียว")) color = [83, 165, 70, 0.94];
-        else if (label.includes("ระบบสาธารณูปโภค")) color = [60, 186, 208, 0.93];
-        else if (label.includes("เขตประกอบการเสรี")) color = [255, 227, 79, 0.95];
+        let color = [230, 223, 239, 0.82];
+        if (label.includes("พื้นที่สีเขียว")) color = [207, 228, 207, 0.9];
+        else if (label.includes("ระบบสาธารณูปโภค")) color = [206, 227, 233, 0.9];
+        else if (label.includes("เขตประกอบการเสรี")) color = [238, 225, 186, 0.9];
         return new SimpleFillSymbol({
           color,
-          outline: {color:[63, 45, 72, 0.93], width:1}
+          outline: {color:[111, 119, 131, 0.72], width:0.7}
         });
       }
       for (const layer of estates) {
@@ -496,7 +496,14 @@ function startMap() {
 
       // Keep networks visible at overview scale and reveal device points as users zoom in.
       const overviewPointScale = 8000;
-      const originalPointScales = new Map();
+      const utilityStyles = new Map();
+      const lineColors = {water:"#3e8298",sewer:"#93765f",gas:"#65729e"};
+      function applyUtilityStyle(layer, original) {
+        const isOverview = activeMode === "all";
+        layer.opacity = isOverview ? original.opacity * original.overviewOpacity : original.opacity;
+        if (original.lineRenderer) layer.renderer = isOverview ? original.lineRenderer : original.renderer;
+        if (original.point) applyPointScale(layer, original.scale);
+      }
       function applyPointScale(layer, originalScale) {
         layer.minScale = activeMode === "all"
           ? Math.min(originalScale || overviewPointScale, overviewPointScale)
@@ -504,7 +511,7 @@ function startMap() {
       }
       function selectMode(mode) {
         activeMode = mode;
-        for (const [layer, originalScale] of originalPointScales) applyPointScale(layer, originalScale);
+        for (const [layer, original] of utilityStyles) applyUtilityStyle(layer, original);
         for (const [key, group] of utilityGroups) {
           group.visible = mode === "all" || key === mode;
           const details = document.getElementById("details-" + key);
@@ -525,13 +532,22 @@ function startMap() {
       if (locationLayer) locationLayer.visible = true;
       for (const {layer} of layerToggles) layer.visible = true;
       selectMode(page === "emergency" ? "area" : page);
-      for (const {layer} of layerToggles) {
+      for (const {layer,mode} of layerToggles) {
         if (layer.type !== "feature") continue;
         layer.load().then(() => {
-          if (layer.geometryType !== "point" && layer.geometryType !== "multipoint") return;
-          const originalScale = layer.minScale || 0;
-          originalPointScales.set(layer, originalScale);
-          applyPointScale(layer, originalScale);
+          const point = ["point","multipoint"].includes(layer.geometryType);
+          const original = {
+            point,
+            scale: layer.minScale || 0,
+            opacity: layer.opacity ?? 1,
+            overviewOpacity: layer.geometryType === "polygon" ? 0.23 : point ? 0.76 : 0.9,
+            renderer: layer.renderer,
+            lineRenderer: layer.geometryType === "polyline" && layer.renderer ? {
+              type:"simple",symbol:{type:"simple-line",color:lineColors[mode],width:1.4}
+            } : null
+          };
+          utilityStyles.set(layer, original);
+          applyUtilityStyle(layer, original);
         }).catch(error => console.warn("Utility layer:", layer.title, error));
       }
       map.add(trees);
@@ -551,7 +567,7 @@ function startMap() {
             if (!point || !feature.geometry.contains(point)) continue;
             trees.add(new Graphic({geometry:point,symbol:{
               type:"simple-marker",style:"path",path:"M 12 1 L 21 13 H 17 L 23 20 H 14 V 24 H 10 V 20 H 1 L 7 13 H 3 Z",
-              size:12,color:"#126646",outline:{color:"#eff9df",width:1}
+              size:8,color:"#527e64",outline:{color:"#f5faf4",width:0.65}
             }}));
           }
         }).catch(() => {});
