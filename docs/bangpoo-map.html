@@ -712,17 +712,15 @@ function startMap() {
         map.basemap = map.basemap === satellite ? streetBasemap : satellite;
       });
       map.watch("basemap", value => imagery.setAttribute("aria-pressed",String(value === satellite)));
-      if (page === "water") {
-        const waterLayers = [...(utilityGroups.get("water")?.allLayers ?? [])];
-        await Promise.allSettled(waterLayers.filter(layer => layer.type === "feature").map(async layer => {
-          await layer.load();
-          if (layer.geometryType !== "polyline") return;
-          const diameter = Number(layer.title?.match(/\d+/)?.[0]);
-          const color = diameter >= 400 ? "#215572" : diameter >= 200 ? "#357c9a" : "#639ab0";
-          const width = diameter >= 400 ? 2.6 : diameter >= 200 ? 1.9 : 1.3;
-          layer.renderer = {type:"simple",symbol:{type:"simple-line",color,width}};
-        }));
-      }
+      const waterLayers = [...(utilityGroups.get("water")?.allLayers ?? [])];
+      await Promise.allSettled(waterLayers.filter(layer => layer.type === "feature").map(async layer => {
+        await layer.load();
+        if (layer.geometryType !== "polyline") return;
+        const diameter = Number(layer.title?.match(/\d+/)?.[0]);
+        const color = diameter >= 400 ? "#215572" : diameter >= 200 ? "#357c9a" : "#639ab0";
+        const width = diameter >= 400 ? 2.6 : diameter >= 200 ? 1.9 : 1.3;
+        layer.renderer = {type:"simple",symbol:{type:"simple-line",color,width}};
+      }));
       for (const {layer,preview} of layerToggles) {
         if (layer.type === "group") continue;
         layer.load().then(async () => {
