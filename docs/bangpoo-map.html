@@ -170,6 +170,12 @@ main{padding:0}
  .map-page-links{grid-row:2}
 }
 @media(max-width:680px){.map-page-links{flex-direction:row;gap:3px}}
+
+.plan-overlay .plan-directory{flex:0 1 auto;min-height:0}
+.directory-columns{max-height:min(48dvh,420px)}
+.group-symbols{margin:0 10px 10px;padding:7px 0 0;border-top:1px solid var(--edge)}
+.group-symbols h3{margin:0 0 4px;font-size:12px;color:var(--sub)}
+.group-symbols .esri-legend{font-size:12px;background:#fff}
 </style>
 </head>
 <body>
@@ -188,24 +194,15 @@ main{padding:0}
 <header class="plan-overlay" id="data-panel">
 <div class="plan-brand">
 <div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p></div>
-<section class="utility-controls"><h2>เลือกข้อมูลบนแผนที่</h2><div class="modes" role="group" aria-label="ชุดชั้นข้อมูล">
-<button data-mode="all" aria-pressed="false" disabled>ภาพรวม</button>
-<button data-mode="area" aria-pressed="false" disabled>ขอบเขตนิคมฯ</button>
-<button data-mode="water" aria-pressed="false" disabled><svg class="water-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(1 1)" stroke="#000" stroke-width="17" stroke-linejoin="round"><path fill="#a5c500" d="M58.733 17Q58.733 7.533 69 7.533H169Q178.2 7.533 178.2 17V493Q178.2 502.467 169 502.467H69Q58.733 502.467 58.733 493Z"/><path fill="#a5c500" d="M178.2 195.267H281.453V314.734H178.2Z"/><rect fill="#a5c500" x="24.6" y="75.8" width="187.733" height="51.2" rx="9.387"/><rect fill="#a5c500" x="24.6" y="383" width="187.733" height="51.2" rx="9.387"/><circle cx="374.467" cy="255" r="110.933" fill="#06bcfe"/><circle cx="374.467" cy="255" r="68.267" fill="#fff"/><path fill="none" stroke-linecap="round" d="M374.467 186.733V255L323.267 289.133M374.467 255L425.667 289.133"/><circle cx="374.467" cy="255" r="25.6" fill="#06bcfe"/></g></svg>ท่อประปา</button>
-<button data-mode="sewer" aria-pressed="false" disabled>ท่อและบ่อพักน้ำเสีย</button>
-<button data-mode="gas" aria-pressed="false" disabled>ท่อก๊าซธรรมชาติ</button>
-</div></section><section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"></div></section>
+<section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"></div></section>
 </div>
 <section class="plan-directory" aria-label="รายการรายละเอียดข้อมูล">
-<details class="directory-disclosure" open><summary>เปิด–ปิดชั้นข้อมูล</summary>
-<div class="directory-columns"><details open id="details-water"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
-<details open id="details-sewer"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details>
-<details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul></details></div>
+<details class="directory-disclosure" open><summary>ชั้นข้อมูลและคำอธิบายสัญลักษณ์</summary>
+<div class="directory-columns"><details open id="details-water"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul><div class="group-symbols"><h3>คำอธิบายสัญลักษณ์</h3><div id="symbols-water"></div></div></details>
+<details open id="details-sewer"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul><div class="group-symbols"><h3>คำอธิบายสัญลักษณ์</h3><div id="symbols-sewer"></div></div></details>
+<details open id="details-gas"><summary>กำลังโหลดรายการ</summary><ul><li>กำลังโหลดรายการจาก ArcGIS…</li></ul><div class="group-symbols"><h3>คำอธิบายสัญลักษณ์</h3><div id="symbols-gas"></div></div></details><details id="area-key" class="fold-legend" open><summary>ขอบเขตนิคมฯ · คำอธิบายสัญลักษณ์</summary><ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li><li><span class="tree-key" aria-hidden="true"></span>ต้นไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul></details></div>
 </details></section>
-<section class="side-section fold-legend" aria-label="คำอธิบายสัญลักษณ์ขอบเขต">
-<details class="legend-disclosure" open><summary>คำอธิบายสัญลักษณ์</summary>
-<div class="legend-results"><ul id="area-legend"><li><span class="swatch industrial"></span>พื้นที่นิคมฯ</li><li><span class="swatch free-zone"></span>เขตประกอบการเสรี</li><li><span class="swatch green"></span>พื้นที่สีเขียว</li><li><span class="swatch utility"></span>พื้นที่สาธารณูปโภค</li><li><span class="swatch office"></span>ตำแหน่งสำนักงานนิคมฯ</li><li><span class="tree-key" aria-hidden="true"></span>ต้นไม้เชิงสัญลักษณ์ในแปลงสีเขียว</li></ul><div id="utility-legend"></div></div>
-</details></section>
+
 <section id="emergency-links" class="emergency-links" hidden>
 <h2>เครื่องมือสนับสนุนเหตุฉุกเฉิน</h2>
 <a href="./dss.html"><strong>ระบบ DSS</strong><span>ข้อมูลสารเคมี บุคลากร และผังโรงงาน</span></a>
@@ -229,7 +226,6 @@ panelToggle.addEventListener("click", () => {
   panelToggle.setAttribute("aria-label", label);
   panelToggle.title = label;
 });
-const buttons = [...document.querySelectorAll("[data-mode]")];
 const pageLinks = [...document.querySelectorAll("[data-page]")];
 const requestedPage = new URLSearchParams(location.search).get("page");
 const currentPage = pageLinks.find(link => link.dataset.page === requestedPage) ?? pageLinks[0];
@@ -244,7 +240,6 @@ const titles = {
 if (page !== "all") {
   document.querySelector(".overview-title h1").textContent = titles[page];
   document.title = titles[page] + " | ผังบางปู";
-  document.querySelector(".utility-controls").hidden = true;
 }
 if (page === "emergency") {
   document.querySelector(".plan-directory").hidden = true;
@@ -296,26 +291,16 @@ function startMap() {
         }
       }
     }
-    let legendWidget;
     let activeMode = "all";
     const utilityGroups = new Map();
     const trees = new GraphicsLayer({title:"สัญลักษณ์ต้นไม้ในแปลงสีเขียว",listMode:"hide"});
-    const legendHost = document.getElementById("utility-legend");
     const scaleHost = document.getElementById("plan-scale");
-    function updateLegend() {
-      if (!legendWidget) return;
-      const groups = [...utilityGroups].filter(([mode]) => activeMode === "all" || mode === activeMode);
-      document.getElementById("area-legend").hidden = activeMode !== "all" && activeMode !== "area";
-      legendHost.hidden = groups.length === 0;
-      legendWidget.layerInfos = groups.map(([,layer]) => ({layer}));
-    }
     const views = {};
     const center = [100.656079,13.539835];
     const scale = 25000;
     function clearView() {
       for (const widget of widgets) widget.destroy();
       widgets = [];
-      legendWidget = null;
       if (view) view.container = null;
     }
     async function switchView(mode) {
@@ -340,14 +325,14 @@ function startMap() {
         view.ui.move("zoom","bottom-right");
         const home = new Home({view});
         const fullscreen = new Fullscreen({view});
-        const legendContainer = document.createElement("div");
         const scaleContainer = document.createElement("div");
-        legendHost.replaceChildren(legendContainer);
         scaleHost.replaceChildren(scaleContainer);
         widgets = [home,fullscreen];
-        legendWidget = new Legend({view,container:legendContainer});
-        widgets.push(legendWidget);
-        updateLegend();
+        for (const [key, layer] of utilityGroups) {
+          const container = document.createElement("div");
+          document.getElementById("symbols-" + key).replaceChildren(container);
+          widgets.push(new Legend({view,container,layerInfos:[{layer}]}));
+        }
         if (mode === "2d") widgets.push(new ScaleBar({view,container:scaleContainer,unit:"metric",style:"ruler"}));
         else scaleContainer.textContent = "มาตราส่วนแสดงในแผนที่ 2D";
         view.ui.add(home,"bottom-right");
@@ -512,13 +497,8 @@ function startMap() {
           details.open = group.visible;
         }
         for (const {layer,toggle} of layerToggles) toggle.checked = layer.visible;
-        for (const item of buttons) item.setAttribute("aria-pressed", String(item.dataset.mode === mode));
         document.querySelector(".plan-directory").hidden = mode === "area";
-        updateLegend();
-      }
-      for (const button of buttons) {
-        button.disabled = false;
-        button.addEventListener("click", () => selectMode(button.dataset.mode));
+        document.getElementById("area-key").hidden = mode !== "all" && mode !== "area";
       }
       overview.visible = true;
       for (const layer of estates) layer.visible = true;
