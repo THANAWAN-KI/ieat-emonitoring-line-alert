@@ -272,6 +272,10 @@ main{padding:0}
 .layer-symbol{display:inline-flex;align-items:center;gap:5px}
 .directory-columns>details:not(.fold-legend)>ul>li+li{border-top:1px solid #edf0f3}
 .overview-map-layout .directory-columns>details:not(.fold-legend)>ul{max-height:none;overflow:visible}
+
+#estate-zoom{flex-wrap:nowrap;align-items:center;overflow-x:auto;padding:3px;scrollbar-width:thin}
+#estate-zoom button{flex:none;white-space:nowrap;padding-inline:6px}
+#estate-zoom #reset-map-view{margin-top:0}
 </style>
 </head>
 <body>
@@ -289,8 +293,8 @@ main{padding:0}
 </nav>
 <header class="plan-overlay" id="data-panel">
 <div class="plan-brand">
-<div class="overview-title"><h1>ผังแบบภาพรวม</h1><p>นิคมอุตสาหกรรมบางปู · บางปู (เหนือ) · แพรกษา</p></div>
-<section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"></div><button id="reset-map-view" type="button" disabled>↶ กลับมุมมองเริ่มต้น</button></section>
+<div class="overview-title"><h1>ผังแบบภาพรวม</h1></div>
+<section class="estate-controls"><h2>ซูมไปยังนิคมฯ</h2><div id="estate-zoom"><button id="reset-map-view" type="button" disabled>↶ กลับมุมมองเริ่มต้น</button></div></section>
 </div>
 <section class="overview-systems" id="overview-systems" hidden aria-labelledby="overview-systems-title">
 <h2 id="overview-systems-title">ระบบบนแผนที่</h2>
@@ -575,7 +579,7 @@ function startMap() {
             if (request === zoomRequest && view?.ready) await view.goTo({target:layer.fullExtent ?? center}).catch(() => {});
           }
         });
-        estateZoom.append(button);
+        estateZoom.insertBefore(button, resetView);
       }
 
       // Keep networks visible at overview scale and reveal device points as users zoom in.
