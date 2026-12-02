@@ -449,7 +449,7 @@ function startMap() {
         "Praksa Industrial Estate","Bang Poo North Industrial Estate","Bang Poo Industrial Estate"
       ].includes(layer.title));
       function estateFill(label) {
-        let color = [158, 73, 176, 0.82];
+        let color = [151, 94, 169, 0.65];
         if (label.includes("พื้นที่สีเขียว")) color = [83, 165, 70, 0.94];
         else if (label.includes("ระบบสาธารณูปโภค")) color = [60, 186, 208, 0.93];
         else if (label.includes("เขตประกอบการเสรี")) color = [255, 227, 79, 0.95];
@@ -494,8 +494,17 @@ function startMap() {
         estateZoom.append(button);
       }
 
+      // Keep networks visible at overview scale and reveal device points as users zoom in.
+      const overviewPointScale = 8000;
+      const originalPointScales = new Map();
+      function applyPointScale(layer, originalScale) {
+        layer.minScale = activeMode === "all"
+          ? Math.min(originalScale || overviewPointScale, overviewPointScale)
+          : originalScale;
+      }
       function selectMode(mode) {
         activeMode = mode;
+        for (const [layer, originalScale] of originalPointScales) applyPointScale(layer, originalScale);
         for (const [key, group] of utilityGroups) {
           group.visible = mode === "all" || key === mode;
           const details = document.getElementById("details-" + key);
@@ -516,6 +525,15 @@ function startMap() {
       if (locationLayer) locationLayer.visible = true;
       for (const {layer} of layerToggles) layer.visible = true;
       selectMode(page === "emergency" ? "area" : page);
+      for (const {layer} of layerToggles) {
+        if (layer.type !== "feature") continue;
+        layer.load().then(() => {
+          if (layer.geometryType !== "point" && layer.geometryType !== "multipoint") return;
+          const originalScale = layer.minScale || 0;
+          originalPointScales.set(layer, originalScale);
+          applyPointScale(layer, originalScale);
+        }).catch(error => console.warn("Utility layer:", layer.title, error));
+      }
       map.add(trees);
       for (const layer of estates) {
         const renderer = layer.renderer;
