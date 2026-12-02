@@ -40,7 +40,7 @@ summary{cursor:pointer}
 .fold-legend ul{list-style:none;padding:0 12px;margin:0 0 7px}
 .fold-legend li{display:flex;align-items:center;gap:7px;padding:3px 0;font-size:12px}
 .swatch,.tree-key{width:13px;height:13px;flex:none;border-radius:3px}
-.swatch.industrial{background:#ab63bb}.swatch.free-zone{background:#ffe34f}.swatch.green{background:#53a546}.swatch.utility{background:#3cbad0}
+.swatch.industrial{background:#8e80aa}.swatch.free-zone{background:#ffe34f}.swatch.green{background:#53a546}.swatch.utility{background:#3cbad0}
 .swatch.office{background:#2c2240;border-radius:50%}.tree-key{background:#126646;clip-path:polygon(50% 0,100% 77%,61% 77%,61% 100%,39% 100%,39% 77%,0 77%)}
 #utility-legend .esri-legend{font-size:12px}
 .canvas{grid-column:2;grid-row:1;position:relative;min-width:0;min-height:0;background:#edf1ee}
@@ -449,7 +449,7 @@ function startMap() {
         "Praksa Industrial Estate","Bang Poo North Industrial Estate","Bang Poo Industrial Estate"
       ].includes(layer.title));
       function estateFill(label) {
-        let color = [151, 94, 169, 0.65];
+        let color = [142, 128, 170, 0.65];
         if (label.includes("พื้นที่สีเขียว")) color = [83, 165, 70, 0.94];
         else if (label.includes("ระบบสาธารณูปโภค")) color = [60, 186, 208, 0.93];
         else if (label.includes("เขตประกอบการเสรี")) color = [255, 227, 79, 0.95];
