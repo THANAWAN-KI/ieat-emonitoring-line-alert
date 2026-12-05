@@ -3,13 +3,36 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-04T19:05:36.110108+00:00",
+    "fetchedAt": "2026-12-05T02:27:32.585671+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1796220941000,
-    "latestEvent": 1796408845000
+    "oldestEvent": 1796257750000,
+    "latestEvent": 1796415753000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17536",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.403,
+          19.602,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.3,
+        "place": "ประเทศลาว",
+        "time": 1796415753000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17536",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17535",
@@ -210,29 +233,6 @@
         "place": "ประเทศเมียนมา",
         "time": 1796257750000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17527",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17526",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.742,
-          19.783,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 1.5,
-        "place": "ต.ป่าก่อดำ อ.แม่ลาว จ.เชียงราย",
-        "time": 1796220941000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17526",
         "source": "TMD",
         "types": "",
         "detail": null,
