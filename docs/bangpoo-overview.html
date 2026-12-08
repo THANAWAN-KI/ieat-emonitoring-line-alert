@@ -432,7 +432,7 @@ aside #groups[data-dedicated] button[aria-pressed=true]{
 <button type="button" id="fullscreen" aria-label="เต็มจอ" title="เต็มจอ"></button>
 </div>
 <section class="panel" id="layer-panel" hidden><h2>ชั้นข้อมูล</h2><div id="layers"></div></section>
-<section class="panel map-tool-panel" id="basemap-panel" hidden><h2>แผนที่ฐาน</h2><button type="button" data-basemap="light" aria-pressed="true">แผนที่โทนสว่าง</button> <button type="button" data-basemap="satellite" aria-pressed="false">ภาพถ่ายดาวเทียม</button></section>
+<section class="panel map-tool-panel" id="basemap-panel" hidden><h2>แผนที่ฐาน</h2><button type="button" data-basemap="light" aria-pressed="true">แผนที่ถนนโทนครีม</button> <button type="button" data-basemap="satellite" aria-pressed="false">ภาพถ่ายดาวเทียม</button></section>
 <section class="panel map-tool-panel" id="measure-panel" hidden><h2>วัดระยะทางเส้นตรง</h2><p id="measure-status" role="status">คลิกจุดเริ่มต้นและจุดปลายทางบนแผนที่</p><button id="measure-reset" type="button">เริ่มวัดใหม่</button></section>
 <p id="map-tool-status" role="status" hidden></p>
 <section class="panel" id="search-panel" hidden><div id="search"></div></section>
@@ -517,8 +517,8 @@ let fallbackTiles;
 let activeView;
 let dashboardBasemap;
 let selectedBasemap = "light";
-const lightTileRoot = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer";
-const lightTileCredit = "Tiles © Esri, HERE, Garmin, OpenStreetMap contributors";
+const lightTileRoot = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer";
+const lightTileCredit = "Tiles © Esri, HERE, Garmin, USGS, NGA";
 const satelliteTileCredit = "Tiles © Esri";
 const toolStatus = document.querySelector("#map-tool-status");
 const measurePanel = document.querySelector("#measure-panel");
@@ -617,7 +617,6 @@ for (const button of document.querySelectorAll("[data-basemap]")) {
       fallbackMap.attributionControl.removeAttribution(previousCredit);
       fallbackTiles.options.attribution = credit;
       fallbackMap.attributionControl.addAttribution(credit);
-      fallbackTiles.options.maxNativeZoom = basemap === "satellite" ? 19 : 16;
       fallbackTiles.setUrl(fallbackTilesUrl(basemap));
     }
     for (const option of document.querySelectorAll("[data-basemap]")) {
@@ -758,7 +757,7 @@ function launchFallbackMap() {
   fallbackMap = L.map(host, { zoomControl: false, attributionControl: true });
   fallbackMap.on("click", event => measurePoint(event.latlng.lat, event.latlng.lng));
   fallbackTiles = L.tileLayer(fallbackTilesUrl(selectedBasemap), {
-    maxZoom: 20, maxNativeZoom: selectedBasemap === "satellite" ? 19 : 16,
+    maxZoom: 20, maxNativeZoom: 19,
     attribution: selectedBasemap === "satellite" ? satelliteTileCredit : lightTileCredit
   }).addTo(fallbackMap);
   document.querySelector("#map").style.visibility = "hidden";
@@ -1039,7 +1038,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
     const map = new WebMap({ portalItem: { id: overviewMapId, portal: { url: "https://ieat.maps.arcgis.com" } } });
     await map.load();
     dashboardBasemap = new Basemap({
-      title: "แผนที่โทนสว่าง",
+      title: "แผนที่ถนนโทนครีม",
       baseLayers: [new TileLayer({ url: lightTileRoot })]
     });
     map.basemap = selectedBasemap === "satellite" ? "satellite" : dashboardBasemap;
