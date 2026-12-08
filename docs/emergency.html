@@ -116,7 +116,7 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 .wind-compass svg{width:24px;height:46px;transform-origin:center;overflow:visible}
 .wind-map-arrow,.wind-speed-tag{pointer-events:none}
 .wind-map-arrow svg{display:block;width:100%;height:100%}
-.wind-speed-tag{background:#17212b;color:#fff;border:1px solid #ffdf42;border-radius:6px;padding:4px 7px;font:700 12px/1.35 Sarabun,sans-serif;box-shadow:0 2px 5px #0008;white-space:nowrap}
+.wind-speed-tag{background:#fff;color:#473066;border:1px solid #a48ebc;border-radius:6px;padding:4px 7px;font:700 12px/1.35 Sarabun,sans-serif;box-shadow:0 2px 5px #251c3540;white-space:nowrap}
 .wind-speed-tag::before{display:none}
 .incident-map-pin{filter:drop-shadow(0 2px 3px #54252749)}
 @media(max-width:850px){
@@ -203,7 +203,7 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
     <span>ลมที่จุดเกิดเหตุ · ลูกศรชี้ทิศที่ลมพัดไป</span>
     <strong id="windDirection"></strong><small id="windSpeed"></small>
     <small>ค่าประมาณจากแบบจำลอง Open-Meteo ที่ระดับ 10 ม.</small>
-    <small>เส้นบนแผนที่แสดงทิศทางลม</small>
+    <small>แถบสีม่วงเป็นสัญลักษณ์แสดงแนวทิศลม</small>
   </div>
 </div>
 <p id="mapStatus" role="status">กำลังโหลดแผนที่…</p>
@@ -233,12 +233,7 @@ const pointMeters = radius => radius * 1000;
 const recordsElement = get("records");
 const incidentIcon = "data:image/svg+xml," + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 76\"><defs><linearGradient id=\"red\" x2=\"0%\" y2=\"100%\"><stop stop-color=\"#ff6667\"/><stop offset=\"1\" stop-color=\"#f23c42\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"72\" rx=\"12\" ry=\"3\" fill=\"#652c25\" opacity=\".18\"/><path fill=\"url(#red)\" d=\"M32 1a30 30 0 0 1 9 58l-9 13-9-13A30 30 0 0 1 32 1Z\"/><circle cx=\"32\" cy=\"31\" r=\"12\" fill=\"#bf2b2b\"/></svg>");
 const windArrowSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 82\" aria-hidden=\"true\"><path d=\"M21 5 37 50 21 39 5 50Z\" fill=\"#000000\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
-const windMapArrowSvg = windArrowSvg
-  .replace('viewBox="0 0 42 82"', 'viewBox="0 0 42 55"')
-  .replace('fill="#000000"', 'fill="#ffdf42"')
-  .replace('stroke="#fff"', 'stroke="#17212b"')
-  .replace('stroke-width="3.5"', 'stroke-width="4"');
-const windArrowIcon = "data:image/svg+xml," + encodeURIComponent(windMapArrowSvg);
+const windMapArrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 19 19 11 15 3 19Z" fill="#563880" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 const windDirections = ["เหนือ","ตะวันออกเฉียงเหนือ","ตะวันออก","ตะวันออกเฉียงใต้","ใต้","ตะวันตกเฉียงใต้","ตะวันตก","ตะวันตกเฉียงเหนือ"];
 const windDirection = degrees => windDirections[Math.round(degrees / 45) % 8];
 let windReading, windRequest;
@@ -411,6 +406,11 @@ function drawIncident() {
   const bearing = windBearing(windReading);
   const tip = incident && bearing !== null ? windTip(incident.point,bearing,reportRadius) : null;
   const speedLabel = tip ? windReading.windSpeed.toLocaleString("th-TH") + " กม./ชม." : "";
+  const sector = tip ? [
+    incident.point,
+    ...Array.from({length:9}, (_, index) => windTip(incident.point,bearing-20+index*5,reportRadius)),
+    incident.point
+  ] : null;
   if (view) {
     graphics.removeAll();
     if (!incident) return;
@@ -427,13 +427,16 @@ function drawIncident() {
         paths:[[[incident.point[1],incident.point[0]],[tip[1],tip[0]]]]};
       const point = {type:"point",longitude:tip[1],latitude:tip[0]};
       graphics.addMany([
-        new arcLibrary.Graphic({geometry:line,symbol:{type:"simple-line",color:"#17212b",width:8}}),
-        new arcLibrary.Graphic({geometry:line,symbol:{type:"simple-line",color:"#ffdf42",width:4.5}}),
-        new arcLibrary.Graphic({geometry:point,
-          symbol:{type:"picture-marker",url:windArrowIcon,width:35,height:45,angle:bearing}}),
+        new arcLibrary.Graphic({
+          geometry:{type:"polygon",rings:[sector.map(([lat,lng])=>[lng,lat])],spatialReference:{wkid:4326}},
+          symbol:{type:"simple-fill",color:[112,85,151,.16],outline:{color:"#71539b",width:1.4,style:"short-dash"}}
+        }),
+        new arcLibrary.Graphic({geometry:line,symbol:{type:"simple-line",color:"#563880",width:2}}),
+        new arcLibrary.Graphic({geometry:point,symbol:{type:"simple-marker",path:"M0 -8 L6 6 L0 3 L-6 6 Z",
+          size:13,angle:(bearing-view.rotation+360)%360,color:"#563880",outline:{color:"#fff",width:1.25}}}),
         new arcLibrary.Graphic({geometry:point,symbol:{
-          type:"text",text:speedLabel,color:"#fff",haloColor:"#17212b",haloSize:2.5,
-          xoffset:23,yoffset:0,horizontalAlignment:"left",font:{family:"Sarabun",size:11,weight:"bold"}
+          type:"text",text:speedLabel,color:"#473066",haloColor:"#fff",haloSize:2,
+          yoffset:-15,font:{family:"Sarabun",size:10,weight:"bold"}
         }})
       ]);
     }
@@ -449,15 +452,16 @@ function drawIncident() {
       radius,color:"#ff737a",weight:3.2,fillColor:"#ff737a",fillOpacity:.10,interactive:false
     }).addTo(overlays);
     if (tip) {
-      L.polyline([incident.point,tip],{color:"#17212b",weight:10,interactive:false}).addTo(overlays);
-      L.polyline([incident.point,tip],{color:"#ffdf42",weight:5.5,interactive:false}).addTo(overlays);
+      L.polygon(sector,{className:"wind-sector",color:"#71539b",weight:2,dashArray:"6 4",
+        fillColor:"#705597",fillOpacity:.16,interactive:false}).addTo(overlays);
+      L.polyline([incident.point,tip],{color:"#563880",weight:2.5,interactive:false}).addTo(overlays);
       const graphic = document.createElement("div");
       graphic.innerHTML = windMapArrowSvg;
       graphic.style.transform = "rotate(" + bearing + "deg)";
       L.marker(tip,{interactive:false,icon:L.divIcon({
-        className:"wind-map-arrow",html:graphic,iconSize:[35,45],iconAnchor:[17.5,22.5]
+        className:"wind-map-arrow",html:graphic,iconSize:[22,22],iconAnchor:[11,11]
       })}).addTo(overlays).bindTooltip(speedLabel,{
-        permanent:true,direction:"right",offset:[18,0],className:"wind-speed-tag",opacity:1
+        permanent:true,direction:"bottom",offset:[0,11],className:"wind-speed-tag",opacity:1
       });
     }
     L.marker(incident.point,{interactive:false,icon:L.icon({
