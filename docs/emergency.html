@@ -55,16 +55,36 @@ aside .record > strong,aside .record > small{min-width:0;overflow-wrap:anywhere}
 aside .record dl{margin:5px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:8px;font-size:.84rem;overflow-wrap:anywhere}
 aside .record dd{margin:0}
 @media(max-width:850px){main{border-radius:17px}aside{padding:13px}aside .step{padding:9px 10px}}
+nav.emergency-rail{
+  position:fixed;z-index:600;inset:16px auto 16px 16px;width:58px;padding:6px;
+  display:grid;grid-template-rows:auto 1fr;gap:0;justify-items:center;background:#fff;
+  border:1px solid #edf0f3;border-radius:24px;box-shadow:0 3px 12px #253d5017
+}
+.emergency-rail .rail-tools{align-self:center}
+.emergency-rail button{
+  display:grid;place-items:center;width:42px;height:42px;min-height:0;padding:0;border:0;
+  border-radius:50%;background:#2d66de;color:#fff;box-shadow:0 5px 12px #2d66de35
+}
+.emergency-rail button:hover{background:#2358c7;color:#fff}
+.emergency-rail .tool-icon{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
+@media(max-width:850px){
+  nav.emergency-rail{
+    position:absolute;inset:18px auto auto 18px;width:auto;display:flex;align-items:center;
+    gap:5px;padding:5px;border-radius:16px;background:#fffffff5
+  }
+  nav.emergency-rail button{width:34px;height:34px}
+  .emergency-rail .tool-icon{width:17px;height:17px}
+}
 </style>
 </head>
 <body>
-<nav aria-label="เมนู EMCC">
-<a href="https://emcc-gis.pages.dev/" aria-label="หน้าแรก EMCC" title="หน้าแรก EMCC">⌂</a>
-<a href="./fire-report.html?view=data&amp;hazard=fire#riskCoverage" aria-label="วิเคราะห์เหตุไฟไหม้" title="วิเคราะห์เหตุไฟไหม้">▤</a>
-<a href="https://ieat.maps.arcgis.com/apps/dashboards/c85ee4af24994d528226a883a8fc3f14" aria-label="Emergency Dashboard" title="Emergency Dashboard">▦</a>
+<nav class="emergency-rail" aria-label="เครื่องมือ GIS">
+<button type="button" id="sidebar-toggle" aria-controls="emergency-sidebar" aria-expanded="true" aria-label="ปิดแถบข้อมูล" title="ปิดแถบข้อมูล"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<div class="rail-tools"><button id="overview" type="button" aria-pressed="true" title="ภาพรวม" aria-label="กลับมุมมองภาพรวม"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM6 13l4-4 3 2 4-5M12 17v3m-4 2 4-2 4 2"/></svg></button></div>
 </nav>
 <main id="riskCoverage">
-<aside aria-label="วิเคราะห์เหตุฉุกเฉิน">
+<aside id="emergency-sidebar" aria-label="วิเคราะห์เหตุฉุกเฉิน">
 <h1 class="sidebar-title">🚨 Emergency</h1>
 <h2>ค้นหาจุดเกิดเหตุ</h2>
 <section class="step" aria-labelledby="pointTitle">
@@ -419,6 +439,17 @@ get("pick").addEventListener("click",()=>{
 get("zoomIn").addEventListener("click",()=>{if(view)view.zoom++;else map?.zoomIn();});
 get("zoomOut").addEventListener("click",()=>{if(view)view.zoom--;else map?.zoomOut();});
 get("homeMap").addEventListener("click",home);
+get("overview").addEventListener("click",home);
+get("sidebar-toggle").addEventListener("click",event=>{
+  const sidebar = get("emergency-sidebar");
+  sidebar.hidden = !sidebar.hidden;
+  const button = event.currentTarget;
+  const label = sidebar.hidden ? "เปิดแถบข้อมูล" : "ปิดแถบข้อมูล";
+  button.setAttribute("aria-expanded", String(!sidebar.hidden));
+  button.setAttribute("aria-label", label);
+  button.title = label;
+  requestAnimationFrame(() => map?.invalidateSize());
+});
 get("layerSelect").addEventListener("change",refresh);
 get("radiusForm").addEventListener("submit",event=>{
   event.preventDefault();
