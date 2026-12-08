@@ -145,7 +145,6 @@ aside .card[aria-pressed=true]{background:#fffffff2}
 <div id="map"></div>
 <div id="selection" class="selection" hidden aria-live="polite"><div class="selection-head"><strong></strong><span class="selection-badge">เลือกอยู่</span></div><div class="selection-data"><div><small>ชั้นข้อมูล</small><b id="selection-layer"></b></div><div><small>แหล่งข้อมูล</small><b>ArcGIS Online · กนอ.</b></div></div></div>
 <div class="toolbar">
-<select id="layer" aria-label="เลือกชั้นข้อมูล" disabled><option value="">ทุกชั้นข้อมูลในหมวด</option></select>
 <button type="button" data-panel="search-panel" aria-expanded="false">ค้นหาในแผนที่</button>
 <button type="button" id="fullscreen">เต็มจอ</button>
 </div>
@@ -157,7 +156,7 @@ aside .card[aria-pressed=true]{background:#fffffff2}
 <a href="https://experience.arcgis.com/experience/65bf44f9e9374eb2932c1b8415cf3fd2" target="_blank" rel="noopener">เปิดแผนที่ใน ArcGIS</a></div>
 </section>
 </main>
-<script>const selector = document.querySelector("#layer");
+<script>
 const statusText = document.querySelector("#status");
 const results = document.querySelector("#results");
 const notice = document.querySelector("#notice");
@@ -385,6 +384,7 @@ async function initialize(WebMap, MapView, symbolUtils) {
       "Bang Poo Industrial Estate": "นิคมอุตสาหกรรมบางปู"
     };
     let activeGroup = groups[0];
+    let selectedLayer = null;
     let request = 0;
     let selection = 0;
     let highlight;
@@ -445,7 +445,7 @@ async function initialize(WebMap, MapView, symbolUtils) {
       const current = ++request;
       clearSelection();
       results.replaceChildren();
-      const selected = activeGroup.layers.find(layer => layer.id === selector.value);
+      const selected = selectedLayer;
       const search = filter.value.trim().toLowerCase();
       for (const [layer, visible] of initialVisibility) layer.visible = visible;
       if (selected || activeGroup !== groups[0]) {
@@ -465,7 +465,7 @@ async function initialize(WebMap, MapView, symbolUtils) {
           showCard(title, activeGroup === groups[0] ? "ขอบเขตพื้นที่" : "ชั้นข้อมูลระบบ" + activeGroup.label,
             "ดูบนแผนที่", async event => {
               if (activeGroup !== groups[0]) {
-                selector.value = layer.id;
+                selectedLayer = layer;
                 filter.value = "";
                 render();
                 return;
@@ -532,9 +532,7 @@ async function initialize(WebMap, MapView, symbolUtils) {
     function setGroup(group) {
       activeGroup = group;
       filter.value = "";
-      selector.replaceChildren(new Option("ทุกชั้นข้อมูลในหมวด", ""));
-      for (const layer of group.layers) selector.add(new Option(estateNames[layer.title] || layer.title, layer.id));
-      selector.disabled = !group.layers.length;
+      selectedLayer = null;
       for (const button of tabs.children) button.setAttribute("aria-pressed", String(button.textContent === group.label));
       render();
     }
@@ -551,7 +549,6 @@ async function initialize(WebMap, MapView, symbolUtils) {
       clearTimeout(debounce);
       debounce = setTimeout(render, 250);
     });
-    selector.addEventListener("change", render);
     document.querySelector("#overview").addEventListener("click", () => {
       setGroup(groups[0]);
       view.goTo(initialViewpoint).catch(() => {});
