@@ -752,7 +752,8 @@ function launchFallbackMap() {
   document.querySelector("#map-fallback")?.remove();
   if (dedicatedGroup) {
     fallbackMap.setView([13.5442, 100.6602], 15);
-    statusText.textContent = "ชั้นข้อมูลและสัญลักษณ์ต้นฉบับต้องใช้ WebGL2";
+    setToolStatus("การแสดงสัญลักษณ์ต้นฉบับบนแผนที่ต้องใช้ WebGL2");
+    void loadUtilityRecords();
     return;
   }
   focusFallback(activeArea);
@@ -785,6 +786,126 @@ function launchFallbackMap() {
         if (categoryTabs.firstElementChild.getAttribute("aria-pressed") === "true") renderAreas();
       }
     }).catch(() => {});
+  }
+}
+
+function utilityRecordFields(attributes, publicFields) {
+  const fields = document.createElement("dl");
+  fields.className = "card-detail record-fields";
+  for (const [field, label] of publicFields) {
+    const value = attributes[field];
+    if (value == null || value === "") continue;
+    const row = document.createElement("div");
+    row.className = "record-field";
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = label || field;
+    description.textContent = String(value);
+    row.append(term, description);
+    fields.append(row);
+  }
+  return fields;
+}
+
+async function loadUtilityRecords() {
+  const groupTitle = ["", "ผังท่อประปา", "แนวเส้นท่อและบ่อพักน้ำเสีย", "แนวท่อโครงข่ายก๊าซธรรมชาติ"][dedicatedGroup];
+  const filter = document.querySelector("#filter");
+  let layerList = [];
+  let activeLayer;
+  let records = [];
+  let request = 0;
+  const getJson = async url => {
+    const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error("ArcGIS request failed");
+    const result = await response.json();
+    if (result.error) throw new Error(result.error.message);
+    return result;
+  };
+  function findGroup(layers) {
+    for (const layer of layers) {
+      if (layer.title === groupTitle && layer.layers) return layer.layers;
+      const match = findGroup(layer.layers ?? []);
+      if (match) return match;
+    }
+  }
+  function flatten(layers) {
+    return layers.flatMap(layer => layer.layers ? flatten(layer.layers) : layer.url ? [layer] : []);
+  }
+  function render() {
+    if (sdkReady) return;
+    results.replaceChildren();
+    const term = filter.value.trim().toLowerCase();
+    const list = (activeLayer ? records : layerList).filter(item => item.title.toLowerCase().includes(term));
+    for (const item of list) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "card feature-card";
+      card.setAttribute("aria-pressed", "false");
+      const label = document.createElement("strong");
+      label.textContent = item.title;
+      const action = document.createElement("span");
+      action.textContent = "รายละเอียด";
+      card.append(label, action);
+      card.addEventListener("click", () => {
+        if (!activeLayer) void select(item);
+        else {
+          const open = card.getAttribute("aria-pressed") !== "true";
+          for (const row of results.children) row.setAttribute("aria-pressed", String(open && row === card));
+        }
+      });
+      if (activeLayer) card.append(utilityRecordFields(item.attributes, item.fields));
+      results.append(card);
+    }
+    statusText.textContent = list.length + (activeLayer ? " รายการ" : " ชั้นข้อมูล");
+  }
+  async function select(layer) {
+    const current = ++request;
+    activeLayer = layer;
+    filter.value = "";
+    results.replaceChildren();
+    resultsLayerTitle.textContent = layer.title;
+    resultsLayerTitle.hidden = false;
+    statusText.textContent = "กำลังโหลดรายการ…";
+    try {
+      const info = await getJson(layer.url + "?f=json");
+      const fields = new Map((layer.popupInfo?.fieldInfos ?? []).filter(field => field.visible !== false)
+        .map(field => [field.fieldName, field.label]));
+      for (const name of [info.displayField, info.objectIdField].filter(Boolean)) {
+        if (!fields.has(name)) fields.set(name, info.fields?.find(field => field.name === name)?.alias ?? name);
+      }
+      const available = new Set(info.fields?.map(field => field.name));
+      for (const field of fields.keys()) if (!available.has(field)) fields.delete(field);
+      const query = new URLSearchParams({ f: "json", where: layer.layerDefinition?.definitionExpression || "1=1",
+        outFields: [...fields.keys()].join(","), returnGeometry: "false", resultRecordCount: "100" });
+      const data = await getJson(layer.url.replace(/\/$/, "") + "/query?" + query);
+      if (sdkReady || current !== request) return;
+      records = data.features.map(({ attributes }) => ({
+        attributes, fields, title: String(attributes[info.displayField] || attributes[info.objectIdField] || layer.title)
+      }));
+      render();
+    } catch {
+      if (!sdkReady && current === request) statusText.textContent = "โหลดรายละเอียดไม่สำเร็จ";
+    }
+  }
+  function reset() {
+    if (sdkReady) return;
+    request++;
+    activeLayer = undefined;
+    filter.value = "";
+    resultsLayerTitle.hidden = true;
+    render();
+  }
+  try {
+    statusText.textContent = "กำลังโหลดชั้นข้อมูล…";
+    const data = await getJson("https://ieat.maps.arcgis.com/sharing/rest/content/items/" + overviewMapId + "/data?f=json");
+    if (sdkReady) return;
+    layerList = flatten(findGroup(data.operationalLayers ?? []) ?? []);
+    filter.addEventListener("input", render);
+    overviewTool.addEventListener("click", reset);
+    categoryTabs.children[dedicatedGroup].addEventListener("click", reset);
+    render();
+  } catch {
+    if (!sdkReady) statusText.textContent = "โหลดชั้นข้อมูลไม่สำเร็จ";
   }
 }
 
@@ -1053,20 +1174,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
         for (const field of [layer.displayField, layer.objectIdField].filter(Boolean)) {
           if (!publicFields.has(field)) publicFields.set(field, layer.fields.find(info => info.name === field)?.alias ?? field);
         }
-        const fields = document.createElement("dl");
-        fields.className = "card-detail record-fields";
-        for (const [field, label] of publicFields) {
-          const value = feature.attributes[field];
-          if (value == null || value === "") continue;
-          const row = document.createElement("div");
-          row.className = "record-field";
-          const term = document.createElement("dt");
-          const description = document.createElement("dd");
-          term.textContent = label || field;
-          description.textContent = String(value);
-          row.append(term, description);
-          fields.append(row);
-        }
+        const fields = utilityRecordFields(feature.attributes, publicFields);
         if (fields.children.length) card.append(fields);
       }
       card.addEventListener("click", action);
