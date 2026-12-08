@@ -163,6 +163,45 @@ aside .card-detail{border-left-color:var(--left-blue)}
 @media(max-width:420px){
   aside .tabs button{font-size:.79rem;padding:7px 2px}
 }
+
+/* Map tools and layer key */
+.toolbar{inset:clamp(18px,12vh,110px) 16px auto auto;flex-direction:column;align-items:center}
+.toolbar button{
+  display:grid;place-items:center;width:42px;height:42px;padding:0;
+  color:#334f69;background:#fff;border:1px solid #dce7f2;border-radius:50%;
+}
+.toolbar button:hover,.toolbar button[aria-expanded=true]{background:#eaf3ff;color:#245bb9}
+.toolbar button::before{margin:0;font-size:19px}
+.toolbar button[data-panel="search-panel"]::before{content:none}
+.toolbar svg,.legend-action svg{
+  width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+#legend-panel{
+  left:auto;right:16px;top:auto;bottom:34px;width:min(310px,calc(100vw - 32px));
+  max-height:38dvh;border:1px solid #dce7f2;border-radius:17px;
+  padding:11px 13px;background:#fff;box-shadow:0 5px 22px #20365526;
+}
+.legend-head{display:flex;align-items:center;gap:6px}
+.legend-head h2{margin:0;flex:1;color:#244460}
+.legend-action{
+  display:grid;place-items:center;width:31px;height:31px;padding:0;
+  border:0;border-radius:8px;background:#edf4fc;color:#365c80;
+}
+.legend-action:hover,.legend-action[aria-expanded=true]:not(#legend-toggle){background:#dcecff}
+#legend-toggle::before{content:"+";font-size:19px;line-height:1}
+#legend-toggle[aria-expanded=true]::before{content:"−"}
+#legend-body{padding-top:8px}
+#legend .esri-legend__service{padding:5px 0}
+.legend-fallback{display:flex;align-items:center;gap:9px;font-size:.875rem;color:#536479}
+.legend-fallback::before{content:"";width:16px;height:12px;border:2px solid #587798;background:#d8e6f7;border-radius:3px}
+.app:has(#legend-panel:not([hidden])) .selection{bottom:calc(38dvh + 42px)}
+@media(max-width:760px){
+  .toolbar{right:8px;top:8px}
+  .toolbar button{width:36px;height:36px}
+  #legend-panel{right:8px;bottom:calc(40dvh + 16px);width:min(260px,calc(100vw - 16px));max-height:22dvh}
+  .app:has(#legend-panel:not([hidden])) .selection{bottom:calc(62dvh + 22px)}
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -175,7 +214,7 @@ aside .card-detail{border-left-color:var(--left-blue)}
 <div class="brand">GIS</div>
 <button id="overview" type="button" title="ภาพรวม" aria-label="กลับมุมมองภาพรวม"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/></svg></button>
 <button type="button" title="ชั้นข้อมูล" data-panel="layer-panel" aria-label="ชั้นข้อมูล" aria-expanded="false"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button>
-<button type="button" title="คำอธิบายสัญลักษณ์" data-panel="legend-panel" aria-label="คำอธิบายสัญลักษณ์" aria-expanded="false"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></button>
+<button type="button" title="คำอธิบายสัญลักษณ์" data-panel="legend-panel" aria-label="คำอธิบายสัญลักษณ์" aria-expanded="true"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></button>
 <button type="button" title="ข้อมูลแผนที่" class="tail" data-panel="info-panel" aria-label="ข้อมูลแผนที่" aria-expanded="false"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-5a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3z"/></svg></button>
 </nav>
 <aside>
@@ -190,13 +229,20 @@ aside .card-detail{border-left-color:var(--left-blue)}
 <div id="map"></div>
 <div id="selection" class="selection" hidden aria-live="polite"><div class="selection-head"><strong></strong><span class="selection-badge">เลือกอยู่</span></div><div class="selection-data"><div><small>ชั้นข้อมูล</small><b id="selection-layer"></b></div><div><small>แหล่งข้อมูล</small><b>ArcGIS Online · กนอ.</b></div></div></div>
 <div class="toolbar">
-<button type="button" data-panel="search-panel" aria-expanded="false">ค้นหาในแผนที่</button>
-<button type="button" id="fullscreen">เต็มจอ</button>
+<button type="button" data-panel="search-panel" aria-expanded="false" aria-label="ค้นหาในแผนที่" title="ค้นหาในแผนที่"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></button>
+<button type="button" id="fullscreen" aria-label="เต็มจอ" title="เต็มจอ"></button>
 </div>
 <section class="panel" id="layer-panel" hidden><h2>ชั้นข้อมูล</h2><div id="layers"></div></section>
 <section class="panel" id="search-panel" hidden><div id="search"></div></section>
 <section class="panel" id="info-panel" hidden><h2>แหล่งข้อมูล</h2><a href="https://experience.arcgis.com/experience/65bf44f9e9374eb2932c1b8415cf3fd2" target="_blank" rel="noopener">เปิด Experience Builder ของ กนอ.</a><br><a href="https://ieat.maps.arcgis.com/home/item.html?id=8894da8f95ea425fba171dc68ce4cc6b" target="_blank" rel="noopener">ดูรายการ Web Map ของ กนอ.</a></section>
-<section class="panel" id="legend-panel" hidden><h2>คำอธิบายสัญลักษณ์</h2><div id="legend"></div></section>
+<section class="panel" id="legend-panel" aria-labelledby="legend-title">
+<div class="legend-head">
+<button class="legend-action" type="button" id="legend-toggle" aria-controls="legend-body" aria-expanded="true" aria-label="ย่อสัญลักษณ์" title="ย่อสัญลักษณ์"></button>
+<h2 id="legend-title">สัญลักษณ์</h2>
+<button class="legend-action" type="button" data-panel="layer-panel" aria-expanded="false" aria-label="จัดการชั้นข้อมูล" title="จัดการชั้นข้อมูล"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></button>
+</div>
+<div id="legend-body"><p id="legend-fallback" class="legend-fallback" hidden>ขอบเขตนิคมอุตสาหกรรม</p><div id="legend"></div></div>
+</section>
 <div id="notice" role="status"><span>กำลังโหลดแผนที่…</span>
 <a href="https://experience.arcgis.com/experience/65bf44f9e9374eb2932c1b8415cf3fd2" target="_blank" rel="noopener">เปิดแผนที่ใน ArcGIS</a></div>
 </section>
@@ -211,9 +257,21 @@ for (const button of document.querySelectorAll("[data-panel]")) {
   const panel = document.getElementById(button.dataset.panel);
   button.addEventListener("click", () => {
     panel.hidden = !panel.hidden;
-    button.setAttribute("aria-expanded", String(!panel.hidden));
+    for (const control of document.querySelectorAll(`[data-panel="${panel.id}"]`)) {
+      control.setAttribute("aria-expanded", String(!panel.hidden));
+    }
   });
 }
+
+const legendToggle = document.querySelector("#legend-toggle");
+const legendBody = document.querySelector("#legend-body");
+const legendFallback = document.querySelector("#legend-fallback");
+legendToggle.addEventListener("click", () => {
+  legendBody.hidden = !legendBody.hidden;
+  legendToggle.setAttribute("aria-expanded", String(!legendBody.hidden));
+  legendToggle.title = legendBody.hidden ? "ขยายสัญลักษณ์" : "ย่อสัญลักษณ์";
+  legendToggle.setAttribute("aria-label", legendToggle.title);
+});
 
 fullscreen.hidden = !document.fullscreenEnabled;
 fullscreen.addEventListener("click", async () => {
@@ -221,7 +279,8 @@ fullscreen.addEventListener("click", async () => {
   else await document.documentElement.requestFullscreen();
 });
 document.addEventListener("fullscreenchange", () => {
-  fullscreen.textContent = document.fullscreenElement ? "ออกจากเต็มจอ" : "เต็มจอ";
+  fullscreen.title = document.fullscreenElement ? "ออกจากเต็มจอ" : "เต็มจอ";
+  fullscreen.setAttribute("aria-label", fullscreen.title);
 });
 
 const summary = document.querySelector("#selection");
@@ -292,6 +351,7 @@ function launchFallbackMap() {
   host.setAttribute("aria-label", "แผนที่ 2D ขอบเขตนิคมอุตสาหกรรมบางปู");
   document.querySelector("#map").after(host);
   fallbackMap = L.map(host, { zoomControl: false, attributionControl: true });
+  legendFallback.hidden = false;
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
     { maxZoom: 19, attribution: "Esri, HERE, Garmin, USGS" }).addTo(fallbackMap);
   notice.hidden = true;
@@ -392,6 +452,7 @@ async function initialize(WebMap, MapView, symbolUtils) {
     await view.when();
 
     sdkReady = true;
+    legendFallback.hidden = true;
     fallbackMap?.remove();
     fallbackMap = undefined;
     document.querySelector("#map-lite")?.remove();
