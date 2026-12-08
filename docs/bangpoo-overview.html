@@ -310,7 +310,7 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
 <button type="button" id="fullscreen" aria-label="เต็มจอ" title="เต็มจอ"></button>
 </div>
 <section class="panel" id="layer-panel" hidden><h2>ชั้นข้อมูล</h2><div id="layers"></div></section>
-<section class="panel map-tool-panel" id="basemap-panel" hidden><h2>แผนที่ฐาน</h2><button type="button" data-basemap="streets-vector" aria-pressed="true">แผนที่สีมาตรฐาน</button> <button type="button" data-basemap="satellite" aria-pressed="false">ภาพถ่ายดาวเทียม</button></section>
+<section class="panel map-tool-panel" id="basemap-panel" hidden><h2>แผนที่ฐาน</h2><button type="button" data-basemap="topo-vector" aria-pressed="true">แผนที่สีธรรมชาติ</button> <button type="button" data-basemap="satellite" aria-pressed="false">ภาพถ่ายดาวเทียม</button></section>
 <section class="panel map-tool-panel" id="measure-panel" hidden><h2>วัดระยะทางเส้นตรง</h2><p id="measure-status" role="status">คลิกจุดเริ่มต้นและจุดปลายทางบนแผนที่</p><button id="measure-reset" type="button">เริ่มวัดใหม่</button></section>
 <p id="map-tool-status" role="status" hidden></p>
 <section class="panel" id="search-panel" hidden><div id="search"></div></section>
@@ -469,7 +469,7 @@ for (const control of document.querySelectorAll("[data-map-action]")) {
 }
 
 function fallbackTilesUrl(basemap) {
-  const service = basemap === "satellite" ? "World_Imagery" : "World_Street_Map";
+  const service = basemap === "satellite" ? "World_Imagery" : "World_Topo_Map";
   return `https://server.arcgisonline.com/ArcGIS/rest/services/${service}/MapServer/tile/{z}/{y}/{x}`;
 }
 
@@ -641,7 +641,7 @@ async function initialize(WebMap, MapView, symbolUtils) {
   try {
     const map = new WebMap({ portalItem: { id: "8894da8f95ea425fba171dc68ce4cc6b", portal: { url: "https://ieat.maps.arcgis.com" } } });
     await map.load();
-    map.basemap = "streets-vector";
+    map.basemap = "topo-vector";
     const view = new MapView({ map, container: "map", padding: mapPadding(), ui: { components: ["attribution"] } });
     const panelSize = new ResizeObserver(() => { view.padding = mapPadding(); });
     panelSize.observe(document.querySelector("aside"));
