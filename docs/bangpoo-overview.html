@@ -337,6 +337,26 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
   #legend-panel{bottom:calc(42dvh + 14px)!important}
 }
 
+
+/* Restore the original blue/neutral dashboard palette */
+:root{--accent:#2d66de;--left-blue:#2d66de;--left-blue-soft:#edf2ff;--left-border:#e8edf5}
+.rail,aside{--left-blue:#2d66de;--left-blue-soft:#edf2ff;--left-border:#e8edf5}
+.rail .brand{background:#edf2ff!important;color:#2d66de!important}
+.rail button:hover,.rail button[aria-expanded=true],
+.rail .rail-tools button[aria-pressed=true]{background:#2d66de!important;color:#fff!important;box-shadow:0 5px 12px #2d66de35!important}
+aside .tabs{background:#edf2ff!important}
+aside .tabs button:not([aria-pressed=true]){color:#2453a8!important}
+aside .tabs button[aria-pressed=true]{background:#2d66de!important;color:#fff!important}
+aside .tabs button:hover{background:#dbe7ff!important;color:#2453a8!important}
+aside .card:hover,aside .card[aria-pressed=true],.card:hover,.card[aria-pressed=true]{border-color:#2d66de!important}
+aside .card>span,aside .card[aria-pressed=true]>span,.card span,.selection-badge{background:#edf2ff!important;color:#2453a8!important}
+aside .card-detail,.card-detail{border-left-color:#2d66de!important}
+.toolbar button:hover,.toolbar button[aria-expanded=true]{background:#edf2ff!important;color:#2453a8!important}
+.toolbar #fullscreen::before{color:#326a9b!important}
+.map-tool-panel button[aria-pressed=true]{background:#2d66de!important;border-color:#2d66de!important;color:#fff!important}
+#filter:focus{border-color:#2d66de!important;outline-color:#2d66de!important}
+.selection-badge::before{background:#2d66de!important}
+
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
