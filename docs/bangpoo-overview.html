@@ -479,12 +479,17 @@ document.addEventListener("fullscreenchange", () => {
 
 const source = { href: "https://experience.arcgis.com/experience/65bf44f9e9374eb2932c1b8415cf3fd2" };
 const utilityMaps = new Map([
-  ["water", { title: "ผังท่อประปา", group: 1, id: "a5862d69654643feb6ababffda5ebf70", center: [100.6563593192107, 13.53654368412465] }],
-  ["wastewater", { title: "แนวเส้นท่อและบ่อพักน้ำเสีย", group: 2, id: "ca68360daf5d4f6e9e1938ddaae4f7ea", center: [100.66175608444503, 13.544206837291851] }],
-  ["gas", { title: "แนวท่อก๊าซธรรมชาติ", group: 3, id: "ea5c8f88226248fe974d76d10e737afc", center: [100.66023254779022, 13.544172436543729] }]
+  ["water", { title: "ผังท่อประปา", group: 1, groupTitle: "ผังท่อประปา", id: "a5862d69654643feb6ababffda5ebf70", center: [100.6563593192107, 13.53654368412465] }],
+  ["wastewater", { title: "แนวเส้นท่อและบ่อพักน้ำเสีย", group: 2, groupTitle: "แนวเส้นท่อและบ่อพักน้ำเสีย", id: "ca68360daf5d4f6e9e1938ddaae4f7ea", center: [100.66175608444503, 13.544206837291851] }],
+  ["gas", { title: "แนวท่อก๊าซธรรมชาติ", group: 3, groupTitle: "แนวท่อโครงข่ายก๊าซธรรมชาติ", id: "ea5c8f88226248fe974d76d10e737afc", center: [100.66023254779022, 13.544172436543729] }]
 ]);
 const dedicatedMap = utilityMaps.get(new URLSearchParams(location.search).get("map"));
 const dedicatedScale = 18055.954821524334;
+const overviewMapId = "8894da8f95ea425fba171dc68ce4cc6b";
+const portalUrl = "https://ieat.maps.arcgis.com";
+function isUtilityLayer(title) {
+  return !/^(?:(?:Bang Poo(?: North)?|Praksa|Location)\s+Industrial Estate)$/i.test(title.trim());
+}
 if (dedicatedMap) {
   document.title = dedicatedMap.title + " | นิคมอุตสาหกรรมบางปู";
   const heading = document.querySelector("#dedicated-heading");
@@ -940,16 +945,32 @@ async function launchUtilityFallback(map) {
     return (layers ?? []).flatMap(layer => {
       const visible = parentVisible && layer.visibility !== false;
       if (layer.layers?.length) return flatten(layer.layers, visible);
-      if (!/\/FeatureServer\/\d+\/?$/i.test(layer.url ?? "")) return [];
+      if (!isUtilityLayer(layer.title ?? "") || !/\/FeatureServer\/\d+\/?$/i.test(layer.url ?? "")) return [];
       return [{ title: layer.title, url: layer.url.replace(/\/$/, ""), where: layer.layerDefinition?.definitionExpression || "1=1",
         defaultVisible: visible, type: "polyline", items: [], geometry: L.featureGroup() }];
     });
   }
 
   try {
-    const webmap = await readJson("https://ieat.maps.arcgis.com/sharing/rest/content/items/" + dedicatedMap.id + "/data?f=json");
+    const readWebMap = id => readJson(portalUrl + "/sharing/rest/content/items/" + id + "/data?f=json");
+    try {
+      const webmap = await readWebMap(dedicatedMap.id);
+      entries = flatten(webmap.operationalLayers);
+    } catch {
+      // The shared overview provides the same utility group when its standalone item is unavailable.
+    }
     if (!isCurrent()) return;
-    entries = flatten(webmap.operationalLayers);
+    if (!entries.length) {
+      const overview = await readWebMap(overviewMapId);
+      const groups = [...(overview.operationalLayers ?? [])];
+      const matches = [];
+      for (const group of groups) {
+        if (group.title === dedicatedMap.groupTitle && group.layers?.length) matches.push(group);
+        else groups.push(...(group.layers ?? []));
+      }
+      entries = flatten(matches);
+    }
+    if (!isCurrent()) return;
     const options = document.createElement("div");
     options.className = "utility-layer-options";
     for (const entry of entries) {
@@ -1084,7 +1105,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   let view;
   let panelSize;
   try {
-    const map = new WebMap({ portalItem: { id: dedicatedMap?.id ?? "8894da8f95ea425fba171dc68ce4cc6b", portal: { url: "https://ieat.maps.arcgis.com" } } });
+    const map = new WebMap({ portalItem: { id: dedicatedMap?.id ?? overviewMapId, portal: { url: portalUrl } } });
     await map.load();
     dashboardBasemap = new Basemap({
       title: "แผนที่โทนสว่าง",
@@ -1135,7 +1156,10 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
 
     const defaultGroup = groups[dedicatedMap?.group ?? 0];
     if (dedicatedMap) {
-      defaultGroup.layers = layers;
+      defaultGroup.layers = layers.filter(layer => isUtilityLayer(layer.title));
+      for (const layer of layers) {
+        if (!isUtilityLayer(layer.title)) layer.listMode = "hide";
+      }
       groups[0].layers = [];
     }
     const tabs = document.querySelector("#groups");
