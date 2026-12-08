@@ -59,7 +59,7 @@ aside{padding:30px clamp(18px,2.2vw,38px);background:linear-gradient(145deg,#f9f
 .selection-data{display:flex;flex-wrap:wrap;gap:8px 25px;padding:11px 17px}
 .selection-data div{display:grid;gap:2px}.selection-data b{font-size:.9rem}
 @media(max-width:760px){.selection{bottom:18px;left:8px;right:8px}.selection-head,.selection-data{padding:8px 10px}.selection-data{gap:4px 14px}}
-#map-lite{position:absolute;inset:0;z-index:1;background:#edf2ef}.stage #notice[hidden]{display:none}
+#map-lite{position:absolute;inset:0;z-index:1;background:#edf2ff}.stage #notice[hidden]{display:none}
 :root{--ui-font:"Avenir Next","Noto Sans Thai Looped","Nunito Sans",Arial,sans-serif;--calcite-sans-family:var(--ui-font);--calcite-font-family:var(--ui-font);font:400 16px/1.5 var(--ui-font);color:#232a32}
 .esri-widget,.esri-widget__heading,.leaflet-container{font-family:var(--ui-font)}
 h1{font-size:clamp(1.17rem,1.65vw,1.48rem);font-weight:700;line-height:1.35;letter-spacing:normal}
@@ -88,7 +88,6 @@ aside .card[aria-pressed=true]{background:#fffffff2}
 .toolbar,.selection{left:var(--map-inset)}
 .panel:not(#legend-panel){left:var(--map-inset)}
 #map-lite .leaflet-top.leaflet-right{top:58px}
-#map-lite:not(.is-satellite) .leaflet-tile-pane{filter:saturate(.76)}
 #map-lite .estate-outline{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
 #map-lite .estate-map-label{
   max-width:min(230px,65vw);padding:6px 11px;border:1px solid #c8e6d8;border-radius:8px;
@@ -401,7 +400,7 @@ aside .card-detail,.card-detail{border-left-color:#2d66de!important}
 <button type="button" id="fullscreen" aria-label="เต็มจอ" title="เต็มจอ"></button>
 </div>
 <section class="panel" id="layer-panel" hidden><h2>ชั้นข้อมูล</h2><div id="layers"></div></section>
-<section class="panel map-tool-panel" id="basemap-panel" hidden><h2>แผนที่ฐาน</h2><button type="button" data-basemap="streets-vector" aria-pressed="true">แผนที่โทนสว่าง</button> <button type="button" data-basemap="satellite" aria-pressed="false">ภาพถ่ายดาวเทียม</button></section>
+<section class="panel map-tool-panel" id="basemap-panel" hidden><h2>แผนที่ฐาน</h2><button type="button" data-basemap="light" aria-pressed="true">แผนที่โทนสว่าง</button> <button type="button" data-basemap="satellite" aria-pressed="false">ภาพถ่ายดาวเทียม</button></section>
 <section class="panel map-tool-panel" id="measure-panel" hidden><h2>วัดระยะทางเส้นตรง</h2><p id="measure-status" role="status">คลิกจุดเริ่มต้นและจุดปลายทางบนแผนที่</p><button id="measure-reset" type="button">เริ่มวัดใหม่</button></section>
 <p id="map-tool-status" role="status" hidden></p>
 <section class="panel" id="search-panel" hidden><div id="search"></div></section>
@@ -482,6 +481,11 @@ let sdkReady = false;
 let fallbackMap;
 let fallbackTiles;
 let activeView;
+let dashboardBasemap;
+let selectedBasemap = "light";
+const lightTileRoot = "https://{s}.basemaps.cartocdn.com/light_all";
+const lightTileCredit = "© OpenStreetMap contributors © CARTO";
+const satelliteTileCredit = "Tiles © Esri";
 const toolStatus = document.querySelector("#map-tool-status");
 const measurePanel = document.querySelector("#measure-panel");
 const measureStatus = document.querySelector("#measure-status");
@@ -561,8 +565,7 @@ function fallbackTilesUrl(basemap) {
   if (basemap === "satellite") {
     return "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
   }
-  // CARTO Voyager: pale land, green parks, light blue water and crisp white roads.
-  return "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+  return lightTileRoot + "/{z}/{x}/{y}{r}.png";
 }
 
 for (const button of document.querySelectorAll("[data-basemap]")) {
@@ -572,10 +575,15 @@ for (const button of document.querySelectorAll("[data-basemap]")) {
       return;
     }
     const basemap = button.dataset.basemap;
-    if (activeView) activeView.map.basemap = basemap;
+    const previousCredit = selectedBasemap === "satellite" ? satelliteTileCredit : lightTileCredit;
+    selectedBasemap = basemap;
+    if (activeView) activeView.map.basemap = basemap === "satellite" ? "satellite" : dashboardBasemap;
     else {
+      const credit = basemap === "satellite" ? satelliteTileCredit : lightTileCredit;
+      fallbackMap.attributionControl.removeAttribution(previousCredit);
+      fallbackTiles.options.attribution = credit;
+      fallbackMap.attributionControl.addAttribution(credit);
       fallbackTiles.setUrl(fallbackTilesUrl(basemap));
-      fallbackMap.getContainer().classList.toggle("is-satellite", basemap === "satellite");
     }
     for (const option of document.querySelectorAll("[data-basemap]")) {
       option.setAttribute("aria-pressed", String(option === button));
@@ -653,8 +661,10 @@ function launchFallbackMap() {
   document.querySelector("#map").after(host);
   fallbackMap = L.map(host, { zoomControl: false, attributionControl: true });
   fallbackMap.on("click", event => measurePoint(event.latlng.lat, event.latlng.lng));
-  fallbackTiles = L.tileLayer(fallbackTilesUrl("streets-vector"),
-    { subdomains: "abcd", maxZoom: 20, attribution: "&copy; OpenStreetMap contributors &copy; CARTO" }).addTo(fallbackMap);
+  fallbackTiles = L.tileLayer(fallbackTilesUrl(selectedBasemap), {
+    subdomains: "abcd", maxZoom: 20,
+    attribution: selectedBasemap === "satellite" ? satelliteTileCredit : lightTileCredit
+  }).addTo(fallbackMap);
   document.querySelector("#map").style.visibility = "hidden";
   document.querySelector("#map-fallback")?.remove();
   focusFallback(activeArea);
@@ -777,21 +787,31 @@ loadMapScript("https://js.arcgis.com/4.34/", () => {
     showFallback();
     return;
   }
-  require(["esri/WebMap", "esri/views/MapView", "esri/symbols/support/symbolUtils"], initialize, showFallback);
+  require(["esri/WebMap", "esri/views/MapView", "esri/symbols/support/symbolUtils",
+    "esri/Basemap", "esri/layers/WebTileLayer"], initialize, showFallback);
 }, showFallback);
 
-async function initialize(WebMap, MapView, symbolUtils) {
+async function initialize(WebMap, MapView, symbolUtils, Basemap, WebTileLayer) {
   let view;
   let panelSize;
   try {
     const map = new WebMap({ portalItem: { id: "8894da8f95ea425fba171dc68ce4cc6b", portal: { url: "https://ieat.maps.arcgis.com" } } });
     await map.load();
-    map.basemap = "streets-vector";
+    dashboardBasemap = new Basemap({
+      title: "แผนที่โทนสว่าง",
+      baseLayers: [new WebTileLayer({
+        urlTemplate: lightTileRoot.replace("{s}", "{subDomain}") + "/{level}/{col}/{row}.png",
+        subDomains: ["a", "b", "c", "d"],
+        copyright: lightTileCredit
+      })]
+    });
+    map.basemap = selectedBasemap === "satellite" ? "satellite" : dashboardBasemap;
     view = new MapView({ map, container: "map", padding: mapPadding(), ui: { components: ["attribution"] } });
     panelSize = new ResizeObserver(() => { view.padding = mapPadding(); });
     panelSize.observe(document.querySelector("aside"));
     await view.when();
 
+    view.map.basemap = selectedBasemap === "satellite" ? "satellite" : dashboardBasemap;
     activeView = view;
     view.on("click", event => measurePoint(event.mapPoint?.latitude, event.mapPoint?.longitude));
     sdkReady = true;
