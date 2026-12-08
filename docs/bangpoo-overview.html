@@ -590,11 +590,12 @@ const selectedEstateOutline = { ...estateOutline, color: "#116b59", fillColor: "
 
 function estateRenderer(selected) {
   const style = selected ? selectedEstateOutline : estateOutline;
+  const rgb = style.fillColor.slice(1).match(/../g).map(channel => parseInt(channel, 16));
   return {
     type: "simple",
     symbol: {
       type: "simple-fill",
-      color: style.fillColor + Math.round(style.fillOpacity * 255).toString(16).padStart(2, "0"),
+      color: [...rgb, style.fillOpacity],
       outline: { color: style.color, width: style.weight }
     }
   };
