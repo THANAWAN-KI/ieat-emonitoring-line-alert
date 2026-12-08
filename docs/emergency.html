@@ -103,6 +103,21 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
   #mapPanel .map-tools svg{width:17px;height:17px}
   .map-tool-panel{top:8px;right:55px}
 }
+#incidentWind{
+  position:absolute;z-index:499;top:12px;right:68px;display:grid;grid-template-columns:26px minmax(0,1fr);
+  gap:8px;align-items:center;width:max-content;max-width:min(330px,calc(100% - 140px));
+  padding:9px 11px;background:#fff;color:#26394f;border:1px solid #d5d8dc;border-radius:5px;
+  box-shadow:0 4px 16px #24354624;font-size:12px;overflow-wrap:anywhere
+}
+#incidentWind strong{display:block;margin:3px 0;background:#fff9d8;border-left:3px solid #fedf00;padding:3px 6px;color:#524500}
+#incidentWind small{display:block;color:#52616b}
+.wind-compass{display:grid;justify-items:center;color:#52616b;font-size:10px}
+.wind-compass svg{width:24px;height:46px;transform-origin:center;overflow:visible}
+.wind-map-arrow{pointer-events:none}
+.incident-map-pin{filter:drop-shadow(0 2px 3px #54252749)}
+@media(max-width:850px){
+  #incidentWind{top:54px;right:52px;max-width:min(245px,calc(100% - 66px));padding:6px 8px;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -170,6 +185,15 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
   <a href="https://ieat.maps.arcgis.com/apps/dashboards/c85ee4af24994d528226a883a8fc3f14" target="_blank" rel="noopener">Emergency Dashboard</a>
 </section>
 <p id="mapNotice" role="status" hidden></p>
+<div id="incidentWind" role="status" aria-live="polite" hidden>
+  <div class="wind-compass" aria-hidden="true"><span>เหนือ</span><svg hidden xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 82" aria-hidden="true"><path d="M21 5 37 50 21 39 5 50Z" fill="#000000" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div>
+    <span>ลมที่จุดเกิดเหตุ · ลูกศรชี้ทิศที่ลมพัดไป</span>
+    <strong id="windDirection"></strong><small id="windSpeed"></small>
+    <small>ค่าประมาณจากแบบจำลอง Open-Meteo ที่ระดับ 10 ม.</small>
+    <small>เส้นบนแผนที่แสดงทิศทางลม</small>
+  </div>
+</div>
 <p id="mapStatus" role="status">กำลังโหลดแผนที่…</p>
 </section>
 </main>
@@ -179,6 +203,7 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 <button class="no-print" id="returnMap">กลับไปแผนที่</button>
 </section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="./fire-analysis-sources.js?v=20261127-thin-support-glyphs" defer></script>
 <script>
 "use strict";
 const portal = "https://ieat.maps.arcgis.com";
@@ -188,6 +213,63 @@ const get = id => document.getElementById(id);
 const metadata = new Map();
 const pointMeters = radius => radius * 1000;
 const recordsElement = get("records");
+const incidentIcon = "data:image/svg+xml," + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 76\"><defs><linearGradient id=\"red\" x2=\"0%\" y2=\"100%\"><stop stop-color=\"#ff6667\"/><stop offset=\"1\" stop-color=\"#f23c42\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"72\" rx=\"12\" ry=\"3\" fill=\"#652c25\" opacity=\".18\"/><path fill=\"url(#red)\" d=\"M32 1a30 30 0 0 1 9 58l-9 13-9-13A30 30 0 0 1 32 1Z\"/><circle cx=\"32\" cy=\"31\" r=\"12\" fill=\"#bf2b2b\"/></svg>");
+const windArrowSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 82\" aria-hidden=\"true\"><path d=\"M21 5 37 50 21 39 5 50Z\" fill=\"#000000\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+const windArrowIcon = "data:image/svg+xml," + encodeURIComponent(windArrowSvg);
+const windDirections = ["เหนือ","ตะวันออกเฉียงเหนือ","ตะวันออก","ตะวันออกเฉียงใต้","ใต้","ตะวันตกเฉียงใต้","ตะวันตก","ตะวันตกเฉียงเหนือ"];
+const windDirection = degrees => windDirections[Math.round(degrees / 45) % 8];
+let windReading, windRequest;
+
+function windBearing(reading) {
+  return reading?.windSpeed > 0 && Number.isFinite(reading.windDegrees) ?
+    (reading.windDegrees + 180) % 360 : null;
+}
+
+function windTip([lat, lng], bearing, radius) {
+  const radians = Math.PI / 180;
+  const startLat = lat * radians, startLng = lng * radians;
+  const angle = bearing * radians, length = radius * .65 / 6371;
+  const endLat = Math.asin(Math.sin(startLat) * Math.cos(length) + Math.cos(startLat) * Math.sin(length) * Math.cos(angle));
+  const endLng = startLng + Math.atan2(Math.sin(angle) * Math.sin(length) * Math.cos(startLat),
+    Math.cos(length) - Math.sin(startLat) * Math.sin(endLat));
+  return [endLat / radians, endLng / radians];
+}
+
+function updateWindCard(reading, loading = false) {
+  const card = get("incidentWind");
+  const arrow = card.querySelector("svg");
+  const bearing = windBearing(reading);
+  card.hidden = false;
+  arrow.toggleAttribute("hidden", bearing === null);
+  if (bearing !== null) arrow.style.transform = "rotate(" + bearing + "deg)";
+  get("windDirection").textContent = bearing !== null ?
+    "จากทิศ" + windDirection(reading.windDegrees) + " → ไปทิศ" + windDirection(bearing) :
+    reading?.windSpeed === 0 ? "ลมสงบ" : loading ? "กำลังโหลดข้อมูลลม…" :
+    reading ? "ไม่พบข้อมูลทิศทางลม" : "โหลดข้อมูลลมไม่สำเร็จ";
+  get("windSpeed").textContent = reading ?
+    "ความเร็ว " + reading.windSpeed.toLocaleString("th-TH") + " กม./ชม." +
+    (reading.time ? " · " + reading.time + " เวลาไทย" : "") : "";
+}
+
+async function loadIncidentWind(point) {
+  windRequest?.abort();
+  const request = new AbortController();
+  windRequest = request;
+  windReading = undefined;
+  updateWindCard(null,true);
+  try {
+    const source = window.ieatFireAnalysisSources;
+    if (!source?.wind) throw new Error("Wind source unavailable");
+    const reading = await source.wind(point[0],point[1],
+      AbortSignal.any([request.signal,AbortSignal.timeout(12000)]));
+    if (request !== windRequest) return;
+    windReading = reading;
+    updateWindCard(reading);
+    drawIncident();
+  } catch {
+    if (request === windRequest) updateWindCard(null);
+  }
+}
 let layers = [], currentRecords = [], incident, selectedRecord, picking = false;
 let reportRadius = 5, request = 0, factoryRequest = 0, placeRequest = 0;
 let map, overlays, fallbackBuffer, view, homeViewpoint, graphics, pointGraphic, bufferGraphic, featureHighlight, lastLayerVisibility;
@@ -299,22 +381,45 @@ async function queryLayer(layer, options = {}) {
 }
 function currentLayer() { return layers[Number(get("layerSelect").value)]; }
 function drawIncident() {
+  const bearing = windBearing(windReading);
+  const tip = incident && bearing !== null ? windTip(incident.point,bearing,reportRadius) : null;
   if (view) {
     graphics.removeAll();
     if (!incident) return;
     pointGraphic = new arcLibrary.Graphic({ geometry: { type:"point", latitude:incident.point[0], longitude:incident.point[1] },
-      symbol: { type:"simple-marker", color:"#a33038", size:11, outline:{color:"#fff",width:1.5} } });
+      symbol: { type:"picture-marker", url:incidentIcon, width:48, height:57, yoffset:26 } });
     bufferGraphic = new arcLibrary.Graphic({ geometry: new arcLibrary.Circle({
       center:pointGraphic.geometry, radius:reportRadius, radiusUnit:"kilometers", geodesic:true }),
       symbol:{type:"simple-fill",color:[163,48,56,.09],outline:{color:"#a33038",width:1.1}} });
-    graphics.addMany([bufferGraphic,pointGraphic]);
+    graphics.add(bufferGraphic);
+    if (tip) {
+      graphics.addMany([
+        new arcLibrary.Graphic({ geometry:{type:"polyline",spatialReference:{wkid:4326},paths:[
+          [[incident.point[1],incident.point[0]],[tip[1],tip[0]]]
+        ]}, symbol:{type:"simple-line",color:"#563880",width:2,style:"short-dash"} }),
+        new arcLibrary.Graphic({ geometry:{type:"point",longitude:tip[1],latitude:tip[0]},
+          symbol:{type:"picture-marker",url:windArrowIcon,width:23,height:45,angle:bearing} })
+      ]);
+    }
+    graphics.add(pointGraphic);
     return;
   }
   if (!map) return;
   overlays.clearLayers();
   if (incident) {
     fallbackBuffer = L.circle(incident.point,{radius:pointMeters(reportRadius),color:"#a33038",weight:2,fillOpacity:.09}).addTo(overlays);
-    L.circleMarker(incident.point,{radius:6,color:"#fff",weight:2,fillColor:"#a33038",fillOpacity:1}).addTo(overlays);
+    if (tip) {
+      L.polyline([incident.point,tip],{color:"#563880",weight:2.5,dashArray:"7 5",interactive:false}).addTo(overlays);
+      const graphic = document.createElement("div");
+      graphic.innerHTML = windArrowSvg;
+      graphic.style.transform = "rotate(" + bearing + "deg)";
+      L.marker(tip,{interactive:false,icon:L.divIcon({
+        className:"wind-map-arrow",html:graphic,iconSize:[23,45],iconAnchor:[11.5,22.5]
+      })}).addTo(overlays);
+    }
+    L.marker(incident.point,{interactive:false,icon:L.icon({
+      iconUrl:incidentIcon,iconSize:[48,57],iconAnchor:[24,54],className:"incident-map-pin"
+    })}).addTo(overlays);
   }
   for (const record of currentRecords) if (record.point) {
     const dot = L.circleMarker(record.point,{radius:5,color:"#27465d",weight:1.5,fillColor:"#648ca6",fillOpacity:.85}).addTo(overlays);
@@ -422,6 +527,7 @@ function fitIncident() {
 }
 function setIncident(point, title) {
   incident = {point,title};
+  void loadIncidentWind(point);
   picking = false;
   get("pick").setAttribute("aria-pressed","false");
   get("status").textContent = title + " · " + point.map(n=>n.toFixed(5)).join(", ");
