@@ -136,7 +136,7 @@ aside .card[aria-pressed=true]{background:#fffffff2}
 .rail .brand{background:var(--left-blue-soft);color:var(--left-blue);font-size:.85rem}
 .rail button{color:#637180}
 .rail button:hover,.rail button[aria-expanded=true],
-.rail:not(:has(button[aria-expanded=true])) #overview{
+.rail .rail-tools button[aria-pressed=true]{
   background:var(--left-blue);color:#fff;box-shadow:0 5px 12px #2d66de35;
 }
 aside h1{color:#212a37}
@@ -232,11 +232,6 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
 
 .rail-tools{display:grid;justify-items:center;gap:8px;margin:auto 0;min-height:0}
 .rail-tools .tool-icon{width:21px;height:21px;stroke-width:1.45}
-.rail-tools #overview{--icon-color:#206ac1}
-.rail-tools [data-panel="layer-panel"]{--icon-color:#16825f}
-.rail-tools [data-panel="legend-panel"]{--icon-color:#7951ad}
-.rail-tools button:not(:hover):not([aria-expanded=true]) .tool-icon{color:var(--icon-color)}
-.rail:not(:has(button[aria-expanded=true])) #overview .tool-icon{color:white}
 .rail-tools button:hover .tool-icon,.rail-tools button[aria-expanded=true] .tool-icon{color:white}
 .rail-tools .tail{margin:0}
 .rail #sidebar-toggle{background:transparent;box-shadow:none;color:#637180}
@@ -268,6 +263,15 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
 .rail #sidebar-toggle{grid-row:1}
 .rail-tools{grid-row:2;margin:0;gap:4px}
 @media(max-height:310px){.rail{display:flex;overflow-y:auto}}
+
+.app:has(#data-sidebar:not([hidden])) .rail{border-radius:24px 0 0 24px;border-right:1px solid #edf0f3;box-shadow:0 3px 12px #253d5017}
+.app:has(#data-sidebar:not([hidden])) #data-sidebar{left:calc(var(--gutter) + var(--rail-width));border-left:0;border-radius:0 24px 24px 0}
+.rail .rail-tools button{color:#666;background:transparent;box-shadow:none}
+.rail .rail-tools button .tool-icon{color:inherit;stroke-width:1.4}
+.rail .rail-tools button[aria-pressed="true"]{color:white;background:#326be4;box-shadow:0 4px 9px #20489638}
+.rail .rail-tools button:not([aria-pressed="true"]):hover{background:#f1f4f8;color:#4f5865}
+.rail .rail-tools button:not([aria-pressed="true"]):hover .tool-icon{color:inherit}
+@media(max-width:760px){.app:has(#data-sidebar:not([hidden])) .rail{top:auto;height:40dvh}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -281,7 +285,7 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
 <div class="rail-tools">
 <button id="overview" type="button" title="ภาพรวม" aria-label="กลับมุมมองภาพรวม"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM6 13l4-4 3 2 4-5M12 17v3m-4 2 4-2 4 2"/></svg></button>
 <button type="button" title="ชั้นข้อมูล" data-panel="layer-panel" aria-label="ชั้นข้อมูล" aria-expanded="false"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg></button>
-<button type="button" title="คำอธิบายสัญลักษณ์" data-panel="legend-panel" aria-label="คำอธิบายสัญลักษณ์" aria-expanded="true"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h4v4H3zm8 2h10M5 12l3 5H2zm6 3h10M2 21h6m3 0h10"/></svg></button>
+<button type="button" title="คำอธิบายสัญลักษณ์" data-panel="legend-panel" aria-label="คำอธิบายสัญลักษณ์" aria-expanded="true"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm-9 5 9 5 9-5m-9 5v10"/></svg></button>
 </div>
 </nav>
 <aside id="data-sidebar">
@@ -329,13 +333,30 @@ const results = document.querySelector("#results");
 const notice = document.querySelector("#notice");
 const fullscreen = document.querySelector("#fullscreen");
 
+const railTools = [...document.querySelectorAll(".rail-tools button")];
+function setPanelOpen(id, open) {
+  document.getElementById(id).hidden = !open;
+  for (const control of document.querySelectorAll(`[data-panel="${id}"]`)) {
+    control.setAttribute("aria-expanded", String(open));
+  }
+}
+function selectRailTool(selected) {
+  for (const tool of railTools) {
+    const active = tool === selected;
+    tool.setAttribute("aria-pressed", String(active));
+    if (tool.dataset.panel) setPanelOpen(tool.dataset.panel, active);
+  }
+}
+const overviewTool = document.getElementById("overview");
+selectRailTool(railTools.find(tool => tool.getAttribute("aria-expanded") === "true") || overviewTool);
+overviewTool.addEventListener("click", () => selectRailTool(overviewTool));
 for (const button of document.querySelectorAll("[data-panel]")) {
-  const panel = document.getElementById(button.dataset.panel);
   button.addEventListener("click", () => {
-    panel.hidden = !panel.hidden;
-    for (const control of document.querySelectorAll(`[data-panel="${panel.id}"]`)) {
-      control.setAttribute("aria-expanded", String(!panel.hidden));
-    }
+    const id = button.dataset.panel;
+    const open = document.getElementById(id).hidden;
+    const railTool = railTools.find(tool => tool.dataset.panel === id);
+    if (railTool) selectRailTool(open ? railTool : overviewTool);
+    else setPanelOpen(id, open);
   });
 }
 
