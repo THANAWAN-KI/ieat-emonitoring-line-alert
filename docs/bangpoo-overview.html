@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภาพรวม GIS นิคมอุตสาหกรรมบางปู</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.32/esri/themes/light/main.css">
+<style>
+:root{font:16px 'Helvetica Neue','Noto Sans Thai',Arial,sans-serif;color:#252532;--accent:#3334e6;--pink:#ef318c;--line:#e5e6f0}
+*{box-sizing:border-box}body{margin:0;background:#dfe1f0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}
+[hidden]{display:none!important}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7275ff;outline-offset:2px}
+.app{position:relative;display:grid;grid-template-columns:72px minmax(300px,360px) 1fr;height:calc(100dvh - 32px);margin:16px;border:5px solid #fff;border-radius:28px;overflow:hidden;background:#fff}
+.rail{border-right:1px solid var(--line);display:flex;align-items:center;flex-direction:column;padding:20px 8px;gap:12px;background:#fff}
+.brand{border-radius:15px;background:var(--accent);color:#fff;padding:10px;font-weight:750;margin-bottom:18px}
+.rail button{border:0;background:#f1f2fa;border-radius:50%;width:44px;height:44px;font-size:19px}
+.rail button:hover,.rail button[aria-expanded=true]{background:#222334;color:white}.rail .tail{margin-top:auto}
+aside{padding:22px 17px;display:flex;flex-direction:column;min-height:0;background:linear-gradient(150deg,#f5f5fa,#efeffa 45%,#e9eef9);border-right:1px solid var(--line)}
+h1{margin:0;font-size:1.35rem;line-height:1.4;letter-spacing:-.02em}h2{font-size:1rem;margin:0 0 8px}p{margin:0}.subtitle,#status{color:#565971;font-size:.875rem;margin:6px 0 14px}
+.tabs{display:flex;gap:5px;margin:0 0 13px;flex-wrap:wrap}
+.tabs button,.toolbar button,.toolbar select{border:1px solid var(--line);background:#fff;border-radius:24px;padding:8px 12px}
+.tabs button{font-size:.88rem}.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:transparent}
+#filter{background:white;border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+#results{display:grid;gap:8px;overflow:auto;align-content:start;padding:2px;min-height:0}
+.card{background:white;border:1px solid transparent;border-radius:16px;text-align:left;padding:15px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px}
+.card strong{font-size:.98rem;overflow-wrap:anywhere}.card small{grid-column:1;color:#555870}.card span{grid-column:2;grid-row:1 / span 2;color:var(--accent);background:#ebebff;border-radius:30px;padding:5px 8px;font-size:.77rem}
+.card:hover,.card[aria-pressed=true]{border-color:var(--accent)}.card[aria-pressed=true] span{color:#98134f;background:#ffe4f0}
+.stage{position:relative;min-width:0;min-height:0;background:#e7eef1}#map{position:absolute;inset:0}
+.toolbar{position:absolute;z-index:2;top:14px;left:14px;right:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar select{max-width:min(330px,60%);box-shadow:0 2px 12px #20263d24}.toolbar button{box-shadow:0 2px 12px #20263d24}
+.panel{position:absolute;z-index:3;max-height:54%;overflow:auto;left:14px;top:65px;width:min(320px,calc(100% - 28px));padding:14px;border-radius:16px;background:#fff;box-shadow:0 8px 30px #25294b25}
+#legend-panel{left:auto;right:59px;top:auto;bottom:35px;width:min(260px,calc(100% - 75px))}
+#notice{position:absolute;z-index:2;left:14px;top:68px;padding:10px;background:#fff;border-radius:12px}
+#search .esri-search,#legend .esri-legend{width:100%}
+@media(max-width:760px){.app{margin:0;height:100dvh;border:0;border-radius:0;grid-template-columns:52px 1fr;grid-template-rows:minmax(230px,57%) minmax(0,1fr)}.rail{grid-row:1/3;padding:12px 3px}.rail button{width:40px;height:40px}.stage{grid-column:2;grid-row:1}aside{grid-column:2;grid-row:2;padding:12px}.toolbar{gap:4px;left:8px;right:8px;top:8px}.toolbar select,.toolbar button{font-size:.81rem;padding:6px 8px}.panel{max-height:68%}}
+</style>
+<script src="https://js.arcgis.com/4.32/"></script>
+</head>
+
+<body>
+<main class="app">
+<nav class="rail" aria-label="เครื่องมือ GIS">
+<div class="brand">GIS</div>
+<button id="overview" type="button" title="ภาพรวม" aria-label="กลับมุมมองภาพรวม"><span class="esri-icon-home" aria-hidden="true"></span></button>
+<button type="button" title="ชั้นข้อมูล" data-panel="layer-panel" aria-label="ชั้นข้อมูล" aria-expanded="false"><span class="esri-icon-layer-list" aria-hidden="true"></span></button>
+<button type="button" title="คำอธิบายสัญลักษณ์" data-panel="legend-panel" aria-label="คำอธิบายสัญลักษณ์" aria-expanded="false"><span class="esri-icon-legend" aria-hidden="true"></span></button>
+<button type="button" title="ข้อมูลแผนที่" class="tail" data-panel="info-panel" aria-label="ข้อมูลแผนที่" aria-expanded="false"><span class="esri-icon-description" aria-hidden="true"></span></button>
+</nav>
+<aside>
+<h1>นิคมอุตสาหกรรมบางปู</h1>
+<p class="subtitle">ภาพรวมพื้นที่และระบบสาธารณูปโภค</p>
+<div id="groups" class="tabs" aria-label="เลือกประเภทข้อมูล"></div>
+<input id="filter" type="search" placeholder="ค้นหาในรายการ" aria-label="ค้นหาในรายการ">
+<p id="status" role="status">กำลังโหลดข้อมูล…</p>
+<div id="results"></div>
+</aside>
+<section class="stage" aria-label="แผนที่นิคมอุตสาหกรรมบางปู">
+<div id="map"></div>
+<div class="toolbar">
+<select id="layer" aria-label="เลือกชั้นข้อมูล" disabled><option value="">ทุกชั้นข้อมูลในหมวด</option></select>
+<button type="button" data-panel="search-panel" aria-expanded="false">ค้นหาในแผนที่</button>
+<button type="button" id="fullscreen">เต็มจอ</button>
+</div>
+<section class="panel" id="layer-panel" hidden><h2>ชั้นข้อมูล</h2><div id="layers"></div></section>
+<section class="panel" id="search-panel" hidden><div id="search"></div></section>
+<section class="panel" id="info-panel" hidden><h2>แหล่งข้อมูล</h2><a href="https://experience.arcgis.com/experience/65bf44f9e9374eb2932c1b8415cf3fd2" target="_blank" rel="noopener">เปิด Experience Builder ของ กนอ.</a></section>
+<section class="panel" id="legend-panel" hidden><h2>คำอธิบายสัญลักษณ์</h2><div id="legend"></div></section>
+<p id="notice" role="status">กำลังโหลดแผนที่…</p>
+</section>
+</main>
+<script>const selector = document.querySelector("#layer");
+const statusText = document.querySelector("#status");
+const results = document.querySelector("#results");
+const notice = document.querySelector("#notice");
+const fullscreen = document.querySelector("#fullscreen");
+
+for (const button of document.querySelectorAll("[data-panel]")) {
+  const panel = document.getElementById(button.dataset.panel);
+  button.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    button.setAttribute("aria-expanded", String(!panel.hidden));
+  });
+}
+
+fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.addEventListener("click", async () => {
+  if (document.fullscreenElement) await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+});
+document.addEventListener("fullscreenchange", () => {
+  fullscreen.textContent = document.fullscreenElement ? "ออกจากเต็มจอ" : "เต็มจอ";
+});
+
+if (typeof require !== "function") {
+  notice.textContent = "โหลดบริการแผนที่ไม่ได้ กรุณารีเฟรชหน้าเว็บ";
+} else {
+  require([
+    "esri/WebMap", "esri/views/MapView", "esri/widgets/Legend",
+    "esri/widgets/LayerList", "esri/widgets/Search", "esri/widgets/Home",
+    "esri/widgets/ScaleBar", "esri/widgets/Zoom"
+  ], initialize);
+}
+
+async function initialize(WebMap, MapView, Legend, LayerList, Search, Home, ScaleBar, Zoom) {
+  try {
+    const map = new WebMap({ portalItem: { id: "8894da8f95ea425fba171dc68ce4cc6b", portal: { url: "https://ieat.maps.arcgis.com" } } });
+    const view = new MapView({ map, container: "map" });
+    await view.when();
+
+    view.ui.remove("zoom");
+    view.ui.add(new Zoom({ view }), "bottom-right");
+    view.ui.add(new Home({ view }), "bottom-right");
+    view.ui.add(new ScaleBar({ view, unit: "metric" }), "bottom-left");
+    new LayerList({ view, container: "layers" });
+    new Search({ view, container: "search", popupEnabled: true });
+    notice.hidden = true;
+
+    const allLayers = map.allLayers.toArray();
+    const layers = allLayers.filter(layer => layer.type === "feature");
+    const initialVisibility = new Map(allLayers.map(layer => [layer, layer.visible]));
+    const initialViewpoint = view.viewpoint.clone();
+    new Legend({ view, container: "legend" });
+    const groups = [
+      { label: "ภาพรวม", layers: layers.filter(layer => /industrial estate/i.test(layer.title)) },
+      { label: "ประปา", title: "ผังท่อประปา" },
+      { label: "น้ำเสีย", title: "แนวเส้นท่อและบ่อพักน้ำเสีย" },
+      { label: "ก๊าซ", title: "แนวท่อโครงข่ายก๊าซธรรมชาติ" }
+    ];
+    for (const group of groups.slice(1)) {
+      const parent = allLayers.find(layer => layer.type === "group" && layer.title === group.title);
+      group.layers = parent?.allLayers?.filter(layer => layer.type === "feature").toArray() || [];
+    }
+
+    const tabs = document.querySelector("#groups");
+    const filter = document.querySelector("#filter");
+    const estateNames = {
+      "Bang Poo North Industrial Estate": "นิคมอุตสาหกรรมบางปู (เหนือ)",
+      "Praksa Industrial Estate": "นิคมอุตสาหกรรมบางปูใหม่ (แพรกษา)",
+      "Bang Poo Industrial Estate": "นิคมอุตสาหกรรมบางปู"
+    };
+    let activeGroup = groups[0];
+    let request = 0;
+    let selection = 0;
+    let highlight;
+
+    function clearSelection() {
+      selection++;
+      highlight?.remove();
+      highlight = undefined;
+      view.closePopup();
+    }
+
+    function showCard(name, detail, tag, action) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "card";
+      card.setAttribute("aria-pressed", "false");
+      for (const [element, label] of [["strong", name], ["small", detail], ["span", tag]]) {
+        const text = document.createElement(element);
+        text.textContent = label;
+        card.append(text);
+      }
+      card.addEventListener("click", action);
+      results.append(card);
+    }
+
+    async function render() {
+      const current = ++request;
+      clearSelection();
+      results.replaceChildren();
+      const selected = activeGroup.layers.find(layer => layer.id === selector.value);
+      const search = filter.value.trim().toLowerCase();
+      for (const [layer, visible] of initialVisibility) layer.visible = visible;
+      if (selected || activeGroup !== groups[0]) {
+        for (const layer of layers) {
+          layer.visible = selected ? layer === selected :
+            activeGroup.layers.includes(layer) && initialVisibility.get(layer);
+        }
+        for (let parent = selected?.parent; parent?.type === "group"; parent = parent.parent) {
+          parent.visible = true;
+        }
+      }
+      if (!selected) {
+        const cards = activeGroup.layers.filter(layer => activeGroup !== groups[0] || estateNames[layer.title]);
+        for (const layer of cards) {
+          const title = estateNames[layer.title] || layer.title;
+          if (!title.toLowerCase().includes(search)) continue;
+          showCard(title, activeGroup === groups[0] ? "ขอบเขตพื้นที่" : "ชั้นข้อมูลระบบ" + activeGroup.label,
+            "ดูบนแผนที่", async event => {
+              if (activeGroup !== groups[0]) {
+                selector.value = layer.id;
+                filter.value = "";
+                render();
+                return;
+              }
+              const card = event.currentTarget;
+              clearSelection();
+              const clicked = selection;
+              for (const item of results.children) item.setAttribute("aria-pressed", String(item === card));
+              try {
+                await layer.load();
+                const extent = layer.fullExtent || (await layer.queryExtent()).extent;
+                if (current === request && clicked === selection && extent) await view.goTo(extent.clone().expand(1.2));
+              } catch (error) {
+                if (error.name !== "AbortError" && clicked === selection) statusText.textContent = "ซูมไปยังพื้นที่นี้ไม่ได้";
+              }
+            });
+        }
+        statusText.textContent = results.children.length ? results.children.length + " รายการ" : "ไม่พบรายการ";
+        return;
+      }
+
+      statusText.textContent = "กำลังโหลดรายการ…";
+      try {
+        await selected.load();
+        const query = selected.createQuery();
+        query.outFields = ["*"];
+        query.returnGeometry = true;
+        query.outSpatialReference = view.spatialReference;
+        query.num = 100;
+        const { features, exceededTransferLimit } = await selected.queryFeatures(query);
+        if (current !== request) return;
+        for (const feature of features) {
+          const objectId = feature.attributes[selected.objectIdField];
+          const label = String(feature.attributes[selected.displayField] || selected.title + " · " + objectId);
+          if (!label.toLowerCase().includes(search) || !feature.geometry) continue;
+          showCard(label, selected.title, "ซูม", async event => {
+            clearSelection();
+            const clicked = selection;
+            const card = event.currentTarget;
+            for (const item of results.children) item.setAttribute("aria-pressed", String(item === card));
+            try {
+              const layerView = await view.whenLayerView(selected);
+              if (current !== request || clicked !== selection) return;
+              highlight = layerView.highlight(objectId);
+              const geometry = feature.geometry;
+              await view.goTo(geometry.type === "point" ? { target: geometry, scale: 2500 } :
+                geometry.extent?.clone().expand(1.35) || geometry);
+              if (current === request && clicked === selection && selected.popupTemplate) {
+                view.openPopup({ features: [feature], location: geometry.type === "point" ? geometry : geometry.extent?.center });
+              }
+            } catch (error) {
+              if (error.name !== "AbortError" && clicked === selection) statusText.textContent = "ซูมไปยังรายการนี้ไม่ได้";
+            }
+          });
+        }
+        statusText.textContent = results.children.length
+          ? results.children.length + (!search && exceededTransferLimit ? "+" : "") + " รายการ"
+          : "ไม่พบรายการ";
+      } catch {
+        if (current === request) statusText.textContent = "โหลดรายการจาก ArcGIS ไม่สำเร็จ";
+      }
+    }
+
+    function setGroup(group) {
+      activeGroup = group;
+      filter.value = "";
+      selector.replaceChildren(new Option("ทุกชั้นข้อมูลในหมวด", ""));
+      for (const layer of group.layers) selector.add(new Option(estateNames[layer.title] || layer.title, layer.id));
+      selector.disabled = !group.layers.length;
+      for (const button of tabs.children) button.setAttribute("aria-pressed", String(button.textContent === group.label));
+      render();
+    }
+
+    for (const group of groups) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = group.label;
+      button.addEventListener("click", () => setGroup(group));
+      tabs.append(button);
+    }
+    let debounce;
+    filter.addEventListener("input", () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(render, 250);
+    });
+    selector.addEventListener("change", render);
+    document.querySelector("#overview").addEventListener("click", () => {
+      setGroup(groups[0]);
+      view.goTo(initialViewpoint).catch(() => {});
+    });
+    setGroup(groups[0]);
+  } catch {
+    notice.hidden = false;
+    notice.textContent = "เปิดแผนที่ไม่ได้ กรุณาตรวจสอบสิทธิ์การเข้าถึง ArcGIS";
+  }
+}
+</script>
+</body>
+</html>
