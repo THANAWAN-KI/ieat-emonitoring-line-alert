@@ -1593,6 +1593,7 @@ function updateChemicalMapLegend(slot){
  const text=lines.join('\n');
  if(legend.textContent!==text)legend.textContent=text;
 }
+window.dssDownloadReportPng = () => downloadReportPng();
 async function downloadReportPng(){
  document.getElementById('dssExportError')?.remove();window.ieatReportDownloads?.forEach(item=>URL.revokeObjectURL(item.url));window.ieatReportDownloads=[];const exportScale=2;loading.classList.add('show');pngBtn.disabled=true;
  try{
