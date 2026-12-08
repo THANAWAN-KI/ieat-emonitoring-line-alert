@@ -121,6 +121,13 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 @media(max-width:850px){
   #incidentWind{top:54px;right:52px;max-width:min(245px,calc(100% - 66px));padding:6px 8px;font-size:11px}
 }
+#report{padding:12px 16px 16px;background:#fff;border:0}
+.report-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.report-tools button{border-radius:2px;border:1px solid #acaaa1;background:#f6f4ee;color:#282a2d}
+.report-tools #reportPng{background:#f8f4d4}
+#reportStatus{margin:0 0 7px;color:#43536a;font-size:.9rem}
+#emergencyReportFrame{display:block;width:100%;height:1300px;min-height:560px;border:0;background:#fff}
+@media(max-width:850px){#report{padding:8px 0}.report-tools{padding:0 4px}}
 </style>
 </head>
 <body>
@@ -201,9 +208,13 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 </section>
 </main>
 <section id="report" hidden aria-label="รายงานข้อมูลรอบจุดเกิดเหตุ">
-<h2>รายงานข้อมูลรอบจุดเกิดเหตุ</h2><p id="reportInfo"></p><p id="reportLayer"></p><ul id="reportRecords"></ul>
-<button class="no-print" id="printReport">พิมพ์รายงาน</button>
-<button class="no-print" id="returnMap">กลับไปแผนที่</button>
+<div class="report-tools no-print">
+  <button type="button" id="reportEdit" aria-pressed="false" disabled>แก้ไขข้อความรายงาน</button>
+  <button type="button" id="reportPng" disabled>ดาวน์โหลดรายงาน PNG (3 หน้า + ภาคผนวก)</button>
+  <button type="button" id="returnMap">กลับไปแผนที่</button>
+</div>
+<p id="reportStatus" role="status"></p>
+<iframe id="emergencyReportFrame" title="รายงานข้อมูลสนับสนุนการรับมือเหตุฉุกเฉิน" hidden></iframe>
 </section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="./fire-analysis-sources.js?v=20261127-thin-support-glyphs" defer></script>
@@ -549,8 +560,9 @@ function fitIncident() {
   if (view && bufferGraphic) view.goTo(bufferGraphic.geometry.extent.clone().expand(1.2)).catch(() => {});
   else if (map && fallbackBuffer) map.fitBounds(fallbackBuffer.getBounds().pad(.13));
 }
-function setIncident(point, title) {
-  incident = {point,title};
+function setIncident(point, title, factoryAttributes = null) {
+  invalidateReport();
+  incident = {point,title,factoryAttributes};
   void loadIncidentWind(point);
   picking = false;
   get("pick").setAttribute("aria-pressed","false");
@@ -708,6 +720,7 @@ get("sidebar-toggle").addEventListener("click",event=>{
 get("layerSelect").addEventListener("change",refresh);
 get("radiusForm").addEventListener("submit",event=>{
   event.preventDefault();
+  invalidateReport();
   reportRadius=Number(get("radius").value);
   drawIncident();fitIncident();void refresh();
 });
@@ -743,37 +756,192 @@ get("factoryForm").addEventListener("submit",async event=>{
   try{
     const info=await featureInfo(layer);
     const fields=info.fields.filter(field=>field.type==="esriFieldTypeString" &&
-      /^(?:mercant_name|factoryid(?:_new)?|name_parcel|(?:factory|company)_?name|license_no)$/i.test(field.name));
+      /^(?:mercant_name|factoryid(?:_new)?|fid14n|name_parcel|(?:factory|company)_?name|license_no|ชื่อบริษัทภาษาไทย|เลขทะเบียนใหม่|เลขทะเบียนเดิม)$/i.test(field.name));
     if(!fields.length)throw new Error("Search fields unavailable");
     const term=get("factoryQuery").value.trim().replaceAll("'","''").replace(/[%_]/g,"");
     if(!term)throw new Error("Empty query");
     const where=fields.map(field=>field.name+" LIKE '%"+term+"%'").join(" OR ");
-    const results=await queryLayer(layer,{where,limit:10,extraFields:fields.map(field=>field.name)});
+    const contextFields = info.fields.filter(field => /^(?:IEAT|FactoryAddressGeneral|นิคมอุตสาหกรรม|ที่อยู่โรงงาน)$/i.test(field.name));
+    const results=await queryLayer(layer,{where,limit:10,extraFields:[...fields,...contextFields].map(field=>field.name)});
     if(current!==factoryRequest)return;
     for(const record of results.filter(item=>item.point)){
       const button=document.createElement("button");
       button.className="record";
-      const name=record.attributes.mercant_name||record.title;
+      const attrs = record.attributes;
+      const name = attrs["ชื่อบริษัทภาษาไทย"] || attrs.mercant_name || record.title;
       button.textContent=name;
-      button.addEventListener("click",()=>{matches.replaceChildren();setIncident(record.point,name);});
+      const factoryAttributes = {
+        "ชื่อบริษัทภาษาไทย": name,
+        "นิคมอุตสาหกรรม": attrs["นิคมอุตสาหกรรม"] || attrs.IEAT || "",
+        "เลขทะเบียนใหม่": attrs["เลขทะเบียนใหม่"] || attrs.FactoryID_New || attrs.FactoryID || "",
+        "เลขทะเบียนเดิม": attrs["เลขทะเบียนเดิม"] || attrs.fid14n || "",
+        "ที่อยู่โรงงาน": attrs["ที่อยู่โรงงาน"] || attrs.FactoryAddressGeneral || ""
+      };
+      button.addEventListener("click",()=>{matches.replaceChildren();setIncident(record.point,name,factoryAttributes);});
       matches.append(button);
     }
     get("status").textContent=matches.children.length ? "เลือกผลการค้นหาเพื่อระบุจุดเกิดเหตุ" : "ไม่พบโรงงานหรือเลขทะเบียน";
   }catch{if(current===factoryRequest)get("status").textContent="ค้นหาโรงงานไม่ได้ในขณะนี้";}
 });
-get("openReport").addEventListener("click",()=>{
-  if(!incident)return;
-  get("reportInfo").textContent=get("incidentType").value+" · "+incident.title+" · รัศมี "+reportRadius+" กม.";
-  get("reportLayer").textContent=(currentLayer()?.title??"")+" · "+get("resultStatus").textContent;
-  get("reportRecords").replaceChildren(...currentRecords.map(record=>{
-    const item=document.createElement("li");
-    item.textContent=record.title+(record.km==null?"":" · ประมาณ "+record.km.toFixed(2)+" กม.");
-    return item;
+const reportFrame = get("emergencyReportFrame");
+let reportRevision = 0;
+
+function invalidateReport() {
+  reportRevision++;
+  if (!window.ieatCoverageReport) return;
+  window.ieatCoverageReport.status = "changed";
+  get("reportPng").disabled = true;
+  get("reportEdit").disabled = true;
+  get("reportStatus").textContent = "จุดเกิดเหตุหรือรัศมีเปลี่ยนแล้ว กดไปหน้ารายงานเพื่ออัปเดต";
+}
+get("incidentType").addEventListener("change",invalidateReport);
+
+function reportCategory(title) {
+  if (/หัวจ่ายน้ำดับเพลิง/.test(title)) return "hydrant";
+  if (/สถานีดับเพลิง/.test(title)) return "fire";
+  if (/โรงพยาบาล/.test(title)) return "hospital";
+  if (/สถานีตำรวจ/.test(title)) return "police";
+  if (/ชุมชน/.test(title)) return "community";
+  if (/CCTV/i.test(title)) return "cctv";
+}
+
+async function reportSupport(point, km) {
+  const selected = layers.map(layer => ({layer,type:reportCategory(layer.title)})).filter(item => item.type);
+  const settled = await Promise.allSettled(selected.map(async ({layer,type}) => {
+    const items = await queryLayer(layer,{center:point,radius:km,limit:100});
+    return { type, capped:items.length >= 100, records:items.filter(item=>item.point).map(item=>({
+      type,name:item.title,lat:item.point[0],lng:item.point[1],distance:distance(point,item.point),
+      phone:String(Object.entries(item.attributes).find(([key,value])=>value && /phone|tel|โทรศัพท์/i.test(key))?.[1] ?? "")
+    })).filter(item=>item.distance<=km) };
   }));
-  get("report").hidden=false;
-  get("report").scrollIntoView({behavior:"smooth"});
+  const supportLocations = [], supportFailures = [], limited = [];
+  for(const [index,result] of settled.entries()) {
+    if(result.status==="rejected") supportFailures.push(selected[index].type);
+    else {
+      supportLocations.push(...result.value.records);
+      if(result.value.capped) limited.push(selected[index].layer.title);
+    }
+  }
+  return {supportLocations,supportFailures,limited};
+}
+
+async function reportWindow() {
+  if (!reportFrame.getAttribute("src")) {
+    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&v=d68ff3ee95";
+  }
+  const until = Date.now()+16000;
+  while (Date.now()<until) {
+    const frame = reportFrame.contentWindow;
+    if (typeof frame?.dssApplyIncidentContext === "function") return frame;
+    await new Promise(resolve=>setTimeout(resolve,120));
+  }
+  throw new Error("โหลดแบบรายงาน DSS ไม่สำเร็จ กรุณาลองเปิดรายงานอีกครั้ง");
+}
+
+async function captureEmergencyMap(frame) {
+  if (view) {
+    const screenshot = await view.takeScreenshot({format:"png"});
+    return screenshot.dataUrl;
+  }
+  if (map && typeof frame.html2canvas === "function") {
+    const image = await frame.html2canvas(map.getContainer(),{
+      useCORS:true,allowTaint:false,backgroundColor:"#edf1f4",scale:1.5,logging:false,
+      ignoreElements:element=>element.classList?.contains("leaflet-control-container")
+    });
+    return image.toDataURL("image/png");
+  }
+  return "";
+}
+
+window.addEventListener("message",event=>{
+  if(event.origin!==location.origin||event.source!==reportFrame.contentWindow)return;
+  const payload=event.data;
+  if(payload?.type==="dss:report-height"&&Number.isFinite(payload.height)){
+    reportFrame.style.height=Math.max(560,Math.min(25000,payload.height))+"px";
+  }
+  if(payload?.type==="dss:return-risk-dashboard"||payload?.type==="dss:map-overview"){
+    get("riskCoverage").scrollIntoView({behavior:"smooth"});
+  }
 });
-get("printReport").addEventListener("click",()=>window.print());
+
+get("openReport").addEventListener("click",async ()=>{
+  if(!incident)return;
+  const revision=++reportRevision;
+  const point=[...incident.point], km=reportRadius;
+  const context={
+    id:crypto.randomUUID(), company:incident.title,point:{lat:point[0],lng:point[1]},km,
+    incidentType:get("incidentType").value==="ไฟไหม้" ? "เหตุเพลิงไหม้" : get("incidentType").value,
+    attributes:incident.factoryAttributes??{},independentLocation:!incident.factoryAttributes,
+    windReading:windReading??null,status:"loading"
+  };
+  window.ieatCoverageReport=context;
+  get("report").hidden=false;
+  reportFrame.hidden=true;
+  get("reportPng").disabled=true;
+  get("reportEdit").disabled=true;
+  get("reportEdit").textContent="แก้ไขข้อความรายงาน";
+  get("reportEdit").setAttribute("aria-pressed","false");
+  get("reportStatus").textContent="กำลังจัดทำรายงานจากจุดเกิดเหตุและข้อมูล DSS…";
+  get("report").scrollIntoView({behavior:"smooth",block:"start"});
+  try {
+    // Render the embedded report at its normal width before measuring its pages.
+    reportFrame.hidden=false;
+    reportFrame.style.visibility="hidden";
+    const [frame,support] = await Promise.all([reportWindow(),reportSupport(point,km)]);
+    if (revision!==reportRevision) return;
+    Object.assign(context,support);
+    const result = await frame.dssApplyIncidentContext(context);
+    if (revision!==reportRevision || !result) return;
+    context.summary=result;
+    const snapshot=await captureEmergencyMap(frame).catch(()=> "");
+    if (revision!==reportRevision) return;
+    if(snapshot){
+      context.mapImage=snapshot;
+      frame.dssSetCoverageMapImage(snapshot,context.id);
+      window.ieatCaptureReportMap=async()=>window.ieatCoverageReport?.mapImage || snapshot;
+    } else {
+      delete window.ieatCaptureReportMap;
+    }
+    context.status="ready";
+    reportFrame.style.visibility="";
+    get("reportEdit").disabled=false;
+    get("reportPng").disabled=false;
+    const notes = [];
+    if(support.supportFailures.length)notes.push("โหลดข้อมูลสนับสนุนบางหมวดไม่สำเร็จ");
+    if(support.limited.length)notes.push("จำกัดผล 100 รายการต่อชั้นใน " + support.limited.join(", "));
+    if(!snapshot)notes.push("รายงานใช้แผนที่ของแบบรายงาน DSS");
+    get("reportStatus").textContent=notes.join(" · ");
+  } catch(error) {
+    if(revision!==reportRevision)return;
+    context.status="error";
+    reportFrame.hidden=true;
+    get("reportStatus").textContent=error.message||"จัดทำรายงานไม่สำเร็จ";
+  }
+});
+
+get("reportEdit").addEventListener("click",()=>{
+  const edit=reportFrame.contentDocument?.getElementById("reportTextEdit");
+  if(!edit)return;
+  edit.click();
+  const active=edit.getAttribute("aria-pressed")==="true";
+  get("reportEdit").setAttribute("aria-pressed",String(active));
+  get("reportEdit").textContent=active?"เสร็จสิ้นการแก้ไข":"แก้ไขข้อความรายงาน";
+});
+get("reportPng").addEventListener("click",async()=>{
+  const context=window.ieatCoverageReport;
+  if(context?.status!=="ready")return;
+  const button=get("reportPng");
+  const png=reportFrame.contentDocument?.getElementById("pngBtn");
+  if(typeof png?.onclick!=="function")return;
+  if(get("reportEdit").getAttribute("aria-pressed")==="true")get("reportEdit").click();
+  button.disabled=true;
+  button.textContent="กำลังสร้างภาพรายงาน…";
+  try{await png.onclick.call(png,new Event("click"));}
+  finally{
+    button.textContent="ดาวน์โหลดรายงาน PNG (3 หน้า + ภาคผนวก)";
+    button.disabled=window.ieatCoverageReport?.status!=="ready";
+  }
+});
 get("returnMap").addEventListener("click",()=>get("riskCoverage").scrollIntoView({behavior:"smooth"}));
 document.addEventListener("DOMContentLoaded",()=>{
   startLeaflet();
