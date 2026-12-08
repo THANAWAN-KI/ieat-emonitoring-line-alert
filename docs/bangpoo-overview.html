@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
 <style>
 :root{font:16px 'Helvetica Neue','Noto Sans Thai',Arial,sans-serif;color:#252532;--accent:#3334e6;--pink:#ef318c;--line:#e5e6f0}
 *{box-sizing:border-box}body{margin:0;background:#dfe1f0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}
@@ -60,7 +60,7 @@ aside{padding:30px clamp(18px,2.2vw,38px);background:linear-gradient(145deg,#f9f
 .selection-data div{display:grid;gap:2px}.selection-data b{font-size:.9rem}
 @media(max-width:760px){.selection{bottom:18px;left:8px;right:8px}.selection-head,.selection-data{padding:8px 10px}.selection-data{gap:4px 14px}}
 #map-lite{position:absolute;inset:0;z-index:1;background:#edf2ef}.stage #notice[hidden]{display:none}
-:root{--ui-font:"Noto Sans Thai","Segoe UI",Tahoma,sans-serif;font:400 16px/1.5 var(--ui-font);color:#232a32}
+:root{--ui-font:"Sarabun","Segoe UI",Tahoma,sans-serif;font:400 16px/1.5 var(--ui-font);color:#232a32}
 .esri-widget,.esri-widget__heading,.leaflet-container{font-family:var(--ui-font)}
 h1{font-size:clamp(1.17rem,1.65vw,1.48rem);font-weight:700;line-height:1.35;letter-spacing:normal}
 h2,.selection .selection-head strong{font-weight:700;letter-spacing:normal}
@@ -96,6 +96,13 @@ aside .card[aria-pressed=true]{background:#fffffff2}
   .selection{bottom:calc(40dvh + 2 * var(--gutter))}
   #legend-panel{bottom:calc(40dvh + 2 * var(--gutter));max-height:42dvh}
 }
+
+.tool-icon,.toolbar button::before{font:400 21px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.rail button{display:grid;place-items:center;padding:0;background:#fff;box-shadow:0 2px 8px #2843571a}
+.rail button:hover,.rail button[aria-expanded=true]{background:#e0eef8;box-shadow:inset 0 0 0 1px #9cbfdb}
+.toolbar button::before{display:inline-block;margin-inline-end:6px;font-size:15px;vertical-align:-1px}
+.toolbar button[data-panel="search-panel"]::before{content:"🔍"}
+.toolbar #fullscreen::before{content:"⛶";font-family:var(--ui-font);font-weight:700;color:#326a9b}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -106,10 +113,10 @@ aside .card[aria-pressed=true]{background:#fffffff2}
 <main class="app">
 <nav class="rail" aria-label="เครื่องมือ GIS">
 <div class="brand">GIS</div>
-<button id="overview" type="button" title="ภาพรวม" aria-label="กลับมุมมองภาพรวม"><span class="esri-icon-home" aria-hidden="true"></span></button>
-<button type="button" title="ชั้นข้อมูล" data-panel="layer-panel" aria-label="ชั้นข้อมูล" aria-expanded="false"><span class="esri-icon-layer-list" aria-hidden="true"></span></button>
-<button type="button" title="คำอธิบายสัญลักษณ์" data-panel="legend-panel" aria-label="คำอธิบายสัญลักษณ์" aria-expanded="false"><span class="esri-icon-legend" aria-hidden="true"></span></button>
-<button type="button" title="ข้อมูลแผนที่" class="tail" data-panel="info-panel" aria-label="ข้อมูลแผนที่" aria-expanded="false"><span class="esri-icon-description" aria-hidden="true"></span></button>
+<button id="overview" type="button" title="ภาพรวม" aria-label="กลับมุมมองภาพรวม"><span class="tool-icon" aria-hidden="true">🏠</span></button>
+<button type="button" title="ชั้นข้อมูล" data-panel="layer-panel" aria-label="ชั้นข้อมูล" aria-expanded="false"><span class="tool-icon" aria-hidden="true">🗺️</span></button>
+<button type="button" title="คำอธิบายสัญลักษณ์" data-panel="legend-panel" aria-label="คำอธิบายสัญลักษณ์" aria-expanded="false"><span class="tool-icon" aria-hidden="true">🎨</span></button>
+<button type="button" title="ข้อมูลแผนที่" class="tail" data-panel="info-panel" aria-label="ข้อมูลแผนที่" aria-expanded="false"><span class="tool-icon" aria-hidden="true">ℹ️</span></button>
 </nav>
 <aside>
 <h1>นิคมอุตสาหกรรมบางปู</h1>
