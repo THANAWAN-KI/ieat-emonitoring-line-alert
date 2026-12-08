@@ -293,7 +293,7 @@ async function loadIncidentWind(point) {
 }
 let layers = [], currentRecords = [], incident, selectedRecord, picking = false;
 let reportRadius = 5, request = 0, factoryRequest = 0, placeRequest = 0;
-let map, overlays, fallbackBuffer, view, homeViewpoint, graphics, pointGraphic, bufferGraphic, featureHighlight, lastLayerVisibility;
+let map, overlays, fallbackBuffer, radiusTooltip, view, homeViewpoint, graphics, pointGraphic, bufferGraphic, featureHighlight, lastLayerVisibility;
 let arcLibrary, fallbackTiles, measureStart;
 let basemapChoice = "street";
 let creamBasemap;
@@ -457,9 +457,13 @@ function drawIncident() {
     fallbackBuffer = L.circle(incident.point,{
       radius:pointMeters(reportRadius),className:"incident-radius",color:"#000000",weight:2.7,fill:false,interactive:false
     }).addTo(overlays);
-    L.tooltip({permanent:true,direction:"top",offset:[0,1],className:"radius-label",opacity:1})
-      .setLatLng([fallbackBuffer.getBounds().getNorth(),incident.point[1]])
-      .setContent(radiusLabel).addTo(overlays);
+    if (!radiusTooltip) {
+      radiusTooltip = L.tooltip({permanent:true,direction:"top",offset:[0,1],className:"radius-label",opacity:1})
+        .setLatLng([fallbackBuffer.getBounds().getNorth(),incident.point[1]])
+        .setContent(radiusLabel).addTo(map);
+    } else {
+      radiusTooltip.setLatLng([fallbackBuffer.getBounds().getNorth(),incident.point[1]]).setContent(radiusLabel);
+    }
     if (tip) {
       L.polygon(sector,{className:"wind-sector",color:"#71539b",weight:2,dashArray:"6 4",
         fillColor:"#705597",fillOpacity:.16,interactive:false}).addTo(overlays);
@@ -619,6 +623,7 @@ function startLeaflet() {
   }).addTo(map);
   L.control.scale({imperial:false}).addTo(map);
   overlays=L.layerGroup().addTo(map);
+  radiusTooltip=undefined;
   map.on("click",event => onPick([event.latlng.lat,event.latlng.lng]));
   get("mapStatus").textContent = "แผนที่ 2D · สัญลักษณ์ตาม Web Map แสดงในโหมด ArcGIS";
   drawIncident();
