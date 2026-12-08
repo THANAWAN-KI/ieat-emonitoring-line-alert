@@ -186,8 +186,8 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 <button type="button" id="fullscreen" aria-label="เต็มจอ" title="เต็มจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
 </div>
 <section class="map-tool-panel" id="basemap-panel" hidden aria-label="แผนที่ฐาน">
-  <button type="button" data-basemap="satellite" aria-pressed="true">ภาพถ่ายดาวเทียม</button>
-  <button type="button" data-basemap="street" aria-pressed="false">แผนที่ถนนโทนครีม</button>
+  <button type="button" data-basemap="satellite" aria-pressed="false">ภาพถ่ายดาวเทียม</button>
+  <button type="button" data-basemap="street" aria-pressed="true">แผนที่ถนนโทนครีม</button>
 </section>
 <section class="map-tool-panel" id="measure-panel" hidden aria-label="วัดระยะทาง">
   <p id="measurePrompt">เลือกจุดแรกบนแผนที่</p><button type="button" id="resetMeasure">เริ่มวัดใหม่</button>
@@ -297,12 +297,16 @@ let layers = [], currentRecords = [], incident, selectedRecord, picking = false;
 let reportRadius = 5, request = 0, factoryRequest = 0, placeRequest = 0;
 let map, overlays, fallbackBuffer, view, homeViewpoint, graphics, pointGraphic, bufferGraphic, featureHighlight, lastLayerVisibility;
 let arcLibrary, fallbackTiles, measureStart;
-let basemapChoice = "satellite";
+let basemapChoice = "street";
+let creamBasemap;
 const tileServices = {
   satellite: "World_Imagery", street: "World_Street_Map"
 };
+function basemapService(name) {
+  return "https://server.arcgisonline.com/ArcGIS/rest/services/" + tileServices[name] + "/MapServer";
+}
 function basemapTiles() {
-  return "https://server.arcgisonline.com/ArcGIS/rest/services/" + tileServices[basemapChoice] + "/MapServer/tile/{z}/{y}/{x}";
+  return basemapService(basemapChoice) + "/tile/{z}/{y}/{x}";
 }
 
 async function json(url, params) {
@@ -610,13 +614,14 @@ function startArcGIS() {
   if (!document.createElement("canvas").getContext("webgl2")) return;
   const script=document.createElement("script");
   script.src="https://js.arcgis.com/4.34/";
-  script.onload=()=>window.require?.(["esri/WebMap","esri/views/MapView","esri/Graphic","esri/layers/GraphicsLayer","esri/geometry/Circle"],
-    async (WebMap,MapView,Graphic,GraphicsLayer,Circle)=>{
+  script.onload=()=>window.require?.(["esri/WebMap","esri/views/MapView","esri/Graphic","esri/layers/GraphicsLayer","esri/geometry/Circle","esri/Basemap","esri/layers/TileLayer"],
+    async (WebMap,MapView,Graphic,GraphicsLayer,Circle,Basemap,TileLayer)=>{
       let candidate;
       try {
         const nativeMap = new WebMap({portalItem:{id:webMapId,portal:{url:portal}}});
         await nativeMap.load();
-        nativeMap.basemap = basemapChoice === "satellite" ? "satellite" : "streets-vector";
+        creamBasemap = new Basemap({title:"แผนที่ถนนโทนครีม",baseLayers:[new TileLayer({url:basemapService("street")})]});
+        nativeMap.basemap = basemapChoice === "satellite" ? "satellite" : creamBasemap;
         candidate = new MapView({container:"map",map:nativeMap,ui:{components:["attribution"]}});
         await candidate.when();
         homeViewpoint = candidate.viewpoint.clone();
@@ -669,7 +674,7 @@ for (const button of panelButtons) {
 for (const button of document.querySelectorAll("[data-basemap]")) {
   button.addEventListener("click",()=>{
     basemapChoice = button.dataset.basemap;
-    if (view) view.map.basemap = basemapChoice === "satellite" ? "satellite" : "streets-vector";
+    if (view) view.map.basemap = basemapChoice === "satellite" ? "satellite" : creamBasemap;
     if (map) fallbackTiles?.setUrl(basemapTiles());
     for (const option of document.querySelectorAll("[data-basemap]")) {
       option.setAttribute("aria-pressed",String(option===button));
