@@ -38,7 +38,7 @@ h1{margin:0;font-size:1.35rem;line-height:1.4;letter-spacing:-.02em}h2{font-size
 .selection{position:absolute;z-index:2;left:14px;right:60px;bottom:28px;background:#f8faffed;border:1px solid #fff;border-radius:18px;padding:14px 18px;box-shadow:0 8px 26px #25294b20}
 .selection strong{display:block;margin-bottom:4px}.selection small{color:#565971}
 #map-fallback{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
-#notice{display:none!important}#notice a{display:block;margin-top:4px}
+
 #search .esri-search{width:100%}#legend,#legend-panel .esri-legend,#legend-panel .esri-widget--panel{display:none!important}
 @media(max-width:760px){.app{margin:0;height:100dvh;border:0;border-radius:0;grid-template-columns:52px 1fr;grid-template-rows:minmax(230px,57%) minmax(0,1fr)}.rail{grid-row:1/3;padding:12px 3px}.rail button{width:40px;height:40px}.stage{grid-column:2;grid-row:1}aside{grid-column:2;grid-row:2;padding:12px}.toolbar{gap:4px;left:8px;right:8px;top:8px}.toolbar select,.toolbar button{font-size:.81rem;padding:6px 8px}.panel{max-height:68%}}
 
@@ -86,7 +86,7 @@ aside .card{background:#ffffffda;box-shadow:0 2px 7px #2446540d}
 aside .card[aria-pressed=true]{background:#fffffff2}
 #filter,.tabs button:not([aria-pressed=true]){background:#ffffffe0}
 .toolbar,.selection{left:var(--map-inset)}
-.panel:not(#legend-panel),#notice{left:var(--map-inset)}
+.panel:not(#legend-panel){left:var(--map-inset)}
 #map-lite .leaflet-top.leaflet-right{top:58px}
 @media(max-width:760px){
   .app{--gutter:8px;--rail-width:46px;--map-inset:var(--gutter)}
@@ -323,14 +323,13 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
 </div>
 <div id="legend-body"><div class="map-key" aria-label="ประเภทข้อมูลบนแผนที่"><div><span class="key-symbol estate" aria-hidden="true"></span><span>ขอบเขตนิคมอุตสาหกรรม</span></div><div><span class="key-symbol water" aria-hidden="true"></span><span>ระบบท่อประปา</span></div><div><span class="key-symbol sewer" aria-hidden="true"></span><span>ระบบน้ำเสีย / บ่อพัก</span></div><div><span class="key-symbol gas" aria-hidden="true"></span><span>ระบบท่อก๊าซ</span></div></div></div>
 </section>
-<div id="notice" role="status"><span>กำลังโหลดแผนที่…</span>
-<a href="https://experience.arcgis.com/experience/65bf44f9e9374eb2932c1b8415cf3fd2" target="_blank" rel="noopener">เปิดแผนที่ใน ArcGIS</a></div>
+
 </section>
 </main>
 <script>
 const statusText = document.querySelector("#status");
 const results = document.querySelector("#results");
-const notice = document.querySelector("#notice");
+
 const fullscreen = document.querySelector("#fullscreen");
 
 const railTools = [...document.querySelectorAll(".rail-tools button")];
@@ -380,7 +379,7 @@ document.addEventListener("fullscreenchange", () => {
   fullscreen.setAttribute("aria-label", fullscreen.title);
 });
 
-const source = notice.querySelector("a");
+const source = { href: "https://experience.arcgis.com/experience/65bf44f9e9374eb2932c1b8415cf3fd2" };
 const areaCards = [
   { name: "นิคมอุตสาหกรรมบางปู (เหนือ)", x: 11207411, y: 1522478, scale: 11500 },
   { name: "นิคมอุตสาหกรรมบางปูใหม่ (แพรกษา)", x: 11203858, y: 1523347, scale: 12500 },
@@ -555,7 +554,6 @@ function launchFallbackMap() {
   fallbackMap.on("click", event => measurePoint(event.latlng.lat, event.latlng.lng));
   fallbackTiles = L.tileLayer(fallbackTilesUrl("streets-vector"),
     { subdomains: "abcd", maxZoom: 20, attribution: "&copy; OpenStreetMap contributors &copy; CARTO" }).addTo(fallbackMap);
-  notice.hidden = true;
   document.querySelector("#map").style.visibility = "hidden";
   document.querySelector("#map-fallback")?.remove();
   focusFallback(activeArea);
@@ -624,8 +622,6 @@ document.querySelector("#overview").addEventListener("click", () => {
 });
 
 function showFallback() {
-  notice.hidden = false;
-  notice.querySelector("span").textContent = "กำลังเปิดแผนที่ต้นทาง";
   if (sdkReady || fallbackMap || document.querySelector("#map-fallback")) return;
   const frame = document.createElement("iframe");
   frame.id = "map-fallback";
@@ -661,7 +657,6 @@ async function initialize(WebMap, MapView, symbolUtils) {
     document.querySelector("#map").style.visibility = "";
     clearTimeout(startupTimeout);
     document.querySelector("#map-fallback")?.remove();
-    notice.hidden = true;
     require(["esri/widgets/LayerList", "esri/widgets/Search", "esri/widgets/ScaleBar"],
       (LayerList, Search, ScaleBar) => {
         view.ui.add(new ScaleBar({ view, unit: "metric" }), "bottom-left");
