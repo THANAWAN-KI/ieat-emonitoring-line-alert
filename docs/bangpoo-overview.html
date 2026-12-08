@@ -88,7 +88,7 @@ aside .card[aria-pressed=true]{background:#fffffff2}
 .toolbar,.selection{left:var(--map-inset)}
 .panel:not(#legend-panel){left:var(--map-inset)}
 #map-lite .leaflet-top.leaflet-right{top:58px}
-#map-lite .estate-outline{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+#map-lite .estate-outline{stroke-linejoin:round}
 #map-lite .estate-map-label{
   max-width:min(230px,65vw);padding:6px 11px;border:1px solid #c8e6d8;border-radius:8px;
   background:#fff;color:#14583f;box-shadow:0 2px 9px #173f3429;font:600 .8rem/1.45 "Noto Sans Thai Looped",sans-serif;
@@ -585,8 +585,20 @@ for (const button of document.querySelectorAll("[data-basemap]")) {
 }
 const fallbackFeatures = [];
 let fallbackLabel;
-const estateOutline = { className: "estate-outline", color: "#438473", fillColor: "#76b79e", weight: 1.6, fillOpacity: .17 };
-const selectedEstateOutline = { color: "#087450", fillColor: "#38ac76", weight: 2.8, fillOpacity: .30 };
+const estateOutline = { className: "estate-outline", color: "#54877e", fillColor: "#7cb5a4", weight: .8, opacity: .85, fillOpacity: .18 };
+const selectedEstateOutline = { ...estateOutline, color: "#116b59", fillColor: "#4caa90", weight: 1.4, opacity: 1, fillOpacity: .29 };
+
+function estateRenderer(selected) {
+  const style = selected ? selectedEstateOutline : estateOutline;
+  return {
+    type: "simple",
+    symbol: {
+      type: "simple-fill",
+      color: style.fillColor + Math.round(style.fillOpacity * 255).toString(16).padStart(2, "0"),
+      outline: { color: style.color, width: style.weight }
+    }
+  };
+}
 const areaFilters = ["บางปู (เหนือ)", "แพรกษา อินดัสเทรียลล์", "บางปู"];
 
 const sidebar = document.querySelector("#data-sidebar");
@@ -839,7 +851,9 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       "Praksa Industrial Estate": "นิคมอุตสาหกรรมบางปูใหม่ (แพรกษา)",
       "Bang Poo Industrial Estate": "นิคมอุตสาหกรรมบางปู"
     };
+    groups[0].layers = groups[0].layers.filter(layer => Object.hasOwn(estateNames, layer.title));
     let activeGroup = groups[0];
+    let focusedEstate;
     let selectedLayer = null;
     let request = 0;
     let selection = 0;
@@ -908,7 +922,16 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       resultsLayerTitle.hidden = !selected;
       const search = filter.value.trim().toLowerCase();
       for (const [layer, visible] of initialVisibility) layer.visible = visible;
-      if (selected || activeGroup !== groups[0]) {
+      if (activeGroup === groups[0] && groups[0].layers.length) {
+        for (const layer of layers) layer.visible = groups[0].layers.includes(layer);
+        for (const layer of groups[0].layers) {
+          layer.labelsVisible = false;
+          layer.renderer = estateRenderer(layer === focusedEstate);
+          for (let parent = layer.parent; parent?.type === "group"; parent = parent.parent) {
+            parent.visible = true;
+          }
+        }
+      } else if (selected || activeGroup !== groups[0]) {
         for (const layer of layers) {
           layer.visible = selected ? layer === selected :
             activeGroup.layers.includes(layer) && initialVisibility.get(layer);
@@ -931,6 +954,8 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
                 return;
               }
               const card = event.currentTarget;
+              focusedEstate = layer;
+              for (const estate of groups[0].layers) estate.renderer = estateRenderer(estate === layer);
               clearSelection();
               const clicked = selection;
               for (const item of results.children) item.setAttribute("aria-pressed", String(item === card));
@@ -990,6 +1015,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
     }
 
     function setGroup(group) {
+      focusedEstate = undefined;
       activeGroup = group;
       filter.value = "";
       selectedLayer = null;
