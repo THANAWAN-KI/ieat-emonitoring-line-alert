@@ -76,6 +76,33 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
   nav.emergency-rail button{width:34px;height:34px}
   .emergency-rail .tool-icon{width:17px;height:17px}
 }
+#mapPanel .map-tools{
+  top:clamp(10px,7vh,66px);right:8px;display:flex;flex-direction:column;align-items:center;
+  gap:6px;max-height:calc(100% - 68px);padding:3px;overflow:auto;scrollbar-width:thin
+}
+#mapPanel .map-tools button{
+  display:grid;place-items:center;width:44px;height:44px;min-height:0;flex:none;padding:0;
+  border:1px solid #e9edf4;border-radius:50%;background:#fff;color:#52657a;box-shadow:0 2px 12px #20263d24
+}
+#mapPanel .map-tools button:hover,#mapPanel .map-tools button[aria-expanded=true]{background:#edf2ff;color:#2453a8}
+#mapPanel .map-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#mapPanel .zoom-tools{flex:none;border-radius:24px;background:#fff;box-shadow:0 2px 12px #20263d24}
+#mapPanel .zoom-tools button{border:0;box-shadow:none}
+#mapPanel .zoom-tools button:first-child{border-bottom:1px solid #e4edf6;border-radius:24px 24px 0 0}
+#mapPanel .zoom-tools button:last-child{border-radius:0 0 24px 24px}
+.map-tool-panel{
+  position:absolute;z-index:505;top:clamp(12px,7vh,68px);right:66px;max-width:calc(100% - 78px);
+  padding:9px;display:grid;gap:6px;background:#fff;border-radius:12px;box-shadow:0 2px 12px #20263d24
+}
+.map-tool-panel button{min-height:34px;font-size:.83rem}.map-tool-panel a{color:#2453a8}
+#mapNotice{position:absolute;z-index:505;right:66px;bottom:26px;max-width:calc(100% - 78px);padding:5px 9px;background:#fff;border-radius:8px;font-size:.8rem}
+#mapPanel:fullscreen{height:100%;width:100%;background:#fff}
+@media(max-width:850px){
+  #mapPanel .map-tools{top:6px;right:6px;max-height:calc(100% - 22px);gap:5px}
+  #mapPanel .map-tools button{width:36px;height:36px}
+  #mapPanel .map-tools svg{width:17px;height:17px}
+  .map-tool-panel{top:8px;right:55px}
+}
 </style>
 </head>
 <body>
@@ -121,10 +148,28 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 <section id="mapPanel" aria-label="แผนที่จุดเกิดเหตุและข้อมูลสนับสนุน">
 <div id="map"></div>
 <div class="map-tools" aria-label="เครื่องมือแผนที่">
-<button id="zoomIn" aria-label="ซูมเข้า">+</button>
-<button id="zoomOut" aria-label="ซูมออก">−</button>
-<button id="homeMap" aria-label="กลับมุมมองเริ่มต้น" title="กลับมุมมองเริ่มต้น">⌂</button>
+<button type="button" data-panel="search-panel" aria-expanded="false" aria-label="ค้นหาในแผนที่" title="ค้นหาในแผนที่"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></button>
+<button type="button" aria-label="แผนที่ฐาน" title="แผนที่ฐาน" data-panel="basemap-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg></button>
+<div class="zoom-tools" role="group" aria-label="ปรับระดับการซูม"><button type="button" aria-label="ซูมเข้า" title="ซูมเข้า" id="zoomIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" aria-label="ซูมออก" title="ซูมออก" id="zoomOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+<button type="button" aria-label="หันแผนที่ไปทางทิศเหนือ" title="หันแผนที่ไปทางทิศเหนือ" data-map-action="north"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 5 9-5 9-5-9zM7 12h10"/></svg></button>
+<button type="button" aria-label="วัดระยะทาง" title="วัดระยะทาง" data-panel="measure-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 12-12 6 6L9 21zM7 11l2 2m2-6 2 2m2-6 2 2"/></svg></button>
+<button type="button" aria-label="ตำแหน่งของฉัน" title="ตำแหน่งของฉัน" data-map-action="locate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4m-3 0a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg></button>
+
+<button type="button" aria-label="ข้อมูลแผนที่" title="ข้อมูลแผนที่" data-panel="info-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6m0-10h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></button>
+<button type="button" id="fullscreen" aria-label="เต็มจอ" title="เต็มจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
 </div>
+<section class="map-tool-panel" id="basemap-panel" hidden aria-label="แผนที่ฐาน">
+  <button type="button" data-basemap="satellite" aria-pressed="true">ภาพถ่ายดาวเทียม</button>
+  <button type="button" data-basemap="street" aria-pressed="false">แผนที่ถนนโทนครีม</button>
+</section>
+<section class="map-tool-panel" id="measure-panel" hidden aria-label="วัดระยะทาง">
+  <p id="measurePrompt">เลือกจุดแรกบนแผนที่</p><button type="button" id="resetMeasure">เริ่มวัดใหม่</button>
+</section>
+<section class="map-tool-panel" id="info-panel" hidden aria-label="ข้อมูลแผนที่">
+  <a href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=d4dcb04303da42818915938a98ad9183" target="_blank" rel="noopener">Web Map Emergency</a>
+  <a href="https://ieat.maps.arcgis.com/apps/dashboards/c85ee4af24994d528226a883a8fc3f14" target="_blank" rel="noopener">Emergency Dashboard</a>
+</section>
+<p id="mapNotice" role="status" hidden></p>
 <p id="mapStatus" role="status">กำลังโหลดแผนที่…</p>
 </section>
 </main>
@@ -146,7 +191,14 @@ const recordsElement = get("records");
 let layers = [], currentRecords = [], incident, selectedRecord, picking = false;
 let reportRadius = 5, request = 0, factoryRequest = 0, placeRequest = 0;
 let map, overlays, fallbackBuffer, view, homeViewpoint, graphics, pointGraphic, bufferGraphic, featureHighlight, lastLayerVisibility;
-let arcLibrary;
+let arcLibrary, fallbackTiles, measureStart;
+let basemapChoice = "satellite";
+const tileServices = {
+  satellite: "World_Imagery", street: "World_Street_Map"
+};
+function basemapTiles() {
+  return "https://server.arcgisonline.com/ArcGIS/rest/services/" + tileServices[basemapChoice] + "/MapServer/tile/{z}/{y}/{x}";
+}
 
 async function json(url, params) {
   const input = params ? url + "?" + new URLSearchParams(params) : url;
@@ -382,14 +434,24 @@ function home() {
   if (view && homeViewpoint) view.goTo(homeViewpoint).catch(() => {});
   else if (map) map.setView(initialCenter, 14);
 }
-function onPick(point) { if (picking) setIncident(point,"จุดที่ปักบนแผนที่"); }
+function onPick(point) {
+  if (!get("measure-panel").hidden) {
+    if (measureStart) {
+      get("measurePrompt").textContent = "ระยะเส้นตรง " + distance(measureStart,point).toFixed(2) + " กม.";
+      measureStart = undefined;
+    } else {
+      measureStart = point;
+      get("measurePrompt").textContent = "เลือกจุดที่สองบนแผนที่";
+    }
+  } else if (picking) setIncident(point,"จุดที่ปักบนแผนที่");
+}
 function startLeaflet() {
   if (map || view || !window.L) return;
   const host = document.createElement("div");
   host.id = "mapFallback";
   get("map").after(host);
   map = L.map(host,{zoomControl:false,attributionControl:true}).setView(initialCenter,14);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{
+  fallbackTiles = L.tileLayer(basemapTiles(),{
     maxZoom:20,maxNativeZoom:19,attribution:"Tiles © Esri"
   }).addTo(map);
   L.control.scale({imperial:false}).addTo(map);
@@ -408,8 +470,8 @@ function startArcGIS() {
       try {
         const nativeMap = new WebMap({portalItem:{id:webMapId,portal:{url:portal}}});
         await nativeMap.load();
-        nativeMap.basemap = "satellite";
-        candidate = new MapView({container:"map",map:nativeMap});
+        nativeMap.basemap = basemapChoice === "satellite" ? "satellite" : "streets-vector";
+        candidate = new MapView({container:"map",map:nativeMap,ui:{components:["attribution"]}});
         await candidate.when();
         homeViewpoint = candidate.viewpoint.clone();
         arcLibrary = {Graphic,Circle};
@@ -438,7 +500,70 @@ get("pick").addEventListener("click",()=>{
 });
 get("zoomIn").addEventListener("click",()=>{if(view)view.zoom++;else map?.zoomIn();});
 get("zoomOut").addEventListener("click",()=>{if(view)view.zoom--;else map?.zoomOut();});
-get("homeMap").addEventListener("click",home);
+const panelButtons = [...document.querySelectorAll(".map-tools [data-panel]")];
+for (const button of panelButtons) {
+  button.addEventListener("click",()=>{
+    const id = button.dataset.panel;
+    if (id === "search-panel") {
+      const sidebar = get("emergency-sidebar");
+      if (sidebar.hidden) get("sidebar-toggle").click();
+      get("placeQuery").focus();
+      return;
+    }
+    const opened = get(id).hidden;
+    for (const option of panelButtons.filter(item=>item.dataset.panel!=="search-panel")) {
+      const visible = opened && option === button;
+      get(option.dataset.panel).hidden = !visible;
+      option.setAttribute("aria-expanded", String(visible));
+    }
+    measureStart = undefined;
+    get("measurePrompt").textContent = "เลือกจุดแรกบนแผนที่";
+  });
+}
+for (const button of document.querySelectorAll("[data-basemap]")) {
+  button.addEventListener("click",()=>{
+    basemapChoice = button.dataset.basemap;
+    if (view) view.map.basemap = basemapChoice === "satellite" ? "satellite" : "streets-vector";
+    if (map) fallbackTiles?.setUrl(basemapTiles());
+    for (const option of document.querySelectorAll("[data-basemap]")) {
+      option.setAttribute("aria-pressed",String(option===button));
+    }
+  });
+}
+function showMapNotice(message) {
+  get("mapNotice").textContent=message;
+  get("mapNotice").hidden=false;
+}
+document.querySelector('[data-map-action="north"]').addEventListener("click",()=>{
+  if(view)view.rotation=0;
+  else showMapNotice("แผนที่หันไปทางทิศเหนือแล้ว");
+});
+document.querySelector('[data-map-action="locate"]').addEventListener("click",()=>{
+  if(!navigator.geolocation) { showMapNotice("เบราว์เซอร์ไม่รองรับการระบุตำแหน่ง"); return; }
+  navigator.geolocation.getCurrentPosition(
+    ({coords})=>focus([coords.latitude,coords.longitude],16),
+    ()=>showMapNotice("ระบุตำแหน่งไม่ได้ กรุณาตรวจสอบสิทธิ์ในเบราว์เซอร์"),
+    {timeout:10000}
+  );
+});
+get("resetMeasure").addEventListener("click",()=>{
+  measureStart=undefined;
+  get("measurePrompt").textContent="เลือกจุดแรกบนแผนที่";
+});
+const fullscreenButton = get("fullscreen");
+fullscreenButton.hidden = !document.fullscreenEnabled;
+fullscreenButton.addEventListener("click",async ()=>{
+  try {
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else await get("mapPanel").requestFullscreen();
+  } catch { showMapNotice("ไม่สามารถเปิดแผนที่เต็มจอได้"); }
+});
+document.addEventListener("fullscreenchange",()=>{
+  const label = document.fullscreenElement ? "ออกจากเต็มจอ" : "เต็มจอ";
+  fullscreenButton.setAttribute("aria-label",label);
+  fullscreenButton.title=label;
+  requestAnimationFrame(()=>map?.invalidateSize());
+});
 get("overview").addEventListener("click",home);
 get("sidebar-toggle").addEventListener("click",event=>{
   const sidebar = get("emergency-sidebar");
