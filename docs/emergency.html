@@ -107,7 +107,7 @@ const pointMeters = radius => radius * 1000;
 const recordsElement = get("records");
 let layers = [], currentRecords = [], incident, selectedRecord, picking = false;
 let reportRadius = 5, request = 0, factoryRequest = 0, placeRequest = 0;
-let map, overlays, view, graphics, pointGraphic, bufferGraphic, featureHighlight, lastLayerVisibility;
+let map, overlays, fallbackBuffer, view, homeViewpoint, graphics, pointGraphic, bufferGraphic, featureHighlight, lastLayerVisibility;
 let arcLibrary;
 
 async function json(url, params) {
@@ -223,7 +223,7 @@ function drawIncident() {
   if (!map) return;
   overlays.clearLayers();
   if (incident) {
-    L.circle(incident.point,{radius:pointMeters(reportRadius),color:"#a33038",weight:2,fillOpacity:.09}).addTo(overlays);
+    fallbackBuffer = L.circle(incident.point,{radius:pointMeters(reportRadius),color:"#a33038",weight:2,fillOpacity:.09}).addTo(overlays);
     L.circleMarker(incident.point,{radius:6,color:"#fff",weight:2,fillColor:"#a33038",fillOpacity:1}).addTo(overlays);
   }
   for (const record of currentRecords) if (record.point) {
@@ -305,6 +305,7 @@ async function refresh() {
   currentRecords = [];
   renderRecords();
   get("resultStatus").textContent = "กำลังโหลดรายการ…";
+  get("openReport").disabled = true;
   showNativeLayer(layer);
   drawIncident();
   try {
@@ -319,6 +320,7 @@ async function refresh() {
       "ไม่พบรายการในพื้นที่ค้นหา";
     renderRecords();
     drawIncident();
+    get("openReport").disabled = !incident;
   } catch {
     if (current === request) get("resultStatus").textContent = "โหลดรายการไม่สำเร็จ กรุณาเลือกชั้นข้อมูลอีกครั้ง";
   }
@@ -326,7 +328,7 @@ async function refresh() {
 function fitIncident() {
   if (!incident) return;
   if (view && bufferGraphic) view.goTo(bufferGraphic.geometry.extent.clone().expand(1.2)).catch(() => {});
-  else if (map) map.fitBounds(L.circle(incident.point,{radius:pointMeters(reportRadius)}).getBounds().pad(.13));
+  else if (map && fallbackBuffer) map.fitBounds(fallbackBuffer.getBounds().pad(.13));
 }
 function setIncident(point, title) {
   incident = {point,title};
@@ -334,13 +336,12 @@ function setIncident(point, title) {
   get("pick").setAttribute("aria-pressed","false");
   get("status").textContent = title + " · " + point.map(n=>n.toFixed(5)).join(", ");
   get("applyRadius").disabled = false;
-  get("openReport").disabled = false;
   drawIncident();
   fitIncident();
   void refresh();
 }
 function home() {
-  if (view) view.goTo(view.homeViewpoint).catch(() => {});
+  if (view && homeViewpoint) view.goTo(homeViewpoint).catch(() => {});
   else if (map) map.setView(initialCenter, 14);
 }
 function onPick(point) { if (picking) setIncident(point,"จุดที่ปักบนแผนที่"); }
@@ -370,7 +371,7 @@ function startArcGIS() {
         const nativeMap = new WebMap({portalItem:{id:webMapId,portal:{url:portal}}});
         candidate = new MapView({container:"map",map:nativeMap});
         await candidate.when();
-        candidate.homeViewpoint = candidate.viewpoint.clone();
+        homeViewpoint = candidate.viewpoint.clone();
         arcLibrary = {Graphic,Circle};
         graphics = new GraphicsLayer({title:"จุดเกิดเหตุและรัศมีค้นหา"});
         nativeMap.add(graphics);
@@ -417,7 +418,7 @@ get("placeForm").addEventListener("submit",async event=>{
   }
   get("status").textContent="กำลังค้นหาสถานที่…";
   try{
-    const data=await json("https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",{
+    const data=await json("https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",{
       f:"json",SingleLine:value,sourceCountry:"THA",maxLocations:"1",location:[initialCenter[1],initialCenter[0]].join(",")
     });
     if(current!==placeRequest)return;
