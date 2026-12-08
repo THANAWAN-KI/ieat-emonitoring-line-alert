@@ -395,6 +395,34 @@ aside #groups[data-dedicated]{
 aside #groups[data-dedicated] button[aria-pressed=true]{
   flex:1 1 100%;width:100%;flex-direction:row;min-width:0;padding-inline:12px
 }
+#sidebar-layers{flex:none;margin:0 2px 10px;border:1px solid #e2e8f0;border-radius:12px;background:#f8faff;color:#29435f}
+#sidebar-layers summary{cursor:pointer;padding:8px 11px;font-size:.86rem;font-weight:650}
+#sidebar-layers #layers{display:grid;gap:3px;max-height:min(28dvh,208px);overflow:auto;padding:0 8px 8px}
+.layer-switch{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:8px;padding:5px 4px;border-radius:7px;font-size:.83rem;line-height:1.35}
+.layer-switch:hover{background:#edf2ff}
+.layer-switch input{margin:2px 0 0;width:16px;height:16px;accent-color:#2d66de;cursor:pointer}
+.layer-switch span,.layer-state{overflow-wrap:anywhere;min-width:0;margin:0}
+.layer-state{padding:5px 4px;color:#52637a;font-size:.82rem}
+aside #results .card{width:100%;min-width:0;grid-template-columns:24px minmax(0,1fr) auto;column-gap:9px}
+aside #results .card:not(.feature-card){padding:11px 12px;min-height:58px}
+aside #results .card > strong{min-width:0;line-height:1.35;overflow-wrap:anywhere}
+aside #results .card:not(.feature-card) > strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+aside #results .card > span{grid-column:3;justify-self:end;max-width:100%;font-size:.72rem;text-align:center;padding:4px 7px}
+aside #results .card > small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+aside #results .card-symbol{width:22px;height:22px;align-self:center;justify-self:center;overflow:hidden;color:#486786}
+aside #results .card-symbol > *{max-width:22px;max-height:22px}
+aside #results .card-symbol :is(svg,img,canvas){max-width:100%;max-height:100%;object-fit:contain}
+aside #results .card-symbol::before{width:9px;height:9px;border-width:1.5px}
+aside #results .card-symbol[data-geometry=polygon]::before{width:13px;height:10px}
+aside #results .card-symbol[data-geometry=polyline]::before{width:15px;height:0;border:0;border-top:2px solid currentColor}
+aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){
+  aside #results .card{grid-template-columns:19px minmax(0,1fr) auto;column-gap:5px}
+  aside #results .card:not(.feature-card){padding:8px}
+  aside #results .card-symbol{width:18px;height:18px}
+  aside #results .card > span{font-size:.65rem;padding-inline:5px}
+  #sidebar-layers #layers{max-height:82px}
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
 </head>
@@ -405,7 +433,6 @@ aside #groups[data-dedicated] button[aria-pressed=true]{
 <button type="button" id="sidebar-toggle" aria-controls="data-sidebar" aria-expanded="true" aria-label="ปิดแถบข้อมูล" title="ปิดแถบข้อมูล"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <div class="rail-tools">
 <button id="overview" type="button" title="ภาพรวม" aria-label="กลับมุมมองภาพรวม"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM6 13l4-4 3 2 4-5M12 17v3m-4 2 4-2 4 2"/></svg></button>
-<button type="button" title="ชั้นข้อมูล" data-panel="layer-panel" aria-label="ชั้นข้อมูล" aria-expanded="false"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg></button>
 </div>
 </nav>
 <aside id="data-sidebar">
@@ -414,6 +441,10 @@ aside #groups[data-dedicated] button[aria-pressed=true]{
 <div id="groups" class="tabs" aria-label="เลือกประเภทข้อมูล"><button type="button" aria-pressed="true"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#b8df90" d="m2 7 7-3 7 3 6-3v15l-6 3-7-3-7 3z"/><path fill="#82b9ec" d="m9 4 7 3v15l-7-3z"/><path fill="#ffcd56" d="M6 13V9l3-2 3 2v4z"/></svg>ภาพรวม</button><button type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#64badb" d="M2 10h10V7h5v3h4v7h-5v-3H2z"/><path fill="#c3def1" d="M9 5h10v2H9zm4 2h2v3h-2z"/><path fill="#55c7ff" d="M19 17q-4 5 0 5t0-5z"/></svg><span>ผังท่อประปา</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9dc1aa" d="M2 3h6v7h7v5H6a4 4 0 0 1-4-4z"/><path fill="#72c2d0" d="M2 18q3-3 6 0t6 0 7 0v4H2z"/><path fill="#a8dce1" d="M13 9h4v7h-4z"/></svg><span>แนวเส้นท่อ<wbr>และบ่อพักน้ำเสีย</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5c54e" d="M3 5h5v5h12v5H8v6H3z"/><path fill="#b1cf48" d="M2 3h7v3H2zm0 17h7v2H2z"/><circle cx="17" cy="11" r="5" fill="#e3f195"/><circle cx="17" cy="11" r="3" fill="#fff"/><path d="m17 11 2-2"/></svg><span>แนวท่อ<wbr>ก๊าซธรรมชาติ</span></button></div>
 <div class="list-search-row"><input id="filter" type="search" placeholder="ค้นหาในรายการ" aria-label="ค้นหาในรายการ">
 <p id="status" role="status">กำลังโหลดข้อมูล…</p></div>
+<details id="sidebar-layers">
+  <summary>ชั้นข้อมูลบนแผนที่</summary>
+  <div id="layers"><p class="layer-state">กำลังโหลดชั้นข้อมูล…</p></div>
+</details>
 <p id="results-layer-title" hidden></p>
 <div id="results"></div>
 </aside>
@@ -421,7 +452,6 @@ aside #groups[data-dedicated] button[aria-pressed=true]{
 <div id="map"></div>
 <div class="toolbar">
 <button type="button" data-panel="search-panel" aria-expanded="false" aria-label="ค้นหาในแผนที่" title="ค้นหาในแผนที่"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></button>
-<button type="button" aria-label="ชั้นข้อมูล" title="ชั้นข้อมูล" data-panel="layer-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></button>
 <button type="button" aria-label="แผนที่ฐาน" title="แผนที่ฐาน" data-panel="basemap-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg></button>
 <div class="zoom-tools" role="group" aria-label="ปรับระดับการซูม"><button type="button" aria-label="ซูมเข้า" title="ซูมเข้า" data-map-action="zoom-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" aria-label="ซูมออก" title="ซูมออก" data-map-action="zoom-out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
 <button type="button" aria-label="หันแผนที่ไปทางทิศเหนือ" title="หันแผนที่ไปทางทิศเหนือ" data-map-action="north"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 5 9-5 9-5-9zM7 12h10"/></svg></button>
@@ -431,8 +461,7 @@ aside #groups[data-dedicated] button[aria-pressed=true]{
 <button type="button" aria-label="ข้อมูลแผนที่" title="ข้อมูลแผนที่" data-panel="info-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6m0-10h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></button>
 <button type="button" id="fullscreen" aria-label="เต็มจอ" title="เต็มจอ"></button>
 </div>
-<section class="panel" id="layer-panel" hidden><h2>ชั้นข้อมูล</h2><div id="layers"></div></section>
-<section class="panel map-tool-panel" id="basemap-panel" hidden><h2>แผนที่ฐาน</h2><button type="button" data-basemap="light" aria-pressed="true">แผนที่ถนนโทนครีม</button> <button type="button" data-basemap="satellite" aria-pressed="false">ภาพถ่ายดาวเทียม</button></section>
+<section class="panel map-tool-panel" id="basemap-panel" hidden><h2>แผนที่ฐาน</h2><button type="button" data-basemap="light" aria-pressed="false">แผนที่ถนนโทนครีม</button> <button type="button" data-basemap="satellite" aria-pressed="true">ภาพถ่ายดาวเทียม</button></section>
 <section class="panel map-tool-panel" id="measure-panel" hidden><h2>วัดระยะทางเส้นตรง</h2><p id="measure-status" role="status">คลิกจุดเริ่มต้นและจุดปลายทางบนแผนที่</p><button id="measure-reset" type="button">เริ่มวัดใหม่</button></section>
 <p id="map-tool-status" role="status" hidden></p>
 <section class="panel" id="search-panel" hidden><div id="search"></div></section>
@@ -512,11 +541,32 @@ let activeArea = null;
 let sdkReady = false;
 
 
+const layerControls = document.querySelector("#layers");
+function showLayerMessage(message) {
+  const prompt = document.createElement("p");
+  prompt.className = "layer-state";
+  prompt.textContent = message;
+  layerControls.replaceChildren(prompt);
+}
+
+function addLayerSwitch(name, visible, onChange) {
+  const row = document.createElement("label");
+  row.className = "layer-switch";
+  const control = document.createElement("input");
+  control.type = "checkbox";
+  control.checked = visible;
+  control.addEventListener("change", () => onChange(control.checked));
+  const label = document.createElement("span");
+  label.textContent = name;
+  row.append(control, label);
+  layerControls.append(row);
+}
+
 let fallbackMap;
 let fallbackTiles;
 let activeView;
 let dashboardBasemap;
-let selectedBasemap = "light";
+let selectedBasemap = "satellite";
 const lightTileRoot = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer";
 const lightTileCredit = "Tiles © Esri, HERE, Garmin, USGS, NGA";
 const satelliteTileCredit = "Tiles © Esri";
@@ -625,6 +675,7 @@ for (const button of document.querySelectorAll("[data-basemap]")) {
   });
 }
 const fallbackFeatures = [];
+const fallbackLayerVisibility = areaCards.map(() => true);
 let fallbackLabel;
 const estateTypes = new Map([
   ["เขตอุตสาหกรรม", "#8353a4"],
@@ -708,7 +759,7 @@ function focusFallback(area) {
     for (const [index, layer] of fallbackFeatures.entries()) {
       layer?.setStyle(feature => estateStyle(feature.properties?.Discription?.trim(), index === active));
     }
-    fallbackFeatures[active]?.bringToFront();
+    if (fallbackLayerVisibility[active]) fallbackFeatures[active]?.bringToFront();
     if (active === -1) {
       fallbackMap.closePopup();
       const bounds = L.latLngBounds([]);
@@ -732,8 +783,10 @@ function focusFallback(area) {
       fallbackMap.fitBounds(bounds.pad(.08), {
         paddingTopLeft: [left + 24, 65], paddingBottomRight: [40, bottom + 28], maxZoom: 16
       });
-      fallbackLabel = L.tooltip({ direction: "center", className: "estate-map-label", opacity: 1 })
-        .setLatLng(bounds.getCenter()).setContent(area.name).addTo(fallbackMap);
+      if (fallbackLayerVisibility[active]) {
+        fallbackLabel = L.tooltip({ direction: "center", className: "estate-map-label", opacity: 1 })
+          .setLatLng(bounds.getCenter()).setContent(area.name).addTo(fallbackMap);
+      }
     }
     else {
       const longitude = area.x / 6378137 * 180 / Math.PI;
@@ -763,12 +816,24 @@ function launchFallbackMap() {
   document.querySelector("#map").style.visibility = "hidden";
   document.querySelector("#map-fallback")?.remove();
   if (dedicatedGroup) {
+    showLayerMessage("เปิด–ปิดชั้นข้อมูลบนแผนที่ได้เมื่อเบราว์เซอร์รองรับ WebGL2");
     fallbackMap.setView([13.5442, 100.6602], 15);
     setToolStatus("การแสดงสัญลักษณ์ต้นฉบับบนแผนที่ต้องใช้ WebGL2");
     void loadUtilityRecords();
     return;
   }
   focusFallback(activeArea);
+  layerControls.replaceChildren();
+  for (const [index, area] of areaCards.entries()) {
+    addLayerSwitch(area.name, fallbackLayerVisibility[index], visible => {
+      fallbackLayerVisibility[index] = visible;
+      const layer = fallbackFeatures[index];
+      if (!layer || !fallbackMap) return;
+      if (visible) layer.addTo(fallbackMap);
+      else layer.remove();
+      if (activeArea === area) focusFallback(activeArea);
+    });
+  }
   const endpoint = "https://services5.arcgis.com/XbJa06Lil6auloCa/arcgis/rest/services/EPP_2026_V1/FeatureServer/0/query";
   for (const [index, name] of areaFilters.entries()) {
     fallbackFeatures[index] = L.geoJSON(null, {
@@ -780,7 +845,8 @@ function launchFallbackMap() {
         popup.append(description, document.createElement("br"), document.createTextNode(areaCards[index].name));
         layer.bindPopup(popup);
       }
-    }).addTo(fallbackMap);
+    });
+    if (fallbackLayerVisibility[index]) fallbackFeatures[index].addTo(fallbackMap);
     const params = new URLSearchParams({ f: "geojson", where: "IEAT = N'" + name + "'",
       outFields: "IEAT,Discription", outSR: "4326", maxAllowableOffset: ".00003" });
     fetch(endpoint + "?" + params).then(response => {
@@ -937,6 +1003,7 @@ function renderAreas() {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "card";
+    card.title = area.name;
     card.setAttribute("aria-pressed", String(area === activeArea));
     const title = document.createElement("strong");
     title.textContent = area.name;
@@ -1061,10 +1128,9 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
     document.querySelector("#map").style.visibility = "";
     clearTimeout(startupTimeout);
     document.querySelector("#map-fallback")?.remove();
-    require(["esri/widgets/LayerList", "esri/widgets/Search", "esri/widgets/ScaleBar"],
-      (LayerList, Search, ScaleBar) => {
+    require(["esri/widgets/Search", "esri/widgets/ScaleBar"],
+      (Search, ScaleBar) => {
         view.ui.add(new ScaleBar({ view, unit: "metric" }), "bottom-left");
-        new LayerList({ view, container: "layers" });
         new Search({ view, container: "search" });
       });
     const allLayers = map.allLayers.toArray();
@@ -1141,6 +1207,26 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
     }
 
     const groupExtents = new Map();
+    const visibilityOverrides = new Map();
+    function setVisible(layer, visible) {
+      layer.visible = visible;
+      if (!visible) return;
+      for (let parent = layer.parent; parent?.type === "group"; parent = parent.parent) parent.visible = true;
+    }
+
+    function updateLayerSwitches(selected) {
+      const currentLayers = activeGroup.layers;
+      layerControls.replaceChildren();
+      if (!currentLayers.length) showLayerMessage("ไม่มีชั้นข้อมูลในหมวดนี้");
+      for (const layer of currentLayers) {
+        setVisible(layer, visibilityOverrides.get(layer) ?? layer.visible);
+        addLayerSwitch(estateNames[layer.title] || layer.title, layer.visible, visible => {
+          visibilityOverrides.set(layer, visible);
+          setVisible(layer, visible);
+          if (!visible && (layer === selected || layer === focusedEstate)) clearSelection();
+        });
+      }
+    }
     function restoreMapOverview() {
       const group = activeGroup;
       setGroup(group);
@@ -1181,7 +1267,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
           ?? renderer?.uniqueValueInfos?.[0]?.symbol ?? renderer?.classBreakInfos?.[0]?.symbol;
         if (!symbol || !swatch.isConnected) return;
         const preview = await symbolUtils.renderPreviewHTML(symbol, { size: 19 });
-        if (preview && swatch.isConnected) swatch.append(preview);
+        if (preview && swatch.isConnected) swatch.replaceChildren(preview);
       } catch {
         // The geometry swatch remains visible when no preview can be rendered.
       }
@@ -1191,7 +1277,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       const card = document.createElement("button");
       card.type = "button";
       card.className = feature ? "card feature-card" : "card";
-      if (feature) card.title = name;
+      card.title = name;
       card.setAttribute("aria-pressed", "false");
       for (const [element, label] of [["strong", name], ["small", detail], ["span", tag]]) {
         if (element === "small" && activeGroup !== groups[0]) continue;
@@ -1201,11 +1287,6 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       }
       if (estateCategories.has(layer)) {
         card.append(estateTypeList(estateCategories.get(layer)));
-      } else if (!feature) {
-        const detailRow = document.createElement("div");
-        detailRow.className = "card-detail";
-        detailRow.textContent = "ตำแหน่งในแผนที่นิคมอุตสาหกรรมบางปู";
-        card.append(detailRow);
       }
       if (dedicatedGroup && feature) {
         const template = layer.popupTemplate;
@@ -1257,6 +1338,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
           parent.visible = true;
         }
       }
+      updateLayerSwitches(selected);
       if (!selected) {
         const cards = activeGroup.layers.filter(layer => activeGroup !== groups[0] || estateNames[layer.title]);
         for (const layer of cards) {
