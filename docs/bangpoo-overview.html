@@ -389,10 +389,10 @@ aside #groups button > span{min-width:0;overflow-wrap:anywhere}
   aside #groups button{flex-direction:column;gap:3px;padding-inline:3px}
 }
 aside #groups[data-dedicated]{
-  display:flex;justify-content:flex-start;width:fit-content;max-width:100%;border-radius:24px
+  display:flex;align-self:stretch;width:100%;max-width:100%;border-radius:24px
 }
 aside #groups[data-dedicated] button[aria-pressed=true]{
-  flex-direction:row;min-width:0;padding-inline:12px
+  flex:1 1 100%;width:100%;flex-direction:row;min-width:0;padding-inline:12px
 }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
