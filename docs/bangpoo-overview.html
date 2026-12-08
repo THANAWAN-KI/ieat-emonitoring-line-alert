@@ -485,18 +485,10 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 const source = { href: "https://experience.arcgis.com/experience/65bf44f9e9374eb2932c1b8415cf3fd2" };
-const utilityRoutes = ["", "water", "wastewater", "gas", "emergency"];
+const utilityRoutes = ["", "water", "wastewater", "gas"];
 const routeGroup = utilityRoutes.indexOf(new URLSearchParams(location.search).get("map") ?? "");
 const dedicatedGroup = routeGroup > 0 ? routeGroup : 0;
 const overviewMapId = "8894da8f95ea425fba171dc68ce4cc6b";
-const emergencyMode = dedicatedGroup === utilityRoutes.indexOf("emergency");
-const pageMapId = emergencyMode ? "d4dcb04303da42818915938a98ad9183" : overviewMapId;
-if (emergencyMode) {
-  const tab = document.createElement("button");
-  tab.type = "button";
-  tab.textContent = "🚨 Emergency";
-  document.querySelector("#groups").append(tab);
-}
 if (dedicatedGroup) {
   const heading = document.querySelector("#dedicated-heading");
   const tabs = [...document.querySelector("#groups").children];
@@ -773,7 +765,7 @@ function launchFallbackMap() {
   if (dedicatedGroup) {
     fallbackMap.setView([13.5442, 100.6602], 15);
     setToolStatus("การแสดงสัญลักษณ์ต้นฉบับบนแผนที่ต้องใช้ WebGL2");
-    void loadDedicatedRecords();
+    void loadUtilityRecords();
     return;
   }
   focusFallback(activeArea);
@@ -827,7 +819,7 @@ function utilityRecordFields(attributes, publicFields) {
   return fields;
 }
 
-async function loadDedicatedRecords() {
+async function loadUtilityRecords() {
   const groupTitle = ["", "ผังท่อประปา", "แนวเส้นท่อและบ่อพักน้ำเสีย", "แนวท่อโครงข่ายก๊าซธรรมชาติ"][dedicatedGroup];
   const filter = document.querySelector("#filter");
   let layerList = [];
@@ -887,23 +879,6 @@ async function loadDedicatedRecords() {
     resultsLayerTitle.hidden = false;
     statusText.textContent = "กำลังโหลดรายการ…";
     try {
-      if (layer.layerType === "GeoJSON") {
-        const data = await getJson(layer.url);
-        if (sdkReady || current !== request) return;
-        const fields = new Map((layer.popupInfo?.fieldInfos ?? []).filter(field => field.visible !== false)
-          .map(field => [field.fieldName, field.label]));
-        const where = layer.layerDefinition?.definitionExpression ?? "";
-        // Apply the station filters used by the Emergency Web Map.
-        records = (data.features ?? []).map(feature => feature.properties ?? {}).filter(attributes =>
-          (!where.includes("IndustryZone = 'บางปู'") || attributes.IndustryZone === "บางปู") &&
-          (!where.includes("Type = 'AIR QUALITY'") || attributes.Type === "AIR QUALITY")
-        ).map(attributes => ({
-          attributes, fields,
-          title: String(attributes.StationTH || attributes.StationName || attributes.Name || layer.title)
-        }));
-        render();
-        return;
-      }
       const info = await getJson(layer.url + "?f=json");
       const fields = new Map((layer.popupInfo?.fieldInfos ?? []).filter(field => field.visible !== false)
         .map(field => [field.fieldName, field.label]));
@@ -934,10 +909,9 @@ async function loadDedicatedRecords() {
   }
   try {
     statusText.textContent = "กำลังโหลดชั้นข้อมูล…";
-    const data = await getJson("https://ieat.maps.arcgis.com/sharing/rest/content/items/" + pageMapId + "/data?f=json");
+    const data = await getJson("https://ieat.maps.arcgis.com/sharing/rest/content/items/" + overviewMapId + "/data?f=json");
     if (sdkReady) return;
-    const operationalLayers = data.operationalLayers ?? [];
-    layerList = flatten(emergencyMode ? operationalLayers : findGroup(operationalLayers) ?? []);
+    layerList = flatten(findGroup(data.operationalLayers ?? []) ?? []);
     filter.addEventListener("input", render);
     overviewTool.addEventListener("click", reset);
     categoryTabs.children[dedicatedGroup].addEventListener("click", reset);
@@ -1061,7 +1035,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   let view;
   let panelSize;
   try {
-    const map = new WebMap({ portalItem: { id: pageMapId, portal: { url: "https://ieat.maps.arcgis.com" } } });
+    const map = new WebMap({ portalItem: { id: overviewMapId, portal: { url: "https://ieat.maps.arcgis.com" } } });
     await map.load();
     dashboardBasemap = new Basemap({
       title: "แผนที่ถนนโทนครีม",
@@ -1094,7 +1068,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
         new Search({ view, container: "search" });
       });
     const allLayers = map.allLayers.toArray();
-    const layers = allLayers.filter(layer => layer.type === "feature" || (emergencyMode && layer.type === "geojson"));
+    const layers = allLayers.filter(layer => layer.type === "feature");
     const initialVisibility = new Map(allLayers.map(layer => [layer, layer.visible]));
     const initialViewpoint = view.viewpoint.clone();
     const groups = [
@@ -1108,9 +1082,8 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       group.layers = parent?.allLayers?.filter(layer => layer.type === "feature").toArray() || [];
     }
 
-    if (emergencyMode) groups.push({ label: "Emergency", layers });
     const defaultGroup = groups[dedicatedGroup];
-    if (dedicatedGroup && !emergencyMode) {
+    if (dedicatedGroup) {
       const allowed = new Set(defaultGroup.layers);
       for (const layer of defaultGroup.layers) {
         for (let parent = layer.parent; parent?.type === "group"; parent = parent.parent) allowed.add(parent);
@@ -1174,7 +1147,6 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       const current = request;
       const clicked = selection;
       view.goTo(initialViewpoint).catch(() => {});
-      if (emergencyMode) return;
       if (!groupExtents.has(group)) {
         const visibleLayers = group.layers.filter(layer => group === groups[0] || initialVisibility.get(layer));
         groupExtents.set(group, Promise.allSettled(visibleLayers.map(async layer => {
@@ -1350,7 +1322,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
             try {
               const layerView = await view.whenLayerView(selected);
               if (current !== request || clicked !== selection) return;
-              if (objectId != null && typeof layerView.highlight === "function") highlight = layerView.highlight(objectId);
+              highlight = layerView.highlight(objectId);
               const geometry = feature.geometry;
               await view.goTo(geometry.type === "point" ? { target: geometry, scale: 2500 } :
                 geometry.extent?.clone().expand(1.35) || geometry);
