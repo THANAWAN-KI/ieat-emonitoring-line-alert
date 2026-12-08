@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency | EMCC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css" media="print" onload="this.media='all'">
+<style>
+:root{font:15px/1.45 Sarabun,sans-serif;color:#292c30;background:#f5f2eb;--border:#e1ddd3;--ink:#25282d;--accent:#253d50}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}button,input,select{font:inherit;color:inherit}
+button,a,input,select,summary{touch-action:manipulation}button,a,summary{cursor:pointer}
+:focus-visible{outline:3px solid #327db7;outline-offset:2px}
+nav{position:fixed;inset:0 auto 0 0;width:60px;background:#fff;border-right:1px solid var(--border);display:grid;align-content:start;gap:10px;padding:16px 7px}
+nav a,nav button{display:grid;place-items:center;width:44px;height:42px;border:1px solid var(--border);background:#fff;border-radius:8px;text-decoration:none;color:var(--ink)}
+nav a:hover,nav button:hover,button:hover{background:#f2f4f5}
+main{margin:16px 16px 16px 80px;display:grid;grid-template-columns:minmax(340px,41%) minmax(0,1fr);height:calc(100dvh - 32px);background:#fff;border:1px solid var(--border);box-shadow:0 6px 24px #3e382b0d}
+aside{overflow:auto;overscroll-behavior:contain;padding:19px;border-right:1px solid var(--border);min-width:0}
+h1,h2,h3,p{margin:0}h1{font-size:20px;margin-bottom:20px}h2{font-size:18px}h3{font-size:15px;margin:0 0 10px}
+.step{padding:13px 0;border-bottom:1px solid var(--border)}
+fieldset{min-width:0;border:none;margin:0;padding:0;display:grid;gap:9px}
+label{display:grid;gap:4px;min-width:0}
+input,select{width:100%;min-width:0;background:#fff;border:1px solid #cfcfc9;border-radius:7px;min-height:40px;padding:6px 10px}
+button{background:#fff;border:1px solid #d6d7d4;border-radius:7px;padding:7px 12px;min-height:40px;font-weight:600}
+button[aria-pressed=true],button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;flex-wrap:wrap;gap:8px}
+#status,#resultStatus{font-size:.85rem;color:#52616b;margin:8px 0;overflow-wrap:anywhere}
+details{margin-top:12px;border:1px solid var(--border);border-radius:7px;padding:9px 11px}summary{font-weight:600}
+#factoryMatches,#records{display:grid;gap:6px}#factoryMatches:empty,#records:empty{display:none}
+.record{display:grid;text-align:left;gap:5px;width:100%;font-weight:400;overflow-wrap:anywhere}.record small{font-weight:400}
+#mapPanel{position:relative;min-width:0;min-height:0;background:#f2efdf}
+#map,#mapFallback{position:absolute;inset:0}.map-tools{position:absolute;z-index:500;right:12px;top:12px;display:grid;gap:6px}
+.map-tools button{width:40px;padding:0;box-shadow:0 2px 6px #1f263018}
+#mapStatus{position:absolute;bottom:26px;left:10px;z-index:500;padding:5px 8px;background:#fffffff0;font-size:12px;max-width:calc(100% - 20px)}
+#report{margin:16px 16px 16px 80px;padding:18px;background:#fff;border:1px solid var(--border)}
+#report ul{padding-left:22px}
+@media(max-width:850px){nav{position:static;width:auto;display:flex;padding:5px 10px;border-right:0;border-bottom:1px solid var(--border)}nav a,nav button{height:36px}main{margin:10px;display:flex;flex-direction:column;height:auto}aside{order:2;overflow:visible;border:0;padding:14px}#mapPanel{min-height:48dvh;order:1}#report{margin:10px}}
+@media print{body{background:#fff}nav,main,.no-print{display:none!important}#report{margin:0;border:0}}
+</style>
+</head>
+<body>
+<nav aria-label="เมนู EMCC">
+<a href="https://emcc-gis.pages.dev/" aria-label="หน้าแรก EMCC" title="หน้าแรก EMCC">⌂</a>
+<a href="./fire-report.html?view=data&amp;hazard=fire#riskCoverage" aria-label="วิเคราะห์เหตุไฟไหม้" title="วิเคราะห์เหตุไฟไหม้">▤</a>
+<a href="https://ieat.maps.arcgis.com/apps/dashboards/c85ee4af24994d528226a883a8fc3f14" aria-label="Emergency Dashboard" title="Emergency Dashboard">▦</a>
+</nav>
+<main id="riskCoverage">
+<aside aria-label="วิเคราะห์เหตุฉุกเฉิน">
+<h1>🚨 Emergency</h1>
+<h2>ค้นหาจุดเกิดเหตุ</h2>
+<section class="step" aria-labelledby="pointTitle">
+<h3 id="pointTitle">1. ระบุจุดเกิดเหตุ</h3>
+<form id="factoryForm"><fieldset>
+<label>ชื่อโรงงานหรือเลขทะเบียน<input id="factoryQuery" type="search" placeholder="กรอกชื่อโรงงานหรือเลขทะเบียน" required></label>
+<button id="factoryButton" disabled>ค้นหาโรงงาน</button>
+</fieldset></form>
+<div id="factoryMatches"></div>
+<form id="placeForm" style="margin-top:10px"><fieldset>
+<label>ค้นหาสถานที่หรือพิกัด<input id="placeQuery" type="search" placeholder="ชื่อสถานที่ หรือ 13.5442, 100.6602" required></label>
+<div class="actions"><button>ค้นหาสถานที่ / พิกัด</button><button type="button" id="pick" aria-pressed="false">ปักหมุดบนแผนที่</button></div>
+</fieldset></form>
+<p id="status" role="status"></p>
+</section>
+<section class="step" aria-labelledby="radiusTitle">
+<h3 id="radiusTitle">2. กำหนดประเภทเหตุและรัศมี</h3>
+<form id="radiusForm"><fieldset>
+<div class="row"><label>ประเภทเหตุ<select id="incidentType"><option>ไฟไหม้</option><option>สารเคมีรั่วไหล</option><option>อุบัติเหตุ</option><option>อื่น ๆ</option></select></label>
+<label>รัศมีค้นหา (กม.)<input id="radius" type="number" min="0.1" max="20" step="0.1" value="5" required></label></div>
+<button id="applyRadius" disabled>อัปเดตรัศมี</button>
+</fieldset></form>
+</section>
+<section class="step" aria-labelledby="reportTitle">
+<h3 id="reportTitle">3. ดูผลและจัดทำรายงาน</h3>
+<button id="openReport" disabled>ไปหน้ารายงาน</button>
+</section>
+<details open><summary>ข้อมูลสนับสนุน</summary>
+<label>ชั้นข้อมูล<select id="layerSelect" disabled></select></label>
+<p id="resultStatus" role="status">กำลังโหลดชั้นข้อมูล…</p>
+<div id="records"></div>
+</details>
+</aside>
+<section id="mapPanel" aria-label="แผนที่จุดเกิดเหตุและข้อมูลสนับสนุน">
+<div id="map"></div>
+<div class="map-tools" aria-label="เครื่องมือแผนที่">
+<button id="zoomIn" aria-label="ซูมเข้า">+</button>
+<button id="zoomOut" aria-label="ซูมออก">−</button>
+<button id="homeMap" aria-label="กลับมุมมองเริ่มต้น" title="กลับมุมมองเริ่มต้น">⌂</button>
+</div>
+<p id="mapStatus" role="status">กำลังโหลดแผนที่…</p>
+</section>
+</main>
+<section id="report" hidden aria-label="รายงานข้อมูลรอบจุดเกิดเหตุ">
+<h2>รายงานข้อมูลรอบจุดเกิดเหตุ</h2><p id="reportInfo"></p><p id="reportLayer"></p><ul id="reportRecords"></ul>
+<button class="no-print" id="printReport">พิมพ์รายงาน</button>
+<button class="no-print" id="returnMap">กลับไปแผนที่</button>
+</section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script>
+"use strict";
+const portal = "https://ieat.maps.arcgis.com";
+const webMapId = "d4dcb04303da42818915938a98ad9183";
+const initialCenter = [13.5442, 100.6602];
+const get = id => document.getElementById(id);
+const metadata = new Map();
+const pointMeters = radius => radius * 1000;
+const recordsElement = get("records");
+let layers = [], currentRecords = [], incident, selectedRecord, picking = false;
+let reportRadius = 5, request = 0, factoryRequest = 0, placeRequest = 0;
+let map, overlays, view, graphics, pointGraphic, bufferGraphic, featureHighlight, lastLayerVisibility;
+let arcLibrary;
+
+async function json(url, params) {
+  const input = params ? url + "?" + new URLSearchParams(params) : url;
+  const response = await fetch(input, { signal: AbortSignal.timeout(14000) });
+  if (!response.ok) throw new Error("Service request failed");
+  const data = await response.json();
+  if (data.error) throw new Error(data.error.message);
+  return data;
+}
+function featureInfo(layer) {
+  if (!metadata.has(layer.url)) {
+    const promise = json(layer.url, { f: "json" });
+    metadata.set(layer.url, promise);
+    promise.catch(() => metadata.delete(layer.url));
+  }
+  return metadata.get(layer.url);
+}
+function flatten(items = []) {
+  return items.flatMap(layer => layer.layers ? flatten(layer.layers) :
+    layer.url && (layer.layerType === "GeoJSON" || /\/FeatureServer\/\d+\/?$/i.test(layer.url)) ? [layer] : []);
+}
+function supportFields(layer, info) {
+  const known = new Set(info?.fields?.map(field => field.name));
+  const popup = layer.popupInfo;
+  const fields = new Map((popup?.fieldInfos ?? []).filter(field => field.visible !== false && field.fieldName)
+    .map(field => [field.fieldName, field.label || field.fieldName]));
+  for (const field of [info?.displayField, info?.objectIdField].filter(Boolean)) {
+    if (!fields.has(field)) fields.set(field, info.fields.find(item => item.name === field)?.alias || field);
+  }
+  if (info) for (const field of fields.keys()) if (!known.has(field)) fields.delete(field);
+  return fields;
+}
+function describe(record) {
+  const detail = document.createElement("dl");
+  for (const [field, label] of record.fields) {
+    const value = record.attributes[field];
+    if (value == null || value === "" || typeof value === "object") continue;
+    const term = document.createElement("dt"), description = document.createElement("dd");
+    term.textContent = label;
+    description.textContent = String(value);
+    detail.append(term, description);
+  }
+  return detail;
+}
+function pointOf(geometry) {
+  if (!geometry) return;
+  if (geometry.type === "Point") return [geometry.coordinates[1], geometry.coordinates[0]];
+  const positions = [];
+  function collect(coordinates) {
+    if (!Array.isArray(coordinates)) return;
+    if (typeof coordinates[0] === "number") positions.push(coordinates);
+    else coordinates.forEach(collect);
+  }
+  collect(geometry.coordinates);
+  if (!positions.length) return;
+  const bounds = positions.reduce(([west, south, east, north], [x, y]) =>
+    [Math.min(west,x), Math.min(south,y), Math.max(east,x), Math.max(north,y)],
+    [Infinity,Infinity,-Infinity,-Infinity]);
+  return [(bounds[1]+bounds[3])/2,(bounds[0]+bounds[2])/2];
+}
+function distance(a, b) {
+  const d = Math.PI/180, lat = (b[0]-a[0])*d, lon = (b[1]-a[1])*d;
+  const half = Math.sin(lat/2)**2 + Math.cos(a[0]*d)*Math.cos(b[0]*d)*Math.sin(lon/2)**2;
+  return 12742*Math.asin(Math.sqrt(Math.min(1, half)));
+}
+function toRecord(layer, feature, info, fields) {
+  const attrs = feature.properties ?? {};
+  const name = [attrs.StationTH, attrs.StationName, attrs.Name, attrs.name, attrs[info?.displayField], attrs[info?.objectIdField]]
+    .find(value => value != null && String(value).trim());
+  return { layer, title: String(name ?? layer.title), point: pointOf(feature.geometry), attributes: attrs, fields };
+}
+async function queryLayer(layer, options = {}) {
+  const definition = layer.layerDefinition?.definitionExpression;
+  if (layer.layerType === "GeoJSON") {
+    const data = await json(layer.url);
+    const fields = supportFields(layer);
+    return (data.features ?? []).filter(feature => {
+      const attrs = feature.properties ?? {};
+      return (!definition?.includes("IndustryZone = 'บางปู'") || attrs.IndustryZone === "บางปู") &&
+        (!definition?.includes("Type = 'AIR QUALITY'") || attrs.Type === "AIR QUALITY");
+    }).map(feature => toRecord(layer, feature, null, fields));
+  }
+  const info = await featureInfo(layer);
+  const fields = supportFields(layer, info);
+  const query = {
+    f: "geojson", where: [definition, options.where].filter(Boolean).map(clause => "(" + clause + ")").join(" AND ") || "1=1",
+    outFields: [...new Set([...fields.keys(), ...(options.extraFields ?? [])])].join(","),
+    outSR: "4326", returnGeometry: "true", resultRecordCount: String(options.limit ?? 100)
+  };
+  if (options.center) {
+    const [lat, lng] = options.center;
+    const dLat = options.radius / 110.574, dLng = options.radius / (111.32*Math.cos(lat*Math.PI/180));
+    Object.assign(query, { geometry: [lng-dLng,lat-dLat,lng+dLng,lat+dLat].join(","),
+      geometryType: "esriGeometryEnvelope", inSR: "4326", spatialRel: "esriSpatialRelIntersects" });
+  }
+  const data = await json(layer.url.replace(/\/$/,"") + "/query", query);
+  return (data.features ?? []).map(feature => toRecord(layer, feature, info, fields));
+}
+function currentLayer() { return layers[Number(get("layerSelect").value)]; }
+function drawIncident() {
+  if (view) {
+    graphics.removeAll();
+    if (!incident) return;
+    pointGraphic = new arcLibrary.Graphic({ geometry: { type:"point", latitude:incident.point[0], longitude:incident.point[1] },
+      symbol: { type:"simple-marker", color:"#a33038", size:11, outline:{color:"#fff",width:1.5} } });
+    bufferGraphic = new arcLibrary.Graphic({ geometry: new arcLibrary.Circle({
+      center:pointGraphic.geometry, radius:reportRadius, radiusUnit:"kilometers", geodesic:true }),
+      symbol:{type:"simple-fill",color:[163,48,56,.09],outline:{color:"#a33038",width:1.1}} });
+    graphics.addMany([bufferGraphic,pointGraphic]);
+    return;
+  }
+  if (!map) return;
+  overlays.clearLayers();
+  if (incident) {
+    L.circle(incident.point,{radius:pointMeters(reportRadius),color:"#a33038",weight:2,fillOpacity:.09}).addTo(overlays);
+    L.circleMarker(incident.point,{radius:6,color:"#fff",weight:2,fillColor:"#a33038",fillOpacity:1}).addTo(overlays);
+  }
+  for (const record of currentRecords) if (record.point) {
+    const dot = L.circleMarker(record.point,{radius:5,color:"#27465d",weight:1.5,fillColor:"#648ca6",fillOpacity:.85}).addTo(overlays);
+    const label = document.createElement("strong"); label.textContent=record.title;
+    const popup = document.createElement("div"); popup.append(label, describe(record)); dot.bindPopup(popup);
+    if (record === selectedRecord) dot.openPopup();
+  }
+}
+function focus(point, zoom = 16) {
+  if (view) return view.goTo({center:[point[1],point[0]],zoom}).catch(() => {});
+  if (map) map.setView(point, zoom);
+}
+function clearRecord() {
+  selectedRecord = undefined;
+  featureHighlight?.remove();
+  featureHighlight = undefined;
+  view?.closePopup();
+  map?.closePopup();
+}
+function renderRecords() {
+  recordsElement.replaceChildren();
+  for (const record of currentRecords) {
+    const button = document.createElement("button");
+    button.className = "record";
+    button.setAttribute("aria-pressed", String(record === selectedRecord));
+    const name = document.createElement("strong");
+    name.textContent = record.title;
+    button.append(name);
+    if (record.km != null) {
+      const km = document.createElement("small");
+      km.textContent = "จากจุดเกิดเหตุประมาณ " + record.km.toFixed(2) + " กม.";
+      button.append(km);
+    }
+    if (record === selectedRecord) button.append(describe(record));
+    button.addEventListener("click", async () => {
+      const repeat = selectedRecord === record;
+      clearRecord();
+      if (!repeat) selectedRecord = record;
+      renderRecords();
+      if (repeat) {
+        drawIncident();
+        if (incident) fitIncident();
+        else home();
+        return;
+      }
+      if (record.point) {
+        await focus(record.point);
+        if (selectedRecord !== record) return;
+        if (view) {
+          const mapLayer = view.map.allLayers.find(layer => layer.id === record.layer.id);
+          const id = mapLayer && record.attributes[mapLayer.objectIdField];
+          if (id != null) {
+            const layerView = await view.whenLayerView(mapLayer).catch(() => null);
+            if (selectedRecord === record && layerView?.highlight) featureHighlight = layerView.highlight(id);
+          }
+        } else drawIncident();
+      }
+    });
+    recordsElement.append(button);
+  }
+}
+function showNativeLayer(source) {
+  if (!view || !source) return;
+  if (!lastLayerVisibility) lastLayerVisibility = new Map(view.map.allLayers.map(layer => [layer, layer.visible]));
+  for (const [layer, visible] of lastLayerVisibility) layer.visible = visible;
+  const selected = view.map.allLayers.find(layer => layer.id === source.id);
+  if (!selected) return;
+  for (const layer of view.map.allLayers) {
+    if (["feature","geojson"].includes(layer.type)) layer.visible = layer === selected;
+  }
+  for (let parent = selected; parent?.type && parent !== view.map; parent = parent.parent) parent.visible = true;
+}
+async function refresh() {
+  const layer = currentLayer();
+  if (!layer) return;
+  const current = ++request;
+  clearRecord();
+  currentRecords = [];
+  renderRecords();
+  get("resultStatus").textContent = "กำลังโหลดรายการ…";
+  showNativeLayer(layer);
+  drawIncident();
+  try {
+    const records = await queryLayer(layer, { center:incident?.point ?? initialCenter, radius:incident ? reportRadius : 12 });
+    if (current !== request) return;
+    currentRecords = records.filter(record => record.point).map(record => ({
+      ...record, km:incident ? distance(incident.point, record.point) : null
+    })).filter(record => record.km == null || record.km <= reportRadius);
+    if (incident) currentRecords.sort((a,b) => a.km-b.km);
+    get("resultStatus").textContent = currentRecords.length ? currentRecords.length + " รายการ" +
+      (incident ? " ในรัศมีที่เลือก" : "") + (records.length >= 100 ? " · จำกัดผลจากบริการ 100 รายการ" : "") :
+      "ไม่พบรายการในพื้นที่ค้นหา";
+    renderRecords();
+    drawIncident();
+  } catch {
+    if (current === request) get("resultStatus").textContent = "โหลดรายการไม่สำเร็จ กรุณาเลือกชั้นข้อมูลอีกครั้ง";
+  }
+}
+function fitIncident() {
+  if (!incident) return;
+  if (view && bufferGraphic) view.goTo(bufferGraphic.geometry.extent.clone().expand(1.2)).catch(() => {});
+  else if (map) map.fitBounds(L.circle(incident.point,{radius:pointMeters(reportRadius)}).getBounds().pad(.13));
+}
+function setIncident(point, title) {
+  incident = {point,title};
+  picking = false;
+  get("pick").setAttribute("aria-pressed","false");
+  get("status").textContent = title + " · " + point.map(n=>n.toFixed(5)).join(", ");
+  get("applyRadius").disabled = false;
+  get("openReport").disabled = false;
+  drawIncident();
+  fitIncident();
+  void refresh();
+}
+function home() {
+  if (view) view.goTo(view.homeViewpoint).catch(() => {});
+  else if (map) map.setView(initialCenter, 14);
+}
+function onPick(point) { if (picking) setIncident(point,"จุดที่ปักบนแผนที่"); }
+function startLeaflet() {
+  if (map || view || !window.L) return;
+  const host = document.createElement("div");
+  host.id = "mapFallback";
+  get("map").after(host);
+  map = L.map(host,{zoomControl:false,attributionControl:true}).setView(initialCenter,14);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{
+    maxZoom:20,maxNativeZoom:19,attribution:"Tiles © Esri, HERE, Garmin, USGS, NGA"
+  }).addTo(map);
+  L.control.scale({imperial:false}).addTo(map);
+  overlays=L.layerGroup().addTo(map);
+  map.on("click",event => onPick([event.latlng.lat,event.latlng.lng]));
+  get("mapStatus").textContent = "แผนที่ 2D · สัญลักษณ์ตาม Web Map แสดงในโหมด ArcGIS";
+  drawIncident();
+}
+function startArcGIS() {
+  if (!document.createElement("canvas").getContext("webgl2")) return;
+  const script=document.createElement("script");
+  script.src="https://js.arcgis.com/4.34/";
+  script.onload=()=>window.require?.(["esri/WebMap","esri/views/MapView","esri/Graphic","esri/layers/GraphicsLayer","esri/geometry/Circle"],
+    async (WebMap,MapView,Graphic,GraphicsLayer,Circle)=>{
+      let candidate;
+      try {
+        const nativeMap = new WebMap({portalItem:{id:webMapId,portal:{url:portal}}});
+        candidate = new MapView({container:"map",map:nativeMap});
+        await candidate.when();
+        candidate.homeViewpoint = candidate.viewpoint.clone();
+        arcLibrary = {Graphic,Circle};
+        graphics = new GraphicsLayer({title:"จุดเกิดเหตุและรัศมีค้นหา"});
+        nativeMap.add(graphics);
+        view = candidate;
+        candidate.on("click",event=>{
+          if(event.mapPoint) onPick([event.mapPoint.latitude,event.mapPoint.longitude]);
+        });
+        map?.remove();
+        map = undefined;
+        get("mapFallback")?.remove();
+        get("mapStatus").hidden = true;
+        showNativeLayer(currentLayer());
+        drawIncident();
+        if(incident) fitIncident();
+      } catch { candidate?.destroy(); startLeaflet(); }
+    }, startLeaflet);
+  script.onerror=startLeaflet;
+  document.head.append(script);
+}
+get("pick").addEventListener("click",()=>{
+  picking=!picking;
+  get("pick").setAttribute("aria-pressed",String(picking));
+  get("status").textContent=picking ? "คลิกตำแหน่งบนแผนที่เพื่อระบุจุดเกิดเหตุ" : "";
+});
+get("zoomIn").addEventListener("click",()=>{if(view)view.zoom++;else map?.zoomIn();});
+get("zoomOut").addEventListener("click",()=>{if(view)view.zoom--;else map?.zoomOut();});
+get("homeMap").addEventListener("click",home);
+get("layerSelect").addEventListener("change",refresh);
+get("radiusForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  reportRadius=Number(get("radius").value);
+  drawIncident();fitIncident();void refresh();
+});
+get("placeForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const current=++placeRequest;
+  const value=get("placeQuery").value.trim();
+  const pair=value.match(/^(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)$/);
+  if(pair){
+    const lat=Number(pair[1]),lng=Number(pair[2]);
+    if(Math.abs(lat)<=90&&Math.abs(lng)<=180)setIncident([lat,lng],"พิกัดที่ระบุ");
+    else get("status").textContent="ตรวจสอบค่าละติจูดและลองจิจูด";
+    return;
+  }
+  get("status").textContent="กำลังค้นหาสถานที่…";
+  try{
+    const data=await json("https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates",{
+      f:"json",SingleLine:value,sourceCountry:"THA",maxLocations:"1",location:[initialCenter[1],initialCenter[0]].join(",")
+    });
+    if(current!==placeRequest)return;
+    const match=data.candidates?.[0];
+    if(match?.location)setIncident([match.location.y,match.location.x],match.address);
+    else get("status").textContent="ไม่พบสถานที่ ลองระบุพิกัดละติจูด, ลองจิจูด";
+  }catch{if(current===placeRequest)get("status").textContent="ค้นหาสถานที่ไม่ได้ ลองระบุพิกัดละติจูด, ลองจิจูด";}
+});
+get("factoryForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const current=++factoryRequest;
+  const layer=layers.find(item=>item.title==="เขตประกอบการ");
+  const matches=get("factoryMatches");
+  matches.replaceChildren();
+  get("status").textContent="กำลังค้นหาจากชั้นเขตประกอบการ…";
+  try{
+    const info=await featureInfo(layer);
+    const fields=info.fields.filter(field=>field.type==="esriFieldTypeString" &&
+      /^(?:mercant_name|factoryid(?:_new)?|name_parcel|(?:factory|company)_?name|license_no)$/i.test(field.name));
+    if(!fields.length)throw new Error("Search fields unavailable");
+    const term=get("factoryQuery").value.trim().replaceAll("'","''").replace(/[%_]/g,"");
+    if(!term)throw new Error("Empty query");
+    const where=fields.map(field=>field.name+" LIKE '%"+term+"%'").join(" OR ");
+    const results=await queryLayer(layer,{where,limit:10,extraFields:fields.map(field=>field.name)});
+    if(current!==factoryRequest)return;
+    for(const record of results.filter(item=>item.point)){
+      const button=document.createElement("button");
+      button.className="record";
+      const name=record.attributes.mercant_name||record.title;
+      button.textContent=name;
+      button.addEventListener("click",()=>{matches.replaceChildren();setIncident(record.point,name);});
+      matches.append(button);
+    }
+    get("status").textContent=matches.children.length ? "เลือกผลการค้นหาเพื่อระบุจุดเกิดเหตุ" : "ไม่พบโรงงานหรือเลขทะเบียน";
+  }catch{if(current===factoryRequest)get("status").textContent="ค้นหาโรงงานไม่ได้ในขณะนี้";}
+});
+get("openReport").addEventListener("click",()=>{
+  if(!incident)return;
+  get("reportInfo").textContent=get("incidentType").value+" · "+incident.title+" · รัศมี "+reportRadius+" กม.";
+  get("reportLayer").textContent=(currentLayer()?.title??"")+" · "+get("resultStatus").textContent;
+  get("reportRecords").replaceChildren(...currentRecords.map(record=>{
+    const item=document.createElement("li");
+    item.textContent=record.title+(record.km==null?"":" · ประมาณ "+record.km.toFixed(2)+" กม.");
+    return item;
+  }));
+  get("report").hidden=false;
+  get("report").scrollIntoView({behavior:"smooth"});
+});
+get("printReport").addEventListener("click",()=>window.print());
+get("returnMap").addEventListener("click",()=>get("riskCoverage").scrollIntoView({behavior:"smooth"}));
+document.addEventListener("DOMContentLoaded",()=>{
+  startLeaflet();
+  startArcGIS();
+});
+void json(portal+"/sharing/rest/content/items/"+webMapId+"/data",{f:"json"}).then(data=>{
+  layers=flatten(data.operationalLayers);
+  const selector=get("layerSelect");
+  for(const [index,layer] of layers.entries())selector.add(new Option(layer.title,String(index)));
+  const preferred=layers.findIndex(layer=>layer.title.includes("หัวจ่ายน้ำดับเพลิง"));
+  if(preferred>=0)selector.value=String(preferred);
+  selector.disabled=!layers.length;
+  get("factoryButton").disabled=!layers.some(layer=>layer.title==="เขตประกอบการ");
+  if(layers.length)void refresh();
+  else get("resultStatus").textContent="ไม่พบชั้นข้อมูลใน Web Map";
+}).catch(()=>{get("resultStatus").textContent="เชื่อมต่อ Web Map Emergency ไม่สำเร็จ";});
+</script>
+</body>
+</html>
