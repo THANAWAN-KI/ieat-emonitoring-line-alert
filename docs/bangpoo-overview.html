@@ -307,6 +307,68 @@ aside .tabs button:hover{background:#edf4ee;color:#00551e}
 #filter:focus{border-color:#00551e;outline-color:#00551e}
 .selection-badge::before{background:#00551e}
 
+
+/* Mobile layout: full map above, scrollable information sheet below */
+@media (max-width:760px){
+  html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+  .app{
+    --gutter:8px;--rail-width:0px;--list-width:0px;--map-inset:8px;
+    display:block;width:100%;height:100dvh;min-height:100dvh;
+    margin:0;border:0;border-radius:0;overflow:hidden;
+  }
+  .stage{position:absolute;inset:0;min-height:0}
+  #map,#map-lite,#map-fallback{position:absolute;inset:0;width:100%;height:100%}
+  .rail{
+    position:absolute;z-index:8;top:8px;left:8px;right:auto;bottom:auto;
+    width:auto;height:auto;min-height:0;display:flex;flex-direction:row;
+    align-items:center;justify-content:flex-start;gap:5px;padding:5px;
+    border-radius:16px;background:#ffffffed;border:1px solid #e7edf1;
+    box-shadow:0 3px 12px #253d501c;overflow:visible;
+  }
+  .rail #sidebar-toggle{display:grid;place-items:center;width:34px;height:34px;flex:none}
+  .rail-tools{display:flex;flex-direction:row;align-items:center;justify-content:center;
+    gap:4px;margin:0;min-height:0}
+  .rail .rail-tools button{width:34px;height:34px;flex:none}
+  aside,#data-sidebar{
+    position:absolute;z-index:5;left:8px!important;right:8px!important;
+    top:auto!important;bottom:8px!important;width:auto!important;height:40dvh;
+    max-height:48dvh;min-height:190px;overflow-y:auto;overscroll-behavior:contain;
+    padding:12px;border-radius:18px;background:#fffffff5;
+    border:1px solid #e7edf1;box-shadow:0 5px 22px #20365526;
+  }
+  aside h1{font-size:1.08rem}
+  aside .subtitle,aside #status{font-size:.78rem;margin:4px 0 9px}
+  aside .tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-bottom:9px}
+  aside .tabs button{font-size:.75rem;line-height:1.2;min-height:36px;padding:6px 2px;white-space:normal}
+  aside .tabs .category-icon{width:16px;height:16px}
+  aside #results{gap:7px}
+  aside .card{padding:9px 10px;min-height:54px;grid-template-columns:24px minmax(0,1fr) auto;gap:5px}
+  aside .card strong{font-size:.86rem}
+  aside .card small{font-size:.74rem}
+  aside .card>span{font-size:.7rem}
+  .toolbar{top:8px;right:8px;left:auto;max-height:calc(58dvh - 20px);gap:5px}
+  .toolbar button{width:36px;height:36px}
+  .stage .panel:not(#legend-panel){top:58px;right:8px;left:auto;width:min(290px,calc(100vw - 16px));max-height:34dvh}
+  #legend-panel{left:auto!important;right:8px;bottom:calc(40dvh + 16px)!important;
+    width:min(260px,calc(100vw - 16px));max-height:24dvh;overflow:auto}
+  .selection{left:8px!important;right:8px!important;bottom:calc(40dvh + 16px)!important;
+    max-height:18dvh;overflow:auto}
+  .selection-head,.selection-data{padding:7px 9px;gap:4px 10px}
+  .selection .selection-head strong{font-size:.9rem}
+  .selection-data{font-size:.75rem}
+  #map-tool-status{top:52px;right:8px;max-width:calc(100vw - 16px);font-size:.75rem}
+  .app:has(#data-sidebar[hidden]) aside{display:none}
+  .app:has(#data-sidebar[hidden]) .rail{top:8px;bottom:auto;height:auto}
+}
+@media(max-width:420px){
+  aside,#data-sidebar{height:42dvh;min-height:185px;padding:10px}
+  aside .tabs button{font-size:.69rem;gap:2px}
+  aside .card{grid-template-columns:22px minmax(0,1fr);padding:8px}
+  aside .card>span{grid-column:2;justify-self:start}
+  .selection{bottom:calc(42dvh + 14px)!important}
+  #legend-panel{bottom:calc(42dvh + 14px)!important}
+}
+
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
