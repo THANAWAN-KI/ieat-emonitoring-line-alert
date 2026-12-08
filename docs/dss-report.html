@@ -4040,7 +4040,17 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
         node.value=String(state[key]);
       }
       render();updateMap();
-      await Promise.allSettled([loadDssNearby(p.lat,p.lng),loadWeather()]);
+      if (Array.isArray(context.supportLocations)) {
+        state.supportLocations = context.supportLocations;
+        const unavailable = new Set(context.supportFailures || []);
+        for (const type of ['hospital','fire','police','hydrant','community','cctv']) {
+          state[type+'Name'] = unavailable.has(type) ? 'โหลดข้อมูลไม่สำเร็จ' : '';
+          state[type+'Distance'] = '—';
+        }
+        await Promise.allSettled([loadWeather()]);
+      } else {
+        await Promise.allSettled([loadDssNearby(p.lat,p.lng),loadWeather()]);
+      }
       if(token!==revision)return null;
       if(!context.independentLocation&&window.dssLoadReportChemicals)await window.dssLoadReportChemicals();
       if(token!==revision)return null;
