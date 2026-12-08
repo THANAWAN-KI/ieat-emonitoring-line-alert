@@ -221,6 +221,7 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 </section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="./fire-analysis-sources.js?v=20261127-thin-support-glyphs" defer></script>
+<script src="./dss-monitoring-report.js?v=20261113-cleanup-1" defer></script>
 <script>
 "use strict";
 const portal = "https://ieat.maps.arcgis.com";
@@ -830,7 +831,7 @@ async function reportSupport(point, km) {
 
 async function reportWindow() {
   if (!reportFrame.getAttribute("src")) {
-    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&v=d68ff3ee95";
+    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&v=eab0afa4e6";
   }
   const until = Date.now()+16000;
   while (Date.now()<until) {
@@ -898,6 +899,8 @@ get("openReport").addEventListener("click",async ()=>{
     const result = await frame.dssApplyIncidentContext(context);
     if (revision!==reportRevision || !result) return;
     context.summary=result;
+    await window.ieatMonitoringReport?.update(context);
+    if (revision!==reportRevision) return;
     const snapshot=await captureEmergencyMap(frame).catch(()=> "");
     if (revision!==reportRevision) return;
     if(snapshot){
@@ -936,8 +939,11 @@ get("reportPng").addEventListener("click",async()=>{
   const context=window.ieatCoverageReport;
   if(context?.status!=="ready")return;
   const button=get("reportPng");
-  const png=reportFrame.contentDocument?.getElementById("pngBtn");
-  if(typeof png?.onclick!=="function")return;
+  const exportReport=reportFrame.contentWindow?.dssDownloadReportPng;
+  if(typeof exportReport!=="function"){
+    get("reportStatus").textContent="เครื่องมือส่งออกยังไม่พร้อม กรุณาเปิดรายงานอีกครั้ง";
+    return;
+  }
   if(get("reportEdit").getAttribute("aria-pressed")==="true")get("reportEdit").click();
   button.disabled=true;
   button.textContent="กำลังสร้างภาพรายงาน…";
@@ -946,7 +952,7 @@ get("reportPng").addEventListener("click",async()=>{
   downloads.replaceChildren();
   reportFrame.contentDocument?.getElementById("dssExportError")?.remove();
   try{
-    await png.onclick.call(png,new Event("click"));
+    await exportReport();
     if(window.ieatCoverageReport!==context||context.status!=="ready")return;
     const error=reportFrame.contentDocument?.getElementById("dssExportError")?.textContent;
     if(error){
@@ -965,6 +971,8 @@ get("reportPng").addEventListener("click",async()=>{
     if(downloads.children.length){
       downloads.hidden=false;
       get("reportStatus").textContent="สร้างไฟล์ PNG แล้ว กดลิงก์ด้านล่างเพื่อดาวน์โหลดทีละหน้าได้";
+    } else {
+      get("reportStatus").textContent="ยังไม่ได้ไฟล์จากเครื่องมือส่งออก กรุณาลองอีกครั้ง";
     }
   } catch {
     get("reportStatus").textContent="ส่งออก PNG ไม่สำเร็จ กรุณาลองอีกครั้ง";
