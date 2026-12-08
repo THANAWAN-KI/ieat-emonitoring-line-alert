@@ -70,6 +70,32 @@ h2,.selection .selection-head strong{font-weight:700;letter-spacing:normal}
 .card[aria-pressed=true] strong,.tabs button[aria-pressed=true]{font-weight:700}
 .card span,.selection-badge{font-weight:600}
 #filter{font-weight:500}
+
+/* Keep the map behind the dashboard chrome and the working area clear of it. */
+.app{--gutter:14px;--rail-width:74px;--list-width:clamp(320px,26vw,470px);
+  --map-inset:calc(var(--rail-width) + var(--list-width) + 3 * var(--gutter));
+  display:block;height:100dvh;margin:0;border:0;border-radius:0;isolation:isolate;background:#edf3f1}
+.stage{position:absolute;inset:0}
+.rail,aside{position:absolute;z-index:4;top:var(--gutter);bottom:var(--gutter);min-height:0;
+  border:1px solid #ffffffda;box-shadow:0 16px 42px #173a4638,inset 0 1px 1px #ffffffeb;
+  backdrop-filter:blur(13px) saturate(135%);-webkit-backdrop-filter:blur(13px) saturate(135%)}
+.rail{left:var(--gutter);width:var(--rail-width);border-radius:23px;background:#f7fbfbd1}
+aside{left:calc(var(--rail-width) + 2 * var(--gutter));width:var(--list-width);
+  border-radius:24px;background:linear-gradient(145deg,#ffffffcc,#edf7f4a6 55%,#e8f3f6c9)}
+aside .card{background:#ffffffda;box-shadow:0 2px 7px #2446540d}
+aside .card[aria-pressed=true]{background:#fffffff2}
+#filter,.tabs button:not([aria-pressed=true]){background:#ffffffe0}
+.toolbar,.selection{left:var(--map-inset)}
+.panel:not(#legend-panel),#notice{left:var(--map-inset)}
+#map-lite .leaflet-top.leaflet-right{top:58px}
+@media(max-width:760px){
+  .app{--gutter:8px;--rail-width:46px;--map-inset:var(--gutter)}
+  .rail{top:auto;height:40dvh;border-radius:16px}.rail .brand{width:36px;height:36px;margin:0}
+  .rail button{width:34px;height:34px}
+  aside{top:auto;right:var(--gutter);width:auto;height:40dvh;border-radius:17px;padding:12px}
+  .selection{bottom:calc(40dvh + 2 * var(--gutter))}
+  #legend-panel{bottom:calc(40dvh + 2 * var(--gutter));max-height:42dvh}
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -152,6 +178,18 @@ let fallbackMap;
 let fallbackFeatures = [];
 const areaFilters = ["บางปู (เหนือ)", "แพรกษา อินดัสเทรียลล์", "บางปู"];
 
+function mapPadding() {
+  const page = document.querySelector(".app");
+  const list = document.querySelector("aside");
+  const stage = document.querySelector(".stage");
+  const bounds = list.getBoundingClientRect();
+  const frame = stage.getBoundingClientRect();
+  const inset = matchMedia("(max-width:760px)").matches
+    ? { left: 0, bottom: Math.ceil(frame.bottom - bounds.top) }
+    : { left: Math.ceil(bounds.right - frame.left + 12), bottom: 0 };
+  return page.clientWidth ? inset : { left: 0, bottom: 0 };
+}
+
 function focusFallback(area) {
   if (fallbackMap) {
     const active = areaCards.indexOf(area);
@@ -164,7 +202,10 @@ function focusFallback(area) {
       return;
     }
     const bounds = fallbackFeatures[active]?.getBounds();
-    if (bounds?.isValid()) fallbackMap.fitBounds(bounds, { paddingTopLeft: [28, 50], paddingBottomRight: [28, 145] });
+    if (bounds?.isValid()) {
+      const { left, bottom } = mapPadding();
+      fallbackMap.fitBounds(bounds, { paddingTopLeft: [left + 24, 65], paddingBottomRight: [32, bottom + 100] });
+    }
     else {
       const longitude = area.x / 6378137 * 180 / Math.PI;
       const latitude = Math.atan(Math.sinh(area.y / 6378137)) * 180 / Math.PI;
@@ -186,7 +227,7 @@ function launchFallbackMap() {
   document.querySelector("#map").after(host);
   fallbackMap = L.map(host, { zoomControl: false, attributionControl: true });
   L.control.zoom({ position: "topright" }).addTo(fallbackMap);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
     { maxZoom: 19, attribution: "Esri, HERE, Garmin, USGS" }).addTo(fallbackMap);
   notice.hidden = true;
   document.querySelector("#map").style.visibility = "hidden";
@@ -269,7 +310,11 @@ else require(["esri/WebMap", "esri/views/MapView"], initialize, showFallback);
 async function initialize(WebMap, MapView) {
   try {
     const map = new WebMap({ portalItem: { id: "8894da8f95ea425fba171dc68ce4cc6b", portal: { url: "https://ieat.maps.arcgis.com" } } });
-    const view = new MapView({ map, container: "map" });
+    await map.load();
+    map.basemap = "topo-vector";
+    const view = new MapView({ map, container: "map", padding: mapPadding() });
+    const panelSize = new ResizeObserver(() => { view.padding = mapPadding(); });
+    panelSize.observe(document.querySelector("aside"));
     await view.when();
 
     sdkReady = true;
