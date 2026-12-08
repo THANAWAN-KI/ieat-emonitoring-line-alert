@@ -57,6 +57,8 @@ aside{padding:30px clamp(18px,2.2vw,38px);background:linear-gradient(145deg,#f9f
 .selection-data div{display:grid;gap:2px}.selection-data b{font-size:.9rem}
 @media(max-width:760px){.selection{bottom:18px;left:8px;right:8px}.selection-head,.selection-data{padding:8px 10px}.selection-data{gap:4px 14px}}
 #map-lite{position:absolute;inset:0;z-index:1;background:#edf2ef}.stage #notice[hidden]{display:none}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://js.arcgis.com/4.34/"></script>
 </head>
 
@@ -134,7 +136,6 @@ function showSummary(name, layer) {
 
 let fallbackMap;
 let fallbackFeatures = [];
-let leafletPending = false;
 const areaFilters = ["บางปู (เหนือ)", "แพรกษา อินดัสเทรียลล์", "บางปู"];
 
 function focusFallback(area) {
@@ -174,6 +175,7 @@ function launchFallbackMap() {
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
     { maxZoom: 19, attribution: "Esri, HERE, Garmin, USGS" }).addTo(fallbackMap);
   notice.hidden = true;
+  document.querySelector("#map").style.visibility = "hidden";
   document.querySelector("#map-fallback")?.remove();
   focusFallback(activeArea);
   const endpoint = "https://services5.arcgis.com/XbJa06Lil6auloCa/arcgis/rest/services/EPP_2026_V1/FeatureServer/0/query";
@@ -244,16 +246,7 @@ function showFallback() {
   frame.allowFullscreen = true;
   document.querySelector("#map").after(frame);
   focusFallback(activeArea);
-  if (!leafletPending) {
-    leafletPending = true;
-    const css = document.createElement("link");
-    css.rel = "stylesheet";
-    css.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
-    const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
-    script.onload = launchFallbackMap;
-    document.head.append(css, script);
-  }
+  if (typeof L !== "undefined") launchFallbackMap();
 }
 const startupTimeout = setTimeout(showFallback, 12000);
 if (typeof require !== "function") showFallback();
@@ -269,6 +262,7 @@ async function initialize(WebMap, MapView) {
     fallbackMap?.remove();
     fallbackMap = undefined;
     document.querySelector("#map-lite")?.remove();
+    document.querySelector("#map").style.visibility = "";
     clearTimeout(startupTimeout);
     document.querySelector("#map-fallback")?.remove();
     notice.hidden = true;
