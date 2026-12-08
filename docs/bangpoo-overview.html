@@ -372,6 +372,10 @@ aside #results .feature-card{
 aside #results .feature-card > .card-symbol{grid-area:1/1;width:20px;height:20px;color:var(--left-blue)}
 aside #results .feature-card > strong{grid-area:1/2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 aside #results .feature-card > span{grid-area:1/3;justify-self:end}
+aside #results .record-fields{grid-column:1/-1;padding:8px 0 0;border-top:1px solid var(--line);margin:0}
+.record-field{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,1.2fr);gap:8px;padding:3px 0;font-size:.82rem}
+.record-field dt{color:#52617a}
+.record-field dd{margin:0;overflow-wrap:anywhere}
 .estate-types{display:grid;gap:6px}
 .estate-type{display:flex;align-items:center;gap:9px;font-size:.83rem;line-height:1.35}
 .estate-type i{width:14px;height:12px;flex:none;background:var(--type-color);border-radius:2px;clip-path:polygon(0 0,100% 38%,100% 100%,0 100%)}
@@ -384,10 +388,6 @@ aside #groups button > span{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){
   aside #groups button{flex-direction:column;gap:3px;padding-inline:3px}
 }
-aside #groups[data-dedicated]{grid-template-columns:minmax(0,1fr)}
-aside #groups[data-dedicated] button{flex-direction:row}
-.utility-layer-options{display:grid;gap:7px;margin:8px 0}
-.utility-layer-options label{display:flex;align-items:center;gap:7px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
 </head>
@@ -478,30 +478,30 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 const source = { href: "https://experience.arcgis.com/experience/65bf44f9e9374eb2932c1b8415cf3fd2" };
-const utilityMaps = new Map([
-  ["water", { title: "ผังท่อประปา", group: 1, groupTitle: "ผังท่อประปา", id: "a5862d69654643feb6ababffda5ebf70", center: [100.6563593192107, 13.53654368412465] }],
-  ["wastewater", { title: "แนวเส้นท่อและบ่อพักน้ำเสีย", group: 2, groupTitle: "แนวเส้นท่อและบ่อพักน้ำเสีย", id: "ca68360daf5d4f6e9e1938ddaae4f7ea", center: [100.66175608444503, 13.544206837291851] }],
-  ["gas", { title: "แนวท่อก๊าซธรรมชาติ", group: 3, groupTitle: "แนวท่อโครงข่ายก๊าซธรรมชาติ", id: "ea5c8f88226248fe974d76d10e737afc", center: [100.66023254779022, 13.544172436543729] }]
-]);
-const dedicatedMap = utilityMaps.get(new URLSearchParams(location.search).get("map"));
-const dedicatedScale = 18055.954821524334;
+const utilityRoutes = ["", "water", "wastewater", "gas"];
+const routeGroup = utilityRoutes.indexOf(new URLSearchParams(location.search).get("map") ?? "");
+const dedicatedGroup = routeGroup > 0 ? routeGroup : 0;
 const overviewMapId = "8894da8f95ea425fba171dc68ce4cc6b";
-const portalUrl = "https://ieat.maps.arcgis.com";
-function isUtilityLayer(title) {
-  return !/^(?:(?:Bang Poo(?: North)?|Praksa|Location)\s+Industrial Estate)$/i.test(title.trim());
-}
-if (dedicatedMap) {
-  document.title = dedicatedMap.title + " | นิคมอุตสาหกรรมบางปู";
+if (dedicatedGroup) {
   const heading = document.querySelector("#dedicated-heading");
-  heading.textContent = dedicatedMap.title;
+  const tabs = [...document.querySelector("#groups").children];
+  const title = tabs[dedicatedGroup].textContent.trim();
+  document.title = title + " | นิคมอุตสาหกรรมบางปู";
+  heading.textContent = title;
   document.querySelector("#data-sidebar h1").hidden = true;
-  const tabs = document.querySelector("#groups");
-  tabs.dataset.dedicated = "";
-  for (const [index, tab] of [...tabs.children].entries()) {
-    tab.hidden = index !== dedicatedMap.group;
-    tab.setAttribute("aria-pressed", String(!tab.hidden));
+  document.querySelector(".stage").setAttribute("aria-label", title);
+  for (const [index, tab] of tabs.entries()) {
+    tab.setAttribute("aria-pressed", String(index === dedicatedGroup));
+    if (index === dedicatedGroup) continue;
+    tab.disabled = false;
+    tab.removeAttribute("title");
+    tab.addEventListener("click", () => {
+      const url = new URL(location.href);
+      if (utilityRoutes[index]) url.searchParams.set("map", utilityRoutes[index]);
+      else url.searchParams.delete("map");
+      location.assign(url.href);
+    });
   }
-  document.querySelector(".stage").setAttribute("aria-label", dedicatedMap.title);
 }
 const areaCards = [
   { name: "นิคมอุตสาหกรรมบางปู (เหนือ)", x: 11207411, y: 1522478, scale: 11500 },
@@ -740,7 +740,7 @@ function launchFallbackMap() {
   if (sdkReady) return;
   const host = document.createElement("div");
   host.id = "map-lite";
-  host.setAttribute("aria-label", "แผนที่ 2D " + (dedicatedMap?.title ?? "ขอบเขตนิคมอุตสาหกรรมบางปู"));
+  host.setAttribute("aria-label", "แผนที่ฐาน 2D นิคมอุตสาหกรรมบางปู");
   document.querySelector("#map").after(host);
   fallbackMap = L.map(host, { zoomControl: false, attributionControl: true });
   fallbackMap.on("click", event => measurePoint(event.latlng.lat, event.latlng.lng));
@@ -750,8 +750,9 @@ function launchFallbackMap() {
   }).addTo(fallbackMap);
   document.querySelector("#map").style.visibility = "hidden";
   document.querySelector("#map-fallback")?.remove();
-  if (dedicatedMap) {
-    void launchUtilityFallback(fallbackMap);
+  if (dedicatedGroup) {
+    fallbackMap.setView([13.5442, 100.6602], 15);
+    statusText.textContent = "ชั้นข้อมูลและสัญลักษณ์ต้นฉบับต้องใช้ WebGL2";
     return;
   }
   focusFallback(activeArea);
@@ -784,211 +785,6 @@ function launchFallbackMap() {
         if (categoryTabs.firstElementChild.getAttribute("aria-pressed") === "true") renderAreas();
       }
     }).catch(() => {});
-  }
-}
-
-async function launchUtilityFallback(map) {
-  const center = [...dedicatedMap.center].reverse();
-  const filter = document.querySelector("#filter");
-  const color = ["", "#266eb9", "#157f72", "#a76916"][dedicatedMap.group];
-  const metadata = new Map();
-  let activeLayer;
-  let activeFeature;
-  let entries = [];
-  let failures = 0;
-  let pending = 0;
-  const isCurrent = () => fallbackMap === map && !sdkReady;
-  map.setView(center, 15);
-  statusText.textContent = "กำลังโหลดชั้นข้อมูล…";
-
-  async function readJson(url) {
-    const response = await fetch(url, { signal: AbortSignal.timeout(18000) });
-    if (!response.ok) throw new Error("ArcGIS request failed: " + response.status);
-    const data = await response.json();
-    if (data.error) throw new Error(data.error.message);
-    return data;
-  }
-
-  function style(selected) {
-    return { color, weight: selected ? 4 : 2, fillColor: color, fillOpacity: selected ? .35 : .17 };
-  }
-
-  function setLayerVisible(entry, visible) {
-    entry.checkbox.checked = visible;
-    if (visible) {
-      entry.geometry.addTo(map);
-      void load(entry);
-    } else {
-      entry.geometry.remove();
-    }
-  }
-
-  function render() {
-    if (!isCurrent()) return;
-    const term = filter.value.trim().toLowerCase();
-    results.replaceChildren();
-    if (activeLayer) {
-      const back = document.createElement("button");
-      back.type = "button";
-      back.className = "card feature-card";
-      const label = document.createElement("strong");
-      label.textContent = "‹ ชั้นข้อมูล";
-      back.append(label);
-      back.addEventListener("click", reset);
-      results.append(back);
-    }
-    const items = activeLayer ? activeLayer.items : entries;
-    let count = 0;
-    for (const item of items) {
-      if (!item.title.toLowerCase().includes(term)) continue;
-      count++;
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "card feature-card";
-      card.title = item.title;
-      card.setAttribute("aria-pressed", String(activeFeature === item));
-      const name = document.createElement("strong");
-      name.textContent = item.title;
-      const action = document.createElement("span");
-      action.textContent = activeLayer ? "ซูม" : "ดูบนแผนที่";
-      card.append(makeCardSymbol(item.type ?? "polyline"), name, action);
-      card.addEventListener("click", () => {
-        if (!activeLayer) {
-          activeLayer = item;
-          filter.value = "";
-          for (const entry of entries) setLayerVisible(entry, entry === item);
-          render();
-          return;
-        }
-        activeFeature?.geometry.setStyle(style(false));
-        activeFeature = item;
-        item.geometry.setStyle(style(true));
-        const bounds = item.geometry.getBounds?.();
-        if (bounds?.isValid()) {
-          const { left, bottom } = mapPadding();
-          map.fitBounds(bounds, { maxZoom: 18, paddingTopLeft: [left + 24, 55], paddingBottomRight: [55, bottom + 24] });
-        } else if (item.geometry.getLatLng) {
-          map.setView(item.geometry.getLatLng(), 17);
-        }
-        item.geometry.openPopup();
-        render();
-      });
-      results.append(card);
-    }
-    statusText.textContent = pending && activeLayer?.loading ? "กำลังโหลดรายการ…" :
-      count + (activeLayer ? " รายการ" : " ชั้นข้อมูล") + (failures ? " · โหลดบางชั้นไม่สำเร็จ" : "");
-  }
-
-  function reset() {
-    if (!isCurrent()) return;
-    activeFeature?.geometry.setStyle(style(false));
-    activeFeature = undefined;
-    activeLayer = undefined;
-    filter.value = "";
-    for (const entry of entries) setLayerVisible(entry, entry.defaultVisible);
-    map.closePopup();
-    map.setView(center, 15);
-    render();
-  }
-
-  async function load(entry) {
-    if (entry.loaded || entry.loading) return;
-    entry.loading = true;
-    pending++;
-    try {
-      if (!metadata.has(entry.url)) metadata.set(entry.url, readJson(entry.url + "?f=json"));
-      const info = await metadata.get(entry.url);
-      const idField = info.objectIdField ?? info.fields?.find(field => field.type === "esriFieldTypeOID")?.name;
-      const displayField = info.displayField || idField;
-      const pageSize = Math.min(info.maxRecordCount || 500, 1000);
-      let offset = 0;
-      while (isCurrent()) {
-        const query = new URLSearchParams({
-          f: "geojson", where: entry.where, outFields: [...new Set([idField, displayField].filter(Boolean))].join(","),
-          outSR: "4326", maxAllowableOffset: ".000015"
-        });
-        if (idField && info.advancedQueryCapabilities?.supportsPagination) {
-          query.set("orderByFields", idField);
-          query.set("resultOffset", offset);
-          query.set("resultRecordCount", pageSize);
-        }
-        const data = await readJson(entry.url + "/query?" + query);
-        if (!isCurrent()) return;
-        for (const feature of data.features ?? []) {
-          if (!feature.geometry) continue;
-          const title = String(feature.properties?.[displayField] || feature.properties?.[idField] || entry.title);
-          const popup = document.createElement("div");
-          popup.textContent = entry.title + " · " + title;
-          const geometry = L.geoJSON(feature, {
-            style: style(false),
-            pointToLayer: (_, position) => L.circleMarker(position, { ...style(false), radius: 4, fillOpacity: .65 })
-          }).bindPopup(popup).addTo(entry.geometry);
-          const type = feature.geometry.type.toLowerCase().includes("line") ? "polyline" :
-            feature.geometry.type.toLowerCase().includes("polygon") ? "polygon" : "point";
-          entry.items.push({ title, geometry, type });
-        }
-        if (!query.has("resultOffset") || (data.features?.length ?? 0) < pageSize) break;
-        offset += data.features.length;
-      }
-      entry.loaded = true;
-    } catch {
-      failures++;
-      entry.loaded = true;
-    } finally {
-      entry.loading = false;
-      pending--;
-      render();
-    }
-  }
-
-  function flatten(layers, parentVisible = true) {
-    return (layers ?? []).flatMap(layer => {
-      const visible = parentVisible && layer.visibility !== false;
-      if (layer.layers?.length) return flatten(layer.layers, visible);
-      if (!isUtilityLayer(layer.title ?? "") || !/\/FeatureServer\/\d+\/?$/i.test(layer.url ?? "")) return [];
-      return [{ title: layer.title, url: layer.url.replace(/\/$/, ""), where: layer.layerDefinition?.definitionExpression || "1=1",
-        defaultVisible: visible, type: "polyline", items: [], geometry: L.featureGroup() }];
-    });
-  }
-
-  try {
-    const readWebMap = id => readJson(portalUrl + "/sharing/rest/content/items/" + id + "/data?f=json");
-    try {
-      const webmap = await readWebMap(dedicatedMap.id);
-      entries = flatten(webmap.operationalLayers);
-    } catch {
-      // The shared overview provides the same utility group when its standalone item is unavailable.
-    }
-    if (!isCurrent()) return;
-    if (!entries.length) {
-      const overview = await readWebMap(overviewMapId);
-      const groups = [...(overview.operationalLayers ?? [])];
-      const matches = [];
-      for (const group of groups) {
-        if (group.title === dedicatedMap.groupTitle && group.layers?.length) matches.push(group);
-        else groups.push(...(group.layers ?? []));
-      }
-      entries = flatten(matches);
-    }
-    if (!isCurrent()) return;
-    const options = document.createElement("div");
-    options.className = "utility-layer-options";
-    for (const entry of entries) {
-      const row = document.createElement("label");
-      entry.checkbox = document.createElement("input");
-      entry.checkbox.type = "checkbox";
-      entry.checkbox.addEventListener("change", () => setLayerVisible(entry, entry.checkbox.checked));
-      row.append(entry.checkbox, document.createTextNode(entry.title));
-      options.append(row);
-    }
-    document.querySelector("#layers").append(options);
-    filter.addEventListener("input", render);
-    overviewTool.addEventListener("click", reset);
-    categoryTabs.children[dedicatedMap.group].addEventListener("click", reset);
-    for (const entry of entries) setLayerVisible(entry, entry.defaultVisible);
-    render();
-  } catch {
-    if (isCurrent()) statusText.textContent = "โหลดชั้นข้อมูลของระบบนี้ไม่สำเร็จ";
   }
 }
 
@@ -1027,7 +823,7 @@ function renderAreas() {
   }
   statusText.textContent = results.children.length + " พื้นที่";
 }
-if (!dedicatedMap) renderAreas();
+if (!dedicatedGroup) renderAreas();
 
 // Keep all category tabs responsive even when the ArcGIS WebMap cannot initialize.
 // In fallback mode, explain the dependency instead of leaving the controls disabled.
@@ -1037,7 +833,7 @@ for (const [index, label] of ["ภาพรวม", "ประปา", "น้�
   tab.disabled = false;
   tab.removeAttribute("title");
   tab.addEventListener("click", () => {
-    if (sdkReady || dedicatedMap) return;
+    if (sdkReady || dedicatedGroup) return;
     for (const [activeIndex, item] of [...categoryTabs.children].entries()) {
       item.setAttribute("aria-pressed", String(activeIndex === index));
     }
@@ -1052,10 +848,10 @@ for (const [index, label] of ["ภาพรวม", "ประปา", "น้�
   });
 }
 document.querySelector("#filter").addEventListener("input", () => {
-  if (!sdkReady && !dedicatedMap) renderAreas();
+  if (!sdkReady && !dedicatedGroup) renderAreas();
 });
 document.querySelector("#overview").addEventListener("click", () => {
-  if (sdkReady || dedicatedMap) return;
+  if (sdkReady || dedicatedGroup) return;
   activeArea = null;
   focusFallback(null);
   renderAreas();
@@ -1067,8 +863,8 @@ function showFallback() {
     launchFallbackMap();
     return;
   }
-  if (dedicatedMap) {
-    statusText.textContent = "กำลังโหลดแผนที่ 2D…";
+  if (dedicatedGroup) {
+    statusText.textContent = "กำลังโหลดแผนที่ฐาน…";
     return;
   }
   if (document.querySelector("#map-fallback")) return;
@@ -1090,7 +886,7 @@ function loadMapScript(src, onload, onerror) {
 
 const startupTimeout = setTimeout(showFallback, 6000);
 loadMapScript("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", () => {
-  if (document.querySelector("#map-fallback") || (dedicatedMap && !sdkReady)) showFallback();
+  if (document.querySelector("#map-fallback") || (dedicatedGroup && !sdkReady)) showFallback();
 });
 loadMapScript("https://js.arcgis.com/4.34/", () => {
   if (typeof require !== "function") {
@@ -1105,7 +901,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   let view;
   let panelSize;
   try {
-    const map = new WebMap({ portalItem: { id: dedicatedMap?.id ?? overviewMapId, portal: { url: portalUrl } } });
+    const map = new WebMap({ portalItem: { id: overviewMapId, portal: { url: "https://ieat.maps.arcgis.com" } } });
     await map.load();
     dashboardBasemap = new Basemap({
       title: "แผนที่โทนสว่าง",
@@ -1113,8 +909,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
     });
     map.basemap = selectedBasemap === "satellite" ? "satellite" : dashboardBasemap;
     view = new MapView({
-      map, container: "map", padding: mapPadding(), ui: { components: ["attribution"] },
-      ...(dedicatedMap ? { center: dedicatedMap.center, scale: dedicatedScale } : {})
+      map, container: "map", padding: mapPadding(), ui: { components: ["attribution"] }
     });
     panelSize = new ResizeObserver(() => { view.padding = mapPadding(); });
     panelSize.observe(document.querySelector("aside"));
@@ -1125,7 +920,6 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
     document.querySelector("#filter").hidden = false;
     view.on("click", event => measurePoint(event.mapPoint?.latitude, event.mapPoint?.longitude));
     sdkReady = true;
-    document.querySelector(".utility-layer-options")?.remove();
     fallbackMap?.remove();
     fallbackMap = undefined;
     fallbackTiles = undefined;
@@ -1154,11 +948,20 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       group.layers = parent?.allLayers?.filter(layer => layer.type === "feature").toArray() || [];
     }
 
-    const defaultGroup = groups[dedicatedMap?.group ?? 0];
-    if (dedicatedMap) {
-      defaultGroup.layers = layers.filter(layer => isUtilityLayer(layer.title));
-      for (const layer of layers) {
-        if (!isUtilityLayer(layer.title)) layer.listMode = "hide";
+    const defaultGroup = groups[dedicatedGroup];
+    if (dedicatedGroup) {
+      const allowed = new Set(defaultGroup.layers);
+      for (const layer of defaultGroup.layers) {
+        for (let parent = layer.parent; parent?.type === "group"; parent = parent.parent) allowed.add(parent);
+      }
+      for (const root of map.layers) {
+        for (const layer of [root, ...(root.allLayers?.toArray() ?? [])]) {
+          if (!allowed.has(layer)) {
+            layer.visible = false;
+            layer.listMode = "hide";
+            initialVisibility.set(layer, false);
+          }
+        }
       }
       groups[0].layers = [];
     }
@@ -1240,6 +1043,31 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
         detailRow.className = "card-detail";
         detailRow.textContent = "ตำแหน่งในแผนที่นิคมอุตสาหกรรมบางปู";
         card.append(detailRow);
+      }
+      if (dedicatedGroup && feature) {
+        const template = layer.popupTemplate;
+        const fieldInfos = [...(template?.fieldInfos ?? []),
+          ...(Array.isArray(template?.content) ? template.content.flatMap(element => element.fieldInfos ?? []) : [])];
+        const publicFields = new Map(fieldInfos.filter(info => info.visible !== false && info.fieldName)
+          .map(info => [info.fieldName, info.label]));
+        for (const field of [layer.displayField, layer.objectIdField].filter(Boolean)) {
+          if (!publicFields.has(field)) publicFields.set(field, layer.fields.find(info => info.name === field)?.alias ?? field);
+        }
+        const fields = document.createElement("dl");
+        fields.className = "card-detail record-fields";
+        for (const [field, label] of publicFields) {
+          const value = feature.attributes[field];
+          if (value == null || value === "") continue;
+          const row = document.createElement("div");
+          row.className = "record-field";
+          const term = document.createElement("dt");
+          const description = document.createElement("dd");
+          term.textContent = label || field;
+          description.textContent = String(value);
+          row.append(term, description);
+          fields.append(row);
+        }
+        if (fields.children.length) card.append(fields);
       }
       card.addEventListener("click", action);
       const swatch = makeCardSymbol(feature?.geometry?.type || layer.geometryType);
@@ -1371,7 +1199,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       const button = tabs.children[index];
       button.disabled = false;
       button.removeAttribute("title");
-      button.addEventListener("click", () => setGroup(group));
+      if (!dedicatedGroup || index === dedicatedGroup) button.addEventListener("click", () => setGroup(group));
     }
     let debounce;
     filter.addEventListener("input", () => {
@@ -1383,7 +1211,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       view.goTo(initialViewpoint).catch(() => {});
     });
     setGroup(defaultGroup);
-    if (!dedicatedMap && activeArea) {
+    if (!dedicatedGroup && activeArea) {
       const current = [...results.children].find(card => card.querySelector("strong").textContent === activeArea.name);
       current?.click();
     }
