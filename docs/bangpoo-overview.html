@@ -88,6 +88,16 @@ aside .card[aria-pressed=true]{background:#fffffff2}
 .toolbar,.selection{left:var(--map-inset)}
 .panel:not(#legend-panel){left:var(--map-inset)}
 #map-lite .leaflet-top.leaflet-right{top:58px}
+#map-lite:not(.is-satellite) .leaflet-tile-pane{filter:saturate(.76)}
+#map-lite .estate-outline{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+#map-lite .estate-map-label{
+  max-width:min(230px,65vw);padding:6px 11px;border:1px solid #c8e6d8;border-radius:8px;
+  background:#fff;color:#14583f;box-shadow:0 2px 9px #173f3429;font:600 .8rem/1.45 "Noto Sans Thai Looped",sans-serif;
+  text-align:center;white-space:normal
+}
+#map-lite .leaflet-control-attribution{
+  padding:1px 6px;background:#fffffff0;color:#455b64;border-radius:6px 0 0 0
+}
 @media(max-width:760px){
   .app{--gutter:8px;--rail-width:46px;--map-inset:var(--gutter)}
   .rail{top:auto;height:40dvh;border-radius:16px}.rail .brand{width:36px;height:36px;margin:0}
@@ -563,13 +573,19 @@ for (const button of document.querySelectorAll("[data-basemap]")) {
     }
     const basemap = button.dataset.basemap;
     if (activeView) activeView.map.basemap = basemap;
-    else fallbackTiles.setUrl(fallbackTilesUrl(basemap));
+    else {
+      fallbackTiles.setUrl(fallbackTilesUrl(basemap));
+      fallbackMap.getContainer().classList.toggle("is-satellite", basemap === "satellite");
+    }
     for (const option of document.querySelectorAll("[data-basemap]")) {
       option.setAttribute("aria-pressed", String(option === button));
     }
   });
 }
-let fallbackFeatures = [];
+const fallbackFeatures = [];
+let fallbackLabel;
+const estateOutline = { className: "estate-outline", color: "#438473", fillColor: "#76b79e", weight: 1.6, fillOpacity: .17 };
+const selectedEstateOutline = { color: "#087450", fillColor: "#38ac76", weight: 2.8, fillOpacity: .30 };
 const areaFilters = ["บางปู (เหนือ)", "แพรกษา อินดัสเทรียลล์", "บางปู"];
 
 const sidebar = document.querySelector("#data-sidebar");
@@ -597,10 +613,12 @@ function mapPadding() {
 function focusFallback(area) {
   if (fallbackMap) {
     const active = areaCards.indexOf(area);
+    fallbackLabel?.remove();
+    fallbackLabel = undefined;
     for (const [index, layer] of fallbackFeatures.entries()) {
-      layer?.setStyle({ color: index === active ? "#3639d8" : "#587798",
-        fillColor: index === active ? "#7c70ea" : "#9ebbe0", weight: index === active ? 2.4 : 1.2 });
+      layer?.setStyle(index === active ? selectedEstateOutline : estateOutline);
     }
+    fallbackFeatures[active]?.bringToFront();
     if (active === -1) {
       fallbackMap.setView([13.5508, 100.6597], 13);
       return;
@@ -608,7 +626,11 @@ function focusFallback(area) {
     const bounds = fallbackFeatures[active]?.getBounds();
     if (bounds?.isValid()) {
       const { left, bottom } = mapPadding();
-      fallbackMap.fitBounds(bounds, { paddingTopLeft: [left + 24, 65], paddingBottomRight: [32, bottom + 100] });
+      fallbackMap.fitBounds(bounds.pad(.08), {
+        paddingTopLeft: [left + 24, 65], paddingBottomRight: [40, bottom + 28], maxZoom: 16
+      });
+      fallbackLabel = L.tooltip({ direction: "center", className: "estate-map-label", opacity: 1 })
+        .setLatLng(bounds.getCenter()).setContent(area.name).addTo(fallbackMap);
     }
     else {
       const longitude = area.x / 6378137 * 180 / Math.PI;
@@ -638,7 +660,7 @@ function launchFallbackMap() {
   focusFallback(activeArea);
   const endpoint = "https://services5.arcgis.com/XbJa06Lil6auloCa/arcgis/rest/services/EPP_2026_V1/FeatureServer/0/query";
   for (const [index, name] of areaFilters.entries()) {
-    fallbackFeatures[index] = L.geoJSON(null, { style: { color: "#587798", weight: 1.2, fillOpacity: .15 } }).addTo(fallbackMap);
+    fallbackFeatures[index] = L.geoJSON(null, { style: estateOutline }).addTo(fallbackMap);
     const params = new URLSearchParams({ f: "geojson", where: "IEAT = N'" + name + "'",
       outFields: "IEAT", outSR: "4326", maxAllowableOffset: ".00003" });
     fetch(endpoint + "?" + params).then(response => {
