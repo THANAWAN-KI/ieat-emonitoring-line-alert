@@ -273,39 +273,7 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
 .rail .rail-tools button:not([aria-pressed="true"]):hover .tool-icon{color:inherit}
 @media(max-width:760px){.app:has(#data-sidebar:not([hidden])) .rail{top:auto;height:40dvh}}
 \n/* Readable, category-specific map legend symbols */\n.map-key{display:grid;gap:8px;padding:8px 0 12px;color:#536479;font-size:.82rem}\n.map-key>div{display:flex;align-items:center;gap:9px;min-height:24px}\n.key-symbol{display:grid;place-items:center;flex:none;width:25px;height:20px}\n.key-symbol{display:grid;place-items:center;flex:none;width:30px;height:28px;border-radius:8px;background:#f1f6fb}\n.key-symbol svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}\n.key-symbol.estate{width:30px;height:28px;border:0;background:#eaf6ee;color:#26965b;clip-path:none}\n.key-symbol.water{color:#238bd8;background:#eaf5ff}.key-symbol.sewer{color:#13998d;background:#e8f7f4}.key-symbol.gas{color:#d99112;background:#fff5df}\n\n/* Hard reset: legend uses CSS swatches only; never render ArcGIS symbol previews */\n#legend-panel #legend-body{display:block!important;overflow:visible!important;max-height:none!important}\n#legend-panel .map-key{display:grid!important;gap:12px!important;padding:12px 0!important}\n#legend-panel .map-key>div{display:flex!important;align-items:center!important;gap:12px!important;min-height:28px!important}\n#legend-panel .key-symbol{display:block!important;position:relative!important;flex:0 0 28px!important;width:28px!important;height:20px!important;border-radius:4px!important;background:transparent!important;clip-path:none!important;overflow:visible!important}\n#legend-panel .key-symbol svg,#legend-panel .key-symbol:empty:after{display:none!important;content:none!important}\n#legend-panel .key-symbol.estate{border:2px solid #32a66a!important;background:#e8f6ed!important}\n#legend-panel .key-symbol.water{height:0!important;border:0!important;border-top:4px solid #299be6!important;border-radius:0!important}\n#legend-panel .key-symbol.sewer{height:0!important;border:0!important;border-top:4px dashed #159c91!important;border-radius:0!important}\n#legend-panel .key-symbol.gas{height:0!important;border:0!important;border-top:4px solid #e6a12b!important;border-radius:0!important}\n#legend-panel #legend,#legend-panel .esri-legend,#legend-panel .esri-legend__service{display:none!important}\n
-/* Bangpoo overview theme: IEAT red and deep green */
-:root{
-  --accent:#b3261e;
-  --left-blue:#b3261e;
-  --left-blue-soft:#f8e9e7;
-  --left-border:#e9e5e1;
-}
-.brand{background:#b3261e!important;color:#fff}
-.rail button:hover,.rail button[aria-expanded=true],
-.rail .rail-tools button[aria-pressed=true]{
-  background:#b3261e!important;color:#fff!important;box-shadow:0 5px 12px #b3261e2b!important;
-}
-aside .tabs button[aria-pressed=true]{
-  background:#b3261e!important;color:#fff!important;
-}
-aside .tabs button:not([aria-pressed=true]){color:#00551e}
-aside .tabs button:hover{background:#edf4ee;color:#00551e}
-.card span,.selection-badge{
-  color:#00551e!important;background:#e8f1e9!important;
-}
-.card:hover,.card[aria-pressed=true]{border-color:#b3261e!important}
-.card[aria-pressed=true] span{color:#00551e!important;background:#e8f1e9!important}
-.card-detail{border-left-color:#00551e!important}
-.toolbar button:hover,.toolbar button[aria-expanded=true]{
-  background:#e8f1e9!important;color:#00551e!important;
-}
-.toolbar #fullscreen::before{color:#00551e}
-.map-tool-panel button[aria-pressed=true]{
-  background:#00551e!important;border-color:#00551e!important;color:#fff!important;
-}
-.rail button{color:#00551e}
-#filter:focus{border-color:#00551e;outline-color:#00551e}
-.selection-badge::before{background:#00551e}
+
 
 
 /* Mobile layout: full map above, scrollable information sheet below */
