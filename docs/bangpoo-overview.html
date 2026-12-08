@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ภาพรวม GIS นิคมอุตสาหกรรมบางปู</title>
 <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
 <style>
 :root{font:16px 'Helvetica Neue','Noto Sans Thai',Arial,sans-serif;color:#252532;--accent:#3334e6;--pink:#ef318c;--line:#e5e6f0}
 *{box-sizing:border-box}body{margin:0;background:#dfe1f0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}
@@ -56,7 +59,18 @@ aside{padding:30px clamp(18px,2.2vw,38px);background:linear-gradient(145deg,#f9f
 .selection-data{display:flex;flex-wrap:wrap;gap:8px 25px;padding:11px 17px}
 .selection-data div{display:grid;gap:2px}.selection-data b{font-size:.9rem}
 @media(max-width:760px){.selection{bottom:18px;left:8px;right:8px}.selection-head,.selection-data{padding:8px 10px}.selection-data{gap:4px 14px}}
-#map-lite{position:absolute;inset:0;z-index:1;background:#edf2ef}.stage #notice[hidden]{display:none}</style>
+#map-lite{position:absolute;inset:0;z-index:1;background:#edf2ef}.stage #notice[hidden]{display:none}
+:root{--ui-font:"Noto Sans Thai","Segoe UI",Tahoma,sans-serif;font:400 16px/1.5 var(--ui-font);color:#232a32}
+.esri-widget,.esri-widget__heading,.leaflet-container{font-family:var(--ui-font)}
+h1{font-size:clamp(1.17rem,1.65vw,1.48rem);font-weight:700;line-height:1.35;letter-spacing:normal}
+h2,.selection .selection-head strong{font-weight:700;letter-spacing:normal}
+.subtitle,#status,.card small,.selection small{font-weight:500;color:#555d69}
+.tabs button,.toolbar button,.toolbar select{font-weight:600}
+.card strong,.selection-data b{font-weight:600}
+.card[aria-pressed=true] strong,.tabs button[aria-pressed=true]{font-weight:700}
+.card span,.selection-badge{font-weight:600}
+#filter{font-weight:500}
+</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://js.arcgis.com/4.34/"></script>
