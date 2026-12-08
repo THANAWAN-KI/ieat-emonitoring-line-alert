@@ -56,7 +56,7 @@ aside{padding:30px clamp(18px,2.2vw,38px);background:linear-gradient(145deg,#f9f
 .selection-data{display:flex;flex-wrap:wrap;gap:8px 25px;padding:11px 17px}
 .selection-data div{display:grid;gap:2px}.selection-data b{font-size:.9rem}
 @media(max-width:760px){.selection{bottom:18px;left:8px;right:8px}.selection-head,.selection-data{padding:8px 10px}.selection-data{gap:4px 14px}}
-</style>
+#map-lite{position:absolute;inset:0;z-index:1;background:#edf2ef}.stage #notice[hidden]{display:none}</style>
 <script src="https://js.arcgis.com/4.34/"></script>
 </head>
 
@@ -132,11 +132,64 @@ function showSummary(name, layer) {
   summary.hidden = false;
 }
 
+let fallbackMap;
+let fallbackFeatures = [];
+let leafletPending = false;
+const areaFilters = ["บางปู (เหนือ)", "แพรกษา อินดัสเทรียลล์", "บางปู"];
+
 function focusFallback(area) {
+  if (fallbackMap) {
+    const active = areaCards.indexOf(area);
+    for (const [index, layer] of fallbackFeatures.entries()) {
+      layer?.setStyle({ color: index === active ? "#3639d8" : "#587798",
+        fillColor: index === active ? "#7c70ea" : "#9ebbe0", weight: index === active ? 2.4 : 1.2 });
+    }
+    if (active === -1) {
+      fallbackMap.setView([13.5508, 100.6597], 13);
+      return;
+    }
+    const bounds = fallbackFeatures[active]?.getBounds();
+    if (bounds?.isValid()) fallbackMap.fitBounds(bounds, { paddingTopLeft: [28, 50], paddingBottomRight: [28, 145] });
+    else {
+      const longitude = area.x / 6378137 * 180 / Math.PI;
+      const latitude = Math.atan(Math.sinh(area.y / 6378137)) * 180 / Math.PI;
+      fallbackMap.setView([latitude, longitude], area.scale < 15000 ? 15 : 14);
+    }
+    return;
+  }
   const frame = document.querySelector("#map-fallback");
-  if (!frame || !area) return;
-  const center = encodeURIComponent([area.x, area.y, 102100].join(","));
-  frame.src = source.href + "#widget_211=center:" + center + ",scale:" + area.scale;
+  if (!frame) return;
+  const center = area && encodeURIComponent([area.x, area.y, 102100].join(","));
+  frame.src = area ? source.href + "#widget_211=center:" + center + ",scale:" + area.scale : source.href;
+}
+
+function launchFallbackMap() {
+  if (sdkReady) return;
+  const host = document.createElement("div");
+  host.id = "map-lite";
+  host.setAttribute("aria-label", "แผนที่ 2D ขอบเขตนิคมอุตสาหกรรมบางปู");
+  document.querySelector("#map").after(host);
+  fallbackMap = L.map(host, { zoomControl: false, attributionControl: true });
+  L.control.zoom({ position: "topright" }).addTo(fallbackMap);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    { maxZoom: 19, attribution: "Esri, HERE, Garmin, USGS" }).addTo(fallbackMap);
+  notice.hidden = true;
+  document.querySelector("#map-fallback")?.remove();
+  focusFallback(activeArea);
+  const endpoint = "https://services5.arcgis.com/XbJa06Lil6auloCa/arcgis/rest/services/EPP_2026_V1/FeatureServer/0/query";
+  for (const [index, name] of areaFilters.entries()) {
+    fallbackFeatures[index] = L.geoJSON(null, { style: { color: "#587798", weight: 1.2, fillOpacity: .15 } }).addTo(fallbackMap);
+    const params = new URLSearchParams({ f: "geojson", where: "IEAT = N'" + name + "'",
+      outFields: "IEAT", outSR: "4326", maxAllowableOffset: ".00003" });
+    fetch(endpoint + "?" + params).then(response => {
+      if (!response.ok) throw new Error("ArcGIS request failed");
+      return response.json();
+    }).then(data => {
+      if (!fallbackMap || data.type !== "FeatureCollection") return;
+      fallbackFeatures[index].addData(data);
+      if (areaCards[index] === activeArea) focusFallback(activeArea);
+    }).catch(() => {});
+  }
 }
 
 function renderAreas() {
@@ -159,7 +212,7 @@ function renderAreas() {
     card.append(title, caption, tag, detail);
     card.addEventListener("click", () => {
       activeArea = area;
-      if (!document.querySelector("#map-fallback")) showFallback();
+      if (!fallbackMap && !document.querySelector("#map-fallback")) showFallback();
       else focusFallback(area);
       renderAreas();
     });
@@ -176,16 +229,14 @@ document.querySelector("#overview").addEventListener("click", () => {
   if (sdkReady) return;
   activeArea = null;
   summary.hidden = true;
-  const frame = document.querySelector("#map-fallback");
-  if (frame) frame.src = source.href;
+  focusFallback(null);
   renderAreas();
 });
 
 function showFallback() {
   notice.hidden = false;
   notice.querySelector("span").textContent = "กำลังเปิดแผนที่ต้นทาง";
-  if (sdkReady) return;
-  if (document.querySelector("#map-fallback")) return;
+  if (sdkReady || fallbackMap || document.querySelector("#map-fallback")) return;
   const frame = document.createElement("iframe");
   frame.id = "map-fallback";
   frame.title = "แผนที่นิคมอุตสาหกรรมบางปูใน ArcGIS";
@@ -193,6 +244,16 @@ function showFallback() {
   frame.allowFullscreen = true;
   document.querySelector("#map").after(frame);
   focusFallback(activeArea);
+  if (!leafletPending) {
+    leafletPending = true;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
+    script.onload = launchFallbackMap;
+    document.head.append(css, script);
+  }
 }
 const startupTimeout = setTimeout(showFallback, 12000);
 if (typeof require !== "function") showFallback();
@@ -205,6 +266,9 @@ async function initialize(WebMap, MapView) {
     await view.when();
 
     sdkReady = true;
+    fallbackMap?.remove();
+    fallbackMap = undefined;
+    document.querySelector("#map-lite")?.remove();
     clearTimeout(startupTimeout);
     document.querySelector("#map-fallback")?.remove();
     notice.hidden = true;
