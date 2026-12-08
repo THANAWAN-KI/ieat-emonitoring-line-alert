@@ -235,7 +235,6 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
 .rail-tools #overview{--icon-color:#206ac1}
 .rail-tools [data-panel="layer-panel"]{--icon-color:#16825f}
 .rail-tools [data-panel="legend-panel"]{--icon-color:#7951ad}
-.rail-tools [data-panel="info-panel"]{--icon-color:#b65d14}
 .rail-tools button:not(:hover):not([aria-expanded=true]) .tool-icon{color:var(--icon-color)}
 .rail:not(:has(button[aria-expanded=true])) #overview .tool-icon{color:white}
 .rail-tools button:hover .tool-icon,.rail-tools button[aria-expanded=true] .tool-icon{color:white}
@@ -255,6 +254,20 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
   .app:has(#data-sidebar[hidden]) #legend-panel{bottom:30px}
   .app:has(#data-sidebar[hidden]) .selection{bottom:calc(22dvh + 40px)}
 }
+/* Detached left tool rail */
+@media(min-width:761px){
+  .app{--rail-width:56px}
+  aside{left:calc(var(--rail-width) + 2 * var(--gutter));width:var(--list-width);border-radius:24px}
+}
+.rail{
+  top:var(--gutter);bottom:var(--gutter);height:auto;border-radius:999px;
+  background:#fff;border:1px solid #e7edf1;box-shadow:0 3px 12px #253d501c;
+  display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;align-items:start;
+  padding:8px 2px;gap:0;
+}
+.rail #sidebar-toggle{grid-row:1}
+.rail-tools{grid-row:2;margin:0;gap:4px}
+@media(max-height:310px){.rail{display:flex;overflow-y:auto}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -269,7 +282,6 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
 <button id="overview" type="button" title="ภาพรวม" aria-label="กลับมุมมองภาพรวม"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM6 13l4-4 3 2 4-5M12 17v3m-4 2 4-2 4 2"/></svg></button>
 <button type="button" title="ชั้นข้อมูล" data-panel="layer-panel" aria-label="ชั้นข้อมูล" aria-expanded="false"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg></button>
 <button type="button" title="คำอธิบายสัญลักษณ์" data-panel="legend-panel" aria-label="คำอธิบายสัญลักษณ์" aria-expanded="true"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h4v4H3zm8 2h10M5 12l3 5H2zm6 3h10M2 21h6m3 0h10"/></svg></button>
-<button type="button" title="ข้อมูลแผนที่" class="tail" data-panel="info-panel" aria-label="ข้อมูลแผนที่" aria-expanded="false"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true" stroke="#304a60" stroke-width="1.35"><g stroke="#304a60" stroke-linejoin="round"><path fill="#94d6aa" d="m2 8 6-2 7 3 6-2v13l-6 2-7-3-6 2z"/><path fill="#addff4" d="m8 6 7 3v13l-7-3z"/><path fill="#ffb454" d="M22 7c0 4-5 8-5 8s-5-4-5-8a5 5 0 0 1 10 0z"/><circle cx="17" cy="7" r="1.8" fill="#fff"/></g></svg></button>
 </div>
 </nav>
 <aside id="data-sidebar">
