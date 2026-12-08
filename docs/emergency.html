@@ -133,6 +133,17 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 #reportDownloads a{color:#2453a8;background:#edf2ff;padding:6px 10px;border-radius:6px}
 #emergencyReportFrame{display:block;width:100%;height:1300px;min-height:560px;border:0;background:#fff}
 @media(max-width:850px){#report{padding:8px 0}.report-tools{padding:0 4px}}
+
+#supportSummary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.support-card{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;min-height:72px;padding:10px;border:1px solid #e6ebf2;border-radius:13px;background:linear-gradient(145deg,#fff,#f7f9fc);box-shadow:0 2px 8px #263b520d;text-align:left;color:#28384d}
+.support-card .support-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#edf2ff;color:#2d66de;font-size:17px}
+.support-card .support-label{display:block;font-size:12px;line-height:1.3;color:#68788a}
+.support-card .support-count{display:block;margin-top:3px;font-size:19px;line-height:1.15;font-weight:700;color:#28384d}
+.support-card small{grid-column:1/-1;color:#7a8795;font-size:10px}
+.support-card[aria-pressed=true]{border-color:#2d66de;background:#f2f6ff}
+.support-summary-caption{font-size:12px;color:#68788a;margin:2px 0 8px}
+@media(min-width:1100px){#supportSummary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){#supportSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.support-card{padding:8px;gap:6px}.support-card .support-count{font-size:17px}}
 </style>
 </head>
 <body>
@@ -170,6 +181,16 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 <button id="openReport" disabled>ไปหน้ารายงาน</button>
 </section>
 <details open><summary>ข้อมูลสนับสนุน</summary>
+<div class="support-summary-caption" id="supportSummaryCaption">ข้อมูลสนับสนุนรอบจุดเกิดเหตุ · เลือกจุดเกิดเหตุเพื่อเริ่มนับ</div>
+<div id="supportSummary" aria-label="สรุปข้อมูลสนับสนุน">
+  <button class="support-card" type="button" data-support="factory" aria-pressed="false"><span class="support-icon">🏭</span><span><span class="support-label">โรงงานทั้งหมด</span><strong class="support-count">—</strong></span></button>
+  <button class="support-card" type="button" data-support="hospital" aria-pressed="false"><span class="support-icon">＋</span><span><span class="support-label">โรงพยาบาล</span><strong class="support-count">—</strong></span></button>
+  <button class="support-card" type="button" data-support="police" aria-pressed="false"><span class="support-icon">🚓</span><span><span class="support-label">สถานีตำรวจ</span><strong class="support-count">—</strong></span></button>
+  <button class="support-card" type="button" data-support="fire" aria-pressed="false"><span class="support-icon">🚒</span><span><span class="support-label">สถานีดับเพลิง</span><strong class="support-count">—</strong></span></button>
+  <button class="support-card" type="button" data-support="community" aria-pressed="false"><span class="support-icon">🏘</span><span><span class="support-label">ชุมชนโดยรอบ</span><strong class="support-count">—</strong></span></button>
+  <button class="support-card" type="button" data-support="cctv" aria-pressed="false"><span class="support-icon">📹</span><span><span class="support-label">กล้อง CCTV</span><strong class="support-count">—</strong></span></button>
+  <button class="support-card" type="button" data-support="hydrant" aria-pressed="false"><span class="support-icon">🚰</span><span><span class="support-label">หัวจ่ายน้ำดับเพลิง</span><strong class="support-count">—</strong></span></button>
+</div>
 <label>ชั้นข้อมูล<select id="layerSelect" disabled></select></label>
 <p id="resultStatus" role="status">กำลังโหลดชั้นข้อมูล…</p>
 <div id="records"></div>
@@ -552,9 +573,60 @@ function showNativeLayer(source) {
   }
   for (let parent = selected; parent?.type && parent !== view.map; parent = parent.parent) parent.visible = true;
 }
+
+const supportKinds = [
+  {key:"factory",label:"โรงงานทั้งหมด",match:/เขตประกอบการ|โรงงาน|สถานประกอบการ/i},
+  {key:"hospital",label:"โรงพยาบาล",match:/โรงพยาบาล|hospital/i},
+  {key:"police",label:"สถานีตำรวจ",match:/สถานีตำรวจ|ตำรวจ|police/i},
+  {key:"fire",label:"สถานีดับเพลิง",match:/สถานีดับเพลิง|ดับเพลิง|fire station/i},
+  {key:"community",label:"ชุมชนโดยรอบ",match:/ชุมชน|community/i},
+  {key:"cctv",label:"กล้อง CCTV",match:/CCTV|กล้องวงจรปิด|กล้อง/i},
+  {key:"hydrant",label:"หัวจ่ายน้ำดับเพลิง",match:/หัวจ่ายน้ำดับเพลิง|หัวจ่ายดับเพลิง|hydrant/i}
+];
+let supportSummaryRequest = 0;
+let selectedSupportKind = "";
+function renderSupportSummary() {
+  for (const button of document.querySelectorAll("[data-support]")) {
+    button.setAttribute("aria-pressed",String(button.dataset.support===selectedSupportKind));
+  }
+}
+async function refreshSupportSummary() {
+  const current=++supportSummaryRequest;
+  const caption=get("supportSummaryCaption");
+  const cards=[...document.querySelectorAll("[data-support]")];
+  caption.textContent=incident
+    ? "ข้อมูลสนับสนุนภายในรัศมี "+reportRadius+" กม."
+    : "ข้อมูลสนับสนุนรอบจุดเกิดเหตุ · เลือกจุดเกิดเหตุเพื่อเริ่มนับ";
+  for(const card of cards) card.querySelector(".support-count").textContent=incident?"กำลังค้นหา…":"—";
+  if(!incident)return;
+  const settled=await Promise.all(supportKinds.map(async kind=>{
+    const matching=layers.filter(layer=>kind.match.test(layer.title));
+    if(!matching.length)return {key:kind.key,count:null,limited:false};
+    const results=await Promise.all(matching.map(layer=>queryLayer(layer,{center:incident.point,radius:reportRadius,limit:100})));
+    const records=results.flat().filter(record=>record.point && distance(incident.point,record.point)<=reportRadius);
+    return {key:kind.key,count:records.length,limited:results.some(records=>records.length>=100)};
+  }).map(p=>p.catch(()=>({key:"",count:null,limited:false}))));
+  if(current!==supportSummaryRequest)return;
+  for(const card of cards){
+    const result=settled.find(item=>item.key===card.dataset.support);
+    const count=card.querySelector(".support-count");
+    count.textContent=result?.count==null?"—":result.count.toLocaleString("th-TH")+" แห่ง";
+    card.querySelector("small")?.remove();
+    if(result?.limited){const note=document.createElement("small");note.textContent="ผลค้นหาอาจถูกจำกัด";card.append(note);}
+  }
+}
+document.querySelectorAll("[data-support]").forEach(button=>button.addEventListener("click",()=>{
+  selectedSupportKind=selectedSupportKind===button.dataset.support?"":button.dataset.support;
+  renderSupportSummary();
+  const kind=supportKinds.find(item=>item.key===selectedSupportKind);
+  const layer=kind&&layers.find(item=>kind.match.test(item.title));
+  if(layer){get("layerSelect").value=String(layers.indexOf(layer));void refresh();}
+}));
+
 async function refresh() {
   const layer = currentLayer();
   if (!layer) return;
+  void refreshSupportSummary();
   const current = ++request;
   clearRecord();
   currentRecords = [];
