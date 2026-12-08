@@ -383,7 +383,6 @@ aside #results .feature-card > span{grid-area:1/3;justify-self:end}
 <div class="rail-tools">
 <button id="overview" type="button" title="ภาพรวม" aria-label="กลับมุมมองภาพรวม"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM6 13l4-4 3 2 4-5M12 17v3m-4 2 4-2 4 2"/></svg></button>
 <button type="button" title="ชั้นข้อมูล" data-panel="layer-panel" aria-label="ชั้นข้อมูล" aria-expanded="false"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg></button>
-<button type="button" title="คำอธิบายสัญลักษณ์" data-panel="legend-panel" aria-label="คำอธิบายสัญลักษณ์" aria-expanded="true"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm-9 5 9 5 9-5m-9 5v10"/></svg></button>
 </div>
 </nav>
 <aside id="data-sidebar">
@@ -414,14 +413,6 @@ aside #results .feature-card > span{grid-area:1/3;justify-self:end}
 <p id="map-tool-status" role="status" hidden></p>
 <section class="panel" id="search-panel" hidden><div id="search"></div></section>
 <section class="panel" id="info-panel" hidden><h2>แหล่งข้อมูล</h2><a href="https://experience.arcgis.com/experience/65bf44f9e9374eb2932c1b8415cf3fd2" target="_blank" rel="noopener">เปิด Experience Builder ของ กนอ.</a><br><a href="https://ieat.maps.arcgis.com/home/item.html?id=8894da8f95ea425fba171dc68ce4cc6b" target="_blank" rel="noopener">ดูรายการ Web Map ของ กนอ.</a></section>
-<section class="panel" id="legend-panel" aria-labelledby="legend-title">
-<div class="legend-head">
-<button class="legend-action" type="button" id="legend-toggle" aria-controls="legend-body" aria-expanded="true" aria-label="ย่อสัญลักษณ์" title="ย่อสัญลักษณ์"></button>
-<h2 id="legend-title">สัญลักษณ์</h2>
-<button class="legend-action" type="button" data-panel="layer-panel" aria-expanded="false" aria-label="จัดการชั้นข้อมูล" title="จัดการชั้นข้อมูล"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></button>
-</div>
-<div id="legend-body"><div class="map-key" aria-label="ประเภทข้อมูลบนแผนที่"><div><span class="key-symbol estate" aria-hidden="true"></span><span>ขอบเขตนิคมอุตสาหกรรม</span></div><div><span class="key-symbol water" aria-hidden="true"></span><span>ระบบท่อประปา</span></div><div><span class="key-symbol sewer" aria-hidden="true"></span><span>ระบบน้ำเสีย / บ่อพัก</span></div><div><span class="key-symbol gas" aria-hidden="true"></span><span>ระบบท่อก๊าซ</span></div></div></div>
-</section>
 
 </section>
 </main>
@@ -458,15 +449,6 @@ for (const button of document.querySelectorAll("[data-panel]")) {
     else setPanelOpen(id, open);
   });
 }
-
-const legendToggle = document.querySelector("#legend-toggle");
-const legendBody = document.querySelector("#legend-body");
-legendToggle.addEventListener("click", () => {
-  legendBody.hidden = !legendBody.hidden;
-  legendToggle.setAttribute("aria-expanded", String(!legendBody.hidden));
-  legendToggle.title = legendBody.hidden ? "ขยายสัญลักษณ์" : "ย่อสัญลักษณ์";
-  legendToggle.setAttribute("aria-label", legendToggle.title);
-});
 
 fullscreen.hidden = !document.fullscreenEnabled;
 fullscreen.addEventListener("click", async () => {
