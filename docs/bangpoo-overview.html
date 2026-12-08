@@ -507,7 +507,7 @@ const areaCards = [
   { name: "นิคมอุตสาหกรรมบางปูใหม่ (แพรกษา)", x: 11203858, y: 1523347, scale: 12500 },
   { name: "นิคมอุตสาหกรรมบางปู", x: 11204910, y: 1522158, scale: 24000 }
 ];
-let activeArea = areaCards[2];
+let activeArea = null;
 let sdkReady = false;
 
 
@@ -710,7 +710,20 @@ function focusFallback(area) {
     }
     fallbackFeatures[active]?.bringToFront();
     if (active === -1) {
-      fallbackMap.setView([13.5508, 100.6597], 13);
+      fallbackMap.closePopup();
+      const bounds = L.latLngBounds([]);
+      for (const layer of fallbackFeatures) {
+        const extent = layer?.getBounds();
+        if (extent?.isValid()) bounds.extend(extent);
+      }
+      if (bounds.isValid()) {
+        const { left, bottom } = mapPadding();
+        fallbackMap.fitBounds(bounds.pad(.12), {
+          paddingTopLeft: [left + 24, 55], paddingBottomRight: [40, bottom + 28], maxZoom: 15
+        });
+      } else {
+        fallbackMap.setView([13.5508, 100.6597], 13);
+      }
       return;
     }
     const bounds = fallbackFeatures[active]?.getBounds();
@@ -780,7 +793,7 @@ function launchFallbackMap() {
         feature.properties?.Discription?.trim() || "ไม่ระบุประเภทพื้นที่"))]
         .sort((a, b) => Number(estateTypes.has(b)) - Number(estateTypes.has(a))
           || [...estateTypes.keys()].indexOf(a) - [...estateTypes.keys()].indexOf(b));
-      if (areaCards[index] === activeArea) {
+      if (!activeArea || areaCards[index] === activeArea) {
         focusFallback(activeArea);
         if (categoryTabs.firstElementChild.getAttribute("aria-pressed") === "true") renderAreas();
       }
@@ -934,10 +947,11 @@ function renderAreas() {
     const categories = fallbackEstateTypes[areaCards.indexOf(area)] ?? [...estateTypes.keys()].slice(0, 3);
     card.append(makeCardSymbol("polygon", area === activeArea), title, caption, tag, estateTypeList(categories));
     card.addEventListener("click", () => {
-      activeArea = area;
+      activeArea = activeArea === area ? null : area;
       if (!fallbackMap && !document.querySelector("#map-fallback")) showFallback();
-      else focusFallback(area);
+      else focusFallback(activeArea);
       renderAreas();
+      [...results.children].find(item => item.querySelector("strong")?.textContent === area.name)?.focus({ preventScroll: true });
     });
     results.append(card);
   }
@@ -1126,6 +1140,35 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       view.closePopup();
     }
 
+    const groupExtents = new Map();
+    function restoreMapOverview() {
+      const group = activeGroup;
+      setGroup(group);
+      const current = request;
+      const clicked = selection;
+      view.goTo(initialViewpoint).catch(() => {});
+      if (!groupExtents.has(group)) {
+        const visibleLayers = group.layers.filter(layer => group === groups[0] || initialVisibility.get(layer));
+        groupExtents.set(group, Promise.allSettled(visibleLayers.map(async layer => {
+          await layer.load();
+          const query = layer.createQuery();
+          query.outSpatialReference = view.spatialReference;
+          return (await layer.queryExtent(query)).extent;
+        })).then(results => {
+          let bounds;
+          for (const result of results) {
+            if (result.status !== "fulfilled" || !result.value) continue;
+            bounds = bounds ? bounds.union(result.value) : result.value.clone();
+          }
+          return bounds;
+        }));
+      }
+      void groupExtents.get(group).then(bounds => {
+        if (current !== request || clicked !== selection || !bounds || !(bounds.width || bounds.height)) return;
+        return view.goTo(bounds.clone().expand(1.25)).catch(() => {});
+      });
+    }
+
     async function renderSymbol(swatch, layer, feature) {
       try {
         await layer.load();
@@ -1228,6 +1271,10 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
                 return;
               }
               const card = event.currentTarget;
+              if (card.getAttribute("aria-pressed") === "true") {
+                restoreMapOverview();
+                return;
+              }
               focusedEstate = layer;
               for (const estate of groups[0].layers) {
                 estate.renderer = estateRenderer(estate === layer);
@@ -1264,9 +1311,13 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
           const label = String(feature.attributes[selected.displayField] || selected.title + " · " + objectId);
           if (!label.toLowerCase().includes(search) || !feature.geometry) continue;
           showCard(label, selected.title, "ซูม", async event => {
+            const card = event.currentTarget;
+            if (card.getAttribute("aria-pressed") === "true") {
+              restoreMapOverview();
+              return;
+            }
             clearSelection();
             const clicked = selection;
-            const card = event.currentTarget;
             for (const item of results.children) item.setAttribute("aria-pressed", String(item === card));
             try {
               const layerView = await view.whenLayerView(selected);
@@ -1314,13 +1365,15 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       debounce = setTimeout(render, 250);
     });
     document.querySelector("#overview").addEventListener("click", () => {
-      setGroup(defaultGroup);
-      view.goTo(initialViewpoint).catch(() => {});
+      activeGroup = defaultGroup;
+      restoreMapOverview();
     });
-    setGroup(defaultGroup);
     if (!dedicatedGroup && activeArea) {
+      setGroup(defaultGroup);
       const current = [...results.children].find(card => card.querySelector("strong").textContent === activeArea.name);
       current?.click();
+    } else {
+      restoreMapOverview();
     }
   } catch (error) {
     console.warn("ArcGIS map initialization failed", error);
