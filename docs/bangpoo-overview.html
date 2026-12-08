@@ -232,6 +232,13 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
 
 .rail-tools{display:grid;justify-items:center;gap:8px;margin:auto 0;min-height:0}
 .rail-tools .tool-icon{width:21px;height:21px;stroke-width:1.45}
+.rail-tools #overview{--icon-color:#206ac1}
+.rail-tools [data-panel="layer-panel"]{--icon-color:#16825f}
+.rail-tools [data-panel="legend-panel"]{--icon-color:#7951ad}
+.rail-tools [data-panel="info-panel"]{--icon-color:#b65d14}
+.rail-tools button:not(:hover):not([aria-expanded=true]) .tool-icon{color:var(--icon-color)}
+.rail:not(:has(button[aria-expanded=true])) #overview .tool-icon{color:white}
+.rail-tools button:hover .tool-icon,.rail-tools button[aria-expanded=true] .tool-icon{color:white}
 .rail-tools .tail{margin:0}
 .rail #sidebar-toggle{background:transparent;box-shadow:none;color:#637180}
 .rail #sidebar-toggle:hover{background:#eef3fa}
