@@ -493,8 +493,8 @@ let fallbackTiles;
 let activeView;
 let dashboardBasemap;
 let selectedBasemap = "light";
-const lightTileRoot = "https://{s}.basemaps.cartocdn.com/light_all";
-const lightTileCredit = "© OpenStreetMap contributors © CARTO";
+const lightTileRoot = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer";
+const lightTileCredit = "Tiles © Esri, HERE, Garmin, OpenStreetMap contributors";
 const satelliteTileCredit = "Tiles © Esri";
 const toolStatus = document.querySelector("#map-tool-status");
 const measurePanel = document.querySelector("#measure-panel");
@@ -575,7 +575,7 @@ function fallbackTilesUrl(basemap) {
   if (basemap === "satellite") {
     return "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
   }
-  return lightTileRoot + "/{z}/{x}/{y}{r}.png";
+  return lightTileRoot + "/tile/{z}/{y}/{x}";
 }
 
 for (const button of document.querySelectorAll("[data-basemap]")) {
@@ -593,6 +593,7 @@ for (const button of document.querySelectorAll("[data-basemap]")) {
       fallbackMap.attributionControl.removeAttribution(previousCredit);
       fallbackTiles.options.attribution = credit;
       fallbackMap.attributionControl.addAttribution(credit);
+      fallbackTiles.options.maxNativeZoom = basemap === "satellite" ? 19 : 16;
       fallbackTiles.setUrl(fallbackTilesUrl(basemap));
     }
     for (const option of document.querySelectorAll("[data-basemap]")) {
@@ -672,7 +673,7 @@ function launchFallbackMap() {
   fallbackMap = L.map(host, { zoomControl: false, attributionControl: true });
   fallbackMap.on("click", event => measurePoint(event.latlng.lat, event.latlng.lng));
   fallbackTiles = L.tileLayer(fallbackTilesUrl(selectedBasemap), {
-    subdomains: "abcd", maxZoom: 20,
+    maxZoom: 20, maxNativeZoom: selectedBasemap === "satellite" ? 19 : 16,
     attribution: selectedBasemap === "satellite" ? satelliteTileCredit : lightTileCredit
   }).addTo(fallbackMap);
   document.querySelector("#map").style.visibility = "hidden";
@@ -798,10 +799,10 @@ loadMapScript("https://js.arcgis.com/4.34/", () => {
     return;
   }
   require(["esri/WebMap", "esri/views/MapView", "esri/symbols/support/symbolUtils",
-    "esri/Basemap", "esri/layers/WebTileLayer"], initialize, showFallback);
+    "esri/Basemap", "esri/layers/TileLayer"], initialize, showFallback);
 }, showFallback);
 
-async function initialize(WebMap, MapView, symbolUtils, Basemap, WebTileLayer) {
+async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   let view;
   let panelSize;
   try {
@@ -809,11 +810,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, WebTileLayer) {
     await map.load();
     dashboardBasemap = new Basemap({
       title: "แผนที่โทนสว่าง",
-      baseLayers: [new WebTileLayer({
-        urlTemplate: lightTileRoot.replace("{s}", "{subDomain}") + "/{level}/{col}/{row}.png",
-        subDomains: ["a", "b", "c", "d"],
-        copyright: lightTileCredit
-      })]
+      baseLayers: [new TileLayer({ url: lightTileRoot })]
     });
     map.basemap = selectedBasemap === "satellite" ? "satellite" : dashboardBasemap;
     view = new MapView({ map, container: "map", padding: mapPadding(), ui: { components: ["attribution"] } });
