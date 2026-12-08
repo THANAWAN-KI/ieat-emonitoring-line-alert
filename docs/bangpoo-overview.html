@@ -293,7 +293,6 @@ aside .card[aria-pressed=true] strong,.tabs button,.toolbar button{font-weight:5
 </aside>
 <section class="stage" aria-label="แผนที่นิคมอุตสาหกรรมบางปู">
 <div id="map"></div>
-<div id="selection" class="selection" hidden aria-live="polite"><div class="selection-head"><strong></strong><span class="selection-badge">เลือกอยู่</span></div><div class="selection-data"><div><small>ชั้นข้อมูล</small><b id="selection-layer"></b></div><div><small>แหล่งข้อมูล</small><b>ArcGIS Online · กนอ.</b></div></div></div>
 <div class="toolbar">
 <button type="button" data-panel="search-panel" aria-expanded="false" aria-label="ค้นหาในแผนที่" title="ค้นหาในแผนที่"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></button>
 <button type="button" aria-label="ชั้นข้อมูล" title="ชั้นข้อมูล" data-panel="layer-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg></button>
@@ -360,7 +359,6 @@ document.addEventListener("fullscreenchange", () => {
   fullscreen.setAttribute("aria-label", fullscreen.title);
 });
 
-const summary = document.querySelector("#selection");
 const source = notice.querySelector("a");
 const areaCards = [
   { name: "นิคมอุตสาหกรรมบางปู (เหนือ)", x: 11207411, y: 1522478, scale: 11500 },
@@ -370,11 +368,6 @@ const areaCards = [
 let activeArea = areaCards[2];
 let sdkReady = false;
 
-function showSummary(name, layer) {
-  summary.querySelector("strong").textContent = name;
-  document.querySelector("#selection-layer").textContent = layer;
-  summary.hidden = false;
-}
 
 let fallbackMap;
 let fallbackTiles;
@@ -594,7 +587,6 @@ function renderAreas() {
     results.append(card);
   }
   statusText.textContent = results.children.length + " พื้นที่";
-  if (activeArea) showSummary(activeArea.name, "ขอบเขตนิคมอุตสาหกรรม");
 }
 renderAreas();
 document.querySelector("#filter").addEventListener("input", () => {
@@ -603,7 +595,6 @@ document.querySelector("#filter").addEventListener("input", () => {
 document.querySelector("#overview").addEventListener("click", () => {
   if (sdkReady) return;
   activeArea = null;
-  summary.hidden = true;
   focusFallback(null);
   renderAreas();
 });
@@ -684,7 +675,6 @@ async function initialize(WebMap, MapView, symbolUtils) {
 
     function clearSelection() {
       selection++;
-      summary.hidden = true;
       highlight?.remove();
       highlight = undefined;
       view.closePopup();
@@ -723,12 +713,7 @@ async function initialize(WebMap, MapView, symbolUtils) {
       detailRow.className = "card-detail";
       detailRow.textContent = "ตำแหน่งในแผนที่นิคมอุตสาหกรรมบางปู";
       card.append(detailRow);
-      card.addEventListener("click", event => {
-        action(event);
-        if (card.getAttribute("aria-pressed") === "true") {
-          showSummary(name, detail);
-        }
-      });
+      card.addEventListener("click", action);
       const swatch = makeCardSymbol(feature?.geometry?.type || layer.geometryType);
       card.prepend(swatch);
       results.append(card);
