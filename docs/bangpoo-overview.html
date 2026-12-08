@@ -384,6 +384,9 @@ aside #groups button > span{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){
   aside #groups button{flex-direction:column;gap:3px;padding-inline:3px}
 }
+#dedicated-heading{margin:0 0 12px;color:#24436c;font-size:clamp(.95rem,2vw,1.3rem);line-height:1.35}
+#dedicated-source{align-self:flex-start;margin:0 0 12px;color:#2453a8;font-size:.86rem}
+#status.dedicated-status{max-width:none;text-align:left}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
 </head>
@@ -399,6 +402,8 @@ aside #groups button > span{min-width:0;overflow-wrap:anywhere}
 </nav>
 <aside id="data-sidebar">
 <h1 class="sr-only">นิคมอุตสาหกรรมบางปู</h1>
+<h1 id="dedicated-heading" hidden></h1>
+<a id="dedicated-source" target="_blank" rel="noopener" hidden>เปิดใน ArcGIS Map Viewer</a>
 <div id="groups" class="tabs" aria-label="เลือกประเภทข้อมูล"><button type="button" aria-pressed="true"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#b8df90" d="m2 7 7-3 7 3 6-3v15l-6 3-7-3-7 3z"/><path fill="#82b9ec" d="m9 4 7 3v15l-7-3z"/><path fill="#ffcd56" d="M6 13V9l3-2 3 2v4z"/></svg>ภาพรวม</button><button type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#64badb" d="M2 10h10V7h5v3h4v7h-5v-3H2z"/><path fill="#c3def1" d="M9 5h10v2H9zm4 2h2v3h-2z"/><path fill="#55c7ff" d="M19 17q-4 5 0 5t0-5z"/></svg><span>ผังท่อประปา</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9dc1aa" d="M2 3h6v7h7v5H6a4 4 0 0 1-4-4z"/><path fill="#72c2d0" d="M2 18q3-3 6 0t6 0 7 0v4H2z"/><path fill="#a8dce1" d="M13 9h4v7h-4z"/></svg><span>แนวเส้นท่อ<wbr>และบ่อพักน้ำเสีย</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5c54e" d="M3 5h5v5h12v5H8v6H3z"/><path fill="#b1cf48" d="M2 3h7v3H2zm0 17h7v2H2z"/><circle cx="17" cy="11" r="5" fill="#e3f195"/><circle cx="17" cy="11" r="3" fill="#fff"/><path d="m17 11 2-2"/></svg><span>แนวท่อ<wbr>ก๊าซธรรมชาติ</span></button></div>
 <div class="list-search-row"><input id="filter" type="search" placeholder="ค้นหาในรายการ" aria-label="ค้นหาในรายการ">
 <p id="status" role="status">กำลังโหลดข้อมูล…</p></div>
@@ -473,6 +478,32 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 const source = { href: "https://experience.arcgis.com/experience/65bf44f9e9374eb2932c1b8415cf3fd2" };
+const utilityMaps = new Map([
+  ["water", { title: "ผังท่อประปา", group: 1, id: "a5862d69654643feb6ababffda5ebf70", center: [100.6563593192107, 13.53654368412465] }],
+  ["wastewater", { title: "แนวเส้นท่อและบ่อพักน้ำเสีย", group: 2, id: "ca68360daf5d4f6e9e1938ddaae4f7ea", center: [100.66175608444503, 13.544206837291851] }],
+  ["gas", { title: "แนวท่อก๊าซธรรมชาติ", group: 3, id: "ea5c8f88226248fe974d76d10e737afc", center: [100.66023254779022, 13.544172436543729] }]
+]);
+const dedicatedMap = utilityMaps.get(new URLSearchParams(location.search).get("map"));
+const dedicatedScale = 18055.954821524334;
+let dedicatedUrl;
+if (dedicatedMap) {
+  dedicatedUrl = new URL("https://ieat.maps.arcgis.com/apps/mapviewer/index.html");
+  dedicatedUrl.search = new URLSearchParams({
+    configurableview: "true", webmap: dedicatedMap.id, theme: "light",
+    heading: "true", legend: "true", share: "true", basemaps: "true",
+    center: dedicatedMap.center.join(","), scale: String(dedicatedScale)
+  });
+  document.title = dedicatedMap.title + " | นิคมอุตสาหกรรมบางปู";
+  const heading = document.querySelector("#dedicated-heading");
+  heading.textContent = dedicatedMap.title;
+  heading.hidden = false;
+  document.querySelector("#data-sidebar .sr-only").hidden = true;
+  document.querySelector("#groups").hidden = true;
+  document.querySelector(".stage").setAttribute("aria-label", dedicatedMap.title);
+  const mapLink = document.querySelector("#dedicated-source");
+  mapLink.href = dedicatedUrl.href;
+  mapLink.hidden = false;
+}
 const areaCards = [
   { name: "นิคมอุตสาหกรรมบางปู (เหนือ)", x: 11207411, y: 1522478, scale: 11500 },
   { name: "นิคมอุตสาหกรรมบางปูใหม่ (แพรกษา)", x: 11203858, y: 1523347, scale: 12500 },
@@ -788,7 +819,7 @@ function renderAreas() {
   }
   statusText.textContent = results.children.length + " พื้นที่";
 }
-renderAreas();
+if (!dedicatedMap) renderAreas();
 
 // Keep all category tabs responsive even when the ArcGIS WebMap cannot initialize.
 // In fallback mode, explain the dependency instead of leaving the controls disabled.
@@ -813,10 +844,10 @@ for (const [index, label] of ["ภาพรวม", "ประปา", "น้�
   });
 }
 document.querySelector("#filter").addEventListener("input", () => {
-  if (!sdkReady) renderAreas();
+  if (!sdkReady && !dedicatedMap) renderAreas();
 });
 document.querySelector("#overview").addEventListener("click", () => {
-  if (sdkReady) return;
+  if (sdkReady || dedicatedMap) return;
   activeArea = null;
   focusFallback(null);
   renderAreas();
@@ -824,7 +855,7 @@ document.querySelector("#overview").addEventListener("click", () => {
 
 function showFallback() {
   if (sdkReady || fallbackMap) return;
-  if (typeof L !== "undefined") {
+  if (!dedicatedMap && typeof L !== "undefined") {
     launchFallbackMap();
     return;
   }
@@ -833,8 +864,15 @@ function showFallback() {
   frame.id = "map-fallback";
   frame.title = "แผนที่นิคมอุตสาหกรรมบางปูใน ArcGIS";
   frame.allowFullscreen = true;
+  if (dedicatedMap) {
+    frame.src = dedicatedUrl.href;
+    frame.title = dedicatedMap.title;
+    document.querySelector("#filter").hidden = true;
+    statusText.classList.add("dedicated-status");
+    statusText.textContent = "ดูแผนที่ของระบบนี้ หรือเปิดใน ArcGIS Map Viewer";
+  }
   document.querySelector("#map").after(frame);
-  focusFallback(activeArea);
+  if (!dedicatedMap) focusFallback(activeArea);
 }
 
 function loadMapScript(src, onload, onerror) {
@@ -846,7 +884,7 @@ function loadMapScript(src, onload, onerror) {
 }
 
 const startupTimeout = setTimeout(showFallback, 6000);
-loadMapScript("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", () => {
+if (!dedicatedMap) loadMapScript("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", () => {
   if (document.querySelector("#map-fallback")) showFallback();
 });
 loadMapScript("https://js.arcgis.com/4.34/", () => {
@@ -862,20 +900,25 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   let view;
   let panelSize;
   try {
-    const map = new WebMap({ portalItem: { id: "8894da8f95ea425fba171dc68ce4cc6b", portal: { url: "https://ieat.maps.arcgis.com" } } });
+    const map = new WebMap({ portalItem: { id: dedicatedMap?.id ?? "8894da8f95ea425fba171dc68ce4cc6b", portal: { url: "https://ieat.maps.arcgis.com" } } });
     await map.load();
     dashboardBasemap = new Basemap({
       title: "แผนที่โทนสว่าง",
       baseLayers: [new TileLayer({ url: lightTileRoot })]
     });
     map.basemap = selectedBasemap === "satellite" ? "satellite" : dashboardBasemap;
-    view = new MapView({ map, container: "map", padding: mapPadding(), ui: { components: ["attribution"] } });
+    view = new MapView({
+      map, container: "map", padding: mapPadding(), ui: { components: ["attribution"] },
+      ...(dedicatedMap ? { center: dedicatedMap.center, scale: dedicatedScale } : {})
+    });
     panelSize = new ResizeObserver(() => { view.padding = mapPadding(); });
     panelSize.observe(document.querySelector("aside"));
     await view.when();
 
     view.map.basemap = selectedBasemap === "satellite" ? "satellite" : dashboardBasemap;
     activeView = view;
+    document.querySelector("#filter").hidden = false;
+    statusText.classList.remove("dedicated-status");
     view.on("click", event => measurePoint(event.mapPoint?.latitude, event.mapPoint?.longitude));
     sdkReady = true;
     fallbackMap?.remove();
@@ -906,6 +949,11 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       group.layers = parent?.allLayers?.filter(layer => layer.type === "feature").toArray() || [];
     }
 
+    const defaultGroup = groups[dedicatedMap?.group ?? 0];
+    if (dedicatedMap) {
+      defaultGroup.layers = layers;
+      groups[0].layers = [];
+    }
     const tabs = document.querySelector("#groups");
     const filter = document.querySelector("#filter");
     const estateNames = {
@@ -933,7 +981,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
           font: { family: "Noto Sans Thai", size: 9, weight: "bold" } }
       }];
     }
-    let activeGroup = groups[0];
+    let activeGroup = defaultGroup;
     let focusedEstate;
     let selectedLayer = null;
     let request = 0;
@@ -1123,11 +1171,11 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       debounce = setTimeout(render, 250);
     });
     document.querySelector("#overview").addEventListener("click", () => {
-      setGroup(groups[0]);
+      setGroup(defaultGroup);
       view.goTo(initialViewpoint).catch(() => {});
     });
-    setGroup(groups[0]);
-    if (activeArea) {
+    setGroup(defaultGroup);
+    if (!dedicatedMap && activeArea) {
       const current = [...results.children].find(card => card.querySelector("strong").textContent === activeArea.name);
       current?.click();
     }
