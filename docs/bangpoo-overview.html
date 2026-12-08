@@ -388,6 +388,12 @@ aside #groups button > span{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){
   aside #groups button{flex-direction:column;gap:3px;padding-inline:3px}
 }
+aside #groups[data-dedicated]{
+  display:flex;justify-content:flex-start;width:fit-content;max-width:100%;border-radius:24px
+}
+aside #groups[data-dedicated] button[aria-pressed=true]{
+  flex-direction:row;min-width:0;padding-inline:12px
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
 </head>
@@ -490,17 +496,10 @@ if (dedicatedGroup) {
   heading.textContent = title;
   document.querySelector("#data-sidebar h1").hidden = true;
   document.querySelector(".stage").setAttribute("aria-label", title);
+  document.querySelector("#groups").dataset.dedicated = "";
   for (const [index, tab] of tabs.entries()) {
-    tab.setAttribute("aria-pressed", String(index === dedicatedGroup));
-    if (index === dedicatedGroup) continue;
-    tab.disabled = false;
-    tab.removeAttribute("title");
-    tab.addEventListener("click", () => {
-      const url = new URL(location.href);
-      if (utilityRoutes[index]) url.searchParams.set("map", utilityRoutes[index]);
-      else url.searchParams.delete("map");
-      location.assign(url.href);
-    });
+    tab.hidden = index !== dedicatedGroup;
+    tab.setAttribute("aria-pressed", String(!tab.hidden));
   }
 }
 const areaCards = [
