@@ -127,6 +127,7 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 .report-tools button{border-radius:2px;border:1px solid #acaaa1;background:#f6f4ee;color:#282a2d}
 .report-tools #reportPng{background:#f8f4d4}
 #reportStatus{margin:0 0 7px;color:#43536a;font-size:.9rem}
+#reportDownloads a{color:#2453a8;background:#edf2ff;padding:6px 10px;border-radius:6px}
 #emergencyReportFrame{display:block;width:100%;height:1300px;min-height:560px;border:0;background:#fff}
 @media(max-width:850px){#report{padding:8px 0}.report-tools{padding:0 4px}}
 </style>
@@ -215,6 +216,7 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
   <button type="button" id="returnMap">กลับไปแผนที่</button>
 </div>
 <p id="reportStatus" role="status"></p>
+<div id="reportDownloads" class="report-tools no-print" hidden aria-label="ไฟล์ภาพรายงานที่สร้างแล้ว"></div>
 <iframe id="emergencyReportFrame" title="รายงานข้อมูลสนับสนุนการรับมือเหตุฉุกเฉิน" hidden></iframe>
 </section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
@@ -877,6 +879,8 @@ get("openReport").addEventListener("click",async ()=>{
   };
   window.ieatCoverageReport=context;
   get("report").hidden=false;
+  get("reportDownloads").hidden=true;
+  get("reportDownloads").replaceChildren();
   reportFrame.hidden=true;
   get("reportPng").disabled=true;
   get("reportEdit").disabled=true;
@@ -937,8 +941,34 @@ get("reportPng").addEventListener("click",async()=>{
   if(get("reportEdit").getAttribute("aria-pressed")==="true")get("reportEdit").click();
   button.disabled=true;
   button.textContent="กำลังสร้างภาพรายงาน…";
-  try{await png.onclick.call(png,new Event("click"));}
-  finally{
+  const downloads=get("reportDownloads");
+  downloads.hidden=true;
+  downloads.replaceChildren();
+  reportFrame.contentDocument?.getElementById("dssExportError")?.remove();
+  try{
+    await png.onclick.call(png,new Event("click"));
+    if(window.ieatCoverageReport!==context||context.status!=="ready")return;
+    const error=reportFrame.contentDocument?.getElementById("dssExportError")?.textContent;
+    if(error){
+      get("reportStatus").textContent=error;
+      return;
+    }
+    const files=reportFrame.contentWindow.ieatReportDownloads ?? [];
+    for(const [index,file] of files.entries()){
+      if(!file.url?.startsWith("blob:"))continue;
+      const link=document.createElement("a");
+      link.href=file.url;
+      link.download=file.name;
+      link.textContent=index<3?"PNG หน้า "+(index+1):"PNG ภาคผนวก "+(index-2);
+      downloads.append(link);
+    }
+    if(downloads.children.length){
+      downloads.hidden=false;
+      get("reportStatus").textContent="สร้างไฟล์ PNG แล้ว กดลิงก์ด้านล่างเพื่อดาวน์โหลดทีละหน้าได้";
+    }
+  } catch {
+    get("reportStatus").textContent="ส่งออก PNG ไม่สำเร็จ กรุณาลองอีกครั้ง";
+  } finally{
     button.textContent="ดาวน์โหลดรายงาน PNG (3 หน้า + ภาคผนวก)";
     button.disabled=window.ieatCoverageReport?.status!=="ready";
   }
