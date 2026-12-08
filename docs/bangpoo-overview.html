@@ -372,6 +372,9 @@ aside #results .feature-card{
 aside #results .feature-card > .card-symbol{grid-area:1/1;width:20px;height:20px;color:var(--left-blue)}
 aside #results .feature-card > strong{grid-area:1/2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 aside #results .feature-card > span{grid-area:1/3;justify-self:end}
+.estate-types{display:grid;gap:6px}
+.estate-type{display:flex;align-items:center;gap:9px;font-size:.83rem;line-height:1.35}
+.estate-type i{width:14px;height:12px;flex:none;background:var(--type-color);border-radius:2px;clip-path:polygon(0 0,100% 38%,100% 100%,0 100%)}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
 </head>
@@ -585,21 +588,56 @@ for (const button of document.querySelectorAll("[data-basemap]")) {
 }
 const fallbackFeatures = [];
 let fallbackLabel;
-const estateOutline = { className: "estate-outline", color: "#54877e", fillColor: "#7cb5a4", weight: .8, opacity: .85, fillOpacity: .18 };
-const selectedEstateOutline = { ...estateOutline, color: "#116b59", fillColor: "#4caa90", weight: 1.4, opacity: 1, fillOpacity: .29 };
+const estateTypes = new Map([
+  ["เขตอุตสาหกรรม", "#8353a4"],
+  ["พื้นที่สีเขียว", "#4b842b"],
+  ["สถานที่ราชการ และระบบสาธารณูปโภค", "#1378a8"],
+  ["สำนักงาน กนอ.", "#a25380"],
+  ["ที่พักอาศัย และพาณิชยกรรม", "#c16a4d"],
+  ["เขตประกอบการเสรี", "#99751d"]
+]);
+const unknownEstateColor = "#647681";
+const fallbackEstateTypes = [];
+const estateTypeExpression = "var category = Trim(DefaultValue($feature.Discription, '')); return IIf(category == '', 'ไม่ระบุประเภทพื้นที่', category);";
+
+function estateStyle(category, selected) {
+  const color = estateTypes.get(category) ?? unknownEstateColor;
+  return { className: "estate-outline", color, fillColor: color,
+    weight: selected ? 1.3 : .65, opacity: selected ? .95 : .55, fillOpacity: selected ? .29 : .12 };
+}
 
 function estateRenderer(selected) {
-  const style = selected ? selectedEstateOutline : estateOutline;
-  const rgb = style.fillColor.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+  function symbol(category) {
+    const style = estateStyle(category, selected);
+    const rgb = style.fillColor.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+    return { type: "simple-fill", color: [...rgb, style.fillOpacity],
+      outline: { color: [...rgb, style.opacity], width: style.weight } };
+  }
   return {
-    type: "simple",
-    symbol: {
-      type: "simple-fill",
-      color: [...rgb, style.fillOpacity],
-      outline: { color: style.color, width: style.weight }
-    }
+    type: "unique-value", valueExpression: estateTypeExpression,
+    defaultSymbol: symbol(), defaultLabel: "พื้นที่ประเภทอื่น",
+    uniqueValueInfos: [...estateTypes.keys()].map(value => ({ value, label: value, symbol: symbol(value) }))
   };
 }
+
+function estateTypeList(categories) {
+  const detail = document.createElement("div");
+  detail.className = "card-detail";
+  const list = document.createElement("div");
+  list.className = "estate-types";
+  for (const category of categories) {
+    const row = document.createElement("div");
+    row.className = "estate-type";
+    const swatch = document.createElement("i");
+    swatch.style.setProperty("--type-color", estateTypes.get(category) ?? unknownEstateColor);
+    swatch.setAttribute("aria-hidden", "true");
+    row.append(swatch, document.createTextNode(category));
+    list.append(row);
+  }
+  detail.append(list);
+  return detail;
+}
+
 const areaFilters = ["บางปู (เหนือ)", "แพรกษา อินดัสเทรียลล์", "บางปู"];
 
 const sidebar = document.querySelector("#data-sidebar");
@@ -630,7 +668,7 @@ function focusFallback(area) {
     fallbackLabel?.remove();
     fallbackLabel = undefined;
     for (const [index, layer] of fallbackFeatures.entries()) {
-      layer?.setStyle(index === active ? selectedEstateOutline : estateOutline);
+      layer?.setStyle(feature => estateStyle(feature.properties?.Discription?.trim(), index === active));
     }
     fallbackFeatures[active]?.bringToFront();
     if (active === -1) {
@@ -676,16 +714,32 @@ function launchFallbackMap() {
   focusFallback(activeArea);
   const endpoint = "https://services5.arcgis.com/XbJa06Lil6auloCa/arcgis/rest/services/EPP_2026_V1/FeatureServer/0/query";
   for (const [index, name] of areaFilters.entries()) {
-    fallbackFeatures[index] = L.geoJSON(null, { style: estateOutline }).addTo(fallbackMap);
+    fallbackFeatures[index] = L.geoJSON(null, {
+      style: feature => estateStyle(feature.properties?.Discription?.trim(), areaCards[index] === activeArea),
+      onEachFeature(feature, layer) {
+        const description = document.createElement("strong");
+        description.textContent = feature.properties?.Discription?.trim() || "ไม่ระบุประเภทพื้นที่";
+        const popup = document.createElement("div");
+        popup.append(description, document.createElement("br"), document.createTextNode(areaCards[index].name));
+        layer.bindPopup(popup);
+      }
+    }).addTo(fallbackMap);
     const params = new URLSearchParams({ f: "geojson", where: "IEAT = N'" + name + "'",
-      outFields: "IEAT", outSR: "4326", maxAllowableOffset: ".00003" });
+      outFields: "IEAT,Discription", outSR: "4326", maxAllowableOffset: ".00003" });
     fetch(endpoint + "?" + params).then(response => {
       if (!response.ok) throw new Error("ArcGIS request failed");
       return response.json();
     }).then(data => {
       if (!fallbackMap || data.type !== "FeatureCollection") return;
       fallbackFeatures[index].addData(data);
-      if (areaCards[index] === activeArea) focusFallback(activeArea);
+      fallbackEstateTypes[index] = [...new Set(data.features.map(feature =>
+        feature.properties?.Discription?.trim() || "ไม่ระบุประเภทพื้นที่"))]
+        .sort((a, b) => Number(estateTypes.has(b)) - Number(estateTypes.has(a))
+          || [...estateTypes.keys()].indexOf(a) - [...estateTypes.keys()].indexOf(b));
+      if (areaCards[index] === activeArea) {
+        focusFallback(activeArea);
+        if (categoryTabs.firstElementChild.getAttribute("aria-pressed") === "true") renderAreas();
+      }
     }).catch(() => {});
   }
 }
@@ -713,10 +767,8 @@ function renderAreas() {
     caption.textContent = "ขอบเขตนิคมอุตสาหกรรม";
     const tag = document.createElement("span");
     tag.textContent = "พื้นที่นิคมฯ";
-    const detail = document.createElement("div");
-    detail.className = "card-detail";
-    detail.textContent = "ขอบเขตพื้นที่จาก Web Map ของ กนอ.";
-    card.append(makeCardSymbol("polygon", area === activeArea), title, caption, tag, detail);
+    const categories = fallbackEstateTypes[areaCards.indexOf(area)] ?? [...estateTypes.keys()].slice(0, 3);
+    card.append(makeCardSymbol("polygon", area === activeArea), title, caption, tag, estateTypeList(categories));
     card.addEventListener("click", () => {
       activeArea = area;
       if (!fallbackMap && !document.querySelector("#map-fallback")) showFallback();
@@ -853,6 +905,25 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       "Bang Poo Industrial Estate": "นิคมอุตสาหกรรมบางปู"
     };
     groups[0].layers = groups[0].layers.filter(layer => Object.hasOwn(estateNames, layer.title));
+    const estateCategories = new Map(groups[0].layers.map(layer => [
+      layer, layer.renderer?.uniqueValueInfos?.map(info => info.value) ?? [...estateTypes.keys()].slice(0, 3)
+    ]));
+    for (const layer of groups[0].layers) {
+      layer.outFields = [...new Set([...(layer.outFields ?? []), "Discription"])];
+      layer.popupEnabled = true;
+      layer.popupTemplate = {
+        title: estateNames[layer.title],
+        expressionInfos: [{ name: "areaType", expression: estateTypeExpression }],
+        content: "ประเภทพื้นที่: {expression/areaType}"
+      };
+      layer.labelingInfo = [{
+        labelExpressionInfo: { expression: estateTypeExpression },
+        labelPlacement: "always-horizontal",
+        minScale: 17000,
+        symbol: { type: "text", color: "#26354a", haloColor: "#ffffff", haloSize: 1.3,
+          font: { family: "Noto Sans Thai", size: 9, weight: "bold" } }
+      }];
+    }
     let activeGroup = groups[0];
     let focusedEstate;
     let selectedLayer = null;
@@ -897,7 +968,9 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
         text.textContent = label;
         card.append(text);
       }
-      if (!feature) {
+      if (estateCategories.has(layer)) {
+        card.append(estateTypeList(estateCategories.get(layer)));
+      } else if (!feature) {
         const detailRow = document.createElement("div");
         detailRow.className = "card-detail";
         detailRow.textContent = "ตำแหน่งในแผนที่นิคมอุตสาหกรรมบางปู";
@@ -926,7 +999,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       if (activeGroup === groups[0] && groups[0].layers.length) {
         for (const layer of layers) layer.visible = groups[0].layers.includes(layer);
         for (const layer of groups[0].layers) {
-          layer.labelsVisible = false;
+          layer.labelsVisible = layer === focusedEstate;
           layer.renderer = estateRenderer(layer === focusedEstate);
           for (let parent = layer.parent; parent?.type === "group"; parent = parent.parent) {
             parent.visible = true;
@@ -956,7 +1029,10 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
               }
               const card = event.currentTarget;
               focusedEstate = layer;
-              for (const estate of groups[0].layers) estate.renderer = estateRenderer(estate === layer);
+              for (const estate of groups[0].layers) {
+                estate.renderer = estateRenderer(estate === layer);
+                estate.labelsVisible = estate === layer;
+              }
               clearSelection();
               const clicked = selection;
               for (const item of results.children) item.setAttribute("aria-pressed", String(item === card));
