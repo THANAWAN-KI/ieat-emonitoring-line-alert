@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css" media="print" onload="this.media='all'">
 <style>
-:root{font:15px/1.45 Sarabun,sans-serif;color:#292c30;background:#f5f2eb;--border:#e1ddd3;--ink:#25282d;--accent:#253d50}
+:root{font:15px/1.45 Sarabun,sans-serif;color:#28384d;background:#fff;--border:#e8edf5;--ink:#28384d;--accent:#2d66de}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}button,input,select{font:inherit;color:inherit}
 button,a,input,select,summary{touch-action:manipulation}button,a,summary{cursor:pointer}
 :focus-visible{outline:3px solid #327db7;outline-offset:2px}
@@ -29,7 +29,7 @@ button[aria-pressed=true],button.primary{background:var(--accent);color:#fff;bor
 details{margin-top:12px;border:1px solid var(--border);border-radius:7px;padding:9px 11px}summary{font-weight:600}
 #factoryMatches,#records{display:grid;gap:6px}#factoryMatches:empty,#records:empty{display:none}
 .record{display:grid;text-align:left;gap:5px;width:100%;font-weight:400;overflow-wrap:anywhere}.record small{font-weight:400}
-#mapPanel{position:relative;min-width:0;min-height:0;background:#f2efdf}
+#mapPanel{position:relative;min-width:0;min-height:0;background:#fff}
 #map,#mapFallback{position:absolute;inset:0}.map-tools{position:absolute;z-index:500;right:12px;top:12px;display:grid;gap:6px}
 .map-tools button{width:40px;padding:0;box-shadow:0 2px 6px #1f263018}
 #mapStatus{position:absolute;bottom:26px;left:10px;z-index:500;padding:5px 8px;background:#fffffff0;font-size:12px;max-width:calc(100% - 20px)}
@@ -37,6 +37,24 @@ details{margin-top:12px;border:1px solid var(--border);border-radius:7px;padding
 #report ul{padding-left:22px}
 @media(max-width:850px){nav{position:static;width:auto;display:flex;padding:5px 10px;border-right:0;border-bottom:1px solid var(--border)}nav a,nav button{height:36px}main{margin:10px;display:flex;flex-direction:column;height:auto}aside{order:2;overflow:visible;border:0;padding:14px}#mapPanel{min-height:48dvh;order:1}#report{margin:10px}}
 @media print{body{background:#fff}nav,main,.no-print{display:none!important}#report{margin:0;border:0}}
+main{border-radius:24px;overflow:hidden;box-shadow:0 3px 12px #253d5017}
+aside{background:#fff;padding:22px clamp(14px,2.5vw,34px);border-right-color:#edf0f3}
+.sidebar-title{display:flex;align-items:center;justify-content:center;min-height:43px;margin:0 0 16px;padding:8px 12px;border-radius:24px;background:var(--accent);color:#fff;font-size:1rem;font-weight:700;text-align:center}
+aside > h2{margin:0 0 10px;font-size:1rem}
+.step,aside details{min-width:0;border:1px solid var(--border);border-radius:15px;margin:0 0 9px;padding:11px 12px;background:#fff;box-shadow:0 2px 7px #2446540d}
+aside details{background:#f8faff;margin-top:10px}
+aside details[open] > summary{margin-bottom:8px}
+aside summary{color:#29435f}
+aside input,aside select{border-color:#e1e8f2;border-radius:10px}
+aside button{border-color:#dce7f8;background:#edf2ff;color:#2453a8;border-radius:11px}
+aside button:hover:not(:disabled){background:#dbe7ff;color:#244e98}
+aside button[aria-pressed=true],aside #openReport:not(:disabled){background:var(--accent);color:#fff;border-color:var(--accent)}
+aside #factoryMatches:not(:empty){margin-top:7px}
+aside .record{background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:12px;min-width:0;box-shadow:0 2px 7px #2446540d}
+aside .record > strong,aside .record > small{min-width:0;overflow-wrap:anywhere}
+aside .record dl{margin:5px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:8px;font-size:.84rem;overflow-wrap:anywhere}
+aside .record dd{margin:0}
+@media(max-width:850px){main{border-radius:17px}aside{padding:13px}aside .step{padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -47,7 +65,7 @@ details{margin-top:12px;border:1px solid var(--border);border-radius:7px;padding
 </nav>
 <main id="riskCoverage">
 <aside aria-label="วิเคราะห์เหตุฉุกเฉิน">
-<h1>🚨 Emergency</h1>
+<h1 class="sidebar-title">🚨 Emergency</h1>
 <h2>ค้นหาจุดเกิดเหตุ</h2>
 <section class="step" aria-labelledby="pointTitle">
 <h3 id="pointTitle">1. ระบุจุดเกิดเหตุ</h3>
@@ -351,8 +369,8 @@ function startLeaflet() {
   host.id = "mapFallback";
   get("map").after(host);
   map = L.map(host,{zoomControl:false,attributionControl:true}).setView(initialCenter,14);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{
-    maxZoom:20,maxNativeZoom:19,attribution:"Tiles © Esri, HERE, Garmin, USGS, NGA"
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{
+    maxZoom:20,maxNativeZoom:19,attribution:"Tiles © Esri"
   }).addTo(map);
   L.control.scale({imperial:false}).addTo(map);
   overlays=L.layerGroup().addTo(map);
@@ -369,6 +387,8 @@ function startArcGIS() {
       let candidate;
       try {
         const nativeMap = new WebMap({portalItem:{id:webMapId,portal:{url:portal}}});
+        await nativeMap.load();
+        nativeMap.basemap = "satellite";
         candidate = new MapView({container:"map",map:nativeMap});
         await candidate.when();
         homeViewpoint = candidate.viewpoint.clone();
