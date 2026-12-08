@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ภาพรวม GIS นิคมอุตสาหกรรมบางปู</title>
-<link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css">
+<link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;500;600;700&amp;family=Nunito+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;500;600;700&amp;family=Nunito+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{font:16px 'Helvetica Neue','Noto Sans Thai',Arial,sans-serif;color:#252532;--accent:#3334e6;--pink:#ef318c;--line:#e5e6f0}
 *{box-sizing:border-box}body{margin:0;background:#dfe1f0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}
@@ -193,8 +193,6 @@ aside .card-detail{border-left-color:var(--left-blue)}
 #legend-toggle[aria-expanded=true]::before{content:"−"}
 #legend-body{padding-top:8px}
 #legend .esri-legend__service{padding:5px 0}
-.legend-fallback{display:flex;align-items:center;gap:9px;font-size:.875rem;color:#536479}
-.legend-fallback::before{content:"";width:16px;height:12px;border:2px solid #587798;background:#d8e6f7;border-radius:3px}
 .app:has(#legend-panel:not([hidden])) .selection{bottom:calc(38dvh + 42px)}
 @media(max-width:760px){
   .toolbar{right:8px;top:8px}
@@ -358,9 +356,7 @@ aside .card-detail,.card-detail{border-left-color:#2d66de!important}
 .selection-badge::before{background:#2d66de!important}
 
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://js.arcgis.com/4.34/"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
 </head>
 
 <body>
@@ -446,7 +442,6 @@ for (const button of document.querySelectorAll("[data-panel]")) {
 
 const legendToggle = document.querySelector("#legend-toggle");
 const legendBody = document.querySelector("#legend-body");
-const legendFallback = document.querySelector("#legend-fallback");
 legendToggle.addEventListener("click", () => {
   legendBody.hidden = !legendBody.hidden;
   legendToggle.setAttribute("aria-expanded", String(!legendBody.hidden));
@@ -635,7 +630,6 @@ function launchFallbackMap() {
   host.setAttribute("aria-label", "แผนที่ 2D ขอบเขตนิคมอุตสาหกรรมบางปู");
   document.querySelector("#map").after(host);
   fallbackMap = L.map(host, { zoomControl: false, attributionControl: true });
-  legendFallback.hidden = false;
   fallbackMap.on("click", event => measurePoint(event.latlng.lat, event.latlng.lng));
   fallbackTiles = L.tileLayer(fallbackTilesUrl("streets-vector"),
     { subdomains: "abcd", maxZoom: 20, attribution: "&copy; OpenStreetMap contributors &copy; CARTO" }).addTo(fallbackMap);
@@ -730,34 +724,55 @@ document.querySelector("#overview").addEventListener("click", () => {
 });
 
 function showFallback() {
-  if (sdkReady || fallbackMap || document.querySelector("#map-fallback")) return;
+  if (sdkReady || fallbackMap) return;
+  if (typeof L !== "undefined") {
+    launchFallbackMap();
+    return;
+  }
+  if (document.querySelector("#map-fallback")) return;
   const frame = document.createElement("iframe");
   frame.id = "map-fallback";
   frame.title = "แผนที่นิคมอุตสาหกรรมบางปูใน ArcGIS";
-  frame.src = source.href;
   frame.allowFullscreen = true;
   document.querySelector("#map").after(frame);
   focusFallback(activeArea);
-  if (typeof L !== "undefined") launchFallbackMap();
 }
-const startupTimeout = setTimeout(showFallback, 12000);
-if (typeof require !== "function") showFallback();
-else require(["esri/WebMap", "esri/views/MapView", "esri/symbols/support/symbolUtils"], initialize, showFallback);
+
+function loadMapScript(src, onload, onerror) {
+  const script = document.createElement("script");
+  script.src = src;
+  script.onload = onload;
+  script.onerror = onerror;
+  document.head.append(script);
+}
+
+const startupTimeout = setTimeout(showFallback, 6000);
+loadMapScript("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", () => {
+  if (document.querySelector("#map-fallback")) showFallback();
+});
+loadMapScript("https://js.arcgis.com/4.34/", () => {
+  if (typeof require !== "function") {
+    showFallback();
+    return;
+  }
+  require(["esri/WebMap", "esri/views/MapView", "esri/symbols/support/symbolUtils"], initialize, showFallback);
+}, showFallback);
 
 async function initialize(WebMap, MapView, symbolUtils) {
+  let view;
+  let panelSize;
   try {
     const map = new WebMap({ portalItem: { id: "8894da8f95ea425fba171dc68ce4cc6b", portal: { url: "https://ieat.maps.arcgis.com" } } });
     await map.load();
     map.basemap = "streets-vector";
-    const view = new MapView({ map, container: "map", padding: mapPadding(), ui: { components: ["attribution"] } });
-    const panelSize = new ResizeObserver(() => { view.padding = mapPadding(); });
+    view = new MapView({ map, container: "map", padding: mapPadding(), ui: { components: ["attribution"] } });
+    panelSize = new ResizeObserver(() => { view.padding = mapPadding(); });
     panelSize.observe(document.querySelector("aside"));
     await view.when();
 
     activeView = view;
     view.on("click", event => measurePoint(event.mapPoint?.latitude, event.mapPoint?.longitude));
     sdkReady = true;
-    legendFallback.hidden = true;
     fallbackMap?.remove();
     fallbackMap = undefined;
     fallbackTiles = undefined;
@@ -962,8 +977,13 @@ async function initialize(WebMap, MapView, symbolUtils) {
       const current = [...results.children].find(card => card.querySelector("strong").textContent === activeArea.name);
       current?.click();
     }
-  } catch {
+  } catch (error) {
+    console.warn("ArcGIS map initialization failed", error);
     clearTimeout(startupTimeout);
+    panelSize?.disconnect();
+    view?.destroy();
+    activeView = undefined;
+    sdkReady = false;
     showFallback();
   }
 }
