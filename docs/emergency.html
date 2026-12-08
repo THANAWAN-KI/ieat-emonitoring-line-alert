@@ -118,6 +118,9 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 .wind-map-arrow svg{display:block;width:100%;height:100%}
 .wind-speed-tag{background:#fff;color:#473066;border:1px solid #a48ebc;border-radius:6px;padding:4px 7px;font:700 12px/1.35 Sarabun,sans-serif;box-shadow:0 2px 5px #251c3540;white-space:nowrap}
 .wind-speed-tag::before{display:none}
+.radius-label{pointer-events:none;background:transparent;border:0;box-shadow:none;color:#000;
+  font:700 14px/1.2 Sarabun,sans-serif;text-shadow:-1px -1px 2px #fff,1px -1px 2px #fff,-1px 1px 2px #fff,1px 1px 2px #fff;white-space:nowrap}
+.radius-label::before{display:none}
 .incident-map-pin{filter:drop-shadow(0 2px 3px #54252749)}
 @media(max-width:850px){
   #incidentWind{top:54px;right:52px;max-width:min(245px,calc(100% - 66px));padding:6px 8px;font-size:11px}
@@ -406,6 +409,7 @@ function drawIncident() {
   const bearing = windBearing(windReading);
   const tip = incident && bearing !== null ? windTip(incident.point,bearing,reportRadius) : null;
   const speedLabel = tip ? windReading.windSpeed.toLocaleString("th-TH") + " กม./ชม." : "";
+  const radiusLabel = new Intl.NumberFormat("th",{maximumFractionDigits:2}).format(reportRadius) + " กม.";
   const sector = tip ? [
     incident.point,
     ...Array.from({length:9}, (_, index) => windTip(incident.point,bearing-20+index*5,reportRadius)),
@@ -418,10 +422,14 @@ function drawIncident() {
       symbol: { type:"picture-marker", url:incidentIcon, width:48, height:57, yoffset:26 } });
     bufferGraphic = new arcLibrary.Graphic({ geometry: new arcLibrary.Circle({
       center:pointGraphic.geometry, radius:reportRadius, radiusUnit:"kilometers", geodesic:true }),
-      symbol:{type:"simple-fill",color:[255,114,114,.10],outline:{color:"#ff737a",width:2.6}} });
-    graphics.add(new arcLibrary.Graphic({geometry:bufferGraphic.geometry,
-      symbol:{type:"simple-fill",style:"none",outline:{color:"#17212b",width:5}}}));
+      symbol:{type:"simple-fill",style:"none",outline:{color:"#000000",width:2,style:"solid"}} });
     graphics.add(bufferGraphic);
+    const edge = bufferGraphic.geometry.rings[0].reduce((top,vertex)=>vertex[1]>top[1]?vertex:top);
+    graphics.add(new arcLibrary.Graphic({
+      geometry:{type:"point",x:edge[0],y:edge[1],spatialReference:bufferGraphic.geometry.spatialReference},
+      symbol:{type:"text",text:radiusLabel,color:"#000",haloColor:"#fff",haloSize:2,yoffset:8,
+        font:{family:"Sarabun",size:11,weight:"bold"}}
+    }));
     if (tip) {
       const line = {type:"polyline",spatialReference:{wkid:4326},
         paths:[[[incident.point[1],incident.point[0]],[tip[1],tip[0]]]]};
@@ -446,11 +454,12 @@ function drawIncident() {
   if (!map) return;
   overlays.clearLayers();
   if (incident) {
-    const radius = pointMeters(reportRadius);
-    L.circle(incident.point,{radius,color:"#17212b",weight:6,fill:false,interactive:false}).addTo(overlays);
     fallbackBuffer = L.circle(incident.point,{
-      radius,color:"#ff737a",weight:3.2,fillColor:"#ff737a",fillOpacity:.10,interactive:false
+      radius:pointMeters(reportRadius),className:"incident-radius",color:"#000000",weight:2.7,fill:false,interactive:false
     }).addTo(overlays);
+    L.tooltip({permanent:true,direction:"top",offset:[0,1],className:"radius-label",opacity:1})
+      .setLatLng([fallbackBuffer.getBounds().getNorth(),incident.point[1]])
+      .setContent(radiusLabel).addTo(overlays);
     if (tip) {
       L.polygon(sector,{className:"wind-sector",color:"#71539b",weight:2,dashArray:"6 4",
         fillColor:"#705597",fillOpacity:.16,interactive:false}).addTo(overlays);
