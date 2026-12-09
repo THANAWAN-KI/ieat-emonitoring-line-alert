@@ -12,7 +12,7 @@
 .dss-support-appendix{width:1050px!important;min-height:1485px!important;height:auto!important;box-sizing:border-box!important;padding:32px!important;border:1px solid #4d6055!important;background:#fff!important;color:#17201d!important;font:13px/1.6 Sarabun,sans-serif!important}
 .dss-support-appendix :is(p,span,div,th,td){font-size:13px!important;line-height:1.6!important}
 .support-appendix-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid #5b8f32}
-.support-appendix-header img{width:52px;height:auto;max-height:64px;object-fit:contain}
+.support-appendix-header img{display:block;width:auto;height:64px;max-width:none;max-height:none;flex:none;object-fit:contain}
 .support-appendix-header h1{font:700 19px/1.5 Sarabun,sans-serif!important;margin:0;color:#17201d}
 .support-appendix-header a{color:#17201d}.support-appendix-meta{padding:8px;background:#f6f9f2;border:1px solid #d6ddcf}
 .dss-support-appendix .dss-page-footer{min-height:32px;margin-top:16px;padding-top:8px;border-top:1px solid #d6ddcf;text-align:right;color:#60675d}
