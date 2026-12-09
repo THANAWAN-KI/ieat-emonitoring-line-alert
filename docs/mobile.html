@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bangpoo GIS">
+<title>Bangpoo GIS &amp; EMCC Mobile</title>
+<link rel="icon" type="image/svg+xml" href="./emcc-gis-favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f1f5f9;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --muted:#475569;
+  --line:#e2e8f0;
+  --blue:#1d4ed8;
+  --teal:#0f766e;
+  --sky:#0284c7;
+  --amber:#d97706;
+  --red:#dc2626;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Noto Sans Thai",system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+.shell{
+  max-width:560px;
+  margin:0 auto;
+  min-height:100dvh;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(86px + env(safe-area-inset-bottom,0px));
+}
+.hero{
+  background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 60%,#0284c7 100%);
+  color:#fff;
+  border-radius:24px;
+  padding:22px 20px;
+  box-shadow:0 12px 30px rgba(30,58,138,.22);
+  margin-bottom:18px;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:.78rem;
+  font-weight:600;
+  background:rgba(255,255,255,.18);
+  padding:4px 11px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+.hero h1{margin:0 0 6px;font-size:1.35rem;line-height:1.3;font-weight:700}
+.hero p{margin:0;font-size:.88rem;color:rgba(255,255,255,.9)}
+.section-label{
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--muted);
+  margin:0 0 10px 4px;
+  letter-spacing:.01em;
+}
+.grid{display:grid;gap:12px}
+.app-card{
+  display:grid;
+  grid-template-columns:54px minmax(0,1fr) 24px;
+  align-items:center;
+  gap:14px;
+  padding:15px 16px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  text-decoration:none;
+  color:inherit;
+  box-shadow:0 4px 14px rgba(15,23,42,.05);
+  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+}
+.app-card:active{transform:scale(.98)}
+.app-card:hover{border-color:#cbd5e1;box-shadow:0 8px 20px rgba(15,23,42,.09)}
+.icon-box{
+  width:54px;
+  height:54px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.icon-box svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-overview .icon-box{background:#eff6ff;color:var(--blue)}
+.c-wastewater .icon-box{background:#f0fdfa;color:var(--teal)}
+.c-water .icon-box{background:#f0f9ff;color:var(--sky)}
+.c-gas .icon-box{background:#fffbeb;color:var(--amber)}
+.c-emergency{border-color:#fecaca;background:linear-gradient(180deg,#ffffff 0%,#fff8f8 100%)}
+.c-emergency .icon-box{background:#fef2f2;color:var(--red)}
+.card-body{min-width:0;display:flex;flex-direction:column;gap:3px}
+.card-title{display:block;font-size:1rem;font-weight:700;color:var(--ink);line-height:1.3;margin:0}
+.card-desc{display:block;font-size:.82rem;color:var(--muted);line-height:1.35;margin:0}
+.chev{color:#94a3b8;display:grid;place-items:center}
+.chev svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.footer-note{
+  margin-top:20px;
+  text-align:center;
+  font-size:.78rem;
+  color:#64748b;
+}
+.mobile-bottom-nav{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:30;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  height:calc(62px + env(safe-area-inset-bottom,0px));
+  padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));
+  background:#fffffff8;
+  border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(15,23,42,.08);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.mobile-bottom-nav a{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  text-decoration:none;
+  color:#475569;
+  font-size:.69rem;
+  font-weight:600;
+  border-radius:12px;
+  padding:4px 2px;
+  min-height:48px;
+}
+.mobile-bottom-nav a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mobile-bottom-nav a:active{background:#f1f5f9;transform:scale(.96)}
+@media (min-width:761px){
+  .shell{padding-top:36px;padding-bottom:40px}
+  .mobile-bottom-nav{display:none}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <span class="hero-badge">📱 Mobile Edition · IEAT EMCC</span>
+    <h1>นิคมอุตสาหกรรมบางปู &amp; EMCC</h1>
+    <p>ศูนย์รวมแผนที่ GIS ระบบสาธารณูปโภคและระบบรับมือเหตุฉุกเฉิน ออกแบบสำหรับใช้งานบนมือถือโดยเฉพาะ</p>
+  </header>
+
+  <p class="section-label">เลือกแผนที่และระบบงาน (5 ระบบ)</p>
+  <section class="grid" aria-label="รายการเว็บแอปทั้งหมด 5 ระบบ">
+    <a class="app-card c-overview" href="./bangpoo-overview.html">
+      <span class="icon-box" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/></svg>
+      </span>
+      <span class="card-body">
+        <span class="card-title">ภาพรวม GIS นิคมอุตสาหกรรมบางปู</span>
+        <span class="card-desc">ดูแผนที่ภาพรวมพื้นที่ เขตประกอบการ และชั้นข้อมูลทั้งหมด</span>
+      </span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="app-card c-wastewater" href="./bangpoo-overview.html?map=wastewater">
+      <span class="icon-box" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 7h6v5h10v5H9a5 5 0 0 1-5-5zM3 20q3-2 6 0t6 0 6 0"/></svg>
+      </span>
+      <span class="card-body">
+        <span class="card-title">แนวเส้นท่อและบ่อพักน้ำเสีย</span>
+        <span class="card-desc">ตรวจสอบโครงข่ายท่อรวบรวมน้ำเสียและตำแหน่งบ่อพัก</span>
+      </span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="app-card c-water" href="./bangpoo-overview.html?map=water">
+      <span class="icon-box" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3s6 6.8 6 11a6 6 0 1 1-12 0c0-4.2 6-11 6-11z"/></svg>
+      </span>
+      <span class="card-body">
+        <span class="card-title">ผังท่อประปา นิคมอุตสาหกรรมบางปู</span>
+        <span class="card-desc">ดูแนวท่อจ่ายน้ำประปาและจุดสำคัญภายในนิคมฯ</span>
+      </span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="app-card c-gas" href="./bangpoo-overview.html?map=gas">
+      <span class="icon-box" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3c2.5 3.5 5 6.2 5 10a5 5 0 1 1-10 0c0-2.1.9-4.1 2.2-5.8.2 1.7 1.2 2.8 2.3 2.8 0-2.5-.5-4.7.5-7z"/></svg>
+      </span>
+      <span class="card-body">
+        <span class="card-title">แนวท่อก๊าซธรรมชาติ</span>
+        <span class="card-desc">ตรวจสอบแนวเส้นท่อก๊าซธรรมชาติและพื้นที่เฝ้าระวัง</span>
+      </span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="app-card c-emergency" href="./emergency.html">
+      <span class="icon-box" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 9v5M12 17h.01"/></svg>
+      </span>
+      <span class="card-body">
+        <span class="card-title">🚨 Emergency | EMCC</span>
+        <span class="card-desc">ระบุจุดเกิดเหตุ วิเคราะห์รัศมี ทิศลม ข้อมูลสนับสนุน และจัดทำรายงาน</span>
+      </span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+    </a>
+  </section>
+
+  <p class="footer-note">รองรับการใช้งานทั้งบนมือถือและคอมพิวเตอร์ · สามารถเพิ่มลงหน้าจอหลัก (Add to Home Screen) ได้</p>
+</main>
+
+<nav class="mobile-bottom-nav" aria-label="เมนูหลักมือถือ">
+  <a href="./bangpoo-overview.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/></svg>
+    <span>ภาพรวม</span>
+  </a>
+  <a href="./bangpoo-overview.html?map=wastewater">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v5h10v5H9a5 5 0 0 1-5-5zM3 20q3-2 6 0t6 0 6 0"/></svg>
+    <span>น้ำเสีย</span>
+  </a>
+  <a href="./bangpoo-overview.html?map=water">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.8 6 11a6 6 0 1 1-12 0c0-4.2 6-11 6-11z"/></svg>
+    <span>ประปา</span>
+  </a>
+  <a href="./bangpoo-overview.html?map=gas">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.5 3.5 5 6.2 5 10a5 5 0 1 1-10 0c0-2.1.9-4.1 2.2-5.8.2 1.7 1.2 2.8 2.3 2.8 0-2.5-.5-4.7.5-7z"/></svg>
+    <span>ก๊าซ</span>
+  </a>
+  <a href="./emergency.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 9v5M12 17h.01"/></svg>
+    <span>ฉุกเฉิน</span>
+  </a>
+</nav>
+</body>
+</html>
