@@ -660,7 +660,9 @@ for (const button of document.querySelectorAll("[data-basemap]")) {
     }
     const basemap = button.dataset.basemap;
     const previousCredit = selectedBasemap === "satellite" ? satelliteTileCredit : lightTileCredit;
-    selectedBasemap = basemap;\n    document.querySelector("#map").classList.toggle("yellow-base", basemap === "light");\n    document.querySelector("#map-fallback")?.classList.toggle("yellow-base", basemap === "light");
+    selectedBasemap = basemap;
+    document.querySelector("#map").classList.toggle("yellow-base", basemap === "light");
+    document.querySelector("#map-fallback")?.classList.toggle("yellow-base", basemap === "light");
     if (activeView) activeView.map.basemap = basemap === "satellite" ? "satellite" : dashboardBasemap;
     else {
       const credit = basemap === "satellite" ? satelliteTileCredit : lightTileCredit;
@@ -816,10 +818,8 @@ function launchFallbackMap() {
   document.querySelector("#map").style.visibility = "hidden";
   document.querySelector("#map-fallback")?.remove();
   if (dedicatedGroup) {
-    showLayerMessage("เปิด–ปิดชั้นข้อมูลบนแผนที่ได้เมื่อเบราว์เซอร์รองรับ WebGL2");
     fallbackMap.setView([13.5442, 100.6602], 15);
-    setToolStatus("การแสดงสัญลักษณ์ต้นฉบับบนแผนที่ต้องใช้ WebGL2");
-    void loadUtilityRecords();
+    void loadUtilityRecords(fallbackMap);
     return;
   }
   focusFallback(activeArea);
@@ -885,7 +885,7 @@ function utilityRecordFields(attributes, publicFields) {
   return fields;
 }
 
-async function loadUtilityRecords() {
+async function loadUtilityRecords(map) {
   const groupTitle = ["", "ผังท่อประปา", "แนวเส้นท่อและบ่อพักน้ำเสีย", "แนวท่อโครงข่ายก๊าซธรรมชาติ"][dedicatedGroup];
   const filter = document.querySelector("#filter");
   let layerList = [];
@@ -909,6 +909,68 @@ async function loadUtilityRecords() {
   function flatten(layers) {
     return layers.flatMap(layer => layer.layers ? flatten(layer.layers) : layer.url ? [layer] : []);
   }
+  const color = ["","#3893ed","#18b6a7","#e9a42c"][dedicatedGroup];
+  const overlays = new Map();
+  const isCurrent = () => fallbackMap === map && !sdkReady;
+
+  function loadOverlay(layer) {
+    if (overlays.has(layer)) return overlays.get(layer);
+    const geometry = L.geoJSON(null, {
+      style: () => {
+        const renderer = layer.layerDefinition?.drawingInfo?.renderer;
+        const symbol = renderer?.symbol ?? renderer?.defaultSymbol;
+        const stroke = symbol?.symbol?.symbolLayers?.find(item => item.type === "CIMSolidStroke" && item.enable !== false);
+        const rgba = stroke?.color ?? symbol?.outline?.color ?? symbol?.color;
+        const lineColor = Array.isArray(rgba) ? "rgb(" + rgba.slice(0,3).join(",") + ")" : color;
+        return {color:lineColor,weight:2,fillColor:lineColor,fillOpacity:.24};
+      },
+      pointToLayer: (_, point) => L.circleMarker(point,{radius:5,color:"#fff",weight:1.5,fillColor:color,fillOpacity:1})
+    });
+    const entry = {geometry,visible:layer.visibility !== false};
+    overlays.set(layer,entry);
+    return entry;
+  }
+
+  async function setOverlay(layer, visible) {
+    const entry = loadOverlay(layer);
+    if (!visible) {entry.geometry.remove();return;}
+    entry.geometry.addTo(map);
+    if (!entry.pending) {
+      const params = new URLSearchParams({f:"geojson",where:layer.layerDefinition?.definitionExpression||"1=1",
+        returnGeometry:"true",outSR:"4326",resultRecordCount:"1000"});
+      entry.pending = getJson(layer.url.replace(/\/$/,"")+"/query?"+params).then(data=>{
+        if (isCurrent()) entry.geometry.addData(data);
+      }).catch(()=>{
+        entry.pending=undefined;
+        if (isCurrent()) setToolStatus("โหลดบางชั้นข้อมูลบนแผนที่ไม่สำเร็จ");
+      });
+    }
+    await entry.pending;
+  }
+
+  function showSwitches() {
+    layerControls.replaceChildren();
+    for(const layer of layerList) {
+      const entry = loadOverlay(layer);
+      addLayerSwitch(layer.title,map.hasLayer(entry.geometry),visible=>{
+        entry.visible = visible;
+        void setOverlay(layer,visible);
+      });
+    }
+  }
+
+  function focusSystem() {
+    const bounds=L.latLngBounds([]);
+    for(const {geometry} of overlays.values()){
+      const extent=geometry.getBounds();
+      if(map.hasLayer(geometry)&&extent.isValid())bounds.extend(extent);
+    }
+    if(bounds.isValid()){
+      const {left,bottom}=mapPadding();
+      map.fitBounds(bounds.pad(.12),{maxZoom:15,paddingTopLeft:[left+18,30],paddingBottomRight:[26,bottom+24]});
+    }
+  }
+
   function render() {
     if (sdkReady) return;
     results.replaceChildren();
@@ -923,7 +985,7 @@ async function loadUtilityRecords() {
       label.textContent = item.title;
       const action = document.createElement("span");
       action.textContent = "รายละเอียด";
-      card.append(label, action);
+      card.append(makeCardSymbol(item.type ?? "polyline"),label, action);
       card.addEventListener("click", () => {
         if (!activeLayer) void select(item);
         else {
@@ -944,6 +1006,10 @@ async function loadUtilityRecords() {
     resultsLayerTitle.textContent = layer.title;
     resultsLayerTitle.hidden = false;
     statusText.textContent = "กำลังโหลดรายการ…";
+    for (const item of layerList) if (item!==layer) void setOverlay(item,false);
+    const drawn = setOverlay(layer,true);
+    showSwitches();
+    void drawn.then(()=>{if(isCurrent() && current===request)focusSystem();});
     try {
       const info = await getJson(layer.url + "?f=json");
       const fields = new Map((layer.popupInfo?.fieldInfos ?? []).filter(field => field.visible !== false)
@@ -971,7 +1037,10 @@ async function loadUtilityRecords() {
     activeLayer = undefined;
     filter.value = "";
     resultsLayerTitle.hidden = true;
+    for (const layer of layerList) void setOverlay(layer,loadOverlay(layer).visible);
+    showSwitches();
     render();
+    focusSystem();
   }
   try {
     statusText.textContent = "กำลังโหลดชั้นข้อมูล…";
@@ -982,6 +1051,18 @@ async function loadUtilityRecords() {
     overviewTool.addEventListener("click", reset);
     categoryTabs.children[dedicatedGroup].addEventListener("click", reset);
     render();
+    const active = layerList.filter(layer=>loadOverlay(layer).visible);
+    if (!active.length && layerList.length) {
+      loadOverlay(layerList[0]).visible=true;
+      active.push(layerList[0]);
+    }
+    layerControls.replaceChildren();
+    for(let i=0;i<active.length && isCurrent() && !request;i+=4) {
+      const batch=active.slice(i,i+4).map(layer=>setOverlay(layer,true));
+      showSwitches();
+      await Promise.all(batch);
+      if(isCurrent()&&!request)focusSystem();
+    }
   } catch {
     if (!sdkReady) statusText.textContent = "โหลดชั้นข้อมูลไม่สำเร็จ";
   }
@@ -1098,7 +1179,9 @@ loadMapScript("https://js.arcgis.com/4.34/", () => {
     "esri/Basemap", "esri/layers/TileLayer"], initialize, showFallback);
 }, showFallback);
 
-async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {\n  document.querySelector("#map").classList.toggle("yellow-base", selectedBasemap === "light");\n  document.querySelector("#map-fallback")?.classList.toggle("yellow-base", selectedBasemap === "light");
+async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
+  document.querySelector("#map").classList.toggle("yellow-base", selectedBasemap === "light");
+  document.querySelector("#map-fallback")?.classList.toggle("yellow-base", selectedBasemap === "light");
   let view;
   let panelSize;
   try {
