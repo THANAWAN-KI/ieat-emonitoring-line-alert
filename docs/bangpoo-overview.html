@@ -536,19 +536,19 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
 #data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card) > span{margin-top:2px;font-weight:600}
 
 @media(min-width:851px){
-  .app:has(#groups:not([data-dedicated])){
+  .app{
     --gutter:16px;--rail-width:58px;--list-width:max(340px,calc((100vw - 96px)*.41));
   }
-  .app:has(#groups:not([data-dedicated])) .rail{
+  .app .rail{
     left:16px;top:16px;bottom:16px;padding:6px;border-radius:24px;
     border:1px solid #edf0f3;box-shadow:0 3px 12px #253d5017;
   }
-  .app:has(#groups:not([data-dedicated])) #data-sidebar{
+  .app #data-sidebar{
     left:80px;top:16px;bottom:16px;width:var(--list-width);
     padding:22px clamp(14px,2.5vw,34px);border:1px solid #edf0f3;
     border-radius:24px 0 0 24px;box-shadow:none;
   }
-  .app:has(#groups:not([data-dedicated]))::after{
+  .app::after{
     content:"";position:absolute;z-index:3;inset:0 auto 0 0;width:80px;
     background:#fff;pointer-events:none;
   }
@@ -574,29 +574,29 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
   }
 }
 
-/* One outer frame for the overview information panel and map. */
+/* One outer frame for the information panel and map. */
 @media(min-width:851px){
-  .app:has(#groups:not([data-dedicated])){background:#fff}
-  .app:has(#groups:not([data-dedicated])) .stage:not(:fullscreen){
+  .app{background:#fff}
+  .app .stage:not(:fullscreen){
     clip-path:inset(16px 16px 16px 80px round 24px);
   }
-  .app:has(#groups:not([data-dedicated])) .stage:not(:fullscreen) .toolbar{right:24px}
-  .app:has(#groups:not([data-dedicated])) .stage:not(:fullscreen) .esri-view .esri-ui-bottom-right,
-  .app:has(#groups:not([data-dedicated])) .stage:not(:fullscreen) .leaflet-bottom.leaflet-right{
+  .app .stage:not(:fullscreen) .toolbar{right:24px}
+  .app .stage:not(:fullscreen) .esri-view .esri-ui-bottom-right,
+  .app .stage:not(:fullscreen) .leaflet-bottom.leaflet-right{
     right:17px;bottom:17px;
   }
-  .app:has(#groups:not([data-dedicated])) .stage:not(:fullscreen) .esri-attribution{
+  .app .stage:not(:fullscreen) .esri-attribution{
     margin:0 17px 17px 0;
   }
-  .app:has(#groups:not([data-dedicated]))::before{
+  .app::before{
     content:"";position:absolute;z-index:6;inset:16px 16px 16px 80px;
     border:1px solid #b2b3aa;border-radius:24px;box-shadow:0 3px 12px #253d5017;
     pointer-events:none;
   }
-  .app:has(#groups:not([data-dedicated])) #data-sidebar{border:0;border-right:1px solid #edf0f3}
+  .app #data-sidebar{border:0;border-right:1px solid #edf0f3}
 }
 @media(max-width:850px){
-  .app:has(#groups:not([data-dedicated]))::before{
+  .app::before{
     content:"";position:absolute;z-index:6;inset:0;border:1px solid #b2b3aa;
     pointer-events:none;
   }
