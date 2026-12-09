@@ -453,6 +453,20 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 #nearbyList .nearby-result small{font-weight:400;color:#515452}
 #nearbyList .nearby-result>span:last-child{white-space:nowrap;font-size:.82rem;font-weight:400}
 </style>
+<style>
+
+/* Resizable emergency information panel (desktop) */
+@media(min-width:851px){
+  main#riskCoverage{--emergency-side-width:41%;grid-template-columns:minmax(280px,var(--emergency-side-width)) minmax(0,1fr)}
+  main#riskCoverage > aside#emergency-sidebar{position:relative;align-self:start;width:100%;height:var(--emergency-side-height,100%);max-height:100%;min-height:180px;overflow:auto;resize:none}
+  #emergency-resize-x,#emergency-resize-y{position:absolute;z-index:50;touch-action:none;display:block}
+  #emergency-resize-x{top:0;right:0;bottom:0;width:18px;cursor:ew-resize;background:linear-gradient(90deg,transparent 0 35%,#8b9bad 35% 48%,transparent 48%)}
+  #emergency-resize-y{left:0;right:0;bottom:0;height:18px;cursor:ns-resize;background:linear-gradient(180deg,transparent 0 35%,#8b9bad 35% 48%,transparent 48%)}
+  #emergency-resize-x::after{content:"↔";position:absolute;top:50%;left:0;transform:translateY(-50%);width:18px;height:38px;display:grid;place-items:center;border-radius:8px 0 0 8px;background:#e8f1ff;color:#244e7b;font:700 12px/1 Arial,sans-serif;box-shadow:0 1px 5px #152d4b30}
+  #emergency-resize-y::after{content:"↕";position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:18px;display:grid;place-items:center;border-radius:8px 8px 0 0;background:#e8f1ff;color:#244e7b;font:700 12px/1 Arial,sans-serif;box-shadow:0 1px 5px #152d4b30}
+}
+
+</style>
 </head>
 <body>
 <header class="mobile-emcc-bar" aria-label="แถบสลับมุมมอง Emergency มือถือ">
@@ -2326,5 +2340,24 @@ void webMapLayersReady.catch(()=>{
   }
 })();
 </script>
+
+<script>
+(function emergencyPanelResize(){
+ const main=document.getElementById('riskCoverage'),panel=document.getElementById('emergency-sidebar');
+ if(!main||!panel)return;
+ const x=document.createElement('div'),y=document.createElement('div');
+ x.id='emergency-resize-x';x.setAttribute('role','separator');x.setAttribute('aria-label','ลากเพื่อปรับความกว้างแถบข้อมูล');x.setAttribute('aria-orientation','vertical');x.tabIndex=0;
+ y.id='emergency-resize-y';y.setAttribute('role','separator');y.setAttribute('aria-label','ลากเพื่อปรับความสูงแถบข้อมูล');y.setAttribute('aria-orientation','horizontal');y.tabIndex=0;
+ panel.append(x,y);
+ let drag=null;
+ function start(e,axis){if(innerWidth<=850||e.button!==0)return;e.preventDefault();const r=panel.getBoundingClientRect();drag={axis,x:e.clientX,y:e.clientY,w:r.width,h:r.height};panel.setPointerCapture?.(e.pointerId)}
+ function move(e){if(!drag)return;if(drag.axis==='x'){const width=Math.max(280,Math.min(innerWidth-400,drag.w+e.clientX-drag.x));main.style.setProperty('--emergency-side-width',width+'px')}else{const height=Math.max(180,Math.min(main.clientHeight,drag.h+e.clientY-drag.y));panel.style.setProperty('--emergency-side-height',height+'px')}}
+ function end(){drag=null}
+ x.addEventListener('pointerdown',e=>start(e,'x'));y.addEventListener('pointerdown',e=>start(e,'y'));
+ addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ [x,y].forEach((el,i)=>el.addEventListener('keydown',e=>{const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];if(!keys.includes(e.key))return;e.preventDefault();if(i===0){const d=e.key==='ArrowLeft'?-20:e.key==='ArrowRight'?20:0;main.style.setProperty('--emergency-side-width',Math.max(280,Math.min(innerWidth-400,panel.getBoundingClientRect().width+d))+'px')}else{const d=e.key==='ArrowUp'?-20:e.key==='ArrowDown'?20:0;panel.style.setProperty('--emergency-side-height',Math.max(180,Math.min(main.clientHeight,panel.getBoundingClientRect().height+d))+'px')}}));
+})();
+</script>
+
 </body>
 </html>
