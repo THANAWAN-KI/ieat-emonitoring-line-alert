@@ -156,6 +156,7 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 .support-metric .support-title{display:block;font-size:.82rem;overflow-wrap:anywhere}
 .support-metric strong{display:block;color:#215465;font-size:1.16rem}
 .support-metric small{color:#505d61;font-size:.74rem}
+.support-description{display:block;margin-top:4px;font-weight:400;line-height:1.35;overflow-wrap:anywhere}
 @media(max-width:365px){#dashboardSupportCards{grid-template-columns:1fr}}
 /* Mobile App Upgrade */
 .mobile-bottom-nav,.mobile-emcc-bar,.mobile-home-link{display:none}
@@ -1167,11 +1168,36 @@ async function zoomToSupportLayer(source) {
   }
 }
 
+function describeSupportCard(layer) {
+  const title=layer.title || "ชั้นข้อมูลแผนที่";
+  if (/^Buoys$/i.test(title)) return ["ทุ่นตรวจวัด (Buoys)","ตำแหน่งทุ่นตรวจวัดที่มีข้อมูลในแผนที่"];
+  if (/^Stations$/i.test(title)) return ["สถานีตรวจวัด (Stations)","ตำแหน่งสถานีตามชุดข้อมูล Stations ซึ่งไม่ได้ระบุประเภทการตรวจวัดไว้ในชื่อชั้นข้อมูล"];
+  if (/OpenAQ/i.test(title)) {
+    const pollutant=title.match(/\b(?:PM\s*2\.5|PM\s*10|PM\s*1|O3|NO2|SO2|CO)\b/i)?.[0].toUpperCase().replaceAll(" ","");
+    return [pollutant ? pollutant+" จาก OpenAQ" : "คุณภาพอากาศจาก OpenAQ","จำนวนระเบียนข้อมูลคุณภาพอากาศในชั้นนี้"];
+  }
+  if (/ทิศทางลม|ความเร็วลม|wind/i.test(title)) return ["ทิศทางและความเร็วลม","จุดที่มีข้อมูลลมบนแผนที่"];
+  if (/ปล่อง|CEMs/i.test(title)) return ["ตรวจวัดมลพิษจากปล่อง (CEMs)","ระเบียนจากระบบตรวจวัดการระบายมลพิษทางอากาศจากปล่อง"];
+  if (/WQMs/i.test(title)) return ["ตรวจวัดคุณภาพน้ำ (WQMs)","ระเบียนข้อมูลจากระบบตรวจวัดคุณภาพน้ำ"];
+  if (/AQMs/i.test(title)) return ["ตรวจวัดคุณภาพอากาศ (AQMs)","ระเบียนข้อมูลจากระบบตรวจวัดคุณภาพอากาศโดยรอบ"];
+  if (/เขตประกอบการ|แปลงโรงงาน/.test(title)) return ["แปลงพื้นที่ประกอบการ","จำนวนแปลงตามขอบเขตที่บันทึกในชั้นข้อมูล"];
+  if (/สำนักงานนิคม/.test(title)) return ["สำนักงานนิคมฯ","ตำแหน่งสำนักงานนิคมอุตสาหกรรม"];
+  const descriptions={
+    hydrant:["หัวจ่ายน้ำดับเพลิง","ตำแหน่งหัวจ่ายน้ำสำหรับรถดับเพลิง"],
+    cctv:["กล้อง CCTV","ตำแหน่งกล้องเฝ้าระวังบนแผนที่"],
+    fire:["สถานีดับเพลิง","ตำแหน่งหน่วยดับเพลิงและกู้ภัย"],
+    hospital:["โรงพยาบาล","ตำแหน่งสถานพยาบาลสำหรับประสานส่งผู้บาดเจ็บ"],
+    police:["สถานีตำรวจ","ตำแหน่งสถานีตำรวจสำหรับประสานงาน"],
+    community:["ชุมชน","ตำแหน่งหรือขอบเขตชุมชนที่บันทึกในแผนที่"]
+  };
+  return descriptions[overviewSupportIcon(title)] || [title,"จำนวนรายการในชั้นข้อมูลนี้ · กดเพื่อดูตำแหน่งบนแผนที่"];
+}
+
 function renderDashboardSupport() {
   const host=get("dashboardSupportCards");
   const status=get("supportStatus");
   status.textContent=layers.length ?
-    "จำนวนรายการทั้งหมดในแต่ละชั้นข้อมูลของแผนที่ Emergency" : "ไม่พบชั้นข้อมูลที่นับรายการได้ในแผนที่ Emergency";
+    "ตัวเลขคือจำนวนรายการในแต่ละชั้นข้อมูลตามขอบเขตของแผนที่ Emergency · กดการ์ดเพื่อดูตำแหน่ง" : "ไม่พบชั้นข้อมูลที่นับรายการได้ในแผนที่ Emergency";
   for (const layer of layers) {
     const title=layer.title || "ชั้นข้อมูลแผนที่";
     const card=document.createElement("button");
@@ -1194,19 +1220,23 @@ function renderDashboardSupport() {
     const detail=document.createElement("span");
     const heading=document.createElement("span");
     heading.className="support-title";
-    heading.textContent=title;
+    const [label, explanation]=describeSupportCard(layer);
+    heading.textContent=label;
+    const description=document.createElement("small");
+    description.className="support-description";
+    description.textContent=explanation;
     const count=document.createElement("strong");
     count.textContent="—";
     const state=document.createElement("small");
     state.textContent="กำลังนับ";
-    detail.append(heading,count,state);
+    detail.append(heading,count,state,description);
     card.append(icon,detail);
     host.append(card);
     void countSupportLayer(layer).then(value=>{
       count.textContent=value.toLocaleString("th-TH");
       state.textContent="รายการ";
     }).catch(()=>{
-      state.textContent="โหลดจำนวนไม่ได้";
+      state.textContent="ยังอ่านจำนวนจากแหล่งข้อมูลไม่ได้";
     });
   }
 }
