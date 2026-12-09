@@ -470,8 +470,6 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
   <div>
     <span>ลมที่จุดเกิดเหตุ · ลูกศรชี้ทิศที่ลมพัดไป</span>
     <strong id="windDirection"></strong><small id="windSpeed"></small>
-    <small>ค่าประมาณจากแบบจำลอง Open-Meteo ที่ระดับ 10 ม.</small>
-    <small>แถบสีน้ำเงินแสดงแนวทิศลม</small>
   </div>
 </div>
 <p id="mapStatus" role="status">กำลังโหลดแผนที่…</p>
@@ -1263,7 +1261,7 @@ async function reportSupport(point, km) {
 
 async function reportWindow() {
   if (!reportFrame.getAttribute("src")) {
-    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&reportMapFit=cover&windOverlay=emergency&v=55bcdb21b8";
+    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&reportMapFit=cover&windOverlay=emergency&v=2973bf3699";
   }
   const until = Date.now()+16000;
   while (Date.now()<until) {
