@@ -2268,40 +2268,42 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
 })();
 </script>
 
-<script>
-(function enableSidebarResize(){
- const panel=document.getElementById('data-sidebar');
- const app=document.querySelector('.app');
- if(!panel||!app)return;
- const x=document.createElement('div'),y=document.createElement('div');
- x.id='sidebar-resize-x';x.setAttribute('role','separator');x.setAttribute('aria-label','ปรับความกว้างแถบข้อมูล');x.setAttribute('aria-orientation','vertical');x.tabIndex=0;
- y.id='sidebar-resize-y';y.setAttribute('role','separator');y.setAttribute('aria-label','ปรับความสูงแถบข้อมูล');y.setAttribute('aria-orientation','horizontal');y.tabIndex=0;
- panel.append(x,y);
- let drag=null;
- function begin(e,axis){if(innerWidth<=760||e.button!==0)return;e.preventDefault();const r=panel.getBoundingClientRect();drag={axis,startX:e.clientX,startY:e.clientY,width:r.width,height:r.height};panel.classList.add('is-resizing');(e.currentTarget).setPointerCapture?.(e.pointerId);}
- function move(e){if(!drag)return;const g=parseFloat(getComputedStyle(app).getPropertyValue('--gutter'))||14;const rail=parseFloat(getComputedStyle(app).getPropertyValue('--rail-width'))||74;
- if(drag.axis==='x'){const w=Math.max(260,Math.min(innerWidth-rail-2*g-240,drag.width+e.clientX-drag.startX));app.style.setProperty('--list-width',w+'px');}
- else {const h=Math.max(180,Math.min(innerHeight-2*g,drag.height+e.clientY-drag.startY));panel.style.height=h+'px';panel.style.bottom='auto';}
- }
- function end(){drag=null;panel.classList.remove('is-resizing');}
- x.addEventListener('pointerdown',e=>begin(e,'x'));y.addEventListener('pointerdown',e=>begin(e,'y'));
- addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end);
- [x,y].forEach((el,i)=>el.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const r=panel.getBoundingClientRect();if(i===0){const d=e.key==='ArrowLeft'?-20:e.key==='ArrowRight'?20:0;app.style.setProperty('--list-width',Math.max(260,Math.min(innerWidth-320,r.width+d))+'px');}else{const d=e.key==='ArrowUp'?-20:e.key==='ArrowDown'?20:0;panel.style.height=Math.max(180,Math.min(innerHeight-28,r.height+d))+'px';panel.style.bottom='auto';}}));
-})();
-</script>
+
+
+
 
 
 <style>
-
-/* Make resize grips visibly discoverable and keep them inside the sidebar edge. */
+/* Desktop sidebar: one vertical scroll area, no bottom scrollbar or resize frame. */
 @media (min-width:761px){
-  #data-sidebar{position:absolute!important;overflow:visible!important}
-  #sidebar-resize-x{display:block!important;position:absolute!important;top:0!important;right:0!important;bottom:0!important;width:18px!important;height:100%!important;z-index:9999!important;cursor:ew-resize!important;background:linear-gradient(90deg,transparent 0 35%,#8b9bad 35% 48%,transparent 48%)!important;touch-action:none!important}
-  #sidebar-resize-y{display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:18px!important;z-index:9998!important;cursor:ns-resize!important;background:linear-gradient(180deg,transparent 0 35%,#8b9bad 35% 48%,transparent 48%)!important;touch-action:none!important}
-  #sidebar-resize-x::after{content:"↔"!important;position:absolute!important;top:50%!important;left:0!important;transform:translateY(-50%)!important;width:18px!important;height:38px!important;display:grid!important;place-items:center!important;border-radius:8px 0 0 8px!important;background:#e8f1ff!important;color:#244e7b!important;font:700 12px/1 Arial,sans-serif!important;box-shadow:0 1px 5px #152d4b30!important}
-  #sidebar-resize-y::after{content:"↕"!important;position:absolute!important;left:50%!important;top:0!important;transform:translateX(-50%)!important;width:38px!important;height:18px!important;display:grid!important;place-items:center!important;border-radius:8px 8px 0 0!important;background:#e8f1ff!important;color:#244e7b!important;font:700 12px/1 Arial,sans-serif!important;box-shadow:0 1px 5px #152d4b30!important}
+  #data-sidebar{
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    scrollbar-width:none;
+    overscroll-behavior-y:contain;
+  }
+  #data-sidebar:hover,
+  #data-sidebar:focus-within{scrollbar-width:thin}
+  #data-sidebar::-webkit-scrollbar{width:0;height:0}
+  #data-sidebar:hover::-webkit-scrollbar,
+  #data-sidebar:focus-within::-webkit-scrollbar{width:6px;height:0}
+  #data-sidebar::-webkit-scrollbar-track{background:transparent}
+  #data-sidebar::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
+  #data-sidebar:hover::-webkit-scrollbar-thumb,
+  #data-sidebar:focus-within::-webkit-scrollbar-thumb{background:#aebdc5}
+  #data-sidebar #results{
+    overflow:visible!important;
+    overflow-x:hidden!important;
+    min-height:0;
+    flex:0 0 auto;
+  }
+  #data-sidebar #sidebar-layers #layers{
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  #sidebar-resize-x,#sidebar-resize-y{display:none!important}
 }
-
 </style>
+
 </body>
 </html>
