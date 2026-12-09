@@ -2278,11 +2278,19 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
 @media (min-width:761px){
   #data-sidebar{overflow:visible!important}
   #data-sidebar .sidebar-width-grip{
-    position:absolute;z-index:30;top:0;right:-7px;width:14px;height:100%;
-    cursor:ew-resize;touch-action:none;background:transparent;border:0;
+    position:absolute;z-index:9999;top:0;right:-9px;width:18px;height:100%;
+    cursor:col-resize;touch-action:none;background:transparent;border:0;
+    display:flex;align-items:center;justify-content:center;
   }
-  #data-sidebar .sidebar-width-grip:hover,
-  #data-sidebar .sidebar-width-grip:active{background:transparent}
+  #data-sidebar .sidebar-width-grip::after{
+    content:"";display:block;width:4px;height:54px;border-radius:8px;
+    background:#9aa8b8;opacity:.35;transition:opacity .15s,background .15s,width .15s;
+    box-shadow:0 0 0 1px #fff;
+  }
+  #data-sidebar .sidebar-width-grip:hover::after,
+  #data-sidebar .sidebar-width-grip:active::after{
+    width:6px;background:#2d66de;opacity:1;
+  }
   #data-sidebar.is-resizing{user-select:none!important}
   #sidebar-resize-x,#sidebar-resize-y{display:none!important}
 }
@@ -2298,27 +2306,33 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   grip.setAttribute('role','separator');
   grip.setAttribute('aria-orientation','vertical');
   grip.setAttribute('aria-label','ลากเพื่อปรับความกว้างแถบข้อมูล');
-  grip.title='ลากเพื่อปรับความกว้างแถบข้อมูล';
+  grip.title='วางเมาส์ที่ขอบขวาของแถบ แล้วลากซ้ายหรือขวาเพื่อปรับความกว้าง';
   panel.appendChild(grip);
   const clampWidth=n=>Math.max(260,Math.min(560,n));
   let active=false;
   grip.addEventListener('pointerdown',e=>{
     if(window.innerWidth<=760||e.button!==0)return;
-    active=true;grip.setPointerCapture(e.pointerId);
+    active=true;
+    try{grip.setPointerCapture(e.pointerId)}catch(_){}
     panel.classList.add('is-resizing');
+    document.body.style.cursor='col-resize';
     e.preventDefault();
   });
   grip.addEventListener('pointermove',e=>{
     if(!active)return;
     const left=panel.getBoundingClientRect().left;
-    const width=clampWidth(e.clientX-left);
+    const gutter=parseFloat(getComputedStyle(app).getPropertyValue('--gutter'))||14;
+    const width=clampWidth(e.clientX-left-gutter);
     app.style.setProperty('--list-width',width+'px');
-    if(window.map && typeof window.map.invalidateSize==='function')window.map.invalidateSize({pan:false});
+    window.dispatchEvent(new Event('resize'));
+    if(window.map&&typeof window.map.invalidateSize==='function')window.map.invalidateSize({pan:false});
   });
   function stop(){
     if(!active)return;
-    active=false;panel.classList.remove('is-resizing');
-    if(window.map && typeof window.map.invalidateSize==='function')window.map.invalidateSize({pan:false});
+    active=false;
+    panel.classList.remove('is-resizing');
+    document.body.style.cursor='';
+    if(window.map&&typeof window.map.invalidateSize==='function')window.map.invalidateSize({pan:false});
   }
   grip.addEventListener('pointerup',stop);
   grip.addEventListener('pointercancel',stop);
