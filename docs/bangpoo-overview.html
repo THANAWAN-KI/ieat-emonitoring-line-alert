@@ -2,7 +2,10 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e40af">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>ภาพรวม GIS นิคมอุตสาหกรรมบางปู</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2280%22%20viewBox%3D%220%200%2080%2080%22%3E%3Ctitle%3Eglobe-earth%3C%2Ftitle%3E%3Cg%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%232f80ed%22%20d%3D%22M29.393%2014.393a27.717%2027.717%200%201%201%2021.214%2051.214a27.717%2027.717%200%200%201-21.214-51.214%22%2F%3E%3Cpath%20fill%3D%22%236fcf97%22%20fill-rule%3D%22evenodd%22%20d%3D%22M23.687%2017.587q.908-.66%201.87-1.248l2.066%202.834l-1.917.052zm-10.64%2015.966A27.7%2027.7%200%200%201%2019.07%2021.83l1.688%201.797l2.675-.28l.483-3.394l1.511%201.534l2.297.277l.574%201.863l-6.66%206.977l.23%202.998l-1.876-2.284h-3.215v2.655l2.832.833l2.258%202.577l4.476.198l2.223%202.497l2.45.766v3.476l-7.885%208.245v5.708l-1.79-1.302l-1.004-2.701v-6.7l-2.526-3.25l-.154-4.757l1.761-1.982l-1.531-1.903l-3.448-.566zm17.29-19.538q1.088-.405%202.198-.715l7.137-.418l.316%205.625l-5.41%205.385l-2.474-2.991l.075-2.063l-2.24-2.424zm26.276%203.786q.81.608%201.575%201.271l-2.732%202.422l-.589-1.961zm1.757%201.43l.596.742l-1.668%201.805l-.124%201.392l-3.535.077l-2.474%202.266l-1.569-5.98l-3.725%202.934l-.197%202.877l5.49.17l-1.273%202.749l-2.195.712l.229%201.482l2.278.242l2.166-2.114l1.444.025l1.69%201.966l1.296-.12l1.296-.118l.896-.902l1.718-.104l2.315%202.63l-1.842%201.831l-2.76-.094l-.4.732l-3.493-1.246l-.134-1.107l-3.42.116l-.546-.684l-2.215%202.848l-.575%205.417l3.585%203.61l4.182.052l.096%205.378l1.771%201.403l.15%204.744l1.195%201.65l2.365.052l3.186-3.352l.025-7.761l2.913-2.991l-.498-1.908l-4.481-4.641l.996-.67l3.012%203.17l1.55.065a27.7%2027.7%200%200%200-2.049-9.13l-.59.55l-1.655-.942l-2.683.278l1.092-2.364l2.567-.193a27.7%2027.7%200%200%200-5.998-7.543%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css" media="print" onload="this.media='all'">
@@ -603,17 +606,381 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
+<style id="mobile-app-upgrade">
+/* Desktop: hide mobile-only chrome */
+.mobile-bottom-nav,.mobile-sheet-handle,.mobile-home-link{display:none}
+
+@media (max-width:760px){
+  :root{
+    --mob-nav-h:66px;
+    --mob-safe-b:env(safe-area-inset-bottom,0px);
+    --mob-safe-t:env(safe-area-inset-top,0px);
+    --mob-sheet-bottom:calc(var(--mob-nav-h) + var(--mob-safe-b) + 8px);
+  }
+  html,body{
+    height:100dvh;
+    overflow:hidden;
+    overscroll-behavior:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body.mob-leaving .app{
+    opacity:.86;
+    transform:scale(.992);
+    transition:opacity .18s ease,transform .18s ease;
+  }
+  .app{
+    height:100dvh;
+    padding-bottom:calc(var(--mob-nav-h) + var(--mob-safe-b));
+    transition:opacity .22s ease,transform .22s ease;
+  }
+  .stage{
+    bottom:calc(var(--mob-nav-h) + var(--mob-safe-b));
+  }
+
+  /* Neat, organized top-left horizontal floating pill rail */
+  .rail{
+    position:fixed!important;
+    z-index:20!important;
+    top:calc(10px + var(--mob-safe-t))!important;
+    left:10px!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    padding:5px!important;
+    gap:4px!important;
+    border-radius:16px!important;
+    background:rgba(255,255,255,.94)!important;
+    border:1px solid rgba(226,232,240,.95)!important;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 6px 20px rgba(15,23,42,.13)!important;
+    overflow:visible!important;
+  }
+  .rail-tools{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    gap:4px!important;
+    margin:0!important;
+    min-height:0!important;
+  }
+  .rail button,.mobile-home-link{
+    width:38px!important;
+    height:38px!important;
+    border-radius:11px!important;
+    display:grid!important;
+    place-items:center!important;
+    padding:0!important;
+    margin:0!important;
+    border:0!important;
+    text-decoration:none!important;
+    color:#334155!important;
+    background:#f1f5f9!important;
+    box-shadow:none!important;
+    flex:none!important;
+    transition:transform .22s cubic-bezier(.34,1.56,.64,1),background-color .18s ease,color .18s ease,box-shadow .18s ease!important;
+  }
+  .rail button:active,.mobile-home-link:active{
+    transform:scale(.88)!important;
+  }
+  .rail .tool-icon,.mobile-home-link svg{
+    width:19px!important;
+    height:19px!important;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.85;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    color:inherit!important;
+  }
+  /* Only highlight sidebar toggle when sheet is expanded (half/full) */
+  .rail #sidebar-toggle{
+    background:#f1f5f9!important;
+    color:#334155!important;
+  }
+  .app:has(#data-sidebar[data-sheet="half"]) .rail #sidebar-toggle,
+  .app:has(#data-sidebar[data-sheet="full"]) .rail #sidebar-toggle{
+    background:#2563eb!important;
+    color:#ffffff!important;
+    box-shadow:0 4px 10px rgba(37,99,235,.28)!important;
+  }
+  .rail .rail-tools button[aria-pressed="true"]{
+    background:#eff6ff!important;
+    color:#1d4ed8!important;
+    box-shadow:inset 0 0 0 1px #bfdbfe!important;
+  }
+  .mobile-home-link:hover{
+    background:#e2e8f0!important;
+    color:#0f172a!important;
+  }
+
+  /* Top-right map toolbar */
+  .toolbar{
+    top:calc(10px + var(--mob-safe-t))!important;
+    right:10px!important;
+    max-height:calc(100dvh - var(--mob-nav-h) - var(--mob-safe-b) - 145px)!important;
+    gap:5px!important;
+  }
+  .app:has(#data-sidebar[data-sheet="half"]) .toolbar{
+    max-height:calc(50dvh - 54px)!important;
+  }
+  .toolbar button{
+    width:38px!important;
+    height:38px!important;
+    box-shadow:0 3px 12px rgba(15,23,42,.14)!important;
+    transition:transform .2s cubic-bezier(.34,1.56,.64,1),background-color .18s ease!important;
+  }
+  .toolbar button:active{transform:scale(.9)!important}
+
+  /* 3-State Draggable / Tappable Bottom Sheet */
+  aside,#data-sidebar{
+    position:fixed!important;
+    z-index:15!important;
+    left:8px!important;
+    right:8px!important;
+    top:auto!important;
+    bottom:var(--mob-sheet-bottom)!important;
+    width:auto!important;
+    height:42dvh;
+    max-height:78dvh!important;
+    min-height:54px!important;
+    padding:0 12px 12px!important;
+    border-radius:20px!important;
+    background:#fffffff8!important;
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    box-shadow:0 -4px 24px rgba(15,23,42,.18)!important;
+    transition:height .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1);
+    display:flex!important;
+    flex-direction:column;
+    overflow:hidden!important;
+  }
+  aside[data-sheet="peek"],#data-sidebar[data-sheet="peek"]{
+    height:56px!important;
+  }
+  aside[data-sheet="peek"] > :not(.mobile-sheet-handle),
+  #data-sidebar[data-sheet="peek"] > :not(.mobile-sheet-handle){
+    opacity:0;
+    pointer-events:none;
+  }
+  aside[data-sheet="half"],#data-sidebar[data-sheet="half"]{
+    height:44dvh!important;
+  }
+  aside[data-sheet="full"],#data-sidebar[data-sheet="full"]{
+    height:74dvh!important;
+  }
+  aside[hidden],#data-sidebar[hidden]{
+    display:none!important;
+  }
+  .mobile-sheet-handle{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding:10px 4px 10px;
+    min-height:52px;
+    cursor:pointer;
+    user-select:none;
+    touch-action:none;
+    flex:none;
+    position:relative;
+  }
+  .mobile-sheet-handle::before{
+    content:"";
+    position:absolute;
+    top:6px;
+    left:50%;
+    transform:translateX(-50%);
+    width:38px;
+    height:4px;
+    border-radius:999px;
+    background:#cbd5e1;
+  }
+  .mobile-sheet-title{
+    font-size:.9rem;
+    font-weight:700;
+    color:#0f172a;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    padding-top:4px;
+  }
+  .mobile-sheet-pill{
+    flex:none;
+    font-size:.74rem;
+    font-weight:600;
+    color:#1d4ed8;
+    background:#eff6ff;
+    border:1px solid #bfdbfe;
+    border-radius:999px;
+    padding:4px 10px;
+    margin-top:4px;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1);
+  }
+  .mobile-sheet-handle:active .mobile-sheet-pill{transform:scale(.94)}
+  aside #results{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+    padding-bottom:8px;
+  }
+  aside #filter{
+    min-height:42px;
+    font-size:16px!important;
+  }
+  aside .tabs button{
+    min-height:42px!important;
+    font-size:.76rem!important;
+  }
+  aside .card{
+    min-height:58px!important;
+    padding:10px 12px!important;
+  }
+
+  .selection{
+    bottom:calc(var(--mob-sheet-bottom) + 64px)!important;
+    left:10px!important;
+    right:10px!important;
+    z-index:12!important;
+  }
+  #legend-panel{
+    bottom:calc(var(--mob-sheet-bottom) + 64px)!important;
+    right:10px!important;
+    z-index:13!important;
+  }
+  .stage .panel:not(#legend-panel){
+    top:calc(58px + var(--mob-safe-t))!important;
+    right:10px!important;
+    left:10px!important;
+    width:auto!important;
+    max-height:42dvh!important;
+    z-index:14!important;
+  }
+  #map-tool-status{
+    top:calc(58px + var(--mob-safe-t))!important;
+    right:10px!important;
+    left:10px!important;
+    max-width:none!important;
+  }
+
+  /* Animated Sliding Mobile Bottom Navigation Bar */
+  .mobile-bottom-nav{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:30;
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    align-items:center;
+    height:calc(var(--mob-nav-h) + var(--mob-safe-b));
+    padding:5px 6px calc(5px + var(--mob-safe-b));
+    background:rgba(255,255,255,.96);
+    border-top:1px solid #e2e8f0;
+    box-shadow:0 -6px 22px rgba(15,23,42,.09);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    touch-action:pan-y;
+  }
+  .mobile-bottom-nav .mob-nav-pill{
+    position:absolute;
+    top:6px;
+    left:6px;
+    width:calc((100% - 12px) / 5);
+    height:calc(var(--mob-nav-h) - 12px);
+    border-radius:14px;
+    background:#dbeafe;
+    pointer-events:none;
+    z-index:0;
+    transform:translateX(calc(var(--active-idx,0) * 100%));
+    transition:transform .36s cubic-bezier(.34,1.56,.64,1),background-color .24s ease;
+    will-change:transform;
+  }
+  .mobile-bottom-nav.no-anim .mob-nav-pill{
+    transition:none!important;
+  }
+  .mobile-bottom-nav[data-active-color="overview"] .mob-nav-pill{background:#dbeafe}
+  .mobile-bottom-nav[data-active-color="wastewater"] .mob-nav-pill{background:#ccfbf1}
+  .mobile-bottom-nav[data-active-color="water"] .mob-nav-pill{background:#e0f2fe}
+  .mobile-bottom-nav[data-active-color="gas"] .mob-nav-pill{background:#fef3c7}
+  .mobile-bottom-nav[data-active-color="emergency"] .mob-nav-pill{background:#fee2e2}
+
+  .mobile-bottom-nav a{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    text-decoration:none;
+    color:#64748b;
+    font-size:.7rem;
+    font-weight:600;
+    border-radius:14px;
+    padding:4px 2px;
+    line-height:1.15;
+    min-height:52px;
+    background:transparent!important;
+    transition:color .22s ease,transform .22s cubic-bezier(.34,1.56,.64,1);
+  }
+  .mobile-bottom-nav a .mob-nav-ico{
+    display:grid;
+    place-items:center;
+    width:26px;
+    height:24px;
+    transition:transform .32s cubic-bezier(.34,1.56,.64,1);
+  }
+  .mobile-bottom-nav a svg{
+    width:21px;
+    height:21px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.9;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    flex:none;
+  }
+  .mobile-bottom-nav a:active{
+    transform:scale(.9);
+  }
+  .mobile-bottom-nav a[aria-current="page"] .mob-nav-ico{
+    transform:translateY(-2px) scale(1.12);
+  }
+  .mobile-bottom-nav a[aria-current="page"] span{
+    font-weight:700;
+  }
+  .mobile-bottom-nav a[data-mob-map=""][aria-current="page"]{color:#1d4ed8}
+  .mobile-bottom-nav a[data-mob-map="wastewater"][aria-current="page"]{color:#0f766e}
+  .mobile-bottom-nav a[data-mob-map="water"][aria-current="page"]{color:#0284c7}
+  .mobile-bottom-nav a[data-mob-map="gas"][aria-current="page"]{color:#b45309}
+  .mobile-bottom-nav a[data-mob-map="emergency"][aria-current="page"]{color:#dc2626}
+}
+</style>
 </head>
 
 <body>
 <main class="app">
 <nav class="rail" aria-label="เครื่องมือ GIS">
-<button type="button" id="sidebar-toggle" aria-controls="data-sidebar" aria-expanded="true" aria-label="ปิดแถบข้อมูล" title="ปิดแถบข้อมูล"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<a href="./mobile.html" class="mobile-home-link" aria-label="หน้าหลัก Mobile" title="หน้าหลัก Mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h5v-6h4v6h5V9.5"/></svg></a>
+<button type="button" id="sidebar-toggle" aria-controls="data-sidebar" aria-expanded="true" aria-label="เปิดหรือปิดแถบข้อมูล" title="เปิดหรือปิดแถบข้อมูล"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="rail-tools">
-<button id="overview" type="button" title="ภาพรวม" aria-label="กลับมุมมองภาพรวม"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM6 13l4-4 3 2 4-5M12 17v3m-4 2 4-2 4 2"/></svg></button>
+<button id="overview" type="button" title="รีเซ็ตมุมมองภาพรวม" aria-label="กลับมุมมองภาพรวม"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg></button>
 </div>
 </nav>
-<aside id="data-sidebar">
+<aside id="data-sidebar" data-sheet="peek">
+<div class="mobile-sheet-handle" id="mobile-sheet-handle" role="button" tabindex="0" aria-label="ขยายหรือย่อแถบข้อมูลแผนที่">
+  <span class="mobile-sheet-title" id="mobile-sheet-title">รายการและชั้นข้อมูลแผนที่</span>
+  <span class="mobile-sheet-pill" id="mobile-sheet-pill">เปิดรายการ ▲</span>
+</div>
 <h1 class="sr-only">ภาพรวม GIS นิคมอุตสาหกรรมบางปู</h1>
 <h1 id="dedicated-heading" class="sr-only"></h1>
 <div id="groups" class="tabs" aria-label="เลือกประเภทข้อมูล"><button type="button" aria-pressed="true"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#b8df90" d="m2 7 7-3 7 3 6-3v15l-6 3-7-3-7 3z"/><path fill="#82b9ec" d="m9 4 7 3v15l-7-3z"/><path fill="#ffcd56" d="M6 13V9l3-2 3 2v4z"/></svg>ภาพรวม</button><button type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#64badb" d="M2 10h10V7h5v3h4v7h-5v-3H2z"/><path fill="#c3def1" d="M9 5h10v2H9zm4 2h2v3h-2z"/><path fill="#55c7ff" d="M19 17q-4 5 0 5t0-5z"/></svg><span>ผังท่อประปา</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9dc1aa" d="M2 3h6v7h7v5H6a4 4 0 0 1-4-4z"/><path fill="#72c2d0" d="M2 18q3-3 6 0t6 0 7 0v4H2z"/><path fill="#a8dce1" d="M13 9h4v7h-4z"/></svg><span>แนวเส้นท่อ<wbr>และบ่อพักน้ำเสีย</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5c54e" d="M3 5h5v5h12v5H8v6H3z"/><path fill="#b1cf48" d="M2 3h7v3H2zm0 17h7v2H2z"/><circle cx="17" cy="11" r="5" fill="#e3f195"/><circle cx="17" cy="11" r="3" fill="#fff"/><path d="m17 11 2-2"/></svg><span>แนวท่อ<wbr>ก๊าซธรรมชาติ</span></button></div>
@@ -1733,6 +2100,159 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
     showFallback();
   }
 }
+</script>
+<nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="เมนูหลักมือถือ" data-active-color="overview">
+  <span class="mob-nav-pill" aria-hidden="true"></span>
+  <a href="./bangpoo-overview.html" data-mob-map="" data-mob-idx="0" data-mob-color="overview">
+    <span class="mob-nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/></svg></span>
+    <span>ภาพรวม</span>
+  </a>
+  <a href="./bangpoo-overview.html?map=wastewater" data-mob-map="wastewater" data-mob-idx="1" data-mob-color="wastewater">
+    <span class="mob-nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5c1.6-1.5 3.4-1.5 5 0s3.4 1.5 5 0 3.4-1.5 5 0 2-.5 3 0M3 19.5c1.6-1.5 3.4-1.5 5 0s3.4 1.5 5 0 3.4-1.5 5 0 2-.5 3 0M12 4v7.5m-3-2.8 3 2.8 3-2.8"/></svg></span>
+    <span>น้ำเสีย</span>
+  </a>
+  <a href="./bangpoo-overview.html?map=water" data-mob-map="water" data-mob-idx="2" data-mob-color="water">
+    <span class="mob-nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2S6.5 9.6 6.5 14a5.5 5.5 0 0 0 11 0c0-4.4-5.5-10.8-5.5-10.8zM9.8 14.2a2.2 2.2 0 0 0 2.2 2.2"/></svg></span>
+    <span>ประปา</span>
+  </a>
+  <a href="./bangpoo-overview.html?map=gas" data-mob-map="gas" data-mob-idx="3" data-mob-color="gas">
+    <span class="mob-nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 3.2 4.5 5.2 4.5 9.5a4.5 4.5 0 1 1-9 0c0-2 .8-3.8 2-5.2.3 1.4 1.1 2.2 2 2.2-.2-2.2.3-4.6 1.5-6.5z"/></svg></span>
+    <span>ก๊าซ</span>
+  </a>
+  <a href="./emergency.html" class="nav-emcc" data-mob-map="emergency" data-mob-idx="4" data-mob-color="emergency">
+    <span class="mob-nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3 2.8 17.5A1.8 1.8 0 0 0 4.4 20h15.2a1.8 1.8 0 0 0 1.6-2.5L13.7 4.3a1.9 1.9 0 0 0-3.4 0zM12 9.5v4.2M12 16.8h.01"/></svg></span>
+    <span>ฉุกเฉิน</span>
+  </a>
+</nav>
+<script>
+(function initBangpooMobileUX(){
+  const params = new URLSearchParams(location.search);
+  const currentMap = (params.get("map") || "").toLowerCase();
+  const titleMap = {
+    "": "ภาพรวม GIS บางปู",
+    "wastewater": "แนวเส้นท่อและบ่อพักน้ำเสีย",
+    "water": "ผังท่อประปา นิคมฯ บางปู",
+    "gas": "แนวท่อก๊าซธรรมชาติ"
+  };
+
+  const nav = document.getElementById("mobile-bottom-nav");
+  const links = nav ? [...nav.querySelectorAll("a[data-mob-idx]")] : [];
+  let activeLink = links.find(l => l.dataset.mobMap === currentMap) || links[0];
+  let activeIdx = activeLink ? Number(activeLink.dataset.mobIdx) : 0;
+
+  function applyActive(link, animate) {
+    if (!nav || !link) return;
+    links.forEach(l => l.removeAttribute("aria-current"));
+    link.setAttribute("aria-current", "page");
+    nav.dataset.activeColor = link.dataset.mobColor || "overview";
+    if (!animate) nav.classList.add("no-anim");
+    nav.style.setProperty("--active-idx", link.dataset.mobIdx);
+    if (!animate) {
+      void nav.offsetWidth;
+      nav.classList.remove("no-anim");
+    }
+  }
+
+  // Smooth cross-page sliding indicator continuity
+  const prevIdxRaw = sessionStorage.getItem("mobNavPrevIdx");
+  sessionStorage.removeItem("mobNavPrevIdx");
+  if (nav && activeLink) {
+    if (prevIdxRaw !== null && Number(prevIdxRaw) !== activeIdx && links[Number(prevIdxRaw)]) {
+      applyActive(links[Number(prevIdxRaw)], false);
+      requestAnimationFrame(() => requestAnimationFrame(() => applyActive(activeLink, true)));
+    } else {
+      applyActive(activeLink, false);
+    }
+  }
+
+  function navigateWithAnim(targetLink) {
+    if (!targetLink || targetLink === activeLink) return;
+    const href = targetLink.getAttribute("href");
+    sessionStorage.setItem("mobNavPrevIdx", String(activeIdx));
+    applyActive(targetLink, true);
+    document.body.classList.add("mob-leaving");
+    setTimeout(() => { location.href = href; }, 220);
+  }
+
+  links.forEach(link => {
+    link.addEventListener("click", e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      navigateWithAnim(link);
+    });
+  });
+
+  // Swipe left/right on bottom nav to slide between tabs
+  if (nav) {
+    let navTouchX = null;
+    nav.addEventListener("touchstart", e => {
+      if (e.touches.length === 1) navTouchX = e.touches[0].clientX;
+    }, { passive: true });
+    nav.addEventListener("touchend", e => {
+      if (navTouchX === null || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - navTouchX;
+      navTouchX = null;
+      if (Math.abs(dx) < 42) return;
+      const nextIdx = dx < 0 ? Math.min(links.length - 1, activeIdx + 1) : Math.max(0, activeIdx - 1);
+      if (nextIdx !== activeIdx) navigateWithAnim(links[nextIdx]);
+    }, { passive: true });
+  }
+
+  const sidebar = document.getElementById("data-sidebar");
+  const handle = document.getElementById("mobile-sheet-handle");
+  const sheetTitle = document.getElementById("mobile-sheet-title");
+  const sheetPill = document.getElementById("mobile-sheet-pill");
+  if (!sidebar || !handle) return;
+
+  if (sheetTitle && titleMap[currentMap] !== undefined) {
+    sheetTitle.textContent = titleMap[currentMap];
+  }
+
+  const states = ["peek", "half", "full"];
+  function setSheetState(state) {
+    sidebar.dataset.sheet = state;
+    if (sheetPill) {
+      sheetPill.textContent = state === "peek" ? "เปิดรายการ ▲" : state === "half" ? "ขยายเต็ม ▲" : "ย่อลง ▼";
+    }
+  }
+  setSheetState("peek");
+
+  handle.addEventListener("click", () => {
+    const idx = states.indexOf(sidebar.dataset.sheet || "peek");
+    setSheetState(states[(idx + 1) % states.length]);
+  });
+  handle.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handle.click(); }
+  });
+
+  let startY = null;
+  handle.addEventListener("touchstart", e => {
+    if (e.touches.length === 1) startY = e.touches[0].clientY;
+  }, { passive: true });
+  handle.addEventListener("touchend", e => {
+    if (startY === null || !e.changedTouches.length) return;
+    const dy = e.changedTouches[0].clientY - startY;
+    startY = null;
+    if (Math.abs(dy) < 28) return;
+    const idx = states.indexOf(sidebar.dataset.sheet || "peek");
+    if (dy < 0) setSheetState(states[Math.min(states.length - 1, idx + 1)]);
+    else setSheetState(states[Math.max(0, idx - 1)]);
+  }, { passive: true });
+
+  const toggleBtn = document.getElementById("sidebar-toggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      if (window.innerWidth <= 760) {
+        if (sidebar.hidden) {
+          sidebar.hidden = false;
+          setSheetState("half");
+        } else {
+          setSheetState(sidebar.dataset.sheet === "peek" ? "half" : "peek");
+        }
+      }
+    });
+  }
+})();
 </script>
 </body>
 </html>
