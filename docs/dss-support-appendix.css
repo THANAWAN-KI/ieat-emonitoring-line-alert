@@ -18,12 +18,33 @@
 .dss-support-appendix .dss-page-footer{min-height:32px;margin-top:16px;padding-top:8px;border-top:1px solid #d6ddcf;text-align:right;color:#60675d}
 @media(max-width:650px){.support-dialog-scroll .support-complete-table{min-width:650px}}
 
-.dss-factory-table th:nth-child(1){width:6%}
-.dss-factory-table th:nth-child(2){width:34%}
-.dss-factory-table th:nth-child(3),.dss-factory-table th:nth-child(4){width:16%}
-.dss-factory-table th:nth-child(5){width:17%}
-.dss-factory-table th:nth-child(6){width:11%}
-#dssFactoryReportPreview{max-width:1050px;margin:16px auto;padding:16px;border:1px solid #363a3b;background:#fff;color:#222}
-#dssFactoryReportPreview h2{font-size:1.15rem;margin:0}
-.dss-factory-preview-scroll{overflow:auto;max-height:550px}
-.dss-factory-preview-scroll table{min-width:680px}
+.dss-factory-page{box-sizing:border-box;background:#fff;border:1px solid var(--fire-report-frame,#4d6055);padding:32px;color:var(--fire-report-ink,#262626);font:13px/1.6 Sarabun,sans-serif}
+.dss-factory-page.dss-support-appendix{display:flex;flex-direction:column}
+.dss-factory-page .support-appendix-header{border-bottom:1px solid var(--fire-report-accent,#5b8f32)}
+.dss-factory-page .support-appendix-header h1{color:var(--fire-report-ink,#262626)}
+.dss-factory-page .p2-meta{font-size:11px!important;color:#515760}
+.dss-factory-incident{font-size:17px!important;font-weight:700;overflow-wrap:anywhere}
+.dss-factory-facts,.dss-factory-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.dss-factory-facts{margin:8px 0 12px}
+.dss-factory-facts>div{padding:6px 8px;border:1px solid var(--fire-report-rule,#dfe3e9)}
+.dss-factory-page h2{background:var(--fire-report-tint,#f4f4f3);border-left:1px solid var(--fire-report-accent,#5b8f32);font-size:16px;margin:0;padding:6px 10px}
+.dss-factory-page p.dss-factory-note{font-size:11px!important;color:#515760;margin:5px 0 10px}
+.dss-factory-page .dss-factory-table th{background:var(--fire-report-tint,#f2f4f7)}
+.dss-factory-page .dss-factory-table :is(th,td){padding:4px 6px;border-color:var(--fire-report-rule,#dfe3e9)}
+.dss-factory-page .dss-factory-table th:nth-child(1){width:9%}
+.dss-factory-page .dss-factory-table th:nth-child(2){width:44%}
+.dss-factory-page .dss-factory-table th:nth-child(3){width:30%}
+.dss-factory-page .dss-factory-table th:nth-child(4){width:17%}
+.dss-factory-table tbody tr:nth-child(even){background:#fcfcfd}
+.dss-factory-table small{display:block;color:#515760;font-size:11px}
+.dss-factory-page :is(th,td):first-child{text-align:center}
+.dss-factory-page .dss-factory-empty{grid-template-columns:minmax(0,1fr)}
+.dss-factory-page .dss-factory-empty table[hidden]{display:none}
+.dss-factory-page.dss-support-appendix .dss-page-footer{margin-top:auto;padding-top:8px;margin-block-start:auto}
+.dss-factory-page.dss-support-appendix .dss-factory-columns{margin-bottom:16px}
+#dssFactoryReportPreview{width:100%;max-width:1050px;margin:16px auto}
+#dssFactoryReportPreview .dss-factory-columns{max-height:580px;overflow:auto}
+@media(max-width:650px){
+ #dssFactoryReportPreview{padding:14px}
+ #dssFactoryReportPreview .dss-factory-columns{grid-template-columns:minmax(0,1fr)}
+}
