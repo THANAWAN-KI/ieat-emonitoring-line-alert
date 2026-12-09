@@ -50,3 +50,8 @@
  #dssFactoryReportPreview .dss-factory-list{overflow-x:auto}
  #dssFactoryReportPreview .dss-factory-table{min-width:510px}
 }
+
+/* Match the body text in the e-Monitoring table on page 3. */
+.dss-factory-page{--factory-report-font-size:14px}
+html body .dss-factory-page.dss-factory-page,
+html body .dss-factory-page.dss-factory-page :where(h1,h2,h3,p,span,small,strong,a,div,table,th,td){font-size:var(--factory-report-font-size)!important}
