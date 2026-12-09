@@ -520,7 +520,7 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 <p id="nearbyFactoriesScope" role="status">เลือกจุดเกิดเหตุเพื่อค้นหาข้อมูลในรัศมี</p>
 <div id="nearbyTools" hidden>
   <div id="nearbyCategories" role="group" aria-label="หมวดข้อมูลรอบจุดเกิดเหตุ"></div>
-  <small>เลือกหมวดหรือค้นหาชื่อเพื่อแสดงหมุด · กดรายการเพื่อซูมไปยังจุดที่เลือก</small>
+  <small>แผนที่แสดงจุดสำคัญที่ใกล้ที่สุดของแต่ละหมวดในรัศมี · เลือกหมวดหรือค้นหาเพื่อดูเพิ่มเติม</small>
   <label>กรองผลในรัศมี<input id="nearbySearch" type="search" placeholder="ชื่อสถานที่ ประเภท หรือแหล่งข้อมูล"></label>
   <div id="nearbyList"></div>
 </div>
@@ -895,7 +895,7 @@ const nearbyIcons = new Map();
 let nearbyQuery, nearbyRows = [], nearbySelection, nearbyCategory = "all";
 const nearbyMapVisibility = new Map();
 let nearbyLayer, nearbyFocusLayer, nearbyMarkers, nearbyLeaflet, nearbySelectionMarker, nearbyConnector;
-let nearbyMapRows=[], nearbyMapGroups=[];
+let nearbyMapRows=[], nearbyMapGroups=[], nearbyPriorityView=false;
 const nearbyClusterIcons=new Map();
 
 function nearbyIcon(type) {
@@ -979,7 +979,9 @@ function renderNearbyMarkers() {
       point=>map.latLngToContainerPoint(point);
     const anchor=project(incident.point);
     const size=activeView?{x:view.width,y:view.height}:map.getSize();
-    if(anchor)groups=groupNearbyMarkers(nearbyMapRows,project,anchor,size.x,size.y);
+    if(nearbyPriorityView)groups=nearbyMapRows.filter(row=>row!==nearbySelection)
+      .map(({point,type})=>({point,type,count:1}));
+    else if(anchor)groups=groupNearbyMarkers(nearbyMapRows,project,anchor,size.x,size.y);
   }
   nearbyMapGroups=groups;
   const markerUrl=group=>group.count>1?nearbyClusterIcon(group.count,group.type):nearbyIcon(group.type);
@@ -1008,7 +1010,8 @@ function renderNearbyMarkers() {
   }
 }
 
-function applyNearbyMapFilter(rows) {
+function applyNearbyMapFilter(rows, priorityView) {
+  nearbyPriorityView=priorityView;
   nearbyMapRows=rows;
   if (view && nearbyLayer) {
     if (incident) {
@@ -1125,7 +1128,10 @@ function renderNearbyRows() {
   }
   list.replaceChildren(fragment);
   clearNearbyFocus();
-  applyNearbyMapFilter(nearbyCategory==="all" && !search ? [] : rows);
+  const priorityView=nearbyCategory==="all" && !search;
+  const priorityTypes=["fire","hydrant","hospital","police","community","cctv","business"];
+  const mapRows=priorityView ? priorityTypes.map(type=>rows.find(row=>row.type===type)).filter(Boolean) : rows;
+  applyNearbyMapFilter(mapRows,priorityView);
   if(nearbySelection) focusNearby(nearbySelection,false);
 }
 
