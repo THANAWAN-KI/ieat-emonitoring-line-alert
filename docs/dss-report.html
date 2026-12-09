@@ -3694,7 +3694,7 @@ function paintEmergencyWind(title){
  const speed=state.windSpeed;
  details.textContent=speed!==null && speed!=='' && Number.isFinite(Number(speed)) ?
   'ความเร็ว '+Number(speed).toLocaleString('th-TH')+' กม./ชม.' : '';
- if(state.weatherTime && state.weatherTime!=='—')details.textContent+=(details.textContent?' · ':'')+state.weatherTime;
+ if(state.weatherTime && state.weatherTime!=='—')details.textContent+=(details.textContent?' · ':'')+state.weatherTime+(/เวลาไทย/.test(state.weatherTime)?'':' เวลาไทย');
  const compass=document.createElement('div');
  compass.className='emergency-report-compass';
  compass.setAttribute('aria-hidden','true');
@@ -4561,11 +4561,11 @@ html[data-report-theme="fire-purple"] body #report .fire-report-map-key{display:
 html body #report.dss-field-export #reportNearbySupport .support-reference-table :is(th,td){padding:8px 9px!important;font-size:13px!important;}
 </style>
 <style>
-#fieldBriefMap .emergency-report-wind{position:absolute;top:10px;right:10px;z-index:900;display:grid;grid-template-columns:27px minmax(0,1fr);gap:8px;width:285px;max-width:calc(100% - 20px);padding:8px 10px;border:1px solid #a59a69;border-radius:6px;background:#fff;color:#253747;font:400 11px/1.35 Sarabun,sans-serif;text-align:left;box-sizing:border-box;pointer-events:none}
+#fieldBriefMap .emergency-report-wind{position:absolute;top:10px;right:10px;z-index:900;display:grid;grid-template-columns:28px minmax(0,1fr);gap:9px;width:324px;max-width:calc(100% - 20px);padding:9px 11px;border:1px solid #d8d8d3;border-radius:4px;background:#fff;color:#313c44;font:400 11px/1.35 Sarabun,sans-serif;text-align:left;box-sizing:border-box;pointer-events:none}
 #fieldBriefMap .emergency-report-compass{display:grid;align-content:center;justify-items:center;gap:3px;color:#52616b;font-size:10px}
 #fieldBriefMap .emergency-report-compass-arrow,#fieldBriefMap .emergency-report-compass-arrow svg{display:block;width:24px;height:30px}
-#fieldBriefMap .emergency-report-wind strong{display:block;margin-bottom:4px;font-size:12px}
-#fieldBriefMap .emergency-report-wind-direction{padding:4px 6px;border-left:3px solid #efbc28;background:#fff5cf;color:#473a0a;font-weight:700}
+#fieldBriefMap .emergency-report-wind strong{display:block;margin-bottom:4px;font-size:12px;font-weight:500}
+#fieldBriefMap .emergency-report-wind-direction{padding:4px 6px;border-left:3px solid #eec72e;background:#fdf7dc;color:#473a0a;font-weight:700}
 #fieldBriefMap .emergency-report-wind-direction+div{margin-top:4px}
 </style>
 </body></html>
