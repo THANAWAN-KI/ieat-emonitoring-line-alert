@@ -1631,8 +1631,10 @@ async function downloadReportPng(){
   img.id='dashboardReportMapImage';
   img.src=mapImage;
   img.alt='แผนที่ Dashboard ตามมุมมองที่เลือก';
+  const windCard=slot.querySelector('.emergency-report-wind');
   slot.replaceChildren(img);
-  if(weather)slot.append(weather);
+  if(windCard)slot.append(windCard);
+  else if(weather)slot.append(weather);
   updateChemicalMapLegend(slot);
   await img.decode();
   slot.style.setProperty('--report-map-aspect',String(img.naturalWidth/img.naturalHeight));
@@ -3670,8 +3672,36 @@ image.addEventListener('load',()=>{image.style.transform=''});
 const nearby=document.createElement('section');nearby.id='reportNearbySupport';slot.after(nearby);
 function fitImage(){if(!image.naturalWidth||!image.naturalHeight)return;const ratio=image.naturalWidth/image.naturalHeight;slot.style.setProperty('--report-map-aspect',String(ratio));slot.dataset.reportMapRatio=String(1/ratio);if(!window.dssFitFirstReportPage)slot.style.removeProperty('height')}
 image.addEventListener('load',fitImage);
+const emergencyWindOverlay=new URLSearchParams(location.search).get('windOverlay')==='emergency';
+function paintEmergencyWind(title){
+ if(title)title.style.setProperty('text-align','left','important');
+ weather.style.setProperty('display','none','important');
+ let card=slot.querySelector('.emergency-report-wind');
+ if(!card){
+  card=document.createElement('aside');
+  card.className='emergency-report-wind';
+  card.setAttribute('aria-label','ลมที่จุดเกิดเหตุ');
+  slot.append(card);
+ }
+ const heading=document.createElement('strong');
+ heading.textContent='ลมที่จุดเกิดเหตุ';
+ const direction=document.createElement('div');
+ direction.className='emergency-report-wind-direction';
+ const wind=dssReportWindDirection();
+ direction.textContent=wind.from && wind.from!==wind.to ?
+  'จากทิศ'+wind.from+' → ไปทิศ'+wind.to : wind.text;
+ const details=document.createElement('div');
+ const speed=state.windSpeed;
+ details.textContent=speed!==null && speed!=='' && Number.isFinite(Number(speed)) ?
+  'ความเร็ว '+Number(speed).toLocaleString('th-TH')+' กม./ชม.' : '';
+ if(state.weatherTime && state.weatherTime!=='—')details.textContent+=(details.textContent?' · ':'')+state.weatherTime;
+ const source=document.createElement('div');
+ source.textContent='ค่าประมาณจาก Open-Meteo ที่ระดับ 10 ม.';
+ card.replaceChildren(heading,direction,details,source);
+}
 function paint(){
  const title=document.querySelectorAll('#dssFieldBrief>.fb-section>h2')[1];if(title)title.textContent='2. แผนที่จุดเกิดเหตุและพื้นที่โดยรอบ · รัศมี '+(Number(state.bufferKm)||5)+' กม.';
+ if(emergencyWindOverlay){paintEmergencyWind(title);return;}
  if(weather.parentElement!==slot.parentElement)slot.after(weather);
  weather.querySelector('.report-weather-arrow')?.remove();
  weather.querySelector('.report-wind-direction')?.remove();
@@ -4517,6 +4547,12 @@ html[data-report-theme="fire-purple"] body #report #reportNearbySupport .support
 html[data-report-theme="fire-purple"] body #report #reportNearbySupport .support-place-distance{font-variant-numeric:tabular-nums!important;white-space:nowrap!important;}
 html[data-report-theme="fire-purple"] body #report .fire-report-map-key{display:none!important;}
 html body #report.dss-field-export #reportNearbySupport .support-reference-table :is(th,td){padding:8px 9px!important;font-size:13px!important;}
+</style>
+<style>
+#fieldBriefMap .emergency-report-wind{position:absolute;top:10px;right:10px;z-index:900;width:260px;max-width:calc(100% - 20px);padding:8px 10px;border:1px solid #a59a69;border-radius:6px;background:#fff;color:#253747;font:400 11px/1.35 Sarabun,sans-serif;text-align:left;box-sizing:border-box;pointer-events:none}
+#fieldBriefMap .emergency-report-wind strong{display:block;margin-bottom:4px;font-size:12px}
+#fieldBriefMap .emergency-report-wind-direction{padding:4px 6px;border-left:3px solid #efbc28;background:#fff5cf;color:#473a0a;font-weight:700}
+#fieldBriefMap .emergency-report-wind-direction+div{margin-top:4px}
 </style>
 </body></html>
 
