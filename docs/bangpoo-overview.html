@@ -2315,6 +2315,21 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   #data-sidebar:hover::-webkit-scrollbar-thumb{background:#8b9aa3}
   #sidebar-resize-x,#sidebar-resize-y{display:none!important}
 }
+
+/* Match every text element in the map layer cards to the layer heading size. */
+#data-sidebar #results > button.card > strong,
+#data-sidebar #results > button.card > small,
+#data-sidebar #results > button.card > span,
+#data-sidebar #results > button.card .record-fields,
+#data-sidebar #results > button.card .record-field,
+#data-sidebar #results > button.card .record-field dt,
+#data-sidebar #results > button.card .record-field dd,
+#data-sidebar #sidebar-layers > summary,
+#data-sidebar #sidebar-layers #layers .layer-switch,
+#data-sidebar #sidebar-layers #layers .layer-switch span,
+#data-sidebar #sidebar-layers #layers .layer-state{
+  font-size:.86rem!important;
+}
 </style>
 
 
