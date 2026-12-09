@@ -520,7 +520,7 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 <p id="nearbyFactoriesScope" role="status">เลือกจุดเกิดเหตุเพื่อค้นหาข้อมูลในรัศมี</p>
 <div id="nearbyTools" hidden>
   <div id="nearbyCategories" role="group" aria-label="หมวดข้อมูลรอบจุดเกิดเหตุ"></div>
-  <small>เลือกหมวดหรือค้นหาชื่อเพื่อกรองหมุด กดรายการหรือกลุ่มหมุดบนแผนที่เพื่อซูม</small>
+  <small>เลือกหมวดหรือค้นหาชื่อเพื่อแสดงหมุด · กดรายการเพื่อซูมไปยังจุดที่เลือก</small>
   <label>กรองผลในรัศมี<input id="nearbySearch" type="search" placeholder="ชื่อสถานที่ ประเภท หรือแหล่งข้อมูล"></label>
   <div id="nearbyList"></div>
 </div>
@@ -943,7 +943,7 @@ function nearbyClusterIcon(count,type) {
 }
 
 function groupNearbyMarkers(rows,project,anchor,width,height) {
-  const cells=new Map(), size=48;
+  const cells=new Map(), size=64;
   for(const row of rows){
     const point=project(row.point);
     if(!point || point.x < -size || point.y < -size || point.x > width+size || point.y > height+size)continue;
@@ -986,7 +986,7 @@ function renderNearbyMarkers() {
   if(activeView){
     nearbyLayer.removeAll();
     nearbyLayer.addMany(groups.map((group,index)=>{
-      const size=group.count>1?38:19;
+      const size=group.count>1?30:17;
       return new arcLibrary.Graphic({
         geometry:{type:"point",latitude:group.point[0],longitude:group.point[1]},
         symbol:{type:"picture-marker",url:markerUrl(group),width:size,height:size},
@@ -997,7 +997,7 @@ function renderNearbyMarkers() {
     nearbyMarkers ??= L.layerGroup().addTo(map);
     nearbyMarkers.clearLayers();
     for(const group of groups){
-      const clustered=group.count>1,size=clustered?38:19;
+      const clustered=group.count>1,size=clustered?30:17;
       const marker=L.marker(group.point,{
         icon:L.icon({iconUrl:markerUrl(group),iconSize:[size,size],iconAnchor:[size/2,size/2]}),
         interactive:clustered,keyboard:clustered,zIndexOffset:-1000,
@@ -1125,7 +1125,7 @@ function renderNearbyRows() {
   }
   list.replaceChildren(fragment);
   clearNearbyFocus();
-  applyNearbyMapFilter(rows);
+  applyNearbyMapFilter(nearbyCategory==="all" && !search ? [] : rows);
   if(nearbySelection) focusNearby(nearbySelection,false);
 }
 
