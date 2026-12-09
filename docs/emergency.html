@@ -454,15 +454,17 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 #nearbyList .nearby-result>span:last-child{white-space:nowrap;font-size:.82rem;font-weight:400}
 </style>
 
-<style>
-/* Fixed-height sidebar: vertical wheel scrolling, scrollbar shown on hover */
-#riskCoverage{min-height:0;min-width:0}
-#riskCoverage>#emergency-sidebar{display:block!important;height:100%!important;min-height:0!important;max-height:100%!important;align-self:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
-#riskCoverage>#emergency-sidebar::-webkit-scrollbar{width:0!important;height:0!important}
-#riskCoverage>#emergency-sidebar:hover{scrollbar-width:thin}
-#riskCoverage>#emergency-sidebar:hover::-webkit-scrollbar{width:8px!important;height:0!important}
-#riskCoverage>#emergency-sidebar:hover::-webkit-scrollbar-track{background:transparent}
-#riskCoverage>#emergency-sidebar:hover::-webkit-scrollbar-thumb{background:#aab6c5;border-radius:8px}
+
+<style id="emergency-sidebar-hover-scroll-final">
+#riskCoverage{height:calc(100dvh - 32px)!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important}
+#riskCoverage>#emergency-sidebar{box-sizing:border-box!important;height:100%!important;min-height:0!important;max-height:100%!important;align-self:stretch!important;overflow-y:scroll!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;scrollbar-width:thin!important;scrollbar-color:transparent transparent!important}
+#riskCoverage>#emergency-sidebar::-webkit-scrollbar{width:8px!important;height:0!important;display:block!important}
+#riskCoverage>#emergency-sidebar::-webkit-scrollbar-track{background:transparent!important}
+#riskCoverage>#emergency-sidebar::-webkit-scrollbar-thumb{background:transparent!important;border-radius:8px!important}
+#riskCoverage>#emergency-sidebar:hover{scrollbar-color:#9aa9b9 transparent!important}
+#riskCoverage>#emergency-sidebar:hover::-webkit-scrollbar-thumb{background:#9aa9b9!important}
+#riskCoverage>#emergency-sidebar:hover::-webkit-scrollbar-thumb:hover{background:#71839a!important}
+@media(max-width:850px){#riskCoverage{height:auto!important;min-height:calc(100dvh - 120px)!important}#riskCoverage>#emergency-sidebar{height:auto!important;max-height:none!important;overflow:visible!important}}
 </style>
 </head>
 <body>
@@ -2340,17 +2342,7 @@ void webMapLayersReady.catch(()=>{
 
 
 
-<style>
-/* Emergency: show the native vertical scrollbar only while pointer is over the left panel */
-@media(min-width:851px){
-#riskCoverage{grid-template-rows:minmax(0,1fr)!important;min-height:0!important}
-#riskCoverage>#emergency-sidebar{box-sizing:border-box!important;height:auto!important;min-height:0!important;max-height:none!important;align-self:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none;-ms-overflow-style:none}
-#riskCoverage>#emergency-sidebar.hover-scrollbar,#riskCoverage>#emergency-sidebar:focus-within{scrollbar-width:thin}
-#riskCoverage>#emergency-sidebar::-webkit-scrollbar{width:0!important;height:0!important}
-#riskCoverage>#emergency-sidebar.hover-scrollbar::-webkit-scrollbar,#riskCoverage>#emergency-sidebar:focus-within::-webkit-scrollbar{width:8px!important;height:0!important}
-#riskCoverage>#emergency-sidebar.hover-scrollbar::-webkit-scrollbar-thumb,#riskCoverage>#emergency-sidebar:focus-within::-webkit-scrollbar-thumb{background:#9aa9b9!important;border-radius:8px!important;border:2px solid #fff!important}
-}
-</style>
+
 <script>
 (function(){const p=document.getElementById('emergency-sidebar');if(!p||p.dataset.hoverScrollReady)return;p.dataset.hoverScrollReady='1';p.addEventListener('pointerenter',()=>p.classList.add('hover-scrollbar'));p.addEventListener('pointerleave',()=>p.classList.remove('hover-scrollbar'));p.addEventListener('focusin',()=>p.classList.add('hover-scrollbar'));p.addEventListener('focusout',e=>{if(!p.contains(e.relatedTarget))p.classList.remove('hover-scrollbar')});})();
 </script>
