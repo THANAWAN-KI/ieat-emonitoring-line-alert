@@ -452,6 +452,30 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 #nearbyList .nearby-result strong{font-weight:600}
 #nearbyList .nearby-result small{font-weight:400;color:#515452}
 #nearbyList .nearby-result>span:last-child{white-space:nowrap;font-size:.82rem;font-weight:400}
+
+/* Resizable emergency information sidebar */
+@media (min-width:851px){
+  main#riskCoverage{
+    --emergency-sidebar-width:41%;
+    grid-template-columns:minmax(260px,var(--emergency-sidebar-width)) 10px minmax(0,1fr);
+  }
+  .sidebar-width-grip{
+    position:relative;z-index:20;display:block;width:10px;min-width:10px;cursor:col-resize;
+    touch-action:none;background:transparent;outline:none;
+  }
+  .sidebar-width-grip::after{
+    content:"";position:absolute;top:0;bottom:0;left:4px;width:2px;border-radius:4px;
+    background:transparent;transition:background .15s ease,width .15s ease,left .15s ease;
+  }
+  .sidebar-width-grip:hover::after,.sidebar-width-grip:focus-visible::after,
+  .sidebar-width-grip.is-dragging::after{left:2px;width:6px;background:#85d0df}
+  main#riskCoverage:has(#emergency-sidebar[hidden]){
+    grid-template-columns:minmax(0,1fr);
+  }
+  main#riskCoverage:has(#emergency-sidebar[hidden]) > .sidebar-width-grip{display:none}
+}
+@media(max-width:850px){.sidebar-width-grip{display:none!important}}
+
 </style>
 
 
@@ -540,6 +564,7 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 </section>
 </section>
 </aside>
+<div class="sidebar-width-grip" role="separator" aria-orientation="vertical" aria-label="ลากเพื่อปรับความกว้างแถบข้อมูล" tabindex="0" title="ลากเพื่อปรับความกว้างแถบข้อมูล"></div>
 <section id="mapPanel" aria-label="แผนที่จุดเกิดเหตุ">
 <div id="map"></div>
 <div class="map-tools" aria-label="เครื่องมือแผนที่">
@@ -2346,6 +2371,47 @@ void webMapLayersReady.catch(()=>{
 <script>
 (function(){const p=document.getElementById('emergency-sidebar');if(!p||p.dataset.hoverScrollReady)return;p.dataset.hoverScrollReady='1';p.addEventListener('pointerenter',()=>p.classList.add('hover-scrollbar'));p.addEventListener('pointerleave',()=>p.classList.remove('hover-scrollbar'));p.addEventListener('focusin',()=>p.classList.add('hover-scrollbar'));p.addEventListener('focusout',e=>{if(!p.contains(e.relatedTarget))p.classList.remove('hover-scrollbar')});})();
 </script>
+
+<script>
+(function(){
+  const main=document.getElementById('riskCoverage');
+  const sidebar=document.getElementById('emergency-sidebar');
+  const grip=main?.querySelector('.sidebar-width-grip');
+  if(!main||!sidebar||!grip||grip.dataset.resizeReady)return;
+  grip.dataset.resizeReady='1';
+  const min=260,max=560;
+  let dragging=false;
+  const setWidth=x=>{
+    const rect=main.getBoundingClientRect();
+    const width=Math.max(min,Math.min(max,x-rect.left));
+    main.style.setProperty('--emergency-sidebar-width',width+'px');
+  };
+  grip.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    if(sidebar.hidden)return;
+    dragging=true;grip.classList.add('is-dragging');
+    grip.setPointerCapture?.(e.pointerId);
+    setWidth(e.clientX);e.preventDefault();
+  });
+  grip.addEventListener('pointermove',e=>{if(dragging)setWidth(e.clientX)});
+  const stop=e=>{
+    if(!dragging)return;dragging=false;grip.classList.remove('is-dragging');
+    if(grip.hasPointerCapture?.(e.pointerId))grip.releasePointerCapture(e.pointerId);
+  };
+  grip.addEventListener('pointerup',stop);
+  grip.addEventListener('pointercancel',stop);
+  grip.addEventListener('keydown',e=>{
+    if(sidebar.hidden)return;
+    const current=parseFloat(getComputedStyle(main).getPropertyValue('--emergency-sidebar-width'))||main.clientWidth*.41;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      const delta=e.key==='ArrowRight'?20:-20;
+      main.style.setProperty('--emergency-sidebar-width',Math.max(min,Math.min(max,current+delta))+'px');
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
 
