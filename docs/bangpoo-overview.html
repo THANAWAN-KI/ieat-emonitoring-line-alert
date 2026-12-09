@@ -1041,7 +1041,7 @@ const fallbackFeatures = [];
 const fallbackLayerVisibility = areaCards.map(() => true);
 let fallbackLabel;
 const estateTypes = new Map([
-  ["เขตอุตสาหกรรม", "#8353a4"],
+  ["เขตอุตสาหกรรม", "#743396"],
   ["พื้นที่สีเขียว", "#4b842b"],
   ["สถานที่ราชการ และระบบสาธารณูปโภค", "#1378a8"],
   ["สำนักงาน กนอ.", "#a25380"],
@@ -1054,16 +1054,18 @@ const estateTypeExpression = "var category = Trim(DefaultValue($feature.Discript
 
 function estateStyle(category, selected) {
   const color = estateTypes.get(category) ?? unknownEstateColor;
-  return { className: "estate-outline", color, fillColor: color,
-    weight: selected ? 1.3 : .65, opacity: selected ? .95 : .55, fillOpacity: selected ? .29 : .12 };
+  const outline = "#" + color.slice(1).match(/../g)
+    .map(channel => Math.round(parseInt(channel,16)*.48).toString(16).padStart(2,"0")).join("");
+  return { className:"estate-outline", color:outline, fillColor:color,
+    weight:selected ? 1.35 : .85, opacity:selected ? 1 : .92, fillOpacity:selected ? .96 : .88 };
 }
 
 function estateRenderer(selected) {
   function symbol(category) {
     const style = estateStyle(category, selected);
-    const rgb = style.fillColor.slice(1).match(/../g).map(channel => parseInt(channel, 16));
-    return { type: "simple-fill", color: [...rgb, style.fillOpacity],
-      outline: { color: [...rgb, style.opacity], width: style.weight } };
+    const channels = color => color.slice(1).match(/../g).map(channel=>parseInt(channel,16));
+    return {type:"simple-fill",color:[...channels(style.fillColor),style.fillOpacity],
+      outline:{color:[...channels(style.color),style.opacity],width:style.weight}};
   }
   return {
     type: "unique-value", valueExpression: estateTypeExpression,
