@@ -1274,7 +1274,9 @@ async function loadNearbySupport(point,km) {
   const sources=layers.map(layer=>({layer,type:reportCategory(layer.title)||
     (monitoringLayerType(layer.title)?"monitoring":null)})).filter(item=>item.type);
   const settled=await Promise.allSettled(sources.map(async ({layer,type})=>{
-    const records=layer.layerType==="GeoJSON"?await queryLayer(layer):await nearbyFeatures(layer,point,km,false);
+    const records=type==="monitoring" ?
+      (await scopedSupportFeatures(layer)).map(feature=>toRecord(layer,feature,null,supportFields(layer))) :
+      await nearbyFeatures(layer,point,km,false);
     return records.filter(item=>item.point).map(item=>({
       type,name:item.title,point:item.point,distance:distance(point,item.point),
       phone:nearbyText(Object.entries(item.attributes).find(([key,value])=>value&&/phone|tel|โทรศัพท์/i.test(key))?.[1])
