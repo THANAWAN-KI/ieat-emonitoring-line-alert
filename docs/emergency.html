@@ -1263,7 +1263,7 @@ async function reportSupport(point, km) {
 
 async function reportWindow() {
   if (!reportFrame.getAttribute("src")) {
-    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&reportMapFit=cover&v=eab0afa4e6";
+    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&reportMapFit=cover&windOverlay=emergency&v=55bcdb21b8";
   }
   const until = Date.now()+16000;
   while (Date.now()<until) {
