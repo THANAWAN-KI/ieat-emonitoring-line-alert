@@ -520,7 +520,7 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 <p id="nearbyFactoriesScope" role="status">เลือกจุดเกิดเหตุเพื่อค้นหาข้อมูลในรัศมี</p>
 <div id="nearbyTools" hidden>
   <div id="nearbyCategories" role="group" aria-label="หมวดข้อมูลรอบจุดเกิดเหตุ"></div>
-  <small>เลือกหมวดหรือค้นหาชื่อเพื่อกรองหมุด กดรายการเพื่อซูมบนแผนที่</small>
+  <small>เลือกหมวดหรือค้นหาชื่อเพื่อกรองหมุด กดรายการหรือกลุ่มหมุดบนแผนที่เพื่อซูม</small>
   <label>กรองผลในรัศมี<input id="nearbySearch" type="search" placeholder="ชื่อสถานที่ ประเภท หรือแหล่งข้อมูล"></label>
   <div id="nearbyList"></div>
 </div>
@@ -894,7 +894,9 @@ const nearbyDistance = new Intl.NumberFormat("th-TH", {minimumFractionDigits:2,m
 const nearbyIcons = new Map();
 let nearbyQuery, nearbyRows = [], nearbySelection, nearbyCategory = "all";
 const nearbyMapVisibility = new Map();
-let nearbyLayer, nearbyMarkers, nearbyLeaflet, nearbySelectionMarker, nearbyConnector;
+let nearbyLayer, nearbyFocusLayer, nearbyMarkers, nearbyLeaflet, nearbySelectionMarker, nearbyConnector;
+let nearbyMapRows=[], nearbyMapGroups=[];
+const nearbyClusterIcons=new Map();
 
 function nearbyIcon(type) {
   if (nearbyIcons.has(type)) return nearbyIcons.get(type);
@@ -927,7 +929,87 @@ function showNearbyCategories() {
   }
 }
 
+function nearbyClusterIcon(count,type) {
+  const key=count+":"+type;
+  if(!nearbyClusterIcons.has(key)){
+    if(nearbyClusterIcons.size>=128)nearbyClusterIcons.clear();
+    const color=type==="all"?"#334155":nearbyCategories[type].color;
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38">'+
+      '<circle cx="19" cy="19" r="17" fill="'+color+'" stroke="white" stroke-width="2"/>'+
+      '<text x="19" y="24" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="white">'+count+'</text></svg>';
+    nearbyClusterIcons.set(key,"data:image/svg+xml,"+encodeURIComponent(svg));
+  }
+  return nearbyClusterIcons.get(key);
+}
+
+function groupNearbyMarkers(rows,project,anchor,width,height) {
+  const cells=new Map(), size=48;
+  for(const row of rows){
+    const point=project(row.point);
+    if(!point || point.x < -size || point.y < -size || point.x > width+size || point.y > height+size)continue;
+    const key=Math.floor((point.x-anchor.x)/size)+":"+Math.floor((point.y-anchor.y)/size);
+    if(!cells.has(key))cells.set(key,[]);
+    cells.get(key).push(row);
+  }
+  return [...cells.values()].map(members=>{
+    const count=members.length;
+    const sum=members.reduce(([lat,lng],row)=>[lat+row.point[0],lng+row.point[1]],[0,0]);
+    const type=members.every(row=>row.type===members[0].type)?members[0].type:"all";
+    return {point:[sum[0]/count,sum[1]/count],count,type};
+  });
+}
+
+function zoomNearbyGroup(group) {
+  const zoom=view?.zoom ?? map?.getZoom();
+  if(zoom>=19){
+    showMapNotice(group.count+" จุดอยู่ใกล้กัน · เลือกรายการในข้อ 4 เพื่อดูแต่ละจุด");
+    return;
+  }
+  const targetZoom=Math.min(19,zoom+2);
+  if(view)view.goTo({center:[group.point[1],group.point[0]],zoom:targetZoom}).catch(()=>{});
+  else map?.setView(group.point,targetZoom);
+}
+
+function renderNearbyMarkers() {
+  const activeView=view && nearbyLayer, activeMap=!activeView && map;
+  if(!activeView && !activeMap)return;
+  let groups=[];
+  if(incident && nearbyMapRows.length){
+    const project=activeView ? ([latitude,longitude])=>view.toScreen(new arcLibrary.Point({latitude,longitude})) :
+      point=>map.latLngToContainerPoint(point);
+    const anchor=project(incident.point);
+    const size=activeView?{x:view.width,y:view.height}:map.getSize();
+    if(anchor)groups=groupNearbyMarkers(nearbyMapRows,project,anchor,size.x,size.y);
+  }
+  nearbyMapGroups=groups;
+  const markerUrl=group=>group.count>1?nearbyClusterIcon(group.count,group.type):nearbyIcon(group.type);
+  if(activeView){
+    nearbyLayer.removeAll();
+    nearbyLayer.addMany(groups.map((group,index)=>{
+      const size=group.count>1?38:19;
+      return new arcLibrary.Graphic({
+        geometry:{type:"point",latitude:group.point[0],longitude:group.point[1]},
+        symbol:{type:"picture-marker",url:markerUrl(group),width:size,height:size},
+        attributes:{nearbyGroupIndex:index}
+      });
+    }));
+  } else {
+    nearbyMarkers ??= L.layerGroup().addTo(map);
+    nearbyMarkers.clearLayers();
+    for(const group of groups){
+      const clustered=group.count>1,size=clustered?38:19;
+      const marker=L.marker(group.point,{
+        icon:L.icon({iconUrl:markerUrl(group),iconSize:[size,size],iconAnchor:[size/2,size/2]}),
+        interactive:clustered,keyboard:clustered,zIndexOffset:-1000,
+        alt:clustered?group.count+" จุด · กดเพื่อซูม":""
+      }).addTo(nearbyMarkers);
+      if(clustered)marker.on("click",()=>zoomNearbyGroup(group));
+    }
+  }
+}
+
 function applyNearbyMapFilter(rows) {
+  nearbyMapRows=rows;
   if (view && nearbyLayer) {
     if (incident) {
       for (const layer of view.map.allLayers) {
@@ -939,23 +1021,12 @@ function applyNearbyMapFilter(rows) {
       for (const [layer,visible] of nearbyMapVisibility) layer.visible=visible;
       nearbyMapVisibility.clear();
     }
-    nearbyLayer.removeAll();
-    nearbyLayer.addMany(rows.map(row=>new arcLibrary.Graphic({
-      geometry:{type:"point",latitude:row.point[0],longitude:row.point[1]},
-      symbol:{type:"picture-marker",url:nearbyIcon(row.type),width:21,height:21}
-    })));
-  } else if (map) {
-    nearbyMarkers ??= L.layerGroup().addTo(map);
-    nearbyMarkers.clearLayers();
-    for (const row of rows) {
-      L.marker(row.point,{icon:L.icon({iconUrl:nearbyIcon(row.type),iconSize:[21,21],iconAnchor:[10,10]}),
-        interactive:false}).addTo(nearbyMarkers);
-    }
   }
+  renderNearbyMarkers();
 }
 
 function clearNearbyFocus() {
-  if (nearbySelectionMarker) nearbyLayer?.remove(nearbySelectionMarker);
+  if (nearbySelectionMarker) nearbyFocusLayer?.remove(nearbySelectionMarker);
   nearbySelectionMarker=undefined;
   nearbyConnector?.remove();
   nearbyConnector=undefined;
@@ -988,8 +1059,9 @@ function focusNearby(row, navigate = true) {
       symbol:{type:"simple-line",color:"#bd2842",width:2.6,style:"short-dash"}
     });
     nearbyLayer.visible=true;
-    nearbyLayer.addMany([connector,marker]);
-    nearbyConnector={remove:()=>nearbyLayer.remove(connector)};
+    nearbyFocusLayer.visible=true;
+    nearbyFocusLayer.addMany([connector,marker]);
+    nearbyConnector={remove:()=>nearbyFocusLayer.remove(connector)};
     nearbySelectionMarker=marker;
     const open=()=>{if(nearbySelectionMarker===marker)showMapNotice(detail.textContent.replace(row.name,row.name+" · "));};
     if (navigate) {
@@ -1238,6 +1310,7 @@ function startLeaflet() {
   L.control.scale({imperial:false}).addTo(map);
   overlays=L.layerGroup().addTo(map);
   map.on("click",event => onPick([event.latlng.lat,event.latlng.lng]));
+  map.on("moveend resize",renderNearbyMarkers);
   get("mapStatus").textContent = "แผนที่ 2D · สัญลักษณ์ตาม Web Map แสดงในโหมด ArcGIS";
   drawIncident();
   if(selectedSupportLayer) void zoomToSupportLayer(selectedSupportLayer);
@@ -1247,8 +1320,8 @@ function startArcGIS() {
   if (!document.createElement("canvas").getContext("webgl2")) return;
   const script=document.createElement("script");
   script.src="https://js.arcgis.com/4.34/";
-  script.onload=()=>window.require?.(["esri/WebMap","esri/views/MapView","esri/Graphic","esri/layers/GraphicsLayer","esri/geometry/Circle","esri/Basemap","esri/layers/TileLayer"],
-    async (WebMap,MapView,Graphic,GraphicsLayer,Circle,Basemap,TileLayer)=>{
+  script.onload=()=>window.require?.(["esri/WebMap","esri/views/MapView","esri/Graphic","esri/layers/GraphicsLayer","esri/geometry/Circle","esri/Basemap","esri/layers/TileLayer","esri/geometry/Point","esri/core/reactiveUtils"],
+    async (WebMap,MapView,Graphic,GraphicsLayer,Circle,Basemap,TileLayer,Point,reactiveUtils)=>{
       let candidate;
       try {
         const nativeMap = new WebMap({portalItem:{id:webMapId,portal:{url:portal}}});
@@ -1259,14 +1332,27 @@ function startArcGIS() {
         await candidate.when();
         styleSupportMapLayers(nativeMap);
         homeViewpoint = candidate.viewpoint.clone();
-        arcLibrary = {Graphic,Circle};
+        arcLibrary = {Graphic,Circle,Point};
         graphics = new GraphicsLayer({title:"จุดเกิดเหตุและรัศมีค้นหา"});
         scopedGraphics = new GraphicsLayer({title:"ข้อมูลที่เลือกในนิคมฯ บางปู"});
         nearbyLayer = new GraphicsLayer({title:"ข้อมูลรอบจุดเกิดเหตุ",listMode:"hide"});
-        nativeMap.addMany([scopedGraphics,graphics,nearbyLayer]);
+        nearbyFocusLayer = new GraphicsLayer({listMode:"hide"});
+        nativeMap.addMany([scopedGraphics,nearbyLayer,graphics,nearbyFocusLayer]);
         view = candidate;
-        candidate.on("click",event=>{
-          if(event.mapPoint) onPick([event.mapPoint.latitude,event.mapPoint.longitude]);
+        reactiveUtils.watch(()=>[candidate.stationary,candidate.width,candidate.height],([stationary])=>{
+          if(stationary)renderNearbyMarkers();
+        });
+        candidate.on("click",async event=>{
+          if(event.mapPoint && (picking || measureStart || !get("measure-panel").hidden)){
+            onPick([event.mapPoint.latitude,event.mapPoint.longitude]);
+            return;
+          }
+          if(!incident || !nearbyLayer.visible || !nearbyMapGroups.length)return;
+          const groups=nearbyMapGroups;
+          const result=await candidate.hitTest(event,{include:[nearbyLayer]}).catch(()=>null);
+          if(groups!==nearbyMapGroups)return;
+          const group=groups[result?.results[0]?.graphic?.attributes?.nearbyGroupIndex];
+          if(group?.count>1)zoomNearbyGroup(group);
         });
         map?.remove();
         map = undefined;
@@ -1716,9 +1802,12 @@ function renderLayerVisibility() {
   if(view && selectedSupportLayer && priorMapVisibility){
     addToggle(selectedSupportLayer.title,scopedGraphics.visible,enabled=>{scopedGraphics.visible=enabled;});
   }else if(view){
-    if(incident && nearbyLayer) addToggle(nearbyLayer.title,nearbyLayer.visible,enabled=>{nearbyLayer.visible=enabled;});
+    if(incident && nearbyLayer) addToggle(nearbyLayer.title,nearbyLayer.visible,enabled=>{
+      nearbyLayer.visible=enabled;
+      nearbyFocusLayer.visible=enabled;
+    });
     for(const layer of view.map.allLayers){
-      if(layer===graphics || layer===scopedGraphics || layer===nearbyLayer ||
+      if(layer===graphics || layer===scopedGraphics || layer===nearbyLayer || layer===nearbyFocusLayer ||
         layer.type==="group" || !layer.title || nearbyMapVisibility.has(layer)) continue;
       let visible=layer.visible;
       for(let parent=layer.parent;parent && parent!==view.map;parent=parent.parent){
