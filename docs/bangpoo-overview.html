@@ -427,7 +427,7 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
   #sidebar-layers #layers{max-height:82px}
 }
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
 <style id="mobile-app-upgrade">
 /* Desktop: hide mobile-only chrome */
 .mobile-bottom-nav,.mobile-sheet-handle,.mobile-home-link{display:none}
@@ -719,6 +719,7 @@ aside .dashboard-heading{
 }
 #data-sidebar #filter:focus{border-color:#276673!important;outline-color:#276673!important}
 #data-sidebar #status{color:#52657a}
+#retry-utility{align-self:flex-start;margin:0 0 10px;padding:7px 10px;border:1px solid #525650;background:#85d0df;color:#24383b}
 #sidebar-layers{
   border:1px solid var(--line);border-radius:0;background:#fff;color:var(--dashboard-ink);
 }
@@ -797,6 +798,7 @@ aside .dashboard-heading{
 <div id="groups" class="tabs" aria-label="เลือกประเภทข้อมูล"><button type="button" aria-pressed="true"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#b8df90" d="m2 7 7-3 7 3 6-3v15l-6 3-7-3-7 3z"/><path fill="#82b9ec" d="m9 4 7 3v15l-7-3z"/><path fill="#ffcd56" d="M6 13V9l3-2 3 2v4z"/></svg>ภาพรวม</button><button type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#64badb" d="M2 10h10V7h5v3h4v7h-5v-3H2z"/><path fill="#c3def1" d="M9 5h10v2H9zm4 2h2v3h-2z"/><path fill="#55c7ff" d="M19 17q-4 5 0 5t0-5z"/></svg><span>ผังท่อประปา</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9dc1aa" d="M2 3h6v7h7v5H6a4 4 0 0 1-4-4z"/><path fill="#72c2d0" d="M2 18q3-3 6 0t6 0 7 0v4H2z"/><path fill="#a8dce1" d="M13 9h4v7h-4z"/></svg><span>แนวเส้นท่อ<wbr>และบ่อพักน้ำเสีย</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5c54e" d="M3 5h5v5h12v5H8v6H3z"/><path fill="#b1cf48" d="M2 3h7v3H2zm0 17h7v2H2z"/><circle cx="17" cy="11" r="5" fill="#e3f195"/><circle cx="17" cy="11" r="3" fill="#fff"/><path d="m17 11 2-2"/></svg><span>แนวท่อ<wbr>ก๊าซธรรมชาติ</span></button></div>
 <div class="list-search-row"><input id="filter" type="search" placeholder="ค้นหาในรายการ" aria-label="ค้นหาในรายการ">
 <p id="status" role="status">กำลังโหลดข้อมูล…</p></div>
+<button type="button" id="retry-utility" hidden>ลองโหลดชั้นข้อมูลอีกครั้ง</button>
 <details id="sidebar-layers">
   <summary>ชั้นข้อมูลบนแผนที่</summary>
   <div id="layers"><p class="layer-state">กำลังโหลดชั้นข้อมูล…</p></div>
@@ -827,6 +829,8 @@ aside .dashboard-heading{
 </main>
 <script>
 const statusText = document.querySelector("#status");
+const retryUtilityButton = document.querySelector("#retry-utility");
+retryUtilityButton.addEventListener("click",()=>location.reload());
 const results = document.querySelector("#results");
 const resultsLayerTitle = document.querySelector("#results-layer-title");
 
@@ -1250,11 +1254,18 @@ async function loadUtilityRecords(map) {
   let records = [];
   let request = 0;
   const getJson = async url => {
-    const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
-    if (!response.ok) throw new Error("ArcGIS request failed");
-    const result = await response.json();
-    if (result.error) throw new Error(result.error.message);
-    return result;
+    for(let attempt=0;attempt<2;attempt++){
+      try{
+        const response=await fetch(url,{signal:AbortSignal.timeout(12000)});
+        if(!response.ok)throw new Error("ArcGIS request failed");
+        const result=await response.json();
+        if(result.error)throw new Error(result.error.message);
+        return result;
+      }catch(error){
+        if(attempt===1)throw error;
+        await new Promise(resolve=>setTimeout(resolve,350));
+      }
+    }
   };
   function findGroup(layers) {
     for (const layer of layers) {
@@ -1299,7 +1310,10 @@ async function loadUtilityRecords(map) {
         if (isCurrent()) entry.geometry.addData(data);
       }).catch(()=>{
         entry.pending=undefined;
-        if (isCurrent()) setToolStatus("โหลดบางชั้นข้อมูลบนแผนที่ไม่สำเร็จ");
+        if (isCurrent()){
+          setToolStatus("บริการแผนที่ยังตอบกลับไม่ครบ");
+          retryUtilityButton.hidden=false;
+        }
       });
     }
     await entry.pending;
@@ -1404,6 +1418,7 @@ async function loadUtilityRecords(map) {
     const data = await getJson("https://ieat.maps.arcgis.com/sharing/rest/content/items/" + overviewMapId + "/data?f=json");
     if (sdkReady) return;
     layerList = flatten(findGroup(data.operationalLayers ?? []) ?? []);
+    if(!layerList.length)throw new Error("Utility layers unavailable");
     filter.addEventListener("input", render);
     overviewTool.addEventListener("click", reset);
     categoryTabs.children[dedicatedGroup].addEventListener("click", reset);
@@ -1421,7 +1436,10 @@ async function loadUtilityRecords(map) {
       if(isCurrent()&&!request)focusSystem();
     }
   } catch {
-    if (!sdkReady) statusText.textContent = "โหลดชั้นข้อมูลไม่สำเร็จ";
+    if (!sdkReady){
+      statusText.textContent="บริการยังส่งข้อมูลระบบนี้มาไม่ครบ";
+      retryUtilityButton.hidden=false;
+    }
   }
 }
 
@@ -1464,20 +1482,21 @@ function renderAreas() {
 }
 if (!dedicatedGroup) renderAreas();
 
-// The dedicated utility routes can load their layers in 2D while the ArcGIS view is unavailable.
+// Utility tabs always open their dedicated 2D routes.
 const categoryTabs = document.querySelector("#groups");
 for (const [index, route] of utilityRoutes.entries()) {
   const tab = categoryTabs.children[index];
   tab.disabled = false;
   tab.removeAttribute("title");
   tab.addEventListener("click", () => {
-    if (sdkReady || dedicatedGroup) return;
+    if (dedicatedGroup) return;
     if (route) {
       const url = new URL(location.href);
       url.searchParams.set("map", route);
       location.assign(url.href);
       return;
     }
+    if(sdkReady)return;
     activeArea = null;
     focusFallback(null);
     renderAreas();
@@ -1520,18 +1539,26 @@ function loadMapScript(src, onload, onerror) {
   document.head.append(script);
 }
 
-const startupTimeout = setTimeout(showFallback, 6000);
-loadMapScript("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", () => {
-  if (document.querySelector("#map-fallback") || (dedicatedGroup && !sdkReady)) showFallback();
-});
-loadMapScript("https://js.arcgis.com/4.34/", () => {
-  if (typeof require !== "function") {
-    showFallback();
-    return;
+const startupTimeout = dedicatedGroup ? null : setTimeout(showFallback,6000);
+function leafletReady(){
+  if(dedicatedGroup || document.querySelector("#map-fallback"))showFallback();
+}
+function leafletUnavailable(){
+  if(dedicatedGroup){
+    statusText.textContent="โหลดแผนที่ 2D ไม่สำเร็จ";
+    retryUtilityButton.hidden=false;
   }
-  require(["esri/WebMap", "esri/views/MapView", "esri/symbols/support/symbolUtils",
-    "esri/Basemap", "esri/layers/TileLayer"], initialize, showFallback);
-}, showFallback);
+}
+loadMapScript("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js",leafletReady,()=>{
+  loadMapScript("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",leafletReady,leafletUnavailable);
+});
+if(!dedicatedGroup){
+  loadMapScript("https://js.arcgis.com/4.34/",()=>{
+    if(typeof require!=="function"){showFallback();return;}
+    require(["esri/WebMap","esri/views/MapView","esri/symbols/support/symbolUtils",
+      "esri/Basemap","esri/layers/TileLayer"],initialize,showFallback);
+  },showFallback);
+}
 
 async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   document.querySelector("#map").classList.toggle("yellow-base", selectedBasemap === "light");
@@ -1876,7 +1903,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       const button = tabs.children[index];
       button.disabled = false;
       button.removeAttribute("title");
-      if (!dedicatedGroup || index === dedicatedGroup) button.addEventListener("click", () => setGroup(group));
+      if(index===0)button.addEventListener("click",()=>setGroup(group));
     }
     let debounce;
     filter.addEventListener("input", () => {
