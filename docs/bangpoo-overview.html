@@ -573,6 +573,34 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
+
+/* One outer frame for the overview information panel and map. */
+@media(min-width:851px){
+  .app:has(#groups:not([data-dedicated])){background:#fff}
+  .app:has(#groups:not([data-dedicated])) .stage:not(:fullscreen){
+    clip-path:inset(16px 16px 16px 80px round 24px);
+  }
+  .app:has(#groups:not([data-dedicated])) .stage:not(:fullscreen) .toolbar{right:24px}
+  .app:has(#groups:not([data-dedicated])) .stage:not(:fullscreen) .esri-view .esri-ui-bottom-right,
+  .app:has(#groups:not([data-dedicated])) .stage:not(:fullscreen) .leaflet-bottom.leaflet-right{
+    right:17px;bottom:17px;
+  }
+  .app:has(#groups:not([data-dedicated])) .stage:not(:fullscreen) .esri-attribution{
+    margin:0 17px 17px 0;
+  }
+  .app:has(#groups:not([data-dedicated]))::before{
+    content:"";position:absolute;z-index:6;inset:16px 16px 16px 80px;
+    border:1px solid #b2b3aa;border-radius:24px;box-shadow:0 3px 12px #253d5017;
+    pointer-events:none;
+  }
+  .app:has(#groups:not([data-dedicated])) #data-sidebar{border:0;border-right:1px solid #edf0f3}
+}
+@media(max-width:850px){
+  .app:has(#groups:not([data-dedicated]))::before{
+    content:"";position:absolute;z-index:6;inset:0;border:1px solid #b2b3aa;
+    pointer-events:none;
+  }
+}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
 </head>
