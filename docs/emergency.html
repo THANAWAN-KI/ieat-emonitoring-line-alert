@@ -151,7 +151,9 @@ aside button:hover:not(:disabled),.emergency-rail button:hover{background:#b1e2e
 #dashboardSupportCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .support-metric{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;min-height:72px;padding:8px;background:#f8f5eb;border:1px solid #b2b3aa;border-top:3px solid #85d0df}
 .support-metric img{width:30px;height:34px;object-fit:contain}
-.support-metric h3{margin:0;font-size:.82rem;overflow-wrap:anywhere}
+.support-metric{width:100%;text-align:left;border-radius:0}
+aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;border-color:#00747e}
+.support-metric .support-title{display:block;font-size:.82rem;overflow-wrap:anywhere}
 .support-metric strong{display:block;color:#215465;font-size:1.16rem}
 .support-metric small{color:#505d61;font-size:.74rem}
 @media(max-width:365px){#dashboardSupportCards{grid-template-columns:1fr}}
@@ -827,6 +829,7 @@ function startLeaflet() {
   map.on("click",event => onPick([event.latlng.lat,event.latlng.lng]));
   get("mapStatus").textContent = "แผนที่ 2D · สัญลักษณ์ตาม Web Map แสดงในโหมด ArcGIS";
   drawIncident();
+  if(selectedSupportLayer) void zoomToSupportLayer(selectedSupportLayer);
 }
 function startArcGIS() {
   if (!document.createElement("canvas").getContext("webgl2")) return;
@@ -856,7 +859,8 @@ function startArcGIS() {
         get("mapFallback")?.remove();
         get("mapStatus").hidden = true;
         drawIncident();
-        if(incident) fitIncident();
+        if(selectedSupportLayer && !incident) void zoomToSupportLayer(selectedSupportLayer);
+        else if(incident) fitIncident();
       } catch { candidate?.destroy(); startLeaflet(); }
     }, startLeaflet);
   script.onerror=startLeaflet;
@@ -1082,6 +1086,73 @@ async function countSupportLayer(layer) {
   return data.count;
 }
 
+let selectedSupportLayer, supportZoomRevision=0, supportPreview;
+
+function mapLayerFor(source) {
+  return view?.map.allLayers.find(layer=>layer.id===source.id);
+}
+
+async function zoomToSupportLayer(source) {
+  const revision=++supportZoomRevision;
+  const title=source.title || "ชั้นข้อมูล";
+  const current=()=>revision===supportZoomRevision;
+  showMapNotice("กำลังเปิดชั้นข้อมูล "+title+"…");
+  try {
+    if(view) {
+      const targetView=view;
+      const layer=mapLayerFor(source);
+      if(!layer) throw Error("Layer unavailable");
+      await layer.load();
+      if(!current()) return;
+      for(let parent=layer;parent && parent!==targetView.map;parent=parent.parent) parent.visible=true;
+      let extent;
+      try { extent=(await layer.queryExtent())?.extent; }
+      catch { /* Some services expose only the full layer extent. */ }
+      const exact=Boolean(extent);
+      extent ||= layer.fullExtent;
+      if(!current()) return;
+      if(!extent) throw Error("Extent unavailable");
+      const target=extent.width || extent.height ? extent.expand(1.18) : {target:extent.center,zoom:16};
+      await targetView.goTo(target);
+      if(current()) showMapNotice((exact ? "" : "ขอบเขตชั้นข้อมูล · ")+title);
+      return;
+    }
+    if(!map) return;
+    const fallbackMap=map;
+    let extent;
+    if(source.layerType!=="GeoJSON"){
+      try{
+        const data=await json(source.url.replace(/\/$/,"")+"/query",{
+          f:"json",outSR:"4326",returnExtentOnly:"true",
+          where:source.layerDefinition?.definitionExpression || "1=1"
+        });
+        extent=data.extent;
+      }catch{ /* Use the extent of the available 2D preview. */ }
+    }
+    if(!current() || map!==fallbackMap) return;
+    const records=(await queryLayer(source)).filter(record=>record.point);
+    if(!current() || map!==fallbackMap) return;
+    supportPreview?.remove();
+    supportPreview=L.layerGroup().addTo(fallbackMap);
+    const url=supportIconUrl(title);
+    const icon=url && L.icon({iconUrl:url,iconSize:[23,23],iconAnchor:[11.5,11.5]});
+    for(const record of records){
+      const label=document.createElement("span");
+      label.textContent=record.title;
+      const marker=icon ? L.marker(record.point,{icon}) :
+        L.circleMarker(record.point,{radius:5,color:"#00747e",fillOpacity:.8});
+      marker.addTo(supportPreview).bindTooltip(label);
+    }
+    const bounds=extent ? L.latLngBounds([extent.ymin,extent.xmin],[extent.ymax,extent.xmax]) :
+      L.latLngBounds(records.map(record=>record.point));
+    if(!bounds.isValid()) throw Error("Extent unavailable");
+    fallbackMap.fitBounds(bounds,{padding:[24,24],maxZoom:16});
+    showMapNotice("แสดงตัวอย่าง 2D "+records.length.toLocaleString("th-TH")+" รายการ · "+title);
+  } catch(error) {
+    if(current() && error?.name!=="AbortError") showMapNotice("ซูมไปที่ "+title+" ไม่สำเร็จ");
+  }
+}
+
 function renderDashboardSupport() {
   const host=get("dashboardSupportCards");
   const status=get("supportStatus");
@@ -1089,15 +1160,26 @@ function renderDashboardSupport() {
     "จำนวนรายการทั้งหมดในแต่ละชั้นข้อมูลของแผนที่ Emergency" : "ไม่พบชั้นข้อมูลที่นับรายการได้ในแผนที่ Emergency";
   for (const layer of layers) {
     const title=layer.title || "ชั้นข้อมูลแผนที่";
-    const card=document.createElement("article");
+    const card=document.createElement("button");
+    card.type="button";
     card.className="support-metric";
+    card.setAttribute("aria-pressed","false");
+    card.title="เปิดชั้นข้อมูลและซูมบนแผนที่";
+    card.addEventListener("click",()=>{
+      host.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
+      card.setAttribute("aria-pressed","true");
+      selectedSupportLayer=layer;
+      get("mapPanel").scrollIntoView({block:"nearest"});
+      void zoomToSupportLayer(layer);
+    });
     const icon=document.createElement("img");
     icon.alt="";
     const url=supportIconUrl(title);
     if (url) icon.src=url;
     else icon.hidden=true;
-    const detail=document.createElement("div");
-    const heading=document.createElement("h3");
+    const detail=document.createElement("span");
+    const heading=document.createElement("span");
+    heading.className="support-title";
     heading.textContent=title;
     const count=document.createElement("strong");
     count.textContent="—";
