@@ -398,9 +398,6 @@ aside #groups[data-dedicated]{
 aside #groups[data-dedicated] button[aria-pressed=true]{
   flex:1 1 100%;width:100%;flex-direction:row;min-width:0;padding-inline:12px
 }
-#sidebar-layers{flex:none;margin:0 2px 10px;border:1px solid #e2e8f0;border-radius:12px;background:#f8faff;color:#29435f}
-#sidebar-layers summary{cursor:pointer;padding:8px 11px;font-size:.86rem;font-weight:650}
-#sidebar-layers #layers{display:grid;gap:3px;max-height:min(28dvh,208px);overflow:auto;padding:0 8px 8px}
 .layer-switch{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:8px;padding:5px 4px;border-radius:7px;font-size:.83rem;line-height:1.35}
 .layer-switch:hover{background:#edf2ff}
 .layer-switch input{margin:2px 0 0;width:16px;height:16px;accent-color:#2d66de;cursor:pointer}
@@ -424,7 +421,6 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
   aside #results .card:not(.feature-card){padding:8px}
   aside #results .card-symbol{width:18px;height:18px}
   aside #results .card > span{font-size:.65rem;padding-inline:5px}
-  #sidebar-layers #layers{max-height:82px}
 }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
@@ -720,9 +716,6 @@ aside .dashboard-heading{
 #data-sidebar #filter:focus{border-color:#276673!important;outline-color:#276673!important}
 #data-sidebar #status{color:#52657a}
 #retry-utility,#back-to-overview{align-self:flex-start;margin:0 0 10px;padding:7px 10px;border:1px solid #525650;background:#85d0df;color:#24383b}
-#sidebar-layers{
-  border:1px solid var(--line);border-radius:0;background:#fff;color:var(--dashboard-ink);
-}
 .layer-switch input{accent-color:#276673}
 .layer-switch:hover{background:#d8f1f5}
 #data-sidebar #results{padding:1px;gap:8px}
@@ -800,10 +793,6 @@ aside .dashboard-heading{
 <div class="list-search-row"><input id="filter" type="search" placeholder="ค้นหาในรายการ" aria-label="ค้นหาในรายการ">
 <p id="status" role="status">กำลังโหลดข้อมูล…</p></div>
 <button type="button" id="retry-utility" hidden>ลองโหลดชั้นข้อมูลอีกครั้ง</button>
-<details id="sidebar-layers" hidden>
-  <summary>ชั้นข้อมูลบนแผนที่</summary>
-  <div id="layers"><p class="layer-state">กำลังโหลดชั้นข้อมูล…</p></div>
-</details>
 <p id="results-layer-title" hidden></p>
 <div id="results"></div>
 </aside>
@@ -904,7 +893,7 @@ let activeArea = null;
 let sdkReady = false;
 
 
-const layerControls = document.querySelector("#layers");
+const layerControls = document.createDocumentFragment();
 function showLayerMessage(message) {
   const prompt = document.createElement("p");
   prompt.className = "layer-state";
@@ -1493,7 +1482,6 @@ if (!dedicatedGroup) renderAreas();
 const categoryTabs = document.querySelector("#groups");
 function prepareOverviewSidebar(){
   document.querySelector('#filter').value="";
-  document.querySelector('#sidebar-layers').open=false;
   resultsLayerTitle.hidden=true;
   const sidebar=document.querySelector('#data-sidebar');
   if(sidebar.hidden)document.querySelector('#sidebar-toggle').click();
