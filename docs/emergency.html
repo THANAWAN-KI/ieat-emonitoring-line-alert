@@ -763,7 +763,7 @@ function drawIncident() {
       symbol: { type:"picture-marker", url:incidentIcon, width:32, height:32 } });
     bufferGraphic = new arcLibrary.Graphic({ geometry: new arcLibrary.Circle({
       center:pointGraphic.geometry, radius:reportRadius, radiusUnit:"kilometers", geodesic:true }),
-      symbol:{type:"simple-fill",color:[222,43,71,.07],outline:{color:"#c31f3e",width:2.5}} });
+      symbol:{type:"simple-fill",style:"none",outline:{color:"#c31f3e",width:2.5}} });
     graphics.addMany([
       new arcLibrary.Graphic({geometry:bufferGraphic.geometry,
         symbol:{type:"simple-fill",style:"none",outline:{color:"#fff",width:5}}}),
@@ -803,7 +803,7 @@ function drawIncident() {
     const radius = pointMeters(reportRadius);
     L.circle(incident.point,{radius,color:"#fff",weight:6,fill:false,interactive:false}).addTo(overlays);
     fallbackBuffer = L.circle(incident.point,{
-      radius,className:"incident-radius",color:"#c31f3e",weight:3,fillColor:"#de2b47",fillOpacity:.08,interactive:false
+      radius,className:"incident-radius",color:"#c31f3e",weight:3,fill:false,interactive:false
     }).addTo(overlays);
     L.tooltip({permanent:true,direction:"top",offset:[0,-5],className:"radius-label",opacity:1})
       .setLatLng([fallbackBuffer.getBounds().getNorth(),incident.point[1]])
