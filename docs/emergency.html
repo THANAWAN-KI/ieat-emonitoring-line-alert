@@ -438,9 +438,20 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 #mapPanel .zoom-tools button:first-child{border-bottom:1px solid #cfcec0;border-radius:0}
 #mapPanel .zoom-tools button:last-child{border-radius:0}
 #basemap-panel button[aria-pressed="true"]{color:#000}
-#nearbyFactoriesLink{display:inline-block;padding:7px 10px;border:1px solid #525650;background:#f8f5eb;color:#273437;text-decoration:none;font-weight:600}
-#nearbyFactoriesLink[hidden]{display:none}
 #nearbyFactoriesScope{margin:5px 0 8px}
+#nearbyCategories{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 10px}
+#nearbyCategories button{display:grid;place-items:center;width:41px;min-height:41px;padding:2px;border:1px solid transparent;border-radius:7px;background:var(--category-color)}
+#nearbyCategories button[aria-pressed="true"]{outline:2px solid #262824;outline-offset:2px}
+#nearbyCategories img{width:27px;height:27px}
+#nearbyTools label{display:block;margin-top:7px}
+#nearbyList{max-height:390px;overflow:auto;margin-top:7px}
+#nearbyList .nearby-result{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:9px 5px;border:0;border-bottom:1px solid #d6d7d4;background:#fff;color:#292929;text-align:start}
+#nearbyList .nearby-result:is(:hover,[aria-pressed="true"]){background:#f0f2f3}
+#nearbyList .nearby-result img{width:24px;height:24px}
+#nearbyList .nearby-result :is(strong,small){display:block;line-height:1.35;overflow-wrap:anywhere}
+#nearbyList .nearby-result strong{font-weight:600}
+#nearbyList .nearby-result small{font-weight:400;color:#515452}
+#nearbyList .nearby-result>span:last-child{white-space:nowrap;font-size:.82rem;font-weight:400}
 </style>
 </head>
 <body>
@@ -506,8 +517,13 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 </section>
 <section class="step" aria-labelledby="nearbyFactoriesTitle">
 <h3 id="nearbyFactoriesTitle">4. ข้อมูลรอบจุดเกิดเหตุ</h3>
-<p id="nearbyFactoriesScope">เลือกจุดเกิดเหตุเพื่อดูรายชื่อโรงงานในรัศมี</p>
-<a id="nearbyFactoriesLink" target="_blank" rel="noopener" hidden>เปิดรายงานรายชื่อโรงงานและเลขทะเบียน</a>
+<p id="nearbyFactoriesScope" role="status">เลือกจุดเกิดเหตุเพื่อค้นหาข้อมูลในรัศมี</p>
+<div id="nearbyTools" hidden>
+  <div id="nearbyCategories" role="group" aria-label="หมวดข้อมูลรอบจุดเกิดเหตุ"></div>
+  <small>เลือกหมวดหรือค้นหาชื่อเพื่อกรองหมุด กดรายการเพื่อซูมบนแผนที่</small>
+  <label>กรองผลในรัศมี<input id="nearbySearch" type="search" placeholder="ชื่อสถานที่ ประเภท หรือแหล่งข้อมูล"></label>
+  <div id="nearbyList"></div>
+</div>
 </section>
 </section>
 </aside>
@@ -554,7 +570,7 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 <section id="report" hidden aria-label="รายงานข้อมูลรอบจุดเกิดเหตุ">
 <div class="report-tools no-print">
   <button type="button" id="reportEdit" aria-pressed="false" disabled>แก้ไขข้อความรายงาน</button>
-  <button type="button" id="reportPng" disabled>ดาวน์โหลดรายงาน PNG (3 หน้า + ภาคผนวก)</button>
+  <button type="button" id="reportPng" disabled>ดาวน์โหลดรายงาน PNG (รวมรายชื่อโรงงาน)</button>
   <button type="button" id="returnMap">กลับไปแผนที่</button>
 </div>
 <p id="reportStatus" role="status"></p>
@@ -863,23 +879,307 @@ function fitIncident() {
   if (view && bufferGraphic) view.goTo(bufferGraphic.geometry.extent.clone().expand(1.2)).catch(() => {});
   else if (map && fallbackBuffer) map.fitBounds(fallbackBuffer.getBounds().pad(.13));
 }
+const nearbyCategories = {
+  all: {label:"ทั้งหมด",color:"#242424"},
+  fire: {label:"สถานีดับเพลิง",color:"#e64f00"},
+  police: {label:"สถานีตำรวจ",color:"#1f69ff"},
+  hydrant: {label:"หัวจ่ายน้ำดับเพลิง",color:"#ffaa00"},
+  cctv: {label:"กล้อง CCTV",color:"#6138f5"},
+  business: {label:"โรงงาน / ผู้ประกอบการ",color:"#ad4b16"},
+  hospital: {label:"โรงพยาบาล",color:"#e6004d"},
+  community: {label:"ชุมชน",color:"#008558"}
+};
+const nearbySort = new Intl.Collator("th", {numeric:true});
+const nearbyDistance = new Intl.NumberFormat("th-TH", {minimumFractionDigits:2,maximumFractionDigits:2});
+const nearbyIcons = new Map();
+let nearbyQuery, nearbyRows = [], nearbySelection, nearbyCategory = "all";
+const nearbyMapVisibility = new Map();
+let nearbyLayer, nearbyMarkers, nearbyLeaflet, nearbySelectionMarker;
+
+function nearbyIcon(type) {
+  if (nearbyIcons.has(type)) return nearbyIcons.get(type);
+  const icon = type === "all" ?
+    'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="white" d="M6 6h8v8H6zm12 0h8v8h-8zM6 18h8v8H6zm12 0h8v8h-8z"/></svg>') :
+    "data:image/svg+xml," + encodeURIComponent((window.ieatFireAnalysisSources?.badge({id:type,color:nearbyCategories[type].color}) || ""));
+  nearbyIcons.set(type,icon);
+  return icon;
+}
+
+function showNearbyCategories() {
+  const controls = get("nearbyCategories");
+  if (controls.children.length) return;
+  for (const [type, category] of Object.entries(nearbyCategories)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.category = type;
+    button.title = category.label;
+    button.setAttribute("aria-label",category.label);
+    button.style.setProperty("--category-color",category.color);
+    const icon = document.createElement("img");
+    icon.src = nearbyIcon(type);
+    icon.alt = "";
+    button.append(icon);
+    button.addEventListener("click",()=>{
+      nearbyCategory = type;
+      renderNearbyRows();
+    });
+    controls.append(button);
+  }
+}
+
+function applyNearbyMapFilter(rows) {
+  if (view && nearbyLayer) {
+    if (incident) {
+      for (const layer of view.map.allLayers) {
+        if (!reportCategory(layer.title||"") || layer.type!=="feature" || layer.geometryType!=="point") continue;
+        if (!nearbyMapVisibility.has(layer)) nearbyMapVisibility.set(layer,layer.visible);
+        layer.visible=false;
+      }
+    } else {
+      for (const [layer,visible] of nearbyMapVisibility) layer.visible=visible;
+      nearbyMapVisibility.clear();
+    }
+    nearbyLayer.removeAll();
+    nearbyLayer.addMany(rows.map(row=>new arcLibrary.Graphic({
+      geometry:{type:"point",latitude:row.point[0],longitude:row.point[1]},
+      symbol:{type:"picture-marker",url:nearbyIcon(row.type),width:21,height:21}
+    })));
+  } else if (map) {
+    nearbyMarkers ??= L.layerGroup().addTo(map);
+    nearbyMarkers.clearLayers();
+    for (const row of rows) {
+      L.marker(row.point,{icon:L.icon({iconUrl:nearbyIcon(row.type),iconSize:[21,21],iconAnchor:[10,10]}),
+        interactive:false}).addTo(nearbyMarkers);
+    }
+  }
+}
+
+function clearNearbyFocus() {
+  if (nearbySelectionMarker) nearbyLayer?.remove(nearbySelectionMarker);
+  nearbySelectionMarker=undefined;
+  nearbyLeaflet?.remove();
+  nearbyLeaflet=undefined;
+}
+
+function focusNearby(row, navigate = true) {
+  clearNearbyFocus();
+  const detail = document.createElement("div");
+  const title = document.createElement("strong");
+  title.textContent = row.name;
+  const description = document.createElement("div");
+  description.textContent = [nearbyCategories[row.type].label,row.estate,row.phone,
+    nearbyDistance.format(row.distance)+" กม."].filter(Boolean).join(" · ");
+  detail.append(title,description);
+  const mapPanel=get("mapPanel");
+  if (navigate && document.body.dataset.mobView==="form") {
+    document.querySelector('[data-mob-view="split"]').click();
+  }
+  if (navigate) mapPanel.scrollIntoView({block:"nearest",behavior:"smooth"});
+  if (view && nearbyLayer) {
+    const geometry={type:"point",latitude:row.point[0],longitude:row.point[1]};
+    const marker=new arcLibrary.Graphic({geometry,
+      symbol:{type:"picture-marker",url:nearbyIcon(row.type),width:33,height:33}});
+    nearbyLayer.add(marker);
+    nearbySelectionMarker=marker;
+    const open=()=>{if(nearbySelectionMarker===marker)showMapNotice(detail.textContent.replace(row.name,row.name+" · "));};
+    if (navigate) view.goTo({target:marker,zoom:17}).then(open,()=>{});
+    else open();
+  } else if (map) {
+    map.invalidateSize();
+    if (navigate) map.setView(row.point,Math.max(16,map.getZoom()));
+    nearbyLeaflet=L.marker(row.point,{icon:L.icon({iconUrl:nearbyIcon(row.type),iconSize:[33,33],iconAnchor:[16,16]}),
+      zIndexOffset:1000}).addTo(map).bindPopup(detail,{offset:[0,-10]}).openPopup();
+  }
+}
+
+function renderNearbyRows() {
+  const list=get("nearbyList");
+  const search=get("nearbySearch").value.trim().toLocaleLowerCase("th");
+  const rows=nearbyRows.filter(row=>(nearbyCategory==="all" || row.type===nearbyCategory) &&
+    [row.name,nearbyCategories[row.type].label,row.estate,"กนอ."].some(value=>value?.toLocaleLowerCase("th").includes(search)));
+  for(const control of get("nearbyCategories").children) {
+    control.setAttribute("aria-pressed",String(control.dataset.category===nearbyCategory));
+  }
+  if (!rows.includes(nearbySelection)) {
+    clearNearbyFocus();
+    if (nearbySelection) get("mapNotice").hidden=true;
+    nearbySelection=undefined;
+  }
+  const fragment=document.createDocumentFragment();
+  for (const row of rows) {
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="nearby-result";
+    button.setAttribute("aria-pressed",String(row===nearbySelection));
+    const icon=document.createElement("img");
+    icon.alt="";
+    icon.src=nearbyIcon(row.type);
+    const body=document.createElement("span");
+    const title=document.createElement("strong");
+    title.textContent=row.name;
+    const detail=document.createElement("small");
+    detail.textContent=[nearbyCategories[row.type].label,row.estate || "กนอ.",row.phone].filter(Boolean).join(" · ");
+    body.append(title,detail);
+    const value=document.createElement("span");
+    value.textContent=nearbyDistance.format(row.distance)+" กม.";
+    button.append(icon,body,value);
+    button.addEventListener("click",()=>{
+      list.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
+      nearbySelection=row;
+      button.setAttribute("aria-pressed","true");
+      focusNearby(row);
+    });
+    fragment.append(button);
+  }
+  if (!rows.length && nearbyRows.length) {
+    const empty=document.createElement("p");
+    empty.textContent="ไม่พบรายการที่ตรงกับตัวกรอง";
+    fragment.append(empty);
+  }
+  list.replaceChildren(fragment);
+  clearNearbyFocus();
+  applyNearbyMapFilter(rows);
+  if(nearbySelection) focusNearby(nearbySelection,false);
+}
+
+function parcelDistance(point, geometry) {
+  if (geometry.type==="Point") return distance(point,pointOf(geometry));
+  const polygons=geometry.type==="Polygon" ? [geometry.coordinates] :
+    geometry.type==="MultiPolygon" ? geometry.coordinates : [];
+  // Use local coordinates for the closest point on each boundary segment.
+  const [lat,lng]=point, longitudeScale=Math.cos(lat*Math.PI/180);
+  let nearest=Infinity;
+  for(const polygon of polygons) {
+    let inside=false;
+    for(const ring of polygon) {
+      for(let i=0,j=ring.length-1;i<ring.length;j=i++) {
+        const [ax,ay]=[(ring[j][0]-lng)*longitudeScale,ring[j][1]-lat];
+        const [bx,by]=[(ring[i][0]-lng)*longitudeScale,ring[i][1]-lat];
+        if ((ay>0)!==(by>0) && ax+(bx-ax)*(-ay)/(by-ay)>0) inside=!inside;
+        const dx=bx-ax,dy=by-ay,length=dx*dx+dy*dy;
+        const ratio=length ? Math.max(0,Math.min(1,-(ax*dx+ay*dy)/length)) : 0;
+        nearest=Math.min(nearest,distance(point,[lat+ay+ratio*dy,lng+(ax+ratio*dx)/longitudeScale]));
+      }
+    }
+    if (inside) return 0;
+  }
+  return nearest;
+}
+
+async function nearbyFeatures(layer, point, km, factory) {
+  const info=await featureInfo(layer);
+  const fields=supportFields(layer,info);
+  const extra=factory ? ["mercant_name","FactoryID_New","FactoryID","fid14n","IEAT"] :
+    info.fields.filter(field=>/name|ชื่อ|phone|tel|โทรศัพท์/i.test(field.name)).map(field=>field.name);
+  const url=layer.url.replace(/\/$/,"")+"/query";
+  const [lat,lng]=point;
+  const dLat=km/110.5,dLng=km/(110.5*Math.cos(lat*Math.PI/180));
+  const geometry=info.advancedQueryCapabilities?.supportsQueryWithDistance ?
+    {geometry:[lng,lat].join(","),geometryType:"esriGeometryPoint",distance:km,units:"esriSRUnit_Kilometer"} :
+    {geometry:[lng-dLng,lat-dLat,lng+dLng,lat+dLat].join(","),geometryType:"esriGeometryEnvelope"};
+  const ids=await json(url,{f:"json",returnIdsOnly:"true",inSR:4326,spatialRel:"esriSpatialRelIntersects",
+    where:layer.layerDefinition?.definitionExpression||"1=1",...geometry});
+  if(ids.objectIds===null) return [];
+  if(!Array.isArray(ids.objectIds))throw Error("Missing object IDs");
+  const records=[];
+  for(let i=0;i<ids.objectIds.length;i+=200) {
+    const batch=ids.objectIds.slice(i,i+200);
+    const {features,exceededTransferLimit}=await json(url,{f:"geojson",objectIds:batch.join(","),
+      outFields:[...new Set([...fields.keys(),...extra])].join(","),outSR:4326,returnGeometry:"true"});
+    if(exceededTransferLimit || features?.length!==batch.length)throw Error("Incomplete ArcGIS response");
+    for(const feature of features) records.push({...toRecord(layer,feature,info,fields),geometry:feature.geometry});
+  }
+  return records;
+}
+
+function nearbyText(...values) {
+  return values.map(value=>String(value??"").trim()).find(value=>value&&!/^(?:-|—|null|n\/a)$/i.test(value)) || "";
+}
+
+async function loadNearbyFactories(point, km) {
+  const source=layers.find(layer=>layer.title==="เขตประกอบการ");
+  if(!source) throw Error("Factory layer unavailable");
+  const records=await nearbyFeatures(source,point,km,true);
+  const factories=new Map();
+  for(const record of records) {
+    if(!record.point || !record.geometry)continue;
+    const attrs=record.attributes;
+    const name=nearbyText(attrs.mercant_name);
+    const registration=nearbyText(attrs.FactoryID_New,attrs.FactoryID);
+    const previousRegistration=nearbyText(attrs.fid14n);
+    const estate=nearbyText(attrs.IEAT);
+    if(!name && !registration && !previousRegistration)continue;
+    const kmAway=parcelDistance(point,record.geometry);
+    if(!Number.isFinite(kmAway) || kmAway>km)continue;
+    const key=JSON.stringify([estate,registration||previousRegistration||name]);
+    const prior=factories.get(key);
+    if(!prior || kmAway<prior.distance) factories.set(key,{
+      type:"business",name:name||prior?.name||"ไม่ระบุชื่อ",registration,
+      previousRegistration:previousRegistration||prior?.previousRegistration||"",estate,
+      point:record.point,distance:kmAway
+    });
+  }
+  return [...factories.values()].sort(compareNearby);
+}
+
+function compareNearby(a,b) {
+  return a.distance-b.distance || nearbySort.compare(a.name,b.name);
+}
+
+async function loadNearbySupport(point,km) {
+  const sources=layers.map(layer=>({layer,type:reportCategory(layer.title)})).filter(item=>item.type);
+  const settled=await Promise.allSettled(sources.map(async ({layer,type})=>{
+    const records=await nearbyFeatures(layer,point,km,false);
+    return records.filter(item=>item.point).map(item=>({
+      type,name:item.title,point:item.point,distance:distance(point,item.point),
+      phone:nearbyText(Object.entries(item.attributes).find(([key,value])=>value&&/phone|tel|โทรศัพท์/i.test(key))?.[1])
+    })).filter(row=>row.distance<=km);
+  }));
+  return {rows:settled.flatMap(result=>result.status==="fulfilled"?result.value:[]),
+    failures:settled.filter(result=>result.status==="rejected").length};
+}
+
+function nearbyFactoriesFor(point,km) {
+  const key=JSON.stringify([point,km]);
+  if(nearbyQuery?.key!==key) {
+    const promise=webMapLayersReady.then(()=>loadNearbyFactories(point,km));
+    nearbyQuery={key,promise};
+    promise.catch(()=>{if(nearbyQuery?.promise===promise)nearbyQuery=undefined;});
+  }
+  return nearbyQuery.promise;
+}
+
+let nearbyRevision=0;
 function updateNearbyFactories() {
-  const link = get("nearbyFactoriesLink");
-  const scope = get("nearbyFactoriesScope");
-  link.hidden = !incident;
-  if (!incident) {
-    link.removeAttribute("href");
-    scope.textContent = "เลือกจุดเกิดเหตุเพื่อดูรายชื่อโรงงานในรัศมี";
+  const revision=++nearbyRevision;
+  nearbyRows=[];
+  clearNearbyFocus();
+  nearbySelection=undefined;
+  get("mapNotice").hidden=true;
+  const tools=get("nearbyTools"),scope=get("nearbyFactoriesScope");
+  tools.hidden=!incident;
+  if(!incident) {
+    nearbyCategory="all";
+    get("nearbySearch").value="";
+    scope.textContent="เลือกจุดเกิดเหตุเพื่อค้นหาข้อมูลในรัศมี";
+    renderNearbyRows();
     return;
   }
-  const [lat, lng] = incident.point;
-  const params = new URLSearchParams({
-    lat, lng, km: reportRadius, title: incident.title, type: get("incidentType").value
+  showNearbyCategories();
+  renderNearbyRows();
+  const point=incident.point,km=reportRadius;
+  scope.textContent="กำลังค้นหาข้อมูลในรัศมี "+km+" กม. …";
+  void Promise.allSettled([nearbyFactoriesFor(point,km),
+    webMapLayersReady.then(()=>loadNearbySupport(point,km))]).then(([factories,support])=>{
+    if(revision!==nearbyRevision)return;
+    nearbyRows=[...(factories.value||[]),...(support.value?.rows||[])].sort(compareNearby);
+    const partial=factories.status==="rejected" || support.status==="rejected" || support.value?.failures;
+    scope.textContent="รัศมี "+km+" กม. · "+nearbyRows.length+" รายการ"+
+      (partial?" · โหลดบางหมวดไม่สำเร็จ กดอัปเดตรัศมีเพื่อค้นหาใหม่":"");
+    renderNearbyRows();
   });
-  link.href = "./emergency-factories.html?" + params;
-  scope.textContent = incident.title + " · รัศมี " +
-    new Intl.NumberFormat("th-TH", {maximumFractionDigits: 2}).format(reportRadius) + " กม.";
 }
+get("nearbySearch").addEventListener("input",renderNearbyRows);
 function setIncident(point, title, factoryAttributes = null) {
   showAnalysis();
   invalidateReport();
@@ -926,6 +1226,7 @@ function startLeaflet() {
   get("mapStatus").textContent = "แผนที่ 2D · สัญลักษณ์ตาม Web Map แสดงในโหมด ArcGIS";
   drawIncident();
   if(selectedSupportLayer) void zoomToSupportLayer(selectedSupportLayer);
+  if(incident) renderNearbyRows();
 }
 function startArcGIS() {
   if (!document.createElement("canvas").getContext("webgl2")) return;
@@ -946,19 +1247,26 @@ function startArcGIS() {
         arcLibrary = {Graphic,Circle};
         graphics = new GraphicsLayer({title:"จุดเกิดเหตุและรัศมีค้นหา"});
         scopedGraphics = new GraphicsLayer({title:"ข้อมูลที่เลือกในนิคมฯ บางปู"});
-        nativeMap.addMany([scopedGraphics,graphics]);
+        nearbyLayer = new GraphicsLayer({title:"ข้อมูลรอบจุดเกิดเหตุ",listMode:"hide"});
+        nativeMap.addMany([scopedGraphics,graphics,nearbyLayer]);
         view = candidate;
         candidate.on("click",event=>{
           if(event.mapPoint) onPick([event.mapPoint.latitude,event.mapPoint.longitude]);
         });
         map?.remove();
         map = undefined;
+        nearbyMarkers=undefined;
+        nearbyLeaflet=undefined;
         get("mapFallback")?.remove();
         get("mapStatus").hidden = true;
         renderLayerVisibility();
         drawIncident();
         if(selectedSupportLayer && !incident) void zoomToSupportLayer(selectedSupportLayer);
-        else if(incident) fitIncident();
+        else if(incident) {
+          renderNearbyRows();
+          if(nearbySelection) focusNearby(nearbySelection);
+          else fitIncident();
+        }
       } catch { candidate?.destroy(); startLeaflet(); }
     }, startLeaflet);
   script.onerror=startLeaflet;
@@ -1050,6 +1358,7 @@ get("radiusForm").addEventListener("submit",event=>{
   event.preventDefault();
   invalidateReport();
   reportRadius=Number(get("radius").value);
+  nearbyQuery=undefined;
   updateNearbyFactories();
   drawIncident();fitIncident();
 });
@@ -1121,12 +1430,10 @@ function invalidateReport() {
   window.ieatCoverageReport.status = "changed";
   get("reportPng").disabled = true;
   get("reportEdit").disabled = true;
-  get("reportStatus").textContent = "จุดเกิดเหตุหรือรัศมีเปลี่ยนแล้ว กดไปหน้ารายงานเพื่ออัปเดต";
+  get("reportDownloads").hidden = true;
+  get("reportStatus").textContent = "ข้อมูลจุดเกิดเหตุเปลี่ยนแล้ว กดไปหน้ารายงานเพื่ออัปเดต";
 }
-get("incidentType").addEventListener("change",()=>{
-  invalidateReport();
-  updateNearbyFactories();
-});
+get("incidentType").addEventListener("change",invalidateReport);
 
 function reportCategory(title) {
   if (/หัวจ่ายน้ำดับเพลิง/.test(title)) return "hydrant";
@@ -1394,8 +1701,10 @@ function renderLayerVisibility() {
   if(view && selectedSupportLayer && priorMapVisibility){
     addToggle(selectedSupportLayer.title,scopedGraphics.visible,enabled=>{scopedGraphics.visible=enabled;});
   }else if(view){
+    if(incident && nearbyLayer) addToggle(nearbyLayer.title,nearbyLayer.visible,enabled=>{nearbyLayer.visible=enabled;});
     for(const layer of view.map.allLayers){
-      if(layer===graphics || layer===scopedGraphics || layer.type==="group" || !layer.title) continue;
+      if(layer===graphics || layer===scopedGraphics || layer===nearbyLayer ||
+        layer.type==="group" || !layer.title || nearbyMapVisibility.has(layer)) continue;
       let visible=layer.visible;
       for(let parent=layer.parent;parent && parent!==view.map;parent=parent.parent){
         if(parent.type==="group") visible=visible && parent.visible;
@@ -1606,7 +1915,7 @@ async function reportSupport(point, km) {
 
 async function reportWindow() {
   if (!reportFrame.getAttribute("src")) {
-    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&reportMapFit=cover&windOverlay=emergency&v=8306ed7f8e";
+    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&reportMapFit=cover&windOverlay=emergency&v=20261209-factories-png";
   }
   const until = Date.now()+16000;
   while (Date.now()<until) {
@@ -1668,14 +1977,17 @@ get("openReport").addEventListener("click",async ()=>{
     // Render the embedded report at its normal width before measuring its pages.
     reportFrame.hidden=false;
     reportFrame.style.visibility="hidden";
-    const [frame,support] = await Promise.all([reportWindow(),reportSupport(point,km)]);
+    const [frame,support,factories] = await Promise.all([reportWindow(),reportSupport(point,km),
+      nearbyFactoriesFor(point,km).then(rows=>({rows,failed:false}),()=>({rows:[],failed:true}))]);
     if (revision!==reportRevision) return;
     Object.assign(context,support);
+    context.factoryReport={...factories,company:context.company,km};
     const result = await frame.dssApplyIncidentContext(context);
     if (revision!==reportRevision || !result) return;
     context.summary=result;
     await window.ieatMonitoringReport?.update(context);
     if (revision!==reportRevision) return;
+    frame.dssRenderFactoryReport(context.factoryReport);
     const snapshot=await captureEmergencyMap(frame).catch(()=> "");
     if (revision!==reportRevision) return;
     if(snapshot){
@@ -1690,6 +2002,7 @@ get("openReport").addEventListener("click",async ()=>{
     get("reportEdit").disabled=false;
     get("reportPng").disabled=false;
     const notes = [];
+    if(factories.failed)notes.push("โหลดทะเบียนโรงงานไม่สำเร็จ กดไปหน้ารายงานเพื่อลองใหม่");
     if(support.supportFailures.length)notes.push("โหลดข้อมูลสนับสนุนบางหมวดไม่สำเร็จ");
     if(support.limited.length)notes.push("จำกัดผล 100 รายการต่อชั้นใน " + support.limited.join(", "));
     if(!snapshot)notes.push("รายงานใช้แผนที่ของแบบรายงาน DSS");
@@ -1740,7 +2053,8 @@ get("reportPng").addEventListener("click",async()=>{
       const link=document.createElement("a");
       link.href=file.url;
       link.download=file.name;
-      link.textContent=index<3?"PNG หน้า "+(index+1):"PNG ภาคผนวก "+(index-2);
+      link.textContent=file.kind==="factories"?"PNG หน้า "+(index+1)+" · รายชื่อโรงงาน":
+        file.kind==="support"?"PNG หน้า "+(index+1)+" · ภาคผนวก":"PNG หน้า "+(index+1);
       downloads.append(link);
     }
     if(downloads.children.length){
@@ -1752,7 +2066,7 @@ get("reportPng").addEventListener("click",async()=>{
   } catch {
     get("reportStatus").textContent="ส่งออก PNG ไม่สำเร็จ กรุณาลองอีกครั้ง";
   } finally{
-    button.textContent="ดาวน์โหลดรายงาน PNG (3 หน้า + ภาคผนวก)";
+    button.textContent="ดาวน์โหลดรายงาน PNG (รวมรายชื่อโรงงาน)";
     button.disabled=window.ieatCoverageReport?.status!=="ready";
   }
 });
@@ -1761,12 +2075,13 @@ document.addEventListener("DOMContentLoaded",()=>{
   startLeaflet();
   startArcGIS();
 });
-void json(portal+"/sharing/rest/content/items/"+webMapId+"/data",{f:"json"}).then(data=>{
+const webMapLayersReady=json(portal+"/sharing/rest/content/items/"+webMapId+"/data",{f:"json"}).then(data=>{
   layers=flatten(data.operationalLayers);
   get("factoryButton").disabled=!layers.some(layer=>layer.title==="เขตประกอบการ");
   if(document.readyState==="complete") renderDashboardSupport();
   else window.addEventListener("load",renderDashboardSupport,{once:true});
-}).catch(()=>{
+});
+void webMapLayersReady.catch(()=>{
   get("status").textContent="เชื่อมต่อ Web Map Emergency ไม่สำเร็จ";
   get("supportStatus").textContent="โหลดชั้นข้อมูลจากแผนที่ Emergency ไม่สำเร็จ";
 });

@@ -27,34 +27,89 @@
   if(data?.failures?.length)dialog.querySelector('#supportAllDialogContent').append(node('p','บางแหล่งข้อมูลเชื่อมต่อไม่สำเร็จ','support-source-note'));
  };
  window.dssOpenAllSupport=()=>{const d=ensureDialog();window.dssUpdateSupportDialog(window.dssSupportReportData);if(!d.open)d.showModal();};
- window.dssBuildSupportAppendix=()=>{
+ const factoryTitles=['ลำดับ','โรงงาน / ผู้ประกอบการ','เลขทะเบียนใหม่','เลขทะเบียนเดิม','นิคมอุตสาหกรรม','ระยะห่าง'];
+ const factoryDistance=new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+ function factoryTable(){
+  const t=node('table',undefined,'support-complete-table dss-factory-table'),head=node('thead'),tr=node('tr');
+  factoryTitles.forEach(title=>{const th=node('th',title);th.scope='col';tr.append(th);});
+  head.append(tr);t.append(head,node('tbody'));return t;
+ }
+ function factoryRow(row,index){
+  const tr=node('tr');
+  [index+1,row.name,row.registration||'—',row.previousRegistration||'—',row.estate||'—',factoryDistance.format(row.distance)+' กม.']
+    .forEach(value=>tr.append(node('td',value)));
+  return tr;
+ }
+ function factoryMeta(data){
+  const count=data.failed?'โหลดทะเบียนโรงงานไม่สำเร็จ':data.rows.length+' รายการ';
+  return node('p',data.company+' · รัศมี '+data.km+' กม. · '+count,'support-appendix-meta');
+ }
+ function factoryMethod(){
+  return node('p','เรียงจากใกล้ที่สุด · ระยะเส้นตรงถึงขอบแปลงที่ใกล้ที่สุด (0.00 กม. เมื่อจุดเกิดเหตุอยู่ในแปลง) · — หมายถึงไม่มีข้อมูลในทะเบียน');
+ }
+ function appendEmpty(body,text,columns){
+  const tr=node('tr'),td=node('td',text);td.colSpan=columns;tr.append(td);body.append(tr);
+ }
+ window.dssRenderFactoryReport=data=>{
+  document.getElementById('dssFactoryReportPreview')?.remove();
+  if(!data)return;
+  const page=node('section');page.id='dssFactoryReportPreview';
+  const title=node('h2','รายชื่อโรงงานในรัศมีจุดเกิดเหตุ');
+  const wrap=node('div',undefined,'dss-factory-preview-scroll');
+  wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',title.textContent);
+  const t=factoryTable(),body=t.querySelector('tbody');
+  data.rows.forEach((row,i)=>body.append(factoryRow(row,i)));
+  if(!data.rows.length)appendEmpty(body,data.failed?'โหลดทะเบียนโรงงานไม่สำเร็จ':'ไม่พบโรงงานในรัศมีที่เลือก',factoryTitles.length);
+  wrap.append(t);
+  page.append(title,factoryMeta(data),factoryMethod(),wrap);
+  document.getElementById('dssPageThree')?.after(page);
+ };
+ window.dssBuildSupportAppendix=factoryData=>{
   const data=window.dssSupportReportData;
   if(!data||data.unselected||data.loading)throw Error('ข้อมูลสนับสนุนยังไม่พร้อมสำหรับภาคผนวก');
-  const rows=rowsOf(data),stage=node('div');stage.style.cssText='position:absolute;left:-100000px;top:0;width:1050px;pointer-events:none';document.body.append(stage);
+  const rows=rowsOf(data),stage=node('div');
+  stage.style.cssText='position:absolute;left:-100000px;top:0;width:1050px;pointer-events:none';
+  document.body.append(stage);
   const pages=[];
-  function addPage(){
-   const page=node('section',undefined,'dss-support-appendix');
-   const source=document.querySelector('#dssPageThree .p2-header')||document.querySelector('#dssPageTwo .p2-header');
-   const header=source?.cloneNode(true)||node('header');header.className='support-appendix-header';header.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
-   let title=header.querySelector('h1');if(!title){title=node('h1');header.append(title);}title.textContent='ภาคผนวกข้อมูลสนับสนุนทั้งหมด';
-   const meta=node('p',(data.company||'')+' · รัศมี '+data.radius+' กม. · '+rows.length+' รายการ','support-appendix-meta');
-   const t=table(),footer=node('div',undefined,'dss-page-footer');page.append(header,meta,t,footer);
-   if(data.failures?.length)meta.append(node('span',' · บางแหล่งข้อมูลเชื่อมต่อไม่สำเร็จ'));
-   stage.append(page);pages.push(page);return page;
-  }
-  try{
+  const source=document.querySelector('#dssPageThree .p2-header')||document.querySelector('#dssPageTwo .p2-header');
+  function addPages(kind,title,records,buildTable,buildRow,buildMeta,empty,columns){
+   function addPage(){
+    const page=node('section',undefined,'dss-support-appendix');
+    page.dataset.reportKind=kind;
+    const header=source?.cloneNode(true)||node('header');header.className='support-appendix-header';
+    header.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+    let heading=header.querySelector('h1');
+    if(!heading){heading=node('h1');header.append(heading);}
+    heading.textContent=title;
+    const t=buildTable(),footer=node('div',undefined,'dss-page-footer');
+    page.append(header,buildMeta());
+    if(kind==='factories')page.append(factoryMethod());
+    page.append(t,footer);
+    stage.append(page);pages.push(page);return page;
+   }
    let page=addPage(),body=page.querySelector('tbody');
-   if(!rows.length){const tr=node('tr'),td=node('td',emptyText(data));td.colSpan=5;tr.append(td);body.append(tr);}
-   rows.forEach((row,index)=>{
-    const tr=rowOf(row,index);body.append(tr);
+   if(!records.length)appendEmpty(body,empty,columns);
+   records.forEach((row,index)=>{
+    const tr=buildRow(row,index);body.append(tr);
     if(page.scrollHeight>1485){
-     tr.remove();if(!body.children.length)throw Error('รายการสนับสนุนหนึ่งรายการยาวเกินหน้า A4');
+     tr.remove();
+     if(!body.children.length)throw Error('รายการหนึ่งยาวเกินหน้า A4');
      page=addPage();body=page.querySelector('tbody');body.append(tr);
-     if(page.scrollHeight>1485)throw Error('รายการสนับสนุนหนึ่งรายการยาวเกินหน้า A4');
+     if(page.scrollHeight>1485)throw Error('รายการหนึ่งยาวเกินหน้า A4');
     }
    });
+  }
+  try{
+   if(factoryData)addPages('factories','รายชื่อโรงงานในรัศมีจุดเกิดเหตุ',factoryData.rows,factoryTable,factoryRow,
+    ()=>factoryMeta(factoryData),factoryData.failed?'โหลดทะเบียนโรงงานไม่สำเร็จ':'ไม่พบโรงงานในรัศมีที่เลือก',factoryTitles.length);
+   addPages('support','ภาคผนวกข้อมูลสนับสนุนทั้งหมด',rows,table,rowOf,()=>{
+    const notes=data.failures?.length?' · บางแหล่งข้อมูลเชื่อมต่อไม่สำเร็จ':'';
+    return node('p',(data.company||'')+' · รัศมี '+data.radius+' กม. · '+rows.length+' รายการ'+notes,'support-appendix-meta');
+   },emptyText(data),5);
    const total=3+pages.length;
-   pages.forEach((page,index)=>{page.querySelector('.dss-page-footer').textContent='แหล่งข้อมูล: กนอ. · ระยะทางเส้นตรง | หน้า '+(index+4)+' / '+total;});
+   pages.forEach((page,index)=>{
+    page.querySelector('.dss-page-footer').textContent='แหล่งข้อมูล: กนอ. · ระยะทางเส้นตรง | หน้า '+(index+4)+' / '+total;
+   });
    return pages;
   }finally{stage.remove();}
  };

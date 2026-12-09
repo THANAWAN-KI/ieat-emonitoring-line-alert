@@ -1618,7 +1618,7 @@ async function downloadReportPng(){
    mapImage=(await html2canvas(window.dssLeafletMap?.getContainer()||document.getElementById('map'),{backgroundColor:'#f7f8fa',scale:2,useCORS:true,allowTaint:false,logging:false,ignoreElements:e=>e.classList?.contains('leaflet-control-container')})).toDataURL('image/png');
   }
   const mapRaster=new Image();await new Promise((resolve,reject)=>{mapRaster.onload=resolve;mapRaster.onerror=reject;mapRaster.src=mapImage});
-  const supportPages=window.dssBuildSupportAppendix?.();
+  const supportPages=window.dssBuildSupportAppendix?.(activeReport?.factoryReport);
   if(!supportPages?.length)throw Error('ภาคผนวกข้อมูลสนับสนุนยังไม่พร้อม');
   const totalPages=3+supportPages.length;
   const firstStage=document.createElement('div');firstStage.style.cssText='position:absolute;left:-100000px;top:0;width:1050px;pointer-events:none';
@@ -1696,7 +1696,9 @@ async function downloadReportPng(){
   const blobs=await Promise.all(reportCanvases.map(canvas=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('ไม่สามารถสร้างภาพรายงานได้')),'image/png'))));
   if(activeReport&&(parent.ieatCoverageReport!==activeReport||activeReport.status!=='ready'))throw Error('ผลวิเคราะห์เปลี่ยนระหว่างสร้างภาพ กรุณาดาวน์โหลดอีกครั้ง');
   for(let index=0;index<blobs.length;index++){
-   const url=URL.createObjectURL(blobs[index]),name='IEAT-DSS-'+(state.reportNo||Date.now())+'-page-'+(index+1)+'.png';window.ieatReportDownloads.push({url,name});const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+   const kind=supportPages[index-3]?.dataset.reportKind;
+   const url=URL.createObjectURL(blobs[index]),name='IEAT-DSS-'+(state.reportNo||Date.now())+'-page-'+(index+1)+(kind==='factories'?'-factories':'')+'.png';
+   window.ieatReportDownloads.push({url,name,kind});const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
    if(index===0)await new Promise(resolve=>setTimeout(resolve,500));
   }
  }catch(error){
@@ -4390,8 +4392,8 @@ html body #report#report#report#report#report#report#report#report#report#report
  document.addEventListener('DOMContentLoaded',schedule,{once:true});schedule();
 })();
 </script>
-<link rel="stylesheet" href="./dss-support-appendix.css?v=20261113">
-<script src="./dss-support-appendix.js?v=20261113"></script>
+<link rel="stylesheet" href="./dss-support-appendix.css?v=20261209-factories">
+<script src="./dss-support-appendix.js?v=20261209-factories"></script>
 <style id="weather-overlay-restored">
 html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #fieldBriefMap{position:relative!important}
 html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #fieldBriefMap #fbWeather{

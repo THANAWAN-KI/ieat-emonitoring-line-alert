@@ -17,3 +17,13 @@
 .support-appendix-header a{color:#17201d}.support-appendix-meta{padding:8px;background:#f6f9f2;border:1px solid #d6ddcf}
 .dss-support-appendix .dss-page-footer{min-height:32px;margin-top:16px;padding-top:8px;border-top:1px solid #d6ddcf;text-align:right;color:#60675d}
 @media(max-width:650px){.support-dialog-scroll .support-complete-table{min-width:650px}}
+
+.dss-factory-table th:nth-child(1){width:6%}
+.dss-factory-table th:nth-child(2){width:34%}
+.dss-factory-table th:nth-child(3),.dss-factory-table th:nth-child(4){width:16%}
+.dss-factory-table th:nth-child(5){width:17%}
+.dss-factory-table th:nth-child(6){width:11%}
+#dssFactoryReportPreview{max-width:1050px;margin:16px auto;padding:16px;border:1px solid #363a3b;background:#fff;color:#222}
+#dssFactoryReportPreview h2{font-size:1.15rem;margin:0}
+.dss-factory-preview-scroll{overflow:auto;max-height:550px}
+.dss-factory-preview-scroll table{min-width:680px}
