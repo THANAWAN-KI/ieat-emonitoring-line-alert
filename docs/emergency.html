@@ -845,7 +845,7 @@ function startArcGIS() {
         nativeMap.basemap = basemapChoice === "satellite" ? "satellite" : creamBasemap;
         candidate = new MapView({container:"map",map:nativeMap,ui:{components:["attribution"]}});
         await candidate.when();
-        styleSupportMapIcons(nativeMap);
+        styleSupportMapLayers(nativeMap);
         homeViewpoint = candidate.viewpoint.clone();
         arcLibrary = {Graphic,Circle};
         graphics = new GraphicsLayer({title:"จุดเกิดเหตุและรัศมีค้นหา"});
@@ -1057,12 +1057,26 @@ function supportIconUrl(title) {
   return category ? "data:image/svg+xml,"+encodeURIComponent(sources.badge(category)) : "";
 }
 
-function styleSupportMapIcons(webMap) {
+function styleSupportMapLayers(webMap) {
   for (const layer of webMap.allLayers) {
     if (!["feature","geojson","csv"].includes(layer.type)) continue;
-    const category=overviewSupportIcon(layer.title || "");
-    if (category==="environment") continue;
+    const title=layer.title || "";
+    const category=overviewSupportIcon(title);
+    const estateBoundary=/ขอบเขต.*นิคม|ขอบเขต.*บางปู|เขตนิคม|^นิคมอุตสาหกรรมบางปู$|industrial estate boundary/i.test(title);
+    const estatePlots=/เขตประกอบการ|แปลงโรงงาน|แปลงที่ดิน|factory parcels?/i.test(title);
+    if (category==="environment" && !estateBoundary && !estatePlots) continue;
     void layer.load().then(()=>{
+      if (layer.geometryType==="polygon" && (estateBoundary || estatePlots)) {
+        layer.renderer={
+          type:"simple",
+          symbol:{
+            type:"simple-fill",
+            color:estateBoundary ? [255,193,72,.08] : [133,208,223,.30],
+            outline:estateBoundary ? {color:"#946410",width:2.25} : {color:"#3e737a",width:.85}
+          }
+        };
+        return;
+      }
       if (!["point","multipoint"].includes(layer.geometryType)) return;
       const url=supportIconUrl(layer.title);
       if (!url) return;
