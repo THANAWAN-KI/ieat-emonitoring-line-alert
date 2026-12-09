@@ -426,6 +426,19 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
   aside #results .card > span{font-size:.65rem;padding-inline:5px}
   #sidebar-layers #layers{max-height:82px}
 }
+
+/* User-resizable information sidebar */
+@media (min-width:761px){
+  .app{--list-width:clamp(260px,35vw,560px)}
+  aside#data-sidebar{right:auto;bottom:auto;height:calc(100dvh - 2 * var(--gutter));min-height:180px;max-height:calc(100dvh - 2 * var(--gutter));}
+  #sidebar-resize-x,#sidebar-resize-y{position:absolute;z-index:12;touch-action:none;background:transparent}
+  #sidebar-resize-x{top:0;right:-5px;width:10px;height:100%;cursor:ew-resize}
+  #sidebar-resize-y{left:0;bottom:-5px;width:100%;height:10px;cursor:ns-resize}
+  #sidebar-resize-x::after{content:"";position:absolute;left:4px;top:42%;height:16%;width:2px;border-radius:2px;background:#aab9ca}
+  #sidebar-resize-y::after{content:"";position:absolute;left:42%;top:4px;width:16%;height:2px;border-radius:2px;background:#aab9ca}
+  aside#data-sidebar.is-resizing{user-select:none}
+}
+
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
 <style>
@@ -2254,5 +2267,28 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   }
 })();
 </script>
+
+<script>
+(function enableSidebarResize(){
+ const panel=document.getElementById('data-sidebar');
+ const app=document.querySelector('.app');
+ if(!panel||!app)return;
+ const x=document.createElement('div'),y=document.createElement('div');
+ x.id='sidebar-resize-x';x.setAttribute('role','separator');x.setAttribute('aria-label','ปรับความกว้างแถบข้อมูล');x.setAttribute('aria-orientation','vertical');x.tabIndex=0;
+ y.id='sidebar-resize-y';y.setAttribute('role','separator');y.setAttribute('aria-label','ปรับความสูงแถบข้อมูล');y.setAttribute('aria-orientation','horizontal');y.tabIndex=0;
+ panel.append(x,y);
+ let drag=null;
+ function begin(e,axis){if(innerWidth<=760||e.button!==0)return;e.preventDefault();const r=panel.getBoundingClientRect();drag={axis,startX:e.clientX,startY:e.clientY,width:r.width,height:r.height};panel.classList.add('is-resizing');(e.currentTarget).setPointerCapture?.(e.pointerId);}
+ function move(e){if(!drag)return;const g=parseFloat(getComputedStyle(app).getPropertyValue('--gutter'))||14;const rail=parseFloat(getComputedStyle(app).getPropertyValue('--rail-width'))||74;
+ if(drag.axis==='x'){const w=Math.max(260,Math.min(innerWidth-rail-2*g-240,drag.width+e.clientX-drag.startX));app.style.setProperty('--list-width',w+'px');}
+ else {const h=Math.max(180,Math.min(innerHeight-2*g,drag.height+e.clientY-drag.startY));panel.style.height=h+'px';panel.style.bottom='auto';}
+ }
+ function end(){drag=null;panel.classList.remove('is-resizing');}
+ x.addEventListener('pointerdown',e=>begin(e,'x'));y.addEventListener('pointerdown',e=>begin(e,'y'));
+ addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ [x,y].forEach((el,i)=>el.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const r=panel.getBoundingClientRect();if(i===0){const d=e.key==='ArrowLeft'?-20:e.key==='ArrowRight'?20:0;app.style.setProperty('--list-width',Math.max(260,Math.min(innerWidth-320,r.width+d))+'px');}else{const d=e.key==='ArrowUp'?-20:e.key==='ArrowDown'?20:0;panel.style.height=Math.max(180,Math.min(innerHeight-28,r.height+d))+'px';panel.style.bottom='auto';}}));
+})();
+</script>
+
 </body>
 </html>
