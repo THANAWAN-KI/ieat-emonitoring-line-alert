@@ -1109,12 +1109,7 @@ const bangpooResults=new Map();
 
 async function queryBangpooFeatures(url, filter, format, fields) {
   const params={...filter,f:"json",returnIdsOnly:"true"};
-  let ids;
-  if(filter.geometry){
-    const response=await fetch(url,{method:"POST",body:new URLSearchParams(params),signal:AbortSignal.timeout(25000)});
-    if(!response.ok)throw Error("Spatial query failed");
-    ids=await response.json();
-  }else ids=await json(url,params);
+  const ids=await json(url,params);
   if(ids.error)throw Error("Object IDs unavailable");
   if(ids.objectIds===null)return [];
   if(!Array.isArray(ids.objectIds))throw Error("Object IDs unavailable");
@@ -1129,31 +1124,74 @@ async function queryBangpooFeatures(url, filter, format, fields) {
   return features;
 }
 
+function coordinateExtent(coordinates){
+  const extent=[Infinity,Infinity,-Infinity,-Infinity];
+  function visit(value){
+    if(Number.isFinite(value[0]) && Number.isFinite(value[1])){
+      extent[0]=Math.min(extent[0],value[0]);
+      extent[1]=Math.min(extent[1],value[1]);
+      extent[2]=Math.max(extent[2],value[0]);
+      extent[3]=Math.max(extent[3],value[1]);
+    }else value.forEach(visit);
+  }
+  visit(coordinates);
+  return extent;
+}
+
 function getBangpooScope(){
-  bangpooScope ||= (async()=>{
-    const parcels=await queryBangpooFeatures(bangpooParcels,{where:"IEAT = N'บางปู'"},"json","IEAT");
-    if(!parcels.length)throw Error("Bangpoo parcel geometry unavailable");
-    const response=await fetch("https://utility.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer/union",{
-      method:"POST",signal:AbortSignal.timeout(25000),body:new URLSearchParams({
-        f:"json",sr:"4326",geometries:JSON.stringify({geometryType:"esriGeometryPolygon",geometries:parcels.map(item=>item.geometry)})
-      })
-    });
-    const data=await response.json();
-    if(!response.ok || !data.geometry?.rings?.length)throw Error("Bangpoo union unavailable");
-    return {...data.geometry,spatialReference:{wkid:4326}};
-  })();
+  if(!bangpooScope){
+    bangpooScope=(async()=>{
+      const parcels=await queryBangpooFeatures(bangpooParcels,{where:"IEAT = N'บางปู'"},"geojson","IEAT");
+      const polygons=parcels.flatMap(({geometry})=>
+        geometry?.type==="Polygon"?[geometry.coordinates]:geometry?.type==="MultiPolygon"?geometry.coordinates:[]
+      ).map(rings=>({rings,extent:coordinateExtent(rings)}));
+      if(!polygons.length)throw Error("Bangpoo parcel geometry unavailable");
+      return {parcels,polygons,extent:coordinateExtent(polygons.map(item=>item.rings))};
+    })();
+    bangpooScope.catch(()=>{bangpooScope=undefined;});
+  }
   return bangpooScope;
 }
 
-function inBangpoo([x,y],scope){
+function intersectsExtent(a,b){
+  return a[0]<=b[2] && a[2]>=b[0] && a[1]<=b[3] && a[3]>=b[1];
+}
+
+function pointInPolygon([x,y],rings){
   let inside=false;
-  for(const ring of scope.rings){
+  for(const ring of rings){
     for(let i=0,j=ring.length-1;i<ring.length;j=i++){
       const [xi,yi]=ring[i],[xj,yj]=ring[j];
       if((yi>y)!==(yj>y) && x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside;
     }
   }
   return inside;
+}
+
+function crossesLine(a,b,c,d){
+  const side=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+  if(!intersectsExtent(coordinateExtent([a,b]),coordinateExtent([c,d])))return false;
+  return side(a,b,c)*side(a,b,d)<=0 && side(c,d,a)*side(c,d,b)<=0;
+}
+
+function intersectsBangpoo(geometry,scope){
+  if(!geometry?.coordinates?.length)return false;
+  const {type,coordinates}=geometry;
+  const box=coordinateExtent(coordinates);
+  if(type==="Point" || type==="MultiPoint"){
+    const points=type==="Point"?[coordinates]:coordinates;
+    return scope.polygons.some(({rings,extent})=>
+      intersectsExtent(box,extent) && points.some(point=>pointInPolygon(point,rings)));
+  }
+  const polygons=type==="Polygon"?[coordinates]:type==="MultiPolygon"?coordinates:[];
+  const paths=polygons.length?polygons.flat():type==="LineString"?[coordinates]:type==="MultiLineString"?coordinates:[];
+  return scope.polygons.some(({rings,extent})=>{
+    if(!intersectsExtent(box,extent))return false;
+    if(paths.some(path=>path.some(point=>pointInPolygon(point,rings))) ||
+      polygons.some(polygon=>rings.some(ring=>ring.some(point=>pointInPolygon(point,polygon)))))return true;
+    return paths.some(path=>path.slice(1).some((point,i)=>
+      rings.some(ring=>ring.slice(1).some((vertex,j)=>crossesLine(path[i],point,ring[j],vertex)))));
+  });
 }
 
 let bangpooMonitoringFeed;
@@ -1189,17 +1227,17 @@ function scopedSupportFeatures(layer){
         return filterBangpooMonitoring(await bangpooMonitoringFeed,monitoringType);
       }
       const scope=await getBangpooScope();
+      const endpoint=layer.url.replace(/\/$/,"")+"/query";
+      if(endpoint.toLowerCase()===bangpooParcels.toLowerCase() && /เขตประกอบการ/.test(layer.title || "")){
+        return scope.parcels;
+      }
       const where=layer.layerDefinition?.definitionExpression || "1=1";
-      if(layer.layerType!=="GeoJSON")return queryBangpooFeatures(layer.url.replace(/\/$/,"")+"/query",{
-        where,geometry:JSON.stringify(scope),geometryType:"esriGeometryPolygon",inSR:"4326",spatialRel:"esriSpatialRelIntersects"
-      },"geojson","*");
-      const data=await json(layer.url);
-      if(!Array.isArray(data.features))throw Error("GeoJSON unavailable");
-      return data.features.filter(({geometry,properties})=>{
-        if(geometry?.type!=="Point" || !inBangpoo(geometry.coordinates,scope))return false;
-        return (!where.includes("IndustryZone = 'บางปู'") || properties?.IndustryZone==="บางปู") &&
-          (!where.includes("Type = 'AIR QUALITY'") || properties?.Type==="AIR QUALITY");
-      });
+      const features=layer.layerType==="GeoJSON"?(await json(layer.url)).features:
+        await queryBangpooFeatures(endpoint,{
+          where,geometry:scope.extent.join(","),geometryType:"esriGeometryEnvelope",inSR:"4326",spatialRel:"esriSpatialRelIntersects"
+        },"geojson","*");
+      if(!Array.isArray(features))throw Error("Layer geometry unavailable");
+      return features.filter(({geometry})=>intersectsBangpoo(geometry,scope));
     })();
     bangpooResults.set(layer.id,result);
     result.catch(()=>bangpooResults.delete(layer.id));
