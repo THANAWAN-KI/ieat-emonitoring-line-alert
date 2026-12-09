@@ -535,15 +535,17 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
 #data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card) > .card-symbol{align-self:center}
 #data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card) > span{margin-top:2px;font-weight:600}
 
-@media(min-width:761px){
-  .app:has(#groups:not([data-dedicated])){--gutter:16px;--rail-width:58px}
+@media(min-width:851px){
+  .app:has(#groups:not([data-dedicated])){
+    --gutter:16px;--rail-width:58px;--list-width:max(340px,calc((100vw - 96px)*.41));
+  }
   .app:has(#groups:not([data-dedicated])) .rail{
-    left:16px;top:16px;bottom:16px;padding:6px 2px;border-radius:24px;
+    left:16px;top:16px;bottom:16px;padding:6px;border-radius:24px;
     border:1px solid #edf0f3;box-shadow:0 3px 12px #253d5017;
   }
   .app:has(#groups:not([data-dedicated])) #data-sidebar{
     left:80px;top:16px;bottom:16px;width:var(--list-width);
-    padding:22px clamp(14px,2vw,30px);border:1px solid #edf0f3;
+    padding:22px clamp(14px,2.5vw,34px);border:1px solid #edf0f3;
     border-radius:24px 0 0 24px;box-shadow:none;
   }
   .app:has(#groups:not([data-dedicated]))::after{
@@ -551,7 +553,28 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
     background:#fff;pointer-events:none;
   }
 }
+#data-sidebar:has(#groups:not([data-dedicated])){
+  font:15px/1.45 Sarabun,"Noto Sans Thai Looped",sans-serif;
+}
+#data-sidebar:has(#groups:not([data-dedicated])) :is(button,input){font-family:inherit}
+#data-sidebar:has(#groups:not([data-dedicated])) > h1:not(:empty){font-size:1.45rem}
+#data-sidebar #groups:not([data-dedicated]) button{min-height:40px;padding-block:6px}
+#data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card){
+  grid-template-columns:30px minmax(0,1fr);min-height:72px;padding:8px;align-content:center;
+}
+#data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card)>strong{
+  font-size:.82rem;line-height:1.4;
+}
+#data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card)>small{
+  font-size:.75rem;
+}
+@media(min-width:1000px){
+  #data-sidebar #groups:not([data-dedicated]) ~ #results:has(.card):not(:has(.feature-card)){
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
 </head>
 
 <body>
