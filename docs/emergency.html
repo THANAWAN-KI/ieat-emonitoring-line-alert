@@ -750,6 +750,7 @@ function focus(point, zoom = 16) {
   if (map) map.setView(point, zoom);
 }
 function showAnalysis() {
+  if(selectedSupportLayer)clearScopedSelection();
   if (document.body.dataset.mobView==="map") document.querySelector('[data-mob-view="form"]').click();
   if (get("emergency-sidebar").hidden) get("sidebar-toggle").click();
   get("incidentDashboard").hidden=true;
@@ -757,6 +758,7 @@ function showAnalysis() {
   if(view) drawIncident();
 }
 function showOverview() {
+  clearScopedSelection();
   placeRequest++;
   factoryRequest++;
   get("factoryMatches").replaceChildren();
@@ -809,7 +811,7 @@ function setIncident(point, title, factoryAttributes = null) {
 }
 function home() {
   if (view && homeViewpoint) view.goTo(homeViewpoint).catch(() => {});
-  else if (map) map.fitBounds([[5.6,97.3],[20.5,105.7]],{padding:[16,16]});
+  else if (map) map.setView(initialCenter,14);
 }
 function onPick(point) {
   if (!get("measure-panel").hidden) {
@@ -858,7 +860,8 @@ function startArcGIS() {
         homeViewpoint = candidate.viewpoint.clone();
         arcLibrary = {Graphic,Circle};
         graphics = new GraphicsLayer({title:"จุดเกิดเหตุและรัศมีค้นหา"});
-        nativeMap.add(graphics);
+        scopedGraphics = new GraphicsLayer({title:"ข้อมูลที่เลือกในนิคมฯ บางปู"});
+        nativeMap.addMany([scopedGraphics,graphics]);
         view = candidate;
         candidate.on("click",event=>{
           if(event.mapPoint) onPick([event.mapPoint.latitude,event.mapPoint.longitude]);
@@ -1100,15 +1103,83 @@ function styleSupportMapLayers(webMap) {
   }
 }
 
-async function countSupportLayer(layer) {
-  if (layer.layerType === "GeoJSON") {
-    return (await queryLayer(layer)).length;
+const bangpooParcels="https://services5.arcgis.com/XbJa06Lil6auloCa/arcgis/rest/services/EPP_2026_V1/FeatureServer/0/query";
+let bangpooScope;
+const bangpooResults=new Map();
+
+async function queryBangpooFeatures(url, filter, format, fields) {
+  const params={...filter,f:"json",returnIdsOnly:"true"};
+  let ids;
+  if(filter.geometry){
+    const response=await fetch(url,{method:"POST",body:new URLSearchParams(params),signal:AbortSignal.timeout(25000)});
+    if(!response.ok)throw Error("Spatial query failed");
+    ids=await response.json();
+  }else ids=await json(url,params);
+  if(ids.error)throw Error("Object IDs unavailable");
+  if(ids.objectIds===null)return [];
+  if(!Array.isArray(ids.objectIds))throw Error("Object IDs unavailable");
+  const batches=[];
+  for(let i=0;i<ids.objectIds.length;i+=250) batches.push(ids.objectIds.slice(i,i+250));
+  const features=[];
+  for(const batch of batches){
+    const data=await json(url,{f:format,objectIds:batch.join(","),outFields:fields,outSR:"4326"});
+    if(!Array.isArray(data.features) || data.exceededTransferLimit)throw Error("Incomplete feature response");
+    features.push(...data.features);
   }
-  const data=await json(layer.url.replace(/\/$/,"") + "/query", {
-    f:"json", where:layer.layerDefinition?.definitionExpression || "1=1", returnCountOnly:"true"
-  });
-  if (!Number.isInteger(data.count) || data.count<0) throw new Error("Invalid layer count");
-  return data.count;
+  return features;
+}
+
+function getBangpooScope(){
+  bangpooScope ||= (async()=>{
+    const parcels=await queryBangpooFeatures(bangpooParcels,{where:"IEAT = N'บางปู'"},"json","IEAT");
+    if(!parcels.length)throw Error("Bangpoo parcel geometry unavailable");
+    const response=await fetch("https://utility.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer/union",{
+      method:"POST",signal:AbortSignal.timeout(25000),body:new URLSearchParams({
+        f:"json",sr:"4326",geometries:JSON.stringify({geometryType:"esriGeometryPolygon",geometries:parcels.map(item=>item.geometry)})
+      })
+    });
+    const data=await response.json();
+    if(!response.ok || !data.geometry?.rings?.length)throw Error("Bangpoo union unavailable");
+    return {...data.geometry,spatialReference:{wkid:4326}};
+  })();
+  return bangpooScope;
+}
+
+function inBangpoo([x,y],scope){
+  let inside=false;
+  for(const ring of scope.rings){
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+      const [xi,yi]=ring[i],[xj,yj]=ring[j];
+      if((yi>y)!==(yj>y) && x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside;
+    }
+  }
+  return inside;
+}
+
+function scopedSupportFeatures(layer){
+  if(!bangpooResults.has(layer.id)){
+    const result=(async()=>{
+      const scope=await getBangpooScope();
+      const where=layer.layerDefinition?.definitionExpression || "1=1";
+      if(layer.layerType!=="GeoJSON")return queryBangpooFeatures(layer.url.replace(/\/$/,"")+"/query",{
+        where,geometry:JSON.stringify(scope),geometryType:"esriGeometryPolygon",inSR:"4326",spatialRel:"esriSpatialRelIntersects"
+      },"geojson","*");
+      const data=await json(layer.url);
+      if(!Array.isArray(data.features))throw Error("GeoJSON unavailable");
+      return data.features.filter(({geometry,properties})=>{
+        if(geometry?.type!=="Point" || !inBangpoo(geometry.coordinates,scope))return false;
+        return (!where.includes("IndustryZone = 'บางปู'") || properties?.IndustryZone==="บางปู") &&
+          (!where.includes("Type = 'AIR QUALITY'") || properties?.Type==="AIR QUALITY");
+      });
+    })();
+    bangpooResults.set(layer.id,result);
+    result.catch(()=>bangpooResults.delete(layer.id));
+  }
+  return bangpooResults.get(layer.id);
+}
+
+async function countSupportLayer(layer) {
+  return (await scopedSupportFeatures(layer)).length;
 }
 
 let selectedSupportLayer, supportZoomRevision=0, supportPreview;
@@ -1125,9 +1196,11 @@ function renderLayerVisibility() {
     row.append(box,document.createTextNode(title));
     host.append(row);
   };
-  if(view){
+  if(view && selectedSupportLayer && priorMapVisibility){
+    addToggle(selectedSupportLayer.title,scopedGraphics.visible,enabled=>{scopedGraphics.visible=enabled;});
+  }else if(view){
     for(const layer of view.map.allLayers){
-      if(layer===graphics || layer.type==="group" || !layer.title) continue;
+      if(layer===graphics || layer===scopedGraphics || layer.type==="group" || !layer.title) continue;
       let visible=layer.visible;
       for(let parent=layer.parent;parent && parent!==view.map;parent=parent.parent){
         if(parent.type==="group") visible=visible && parent.visible;
@@ -1158,68 +1231,76 @@ function mapLayerFor(source) {
   return view?.map.allLayers.find(layer=>layer.id===source.id);
 }
 
+let scopedGraphics, priorMapVisibility;
+
+function clearScopedSelection(){
+  supportZoomRevision++;
+  selectedSupportLayer=undefined;
+  scopedGraphics?.removeAll();
+  supportPreview?.remove();
+  supportPreview=undefined;
+  for(const [layer,visible] of priorMapVisibility || []) layer.visible=visible;
+  priorMapVisibility=undefined;
+  get("mapNotice").hidden=true;
+  get("dashboardSupportCards").querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
+}
+
+function mapGeometry(geometry){
+  if(!geometry)return null;
+  const {type,coordinates}=geometry;
+  const spatialReference={wkid:4326};
+  if(type==="Point")return {type:"point",x:coordinates[0],y:coordinates[1],spatialReference};
+  if(type==="MultiPoint")return {type:"multipoint",points:coordinates,spatialReference};
+  if(type==="Polygon" || type==="MultiPolygon")return {type:"polygon",rings:type==="Polygon"?coordinates:coordinates.flat(),spatialReference};
+  if(type==="LineString" || type==="MultiLineString")return {type:"polyline",paths:type==="LineString"?[coordinates]:coordinates,spatialReference};
+  return null;
+}
+
 async function zoomToSupportLayer(source) {
   const revision=++supportZoomRevision;
   const title=source.title || "ชั้นข้อมูล";
-  const current=()=>revision===supportZoomRevision;
-  showMapNotice("กำลังเปิดชั้นข้อมูล "+title+"…");
-  try {
-    if(view) {
-      const targetView=view;
-      const layer=mapLayerFor(source);
-      if(!layer) throw Error("Layer unavailable");
-      await layer.load();
-      if(!current()) return;
-      for(let parent=layer;parent && parent!==targetView.map;parent=parent.parent) parent.visible=true;
-      let extent;
-      try { extent=(await layer.queryExtent())?.extent; }
-      catch { /* Some services expose only the full layer extent. */ }
-      const exact=Boolean(extent);
-      extent ||= layer.fullExtent;
-      if(!current()) return;
-      if(!extent) throw Error("Extent unavailable");
-      const target=extent.width || extent.height ? extent.expand(1.18) : {target:extent.center,zoom:16};
-      await targetView.goTo(target);
-      if(current()) {
-        renderLayerVisibility();
-        showMapNotice((exact ? "" : "ขอบเขตชั้นข้อมูล · ")+title);
-      }
-      return;
-    }
-    if(!map) return;
-    const fallbackMap=map;
-    let extent;
-    if(source.layerType!=="GeoJSON"){
-      try{
-        const data=await json(source.url.replace(/\/$/,"")+"/query",{
-          f:"json",outSR:"4326",returnExtentOnly:"true",
-          where:source.layerDefinition?.definitionExpression || "1=1"
-        });
-        extent=data.extent;
-      }catch{ /* Use the extent of the available 2D preview. */ }
-    }
-    if(!current() || map!==fallbackMap) return;
-    const records=(await queryLayer(source)).filter(record=>record.point);
-    if(!current() || map!==fallbackMap) return;
-    supportPreview?.remove();
-    supportPreview=L.layerGroup().addTo(fallbackMap);
+  showMapNotice("กำลังโหลดข้อมูลบางปู · "+title);
+  try{
+    const features=await scopedSupportFeatures(source);
+    if(revision!==supportZoomRevision)return;
     const url=supportIconUrl(title);
-    const icon=url && L.icon({iconUrl:url,iconSize:[23,23],iconAnchor:[11.5,11.5]});
-    for(const record of records){
-      const label=document.createElement("span");
-      label.textContent=record.title;
-      const marker=icon ? L.marker(record.point,{icon}) :
-        L.circleMarker(record.point,{radius:5,color:"#00747e",fillOpacity:.8});
-      marker.addTo(supportPreview).bindTooltip(label);
+    if(view){
+      if(!priorMapVisibility)priorMapVisibility=Array.from(view.map.layers)
+        .filter(layer=>layer!==graphics && layer!==scopedGraphics).map(layer=>[layer,layer.visible]);
+      for(const [layer] of priorMapVisibility)layer.visible=false;
+      scopedGraphics.removeAll();
+      scopedGraphics.title=title;
+      scopedGraphics.visible=true;
+      for(const feature of features){
+        const geometry=mapGeometry(feature.geometry);
+        if(!geometry)continue;
+        const symbol=geometry.type==="polygon"?
+          {type:"simple-fill",color:[133,208,223,.3],outline:{color:"#3e737a",width:1}} :
+          geometry.type==="polyline"?{type:"simple-line",color:"#00747e",width:2} :
+          url?{type:"picture-marker",url,width:"24px",height:"24px"}:
+          {type:"simple-marker",color:"#00747e",size:9,outline:{color:"#fff",width:1}};
+        scopedGraphics.add(new arcLibrary.Graphic({geometry,symbol}));
+      }
+      if(scopedGraphics.graphics.length===1 && scopedGraphics.graphics.getItemAt(0).geometry.type==="point"){
+        await view.goTo({target:scopedGraphics.graphics.getItemAt(0),zoom:16});
+      }else if(scopedGraphics.graphics.length){
+        await view.goTo(scopedGraphics.graphics);
+      }
+    }else if(map){
+      supportPreview?.remove();
+      const icon=url && L.icon({iconUrl:url,iconSize:[24,24],iconAnchor:[12,12]});
+      supportPreview=L.geoJSON(features,{
+        style:{color:"#3e737a",weight:1,fillColor:"#85d0df",fillOpacity:.3},
+        pointToLayer:(_,point)=>icon?L.marker(point,{icon}):L.circleMarker(point,{radius:5,color:"#00747e"})
+      }).addTo(map);
+      const bounds=supportPreview.getBounds();
+      if(bounds.isValid())map.fitBounds(bounds,{padding:[24,24],maxZoom:16});
     }
-    const bounds=extent ? L.latLngBounds([extent.ymin,extent.xmin],[extent.ymax,extent.xmax]) :
-      L.latLngBounds(records.map(record=>record.point));
-    if(!bounds.isValid()) throw Error("Extent unavailable");
-    fallbackMap.fitBounds(bounds,{padding:[24,24],maxZoom:16});
+    if(revision!==supportZoomRevision)return;
     renderLayerVisibility();
-    showMapNotice("แสดงตัวอย่าง 2D "+records.length.toLocaleString("th-TH")+" รายการ · "+title);
-  } catch(error) {
-    if(current() && error?.name!=="AbortError") showMapNotice("ซูมไปที่ "+title+" ไม่สำเร็จ");
+    showMapNotice(features.length ? title+" · "+features.length.toLocaleString("th-TH")+" รายการในนิคมฯ บางปู" : "ไม่พบ "+title+" ในนิคมฯ บางปู");
+  }catch(error){
+    if(revision===supportZoomRevision && error?.name!=="AbortError")showMapNotice("โหลดข้อมูลในนิคมฯ บางปูไม่สำเร็จ · "+title);
   }
 }
 
@@ -1251,9 +1332,10 @@ function describeSupportCard(layer) {
 function renderDashboardSupport() {
   const host=get("dashboardSupportCards");
   const status=get("supportStatus");
-  status.textContent=layers.length ?
-    "ตัวเลขคือจำนวนรายการในแต่ละชั้นข้อมูลตามขอบเขตของแผนที่ Emergency · กดการ์ดเพื่อดูตำแหน่ง" : "ไม่พบชั้นข้อมูลที่นับรายการได้ในแผนที่ Emergency";
-  for (const layer of layers) {
+  const localLayers=layers.filter(layer=>/เขตประกอบการ|หัวจ่ายน้ำ|CCTV|สถานีดับเพลิง|โรงพยาบาล|สถานีตำรวจ|ชุมชน|CEMs|AQMs|WQMs|สำนักงานนิคม.*บางปู/i.test(layer.title || ""));
+  status.textContent=localLayers.length ?
+    "นับเฉพาะรายการในขอบเขตนิคมอุตสาหกรรมบางปู · กดการ์ดเพื่อดูเฉพาะชั้นข้อมูลนั้น" : "ไม่พบชั้นข้อมูลสนับสนุนนิคมฯ บางปู";
+  for (const layer of localLayers) {
     const title=layer.title || "ชั้นข้อมูลแผนที่";
     const card=document.createElement("button");
     card.type="button";
@@ -1261,6 +1343,7 @@ function renderDashboardSupport() {
     card.setAttribute("aria-pressed","false");
     card.title="เปิดชั้นข้อมูลและซูมบนแผนที่";
     card.addEventListener("click",()=>{
+      if(selectedSupportLayer===layer){clearScopedSelection();renderLayerVisibility();return;}
       host.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
       card.setAttribute("aria-pressed","true");
       selectedSupportLayer=layer;
