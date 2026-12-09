@@ -96,17 +96,24 @@
   }finally{stage.remove();}
  }
  window.dssRenderFactoryReport=data=>{
-  document.getElementById('dssFactoryReportPreview')?.remove();
-  if(!data)return;
+  const previous=document.getElementById('dssFactoryReportPreview');
+  const pageThree=document.getElementById('dssPageThree');
+  if(!pageThree)return;
+  if(!data){
+   if(previous)previous.replaceWith(pageThree);
+   return;
+  }
   const preview=node('section');
   preview.id='dssFactoryReportPreview';
-  preview.setAttribute('aria-label',factoryTitle);
+  preview.setAttribute('aria-label','สถานี e-Monitoring และรายชื่อโรงงานในรัศมีจุดเกิดเหตุ');
   paginateFactoryReport(data).forEach((page,index)=>{
    page.classList.remove('dss-support-appendix');
    page.querySelector('.dss-page-footer').textContent='แหล่งข้อมูล: กนอ. · ระยะทางเส้นตรง | หน้า '+(index+4);
    preview.append(page);
   });
-  document.getElementById('dssPageThree')?.after(preview);
+  if(previous)previous.replaceWith(preview);
+  else pageThree.before(preview);
+  preview.prepend(pageThree);
  };
  window.dssBuildSupportAppendix=factoryData=>{
   const data=window.dssSupportReportData;
