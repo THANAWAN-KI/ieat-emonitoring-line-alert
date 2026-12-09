@@ -2274,37 +2274,46 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
 
 
 <style>
-/* Desktop: keep the panel layout; scroll only the result list vertically. */
+/* Desktop: vertical scrollbar on the OUTER left sidebar, visible on hover. */
 @media (min-width:761px){
-  #data-sidebar{overflow:hidden!important;min-height:0!important}
-  #data-sidebar #results{
-    display:grid!important;
-    max-height:min(42vh,360px)!important;
+  #data-sidebar{
+    display:flex!important;
+    flex-direction:column!important;
+    height:calc(100dvh - 32px)!important;
+    max-height:calc(100dvh - 32px)!important;
     min-height:0!important;
     overflow-y:auto!important;
     overflow-x:hidden!important;
+    scrollbar-width:thin!important;
+    scrollbar-color:transparent transparent;
     overscroll-behavior:contain;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
   }
-  #data-sidebar #results:hover{scrollbar-width:thin}
-  #data-sidebar #results::-webkit-scrollbar{width:0!important;height:0!important}
-  #data-sidebar #results:hover::-webkit-scrollbar{width:7px!important;height:0!important}
-  #data-sidebar #results::-webkit-scrollbar-track{background:transparent}
-  #data-sidebar #results::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
-  #data-sidebar #results:hover::-webkit-scrollbar-thumb{background:#9eafb8}
+  #data-sidebar:hover{
+    scrollbar-color:#8b9aa3 #eef1f2;
+  }
+  #data-sidebar > *{flex:0 0 auto!important;min-width:0}
+  #data-sidebar #results{
+    display:grid!important;
+    flex:0 0 auto!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    overflow-x:hidden!important;
+  }
+  #data-sidebar #sidebar-layers,
+  #data-sidebar #sidebar-layers #layers{
+    flex:0 0 auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  #data-sidebar::-webkit-scrollbar{width:0!important;height:0!important}
+  #data-sidebar:hover::-webkit-scrollbar{width:8px!important;height:0!important}
+  #data-sidebar::-webkit-scrollbar-track{background:transparent}
+  #data-sidebar:hover::-webkit-scrollbar-track{background:#eef1f2;border-radius:8px}
+  #data-sidebar::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
+  #data-sidebar:hover::-webkit-scrollbar-thumb{background:#8b9aa3}
   #sidebar-resize-x,#sidebar-resize-y{display:none!important}
-}
-
-/* Force consistent compact typography in every map-layer list item. */
-#data-sidebar #results .card,
-#data-sidebar #results .card strong,
-#data-sidebar #results .card small,
-#data-sidebar #results .card span,
-#data-sidebar #sidebar-layers summary,
-#data-sidebar #sidebar-layers .layer-switch,
-#data-sidebar #sidebar-layers .layer-switch span{
-  font-size:14px!important;
 }
 </style>
 
