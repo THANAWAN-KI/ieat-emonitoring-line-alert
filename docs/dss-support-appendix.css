@@ -55,3 +55,6 @@
 .dss-factory-page{--factory-report-font-size:14px}
 html body .dss-factory-page.dss-factory-page,
 html body .dss-factory-page.dss-factory-page :where(h1,h2,h3,p,span,small,strong,a,div,table,th,td){font-size:var(--factory-report-font-size)!important}
+
+.dss-factory-page .dss-factory-table{--factory-table-weight:300}
+html body .dss-factory-page .dss-factory-table :is(th,td,th *,td *){font-weight:var(--factory-table-weight)!important}
