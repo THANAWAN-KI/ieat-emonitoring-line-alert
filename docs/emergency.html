@@ -1194,6 +1194,43 @@ function intersectsBangpoo(geometry,scope){
   });
 }
 
+const nearbySupportKm=15;
+const bangpooKmPerDegree=[111.32*Math.cos(13.54*Math.PI/180),110.6];
+
+function nearbySupportLayer(title){
+  return ["fire","hospital","police","community"].includes(reportCategory(title));
+}
+
+function expandBangpooExtent(extent,km){
+  const [dx,dy]=bangpooKmPerDegree.map(scale=>km/scale);
+  return [extent[0]-dx,extent[1]-dy,extent[2]+dx,extent[3]+dy];
+}
+
+function distanceToSegmentKm(point,start,end){
+  const [sx,sy]=bangpooKmPerDegree;
+  const x=(point[0]-start[0])*sx,y=(point[1]-start[1])*sy;
+  const dx=(end[0]-start[0])*sx,dy=(end[1]-start[1])*sy;
+  const length=dx*dx+dy*dy;
+  const fraction=length ? Math.max(0,Math.min(1,(x*dx+y*dy)/length)) : 0;
+  return Math.hypot(x-fraction*dx,y-fraction*dy);
+}
+
+function nearBangpoo(geometry,scope){
+  if(!geometry?.coordinates?.length)return false;
+  const {type,coordinates}=geometry;
+  const paths=type==="Point"?[[coordinates]]:type==="MultiPoint"?coordinates.map(point=>[point]):
+    type==="LineString"?[coordinates]:type==="MultiPolygon"?coordinates.flat():coordinates;
+  const extent=expandBangpooExtent(coordinateExtent(coordinates),nearbySupportKm);
+  const closeToPaths=(point,lines)=>lines.some(line=>line.slice(1).some((end,i)=>
+    distanceToSegmentKm(point,line[i],end)<=nearbySupportKm));
+  const points=paths.flat();
+  return scope.polygons.some(({rings,extent:parcelExtent})=>
+    intersectsExtent(extent,parcelExtent) &&
+    (points.some(point=>closeToPaths(point,rings)) ||
+      rings.some(ring=>ring.some(point=>closeToPaths(point,paths))))
+  ) || intersectsBangpoo(geometry,scope);
+}
+
 let bangpooMonitoringFeed;
 
 function monitoringLayerType(title){
@@ -1232,12 +1269,14 @@ function scopedSupportFeatures(layer){
         return scope.parcels;
       }
       const where=layer.layerDefinition?.definitionExpression || "1=1";
+      const nearby=nearbySupportLayer(layer.title || "");
+      const extent=nearby ? expandBangpooExtent(scope.extent,nearbySupportKm) : scope.extent;
       const features=layer.layerType==="GeoJSON"?(await json(layer.url)).features:
         await queryBangpooFeatures(endpoint,{
-          where,geometry:scope.extent.join(","),geometryType:"esriGeometryEnvelope",inSR:"4326",spatialRel:"esriSpatialRelIntersects"
+          where,geometry:extent.join(","),geometryType:"esriGeometryEnvelope",inSR:"4326",spatialRel:"esriSpatialRelIntersects"
         },"geojson","*");
       if(!Array.isArray(features))throw Error("Layer geometry unavailable");
-      return features.filter(({geometry})=>intersectsBangpoo(geometry,scope));
+      return features.filter(({geometry})=>nearby ? nearBangpoo(geometry,scope) : intersectsBangpoo(geometry,scope));
     })();
     bangpooResults.set(layer.id,result);
     result.catch(()=>bangpooResults.delete(layer.id));
@@ -1374,7 +1413,8 @@ async function zoomToSupportLayer(source) {
     }
     if(revision!==supportZoomRevision)return;
     renderLayerVisibility();
-    showMapNotice(features.length ? title+" · "+features.length.toLocaleString("th-TH")+" รายการในนิคมฯ บางปู" : "ไม่พบ "+title+" ในนิคมฯ บางปู");
+    const area=nearbySupportLayer(title) ? "ภายใน "+nearbySupportKm+" กม. จากขอบเขตนิคมฯ บางปู" : "ในนิคมฯ บางปู";
+    showMapNotice(features.length ? title+" · "+features.length.toLocaleString("th-TH")+" รายการ "+area : "ไม่พบ "+title+" "+area);
   }catch(error){
     if(revision===supportZoomRevision && error?.name!=="AbortError")showMapNotice("โหลดข้อมูลในนิคมฯ บางปูไม่สำเร็จ · "+title);
   }
@@ -1410,7 +1450,7 @@ function renderDashboardSupport() {
   const status=get("supportStatus");
   const localLayers=layers.filter(layer=>/เขตประกอบการ|หัวจ่ายน้ำ|CCTV|สถานีดับเพลิง|โรงพยาบาล|สถานีตำรวจ|ชุมชน|CEMs|AQMs|WQMs|สำนักงานนิคม.*บางปู/i.test(layer.title || ""));
   status.textContent=localLayers.length ?
-    "นับเฉพาะรายการในขอบเขตนิคมอุตสาหกรรมบางปู · กดการ์ดเพื่อดูเฉพาะชั้นข้อมูลนั้น" : "ไม่พบชั้นข้อมูลสนับสนุนนิคมฯ บางปู";
+    "แสดงข้อมูลนิคมฯ บางปูและหน่วยสนับสนุนรอบพื้นที่ · กดการ์ดเพื่อดูเฉพาะชั้นข้อมูลนั้น" : "ไม่พบชั้นข้อมูลสนับสนุนนิคมฯ บางปู";
   for (const layer of localLayers) {
     const title=layer.title || "ชั้นข้อมูลแผนที่";
     const card=document.createElement("button");
@@ -1438,7 +1478,7 @@ function renderDashboardSupport() {
     heading.textContent=label;
     const description=document.createElement("small");
     description.className="support-description";
-    description.textContent=explanation;
+    description.textContent=nearbySupportLayer(title) ? explanation+" · ภายใน "+nearbySupportKm+" กม. จากขอบเขตนิคมฯ" : explanation;
     const count=document.createElement("strong");
     count.textContent="—";
     const state=document.createElement("small");
