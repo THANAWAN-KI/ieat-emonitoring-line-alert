@@ -39,7 +39,7 @@
  }
  function factoryRow(row,index){
   const tr=node('tr'),company=node('td'),registry=node('td');
-  company.append(node('strong',row.name),node('small',row.estate||'—'));
+  company.append(node('strong',row.name));
   registry.append(node('div','ใหม่ '+(row.registration||'—')),node('div','เดิม '+(row.previousRegistration||'—')));
   tr.append(node('td',index+1),company,registry,node('td',factoryDistance.format(row.distance)+' กม.'));
   return tr;
