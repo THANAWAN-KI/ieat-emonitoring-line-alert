@@ -452,6 +452,8 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 #nearbyList .nearby-result strong{font-weight:600}
 #nearbyList .nearby-result small{font-weight:400;color:#515452}
 #nearbyList .nearby-result>span:last-child{white-space:nowrap;font-size:.82rem;font-weight:400}
+#mapPanel .nearby-place-label{padding:2px 5px;border:1px solid #d8dee4;border-radius:4px;background:#fffffff2;box-shadow:none;color:#17212c;font:600 11px/1.3 Sarabun,sans-serif}
+#mapPanel .nearby-place-label::before{display:none}
 </style>
 </head>
 <body>
@@ -520,7 +522,7 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 <p id="nearbyFactoriesScope" role="status">เลือกจุดเกิดเหตุเพื่อค้นหาข้อมูลในรัศมี</p>
 <div id="nearbyTools" hidden>
   <div id="nearbyCategories" role="group" aria-label="หมวดข้อมูลรอบจุดเกิดเหตุ"></div>
-  <small>แผนที่แสดงจุดสำคัญที่ใกล้ที่สุดของแต่ละหมวดในรัศมี · เลือกหมวดหรือค้นหาเพื่อดูเพิ่มเติม</small>
+  <small>แสดงจุดสำคัญในรัศมี · กดหมุดเพื่อดูชื่อเต็ม หรือเลือกหมวดเพื่อกรอง</small>
   <label>กรองผลในรัศมี<input id="nearbySearch" type="search" placeholder="ชื่อสถานที่ ประเภท หรือแหล่งข้อมูล"></label>
   <div id="nearbyList"></div>
 </div>
@@ -887,8 +889,11 @@ const nearbyCategories = {
   cctv: {label:"กล้อง CCTV",color:"#6138f5"},
   business: {label:"โรงงาน / ผู้ประกอบการ",color:"#ad4b16"},
   hospital: {label:"โรงพยาบาล",color:"#e6004d"},
-  community: {label:"ชุมชน",color:"#008558"}
+  community: {label:"ชุมชน",color:"#008558"},
+  monitoring: {label:"สถานี e‑Monitoring",color:"#17677e",icon:"environment"}
 };
+const nearbyPriorityTypes=new Set(["fire","hydrant","hospital","police","community","monitoring"]);
+const nearbyResultButtons=new Map();
 const nearbySort = new Intl.Collator("th", {numeric:true});
 const nearbyDistance = new Intl.NumberFormat("th-TH", {minimumFractionDigits:2,maximumFractionDigits:2});
 const nearbyIcons = new Map();
@@ -902,7 +907,7 @@ function nearbyIcon(type) {
   if (nearbyIcons.has(type)) return nearbyIcons.get(type);
   const icon = type === "all" ?
     'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="white" d="M6 6h8v8H6zm12 0h8v8h-8zM6 18h8v8H6zm12 0h8v8h-8z"/></svg>') :
-    "data:image/svg+xml," + encodeURIComponent((window.ieatFireAnalysisSources?.badge({id:type,color:nearbyCategories[type].color}) || ""));
+    "data:image/svg+xml," + encodeURIComponent((window.ieatFireAnalysisSources?.badge({id:nearbyCategories[type].icon||type,color:nearbyCategories[type].color}) || ""));
   nearbyIcons.set(type,icon);
   return icon;
 }
@@ -970,6 +975,25 @@ function zoomNearbyGroup(group) {
   else map?.setView(group.point,targetZoom);
 }
 
+function nearbyLabel(group,point,size,occupied) {
+  if(!point || !group.row)return;
+  const name=group.row.name;
+  const text=name.length>32?name.slice(0,31)+"…":name;
+  const width=Math.min(205,Math.max(42,text.length*6.6+12)),height=21,gap=11;
+  const choices=[
+    {direction:"right",x:point.x+gap,y:point.y-height/2},
+    {direction:"left",x:point.x-gap-width,y:point.y-height/2},
+    {direction:"top",x:point.x-width/2,y:point.y-gap-height},
+    {direction:"bottom",x:point.x-width/2,y:point.y+gap}
+  ];
+  const box=choices.map(pos=>({...pos,w:width,h:height})).find(pos=>
+    pos.x>=4 && pos.y>=4 && pos.x+pos.w<=size.x-4 && pos.y+pos.h<=size.y-4 &&
+    !occupied.some(item=>pos.x<item.x+item.w && pos.x+pos.w>item.x && pos.y<item.y+item.h && pos.y+pos.h>item.y));
+  if(!box)return;
+  occupied.push(box);
+  return {text,direction:box.direction};
+}
+
 function renderNearbyMarkers() {
   const activeView=view && nearbyLayer, activeMap=!activeView && map;
   if(!activeView && !activeMap)return;
@@ -979,21 +1003,34 @@ function renderNearbyMarkers() {
       point=>map.latLngToContainerPoint(point);
     const anchor=project(incident.point);
     const size=activeView?{x:view.width,y:view.height}:map.getSize();
-    if(nearbyPriorityView)groups=nearbyMapRows.filter(row=>row!==nearbySelection)
-      .map(({point,type})=>({point,type,count:1}));
+    if(nearbyPriorityView){
+      groups=nearbyMapRows.filter(row=>row!==nearbySelection)
+        .map(row=>({point:row.point,type:row.type,count:1,row}));
+      const occupied=anchor?[{x:anchor.x-22,y:anchor.y-22,w:44,h:44}]:[];
+      for(const group of groups)group.label=nearbyLabel(group,project(group.point),size,occupied);
+    }
     else if(anchor)groups=groupNearbyMarkers(nearbyMapRows,project,anchor,size.x,size.y);
   }
   nearbyMapGroups=groups;
   const markerUrl=group=>group.count>1?nearbyClusterIcon(group.count,group.type):nearbyIcon(group.type);
   if(activeView){
     nearbyLayer.removeAll();
-    nearbyLayer.addMany(groups.map((group,index)=>{
+    nearbyLayer.addMany(groups.flatMap((group,index)=>{
       const size=group.count>1?30:17;
-      return new arcLibrary.Graphic({
-        geometry:{type:"point",latitude:group.point[0],longitude:group.point[1]},
-        symbol:{type:"picture-marker",url:markerUrl(group),width:size,height:size},
-        attributes:{nearbyGroupIndex:index}
-      });
+      const geometry={type:"point",latitude:group.point[0],longitude:group.point[1]};
+      const attributes={nearbyGroupIndex:index};
+      const marker=new arcLibrary.Graphic({geometry,attributes,
+        symbol:{type:"picture-marker",url:markerUrl(group),width:size,height:size}});
+      if(!group.label)return [marker];
+      const {text,direction}=group.label;
+      const xoffset=direction==="right"?10:direction==="left"?-10:0;
+      const yoffset=direction==="top"?13:direction==="bottom"?-13:0;
+      const label=new arcLibrary.Graphic({geometry,attributes,symbol:{
+        type:"text",text,color:"#17212c",haloColor:"#fff",haloSize:1.7,
+        font:{family:"Sarabun",size:9,weight:"bold"},xoffset,yoffset,verticalAlignment:"middle",
+        horizontalAlignment:direction==="right"?"left":direction==="left"?"right":"center"
+      }});
+      return [marker,label];
     }));
   } else {
     nearbyMarkers ??= L.layerGroup().addTo(map);
@@ -1002,10 +1039,22 @@ function renderNearbyMarkers() {
       const clustered=group.count>1,size=clustered?30:17;
       const marker=L.marker(group.point,{
         icon:L.icon({iconUrl:markerUrl(group),iconSize:[size,size],iconAnchor:[size/2,size/2]}),
-        interactive:clustered,keyboard:clustered,zIndexOffset:-1000,
-        alt:clustered?group.count+" จุด · กดเพื่อซูม":""
+        interactive:clustered||Boolean(group.row),keyboard:clustered||Boolean(group.row),zIndexOffset:-1000,
+        alt:clustered?group.count+" จุด · กดเพื่อซูม":group.row?.name||""
       }).addTo(nearbyMarkers);
       if(clustered)marker.on("click",()=>zoomNearbyGroup(group));
+      if(group.row){
+        const label=document.createElement("span");
+        label.textContent=group.label?.text||group.row.name;
+        label.title=group.row.name;
+        marker.bindTooltip(label,{permanent:Boolean(group.label),direction:group.label?.direction||"top",
+          className:"nearby-place-label",offset:group.label?.direction==="right"?[12,0]:
+            group.label?.direction==="left"?[-12,0]:group.label?.direction==="bottom"?[0,12]:[0,-12]});
+        marker.on("click",()=>{
+          if(picking || !get("measure-panel").hidden)onPick(group.point);
+          else nearbyResultButtons.get(group.row)?.click();
+        });
+      }
     }
   }
 }
@@ -1016,7 +1065,8 @@ function applyNearbyMapFilter(rows, priorityView) {
   if (view && nearbyLayer) {
     if (incident) {
       for (const layer of view.map.allLayers) {
-        if (!reportCategory(layer.title||"") || layer.type!=="feature" || layer.geometryType!=="point") continue;
+        if (!(reportCategory(layer.title||"") || monitoringLayerType(layer.title||"")) ||
+          !["feature","geojson"].includes(layer.type) || layer.geometryType!=="point") continue;
         if (!nearbyMapVisibility.has(layer)) nearbyMapVisibility.set(layer,layer.visible);
         layer.visible=false;
       }
@@ -1096,6 +1146,7 @@ function renderNearbyRows() {
     nearbySelection=undefined;
   }
   const fragment=document.createDocumentFragment();
+  nearbyResultButtons.clear();
   for (const row of rows) {
     const button=document.createElement("button");
     button.type="button";
@@ -1119,6 +1170,7 @@ function renderNearbyRows() {
       button.setAttribute("aria-pressed","true");
       focusNearby(row);
     });
+    nearbyResultButtons.set(row,button);
     fragment.append(button);
   }
   if (!rows.length && nearbyRows.length) {
@@ -1128,10 +1180,9 @@ function renderNearbyRows() {
   }
   list.replaceChildren(fragment);
   clearNearbyFocus();
-  const priorityView=nearbyCategory==="all" && !search;
-  const priorityTypes=["fire","hydrant","hospital","police","community","cctv","business"];
-  const mapRows=priorityView ? priorityTypes.map(type=>rows.find(row=>row.type===type)).filter(Boolean) : rows;
-  applyNearbyMapFilter(mapRows,priorityView);
+  const overview=nearbyCategory==="all" && !search;
+  const mapRows=overview ? rows.filter(row=>nearbyPriorityTypes.has(row.type)) : rows;
+  applyNearbyMapFilter(mapRows,overview || nearbyPriorityTypes.has(nearbyCategory) || Boolean(search));
   if(nearbySelection) focusNearby(nearbySelection,false);
 }
 
@@ -1220,9 +1271,10 @@ function compareNearby(a,b) {
 }
 
 async function loadNearbySupport(point,km) {
-  const sources=layers.map(layer=>({layer,type:reportCategory(layer.title)})).filter(item=>item.type);
+  const sources=layers.map(layer=>({layer,type:reportCategory(layer.title)||
+    (monitoringLayerType(layer.title)?"monitoring":null)})).filter(item=>item.type);
   const settled=await Promise.allSettled(sources.map(async ({layer,type})=>{
-    const records=await nearbyFeatures(layer,point,km,false);
+    const records=layer.layerType==="GeoJSON"?await queryLayer(layer):await nearbyFeatures(layer,point,km,false);
     return records.filter(item=>item.point).map(item=>({
       type,name:item.title,point:item.point,distance:distance(point,item.point),
       phone:nearbyText(Object.entries(item.attributes).find(([key,value])=>value&&/phone|tel|โทรศัพท์/i.test(key))?.[1])
@@ -1359,6 +1411,7 @@ function startArcGIS() {
           if(groups!==nearbyMapGroups)return;
           const group=groups[result?.results[0]?.graphic?.attributes?.nearbyGroupIndex];
           if(group?.count>1)zoomNearbyGroup(group);
+          else if(group?.row)nearbyResultButtons.get(group.row)?.click();
         });
         map?.remove();
         map = undefined;
