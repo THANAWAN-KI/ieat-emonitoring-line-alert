@@ -430,7 +430,7 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 <h3 id="radiusTitle">2. กำหนดประเภทเหตุและรัศมี</h3>
 <form id="radiusForm"><fieldset>
 <div class="row"><label>ประเภทเหตุ<select id="incidentType"><option>ไฟไหม้</option><option>สารเคมีรั่วไหล</option><option>อุบัติเหตุ</option><option>อื่น ๆ</option></select></label>
-<label>รัศมีค้นหา (กม.)<input id="radius" type="number" min="0.1" max="20" step="0.1" value="5" required></label></div>
+<label>รัศมีค้นหา (กม.)<input id="radius" type="number" min="0.1" max="20" step="0.1" value="1" required></label></div>
 <button id="applyRadius" disabled>อัปเดตรัศมี</button>
 </fieldset></form>
 </section>
@@ -556,7 +556,7 @@ async function loadIncidentWind(point) {
   }
 }
 let layers = [], incident, picking = false;
-let reportRadius = 5, factoryRequest = 0, placeRequest = 0;
+let reportRadius = 1, factoryRequest = 0, placeRequest = 0;
 let map, overlays, fallbackBuffer, view, homeViewpoint, graphics, pointGraphic, bufferGraphic;
 let arcLibrary, fallbackTiles, measureStart;
 let basemapChoice = "street";
