@@ -1930,7 +1930,7 @@ async function reportSupport(point, km) {
 
 async function reportWindow() {
   if (!reportFrame.getAttribute("src")) {
-    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&reportMapFit=cover&windOverlay=emergency&v=20261209-factory-columns-png";
+    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&reportMapFit=cover&windOverlay=emergency&v=20261209-factory-pages-png";
   }
   const until = Date.now()+16000;
   while (Date.now()<until) {
@@ -2001,6 +2001,8 @@ get("openReport").addEventListener("click",async ()=>{
     if (revision!==reportRevision || !result) return;
     context.summary=result;
     await window.ieatMonitoringReport?.update(context);
+    if (revision!==reportRevision) return;
+    await frame.document.fonts.ready;
     if (revision!==reportRevision) return;
     frame.dssRenderFactoryReport(context.factoryReport);
     const snapshot=await captureEmergencyMap(frame).catch(()=> "");

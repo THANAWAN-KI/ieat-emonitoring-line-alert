@@ -29,9 +29,9 @@
  window.dssOpenAllSupport=()=>{const d=ensureDialog();window.dssUpdateSupportDialog(window.dssSupportReportData);if(!d.open)d.showModal();};
  const factoryTitle='รายชื่อโรงงานในรัศมีจุดเกิดเหตุ';
  const factoryDistance=new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
- function factoryTable(label){
+ function factoryTable(){
   const t=node('table',undefined,'support-complete-table dss-factory-table'),head=node('thead'),tr=node('tr');
-  t.setAttribute('aria-label',label);
+  t.setAttribute('aria-label',factoryTitle);
   ['ลำดับ','โรงงาน / ผู้ประกอบการ','เลขทะเบียน','ระยะห่าง'].forEach(title=>{
    const th=node('th',title);th.scope='col';tr.append(th);
   });
@@ -47,8 +47,8 @@
  function appendEmpty(body,text,columns){
   const tr=node('tr'),td=node('td',text);td.colSpan=columns;tr.append(td);body.append(tr);
  }
- function factoryPage(data,exporting){
-  const page=node('section',undefined,'dss-factory-page'+(exporting?' dss-support-appendix':''));
+ function factoryPage(data){
+  const page=node('section',undefined,'dss-factory-page dss-support-appendix');
   const header=document.querySelector('#dssPageTwo .p2-header')?.cloneNode(true)||node('header');
   header.className='support-appendix-header';
   header.querySelectorAll('[id]').forEach(item=>item.removeAttribute('id'));
@@ -59,33 +59,54 @@
   for(const [label,value] of [['รัศมีค้นหา',data.km+' กม.'],['ผลค้นหา',data.failed?'โหลดทะเบียนโรงงานไม่สำเร็จ':data.rows.length+' รายการ']]){
    const fact=node('div');fact.append(node('div',label),node('strong',value));facts.append(fact);
   }
-  const list=node('div',undefined,'dss-factory-columns');
-  const left=factoryTable('รายชื่อโรงงาน คอลัมน์ซ้าย'),right=factoryTable('รายชื่อโรงงาน คอลัมน์ขวา');
-  list.append(left,right);
+  const list=node('div',undefined,'dss-factory-list'), table=factoryTable();
+  list.append(table);
   const footer=node('div',undefined,'dss-page-footer');
   page.append(header,node('div',data.company,'dss-factory-incident'),facts,
    node('h2','รายชื่อผู้ประกอบการและเลขทะเบียน'),
-   node('p','เรียงจากใกล้สุด อ่านคอลัมน์ซ้ายก่อนคอลัมน์ขวา · ระยะเส้นตรงถึงขอบแปลง (0.00 กม. เมื่ออยู่ในแปลง) · — คือไม่มีข้อมูล','dss-factory-note'),
+   node('p','เรียงจากใกล้สุด · ระยะเส้นตรงถึงขอบแปลง (0.00 กม. เมื่ออยู่ในแปลง) · — คือไม่มีข้อมูล','dss-factory-note'),
    list,footer);
-  if(!data.rows.length){
-   list.classList.add('dss-factory-empty');right.hidden=true;
-   appendEmpty(left.querySelector('tbody'),data.failed?'โหลดทะเบียนโรงงานไม่สำเร็จ':'ไม่พบโรงงานในรัศมีที่เลือก',4);
-  }
-  return {page,left:left.querySelector('tbody'),right:right.querySelector('tbody'),footer};
+  const body=table.querySelector('tbody');
+  if(!data.rows.length)appendEmpty(body,data.failed?'โหลดทะเบียนโรงงานไม่สำเร็จ':'ไม่พบโรงงานในรัศมีที่เลือก',4);
+  return {page,body,footer};
  }
- function fillFactoryColumns(layout,rows){
-  const split=Math.ceil(rows.length/2);
-  layout.left.replaceChildren(...rows.slice(0,split));
-  layout.right.replaceChildren(...rows.slice(split));
+ function paginateFactoryReport(data){
+  const stage=node('div'),pages=[];
+  stage.style.cssText='position:absolute;left:-100000px;top:0;width:1050px;pointer-events:none';
+  document.body.append(stage);
+  function addPage(){
+   const layout=factoryPage(data);
+   layout.page.dataset.reportKind='factories';
+   layout.footer.textContent='แหล่งข้อมูล: กนอ. · ระยะทางเส้นตรง | หน้า 999 / 999';
+   stage.append(layout.page);pages.push(layout.page);
+   return layout;
+  }
+  try{
+   let layout=addPage();
+   data.rows.forEach((row,index)=>{
+    const record=factoryRow(row,index);
+    layout.body.append(record);
+    if(layout.page.scrollHeight<=1485)return;
+    record.remove();
+    if(!layout.body.children.length)throw Error('รายการโรงงานยาวเกินหน้า A4');
+    layout=addPage();layout.body.append(record);
+    if(layout.page.scrollHeight>1485)throw Error('รายการโรงงานยาวเกินหน้า A4');
+   });
+   return pages;
+  }finally{stage.remove();}
  }
  window.dssRenderFactoryReport=data=>{
   document.getElementById('dssFactoryReportPreview')?.remove();
   if(!data)return;
-  const layout=factoryPage(data,false);
-  layout.page.id='dssFactoryReportPreview';
-  if(data.rows.length)fillFactoryColumns(layout,data.rows.map(factoryRow));
-  layout.footer.textContent='แหล่งข้อมูล: กนอ. · ระยะทางเส้นตรง';
-  document.getElementById('dssPageThree')?.after(layout.page);
+  const preview=node('section');
+  preview.id='dssFactoryReportPreview';
+  preview.setAttribute('aria-label',factoryTitle);
+  paginateFactoryReport(data).forEach((page,index)=>{
+   page.classList.remove('dss-support-appendix');
+   page.querySelector('.dss-page-footer').textContent='แหล่งข้อมูล: กนอ. · ระยะทางเส้นตรง | หน้า '+(index+4);
+   preview.append(page);
+  });
+  document.getElementById('dssPageThree')?.after(preview);
  };
  window.dssBuildSupportAppendix=factoryData=>{
   const data=window.dssSupportReportData;
@@ -122,30 +143,7 @@
    });
   }
   try{
-   if(factoryData){
-    const addFactoryPage=()=>{
-     const layout=factoryPage(factoryData,true);
-     layout.page.dataset.reportKind='factories';
-     layout.footer.textContent='แหล่งข้อมูล: กนอ. · ระยะทางเส้นตรง | หน้า 999 / 999';
-     stage.append(layout.page);pages.push(layout.page);
-     return layout;
-    };
-    let layout=addFactoryPage(),records=[];
-    factoryData.rows.forEach((row,index)=>{
-     const record=factoryRow(row,index);
-     records.push(record);
-     fillFactoryColumns(layout,records);
-     if(layout.page.scrollHeight>1485){
-      records.pop();
-      if(!records.length)throw Error('รายการโรงงานยาวเกินหน้า A4');
-      fillFactoryColumns(layout,records);
-      layout=addFactoryPage();
-      records=[record];
-      fillFactoryColumns(layout,records);
-      if(layout.page.scrollHeight>1485)throw Error('รายการโรงงานยาวเกินหน้า A4');
-     }
-    });
-   }
+   if(factoryData)pages.push(...paginateFactoryReport(factoryData));
    addPages('support','ภาคผนวกข้อมูลสนับสนุนทั้งหมด',rows,table,rowOf,()=>{
     const notes=data.failures?.length?' · บางแหล่งข้อมูลเชื่อมต่อไม่สำเร็จ':'';
     return node('p',(data.company||'')+' · รัศมี '+data.radius+' กม. · '+rows.length+' รายการ'+notes,'support-appendix-meta');
