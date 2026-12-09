@@ -2343,23 +2343,7 @@ void webMapLayersReady.catch(()=>{
 })();
 </script>
 
-<script>
-(function emergencyPanelResize(){
- const main=document.getElementById('riskCoverage'),panel=document.getElementById('emergency-sidebar');
- if(!main||!panel)return;
- const x=document.createElement('div'),y=document.createElement('div');
- x.id='emergency-resize-x';x.setAttribute('role','separator');x.setAttribute('aria-label','ลากเพื่อปรับความกว้างแถบข้อมูล');x.setAttribute('aria-orientation','vertical');x.tabIndex=0;
- y.id='emergency-resize-y';y.setAttribute('role','separator');y.setAttribute('aria-label','ลากเพื่อปรับความสูงแถบข้อมูล');y.setAttribute('aria-orientation','horizontal');y.tabIndex=0;
- panel.append(x,y);
- let drag=null;
- function start(e,axis){if(innerWidth<=850||e.button!==0)return;e.preventDefault();const r=panel.getBoundingClientRect();drag={axis,x:e.clientX,y:e.clientY,w:r.width,h:r.height};panel.setPointerCapture?.(e.pointerId)}
- function move(e){if(!drag)return;if(drag.axis==='x'){const width=Math.max(280,Math.min(innerWidth-400,drag.w+e.clientX-drag.x));main.style.setProperty('--emergency-side-width',width+'px')}else{const height=Math.max(180,Math.min(main.clientHeight,drag.h+e.clientY-drag.y));panel.style.setProperty('--emergency-side-height',height+'px')}}
- function end(){drag=null}
- x.addEventListener('pointerdown',e=>start(e,'x'));y.addEventListener('pointerdown',e=>start(e,'y'));
- addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end);
- [x,y].forEach((el,i)=>el.addEventListener('keydown',e=>{const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];if(!keys.includes(e.key))return;e.preventDefault();if(i===0){const d=e.key==='ArrowLeft'?-20:e.key==='ArrowRight'?20:0;main.style.setProperty('--emergency-side-width',Math.max(280,Math.min(innerWidth-400,panel.getBoundingClientRect().width+d))+'px')}else{const d=e.key==='ArrowUp'?-20:e.key==='ArrowDown'?20:0;panel.style.setProperty('--emergency-side-height',Math.max(180,Math.min(main.clientHeight,panel.getBoundingClientRect().height+d))+'px')}}));
-})();
-</script>
+
 
 </body>
 </html>
