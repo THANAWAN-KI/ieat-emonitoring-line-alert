@@ -842,6 +842,7 @@ function startArcGIS() {
         nativeMap.basemap = basemapChoice === "satellite" ? "satellite" : creamBasemap;
         candidate = new MapView({container:"map",map:nativeMap,ui:{components:["attribution"]}});
         await candidate.when();
+        styleSupportMapIcons(nativeMap);
         homeViewpoint = candidate.viewpoint.clone();
         arcLibrary = {Graphic,Circle};
         graphics = new GraphicsLayer({title:"จุดเกิดเหตุและรัศมีค้นหา"});
@@ -1031,8 +1032,10 @@ function reportCategory(title) {
 
 function overviewSupportIcon(title) {
   return reportCategory(title) ||
-    (/ดับเพลิง|กู้ภัย/.test(title) ? "fire" :
-    /ประปาหัวแดง|hydrant/i.test(title) ? "hydrant" :
+    (/หัวจ่าย|ดับเพลิง.*หัวจ่าย|ประปาหัวแดง|hydrant/i.test(title) ? "hydrant" :
+    /ดับเพลิง|กู้ภัย|fire station/i.test(title) ? "fire" :
+    /โรงพยาบาล|คลินิก|hospital/i.test(title) ? "hospital" :
+    /ตำรวจ|police/i.test(title) ? "police" :
     /กล้อง|camera/i.test(title) ? "cctv" :
     /โรงเรียน|ศึกษา/.test(title) ? "school" :
     /นิคม|ท่าเรือ/.test(title) ? "estate" :
@@ -1042,6 +1045,30 @@ function overviewSupportIcon(title) {
     /ปล่อง|CEM/i.test(title) ? "cem" :
     /ระดับน้ำ/.test(title) ? "waterWatch" :
     /น้ำเสีย/.test(title) ? "wastewater" : "environment");
+}
+
+function supportIconUrl(title) {
+  const sources=window.ieatFireAnalysisSources;
+  const category=sources?.categories.find(item=>item.id===overviewSupportIcon(title));
+  return category ? "data:image/svg+xml,"+encodeURIComponent(sources.badge(category)) : "";
+}
+
+function styleSupportMapIcons(webMap) {
+  for (const layer of webMap.allLayers) {
+    if (!["feature","geojson","csv"].includes(layer.type)) continue;
+    const category=overviewSupportIcon(layer.title || "");
+    if (category==="environment") continue;
+    void layer.load().then(()=>{
+      if (!["point","multipoint"].includes(layer.geometryType)) return;
+      const url=supportIconUrl(layer.title);
+      if (!url) return;
+      const size=category==="hydrant" || category==="cctv" ? 21 : 26;
+      layer.renderer={
+        type:"simple",
+        symbol:{type:"picture-marker",url,width:size+"px",height:size+"px"}
+      };
+    }).catch(()=>{ /* Retain the Web Map symbol if the layer fails to load. */ });
+  }
 }
 
 async function countSupportLayer(layer) {
@@ -1066,9 +1093,8 @@ function renderDashboardSupport() {
     card.className="support-metric";
     const icon=document.createElement("img");
     icon.alt="";
-    const sources=window.ieatFireAnalysisSources;
-    const category=sources?.categories.find(item=>item.id===overviewSupportIcon(title));
-    if (category) icon.src="data:image/svg+xml,"+encodeURIComponent(sources.badge(category));
+    const url=supportIconUrl(title);
+    if (url) icon.src=url;
     else icon.hidden=true;
     const detail=document.createElement("div");
     const heading=document.createElement("h3");
