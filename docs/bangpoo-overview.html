@@ -919,7 +919,10 @@ function utilityRecordFields(attributes, publicFields) {
   return fields;
 }
 
+let utilityFallbackController;
 async function loadUtilityRecords(map) {
+  const controller=new AbortController();
+  utilityFallbackController=controller;
   const groupTitle = ["", "ผังท่อประปา", "แนวเส้นท่อและบ่อพักน้ำเสีย", "แนวท่อโครงข่ายก๊าซธรรมชาติ"][dedicatedGroup];
   const filter = document.querySelector("#filter");
   let layerList = [];
@@ -927,7 +930,7 @@ async function loadUtilityRecords(map) {
   let records = [];
   let request = 0;
   const getJson = async url => {
-    const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    const response = await fetch(url, { signal: AbortSignal.any([controller.signal,AbortSignal.timeout(15000)]) });
     if (!response.ok) throw new Error("ArcGIS request failed");
     const result = await response.json();
     if (result.error) throw new Error(result.error.message);
@@ -1090,10 +1093,9 @@ async function loadUtilityRecords(map) {
       loadOverlay(layerList[0]).visible=true;
       active.push(layerList[0]);
     }
-    layerControls.replaceChildren();
-    for(let i=0;i<active.length && isCurrent() && !request;i+=4) {
-      const batch=active.slice(i,i+4).map(layer=>setOverlay(layer,true));
-      showSwitches();
+    showSwitches();
+    for(let i=0;i<active.length && isCurrent() && !request;i+=2) {
+      const batch=active.slice(i,i+2).map(layer=>setOverlay(layer,true));
       await Promise.all(batch);
       if(isCurrent()&&!request)focusSystem();
     }
@@ -1218,6 +1220,39 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   try {
     const map = new WebMap({ portalItem: { id: overviewMapId, portal: { url: "https://ieat.maps.arcgis.com" } } });
     await map.load();
+    const allLayers = map.allLayers.toArray();
+    const layers = allLayers.filter(layer => layer.type === "feature");
+    const initialVisibility = new Map(allLayers.map(layer => [layer, layer.visible]));
+    const groups = [
+      { label: "ภาพรวม", layers: layers.filter(layer => /industrial estate/i.test(layer.title)) },
+      { label: "ประปา", title: "ผังท่อประปา" },
+      { label: "น้ำเสีย", title: "แนวเส้นท่อและบ่อพักน้ำเสีย" },
+      { label: "ก๊าซ", title: "แนวท่อโครงข่ายก๊าซธรรมชาติ" }
+    ];
+    for (const group of groups.slice(1)) {
+      const parent = allLayers.find(layer => layer.type === "group" && layer.title === group.title);
+      group.layers = parent?.allLayers?.filter(layer => layer.type === "feature").toArray() || [];
+    }
+
+    const defaultGroup = groups[dedicatedGroup];
+    {
+      const allowed = new Set(defaultGroup.layers);
+      for (const layer of defaultGroup.layers) {
+        for (let parent = layer.parent; parent?.type === "group"; parent = parent.parent) allowed.add(parent);
+      }
+      for (const root of map.layers) {
+        for (const layer of [root, ...(root.allLayers?.toArray() ?? [])]) {
+          if (!allowed.has(layer)) {
+            layer.visible = false;
+            if (dedicatedGroup) {
+              layer.listMode = "hide";
+              initialVisibility.set(layer, false);
+            }
+          }
+        }
+      }
+      if (dedicatedGroup) groups[0].layers = [];
+    }
     dashboardBasemap = new Basemap({
       title: "แผนที่ถนนโทนครีม",
       baseLayers: [new TileLayer({ url: lightTileRoot })]
@@ -1235,6 +1270,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
     document.querySelector("#filter").hidden = false;
     view.on("click", event => measurePoint(event.mapPoint?.latitude, event.mapPoint?.longitude));
     sdkReady = true;
+    utilityFallbackController?.abort();
     fallbackMap?.remove();
     fallbackMap = undefined;
     fallbackTiles = undefined;
@@ -1247,38 +1283,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
         view.ui.add(new ScaleBar({ view, unit: "metric" }), "bottom-left");
         new Search({ view, container: "search" });
       });
-    const allLayers = map.allLayers.toArray();
-    const layers = allLayers.filter(layer => layer.type === "feature");
-    const initialVisibility = new Map(allLayers.map(layer => [layer, layer.visible]));
     const initialViewpoint = view.viewpoint.clone();
-    const groups = [
-      { label: "ภาพรวม", layers: layers.filter(layer => /industrial estate/i.test(layer.title)) },
-      { label: "ประปา", title: "ผังท่อประปา" },
-      { label: "น้ำเสีย", title: "แนวเส้นท่อและบ่อพักน้ำเสีย" },
-      { label: "ก๊าซ", title: "แนวท่อโครงข่ายก๊าซธรรมชาติ" }
-    ];
-    for (const group of groups.slice(1)) {
-      const parent = allLayers.find(layer => layer.type === "group" && layer.title === group.title);
-      group.layers = parent?.allLayers?.filter(layer => layer.type === "feature").toArray() || [];
-    }
-
-    const defaultGroup = groups[dedicatedGroup];
-    if (dedicatedGroup) {
-      const allowed = new Set(defaultGroup.layers);
-      for (const layer of defaultGroup.layers) {
-        for (let parent = layer.parent; parent?.type === "group"; parent = parent.parent) allowed.add(parent);
-      }
-      for (const root of map.layers) {
-        for (const layer of [root, ...(root.allLayers?.toArray() ?? [])]) {
-          if (!allowed.has(layer)) {
-            layer.visible = false;
-            layer.listMode = "hide";
-            initialVisibility.set(layer, false);
-          }
-        }
-      }
-      groups[0].layers = [];
-    }
     const tabs = document.querySelector("#groups");
     const filter = document.querySelector("#filter");
     const estateNames = {
