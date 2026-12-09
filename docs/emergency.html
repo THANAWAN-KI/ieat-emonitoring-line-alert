@@ -111,9 +111,14 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 .wind-compass svg{width:24px;height:46px;transform-origin:center;overflow:visible}
 .wind-map-arrow,.wind-speed-tag{pointer-events:none}
 .wind-map-arrow svg{display:block;width:100%;height:100%}
-.wind-speed-tag{background:#fff;color:#244e98;border:1px solid #244e98;border-radius:999px;padding:4px 8px;font:700 12px/1.35 Sarabun,sans-serif;box-shadow:0 1px 5px #123f5340;white-space:nowrap}
+.wind-speed-tag{background:#fff;color:#000;border:1px solid #6a555a;border-radius:999px;padding:4px 8px;font:700 12px/1.35 Sarabun,sans-serif;box-shadow:0 1px 5px #123f5340;white-space:nowrap}
 .wind-speed-tag::before{display:none}
-.radius-label{pointer-events:none;background:#fff;border:1px solid #00747e;border-radius:999px;box-shadow:0 1px 5px #123f5340;color:#005963;
+#layers-panel{width:min(270px,calc(100% - 84px));max-height:calc(100% - 28px);overflow:auto}
+#layerVisibilityList{display:grid;gap:5px;margin-top:6px}
+#layerVisibilityList label{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:center;min-height:30px;overflow-wrap:anywhere}
+#layerVisibilityList input{width:16px;height:16px;min-height:0;accent-color:#a61536}
+#layerVisibilityList p{font-size:.82rem}
+.radius-label{pointer-events:none;background:#fff;border:1px solid #c31f3e;border-radius:999px;box-shadow:0 1px 5px #123f5340;color:#9a1430;
   font:700 14px/1.2 Sarabun,sans-serif;text-shadow:-1px -1px 2px #fff,1px -1px 2px #fff,-1px 1px 2px #fff,1px 1px 2px #fff;white-space:nowrap}
 .radius-label::before{display:none}
 .incident-map-pin{filter:drop-shadow(0 2px 3px #54252749)}
@@ -450,6 +455,7 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 <button type="button" aria-label="วัดระยะทาง" title="วัดระยะทาง" data-panel="measure-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 12-12 6 6L9 21zM7 11l2 2m2-6 2 2m2-6 2 2"/></svg></button>
 <button type="button" aria-label="ตำแหน่งของฉัน" title="ตำแหน่งของฉัน" data-map-action="locate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4m-3 0a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg></button>
 
+<button type="button" aria-label="เปิดหรือปิดชั้นข้อมูล" title="ชั้นข้อมูลแผนที่" data-panel="layers-panel" aria-controls="layers-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></svg></button>
 <button type="button" aria-label="ข้อมูลแผนที่" title="ข้อมูลแผนที่" data-panel="info-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6m0-10h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></button>
 <button type="button" id="fullscreen" aria-label="เต็มจอ" title="เต็มจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
 </div>
@@ -459,6 +465,10 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 </section>
 <section class="map-tool-panel" id="measure-panel" hidden aria-label="วัดระยะทาง">
   <p id="measurePrompt">เลือกจุดแรกบนแผนที่</p><button type="button" id="resetMeasure">เริ่มวัดใหม่</button>
+</section>
+<section class="map-tool-panel" id="layers-panel" hidden aria-label="เปิดหรือปิดชั้นข้อมูล">
+<strong>ชั้นข้อมูลแผนที่</strong>
+<div id="layerVisibilityList"></div>
 </section>
 <section class="map-tool-panel" id="info-panel" hidden aria-label="ข้อมูลแผนที่">
   <a href="https://ieat.maps.arcgis.com/apps/mapviewer/index.html?webmap=d4dcb04303da42818915938a98ad9183" target="_blank" rel="noopener">Web Map Emergency</a>
@@ -498,7 +508,7 @@ const metadata = new Map();
 const pointMeters = radius => radius * 1000;
 const incidentIcon = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#853143" stroke-width="1.2"/><circle cx="20" cy="20" r="14.5" fill="#bd2842"/><circle cx="20" cy="20" r="7" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M20 10v3m0 14v3m-10-10h3m14 0h3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="20" r="2.8" fill="#fff"/></svg>');
 const windArrowSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 82\" aria-hidden=\"true\"><path d=\"M21 5 37 50 21 39 5 50Z\" fill=\"#000000\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
-const windMapArrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21 12 17 2 21Z" fill="#20252B" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+const windMapArrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21 12 17 2 21Z" fill="#860C28" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
 const windDirections = ["เหนือ","ตะวันออกเฉียงเหนือ","ตะวันออก","ตะวันออกเฉียงใต้","ใต้","ตะวันตกเฉียงใต้","ตะวันตก","ตะวันตกเฉียงเหนือ"];
 const windDirection = degrees => windDirections[Math.round(degrees / 45) % 8];
 let windReading, windRequest;
@@ -671,7 +681,7 @@ function drawIncident() {
       symbol: { type:"picture-marker", url:incidentIcon, width:32, height:32 } });
     bufferGraphic = new arcLibrary.Graphic({ geometry: new arcLibrary.Circle({
       center:pointGraphic.geometry, radius:reportRadius, radiusUnit:"kilometers", geodesic:true }),
-      symbol:{type:"simple-fill",color:[72,194,206,.08],outline:{color:"#00747e",width:2.5}} });
+      symbol:{type:"simple-fill",color:[222,43,71,.07],outline:{color:"#c31f3e",width:2.5}} });
     graphics.addMany([
       new arcLibrary.Graphic({geometry:bufferGraphic.geometry,
         symbol:{type:"simple-fill",style:"none",outline:{color:"#fff",width:5}}}),
@@ -685,21 +695,21 @@ function drawIncident() {
       graphics.addMany([
         new arcLibrary.Graphic({
           geometry:{type:"polygon",rings:[sector.map(([lat,lng])=>[lng,lat])],spatialReference:{wkid:4326}},
-          symbol:{type:"simple-fill",color:[74,123,222,.15],outline:{color:"#3f68a7",width:1.4,style:"short-dash"}}
+          symbol:{type:"simple-fill",color:[165,22,55,.13],outline:{color:"#a51637",width:1.4,style:"short-dash"}}
         }),
         new arcLibrary.Graphic({geometry:line,symbol:{type:"simple-line",color:"#fff",width:4.5}}),
-        new arcLibrary.Graphic({geometry:line,symbol:{type:"simple-line",color:"#20252B",width:2.4}}),
+        new arcLibrary.Graphic({geometry:line,symbol:{type:"simple-line",color:"#860C28",width:2.4}}),
         new arcLibrary.Graphic({geometry:point,symbol:{type:"simple-marker",path:"M0 -8 L6 6 L0 3 L-6 6 Z",
-          size:17,angle:(bearing-view.rotation+360)%360,color:"#20252B",outline:{color:"#fff",width:1.25}}}),
+          size:17,angle:(bearing-view.rotation+360)%360,color:"#860C28",outline:{color:"#fff",width:1.25}}}),
         new arcLibrary.Graphic({geometry:point,symbol:{
-          type:"text",text:speedLabel,color:"#244e98",haloColor:"#fff",haloSize:3,
+          type:"text",text:speedLabel,color:"#000",haloColor:"#fff",haloSize:3,
           yoffset:-15,font:{family:"Sarabun",size:10,weight:"bold"}
         }})
       ]);
     }
     graphics.add(new arcLibrary.Graphic({
       geometry:{type:"point",x:edge[0],y:edge[1],spatialReference:bufferGraphic.geometry.spatialReference},
-      symbol:{type:"text",text:radiusLabel,color:"#005963",haloColor:"#fff",haloSize:3,yoffset:10,
+      symbol:{type:"text",text:radiusLabel,color:"#9a1430",haloColor:"#fff",haloSize:3,yoffset:10,
         font:{family:"Sarabun",size:11,weight:"bold"}}
     }));
     graphics.add(pointGraphic);
@@ -711,16 +721,16 @@ function drawIncident() {
     const radius = pointMeters(reportRadius);
     L.circle(incident.point,{radius,color:"#fff",weight:6,fill:false,interactive:false}).addTo(overlays);
     fallbackBuffer = L.circle(incident.point,{
-      radius,className:"incident-radius",color:"#00747e",weight:3,fillColor:"#48c2ce",fillOpacity:.08,interactive:false
+      radius,className:"incident-radius",color:"#c31f3e",weight:3,fillColor:"#de2b47",fillOpacity:.08,interactive:false
     }).addTo(overlays);
     L.tooltip({permanent:true,direction:"top",offset:[0,-5],className:"radius-label",opacity:1})
       .setLatLng([fallbackBuffer.getBounds().getNorth(),incident.point[1]])
       .setContent(radiusLabel).addTo(overlays);
     if (tip) {
-      L.polygon(sector,{className:"wind-sector",color:"#3f68a7",weight:1.8,dashArray:"6 4",
-        fillColor:"#4a7bde",fillOpacity:.15,interactive:false}).addTo(overlays);
+      L.polygon(sector,{className:"wind-sector",color:"#a51637",weight:1.8,dashArray:"6 4",
+        fillColor:"#a51637",fillOpacity:.13,interactive:false}).addTo(overlays);
       L.polyline([incident.point,tip],{color:"#fff",weight:5,interactive:false}).addTo(overlays);
-      L.polyline([incident.point,tip],{color:"#20252B",weight:2.8,interactive:false}).addTo(overlays);
+      L.polyline([incident.point,tip],{color:"#860C28",weight:2.8,interactive:false}).addTo(overlays);
       const graphic = document.createElement("div");
       graphic.innerHTML = windMapArrowSvg;
       graphic.style.transform = "rotate(" + bearing + "deg)";
@@ -857,6 +867,7 @@ function startArcGIS() {
         map = undefined;
         get("mapFallback")?.remove();
         get("mapStatus").hidden = true;
+        renderLayerVisibility();
         drawIncident();
         if(selectedSupportLayer && !incident) void zoomToSupportLayer(selectedSupportLayer);
         else if(incident) fitIncident();
@@ -887,6 +898,7 @@ for (const button of panelButtons) {
       get(option.dataset.panel).hidden = !visible;
       option.setAttribute("aria-expanded", String(visible));
     }
+    if (id==="layers-panel" && opened) renderLayerVisibility();
     measureStart = undefined;
     get("measurePrompt").textContent = "เลือกจุดแรกบนแผนที่";
   });
@@ -1101,6 +1113,47 @@ async function countSupportLayer(layer) {
 
 let selectedSupportLayer, supportZoomRevision=0, supportPreview;
 
+function renderLayerVisibility() {
+  const host=get("layerVisibilityList");
+  host.replaceChildren();
+  const addToggle=(title,checked,onChange)=>{
+    const row=document.createElement("label");
+    const box=document.createElement("input");
+    box.type="checkbox";
+    box.checked=checked;
+    box.addEventListener("change",()=>onChange(box.checked));
+    row.append(box,document.createTextNode(title));
+    host.append(row);
+  };
+  if(view){
+    for(const layer of view.map.allLayers){
+      if(layer===graphics || layer.type==="group" || !layer.title) continue;
+      let visible=layer.visible;
+      for(let parent=layer.parent;parent && parent!==view.map;parent=parent.parent){
+        if(parent.type==="group") visible=visible && parent.visible;
+      }
+      addToggle(layer.title,visible,enabled=>{
+        layer.visible=enabled;
+        if(enabled){
+          for(let parent=layer.parent;parent && parent!==view.map;parent=parent.parent){
+            if(parent.type==="group") parent.visible=true;
+          }
+        }
+      });
+    }
+  }else if(map && supportPreview && selectedSupportLayer){
+    addToggle(selectedSupportLayer.title || "ชั้นข้อมูลตัวอย่าง",map.hasLayer(supportPreview),enabled=>{
+      if(enabled) supportPreview.addTo(map);
+      else supportPreview.remove();
+    });
+  }
+  if(!host.children.length){
+    const note=document.createElement("p");
+    note.textContent=view ? "ไม่มีชั้นข้อมูลให้เปิดหรือปิด" : "ในโหมด 2D เลือกการ์ดเพื่อโหลดชั้นข้อมูลตัวอย่างก่อน";
+    host.append(note);
+  }
+}
+
 function mapLayerFor(source) {
   return view?.map.allLayers.find(layer=>layer.id===source.id);
 }
@@ -1127,7 +1180,10 @@ async function zoomToSupportLayer(source) {
       if(!extent) throw Error("Extent unavailable");
       const target=extent.width || extent.height ? extent.expand(1.18) : {target:extent.center,zoom:16};
       await targetView.goTo(target);
-      if(current()) showMapNotice((exact ? "" : "ขอบเขตชั้นข้อมูล · ")+title);
+      if(current()) {
+        renderLayerVisibility();
+        showMapNotice((exact ? "" : "ขอบเขตชั้นข้อมูล · ")+title);
+      }
       return;
     }
     if(!map) return;
@@ -1160,6 +1216,7 @@ async function zoomToSupportLayer(source) {
       L.latLngBounds(records.map(record=>record.point));
     if(!bounds.isValid()) throw Error("Extent unavailable");
     fallbackMap.fitBounds(bounds,{padding:[24,24],maxZoom:16});
+    renderLayerVisibility();
     showMapNotice("แสดงตัวอย่าง 2D "+records.length.toLocaleString("th-TH")+" รายการ · "+title);
   } catch(error) {
     if(current() && error?.name!=="AbortError") showMapNotice("ซูมไปที่ "+title+" ไม่สำเร็จ");
@@ -1261,7 +1318,7 @@ async function reportSupport(point, km) {
 
 async function reportWindow() {
   if (!reportFrame.getAttribute("src")) {
-    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&reportMapFit=cover&windOverlay=emergency&v=2973bf3699";
+    reportFrame.src = "./dss-report.html?embedded=dashboard&theme=fire-purple&reportMapFit=cover&windOverlay=emergency&v=8306ed7f8e";
   }
   const until = Date.now()+16000;
   while (Date.now()<until) {
