@@ -1141,26 +1141,23 @@ function renderAreas() {
 }
 if (!dedicatedGroup) renderAreas();
 
-// Keep all category tabs responsive even when the ArcGIS WebMap cannot initialize.
-// In fallback mode, explain the dependency instead of leaving the controls disabled.
+// Use the dedicated system page if the overview is running in 2D.
 const categoryTabs = document.querySelector("#groups");
-for (const [index, label] of ["ภาพรวม", "ประปา", "น้ำเสีย", "ก๊าซ"].entries()) {
+for (const [index, route] of utilityRoutes.entries()) {
   const tab = categoryTabs.children[index];
   tab.disabled = false;
   tab.removeAttribute("title");
   tab.addEventListener("click", () => {
     if (sdkReady || dedicatedGroup) return;
-    for (const [activeIndex, item] of [...categoryTabs.children].entries()) {
-      item.setAttribute("aria-pressed", String(activeIndex === index));
-    }
-    if (index === 0) {
-      activeArea = null;
-      focusFallback(null);
-      renderAreas();
+    if (route) {
+      const url = new URL(location.href);
+      url.searchParams.set("map", route);
+      location.assign(url.href);
       return;
     }
-    statusText.textContent = "หมวด" + label + "ยังไม่พร้อมใช้งาน เนื่องจากเชื่อมต่อ ArcGIS WebMap ไม่สำเร็จ";
-    results.replaceChildren();
+    activeArea = null;
+    focusFallback(null);
+    renderAreas();
   });
 }
 document.querySelector("#filter").addEventListener("input", () => {
