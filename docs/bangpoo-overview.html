@@ -456,6 +456,37 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
   }
   #data-sidebar #groups:not([data-dedicated]) ~ #results .card[aria-pressed="true"]{grid-column:1/-1}
 }
+
+/* Shared visual treatment for the Bangpoo map toolbars. */
+.app .rail,.app:has(#data-sidebar:not([hidden])) .rail{
+  background:#fff;border:1px solid #edf0f3;border-radius:24px;
+  box-shadow:0 3px 12px #253d5017;
+}
+.app .rail #sidebar-toggle,.app .rail .rail-tools button{
+  background:#85d0df!important;color:#24383b!important;
+  border:1px solid #525650;box-shadow:none!important;border-radius:50%;
+}
+.app .rail #sidebar-toggle:hover,.app .rail .rail-tools button:hover{background:#b1e2eb!important}
+.app .rail .rail-tools button .tool-icon{color:inherit}
+.stage .toolbar{
+  gap:4px;padding:4px;background:#f8f5eb;border:1px solid #78786d;
+  border-top:3px solid #ffbf2c;border-radius:8px;box-shadow:0 3px 10px #27343724;
+}
+.stage .toolbar button{
+  background:#fffefa;color:#273f46;border:1px solid #cfcec0;
+  border-radius:5px;box-shadow:none;
+}
+.stage .toolbar button:hover,.stage .toolbar button[aria-expanded="true"],.stage .toolbar button[aria-pressed="true"]{
+  background:#85d0df!important;color:#183d47!important;border-color:#4b7d85;
+}
+.stage .toolbar button:focus-visible{outline-color:#23606d;outline-offset:-3px}
+.stage .toolbar .zoom-tools{
+  display:grid;background:#fffefa;border:1px solid #cfcec0;border-radius:5px;
+  overflow:hidden;box-shadow:none;
+}
+.stage .toolbar .zoom-tools button{border:0;border-radius:0}
+.stage .toolbar .zoom-tools button:first-child{border-bottom:1px solid #cfcec0;border-radius:0}
+.stage .toolbar .zoom-tools button:last-child{border-radius:0}
 </style>
 </head>
 
