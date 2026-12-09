@@ -438,6 +438,9 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 #mapPanel .zoom-tools button:first-child{border-bottom:1px solid #cfcec0;border-radius:0}
 #mapPanel .zoom-tools button:last-child{border-radius:0}
 #basemap-panel button[aria-pressed="true"]{color:#000}
+#nearbyFactoriesLink{display:inline-block;padding:7px 10px;border:1px solid #525650;background:#f8f5eb;color:#273437;text-decoration:none;font-weight:600}
+#nearbyFactoriesLink[hidden]{display:none}
+#nearbyFactoriesScope{margin:5px 0 8px}
 </style>
 </head>
 <body>
@@ -500,6 +503,11 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 <section class="step" aria-labelledby="reportTitle">
 <h3 id="reportTitle">3. ดูผลและจัดทำรายงาน</h3>
 <button id="openReport" disabled>ไปหน้ารายงาน</button>
+</section>
+<section class="step" aria-labelledby="nearbyFactoriesTitle">
+<h3 id="nearbyFactoriesTitle">4. ข้อมูลรอบจุดเกิดเหตุ</h3>
+<p id="nearbyFactoriesScope">เลือกจุดเกิดเหตุเพื่อดูรายชื่อโรงงานในรัศมี</p>
+<a id="nearbyFactoriesLink" target="_blank" rel="noopener" hidden>เปิดรายงานรายชื่อโรงงานและเลขทะเบียน</a>
 </section>
 </section>
 </aside>
@@ -822,6 +830,7 @@ function showOverview() {
   get("factoryMatches").replaceChildren();
   invalidateReport();
   incident=undefined;
+  updateNearbyFactories();
   picking=false;
   windRequest?.abort();
   windRequest=undefined;
@@ -854,10 +863,28 @@ function fitIncident() {
   if (view && bufferGraphic) view.goTo(bufferGraphic.geometry.extent.clone().expand(1.2)).catch(() => {});
   else if (map && fallbackBuffer) map.fitBounds(fallbackBuffer.getBounds().pad(.13));
 }
+function updateNearbyFactories() {
+  const link = get("nearbyFactoriesLink");
+  const scope = get("nearbyFactoriesScope");
+  link.hidden = !incident;
+  if (!incident) {
+    link.removeAttribute("href");
+    scope.textContent = "เลือกจุดเกิดเหตุเพื่อดูรายชื่อโรงงานในรัศมี";
+    return;
+  }
+  const [lat, lng] = incident.point;
+  const params = new URLSearchParams({
+    lat, lng, km: reportRadius, title: incident.title, type: get("incidentType").value
+  });
+  link.href = "./emergency-factories.html?" + params;
+  scope.textContent = incident.title + " · รัศมี " +
+    new Intl.NumberFormat("th-TH", {maximumFractionDigits: 2}).format(reportRadius) + " กม.";
+}
 function setIncident(point, title, factoryAttributes = null) {
   showAnalysis();
   invalidateReport();
   incident = {point,title,factoryAttributes};
+  updateNearbyFactories();
   void loadIncidentWind(point);
   picking = false;
   get("pick").setAttribute("aria-pressed","false");
@@ -1023,6 +1050,7 @@ get("radiusForm").addEventListener("submit",event=>{
   event.preventDefault();
   invalidateReport();
   reportRadius=Number(get("radius").value);
+  updateNearbyFactories();
   drawIncident();fitIncident();
 });
 get("placeForm").addEventListener("submit",async event=>{
@@ -1095,7 +1123,10 @@ function invalidateReport() {
   get("reportEdit").disabled = true;
   get("reportStatus").textContent = "จุดเกิดเหตุหรือรัศมีเปลี่ยนแล้ว กดไปหน้ารายงานเพื่ออัปเดต";
 }
-get("incidentType").addEventListener("change",invalidateReport);
+get("incidentType").addEventListener("change",()=>{
+  invalidateReport();
+  updateNearbyFactories();
+});
 
 function reportCategory(title) {
   if (/หัวจ่ายน้ำดับเพลิง/.test(title)) return "hydrant";
