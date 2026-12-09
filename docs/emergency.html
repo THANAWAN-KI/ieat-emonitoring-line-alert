@@ -1156,9 +1156,38 @@ function inBangpoo([x,y],scope){
   return inside;
 }
 
+let bangpooMonitoringFeed;
+
+function monitoringLayerType(title){
+  if(/AQMs/i.test(title))return "AIR QUALITY";
+  if(/WQMs/i.test(title))return "WQMS";
+  if(/CEMs/i.test(title))return "CEMS";
+  return null;
+}
+
+function filterBangpooMonitoring(data,type){
+  if(!Array.isArray(data.features))throw Error("e-Monitoring feed unavailable");
+  return data.features.filter(({geometry,properties})=>
+    properties?.IndustryZone?.trim()==="บางปู" &&
+    properties?.Type?.trim().toUpperCase()===type &&
+    !["0","9999"].includes(String(properties?.Code)) &&
+    geometry?.type==="Point" &&
+    geometry.coordinates?.slice(0,2).length===2 &&
+    geometry.coordinates.slice(0,2).every(Number.isFinite)
+  );
+}
+
 function scopedSupportFeatures(layer){
   if(!bangpooResults.has(layer.id)){
     const result=(async()=>{
+      const monitoringType=monitoringLayerType(layer.title || "");
+      if(monitoringType){
+        if(!bangpooMonitoringFeed){
+          bangpooMonitoringFeed=json("./emonitoring-stations.json");
+          bangpooMonitoringFeed.catch(()=>{bangpooMonitoringFeed=undefined;});
+        }
+        return filterBangpooMonitoring(await bangpooMonitoringFeed,monitoringType);
+      }
       const scope=await getBangpooScope();
       const where=layer.layerDefinition?.definitionExpression || "1=1";
       if(layer.layerType!=="GeoJSON")return queryBangpooFeatures(layer.url.replace(/\/$/,"")+"/query",{
@@ -1279,7 +1308,10 @@ async function zoomToSupportLayer(source) {
           geometry.type==="polyline"?{type:"simple-line",color:"#00747e",width:2} :
           url?{type:"picture-marker",url,width:"24px",height:"24px"}:
           {type:"simple-marker",color:"#00747e",size:9,outline:{color:"#fff",width:1}};
-        scopedGraphics.add(new arcLibrary.Graphic({geometry,symbol}));
+        const station=feature.properties?.StationTH;
+        scopedGraphics.add(new arcLibrary.Graphic({geometry,symbol,
+          ...(station ? {attributes:{station},popupTemplate:{title:"{station}"}} : {})
+        }));
       }
       if(scopedGraphics.graphics.length===1 && scopedGraphics.graphics.getItemAt(0).geometry.type==="point"){
         await view.goTo({target:scopedGraphics.graphics.getItemAt(0),zoom:16});
@@ -1291,7 +1323,13 @@ async function zoomToSupportLayer(source) {
       const icon=url && L.icon({iconUrl:url,iconSize:[24,24],iconAnchor:[12,12]});
       supportPreview=L.geoJSON(features,{
         style:{color:"#3e737a",weight:1,fillColor:"#85d0df",fillOpacity:.3},
-        pointToLayer:(_,point)=>icon?L.marker(point,{icon}):L.circleMarker(point,{radius:5,color:"#00747e"})
+        pointToLayer:(_,point)=>icon?L.marker(point,{icon}):L.circleMarker(point,{radius:5,color:"#00747e"}),
+        onEachFeature(feature,layer){
+          if(!feature.properties?.StationTH)return;
+          const name=document.createElement("span");
+          name.textContent=feature.properties.StationTH;
+          layer.bindTooltip(name);
+        }
       }).addTo(map);
       const bounds=supportPreview.getBounds();
       if(bounds.isValid())map.fitBounds(bounds,{padding:[24,24],maxZoom:16});
