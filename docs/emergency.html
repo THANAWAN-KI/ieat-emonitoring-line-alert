@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#dc2626">
+<meta name="theme-color" content="#ffbf2c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Emergency | EMCC</title>
@@ -29,10 +29,8 @@ input,select{width:100%;min-width:0;background:#fff;border:1px solid #cfcfc9;bor
 button{background:#fff;border:1px solid #d6d7d4;border-radius:7px;padding:7px 12px;min-height:40px;font-weight:600}
 button[aria-pressed=true],button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;flex-wrap:wrap;gap:8px}
-#status,#resultStatus{font-size:.85rem;color:#52616b;margin:8px 0;overflow-wrap:anywhere}
-details{margin-top:12px;border:1px solid var(--border);border-radius:7px;padding:9px 11px}summary{font-weight:600}
-#factoryMatches,#records{display:grid;gap:6px}#factoryMatches:empty,#records:empty{display:none}
-.record{display:grid;text-align:left;gap:5px;width:100%;font-weight:400;overflow-wrap:anywhere}.record small{font-weight:400}
+#status{font-size:.85rem;color:#52616b;margin:8px 0;overflow-wrap:anywhere}
+#factoryMatches{display:grid;gap:6px}#factoryMatches:empty{display:none}
 #mapPanel{position:relative;min-width:0;min-height:0;background:#fff}
 #map,#mapFallback{position:absolute;inset:0}.map-tools{position:absolute;z-index:500;right:12px;top:12px;display:grid;gap:6px}
 .map-tools button{width:40px;padding:0;box-shadow:0 2px 6px #1f263018}
@@ -45,19 +43,13 @@ main{border-radius:24px;overflow:hidden;box-shadow:0 3px 12px #253d5017}
 aside{background:#fff;padding:22px clamp(14px,2.5vw,34px);border-right-color:#edf0f3}
 .sidebar-title{display:flex;align-items:center;justify-content:center;min-height:43px;margin:0 0 16px;padding:8px 12px;border-radius:24px;background:var(--accent);color:#fff;font-size:1rem;font-weight:700;text-align:center}
 aside > h2{margin:0 0 10px;font-size:1rem}
-.step,aside details{min-width:0;border:1px solid var(--border);border-radius:15px;margin:0 0 9px;padding:11px 12px;background:#fff;box-shadow:0 2px 7px #2446540d}
-aside details{background:#f8faff;margin-top:10px}
-aside details[open] > summary{margin-bottom:8px}
+.step{min-width:0;border:1px solid var(--border);border-radius:15px;margin:0 0 9px;padding:11px 12px;background:#fff;box-shadow:0 2px 7px #2446540d}
 aside summary{color:#29435f}
 aside input,aside select{border-color:#e1e8f2;border-radius:10px}
 aside button{border-color:#dce7f8;background:#edf2ff;color:#2453a8;border-radius:11px}
 aside button:hover:not(:disabled){background:#dbe7ff;color:#244e98}
 aside button[aria-pressed=true],aside #openReport:not(:disabled){background:var(--accent);color:#fff;border-color:var(--accent)}
 aside #factoryMatches:not(:empty){margin-top:7px}
-aside .record{background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:12px;min-width:0;box-shadow:0 2px 7px #2446540d}
-aside .record > strong,aside .record > small{min-width:0;overflow-wrap:anywhere}
-aside .record dl{margin:5px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:8px;font-size:.84rem;overflow-wrap:anywhere}
-aside .record dd{margin:0}
 @media(max-width:850px){main{border-radius:17px}aside{padding:13px}aside .step{padding:9px 10px}}
 nav.emergency-rail{
   position:fixed;z-index:600;inset:16px auto 16px 16px;width:58px;padding:6px;
@@ -137,17 +129,32 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 #emergencyReportFrame{display:block;width:100%;height:1300px;min-height:560px;border:0;background:#fff}
 @media(max-width:850px){#report{padding:8px 0}.report-tools{padding:0 4px}}
 
-#supportSummary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 12px}
-.support-card{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;min-height:72px;padding:10px;border:1px solid #e6ebf2;border-radius:13px;background:linear-gradient(145deg,#fff,#f7f9fc);box-shadow:0 2px 8px #263b520d;text-align:left;color:#28384d}
-.support-card .support-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#edf2ff;color:#2d66de;font-size:17px}
-.support-card .support-label{display:block;font-size:12px;line-height:1.3;color:#68788a}
-.support-card .support-count{display:block;margin-top:3px;font-size:19px;line-height:1.15;font-weight:700;color:#28384d}
-.support-card small{grid-column:1/-1;color:#7a8795;font-size:10px}
-.support-card[aria-pressed=true]{border-color:#2d66de;background:#f2f6ff}
-.support-summary-caption{font-size:12px;color:#68788a;margin:2px 0 8px}
-@media(min-width:1100px){#supportSummary{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){#supportSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.support-card{padding:8px;gap:6px}.support-card .support-count{font-size:17px}}
-
+#emergency-sidebar{background:#f6f8fc}
+#incidentDashboard,#incidentAnalysis{display:grid;gap:12px}
+#incidentDashboard[hidden],#incidentAnalysis[hidden]{display:none}
+.dashboard-heading{display:grid;gap:6px}
+.dashboard-heading h1{margin:0;font-size:1.45rem;color:#233c62}
+.dashboard-actions{display:flex;flex-wrap:wrap;gap:6px}
+.dashboard-actions button:first-child{background:#2453a8;color:white}
+#incidentAnalysis .sidebar-title{margin:0}
+#factoryMatches button{text-align:left;overflow-wrap:anywhere}
+:root{--accent:#85d0df;--border:#b2b3aa;--ink:#273437}
+#emergency-sidebar{background:#fff}
+.dashboard-heading{padding:12px 14px;background:#ffbf2c;border:1px solid #39413e;box-shadow:3px 3px #eee7d6}
+.dashboard-heading h1,.dashboard-heading p{color:#273437}
+.dashboard-actions button,aside button,aside input,aside select{border:1px solid #525650;border-radius:0;background:#f8f5eb;color:#273437}
+.dashboard-actions button:first-child,.emergency-rail button,aside #openReport:not(:disabled),aside button[aria-pressed=true]{background:#85d0df;color:#24383b;border:1px solid #525650;box-shadow:none}
+aside button:hover:not(:disabled),.emergency-rail button:hover{background:#b1e2eb;color:#24383b}
+#incidentAnalysis .sidebar-title{background:#ffbf2c;color:#273437;border:1px solid #39413e;border-radius:0}
+#dashboardSupport h2{padding-bottom:6px;border-bottom:1px solid #525650}
+#supportStatus{margin:6px 0;font-size:.82rem;color:#505d61}
+#dashboardSupportCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.support-metric{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;min-height:72px;padding:8px;background:#f8f5eb;border:1px solid #b2b3aa;border-top:3px solid #85d0df}
+.support-metric img{width:30px;height:34px;object-fit:contain}
+.support-metric h3{margin:0;font-size:.82rem;overflow-wrap:anywhere}
+.support-metric strong{display:block;color:#215465;font-size:1.16rem}
+.support-metric small{color:#505d61;font-size:.74rem}
+@media(max-width:365px){#dashboardSupportCards{grid-template-columns:1fr}}
 /* Mobile App Upgrade */
 .mobile-bottom-nav,.mobile-emcc-bar,.mobile-home-link{display:none}
 @media (max-width:850px){
@@ -223,8 +230,8 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
     font-weight:700;
   }
   .mobile-emcc-tabs button[aria-pressed="true"]{
-    background:#dc2626;
-    color:#fff;
+    background:#85d0df;
+    color:#24383b;
   }
 
   nav.emergency-rail{
@@ -385,7 +392,23 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 </nav>
 <main id="riskCoverage">
 <aside id="emergency-sidebar" aria-label="วิเคราะห์เหตุฉุกเฉิน">
-<h1 class="sidebar-title">🚨 Emergency</h1>
+<section id="incidentDashboard" aria-labelledby="dashboardTitle">
+<header class="dashboard-heading">
+<h1 id="dashboardTitle">ภาพรวมเหตุฉุกเฉิน</h1>
+</header>
+<div class="dashboard-actions">
+<button id="dashboardPick" type="button">ปักหมุดวิเคราะห์เหตุ</button>
+<button id="dashboardSearch" type="button">ค้นหาจุดเกิดเหตุ</button>
+</div>
+<section id="dashboardSupport" aria-labelledby="dashboardSupportTitle">
+<h2 id="dashboardSupportTitle">ข้อมูลสนับสนุนเหตุฉุกเฉิน</h2>
+<p id="supportStatus" role="status">กำลังโหลดชั้นข้อมูลจากแผนที่ Emergency…</p>
+<div id="dashboardSupportCards"></div>
+</section>
+</section>
+<section id="incidentAnalysis" aria-labelledby="analysisTitle" hidden>
+<h2 id="analysisTitle" class="sidebar-title">วิเคราะห์เหตุฉุกเฉินรายเหตุ</h2>
+<button id="closeAnalysis" type="button">กลับภาพรวม</button>
 <h2>ค้นหาจุดเกิดเหตุ</h2>
 <section class="step" aria-labelledby="pointTitle">
 <h3 id="pointTitle">1. ระบุจุดเกิดเหตุ</h3>
@@ -412,23 +435,9 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 <h3 id="reportTitle">3. ดูผลและจัดทำรายงาน</h3>
 <button id="openReport" disabled>ไปหน้ารายงาน</button>
 </section>
-<details open><summary>ข้อมูลสนับสนุน</summary>
-<div class="support-summary-caption" id="supportSummaryCaption">ข้อมูลสนับสนุนรอบจุดเกิดเหตุ · เลือกจุดเกิดเหตุเพื่อเริ่มนับ</div>
-<div id="supportSummary" aria-label="สรุปข้อมูลสนับสนุน">
-  <button class="support-card" type="button" data-support="factory" aria-pressed="false"><span class="support-icon">🏭</span><span><span class="support-label">โรงงานทั้งหมด</span><strong class="support-count">—</strong></span></button>
-  <button class="support-card" type="button" data-support="hospital" aria-pressed="false"><span class="support-icon">＋</span><span><span class="support-label">โรงพยาบาล</span><strong class="support-count">—</strong></span></button>
-  <button class="support-card" type="button" data-support="police" aria-pressed="false"><span class="support-icon">🚓</span><span><span class="support-label">สถานีตำรวจ</span><strong class="support-count">—</strong></span></button>
-  <button class="support-card" type="button" data-support="fire" aria-pressed="false"><span class="support-icon">🚒</span><span><span class="support-label">สถานีดับเพลิง</span><strong class="support-count">—</strong></span></button>
-  <button class="support-card" type="button" data-support="community" aria-pressed="false"><span class="support-icon">🏘</span><span><span class="support-label">ชุมชนโดยรอบ</span><strong class="support-count">—</strong></span></button>
-  <button class="support-card" type="button" data-support="cctv" aria-pressed="false"><span class="support-icon">📹</span><span><span class="support-label">กล้อง CCTV</span><strong class="support-count">—</strong></span></button>
-  <button class="support-card" type="button" data-support="hydrant" aria-pressed="false"><span class="support-icon">🚰</span><span><span class="support-label">หัวจ่ายน้ำดับเพลิง</span><strong class="support-count">—</strong></span></button>
-</div>
-<label>ชั้นข้อมูล<select id="layerSelect" disabled></select></label>
-<p id="resultStatus" role="status">กำลังโหลดชั้นข้อมูล…</p>
-<div id="records"></div>
-</details>
+</section>
 </aside>
-<section id="mapPanel" aria-label="แผนที่จุดเกิดเหตุและข้อมูลสนับสนุน">
+<section id="mapPanel" aria-label="แผนที่จุดเกิดเหตุ">
 <div id="map"></div>
 <div class="map-tools" aria-label="เครื่องมือแผนที่">
 <button type="button" data-panel="search-panel" aria-expanded="false" aria-label="ค้นหาในแผนที่" title="ค้นหาในแผนที่"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></button>
@@ -486,7 +495,6 @@ const initialCenter = [13.5442, 100.6602];
 const get = id => document.getElementById(id);
 const metadata = new Map();
 const pointMeters = radius => radius * 1000;
-const recordsElement = get("records");
 const incidentIcon = "data:image/svg+xml," + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 76\"><defs><linearGradient id=\"red\" x2=\"0%\" y2=\"100%\"><stop stop-color=\"#ff6667\"/><stop offset=\"1\" stop-color=\"#f23c42\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"72\" rx=\"12\" ry=\"3\" fill=\"#652c25\" opacity=\".18\"/><path fill=\"url(#red)\" d=\"M32 1a30 30 0 0 1 9 58l-9 13-9-13A30 30 0 0 1 32 1Z\"/><circle cx=\"32\" cy=\"31\" r=\"12\" fill=\"#bf2b2b\"/></svg>");
 const windArrowSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 82\" aria-hidden=\"true\"><path d=\"M21 5 37 50 21 39 5 50Z\" fill=\"#000000\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
 const windMapArrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 19 19 11 15 3 19Z" fill="#563880" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
@@ -544,9 +552,9 @@ async function loadIncidentWind(point) {
     if (request === windRequest) updateWindCard(null);
   }
 }
-let layers = [], currentRecords = [], incident, selectedRecord, picking = false;
-let reportRadius = 5, request = 0, factoryRequest = 0, placeRequest = 0;
-let map, overlays, fallbackBuffer, radiusTooltip, view, homeViewpoint, graphics, pointGraphic, bufferGraphic, featureHighlight, lastLayerVisibility;
+let layers = [], incident, picking = false;
+let reportRadius = 5, factoryRequest = 0, placeRequest = 0;
+let map, overlays, fallbackBuffer, radiusTooltip, view, homeViewpoint, graphics, pointGraphic, bufferGraphic;
 let arcLibrary, fallbackTiles, measureStart;
 let basemapChoice = "street";
 let creamBasemap;
@@ -590,18 +598,6 @@ function supportFields(layer, info) {
   }
   if (info) for (const field of fields.keys()) if (!known.has(field)) fields.delete(field);
   return fields;
-}
-function describe(record) {
-  const detail = document.createElement("dl");
-  for (const [field, label] of record.fields) {
-    const value = record.attributes[field];
-    if (value == null || value === "" || typeof value === "object") continue;
-    const term = document.createElement("dt"), description = document.createElement("dd");
-    term.textContent = label;
-    description.textContent = String(value);
-    detail.append(term, description);
-  }
-  return detail;
 }
 function pointOf(geometry) {
   if (!geometry) return;
@@ -657,7 +653,6 @@ async function queryLayer(layer, options = {}) {
   const data = await json(layer.url.replace(/\/$/,"") + "/query", query);
   return (data.features ?? []).map(feature => toRecord(layer, feature, info, fields));
 }
-function currentLayer() { return layers[Number(get("layerSelect").value)]; }
 function drawIncident() {
   const bearing = windBearing(windReading);
   const tip = incident && bearing !== null ? windTip(incident.point,bearing,reportRadius) : null;
@@ -734,162 +729,58 @@ function drawIncident() {
       iconUrl:incidentIcon,iconSize:[48,57],iconAnchor:[24,54],className:"incident-map-pin"
     })}).addTo(overlays);
   }
-  for (const record of currentRecords) if (record.point) {
-    const dot = L.circleMarker(record.point,{radius:5,color:"#27465d",weight:1.5,fillColor:"#648ca6",fillOpacity:.85}).addTo(overlays);
-    const label = document.createElement("strong"); label.textContent=record.title;
-    const popup = document.createElement("div"); popup.append(label, describe(record)); dot.bindPopup(popup);
-    if (record === selectedRecord) dot.openPopup();
-  }
 }
 function focus(point, zoom = 16) {
   if (view) return view.goTo({center:[point[1],point[0]],zoom}).catch(() => {});
   if (map) map.setView(point, zoom);
 }
-function clearRecord() {
-  selectedRecord = undefined;
-  featureHighlight?.remove();
-  featureHighlight = undefined;
-  view?.closePopup();
-  map?.closePopup();
+function showAnalysis() {
+  if (document.body.dataset.mobView==="map") document.querySelector('[data-mob-view="form"]').click();
+  if (get("emergency-sidebar").hidden) get("sidebar-toggle").click();
+  get("incidentDashboard").hidden=true;
+  get("incidentAnalysis").hidden=false;
+  if(view) drawIncident();
 }
-function renderRecords() {
-  recordsElement.replaceChildren();
-  for (const record of currentRecords) {
-    const button = document.createElement("button");
-    button.className = "record";
-    button.setAttribute("aria-pressed", String(record === selectedRecord));
-    const name = document.createElement("strong");
-    name.textContent = record.title;
-    button.append(name);
-    if (record.km != null) {
-      const km = document.createElement("small");
-      km.textContent = "จากจุดเกิดเหตุประมาณ " + record.km.toFixed(2) + " กม.";
-      button.append(km);
-    }
-    if (record === selectedRecord) button.append(describe(record));
-    button.addEventListener("click", async () => {
-      const repeat = selectedRecord === record;
-      clearRecord();
-      if (!repeat) selectedRecord = record;
-      renderRecords();
-      if (repeat) {
-        drawIncident();
-        if (incident) fitIncident();
-        else home();
-        return;
-      }
-      if (record.point) {
-        await focus(record.point);
-        if (selectedRecord !== record) return;
-        if (view) {
-          const mapLayer = view.map.allLayers.find(layer => layer.id === record.layer.id);
-          const id = mapLayer && record.attributes[mapLayer.objectIdField];
-          if (id != null) {
-            const layerView = await view.whenLayerView(mapLayer).catch(() => null);
-            if (selectedRecord === record && layerView?.highlight) featureHighlight = layerView.highlight(id);
-          }
-        } else drawIncident();
-      }
-    });
-    recordsElement.append(button);
-  }
-}
-function showNativeLayer(source) {
-  if (!view || !source) return;
-  if (!lastLayerVisibility) lastLayerVisibility = new Map(view.map.allLayers.map(layer => [layer, layer.visible]));
-  for (const [layer, visible] of lastLayerVisibility) layer.visible = visible;
-  const selected = view.map.allLayers.find(layer => layer.id === source.id);
-  if (!selected) return;
-  for (const layer of view.map.allLayers) {
-    if (["feature","geojson"].includes(layer.type)) layer.visible = layer === selected;
-  }
-  for (let parent = selected; parent?.type && parent !== view.map; parent = parent.parent) parent.visible = true;
-}
-
-const supportKinds = [
-  {key:"factory",label:"โรงงานทั้งหมด",match:/เขตประกอบการ|โรงงาน|สถานประกอบการ/i},
-  {key:"hospital",label:"โรงพยาบาล",match:/โรงพยาบาล|hospital/i},
-  {key:"police",label:"สถานีตำรวจ",match:/สถานีตำรวจ|ตำรวจ|police/i},
-  {key:"fire",label:"สถานีดับเพลิง",match:/สถานีดับเพลิง|ดับเพลิง|fire station/i},
-  {key:"community",label:"ชุมชนโดยรอบ",match:/ชุมชน|community/i},
-  {key:"cctv",label:"กล้อง CCTV",match:/CCTV|กล้องวงจรปิด|กล้อง/i},
-  {key:"hydrant",label:"หัวจ่ายน้ำดับเพลิง",match:/หัวจ่ายน้ำดับเพลิง|หัวจ่ายดับเพลิง|hydrant/i}
-];
-let supportSummaryRequest = 0;
-let selectedSupportKind = "";
-function renderSupportSummary() {
-  for (const button of document.querySelectorAll("[data-support]")) {
-    button.setAttribute("aria-pressed",String(button.dataset.support===selectedSupportKind));
-  }
-}
-async function refreshSupportSummary() {
-  const current=++supportSummaryRequest;
-  const caption=get("supportSummaryCaption");
-  const cards=[...document.querySelectorAll("[data-support]")];
-  caption.textContent=incident
-    ? "ข้อมูลสนับสนุนภายในรัศมี "+reportRadius+" กม."
-    : "ข้อมูลสนับสนุนรอบจุดเกิดเหตุ · เลือกจุดเกิดเหตุเพื่อเริ่มนับ";
-  for(const card of cards) card.querySelector(".support-count").textContent=incident?"กำลังค้นหา…":"—";
-  if(!incident)return;
-  const settled=await Promise.all(supportKinds.map(async kind=>{
-    const matching=layers.filter(layer=>kind.match.test(layer.title));
-    if(!matching.length)return {key:kind.key,count:null,limited:false};
-    const results=await Promise.all(matching.map(layer=>queryLayer(layer,{center:incident.point,radius:reportRadius,limit:100})));
-    const records=results.flat().filter(record=>record.point && distance(incident.point,record.point)<=reportRadius);
-    return {key:kind.key,count:records.length,limited:results.some(records=>records.length>=100)};
-  }).map(p=>p.catch(()=>({key:"",count:null,limited:false}))));
-  if(current!==supportSummaryRequest)return;
-  for(const card of cards){
-    const result=settled.find(item=>item.key===card.dataset.support);
-    const count=card.querySelector(".support-count");
-    count.textContent=result?.count==null?"—":result.count.toLocaleString("th-TH")+" แห่ง";
-    card.querySelector("small")?.remove();
-    if(result?.limited){const note=document.createElement("small");note.textContent="ผลค้นหาอาจถูกจำกัด";card.append(note);}
-  }
-}
-document.querySelectorAll("[data-support]").forEach(button=>button.addEventListener("click",()=>{
-  selectedSupportKind=selectedSupportKind===button.dataset.support?"":button.dataset.support;
-  renderSupportSummary();
-  const kind=supportKinds.find(item=>item.key===selectedSupportKind);
-  const layer=kind&&layers.find(item=>kind.match.test(item.title));
-  if(layer){get("layerSelect").value=String(layers.indexOf(layer));void refresh();}
-}));
-
-async function refresh() {
-  const layer = currentLayer();
-  if (!layer) return;
-  void refreshSupportSummary();
-  const current = ++request;
-  clearRecord();
-  currentRecords = [];
-  renderRecords();
-  get("resultStatus").textContent = "กำลังโหลดรายการ…";
-  get("openReport").disabled = true;
-  showNativeLayer(layer);
+function showOverview() {
+  placeRequest++;
+  factoryRequest++;
+  get("factoryMatches").replaceChildren();
+  invalidateReport();
+  incident=undefined;
+  picking=false;
+  windRequest?.abort();
+  windRequest=undefined;
+  windReading=null;
+  get("incidentWind").hidden=true;
+  get("report").hidden=true;
+  get("applyRadius").disabled=true;
+  get("openReport").disabled=true;
+  get("pick").setAttribute("aria-pressed","false");
+  get("status").textContent="";
+  if (get("emergency-sidebar").hidden) get("sidebar-toggle").click();
+  get("incidentAnalysis").hidden=true;
+  get("incidentDashboard").hidden=false;
   drawIncident();
-  try {
-    const records = await queryLayer(layer, { center:incident?.point ?? initialCenter, radius:incident ? reportRadius : 12 });
-    if (current !== request) return;
-    currentRecords = records.filter(record => record.point).map(record => ({
-      ...record, km:incident ? distance(incident.point, record.point) : null
-    })).filter(record => record.km == null || record.km <= reportRadius);
-    if (incident) currentRecords.sort((a,b) => a.km-b.km);
-    get("resultStatus").textContent = currentRecords.length ? currentRecords.length + " รายการ" +
-      (incident ? " ในรัศมีที่เลือก" : "") + (records.length >= 100 ? " · จำกัดผลจากบริการ 100 รายการ" : "") :
-      "ไม่พบรายการในพื้นที่ค้นหา";
-    renderRecords();
-    drawIncident();
-    get("openReport").disabled = !incident;
-  } catch {
-    if (current === request) get("resultStatus").textContent = "โหลดรายการไม่สำเร็จ กรุณาเลือกชั้นข้อมูลอีกครั้ง";
-  }
+  home();
 }
+get("closeAnalysis").addEventListener("click",showOverview);
+get("dashboardSearch").addEventListener("click",()=>{
+  showAnalysis();
+  get("placeQuery").focus();
+});
+get("dashboardPick").addEventListener("click",()=>{
+  showAnalysis();
+  get("pick").click();
+  get("mapPanel").scrollIntoView({block:"nearest"});
+});
+
 function fitIncident() {
   if (!incident) return;
   if (view && bufferGraphic) view.goTo(bufferGraphic.geometry.extent.clone().expand(1.2)).catch(() => {});
   else if (map && fallbackBuffer) map.fitBounds(fallbackBuffer.getBounds().pad(.13));
 }
 function setIncident(point, title, factoryAttributes = null) {
+  showAnalysis();
   invalidateReport();
   incident = {point,title,factoryAttributes};
   void loadIncidentWind(point);
@@ -899,11 +790,11 @@ function setIncident(point, title, factoryAttributes = null) {
   get("applyRadius").disabled = false;
   drawIncident();
   fitIncident();
-  void refresh();
+  get("openReport").disabled = false;
 }
 function home() {
   if (view && homeViewpoint) view.goTo(homeViewpoint).catch(() => {});
-  else if (map) map.setView(initialCenter, 14);
+  else if (map) map.fitBounds([[5.6,97.3],[20.5,105.7]],{padding:[16,16]});
 }
 function onPick(point) {
   if (!get("measure-panel").hidden) {
@@ -921,7 +812,9 @@ function startLeaflet() {
   const host = document.createElement("div");
   host.id = "mapFallback";
   get("map").after(host);
-  map = L.map(host,{zoomControl:false,attributionControl:true}).setView(initialCenter,14);
+  map = L.map(host,{zoomControl:false,attributionControl:true});
+  if (incident) map.setView(incident.point,14);
+  else home();
   fallbackTiles = L.tileLayer(basemapTiles(),{
     maxZoom:20,maxNativeZoom:19,attribution:"Tiles © Esri"
   }).addTo(map);
@@ -958,7 +851,6 @@ function startArcGIS() {
         map = undefined;
         get("mapFallback")?.remove();
         get("mapStatus").hidden = true;
-        showNativeLayer(currentLayer());
         drawIncident();
         if(incident) fitIncident();
       } catch { candidate?.destroy(); startLeaflet(); }
@@ -978,8 +870,7 @@ for (const button of panelButtons) {
   button.addEventListener("click",()=>{
     const id = button.dataset.panel;
     if (id === "search-panel") {
-      const sidebar = get("emergency-sidebar");
-      if (sidebar.hidden) get("sidebar-toggle").click();
+      showAnalysis();
       get("placeQuery").focus();
       return;
     }
@@ -1037,7 +928,7 @@ document.addEventListener("fullscreenchange",()=>{
   fullscreenButton.title=label;
   requestAnimationFrame(()=>map?.invalidateSize());
 });
-get("overview").addEventListener("click",home);
+get("overview").addEventListener("click",showOverview);
 get("sidebar-toggle").addEventListener("click",event=>{
   const sidebar = get("emergency-sidebar");
   sidebar.hidden = !sidebar.hidden;
@@ -1048,12 +939,11 @@ get("sidebar-toggle").addEventListener("click",event=>{
   button.title = label;
   requestAnimationFrame(() => map?.invalidateSize());
 });
-get("layerSelect").addEventListener("change",refresh);
 get("radiusForm").addEventListener("submit",event=>{
   event.preventDefault();
   invalidateReport();
   reportRadius=Number(get("radius").value);
-  drawIncident();fitIncident();void refresh();
+  drawIncident();fitIncident();
 });
 get("placeForm").addEventListener("submit",async event=>{
   event.preventDefault();
@@ -1134,6 +1024,66 @@ function reportCategory(title) {
   if (/สถานีตำรวจ/.test(title)) return "police";
   if (/ชุมชน/.test(title)) return "community";
   if (/CCTV/i.test(title)) return "cctv";
+}
+
+function overviewSupportIcon(title) {
+  return reportCategory(title) ||
+    (/ดับเพลิง|กู้ภัย/.test(title) ? "fire" :
+    /ประปาหัวแดง|hydrant/i.test(title) ? "hydrant" :
+    /กล้อง|camera/i.test(title) ? "cctv" :
+    /โรงเรียน|ศึกษา/.test(title) ? "school" :
+    /นิคม|ท่าเรือ/.test(title) ? "estate" :
+    /โรงงาน|ประกอบการ/.test(title) ? "business" :
+    /คุณภาพอากาศ|AQM/i.test(title) ? "aqm" :
+    /คุณภาพน้ำ|WQM/i.test(title) ? "wqm" :
+    /ปล่อง|CEM/i.test(title) ? "cem" :
+    /ระดับน้ำ/.test(title) ? "waterWatch" :
+    /น้ำเสีย/.test(title) ? "wastewater" : "environment");
+}
+
+async function countSupportLayer(layer) {
+  if (layer.layerType === "GeoJSON") {
+    return (await queryLayer(layer)).length;
+  }
+  const data=await json(layer.url.replace(/\/$/,"") + "/query", {
+    f:"json", where:layer.layerDefinition?.definitionExpression || "1=1", returnCountOnly:"true"
+  });
+  if (!Number.isInteger(data.count) || data.count<0) throw new Error("Invalid layer count");
+  return data.count;
+}
+
+function renderDashboardSupport() {
+  const host=get("dashboardSupportCards");
+  const status=get("supportStatus");
+  status.textContent=layers.length ?
+    "จำนวนรายการทั้งหมดในแต่ละชั้นข้อมูลของแผนที่ Emergency" : "ไม่พบชั้นข้อมูลที่นับรายการได้ในแผนที่ Emergency";
+  for (const layer of layers) {
+    const title=layer.title || "ชั้นข้อมูลแผนที่";
+    const card=document.createElement("article");
+    card.className="support-metric";
+    const icon=document.createElement("img");
+    icon.alt="";
+    const sources=window.ieatFireAnalysisSources;
+    const category=sources?.categories.find(item=>item.id===overviewSupportIcon(title));
+    if (category) icon.src="data:image/svg+xml,"+encodeURIComponent(sources.badge(category));
+    else icon.hidden=true;
+    const detail=document.createElement("div");
+    const heading=document.createElement("h3");
+    heading.textContent=title;
+    const count=document.createElement("strong");
+    count.textContent="—";
+    const state=document.createElement("small");
+    state.textContent="กำลังนับ";
+    detail.append(heading,count,state);
+    card.append(icon,detail);
+    host.append(card);
+    void countSupportLayer(layer).then(value=>{
+      count.textContent=value.toLocaleString("th-TH");
+      state.textContent="รายการ";
+    }).catch(()=>{
+      state.textContent="โหลดจำนวนไม่ได้";
+    });
+  }
 }
 
 async function reportSupport(point, km) {
@@ -1315,15 +1265,13 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 void json(portal+"/sharing/rest/content/items/"+webMapId+"/data",{f:"json"}).then(data=>{
   layers=flatten(data.operationalLayers);
-  const selector=get("layerSelect");
-  for(const [index,layer] of layers.entries())selector.add(new Option(layer.title,String(index)));
-  const preferred=layers.findIndex(layer=>layer.title.includes("หัวจ่ายน้ำดับเพลิง"));
-  if(preferred>=0)selector.value=String(preferred);
-  selector.disabled=!layers.length;
   get("factoryButton").disabled=!layers.some(layer=>layer.title==="เขตประกอบการ");
-  if(layers.length)void refresh();
-  else get("resultStatus").textContent="ไม่พบชั้นข้อมูลใน Web Map";
-}).catch(()=>{get("resultStatus").textContent="เชื่อมต่อ Web Map Emergency ไม่สำเร็จ";});
+  if(document.readyState==="complete") renderDashboardSupport();
+  else window.addEventListener("load",renderDashboardSupport,{once:true});
+}).catch(()=>{
+  get("status").textContent="เชื่อมต่อ Web Map Emergency ไม่สำเร็จ";
+  get("supportStatus").textContent="โหลดชั้นข้อมูลจากแผนที่ Emergency ไม่สำเร็จ";
+});
 </script>
 <nav class="mobile-bottom-nav" aria-label="เมนูหลักมือถือ">
   <a href="./bangpoo-overview.html">
@@ -1358,6 +1306,7 @@ void json(portal+"/sharing/rest/content/items/"+webMapId+"/data",{f:"json"}).the
   buttons.forEach(btn => btn.addEventListener("click", () => {
     setView(btn.dataset.mobView);
     if (btn.dataset.mobView === "form") {
+      showAnalysis();
       document.getElementById("emergency-sidebar")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else if (btn.dataset.mobView === "map") {
       document.getElementById("mapPanel")?.scrollIntoView({ behavior: "smooth", block: "start" });
