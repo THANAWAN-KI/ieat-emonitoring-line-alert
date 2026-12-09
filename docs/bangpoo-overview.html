@@ -2295,6 +2295,17 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   #data-sidebar #results:hover::-webkit-scrollbar-thumb{background:#9eafb8}
   #sidebar-resize-x,#sidebar-resize-y{display:none!important}
 }
+
+/* Force consistent compact typography in every map-layer list item. */
+#data-sidebar #results .card,
+#data-sidebar #results .card strong,
+#data-sidebar #results .card small,
+#data-sidebar #results .card span,
+#data-sidebar #sidebar-layers summary,
+#data-sidebar #sidebar-layers .layer-switch,
+#data-sidebar #sidebar-layers .layer-switch span{
+  font-size:14px!important;
+}
 </style>
 
 
