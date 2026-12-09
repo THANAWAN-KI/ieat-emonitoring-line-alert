@@ -146,6 +146,27 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 #dashboardIncidents button{justify-self:start}
 #incidentAnalysis .sidebar-title{margin:0}
 #factoryMatches button{text-align:left;overflow-wrap:anywhere}
+:root{--accent:#85d0df;--border:#b2b3aa;--ink:#273437}
+#emergency-sidebar{background:#fff}
+.dashboard-heading{padding:12px 14px;background:#ffbf2c;border:1px solid #39413e;box-shadow:3px 3px #eee7d6}
+.dashboard-heading h1,.dashboard-heading p{color:#273437}
+.dashboard-actions button,aside button,aside input,aside select{border:1px solid #525650;border-radius:0;background:#f8f5eb;color:#273437}
+.dashboard-actions button:first-child,.emergency-rail button,aside #openReport:not(:disabled),aside button[aria-pressed=true]{background:#85d0df;color:#24383b;border:1px solid #525650;box-shadow:none}
+aside button:hover:not(:disabled),.emergency-rail button:hover{background:#b1e2eb;color:#24383b}
+#incidentAnalysis .sidebar-title{background:#ffbf2c;color:#273437;border:1px solid #39413e;border-radius:0}
+.dashboard-kpis{margin:0;gap:0;border-block:1px solid #b2b3aa;padding:8px 0}
+.dashboard-kpis div{border:0;border-radius:0;border-inline-end:1px solid #b2b3aa}
+.dashboard-kpis div:last-child{border-inline-end:0}
+.dashboard-kpis dd{color:#215465}
+#dashboardSupport h2{padding-bottom:6px;border-bottom:1px solid #525650}
+#supportStatus{margin:6px 0;font-size:.82rem;color:#505d61}
+#dashboardSupportCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.support-metric{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;min-height:72px;padding:8px;background:#f8f5eb;border:1px solid #b2b3aa;border-top:3px solid #85d0df}
+.support-metric img{width:30px;height:34px;object-fit:contain}
+.support-metric h3{margin:0;font-size:.82rem;overflow-wrap:anywhere}
+.support-metric strong{display:block;color:#215465;font-size:1.16rem}
+.support-metric small{color:#505d61;font-size:.74rem}
+@media(max-width:365px){#dashboardSupportCards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -169,6 +190,11 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 <div><dt>อยู่ระหว่างติดตาม</dt><dd id="dashboardOpen">—</dd></div>
 <div><dt>มีพิกัดบนแผนที่</dt><dd id="dashboardMapped">—</dd></div>
 </dl>
+<section id="dashboardSupport" aria-labelledby="dashboardSupportTitle">
+<h2 id="dashboardSupportTitle">ข้อมูลสนับสนุนเหตุฉุกเฉิน</h2>
+<p id="supportStatus" role="status">กำลังโหลดชั้นข้อมูลจากแผนที่ Emergency…</p>
+<div id="dashboardSupportCards"></div>
+</section>
 <div class="dashboard-filters">
 <label>ประเภทเหตุ<select id="dashboardKind"><option value="">ทุกประเภท</option><option>ไฟไหม้</option><option>สารเคมีรั่วไหล</option><option>อุบัติเหตุ</option><option>อื่น ๆ</option></select></label>
 <label>ช่วงเวลา<select id="dashboardDays"><option value="">ทั้งหมด</option><option value="7">7 วันที่ผ่านมา</option><option value="30">30 วันที่ผ่านมา</option></select></label>
@@ -905,6 +931,66 @@ function reportCategory(title) {
   if (/CCTV/i.test(title)) return "cctv";
 }
 
+function overviewSupportIcon(title) {
+  return reportCategory(title) ||
+    (/ดับเพลิง|กู้ภัย/.test(title) ? "fire" :
+    /ประปาหัวแดง|hydrant/i.test(title) ? "hydrant" :
+    /กล้อง|camera/i.test(title) ? "cctv" :
+    /โรงเรียน|ศึกษา/.test(title) ? "school" :
+    /นิคม|ท่าเรือ/.test(title) ? "estate" :
+    /โรงงาน|ประกอบการ/.test(title) ? "business" :
+    /คุณภาพอากาศ|AQM/i.test(title) ? "aqm" :
+    /คุณภาพน้ำ|WQM/i.test(title) ? "wqm" :
+    /ปล่อง|CEM/i.test(title) ? "cem" :
+    /ระดับน้ำ/.test(title) ? "waterWatch" :
+    /น้ำเสีย/.test(title) ? "wastewater" : "environment");
+}
+
+async function countSupportLayer(layer) {
+  if (layer.layerType === "GeoJSON") {
+    return (await queryLayer(layer)).length;
+  }
+  const data=await json(layer.url.replace(/\/$/,"") + "/query", {
+    f:"json", where:layer.layerDefinition?.definitionExpression || "1=1", returnCountOnly:"true"
+  });
+  if (!Number.isInteger(data.count) || data.count<0) throw new Error("Invalid layer count");
+  return data.count;
+}
+
+function renderDashboardSupport() {
+  const host=get("dashboardSupportCards");
+  const status=get("supportStatus");
+  status.textContent=layers.length ?
+    "จำนวนรายการทั้งหมดในแต่ละชั้นข้อมูลของแผนที่ Emergency" : "ไม่พบชั้นข้อมูลที่นับรายการได้ในแผนที่ Emergency";
+  for (const layer of layers) {
+    const title=layer.title || "ชั้นข้อมูลแผนที่";
+    const card=document.createElement("article");
+    card.className="support-metric";
+    const icon=document.createElement("img");
+    icon.alt="";
+    const sources=window.ieatFireAnalysisSources;
+    const category=sources?.categories.find(item=>item.id===overviewSupportIcon(title));
+    if (category) icon.src="data:image/svg+xml,"+encodeURIComponent(sources.badge(category));
+    else icon.hidden=true;
+    const detail=document.createElement("div");
+    const heading=document.createElement("h3");
+    heading.textContent=title;
+    const count=document.createElement("strong");
+    count.textContent="—";
+    const state=document.createElement("small");
+    state.textContent="กำลังนับ";
+    detail.append(heading,count,state);
+    card.append(icon,detail);
+    host.append(card);
+    void countSupportLayer(layer).then(value=>{
+      count.textContent=value.toLocaleString("th-TH");
+      state.textContent="รายการ";
+    }).catch(()=>{
+      state.textContent="โหลดจำนวนไม่ได้";
+    });
+  }
+}
+
 async function reportSupport(point, km) {
   const selected = layers.map(layer => ({layer,type:reportCategory(layer.title)})).filter(item => item.type);
   const settled = await Promise.allSettled(selected.map(async ({layer,type}) => {
@@ -1086,7 +1172,12 @@ document.addEventListener("DOMContentLoaded",()=>{
 void json(portal+"/sharing/rest/content/items/"+webMapId+"/data",{f:"json"}).then(data=>{
   layers=flatten(data.operationalLayers);
   get("factoryButton").disabled=!layers.some(layer=>layer.title==="เขตประกอบการ");
-}).catch(()=>{get("status").textContent="เชื่อมต่อ Web Map Emergency ไม่สำเร็จ";});
+  if(document.readyState==="complete") renderDashboardSupport();
+  else window.addEventListener("load",renderDashboardSupport,{once:true});
+}).catch(()=>{
+  get("status").textContent="เชื่อมต่อ Web Map Emergency ไม่สำเร็จ";
+  get("supportStatus").textContent="โหลดชั้นข้อมูลจากแผนที่ Emergency ไม่สำเร็จ";
+});
 </script>
 </body>
 </html>
