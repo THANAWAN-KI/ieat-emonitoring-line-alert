@@ -893,7 +893,6 @@ const nearbyCategories = {
   monitoring: {label:"สถานี e‑Monitoring",color:"#17677e",icon:"environment"}
 };
 const nearbyPriorityTypes=new Set(["fire","hydrant","hospital","police","community","monitoring"]);
-const nearbyOverviewTypes=new Set(["fire","hospital","police","community","monitoring"]);
 const nearbyResultButtons=new Map();
 const nearbySort = new Intl.Collator("th", {numeric:true});
 const nearbyDistance = new Intl.NumberFormat("th-TH", {minimumFractionDigits:2,maximumFractionDigits:2});
@@ -1190,7 +1189,7 @@ function renderNearbyRows() {
   list.replaceChildren(fragment);
   clearNearbyFocus();
   const overview=nearbyCategory==="all" && !search;
-  const mapRows=overview ? rows.filter(row=>nearbyOverviewTypes.has(row.type)) : rows;
+  const mapRows=overview ? rows.filter(row=>nearbyPriorityTypes.has(row.type)) : rows;
   applyNearbyMapFilter(mapRows,overview || nearbyPriorityTypes.has(nearbyCategory) || Boolean(search));
   if(nearbySelection) focusNearby(nearbySelection,false);
 }
