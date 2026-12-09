@@ -454,18 +454,23 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 #nearbyList .nearby-result>span:last-child{white-space:nowrap;font-size:.82rem;font-weight:400}
 </style>
 <style>
-
-/* Resizable emergency information panel (desktop) */
+/* Emergency sidebar resize handles */
+#riskCoverage{position:relative}
+#emergency-sidebar{position:relative;min-width:0}
+#emergency-resize-x,#emergency-resize-y{position:absolute;z-index:9999;display:grid;place-items:center;touch-action:none;user-select:none;color:#164b79;background:#dcecff;border:1px solid #8bb6df;box-shadow:0 1px 7px #193b5b35}
+#emergency-resize-x{top:0;right:0;bottom:0;width:22px;cursor:col-resize;border-radius:7px 0 0 7px}
+#emergency-resize-x::after{content:"⋮";font:bold 22px/1 Arial,sans-serif}
+#emergency-resize-y{left:0;right:0;bottom:0;height:22px;cursor:row-resize;border-radius:7px 7px 0 0}
+#emergency-resize-y::after{content:"⋯";font:bold 22px/1 Arial,sans-serif}
 @media(min-width:851px){
-  main#riskCoverage{--emergency-side-width:41%;grid-template-columns:minmax(280px,var(--emergency-side-width)) minmax(0,1fr)}
-  main#riskCoverage > aside#emergency-sidebar{position:relative;align-self:start;width:100%;height:var(--emergency-side-height,100%);max-height:100%;min-height:180px;overflow:auto;resize:none}
-  #emergency-resize-x,#emergency-resize-y{position:absolute;z-index:50;touch-action:none;display:block}
-  #emergency-resize-x{top:0;right:0;bottom:0;width:18px;cursor:ew-resize;background:linear-gradient(90deg,transparent 0 35%,#8b9bad 35% 48%,transparent 48%)}
-  #emergency-resize-y{left:0;right:0;bottom:0;height:18px;cursor:ns-resize;background:linear-gradient(180deg,transparent 0 35%,#8b9bad 35% 48%,transparent 48%)}
-  #emergency-resize-x::after{content:"↔";position:absolute;top:50%;left:0;transform:translateY(-50%);width:18px;height:38px;display:grid;place-items:center;border-radius:8px 0 0 8px;background:#e8f1ff;color:#244e7b;font:700 12px/1 Arial,sans-serif;box-shadow:0 1px 5px #152d4b30}
-  #emergency-resize-y::after{content:"↕";position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:18px;display:grid;place-items:center;border-radius:8px 8px 0 0;background:#e8f1ff;color:#244e7b;font:700 12px/1 Arial,sans-serif;box-shadow:0 1px 5px #152d4b30}
+ #riskCoverage{grid-template-columns:minmax(280px,41%) minmax(0,1fr)!important}
+ #emergency-sidebar{height:100%;max-height:100%;overflow:auto}
 }
-
+@media(max-width:850px){
+ #emergency-sidebar{width:100%;height:auto;min-height:220px;max-height:none;padding-bottom:30px}
+ #emergency-resize-x{display:none}
+ #emergency-resize-y{height:24px}
+}
 </style>
 </head>
 <body>
@@ -2361,3 +2366,44 @@ void webMapLayersReady.catch(()=>{
 
 </body>
 </html>
+
+<script>
+(function(){
+ const main=document.getElementById('riskCoverage');
+ const panel=document.getElementById('emergency-sidebar');
+ if(!main||!panel||panel.dataset.resizeReady)return;
+ panel.dataset.resizeReady='1';
+ const x=document.createElement('div'),y=document.createElement('div');
+ x.id='emergency-resize-x';x.title='ลากเพื่อปรับความกว้าง';x.setAttribute('aria-label','ปรับความกว้างแถบข้อมูล');x.setAttribute('role','separator');
+ y.id='emergency-resize-y';y.title='ลากเพื่อปรับความสูง';y.setAttribute('aria-label','ปรับความสูงแถบข้อมูล');y.setAttribute('role','separator');
+ panel.append(x,y);
+ let drag=null;
+ function begin(e,axis){
+   if(e.button!==undefined&&e.button!==0)return;
+   e.preventDefault();e.stopPropagation();
+   const r=panel.getBoundingClientRect();
+   drag={axis,startX:e.clientX,startY:e.clientY,width:r.width,height:r.height};
+   document.body.style.cursor=axis==='x'?'col-resize':'row-resize';
+   document.body.style.userSelect='none';
+ }
+ function move(e){
+   if(!drag)return;
+   if(drag.axis==='x'&&window.innerWidth>850){
+     const w=Math.max(280,Math.min(window.innerWidth-360,drag.width+e.clientX-drag.startX));
+     main.style.gridTemplateColumns=w+'px minmax(0,1fr)';
+   }else if(drag.axis==='y'){
+     const h=Math.max(220,Math.min(window.innerHeight-80,drag.height+e.clientY-drag.startY));
+     panel.style.height=h+'px';
+     panel.style.minHeight='0';
+     panel.style.maxHeight='none';
+     panel.style.alignSelf='start';
+   }
+ }
+ function end(){drag=null;document.body.style.cursor='';document.body.style.userSelect=''}
+ x.addEventListener('pointerdown',e=>begin(e,'x'));
+ y.addEventListener('pointerdown',e=>begin(e,'y'));
+ document.addEventListener('pointermove',move);
+ document.addEventListener('pointerup',end);
+ document.addEventListener('pointercancel',end);
+})();
+</script>
