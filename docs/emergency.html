@@ -522,7 +522,7 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 <p id="nearbyFactoriesScope" role="status">เลือกจุดเกิดเหตุเพื่อค้นหาข้อมูลในรัศมี</p>
 <div id="nearbyTools" hidden>
   <div id="nearbyCategories" role="group" aria-label="หมวดข้อมูลรอบจุดเกิดเหตุ"></div>
-  <small>แสดงจุดสำคัญในรัศมี · กดหมุดเพื่อดูชื่อเต็ม หรือเลือกหมวดเพื่อกรอง</small>
+  <small>แสดงจุดสำคัญในรัศมี · ซูมเข้าเพื่อดูกล้อง CCTV และหัวจ่ายน้ำ · กดหมุดเพื่อดูชื่อเต็ม</small>
   <label>กรองผลในรัศมี<input id="nearbySearch" type="search" placeholder="ชื่อสถานที่ ประเภท หรือแหล่งข้อมูล"></label>
   <div id="nearbyList"></div>
 </div>
@@ -893,7 +893,9 @@ const nearbyCategories = {
   monitoring: {label:"สถานี e‑Monitoring",color:"#17677e",icon:"environment"}
 };
 const nearbyPriorityTypes=new Set(["fire","hydrant","hospital","police","community","monitoring"]);
+const nearbyZoomDetailTypes=new Set(["cctv","hydrant"]);
 const nearbyOverviewTypes=new Set(["fire","hospital","police","community","monitoring"]);
+const nearbyDetailZoom=17;
 const nearbyResultButtons=new Map();
 const nearbySort = new Intl.Collator("th", {numeric:true});
 const nearbyDistance = new Intl.NumberFormat("th-TH", {minimumFractionDigits:2,maximumFractionDigits:2});
@@ -901,7 +903,7 @@ const nearbyIcons = new Map();
 let nearbyQuery, nearbyRows = [], nearbySelection, nearbyCategory = "all";
 const nearbyMapVisibility = new Map();
 let nearbyLayer, nearbyFocusLayer, nearbyMarkers, nearbyLeaflet, nearbySelectionMarker, nearbyConnector;
-let nearbyMapRows=[], nearbyMapGroups=[], nearbyPriorityView=false;
+let nearbyMapRows=[], nearbyMapGroups=[], nearbyPriorityView=false, nearbyOverview=false;
 const nearbyClusterIcons=new Map();
 
 function nearbyIcon(type) {
@@ -1008,8 +1010,10 @@ function renderNearbyMarkers() {
     const size=activeView?{x:view.width,y:view.height}:map.getSize();
     if(nearbyPriorityView){
       const zoom=activeView?view.zoom:map.getZoom();
-      groups=nearbyMapRows.filter(row=>row!==nearbySelection)
-        .map(row=>({point:row.point,type:row.type,count:1,row,dot:row.type==="hydrant"&&zoom<17}));
+      groups=nearbyMapRows.filter(row=>row!==nearbySelection &&
+        (!nearbyOverview || nearbyOverviewTypes.has(row.type) ||
+          (zoom>=nearbyDetailZoom && nearbyZoomDetailTypes.has(row.type))))
+        .map(row=>({point:row.point,type:row.type,count:1,row,dot:row.type==="hydrant"&&zoom<nearbyDetailZoom}));
       const occupied=anchor?[{x:anchor.x-22,y:anchor.y-22,w:44,h:44}]:[];
       for(const group of groups){
         if(!group.dot)group.label=nearbyLabel(group,project(group.point),size,occupied);
@@ -1068,7 +1072,8 @@ function renderNearbyMarkers() {
   }
 }
 
-function applyNearbyMapFilter(rows, priorityView) {
+function applyNearbyMapFilter(rows, priorityView, overview) {
+  nearbyOverview=overview;
   nearbyPriorityView=priorityView;
   nearbyMapRows=rows;
   if (view && nearbyLayer) {
@@ -1190,8 +1195,8 @@ function renderNearbyRows() {
   list.replaceChildren(fragment);
   clearNearbyFocus();
   const overview=nearbyCategory==="all" && !search;
-  const mapRows=overview ? rows.filter(row=>nearbyOverviewTypes.has(row.type)) : rows;
-  applyNearbyMapFilter(mapRows,overview || nearbyPriorityTypes.has(nearbyCategory) || Boolean(search));
+  const mapRows=overview ? rows.filter(row=>nearbyOverviewTypes.has(row.type) || nearbyZoomDetailTypes.has(row.type)) : rows;
+  applyNearbyMapFilter(mapRows,overview || nearbyPriorityTypes.has(nearbyCategory) || Boolean(search),overview);
   if(nearbySelection) focusNearby(nearbySelection,false);
 }
 
