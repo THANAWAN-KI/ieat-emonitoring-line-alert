@@ -126,6 +126,26 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 #emergencyReportFrame{display:block;width:100%;height:1300px;min-height:560px;border:0;background:#fff}
 @media(max-width:850px){#report{padding:8px 0}.report-tools{padding:0 4px}}
 
+#emergency-sidebar{background:#f6f8fc}
+#incidentDashboard,#incidentAnalysis{display:grid;gap:12px}
+#incidentDashboard[hidden],#incidentAnalysis[hidden]{display:none}
+.dashboard-heading{display:grid;gap:6px}
+.dashboard-heading h1{margin:0;font-size:1.45rem;color:#233c62}
+.dashboard-heading p,#dashboardStatus{font-size:.84rem;color:#52657a}
+.dashboard-actions{display:flex;flex-wrap:wrap;gap:6px}
+.dashboard-actions button:first-child{background:#2453a8;color:white}
+.dashboard-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dashboard-kpis div{display:grid;gap:2px;padding:9px;background:white;border:1px solid #dce7f8;border-radius:10px}
+.dashboard-kpis dt{font-size:.78rem;color:#52657a}
+.dashboard-kpis dd{margin:0;font-size:1.3rem;font-weight:700;color:#2453a8}
+.dashboard-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;font-size:.84rem}
+.dashboard-filters label:last-child{grid-column:1/-1}
+#dashboardIncidents{display:grid;gap:7px}
+#dashboardIncidents article{display:grid;gap:4px;padding:10px;background:white;border:1px solid #dce7f8;border-radius:10px;overflow-wrap:anywhere}
+#dashboardIncidents small{color:#52657a}
+#dashboardIncidents button{justify-self:start}
+#incidentAnalysis .sidebar-title{margin:0}
+#factoryMatches button{text-align:left;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -135,7 +155,32 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 </nav>
 <main id="riskCoverage">
 <aside id="emergency-sidebar" aria-label="วิเคราะห์เหตุฉุกเฉิน">
-<h1 class="sidebar-title">🚨 Emergency</h1>
+<section id="incidentDashboard" aria-labelledby="dashboardTitle">
+<header class="dashboard-heading">
+<h1 id="dashboardTitle">ภาพรวมเหตุฉุกเฉิน</h1>
+<p>รายการรับแจ้งที่บันทึกในเบราว์เซอร์นี้</p>
+</header>
+<div class="dashboard-actions">
+<button id="dashboardPick" type="button">ปักหมุดวิเคราะห์เหตุ</button>
+<button id="dashboardSearch" type="button">ค้นหาจุดเกิดเหตุ</button>
+</div>
+<dl class="dashboard-kpis">
+<div><dt>เหตุที่ตรงตัวกรอง</dt><dd id="dashboardTotal">—</dd></div>
+<div><dt>อยู่ระหว่างติดตาม</dt><dd id="dashboardOpen">—</dd></div>
+<div><dt>มีพิกัดบนแผนที่</dt><dd id="dashboardMapped">—</dd></div>
+</dl>
+<div class="dashboard-filters">
+<label>ประเภทเหตุ<select id="dashboardKind"><option value="">ทุกประเภท</option><option>ไฟไหม้</option><option>สารเคมีรั่วไหล</option><option>อุบัติเหตุ</option><option>อื่น ๆ</option></select></label>
+<label>ช่วงเวลา<select id="dashboardDays"><option value="">ทั้งหมด</option><option value="7">7 วันที่ผ่านมา</option><option value="30">30 วันที่ผ่านมา</option></select></label>
+<label>นิคมอุตสาหกรรม<select id="dashboardEstate"><option value="">ทุกนิคมฯ</option></select></label>
+</div>
+<h2>เหตุที่รับแจ้งล่าสุด</h2>
+<p id="dashboardStatus" role="status">กำลังอ่านรายการเหตุ…</p>
+<div id="dashboardIncidents"></div>
+</section>
+<section id="incidentAnalysis" aria-labelledby="analysisTitle" hidden>
+<h2 id="analysisTitle" class="sidebar-title">วิเคราะห์เหตุฉุกเฉินรายเหตุ</h2>
+<button id="closeAnalysis" type="button">กลับภาพรวม</button>
 <h2>ค้นหาจุดเกิดเหตุ</h2>
 <section class="step" aria-labelledby="pointTitle">
 <h3 id="pointTitle">1. ระบุจุดเกิดเหตุ</h3>
@@ -161,6 +206,7 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 <section class="step" aria-labelledby="reportTitle">
 <h3 id="reportTitle">3. ดูผลและจัดทำรายงาน</h3>
 <button id="openReport" disabled>ไปหน้ารายงาน</button>
+</section>
 </section>
 </aside>
 <section id="mapPanel" aria-label="แผนที่จุดเกิดเหตุ">
@@ -210,6 +256,7 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 <div id="reportDownloads" class="report-tools no-print" hidden aria-label="ไฟล์ภาพรายงานที่สร้างแล้ว"></div>
 <iframe id="emergencyReportFrame" title="รายงานข้อมูลสนับสนุนการรับมือเหตุฉุกเฉิน" hidden></iframe>
 </section>
+<script src="./incident-store.js" defer></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="./fire-analysis-sources.js?v=20261127-thin-support-glyphs" defer></script>
 <script src="./dss-monitoring-report.js?v=20261113-cleanup-1" defer></script>
@@ -391,6 +438,7 @@ function drawIncident() {
   ] : null;
   if (view) {
     graphics.removeAll();
+    drawDashboardMarkers();
     if (!incident) return;
     pointGraphic = new arcLibrary.Graphic({ geometry: { type:"point", latitude:incident.point[0], longitude:incident.point[1] },
       symbol: { type:"picture-marker", url:incidentIcon, width:48, height:57, yoffset:26 } });
@@ -460,12 +508,146 @@ function focus(point, zoom = 16) {
   if (view) return view.goTo({center:[point[1],point[0]],zoom}).catch(() => {});
   if (map) map.setView(point, zoom);
 }
+const dashboardDate = new Intl.DateTimeFormat("th-TH",{timeZone:"Asia/Bangkok",dateStyle:"medium",timeStyle:"short"});
+let dashboardRecords = [], dashboardRows = [], dashboardMarkers;
+function incidentKind(type) {
+  if (/ไฟไหม้|เพลิง/.test(type)) return "ไฟไหม้";
+  if (/สารเคมี/.test(type)) return "สารเคมีรั่วไหล";
+  if (/อุบัติเหตุ/.test(type)) return "อุบัติเหตุ";
+  return "อื่น ๆ";
+}
+function incidentPoint(record) {
+  for (const location of [record.selectedFactory?.location, record.hotspot]) {
+    if (location?.lat == null || location.lat === "" || location.lon == null || location.lon === "") continue;
+    const lat = Number(location.lat), lon = Number(location.lon);
+    if (Math.abs(lat)<=90 && Math.abs(lon)<=180 && (lat || lon)) return [lat,lon];
+  }
+  return null;
+}
+function drawDashboardMarkers() {
+  dashboardMarkers?.clearLayers();
+  if (get("incidentDashboard").hidden) return;
+  dashboardRows.forEach(record=>{
+    const point=incidentPoint(record);
+    if (!point) return;
+    if (view) {
+      graphics.add(new arcLibrary.Graphic({
+        geometry:{type:"point",latitude:point[0],longitude:point[1]},
+        symbol:{type:"simple-marker",color:"#bd3548",size:11,outline:{color:"#fff",width:1.5}},
+        attributes:{dashboardId:record.id}
+      }));
+    } else if (map && dashboardMarkers) {
+      const tooltip=document.createElement("span");
+      tooltip.textContent=record.company || record.estate || incidentKind(record.incidentType);
+      L.circleMarker(point,{radius:7,color:"#fff",weight:2,fillColor:"#bd3548",fillOpacity:1})
+        .addTo(dashboardMarkers).bindTooltip(tooltip).on("click",()=>selectDashboardIncident(record));
+    }
+  });
+}
+function renderDashboard() {
+  const estate=get("dashboardEstate").value, kind=get("dashboardKind").value;
+  const days=Number(get("dashboardDays").value);
+  const since=days ? Date.now()-days*86400000 : -Infinity;
+  dashboardRows=dashboardRecords.filter(record=>
+    (!estate || record.estate===estate) && (!kind || incidentKind(record.incidentType)===kind) &&
+    (!days || Date.parse(record.receivedAt || record.createdAt)>=since)
+  );
+  get("dashboardTotal").textContent=dashboardRows.length.toLocaleString("th-TH");
+  get("dashboardOpen").textContent=dashboardRows.filter(record=>!["ยุติเหตุ","สรุปหลังเกิดเหตุ"].includes(record.status)).length.toLocaleString("th-TH");
+  get("dashboardMapped").textContent=dashboardRows.filter(incidentPoint).length.toLocaleString("th-TH");
+  get("dashboardStatus").textContent=dashboardRows.length ? "" :
+    dashboardRecords.length ? "ไม่พบเหตุที่ตรงตัวกรอง" : "ยังไม่มีรายการรับแจ้งในเบราว์เซอร์นี้";
+  const rows=dashboardRows.map(record=>{
+    const row=document.createElement("article");
+    const title=document.createElement("strong");
+    title.textContent=record.company || record.estate || incidentKind(record.incidentType);
+    const detail=document.createElement("small");
+    const timestamp=Date.parse(record.receivedAt || record.createdAt);
+    detail.textContent=[incidentKind(record.incidentType),record.estate,record.status,
+      Number.isFinite(timestamp) ? dashboardDate.format(timestamp) : ""].filter(Boolean).join(" · ");
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=incidentPoint(record) ? "วิเคราะห์เหตุ" : "กำหนดจุดเพื่อวิเคราะห์";
+    button.addEventListener("click",()=>selectDashboardIncident(record));
+    row.append(title,detail,button);
+    return row;
+  });
+  get("dashboardIncidents").replaceChildren(...rows);
+  if(view) drawIncident();
+  else drawDashboardMarkers();
+}
+async function loadDashboardIncidents() {
+  try {
+    dashboardRecords=(await window.IEATIncidentStore.list()).filter(record=>!record.archived)
+      .sort((a,b)=>(Date.parse(b.receivedAt || b.createdAt)||0)-(Date.parse(a.receivedAt || a.createdAt)||0));
+    for(const estate of [...new Set(dashboardRecords.map(record=>record.estate).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"th"))) {
+      get("dashboardEstate").add(new Option(estate,estate));
+    }
+    renderDashboard();
+  } catch {
+    get("dashboardStatus").textContent="อ่านรายการรับแจ้งในเบราว์เซอร์นี้ไม่สำเร็จ";
+  }
+}
+function showAnalysis() {
+  if (get("emergency-sidebar").hidden) get("sidebar-toggle").click();
+  get("incidentDashboard").hidden=true;
+  get("incidentAnalysis").hidden=false;
+  dashboardMarkers?.clearLayers();
+  if(view) drawIncident();
+}
+function showOverview() {
+  placeRequest++;
+  factoryRequest++;
+  get("factoryMatches").replaceChildren();
+  invalidateReport();
+  incident=undefined;
+  picking=false;
+  windRequest?.abort();
+  windRequest=undefined;
+  windReading=null;
+  get("incidentWind").hidden=true;
+  get("report").hidden=true;
+  get("applyRadius").disabled=true;
+  get("openReport").disabled=true;
+  get("pick").setAttribute("aria-pressed","false");
+  get("status").textContent="";
+  if (get("emergency-sidebar").hidden) get("sidebar-toggle").click();
+  get("incidentAnalysis").hidden=true;
+  get("incidentDashboard").hidden=false;
+  drawIncident();
+  if(!view) drawDashboardMarkers();
+  home();
+}
+function selectDashboardIncident(record) {
+  get("incidentType").value=incidentKind(record.incidentType);
+  const point=incidentPoint(record);
+  if(point) {
+    setIncident(point,record.company || record.estate || incidentKind(record.incidentType));
+    return;
+  }
+  showAnalysis();
+  get("status").textContent="รายการนี้ยังไม่มีพิกัด กรุณาค้นหาสถานที่หรือปักหมุดบนแผนที่";
+  get("placeQuery").focus();
+}
+for(const id of ["dashboardEstate","dashboardKind","dashboardDays"]) get(id).addEventListener("change",renderDashboard);
+get("closeAnalysis").addEventListener("click",showOverview);
+get("dashboardSearch").addEventListener("click",()=>{
+  showAnalysis();
+  get("placeQuery").focus();
+});
+get("dashboardPick").addEventListener("click",()=>{
+  showAnalysis();
+  get("pick").click();
+  get("mapPanel").scrollIntoView({block:"nearest"});
+});
+
 function fitIncident() {
   if (!incident) return;
   if (view && bufferGraphic) view.goTo(bufferGraphic.geometry.extent.clone().expand(1.2)).catch(() => {});
   else if (map && fallbackBuffer) map.fitBounds(fallbackBuffer.getBounds().pad(.13));
 }
 function setIncident(point, title, factoryAttributes = null) {
+  showAnalysis();
   invalidateReport();
   incident = {point,title,factoryAttributes};
   void loadIncidentWind(point);
@@ -479,7 +661,7 @@ function setIncident(point, title, factoryAttributes = null) {
 }
 function home() {
   if (view && homeViewpoint) view.goTo(homeViewpoint).catch(() => {});
-  else if (map) map.setView(initialCenter, 14);
+  else if (map) map.fitBounds([[5.6,97.3],[20.5,105.7]],{padding:[16,16]});
 }
 function onPick(point) {
   if (!get("measure-panel").hidden) {
@@ -497,7 +679,11 @@ function startLeaflet() {
   const host = document.createElement("div");
   host.id = "mapFallback";
   get("map").after(host);
-  map = L.map(host,{zoomControl:false,attributionControl:true}).setView(initialCenter,14);
+  map = L.map(host,{zoomControl:false,attributionControl:true});
+  if (incident) map.setView(incident.point,14);
+  else home();
+  dashboardMarkers=L.layerGroup().addTo(map);
+  drawDashboardMarkers();
   fallbackTiles = L.tileLayer(basemapTiles(),{
     maxZoom:20,maxNativeZoom:19,attribution:"Tiles © Esri"
   }).addTo(map);
@@ -527,8 +713,18 @@ function startArcGIS() {
         graphics = new GraphicsLayer({title:"จุดเกิดเหตุและรัศมีค้นหา"});
         nativeMap.add(graphics);
         view = candidate;
-        candidate.on("click",event=>{
-          if(event.mapPoint) onPick([event.mapPoint.latitude,event.mapPoint.longitude]);
+        candidate.on("click",async event=>{
+          if (picking || !get("measure-panel").hidden) {
+            if(event.mapPoint) onPick([event.mapPoint.latitude,event.mapPoint.longitude]);
+            return;
+          }
+          if (get("incidentDashboard").hidden) return;
+          const hit=await candidate.hitTest(event,{include:graphics}).catch(()=>null);
+          if (get("incidentDashboard").hidden) return;
+          const id=hit?.results.find(result=>typeof result.graphic?.attributes?.dashboardId==="string")
+            ?.graphic.attributes.dashboardId;
+          const record=id && dashboardRows.find(row=>row.id===id);
+          if (record) selectDashboardIncident(record);
         });
         map?.remove();
         map = undefined;
@@ -553,8 +749,7 @@ for (const button of panelButtons) {
   button.addEventListener("click",()=>{
     const id = button.dataset.panel;
     if (id === "search-panel") {
-      const sidebar = get("emergency-sidebar");
-      if (sidebar.hidden) get("sidebar-toggle").click();
+      showAnalysis();
       get("placeQuery").focus();
       return;
     }
@@ -612,7 +807,7 @@ document.addEventListener("fullscreenchange",()=>{
   fullscreenButton.title=label;
   requestAnimationFrame(()=>map?.invalidateSize());
 });
-get("overview").addEventListener("click",home);
+get("overview").addEventListener("click",showOverview);
 get("sidebar-toggle").addEventListener("click",event=>{
   const sidebar = get("emergency-sidebar");
   sidebar.hidden = !sidebar.hidden;
@@ -886,6 +1081,7 @@ get("returnMap").addEventListener("click",()=>get("riskCoverage").scrollIntoView
 document.addEventListener("DOMContentLoaded",()=>{
   startLeaflet();
   startArcGIS();
+  void loadDashboardIncidents();
 });
 void json(portal+"/sharing/rest/content/items/"+webMapId+"/data",{f:"json"}).then(data=>{
   layers=flatten(data.operationalLayers);
