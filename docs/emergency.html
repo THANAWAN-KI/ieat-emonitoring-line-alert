@@ -454,22 +454,19 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 #nearbyList .nearby-result>span:last-child{white-space:nowrap;font-size:.82rem;font-weight:400}
 </style>
 <style>
-/* Emergency sidebar resize handles */
+/* Emergency sidebar: horizontal resize only */
 #riskCoverage{position:relative}
 #emergency-sidebar{position:relative;min-width:0}
-#emergency-resize-x,#emergency-resize-y{position:absolute;z-index:9999;display:grid;place-items:center;touch-action:none;user-select:none;color:#164b79;background:#dcecff;border:1px solid #8bb6df;box-shadow:0 1px 7px #193b5b35}
-#emergency-resize-x{top:0;right:0;bottom:0;width:22px;cursor:col-resize;border-radius:7px 0 0 7px}
+#emergency-resize-x{position:absolute;z-index:9999;top:0;right:0;bottom:0;width:22px;display:grid;place-items:center;touch-action:none;user-select:none;cursor:col-resize;color:#164b79;background:#dcecff;border:1px solid #8bb6df;border-radius:7px 0 0 7px;box-shadow:0 1px 7px #193b5b35}
 #emergency-resize-x::after{content:"⋮";font:bold 22px/1 Arial,sans-serif}
-#emergency-resize-y{left:0;right:0;bottom:0;height:22px;cursor:row-resize;border-radius:7px 7px 0 0}
-#emergency-resize-y::after{content:"⋯";font:bold 22px/1 Arial,sans-serif}
+#emergency-resize-y{display:none!important}
 @media(min-width:851px){
  #riskCoverage{grid-template-columns:minmax(280px,41%) minmax(0,1fr)!important}
  #emergency-sidebar{height:100%;max-height:100%;overflow:auto}
 }
 @media(max-width:850px){
- #emergency-sidebar{width:100%;height:auto;min-height:220px;max-height:none;padding-bottom:30px}
+ #emergency-sidebar{width:100%;height:auto;min-height:0;max-height:none;padding-bottom:14px}
  #emergency-resize-x{display:none}
- #emergency-resize-y{height:24px}
 }
 </style>
 </head>
@@ -2373,35 +2370,23 @@ void webMapLayersReady.catch(()=>{
  const panel=document.getElementById('emergency-sidebar');
  if(!main||!panel||panel.dataset.resizeReady)return;
  panel.dataset.resizeReady='1';
- const x=document.createElement('div'),y=document.createElement('div');
+ const x=document.createElement('div');
  x.id='emergency-resize-x';x.title='ลากเพื่อปรับความกว้าง';x.setAttribute('aria-label','ปรับความกว้างแถบข้อมูล');x.setAttribute('role','separator');
- y.id='emergency-resize-y';y.title='ลากเพื่อปรับความสูง';y.setAttribute('aria-label','ปรับความสูงแถบข้อมูล');y.setAttribute('role','separator');
- panel.append(x,y);
+ panel.append(x);
  let drag=null;
- function begin(e,axis){
-   if(e.button!==undefined&&e.button!==0)return;
+ function begin(e){
+   if(window.innerWidth<=850||(e.button!==undefined&&e.button!==0))return;
    e.preventDefault();e.stopPropagation();
-   const r=panel.getBoundingClientRect();
-   drag={axis,startX:e.clientX,startY:e.clientY,width:r.width,height:r.height};
-   document.body.style.cursor=axis==='x'?'col-resize':'row-resize';
-   document.body.style.userSelect='none';
+   drag={startX:e.clientX,width:panel.getBoundingClientRect().width};
+   document.body.style.cursor='col-resize';document.body.style.userSelect='none';
  }
  function move(e){
    if(!drag)return;
-   if(drag.axis==='x'&&window.innerWidth>850){
-     const w=Math.max(280,Math.min(window.innerWidth-360,drag.width+e.clientX-drag.startX));
-     main.style.gridTemplateColumns=w+'px minmax(0,1fr)';
-   }else if(drag.axis==='y'){
-     const h=Math.max(220,Math.min(window.innerHeight-80,drag.height+e.clientY-drag.startY));
-     panel.style.height=h+'px';
-     panel.style.minHeight='0';
-     panel.style.maxHeight='none';
-     panel.style.alignSelf='start';
-   }
+   const w=Math.max(280,Math.min(window.innerWidth-360,drag.width+e.clientX-drag.startX));
+   main.style.gridTemplateColumns=w+'px minmax(0,1fr)';
  }
  function end(){drag=null;document.body.style.cursor='';document.body.style.userSelect=''}
- x.addEventListener('pointerdown',e=>begin(e,'x'));
- y.addEventListener('pointerdown',e=>begin(e,'y'));
+ x.addEventListener('pointerdown',begin);
  document.addEventListener('pointermove',move);
  document.addEventListener('pointerup',end);
  document.addEventListener('pointercancel',end);
