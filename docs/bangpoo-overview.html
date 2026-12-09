@@ -487,6 +487,37 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
 .stage .toolbar .zoom-tools button{border:0;border-radius:0}
 .stage .toolbar .zoom-tools button:first-child{border-bottom:1px solid #cfcec0;border-radius:0}
 .stage .toolbar .zoom-tools button:last-child{border-radius:0}
+
+/* Align the overview information panel with the Emergency dashboard. */
+#data-sidebar:has(#groups:not([data-dedicated])) #groups{
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) minmax(0,1.55fr) minmax(0,1.3fr);
+  margin-bottom:12px;
+}
+#data-sidebar #groups:not([data-dedicated]) button:first-child{white-space:nowrap}
+#data-sidebar:has(#groups:not([data-dedicated])) .list-search-row{margin-bottom:9px}
+#data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card){
+  grid-template-columns:25px minmax(0,1fr);grid-template-rows:auto auto auto;
+  row-gap:3px;column-gap:8px;align-content:center;padding:10px;
+}
+#data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card) > .card-symbol{
+  grid-area:1/1/4/2;color:#215465;
+}
+#data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card) > strong{
+  display:block;grid-area:1/2;overflow:visible;white-space:normal;
+  overflow-wrap:normal;font-size:.91rem;line-height:1.4;
+}
+#data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card) > small{
+  grid-area:2/2;color:#505d61;white-space:normal;
+}
+#data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card) > span{
+  grid-area:3/2;justify-self:start;padding:0;background:transparent!important;
+  color:#215465!important;text-align:left;
+}
+#data-sidebar #groups:not([data-dedicated]) ~ #results .card:not(.feature-card) > span::before{content:none}
+@media(max-width:760px){
+  #data-sidebar:has(#groups:not([data-dedicated])) #groups{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #data-sidebar #groups:not([data-dedicated]) button:first-child{white-space:normal}
+}
 </style>
 </head>
 
