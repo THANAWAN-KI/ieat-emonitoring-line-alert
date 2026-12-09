@@ -2290,5 +2290,18 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
 })();
 </script>
 
+
+<style>
+
+/* Make resize grips visibly discoverable and keep them inside the sidebar edge. */
+@media (min-width:761px){
+  #data-sidebar{position:absolute!important;overflow:visible!important}
+  #sidebar-resize-x{display:block!important;position:absolute!important;top:0!important;right:0!important;bottom:0!important;width:18px!important;height:100%!important;z-index:9999!important;cursor:ew-resize!important;background:linear-gradient(90deg,transparent 0 35%,#8b9bad 35% 48%,transparent 48%)!important;touch-action:none!important}
+  #sidebar-resize-y{display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:18px!important;z-index:9998!important;cursor:ns-resize!important;background:linear-gradient(180deg,transparent 0 35%,#8b9bad 35% 48%,transparent 48%)!important;touch-action:none!important}
+  #sidebar-resize-x::after{content:"↔"!important;position:absolute!important;top:50%!important;left:0!important;transform:translateY(-50%)!important;width:18px!important;height:38px!important;display:grid!important;place-items:center!important;border-radius:8px 0 0 8px!important;background:#e8f1ff!important;color:#244e7b!important;font:700 12px/1 Arial,sans-serif!important;box-shadow:0 1px 5px #152d4b30!important}
+  #sidebar-resize-y::after{content:"↕"!important;position:absolute!important;left:50%!important;top:0!important;transform:translateX(-50%)!important;width:38px!important;height:18px!important;display:grid!important;place-items:center!important;border-radius:8px 8px 0 0!important;background:#e8f1ff!important;color:#244e7b!important;font:700 12px/1 Arial,sans-serif!important;box-shadow:0 1px 5px #152d4b30!important}
+}
+
+</style>
 </body>
 </html>
