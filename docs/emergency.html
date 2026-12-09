@@ -455,14 +455,14 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 </style>
 
 <style>
-/* Hover to reveal a vertical scrollbar; no resize controls or horizontal scrolling */
-#riskCoverage > #emergency-sidebar{overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;scrollbar-width:none;-ms-overflow-style:none}
-#riskCoverage > #emergency-sidebar::-webkit-scrollbar{width:0;height:0}
-#riskCoverage > #emergency-sidebar:hover{scrollbar-width:thin}
-#riskCoverage > #emergency-sidebar:hover::-webkit-scrollbar{width:7px;height:0}
-#riskCoverage > #emergency-sidebar:hover::-webkit-scrollbar-track{background:transparent}
-#riskCoverage > #emergency-sidebar:hover::-webkit-scrollbar-thumb{background:#aab6c5;border-radius:8px}
-#riskCoverage > #emergency-sidebar:hover::-webkit-scrollbar-thumb:hover{background:#71839a}
+/* Fixed-height sidebar: vertical wheel scrolling, scrollbar shown on hover */
+#riskCoverage{min-height:0;min-width:0}
+#riskCoverage>#emergency-sidebar{display:block!important;height:100%!important;min-height:0!important;max-height:100%!important;align-self:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+#riskCoverage>#emergency-sidebar::-webkit-scrollbar{width:0!important;height:0!important}
+#riskCoverage>#emergency-sidebar:hover{scrollbar-width:thin}
+#riskCoverage>#emergency-sidebar:hover::-webkit-scrollbar{width:8px!important;height:0!important}
+#riskCoverage>#emergency-sidebar:hover::-webkit-scrollbar-track{background:transparent}
+#riskCoverage>#emergency-sidebar:hover::-webkit-scrollbar-thumb{background:#aab6c5;border-radius:8px}
 </style>
 </head>
 <body>
