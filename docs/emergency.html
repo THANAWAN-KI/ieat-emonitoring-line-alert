@@ -453,21 +453,16 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
 #nearbyList .nearby-result small{font-weight:400;color:#515452}
 #nearbyList .nearby-result>span:last-child{white-space:nowrap;font-size:.82rem;font-weight:400}
 </style>
+
 <style>
-/* Emergency sidebar: horizontal resize only */
-#riskCoverage{position:relative}
-#emergency-sidebar{position:relative;min-width:0}
-#emergency-resize-x{position:absolute;z-index:9999;top:0;right:0;bottom:0;width:22px;display:grid;place-items:center;touch-action:none;user-select:none;cursor:col-resize;color:#164b79;background:#dcecff;border:1px solid #8bb6df;border-radius:7px 0 0 7px;box-shadow:0 1px 7px #193b5b35}
-#emergency-resize-x::after{content:"⋮";font:bold 22px/1 Arial,sans-serif}
-#emergency-resize-y{display:none!important}
-@media(min-width:851px){
- #riskCoverage{grid-template-columns:minmax(280px,41%) minmax(0,1fr)!important}
- #emergency-sidebar{height:100%;max-height:100%;overflow:auto}
-}
-@media(max-width:850px){
- #emergency-sidebar{width:100%;height:auto;min-height:0;max-height:none;padding-bottom:14px}
- #emergency-resize-x{display:none}
-}
+/* Hover to reveal a vertical scrollbar; no resize controls or horizontal scrolling */
+#riskCoverage > #emergency-sidebar{overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;scrollbar-width:none;-ms-overflow-style:none}
+#riskCoverage > #emergency-sidebar::-webkit-scrollbar{width:0;height:0}
+#riskCoverage > #emergency-sidebar:hover{scrollbar-width:thin}
+#riskCoverage > #emergency-sidebar:hover::-webkit-scrollbar{width:7px;height:0}
+#riskCoverage > #emergency-sidebar:hover::-webkit-scrollbar-track{background:transparent}
+#riskCoverage > #emergency-sidebar:hover::-webkit-scrollbar-thumb{background:#aab6c5;border-radius:8px}
+#riskCoverage > #emergency-sidebar:hover::-webkit-scrollbar-thumb:hover{background:#71839a}
 </style>
 </head>
 <body>
@@ -2348,31 +2343,3 @@ void webMapLayersReady.catch(()=>{
 </body>
 </html>
 
-<script>
-(function(){
- const main=document.getElementById('riskCoverage');
- const panel=document.getElementById('emergency-sidebar');
- if(!main||!panel||panel.dataset.resizeReady)return;
- panel.dataset.resizeReady='1';
- const x=document.createElement('div');
- x.id='emergency-resize-x';x.title='ลากเพื่อปรับความกว้าง';x.setAttribute('aria-label','ปรับความกว้างแถบข้อมูล');x.setAttribute('role','separator');
- panel.append(x);
- let drag=null;
- function begin(e){
-   if(window.innerWidth<=850||(e.button!==undefined&&e.button!==0))return;
-   e.preventDefault();e.stopPropagation();
-   drag={startX:e.clientX,width:panel.getBoundingClientRect().width};
-   document.body.style.cursor='col-resize';document.body.style.userSelect='none';
- }
- function move(e){
-   if(!drag)return;
-   const w=Math.max(280,Math.min(window.innerWidth-360,drag.width+e.clientX-drag.startX));
-   main.style.gridTemplateColumns=w+'px minmax(0,1fr)';
- }
- function end(){drag=null;document.body.style.cursor='';document.body.style.userSelect=''}
- x.addEventListener('pointerdown',begin);
- document.addEventListener('pointermove',move);
- document.addEventListener('pointerup',end);
- document.addEventListener('pointercancel',end);
-})();
-</script>
