@@ -2274,63 +2274,57 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
 
 
 <style>
-/* Desktop: vertical scrollbar on the OUTER left sidebar, visible on hover. */
+/* Invisible edge grip: hover and drag horizontally to resize the information panel. */
 @media (min-width:761px){
-  #data-sidebar{
-    display:flex!important;
-    flex-direction:column!important;
-    height:calc(100dvh - 32px)!important;
-    max-height:calc(100dvh - 32px)!important;
-    min-height:0!important;
-    overflow-y:auto!important;
-    overflow-x:hidden!important;
-    scrollbar-width:thin!important;
-    scrollbar-color:transparent transparent;
-    overscroll-behavior:contain;
+  #data-sidebar{overflow:visible!important}
+  #data-sidebar .sidebar-width-grip{
+    position:absolute;z-index:30;top:0;right:-7px;width:14px;height:100%;
+    cursor:ew-resize;touch-action:none;background:transparent;border:0;
   }
-  #data-sidebar:hover{
-    scrollbar-color:#8b9aa3 #eef1f2;
-  }
-  #data-sidebar > *{flex:0 0 auto!important;min-width:0}
-  #data-sidebar #results{
-    display:grid!important;
-    flex:0 0 auto!important;
-    height:auto!important;
-    min-height:0!important;
-    max-height:none!important;
-    overflow:visible!important;
-    overflow-x:hidden!important;
-  }
-  #data-sidebar #sidebar-layers,
-  #data-sidebar #sidebar-layers #layers{
-    flex:0 0 auto!important;
-    max-height:none!important;
-    overflow:visible!important;
-  }
-  #data-sidebar::-webkit-scrollbar{width:0!important;height:0!important}
-  #data-sidebar:hover::-webkit-scrollbar{width:8px!important;height:0!important}
-  #data-sidebar::-webkit-scrollbar-track{background:transparent}
-  #data-sidebar:hover::-webkit-scrollbar-track{background:#eef1f2;border-radius:8px}
-  #data-sidebar::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
-  #data-sidebar:hover::-webkit-scrollbar-thumb{background:#8b9aa3}
+  #data-sidebar .sidebar-width-grip:hover,
+  #data-sidebar .sidebar-width-grip:active{background:transparent}
+  #data-sidebar.is-resizing{user-select:none!important}
   #sidebar-resize-x,#sidebar-resize-y{display:none!important}
 }
-
-/* Match every text element in the map layer cards to the layer heading size. */
-#data-sidebar #results > button.card > strong,
-#data-sidebar #results > button.card > small,
-#data-sidebar #results > button.card > span,
-#data-sidebar #results > button.card .record-fields,
-#data-sidebar #results > button.card .record-field,
-#data-sidebar #results > button.card .record-field dt,
-#data-sidebar #results > button.card .record-field dd,
-#data-sidebar #sidebar-layers > summary,
-#data-sidebar #sidebar-layers #layers .layer-switch,
-#data-sidebar #sidebar-layers #layers .layer-switch span,
-#data-sidebar #sidebar-layers #layers .layer-state{
-  font-size:.86rem!important;
-}
+@media (max-width:760px){#data-sidebar .sidebar-width-grip{display:none!important}}
 </style>
+<script>
+(function(){
+  const panel=document.getElementById('data-sidebar');
+  const app=document.querySelector('.app');
+  if(!panel||!app||panel.querySelector('.sidebar-width-grip'))return;
+  const grip=document.createElement('div');
+  grip.className='sidebar-width-grip';
+  grip.setAttribute('role','separator');
+  grip.setAttribute('aria-orientation','vertical');
+  grip.setAttribute('aria-label','ลากเพื่อปรับความกว้างแถบข้อมูล');
+  grip.title='ลากเพื่อปรับความกว้างแถบข้อมูล';
+  panel.appendChild(grip);
+  const clampWidth=n=>Math.max(260,Math.min(560,n));
+  let active=false;
+  grip.addEventListener('pointerdown',e=>{
+    if(window.innerWidth<=760||e.button!==0)return;
+    active=true;grip.setPointerCapture(e.pointerId);
+    panel.classList.add('is-resizing');
+    e.preventDefault();
+  });
+  grip.addEventListener('pointermove',e=>{
+    if(!active)return;
+    const left=panel.getBoundingClientRect().left;
+    const width=clampWidth(e.clientX-left);
+    app.style.setProperty('--list-width',width+'px');
+    if(window.map && typeof window.map.invalidateSize==='function')window.map.invalidateSize({pan:false});
+  });
+  function stop(){
+    if(!active)return;
+    active=false;panel.classList.remove('is-resizing');
+    if(window.map && typeof window.map.invalidateSize==='function')window.map.invalidateSize({pan:false});
+  }
+  grip.addEventListener('pointerup',stop);
+  grip.addEventListener('pointercancel',stop);
+  grip.addEventListener('lostpointercapture',stop);
+})();
+</script>
 
 
 
