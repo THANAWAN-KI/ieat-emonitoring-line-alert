@@ -894,7 +894,7 @@ const nearbyDistance = new Intl.NumberFormat("th-TH", {minimumFractionDigits:2,m
 const nearbyIcons = new Map();
 let nearbyQuery, nearbyRows = [], nearbySelection, nearbyCategory = "all";
 const nearbyMapVisibility = new Map();
-let nearbyLayer, nearbyMarkers, nearbyLeaflet, nearbySelectionMarker;
+let nearbyLayer, nearbyMarkers, nearbyLeaflet, nearbySelectionMarker, nearbyConnector;
 
 function nearbyIcon(type) {
   if (nearbyIcons.has(type)) return nearbyIcons.get(type);
@@ -957,12 +957,16 @@ function applyNearbyMapFilter(rows) {
 function clearNearbyFocus() {
   if (nearbySelectionMarker) nearbyLayer?.remove(nearbySelectionMarker);
   nearbySelectionMarker=undefined;
+  nearbyConnector?.remove();
+  nearbyConnector=undefined;
   nearbyLeaflet?.remove();
   nearbyLeaflet=undefined;
 }
 
 function focusNearby(row, navigate = true) {
   clearNearbyFocus();
+  if (!incident) return;
+  const endpoints=[incident.point,row.point];
   const detail = document.createElement("div");
   const title = document.createElement("strong");
   title.textContent = row.name;
@@ -979,16 +983,27 @@ function focusNearby(row, navigate = true) {
     const geometry={type:"point",latitude:row.point[0],longitude:row.point[1]};
     const marker=new arcLibrary.Graphic({geometry,
       symbol:{type:"picture-marker",url:nearbyIcon(row.type),width:33,height:33}});
-    nearbyLayer.add(marker);
+    const connector=new arcLibrary.Graphic({
+      geometry:{type:"polyline",paths:[endpoints.map(([lat,lng])=>[lng,lat])],spatialReference:{wkid:4326}},
+      symbol:{type:"simple-line",color:"#bd2842",width:2.6,style:"short-dash"}
+    });
+    nearbyLayer.visible=true;
+    nearbyLayer.addMany([connector,marker]);
+    nearbyConnector={remove:()=>nearbyLayer.remove(connector)};
     nearbySelectionMarker=marker;
     const open=()=>{if(nearbySelectionMarker===marker)showMapNotice(detail.textContent.replace(row.name,row.name+" · "));};
-    if (navigate) view.goTo({target:marker,zoom:17}).then(open,()=>{});
+    if (navigate) {
+      const target=distance(...endpoints)<.045 ? {target:marker,zoom:17} : connector.geometry.extent.expand(1.45);
+      view.goTo(target).then(open,()=>{});
+    }
     else open();
   } else if (map) {
     map.invalidateSize();
-    if (navigate) map.setView(row.point,Math.max(16,map.getZoom()));
+    nearbyConnector=L.polyline(endpoints,{color:"#bd2842",weight:3,dashArray:"7 5",
+      lineCap:"butt",interactive:false,className:"nearby-connector"}).addTo(map);
+    if (navigate) map.fitBounds(endpoints,{padding:[55,60],maxZoom:17});
     nearbyLeaflet=L.marker(row.point,{icon:L.icon({iconUrl:nearbyIcon(row.type),iconSize:[33,33],iconAnchor:[16,16]}),
-      zIndexOffset:1000}).addTo(map).bindPopup(detail,{offset:[0,-10]}).openPopup();
+      zIndexOffset:1000}).addTo(map).bindPopup(detail,{offset:[0,-10],autoPan:false}).openPopup();
   }
 }
 
