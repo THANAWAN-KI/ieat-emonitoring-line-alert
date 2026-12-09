@@ -994,6 +994,8 @@ function nearbyLabel(group,point,size,occupied) {
   return {text,direction:box.direction};
 }
 
+const nearbyHydrantDot="data:image/svg+xml,"+encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" fill="#b87516" fill-opacity=".8" stroke="white" stroke-width="1"/></svg>');
 function renderNearbyMarkers() {
   const activeView=view && nearbyLayer, activeMap=!activeView && map;
   if(!activeView && !activeMap)return;
@@ -1004,19 +1006,25 @@ function renderNearbyMarkers() {
     const anchor=project(incident.point);
     const size=activeView?{x:view.width,y:view.height}:map.getSize();
     if(nearbyPriorityView){
+      const zoom=activeView?view.zoom:map.getZoom();
       groups=nearbyMapRows.filter(row=>row!==nearbySelection)
-        .map(row=>({point:row.point,type:row.type,count:1,row}));
+        .map(row=>({point:row.point,type:row.type,count:1,row,dot:row.type==="hydrant"&&zoom<17}));
       const occupied=anchor?[{x:anchor.x-22,y:anchor.y-22,w:44,h:44}]:[];
-      for(const group of groups)group.label=nearbyLabel(group,project(group.point),size,occupied);
+      for(const group of groups){
+        if(!group.dot)group.label=nearbyLabel(group,project(group.point),size,occupied);
+      }
+      // Draw subdued hydrants below the other response locations.
+      groups.sort((a,b)=>Number(b.dot)-Number(a.dot));
     }
     else if(anchor)groups=groupNearbyMarkers(nearbyMapRows,project,anchor,size.x,size.y);
   }
   nearbyMapGroups=groups;
-  const markerUrl=group=>group.count>1?nearbyClusterIcon(group.count,group.type):nearbyIcon(group.type);
+  const markerUrl=group=>group.dot?nearbyHydrantDot:
+    group.count>1?nearbyClusterIcon(group.count,group.type):nearbyIcon(group.type);
   if(activeView){
     nearbyLayer.removeAll();
     nearbyLayer.addMany(groups.flatMap((group,index)=>{
-      const size=group.count>1?30:17;
+      const size=group.dot?8:group.count>1?30:17;
       const geometry={type:"point",latitude:group.point[0],longitude:group.point[1]};
       const attributes={nearbyGroupIndex:index};
       const marker=new arcLibrary.Graphic({geometry,attributes,
@@ -1036,10 +1044,10 @@ function renderNearbyMarkers() {
     nearbyMarkers ??= L.layerGroup().addTo(map);
     nearbyMarkers.clearLayers();
     for(const group of groups){
-      const clustered=group.count>1,size=clustered?30:17;
+      const clustered=group.count>1,size=group.dot?8:clustered?30:17;
       const marker=L.marker(group.point,{
         icon:L.icon({iconUrl:markerUrl(group),iconSize:[size,size],iconAnchor:[size/2,size/2]}),
-        interactive:clustered||Boolean(group.row),keyboard:clustered||Boolean(group.row),zIndexOffset:-1000,
+        interactive:clustered||Boolean(group.row),keyboard:clustered||Boolean(group.row),zIndexOffset:group.dot?-2000:-1000,
         alt:clustered?group.count+" จุด · กดเพื่อซูม":group.row?.name||""
       }).addTo(nearbyMarkers);
       if(clustered)marker.on("click",()=>zoomNearbyGroup(group));
