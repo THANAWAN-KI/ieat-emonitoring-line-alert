@@ -2,10 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1e40af">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ภาพรวม GIS นิคมอุตสาหกรรมบางปู</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2280%22%20viewBox%3D%220%200%2080%2080%22%3E%3Ctitle%3Eglobe-earth%3C%2Ftitle%3E%3Cg%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%232f80ed%22%20d%3D%22M29.393%2014.393a27.717%2027.717%200%201%201%2021.214%2051.214a27.717%2027.717%200%200%201-21.214-51.214%22%2F%3E%3Cpath%20fill%3D%22%236fcf97%22%20fill-rule%3D%22evenodd%22%20d%3D%22M23.687%2017.587q.908-.66%201.87-1.248l2.066%202.834l-1.917.052zm-10.64%2015.966A27.7%2027.7%200%200%201%2019.07%2021.83l1.688%201.797l2.675-.28l.483-3.394l1.511%201.534l2.297.277l.574%201.863l-6.66%206.977l.23%202.998l-1.876-2.284h-3.215v2.655l2.832.833l2.258%202.577l4.476.198l2.223%202.497l2.45.766v3.476l-7.885%208.245v5.708l-1.79-1.302l-1.004-2.701v-6.7l-2.526-3.25l-.154-4.757l1.761-1.982l-1.531-1.903l-3.448-.566zm17.29-19.538q1.088-.405%202.198-.715l7.137-.418l.316%205.625l-5.41%205.385l-2.474-2.991l.075-2.063l-2.24-2.424zm26.276%203.786q.81.608%201.575%201.271l-2.732%202.422l-.589-1.961zm1.757%201.43l.596.742l-1.668%201.805l-.124%201.392l-3.535.077l-2.474%202.266l-1.569-5.98l-3.725%202.934l-.197%202.877l5.49.17l-1.273%202.749l-2.195.712l.229%201.482l2.278.242l2.166-2.114l1.444.025l1.69%201.966l1.296-.12l1.296-.118l.896-.902l1.718-.104l2.315%202.63l-1.842%201.831l-2.76-.094l-.4.732l-3.493-1.246l-.134-1.107l-3.42.116l-.546-.684l-2.215%202.848l-.575%205.417l3.585%203.61l4.182.052l.096%205.378l1.771%201.403l.15%204.744l1.195%201.65l2.365.052l3.186-3.352l.025-7.761l2.913-2.991l-.498-1.908l-4.481-4.641l.996-.67l3.012%203.17l1.55.065a27.7%2027.7%200%200%200-2.049-9.13l-.59.55l-1.655-.942l-2.683.278l1.092-2.364l2.567-.193a27.7%2027.7%200%200%200-5.998-7.543%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css" media="print" onload="this.media='all'">
@@ -398,6 +395,9 @@ aside #groups[data-dedicated]{
 aside #groups[data-dedicated] button[aria-pressed=true]{
   flex:1 1 100%;width:100%;flex-direction:row;min-width:0;padding-inline:12px
 }
+#sidebar-layers{flex:none;margin:0 2px 10px;border:1px solid #e2e8f0;border-radius:12px;background:#f8faff;color:#29435f}
+#sidebar-layers summary{cursor:pointer;padding:8px 11px;font-size:.86rem;font-weight:650}
+#sidebar-layers #layers{display:grid;gap:3px;max-height:min(28dvh,208px);overflow:auto;padding:0 8px 8px}
 .layer-switch{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:8px;padding:5px 4px;border-radius:7px;font-size:.83rem;line-height:1.35}
 .layer-switch:hover{background:#edf2ff}
 .layer-switch input{margin:2px 0 0;width:16px;height:16px;accent-color:#2d66de;cursor:pointer}
@@ -421,378 +421,30 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
   aside #results .card:not(.feature-card){padding:8px}
   aside #results .card-symbol{width:18px;height:18px}
   aside #results .card > span{font-size:.65rem;padding-inline:5px}
+  #sidebar-layers #layers{max-height:82px}
 }
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
-<style id="mobile-app-upgrade">
-/* Desktop: hide mobile-only chrome */
-.mobile-bottom-nav,.mobile-sheet-handle,.mobile-home-link{display:none}
-
-@media (max-width:760px){
-  :root{
-    --mob-nav-h:62px;
-    --mob-safe-b:env(safe-area-inset-bottom,0px);
-    --mob-safe-t:env(safe-area-inset-top,0px);
-    --mob-sheet-bottom:calc(var(--mob-nav-h) + var(--mob-safe-b) + 8px);
-  }
-  html,body{
-    height:100dvh;
-    overflow:hidden;
-    overscroll-behavior:none;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .app{
-    height:100dvh;
-    padding-bottom:calc(var(--mob-nav-h) + var(--mob-safe-b));
-  }
-  .stage{
-    bottom:calc(var(--mob-nav-h) + var(--mob-safe-b));
-  }
-  /* Top-left floating rail with Home + Toggle + Overview */
-  .rail{
-    top:calc(10px + var(--mob-safe-t))!important;
-    left:10px!important;
-    bottom:auto!important;
-    height:auto!important;
-    padding:5px 6px!important;
-    border-radius:16px!important;
-    background:#fffffff2!important;
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    box-shadow:0 4px 16px rgba(15,23,42,.14)!important;
-    gap:6px!important;
-  }
-  .rail button,.mobile-home-link{
-    width:40px!important;
-    height:40px!important;
-    border-radius:12px!important;
-    display:grid!important;
-    place-items:center;
-    text-decoration:none;
-    color:#334155;
-    background:#f1f5f9;
-    flex:none;
-  }
-  .mobile-home-link svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .mobile-home-link:active{background:#dbeafe;color:#1d4ed8}
-
-  /* Top-right map toolbar: comfortable 38px touch targets */
-  .toolbar{
-    top:calc(10px + var(--mob-safe-t))!important;
-    right:10px!important;
-    max-height:calc(100dvh - var(--mob-nav-h) - var(--mob-safe-b) - 145px)!important;
-    gap:5px!important;
-  }
-  .app:has(#data-sidebar[data-sheet="half"]) .toolbar{
-    max-height:calc(50dvh - 54px)!important;
-  }
-  .toolbar button{
-    width:38px!important;
-    height:38px!important;
-    box-shadow:0 3px 12px rgba(15,23,42,.14)!important;
-  }
-
-  /* 3-State Draggable / Tappable Bottom Sheet */
-  aside,#data-sidebar{
-    position:fixed!important;
-    z-index:15!important;
-    left:8px!important;
-    right:8px!important;
-    top:auto!important;
-    bottom:var(--mob-sheet-bottom)!important;
-    width:auto!important;
-    height:42dvh;
-    max-height:78dvh!important;
-    min-height:54px!important;
-    padding:0 12px 12px!important;
-    border-radius:20px!important;
-    background:#fffffff8!important;
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
-    box-shadow:0 -4px 24px rgba(15,23,42,.18)!important;
-    transition:height .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-bezier(.22,1,.36,1);
-    display:flex!important;
-    flex-direction:column;
-    overflow:hidden!important;
-  }
-  aside[data-sheet="peek"],#data-sidebar[data-sheet="peek"]{
-    height:56px!important;
-  }
-  aside[data-sheet="peek"] > :not(.mobile-sheet-handle),
-  #data-sidebar[data-sheet="peek"] > :not(.mobile-sheet-handle){
-    opacity:0;
-    pointer-events:none;
-  }
-  aside[data-sheet="half"],#data-sidebar[data-sheet="half"]{
-    height:44dvh!important;
-  }
-  aside[data-sheet="full"],#data-sidebar[data-sheet="full"]{
-    height:74dvh!important;
-  }
-  aside[hidden],#data-sidebar[hidden]{
-    display:none!important;
-  }
-  .mobile-sheet-handle{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
-    padding:10px 4px 10px;
-    min-height:52px;
-    cursor:pointer;
-    user-select:none;
-    touch-action:none;
-    flex:none;
-    position:relative;
-  }
-  .mobile-sheet-handle::before{
-    content:"";
-    position:absolute;
-    top:6px;
-    left:50%;
-    transform:translateX(-50%);
-    width:38px;
-    height:4px;
-    border-radius:999px;
-    background:#cbd5e1;
-  }
-  .mobile-sheet-title{
-    font-size:.9rem;
-    font-weight:700;
-    color:#0f172a;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    padding-top:4px;
-  }
-  .mobile-sheet-pill{
-    flex:none;
-    font-size:.74rem;
-    font-weight:600;
-    color:#1d4ed8;
-    background:#eff6ff;
-    border:1px solid #bfdbfe;
-    border-radius:999px;
-    padding:4px 10px;
-    margin-top:4px;
-  }
-  aside #results{
-    flex:1 1 auto;
-    min-height:0;
-    overflow-y:auto;
-    -webkit-overflow-scrolling:touch;
-    overscroll-behavior:contain;
-    padding-bottom:8px;
-  }
-  aside #filter{
-    min-height:42px;
-    font-size:16px!important; /* prevents iOS zoom on focus */
-  }
-  aside .tabs button{
-    min-height:42px!important;
-    font-size:.76rem!important;
-  }
-  aside .card{
-    min-height:58px!important;
-    padding:10px 12px!important;
-  }
-
-  /* Keep floating popups / selection clear of bottom nav + peek sheet */
-  .selection{
-    bottom:calc(var(--mob-sheet-bottom) + 64px)!important;
-    left:10px!important;
-    right:10px!important;
-    z-index:12!important;
-  }
-  #legend-panel{
-    bottom:calc(var(--mob-sheet-bottom) + 64px)!important;
-    right:10px!important;
-    z-index:13!important;
-  }
-  .stage .panel:not(#legend-panel){
-    top:calc(58px + var(--mob-safe-t))!important;
-    right:10px!important;
-    left:10px!important;
-    width:auto!important;
-    max-height:42dvh!important;
-    z-index:14!important;
-  }
-  #map-tool-status{
-    top:calc(58px + var(--mob-safe-t))!important;
-    right:10px!important;
-    left:10px!important;
-    max-width:none!important;
-  }
-
-  /* Mobile Bottom Navigation Bar for all 5 pages */
-  .mobile-bottom-nav{
-    position:fixed;
-    left:0;
-    right:0;
-    bottom:0;
-    z-index:30;
-    display:grid;
-    grid-template-columns:repeat(5,minmax(0,1fr));
-    height:calc(var(--mob-nav-h) + var(--mob-safe-b));
-    padding:4px 4px calc(4px + var(--mob-safe-b));
-    background:#fffffff8;
-    border-top:1px solid #e2e8f0;
-    box-shadow:0 -4px 18px rgba(15,23,42,.08);
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
-  }
-  .mobile-bottom-nav a{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:3px;
-    text-decoration:none;
-    color:#475569;
-    font-size:.69rem;
-    font-weight:600;
-    border-radius:12px;
-    padding:4px 2px;
-    line-height:1.15;
-    min-height:48px;
-    transition:background .15s,color .15s;
-  }
-  .mobile-bottom-nav a svg{
-    width:20px;
-    height:20px;
-    fill:none;
-    stroke:currentColor;
-    stroke-width:1.8;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-    flex:none;
-  }
-  .mobile-bottom-nav a[aria-current="page"]{
-    color:#1d4ed8;
-    background:#eff6ff;
-  }
-  .mobile-bottom-nav a.nav-emcc[aria-current="page"]{
-    color:#dc2626;
-    background:#fef2f2;
-  }
-  .mobile-bottom-nav a:active{transform:scale(.96)}
-}
-</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
-<style>
-:root{
-  --ui-font:Sarabun,sans-serif;
-  --accent:#85d0df;
-  --line:#b2b3aa;
-  --dashboard-yellow:#ffbf2c;
-  --dashboard-blue:#85d0df;
-  --dashboard-cream:#f8f5eb;
-  --dashboard-ink:#273437;
-  color:var(--dashboard-ink);
-}
-html,body,.app{background:#fff}
-aside .dashboard-heading{
-  flex:none;margin:0 0 12px;padding:12px 14px;
-  background:var(--dashboard-yellow);border:1px solid #39413e;
-  box-shadow:3px 3px #eee7d6;color:var(--dashboard-ink);
-  font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:700;
-}
-#data-sidebar{background:#fff!important}
-#data-sidebar #groups{
-  padding:0;border-radius:0;background:transparent!important;gap:6px;
-}
-#data-sidebar #groups button{
-  min-height:40px;border:1px solid #525650;border-radius:0;
-  background:var(--dashboard-cream)!important;color:var(--dashboard-ink)!important;
-  box-shadow:none;
-}
-#data-sidebar #groups button[aria-pressed="true"]{
-  background:var(--dashboard-blue)!important;color:#24383b!important;
-}
-#data-sidebar #filter{
-  border:1px solid #525650;border-radius:0;background:var(--dashboard-cream);
-  box-shadow:none;color:var(--dashboard-ink);
-}
-#data-sidebar #filter:focus{border-color:#276673!important;outline-color:#276673!important}
-#data-sidebar #status{color:#52657a}
-#retry-utility,#back-to-overview{align-self:flex-start;margin:0 0 10px;padding:7px 10px;border:1px solid #525650;background:#85d0df;color:#24383b}
-.layer-switch input{accent-color:#276673}
-.layer-switch:hover{background:#d8f1f5}
-#data-sidebar #results{padding:1px;gap:8px}
-#data-sidebar #results .card{
-  border:1px solid var(--line)!important;border-top:3px solid var(--dashboard-blue)!important;
-  border-radius:0;background:var(--dashboard-cream);box-shadow:none;
-  color:var(--dashboard-ink);
-}
-#data-sidebar #results .card:hover,#data-sidebar #results .card[aria-pressed="true"]{
-  border-color:#46828b!important;background:#d8f1f5;
-}
-#data-sidebar #results .card > strong{font-weight:700;color:var(--dashboard-ink)}
-#data-sidebar #results .card > span,.selection .selection-badge{
-  border-radius:5px;background:#e2f1ef!important;color:#215465!important;
-}
-#data-sidebar #results .card-detail{border-left-color:#46828b!important}
-.rail #sidebar-toggle,.rail .rail-tools button,.rail .rail-tools button[aria-pressed="true"]{
-  background:var(--dashboard-blue)!important;color:#24383b!important;
-  border:1px solid #525650;box-shadow:none!important;
-}
-.rail #sidebar-toggle:hover,.rail .rail-tools button:hover{background:#b1e2eb!important;color:#24383b!important}
-.rail .rail-tools button:hover .tool-icon{color:inherit}
-.toolbar button:hover,.toolbar button[aria-expanded="true"],.map-tool-panel button[aria-pressed="true"]{
-  background:#d8f1f5!important;color:#215465!important;border-color:#85d0df!important;
-}
-@media(min-width:761px){
-  .app{--gutter:16px;--rail-width:58px;--list-width:clamp(325px,39vw,595px)}
-  .app .rail,.app:has(#data-sidebar:not([hidden])) .rail{
-    left:16px;top:16px;bottom:16px;border-radius:24px;padding:6px;
-    border:1px solid #edf0f3;box-shadow:0 3px 12px #253d5017;
-  }
-  .app:has(#data-sidebar:not([hidden])) #data-sidebar{
-    left:80px;top:16px;bottom:16px;width:var(--list-width);
-    padding:22px clamp(14px,2vw,30px);
-    border:1px solid #edf0f3;border-radius:24px 0 0 24px;box-shadow:none;
-  }
-  .stage{
-    inset:16px 16px 16px calc(80px + var(--list-width));
-    overflow:hidden;border-radius:0 24px 24px 0;border:1px solid #edf0f3;
-  }
-  .app:has(#data-sidebar[hidden]) .stage{left:80px;border-radius:24px}
-  .stage .selection{left:12px}
-}
-@media(min-width:1120px){
-  #data-sidebar #results:has(.card):not(:has(.feature-card)){grid-template-columns:repeat(2,minmax(0,1fr))}
-  #data-sidebar #results .card[aria-pressed="true"]{grid-column:1/-1}
-}
-@media(max-width:760px){
-  #data-sidebar .dashboard-heading{font-size:1.05rem;margin-bottom:8px;padding:7px 10px}
-  .mobile-sheet-pill,.mobile-bottom-nav a[aria-current="page"]{
-    background:var(--dashboard-blue)!important;color:#24383b!important;
-  }
-}
-</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
 </head>
 
 <body>
 <main class="app">
 <nav class="rail" aria-label="เครื่องมือ GIS">
-<a href="./mobile.html" class="mobile-home-link" aria-label="หน้าหลัก Mobile" title="หน้าหลัก Mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h5v-6h4v6h5V9.5"/></svg></a>
 <button type="button" id="sidebar-toggle" aria-controls="data-sidebar" aria-expanded="true" aria-label="ปิดแถบข้อมูล" title="ปิดแถบข้อมูล"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <div class="rail-tools">
 <button id="overview" type="button" title="ภาพรวม" aria-label="กลับมุมมองภาพรวม"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM6 13l4-4 3 2 4-5M12 17v3m-4 2 4-2 4 2"/></svg></button>
 </div>
 </nav>
-<aside id="data-sidebar" data-sheet="peek">
-<div class="mobile-sheet-handle" id="mobile-sheet-handle" role="button" tabindex="0" aria-label="ขยายหรือย่อแถบข้อมูลแผนที่">
-  <span class="mobile-sheet-title" id="mobile-sheet-title">รายการและชั้นข้อมูลแผนที่</span>
-  <span class="mobile-sheet-pill" id="mobile-sheet-pill">เปิดรายการ ▲</span>
-</div>
-<h1 id="overview-heading" class="dashboard-heading">ภาพรวม GIS นิคมอุตสาหกรรมบางปู</h1>
-<h1 id="dedicated-heading" class="dashboard-heading" hidden></h1>
-<button type="button" id="back-to-overview" hidden>กลับภาพรวมบางปู</button>
+<aside id="data-sidebar">
+<h1 class="sr-only">นิคมอุตสาหกรรมบางปู</h1>
+<h1 id="dedicated-heading" class="sr-only"></h1>
 <div id="groups" class="tabs" aria-label="เลือกประเภทข้อมูล"><button type="button" aria-pressed="true"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#b8df90" d="m2 7 7-3 7 3 6-3v15l-6 3-7-3-7 3z"/><path fill="#82b9ec" d="m9 4 7 3v15l-7-3z"/><path fill="#ffcd56" d="M6 13V9l3-2 3 2v4z"/></svg>ภาพรวม</button><button type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#64badb" d="M2 10h10V7h5v3h4v7h-5v-3H2z"/><path fill="#c3def1" d="M9 5h10v2H9zm4 2h2v3h-2z"/><path fill="#55c7ff" d="M19 17q-4 5 0 5t0-5z"/></svg><span>ผังท่อประปา</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9dc1aa" d="M2 3h6v7h7v5H6a4 4 0 0 1-4-4z"/><path fill="#72c2d0" d="M2 18q3-3 6 0t6 0 7 0v4H2z"/><path fill="#a8dce1" d="M13 9h4v7h-4z"/></svg><span>แนวเส้นท่อ<wbr>และบ่อพักน้ำเสีย</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5c54e" d="M3 5h5v5h12v5H8v6H3z"/><path fill="#b1cf48" d="M2 3h7v3H2zm0 17h7v2H2z"/><circle cx="17" cy="11" r="5" fill="#e3f195"/><circle cx="17" cy="11" r="3" fill="#fff"/><path d="m17 11 2-2"/></svg><span>แนวท่อ<wbr>ก๊าซธรรมชาติ</span></button></div>
 <div class="list-search-row"><input id="filter" type="search" placeholder="ค้นหาในรายการ" aria-label="ค้นหาในรายการ">
 <p id="status" role="status">กำลังโหลดข้อมูล…</p></div>
-<button type="button" id="retry-utility" hidden>ลองโหลดชั้นข้อมูลอีกครั้ง</button>
+<details id="sidebar-layers">
+  <summary>ชั้นข้อมูลบนแผนที่</summary>
+  <div id="layers"><p class="layer-state">กำลังโหลดชั้นข้อมูล…</p></div>
+</details>
 <p id="results-layer-title" hidden></p>
 <div id="results"></div>
 </aside>
@@ -819,8 +471,6 @@ aside .dashboard-heading{
 </main>
 <script>
 const statusText = document.querySelector("#status");
-const retryUtilityButton = document.querySelector("#retry-utility");
-retryUtilityButton.addEventListener("click",()=>location.reload());
 const results = document.querySelector("#results");
 const resultsLayerTitle = document.querySelector("#results-layer-title");
 
@@ -874,9 +524,7 @@ if (dedicatedGroup) {
   const title = tabs[dedicatedGroup].textContent.trim();
   document.title = title + " | นิคมอุตสาหกรรมบางปู";
   heading.textContent = title;
-  heading.hidden = false;
-  document.querySelector("#back-to-overview").hidden=false;
-  document.querySelector("#overview-heading").hidden = true;
+  document.querySelector("#data-sidebar h1").hidden = true;
   document.querySelector(".stage").setAttribute("aria-label", title);
   document.querySelector("#groups").dataset.dedicated = "";
   for (const [index, tab] of tabs.entries()) {
@@ -893,7 +541,7 @@ let activeArea = null;
 let sdkReady = false;
 
 
-const layerControls = document.createDocumentFragment();
+const layerControls = document.querySelector("#layers");
 function showLayerMessage(message) {
   const prompt = document.createElement("p");
   prompt.className = "layer-state";
@@ -1032,7 +680,7 @@ const fallbackFeatures = [];
 const fallbackLayerVisibility = areaCards.map(() => true);
 let fallbackLabel;
 const estateTypes = new Map([
-  ["เขตอุตสาหกรรม", "#743396"],
+  ["เขตอุตสาหกรรม", "#8353a4"],
   ["พื้นที่สีเขียว", "#4b842b"],
   ["สถานที่ราชการ และระบบสาธารณูปโภค", "#1378a8"],
   ["สำนักงาน กนอ.", "#a25380"],
@@ -1045,18 +693,16 @@ const estateTypeExpression = "var category = Trim(DefaultValue($feature.Discript
 
 function estateStyle(category, selected) {
   const color = estateTypes.get(category) ?? unknownEstateColor;
-  const outline = "#" + color.slice(1).match(/../g)
-    .map(channel => Math.round(parseInt(channel,16)*.48).toString(16).padStart(2,"0")).join("");
-  return { className:"estate-outline", color:outline, fillColor:color,
-    weight:selected ? 1.35 : .85, opacity:selected ? 1 : .92, fillOpacity:selected ? .96 : .88 };
+  return { className: "estate-outline", color, fillColor: color,
+    weight: selected ? 1.3 : .65, opacity: selected ? .95 : .55, fillOpacity: selected ? .29 : .12 };
 }
 
 function estateRenderer(selected) {
   function symbol(category) {
     const style = estateStyle(category, selected);
-    const channels = color => color.slice(1).match(/../g).map(channel=>parseInt(channel,16));
-    return {type:"simple-fill",color:[...channels(style.fillColor),style.fillOpacity],
-      outline:{color:[...channels(style.color),style.opacity],width:style.weight}};
+    const rgb = style.fillColor.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+    return { type: "simple-fill", color: [...rgb, style.fillOpacity],
+      outline: { color: [...rgb, style.opacity], width: style.weight } };
   }
   return {
     type: "unique-value", valueExpression: estateTypeExpression,
@@ -1098,12 +744,12 @@ function mapPadding() {
   const page = document.querySelector(".app");
   const list = document.querySelector("aside");
   const stage = document.querySelector(".stage");
-  if (list.hidden) return { left: 0, bottom: 0 };
+  if (list.hidden) return { left: Math.ceil(document.querySelector(".rail").getBoundingClientRect().right), bottom: 0 };
   const bounds = list.getBoundingClientRect();
   const frame = stage.getBoundingClientRect();
   const inset = matchMedia("(max-width:760px)").matches
     ? { left: 0, bottom: Math.ceil(frame.bottom - bounds.top) }
-    : { left: Math.max(0, Math.ceil(bounds.right - frame.left)), bottom: 0 };
+    : { left: Math.ceil(bounds.right - frame.left + 12), bottom: 0 };
   return page.clientWidth ? inset : { left: 0, bottom: 0 };
 }
 
@@ -1157,20 +803,6 @@ function focusFallback(area) {
   frame.src = area ? source.href + "#widget_211=center:" + center + ",scale:" + area.scale : source.href;
 }
 
-function renderFallbackAreaSwitches(){
-  layerControls.replaceChildren();
-  for (const [index, area] of areaCards.entries()) {
-    addLayerSwitch(area.name, fallbackLayerVisibility[index], visible => {
-      fallbackLayerVisibility[index] = visible;
-      const layer = fallbackFeatures[index];
-      if (!layer || !fallbackMap) return;
-      if (visible) layer.addTo(fallbackMap);
-      else layer.remove();
-      if (activeArea === area) focusFallback(activeArea);
-    });
-  }
-}
-
 function launchFallbackMap() {
   if (sdkReady) return;
   const host = document.createElement("div");
@@ -1191,7 +823,17 @@ function launchFallbackMap() {
     return;
   }
   focusFallback(activeArea);
-  renderFallbackAreaSwitches();
+  layerControls.replaceChildren();
+  for (const [index, area] of areaCards.entries()) {
+    addLayerSwitch(area.name, fallbackLayerVisibility[index], visible => {
+      fallbackLayerVisibility[index] = visible;
+      const layer = fallbackFeatures[index];
+      if (!layer || !fallbackMap) return;
+      if (visible) layer.addTo(fallbackMap);
+      else layer.remove();
+      if (activeArea === area) focusFallback(activeArea);
+    });
+  }
   const endpoint = "https://services5.arcgis.com/XbJa06Lil6auloCa/arcgis/rest/services/EPP_2026_V1/FeatureServer/0/query";
   for (const [index, name] of areaFilters.entries()) {
     fallbackFeatures[index] = L.geoJSON(null, {
@@ -1251,18 +893,11 @@ async function loadUtilityRecords(map) {
   let records = [];
   let request = 0;
   const getJson = async url => {
-    for(let attempt=0;attempt<2;attempt++){
-      try{
-        const response=await fetch(url,{signal:AbortSignal.timeout(12000)});
-        if(!response.ok)throw new Error("ArcGIS request failed");
-        const result=await response.json();
-        if(result.error)throw new Error(result.error.message);
-        return result;
-      }catch(error){
-        if(attempt===1)throw error;
-        await new Promise(resolve=>setTimeout(resolve,350));
-      }
-    }
+    const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error("ArcGIS request failed");
+    const result = await response.json();
+    if (result.error) throw new Error(result.error.message);
+    return result;
   };
   function findGroup(layers) {
     for (const layer of layers) {
@@ -1307,10 +942,7 @@ async function loadUtilityRecords(map) {
         if (isCurrent()) entry.geometry.addData(data);
       }).catch(()=>{
         entry.pending=undefined;
-        if (isCurrent()){
-          setToolStatus("บริการแผนที่ยังตอบกลับไม่ครบ");
-          retryUtilityButton.hidden=false;
-        }
+        if (isCurrent()) setToolStatus("โหลดบางชั้นข้อมูลบนแผนที่ไม่สำเร็จ");
       });
     }
     await entry.pending;
@@ -1415,8 +1047,8 @@ async function loadUtilityRecords(map) {
     const data = await getJson("https://ieat.maps.arcgis.com/sharing/rest/content/items/" + overviewMapId + "/data?f=json");
     if (sdkReady) return;
     layerList = flatten(findGroup(data.operationalLayers ?? []) ?? []);
-    if(!layerList.length)throw new Error("Utility layers unavailable");
     filter.addEventListener("input", render);
+    overviewTool.addEventListener("click", reset);
     categoryTabs.children[dedicatedGroup].addEventListener("click", reset);
     render();
     const active = layerList.filter(layer=>loadOverlay(layer).visible);
@@ -1432,10 +1064,7 @@ async function loadUtilityRecords(map) {
       if(isCurrent()&&!request)focusSystem();
     }
   } catch {
-    if (!sdkReady){
-      statusText.textContent="บริการยังส่งข้อมูลระบบนี้มาไม่ครบ";
-      retryUtilityButton.hidden=false;
-    }
+    if (!sdkReady) statusText.textContent = "โหลดชั้นข้อมูลไม่สำเร็จ";
   }
 }
 
@@ -1478,58 +1107,36 @@ function renderAreas() {
 }
 if (!dedicatedGroup) renderAreas();
 
-// Utility tabs always open their dedicated 2D routes.
+// Keep all category tabs responsive even when the ArcGIS WebMap cannot initialize.
+// In fallback mode, explain the dependency instead of leaving the controls disabled.
 const categoryTabs = document.querySelector("#groups");
-function prepareOverviewSidebar(){
-  document.querySelector('#filter').value="";
-  resultsLayerTitle.hidden=true;
-  const sidebar=document.querySelector('#data-sidebar');
-  if(sidebar.hidden)document.querySelector('#sidebar-toggle').click();
-  if(sidebar.dataset.sheet==="peek" && matchMedia("(max-width:760px)").matches){
-    document.querySelector('#mobile-sheet-handle').click();
-  }
-  results.scrollTop=0;
-}
-
-function returnToBangpooOverview(){
-  const url=new URL(location.href);
-  url.searchParams.delete("map");
-  location.assign(url.href);
-}
-document.querySelector("#back-to-overview").addEventListener("click",returnToBangpooOverview);
-
-function resetFallbackOverview(){
-  prepareOverviewSidebar();
-  activeArea=null;
-  fallbackLayerVisibility.fill(true);
-  if(fallbackMap){
-    for(const layer of fallbackFeatures)if(layer && !fallbackMap.hasLayer(layer))layer.addTo(fallbackMap);
-    renderFallbackAreaSwitches();
-  }
-  focusFallback(null);
-  renderAreas();
-}
-for (const [index, route] of utilityRoutes.entries()) {
+for (const [index, label] of ["ภาพรวม", "ประปา", "น้ำเสีย", "ก๊าซ"].entries()) {
   const tab = categoryTabs.children[index];
   tab.disabled = false;
   tab.removeAttribute("title");
   tab.addEventListener("click", () => {
-    if (dedicatedGroup) return;
-    if (route) {
-      const url = new URL(location.href);
-      url.searchParams.set("map", route);
-      location.assign(url.href);
+    if (sdkReady || dedicatedGroup) return;
+    for (const [activeIndex, item] of [...categoryTabs.children].entries()) {
+      item.setAttribute("aria-pressed", String(activeIndex === index));
+    }
+    if (index === 0) {
+      activeArea = null;
+      focusFallback(null);
+      renderAreas();
       return;
     }
-    if(!sdkReady)resetFallbackOverview();
+    statusText.textContent = "หมวด" + label + "ยังไม่พร้อมใช้งาน เนื่องจากเชื่อมต่อ ArcGIS WebMap ไม่สำเร็จ";
+    results.replaceChildren();
   });
 }
 document.querySelector("#filter").addEventListener("input", () => {
   if (!sdkReady && !dedicatedGroup) renderAreas();
 });
 document.querySelector("#overview").addEventListener("click", () => {
-  if(dedicatedGroup)returnToBangpooOverview();
-  else if(!sdkReady)resetFallbackOverview();
+  if (sdkReady || dedicatedGroup) return;
+  activeArea = null;
+  focusFallback(null);
+  renderAreas();
 });
 
 function showFallback() {
@@ -1559,26 +1166,18 @@ function loadMapScript(src, onload, onerror) {
   document.head.append(script);
 }
 
-const startupTimeout = dedicatedGroup ? null : setTimeout(showFallback,6000);
-function leafletReady(){
-  if(dedicatedGroup || document.querySelector("#map-fallback"))showFallback();
-}
-function leafletUnavailable(){
-  if(dedicatedGroup){
-    statusText.textContent="โหลดแผนที่ 2D ไม่สำเร็จ";
-    retryUtilityButton.hidden=false;
-  }
-}
-loadMapScript("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js",leafletReady,()=>{
-  loadMapScript("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",leafletReady,leafletUnavailable);
+const startupTimeout = setTimeout(showFallback, 6000);
+loadMapScript("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", () => {
+  if (document.querySelector("#map-fallback") || (dedicatedGroup && !sdkReady)) showFallback();
 });
-if(!dedicatedGroup){
-  loadMapScript("https://js.arcgis.com/4.34/",()=>{
-    if(typeof require!=="function"){showFallback();return;}
-    require(["esri/WebMap","esri/views/MapView","esri/symbols/support/symbolUtils",
-      "esri/Basemap","esri/layers/TileLayer"],initialize,showFallback);
-  },showFallback);
-}
+loadMapScript("https://js.arcgis.com/4.34/", () => {
+  if (typeof require !== "function") {
+    showFallback();
+    return;
+  }
+  require(["esri/WebMap", "esri/views/MapView", "esri/symbols/support/symbolUtils",
+    "esri/Basemap", "esri/layers/TileLayer"], initialize, showFallback);
+}, showFallback);
 
 async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
   document.querySelector("#map").classList.toggle("yellow-base", selectedBasemap === "light");
@@ -1923,21 +1522,17 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       const button = tabs.children[index];
       button.disabled = false;
       button.removeAttribute("title");
-      if(index===0)button.addEventListener("click",resetNativeOverview);
+      if (!dedicatedGroup || index === dedicatedGroup) button.addEventListener("click", () => setGroup(group));
     }
     let debounce;
     filter.addEventListener("input", () => {
       clearTimeout(debounce);
       debounce = setTimeout(render, 250);
     });
-    function resetNativeOverview(){
-      prepareOverviewSidebar();
-      activeArea=null;
-      activeGroup=defaultGroup;
-      visibilityOverrides.clear();
+    document.querySelector("#overview").addEventListener("click", () => {
+      activeGroup = defaultGroup;
       restoreMapOverview();
-    }
-    document.querySelector("#overview").addEventListener("click",resetNativeOverview);
+    });
     if (!dedicatedGroup && activeArea) {
       setGroup(defaultGroup);
       const current = [...results.children].find(card => card.querySelector("strong").textContent === activeArea.name);
@@ -1955,99 +1550,6 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
     showFallback();
   }
 }
-</script>
-<nav class="mobile-bottom-nav" aria-label="เมนูหลักมือถือ">
-  <a href="./bangpoo-overview.html" data-mob-map="">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/></svg>
-    <span>ภาพรวม</span>
-  </a>
-  <a href="./bangpoo-overview.html?map=wastewater" data-mob-map="wastewater">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v5h10v5H9a5 5 0 0 1-5-5zM3 20q3-2 6 0t6 0 6 0"/></svg>
-    <span>น้ำเสีย</span>
-  </a>
-  <a href="./bangpoo-overview.html?map=water" data-mob-map="water">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.8 6 11a6 6 0 1 1-12 0c0-4.2 6-11 6-11z"/></svg>
-    <span>ประปา</span>
-  </a>
-  <a href="./bangpoo-overview.html?map=gas" data-mob-map="gas">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.5 3.5 5 6.2 5 10a5 5 0 1 1-10 0c0-2.1.9-4.1 2.2-5.8.2 1.7 1.2 2.8 2.3 2.8 0-2.5-.5-4.7.5-7z"/></svg>
-    <span>ก๊าซ</span>
-  </a>
-  <a href="./emergency.html" class="nav-emcc" data-mob-map="emergency">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 9v5M12 17h.01"/></svg>
-    <span>ฉุกเฉิน</span>
-  </a>
-</nav>
-<script>
-(function initBangpooMobileUX(){
-  const params = new URLSearchParams(location.search);
-  const currentMap = (params.get("map") || "").toLowerCase();
-  const titleMap = {
-    "": "ภาพรวม GIS บางปู",
-    "wastewater": "แนวเส้นท่อและบ่อพักน้ำเสีย",
-    "water": "ผังท่อประปา นิคมฯ บางปู",
-    "gas": "แนวท่อก๊าซธรรมชาติ"
-  };
-  document.querySelectorAll(".mobile-bottom-nav a[data-mob-map]").forEach(link => {
-    if (link.dataset.mobMap === currentMap) link.setAttribute("aria-current", "page");
-  });
-
-  const sidebar = document.getElementById("data-sidebar");
-  const handle = document.getElementById("mobile-sheet-handle");
-  const sheetTitle = document.getElementById("mobile-sheet-title");
-  const sheetPill = document.getElementById("mobile-sheet-pill");
-  if (!sidebar || !handle) return;
-
-  if (sheetTitle && titleMap[currentMap] !== undefined) {
-    sheetTitle.textContent = titleMap[currentMap];
-  }
-
-  const states = ["peek", "half", "full"];
-  function setSheetState(state) {
-    sidebar.dataset.sheet = state;
-    if (sheetPill) {
-      sheetPill.textContent = state === "peek" ? "เปิดรายการ ▲" : state === "half" ? "ขยายเต็ม ▲" : "ย่อลง ▼";
-    }
-  }
-  setSheetState("half");
-
-  handle.addEventListener("click", () => {
-    const idx = states.indexOf(sidebar.dataset.sheet || "peek");
-    const next = states[(idx + 1) % states.length];
-    setSheetState(next);
-  });
-  handle.addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      handle.click();
-    }
-  });
-
-  // Touch swipe up/down on sheet handle
-  let startY = null;
-  handle.addEventListener("touchstart", e => {
-    if (e.touches.length === 1) startY = e.touches[0].clientY;
-  }, { passive: true });
-  handle.addEventListener("touchend", e => {
-    if (startY === null || !e.changedTouches.length) return;
-    const dy = e.changedTouches[0].clientY - startY;
-    startY = null;
-    if (Math.abs(dy) < 28) return;
-    const idx = states.indexOf(sidebar.dataset.sheet || "peek");
-    if (dy < 0) setSheetState(states[Math.min(states.length - 1, idx + 1)]);
-    else setSheetState(states[Math.max(0, idx - 1)]);
-  }, { passive: true });
-
-  // Auto-open sheet to half when user taps sidebar toggle on mobile
-  const toggleBtn = document.getElementById("sidebar-toggle");
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => {
-      if (window.innerWidth <= 760 && !sidebar.hidden && sidebar.dataset.sheet === "peek") {
-        setSheetState("half");
-      }
-    });
-  }
-})();
 </script>
 </body>
 </html>
