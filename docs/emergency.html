@@ -380,6 +380,30 @@ aside .support-metric[aria-pressed="true"]{background:#d8f1f5;color:#24383b;bord
   }
   nav.mobile-bottom-nav a:active{transform:scale(.96)}
 }
+
+/* Match the Emergency dashboard controls while retaining the map tool layout. */
+#mapPanel .map-tools{
+  gap:4px;padding:4px;
+  background:#f8f5eb;border:1px solid #78786d;border-top:3px solid #ffbf2c;
+  border-radius:8px;box-shadow:0 3px 10px #27343724;
+}
+#mapPanel .map-tools button{
+  background:#fffefa;color:#273f46;border:1px solid #cfcec0;
+  border-radius:5px;box-shadow:none;
+}
+#mapPanel .map-tools button:hover,
+#mapPanel .map-tools button[aria-expanded=true],
+#mapPanel .map-tools button[aria-pressed=true]{
+  background:#85d0df;color:#183d47;border-color:#4b7d85;
+}
+#mapPanel .map-tools button:focus-visible{outline-color:#23606d;outline-offset:-3px}
+#mapPanel .zoom-tools{
+  display:grid;background:#fffefa;border:1px solid #cfcec0;
+  border-radius:5px;overflow:hidden;box-shadow:none;
+}
+#mapPanel .zoom-tools button{border:0;border-radius:0}
+#mapPanel .zoom-tools button:first-child{border-bottom:1px solid #cfcec0;border-radius:0}
+#mapPanel .zoom-tools button:last-child{border-radius:0}
 </style>
 </head>
 <body>
