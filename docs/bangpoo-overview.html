@@ -682,6 +682,100 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
   .mobile-bottom-nav a:active{transform:scale(.96)}
 }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ui-font:Sarabun,sans-serif;
+  --accent:#85d0df;
+  --line:#b2b3aa;
+  --dashboard-yellow:#ffbf2c;
+  --dashboard-blue:#85d0df;
+  --dashboard-cream:#f8f5eb;
+  --dashboard-ink:#273437;
+  color:var(--dashboard-ink);
+}
+html,body,.app{background:#fff}
+aside .dashboard-heading{
+  flex:none;margin:0 0 12px;padding:12px 14px;
+  background:var(--dashboard-yellow);border:1px solid #39413e;
+  box-shadow:3px 3px #eee7d6;color:var(--dashboard-ink);
+  font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:700;
+}
+#data-sidebar{background:#fff!important}
+#data-sidebar #groups{
+  padding:0;border-radius:0;background:transparent!important;gap:6px;
+}
+#data-sidebar #groups button{
+  min-height:40px;border:1px solid #525650;border-radius:0;
+  background:var(--dashboard-cream)!important;color:var(--dashboard-ink)!important;
+  box-shadow:none;
+}
+#data-sidebar #groups button[aria-pressed="true"]{
+  background:var(--dashboard-blue)!important;color:#24383b!important;
+}
+#data-sidebar #filter{
+  border:1px solid #525650;border-radius:0;background:var(--dashboard-cream);
+  box-shadow:none;color:var(--dashboard-ink);
+}
+#data-sidebar #filter:focus{border-color:#276673!important;outline-color:#276673!important}
+#data-sidebar #status{color:#52657a}
+#sidebar-layers{
+  border:1px solid var(--line);border-radius:0;background:#fff;color:var(--dashboard-ink);
+}
+.layer-switch input{accent-color:#276673}
+.layer-switch:hover{background:#d8f1f5}
+#data-sidebar #results{padding:1px;gap:8px}
+#data-sidebar #results .card{
+  border:1px solid var(--line)!important;border-top:3px solid var(--dashboard-blue)!important;
+  border-radius:0;background:var(--dashboard-cream);box-shadow:none;
+  color:var(--dashboard-ink);
+}
+#data-sidebar #results .card:hover,#data-sidebar #results .card[aria-pressed="true"]{
+  border-color:#46828b!important;background:#d8f1f5;
+}
+#data-sidebar #results .card > strong{font-weight:700;color:var(--dashboard-ink)}
+#data-sidebar #results .card > span,.selection .selection-badge{
+  border-radius:5px;background:#e2f1ef!important;color:#215465!important;
+}
+#data-sidebar #results .card-detail{border-left-color:#46828b!important}
+.rail #sidebar-toggle,.rail .rail-tools button,.rail .rail-tools button[aria-pressed="true"]{
+  background:var(--dashboard-blue)!important;color:#24383b!important;
+  border:1px solid #525650;box-shadow:none!important;
+}
+.rail #sidebar-toggle:hover,.rail .rail-tools button:hover{background:#b1e2eb!important;color:#24383b!important}
+.rail .rail-tools button:hover .tool-icon{color:inherit}
+.toolbar button:hover,.toolbar button[aria-expanded="true"],.map-tool-panel button[aria-pressed="true"]{
+  background:#d8f1f5!important;color:#215465!important;border-color:#85d0df!important;
+}
+@media(min-width:761px){
+  .app{--gutter:16px;--rail-width:58px;--list-width:clamp(325px,39vw,595px)}
+  .app .rail,.app:has(#data-sidebar:not([hidden])) .rail{
+    left:16px;top:16px;bottom:16px;border-radius:24px;padding:6px;
+    border:1px solid #edf0f3;box-shadow:0 3px 12px #253d5017;
+  }
+  .app:has(#data-sidebar:not([hidden])) #data-sidebar{
+    left:80px;top:16px;bottom:16px;width:var(--list-width);
+    padding:22px clamp(14px,2vw,30px);
+    border:1px solid #edf0f3;border-radius:24px 0 0 24px;box-shadow:none;
+  }
+  .stage{
+    inset:16px 16px 16px calc(80px + var(--list-width));
+    overflow:hidden;border-radius:0 24px 24px 0;border:1px solid #edf0f3;
+  }
+  .app:has(#data-sidebar[hidden]) .stage{left:80px;border-radius:24px}
+  .stage .selection{left:12px}
+}
+@media(min-width:1120px){
+  #data-sidebar #results:has(.card):not(:has(.feature-card)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #data-sidebar #results .card[aria-pressed="true"]{grid-column:1/-1}
+}
+@media(max-width:760px){
+  #data-sidebar .dashboard-heading{font-size:1.05rem;margin-bottom:8px;padding:7px 10px}
+  .mobile-sheet-pill,.mobile-bottom-nav a[aria-current="page"]{
+    background:var(--dashboard-blue)!important;color:#24383b!important;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -698,8 +792,8 @@ aside #results .card-detail{min-width:0;overflow-wrap:anywhere}
   <span class="mobile-sheet-title" id="mobile-sheet-title">รายการและชั้นข้อมูลแผนที่</span>
   <span class="mobile-sheet-pill" id="mobile-sheet-pill">เปิดรายการ ▲</span>
 </div>
-<h1 class="sr-only">นิคมอุตสาหกรรมบางปู</h1>
-<h1 id="dedicated-heading" class="sr-only"></h1>
+<h1 id="overview-heading" class="dashboard-heading">ภาพรวม GIS นิคมอุตสาหกรรมบางปู</h1>
+<h1 id="dedicated-heading" class="dashboard-heading" hidden></h1>
 <div id="groups" class="tabs" aria-label="เลือกประเภทข้อมูล"><button type="button" aria-pressed="true"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#b8df90" d="m2 7 7-3 7 3 6-3v15l-6 3-7-3-7 3z"/><path fill="#82b9ec" d="m9 4 7 3v15l-7-3z"/><path fill="#ffcd56" d="M6 13V9l3-2 3 2v4z"/></svg>ภาพรวม</button><button type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#64badb" d="M2 10h10V7h5v3h4v7h-5v-3H2z"/><path fill="#c3def1" d="M9 5h10v2H9zm4 2h2v3h-2z"/><path fill="#55c7ff" d="M19 17q-4 5 0 5t0-5z"/></svg><span>ผังท่อประปา</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9dc1aa" d="M2 3h6v7h7v5H6a4 4 0 0 1-4-4z"/><path fill="#72c2d0" d="M2 18q3-3 6 0t6 0 7 0v4H2z"/><path fill="#a8dce1" d="M13 9h4v7h-4z"/></svg><span>แนวเส้นท่อ<wbr>และบ่อพักน้ำเสีย</span></button><button type="button" aria-pressed="false" disabled title="ต้องเชื่อมต่อ ArcGIS เพื่อเปิดหมวดนี้"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5c54e" d="M3 5h5v5h12v5H8v6H3z"/><path fill="#b1cf48" d="M2 3h7v3H2zm0 17h7v2H2z"/><circle cx="17" cy="11" r="5" fill="#e3f195"/><circle cx="17" cy="11" r="3" fill="#fff"/><path d="m17 11 2-2"/></svg><span>แนวท่อ<wbr>ก๊าซธรรมชาติ</span></button></div>
 <div class="list-search-row"><input id="filter" type="search" placeholder="ค้นหาในรายการ" aria-label="ค้นหาในรายการ">
 <p id="status" role="status">กำลังโหลดข้อมูล…</p></div>
@@ -786,7 +880,8 @@ if (dedicatedGroup) {
   const title = tabs[dedicatedGroup].textContent.trim();
   document.title = title + " | นิคมอุตสาหกรรมบางปู";
   heading.textContent = title;
-  document.querySelector("#data-sidebar h1").hidden = true;
+  heading.hidden = false;
+  document.querySelector("#overview-heading").hidden = true;
   document.querySelector(".stage").setAttribute("aria-label", title);
   document.querySelector("#groups").dataset.dedicated = "";
   for (const [index, tab] of tabs.entries()) {
@@ -1006,12 +1101,12 @@ function mapPadding() {
   const page = document.querySelector(".app");
   const list = document.querySelector("aside");
   const stage = document.querySelector(".stage");
-  if (list.hidden) return { left: Math.ceil(document.querySelector(".rail").getBoundingClientRect().right), bottom: 0 };
+  if (list.hidden) return { left: 0, bottom: 0 };
   const bounds = list.getBoundingClientRect();
   const frame = stage.getBoundingClientRect();
   const inset = matchMedia("(max-width:760px)").matches
     ? { left: 0, bottom: Math.ceil(frame.bottom - bounds.top) }
-    : { left: Math.ceil(bounds.right - frame.left + 12), bottom: 0 };
+    : { left: Math.max(0, Math.ceil(bounds.right - frame.left)), bottom: 0 };
   return page.clientWidth ? inset : { left: 0, bottom: 0 };
 }
 
@@ -1866,7 +1961,7 @@ async function initialize(WebMap, MapView, symbolUtils, Basemap, TileLayer) {
       sheetPill.textContent = state === "peek" ? "เปิดรายการ ▲" : state === "half" ? "ขยายเต็ม ▲" : "ย่อลง ▼";
     }
   }
-  setSheetState("peek");
+  setSheetState("half");
 
   handle.addEventListener("click", () => {
     const idx = states.indexOf(sidebar.dataset.sheet || "peek");
