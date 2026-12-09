@@ -111,9 +111,9 @@ main:has(#emergency-sidebar[hidden]){grid-template-columns:minmax(0,1fr)}
 .wind-compass svg{width:24px;height:46px;transform-origin:center;overflow:visible}
 .wind-map-arrow,.wind-speed-tag{pointer-events:none}
 .wind-map-arrow svg{display:block;width:100%;height:100%}
-.wind-speed-tag{background:#fff;color:#473066;border:1px solid #a48ebc;border-radius:6px;padding:4px 7px;font:700 12px/1.35 Sarabun,sans-serif;box-shadow:0 2px 5px #251c3540;white-space:nowrap}
+.wind-speed-tag{background:#fff;color:#244e98;border:1px solid #244e98;border-radius:999px;padding:4px 8px;font:700 12px/1.35 Sarabun,sans-serif;box-shadow:0 1px 5px #123f5340;white-space:nowrap}
 .wind-speed-tag::before{display:none}
-.radius-label{pointer-events:none;background:transparent;border:0;box-shadow:none;color:#000;
+.radius-label{pointer-events:none;background:#fff;border:1px solid #00747e;border-radius:999px;box-shadow:0 1px 5px #123f5340;color:#005963;
   font:700 14px/1.2 Sarabun,sans-serif;text-shadow:-1px -1px 2px #fff,1px -1px 2px #fff,-1px 1px 2px #fff,1px 1px 2px #fff;white-space:nowrap}
 .radius-label::before{display:none}
 .incident-map-pin{filter:drop-shadow(0 2px 3px #54252749)}
@@ -468,7 +468,7 @@ aside button:hover:not(:disabled),.emergency-rail button:hover{background:#b1e2e
     <span>ลมที่จุดเกิดเหตุ · ลูกศรชี้ทิศที่ลมพัดไป</span>
     <strong id="windDirection"></strong><small id="windSpeed"></small>
     <small>ค่าประมาณจากแบบจำลอง Open-Meteo ที่ระดับ 10 ม.</small>
-    <small>แถบสีม่วงเป็นสัญลักษณ์แสดงแนวทิศลม</small>
+    <small>แถบสีน้ำเงินแสดงแนวทิศลม</small>
   </div>
 </div>
 <p id="mapStatus" role="status">กำลังโหลดแผนที่…</p>
@@ -495,9 +495,9 @@ const initialCenter = [13.5442, 100.6602];
 const get = id => document.getElementById(id);
 const metadata = new Map();
 const pointMeters = radius => radius * 1000;
-const incidentIcon = "data:image/svg+xml," + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 76\"><defs><linearGradient id=\"red\" x2=\"0%\" y2=\"100%\"><stop stop-color=\"#ff6667\"/><stop offset=\"1\" stop-color=\"#f23c42\"/></linearGradient></defs><ellipse cx=\"32\" cy=\"72\" rx=\"12\" ry=\"3\" fill=\"#652c25\" opacity=\".18\"/><path fill=\"url(#red)\" d=\"M32 1a30 30 0 0 1 9 58l-9 13-9-13A30 30 0 0 1 32 1Z\"/><circle cx=\"32\" cy=\"31\" r=\"12\" fill=\"#bf2b2b\"/></svg>");
+const incidentIcon = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 50"><path d="M21 48C17 40 2 29 2 20a19 19 0 1 1 38 0c0 9-15 20-19 28Z" fill="#bd2842" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M21 12v9m0 5v.1" stroke="#fff" stroke-width="3.3" stroke-linecap="round"/></svg>');
 const windArrowSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 82\" aria-hidden=\"true\"><path d=\"M21 5 37 50 21 39 5 50Z\" fill=\"#000000\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
-const windMapArrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 19 19 11 15 3 19Z" fill="#563880" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+const windMapArrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21 12 17 2 21Z" fill="#244e98" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
 const windDirections = ["เหนือ","ตะวันออกเฉียงเหนือ","ตะวันออก","ตะวันออกเฉียงใต้","ใต้","ตะวันตกเฉียงใต้","ตะวันตก","ตะวันตกเฉียงเหนือ"];
 const windDirection = degrees => windDirections[Math.round(degrees / 45) % 8];
 let windReading, windRequest;
@@ -554,7 +554,7 @@ async function loadIncidentWind(point) {
 }
 let layers = [], incident, picking = false;
 let reportRadius = 5, factoryRequest = 0, placeRequest = 0;
-let map, overlays, fallbackBuffer, radiusTooltip, view, homeViewpoint, graphics, pointGraphic, bufferGraphic;
+let map, overlays, fallbackBuffer, view, homeViewpoint, graphics, pointGraphic, bufferGraphic;
 let arcLibrary, fallbackTiles, measureStart;
 let basemapChoice = "street";
 let creamBasemap;
@@ -656,8 +656,8 @@ async function queryLayer(layer, options = {}) {
 function drawIncident() {
   const bearing = windBearing(windReading);
   const tip = incident && bearing !== null ? windTip(incident.point,bearing,reportRadius) : null;
-  const speedLabel = tip ? windReading.windSpeed.toLocaleString("th-TH") + " กม./ชม." : "";
-  const radiusLabel = new Intl.NumberFormat("th",{maximumFractionDigits:2}).format(reportRadius) + " กม.";
+  const speedLabel = tip ? "ลม " + windReading.windSpeed.toLocaleString("th-TH") + " กม./ชม." : "";
+  const radiusLabel = "รัศมี " + new Intl.NumberFormat("th",{maximumFractionDigits:2}).format(reportRadius) + " กม.";
   const sector = tip ? [
     incident.point,
     ...Array.from({length:9}, (_, index) => windTip(incident.point,bearing-20+index*5,reportRadius)),
@@ -667,17 +667,16 @@ function drawIncident() {
     graphics.removeAll();
     if (!incident) return;
     pointGraphic = new arcLibrary.Graphic({ geometry: { type:"point", latitude:incident.point[0], longitude:incident.point[1] },
-      symbol: { type:"picture-marker", url:incidentIcon, width:48, height:57, yoffset:26 } });
+      symbol: { type:"picture-marker", url:incidentIcon, width:35, height:42, yoffset:20 } });
     bufferGraphic = new arcLibrary.Graphic({ geometry: new arcLibrary.Circle({
       center:pointGraphic.geometry, radius:reportRadius, radiusUnit:"kilometers", geodesic:true }),
-      symbol:{type:"simple-fill",style:"none",outline:{color:"#000000",width:2,style:"solid"}} });
-    graphics.add(bufferGraphic);
+      symbol:{type:"simple-fill",color:[72,194,206,.08],outline:{color:"#00747e",width:2.5}} });
+    graphics.addMany([
+      new arcLibrary.Graphic({geometry:bufferGraphic.geometry,
+        symbol:{type:"simple-fill",style:"none",outline:{color:"#fff",width:5}}}),
+      bufferGraphic
+    ]);
     const edge = bufferGraphic.geometry.rings[0].reduce((top,vertex)=>vertex[1]>top[1]?vertex:top);
-    graphics.add(new arcLibrary.Graphic({
-      geometry:{type:"point",x:edge[0],y:edge[1],spatialReference:bufferGraphic.geometry.spatialReference},
-      symbol:{type:"text",text:radiusLabel,color:"#000",haloColor:"#fff",haloSize:2,yoffset:8,
-        font:{family:"Sarabun",size:11,weight:"bold"}}
-    }));
     if (tip) {
       const line = {type:"polyline",spatialReference:{wkid:4326},
         paths:[[[incident.point[1],incident.point[0]],[tip[1],tip[0]]]]};
@@ -685,37 +684,42 @@ function drawIncident() {
       graphics.addMany([
         new arcLibrary.Graphic({
           geometry:{type:"polygon",rings:[sector.map(([lat,lng])=>[lng,lat])],spatialReference:{wkid:4326}},
-          symbol:{type:"simple-fill",color:[112,85,151,.16],outline:{color:"#71539b",width:1.4,style:"short-dash"}}
+          symbol:{type:"simple-fill",color:[74,123,222,.15],outline:{color:"#3f68a7",width:1.4,style:"short-dash"}}
         }),
-        new arcLibrary.Graphic({geometry:line,symbol:{type:"simple-line",color:"#563880",width:2}}),
+        new arcLibrary.Graphic({geometry:line,symbol:{type:"simple-line",color:"#fff",width:4.5}}),
+        new arcLibrary.Graphic({geometry:line,symbol:{type:"simple-line",color:"#244e98",width:2.4}}),
         new arcLibrary.Graphic({geometry:point,symbol:{type:"simple-marker",path:"M0 -8 L6 6 L0 3 L-6 6 Z",
-          size:13,angle:(bearing-view.rotation+360)%360,color:"#563880",outline:{color:"#fff",width:1.25}}}),
+          size:17,angle:(bearing-view.rotation+360)%360,color:"#244e98",outline:{color:"#fff",width:1.25}}}),
         new arcLibrary.Graphic({geometry:point,symbol:{
-          type:"text",text:speedLabel,color:"#473066",haloColor:"#fff",haloSize:2,
+          type:"text",text:speedLabel,color:"#244e98",haloColor:"#fff",haloSize:3,
           yoffset:-15,font:{family:"Sarabun",size:10,weight:"bold"}
         }})
       ]);
     }
+    graphics.add(new arcLibrary.Graphic({
+      geometry:{type:"point",x:edge[0],y:edge[1],spatialReference:bufferGraphic.geometry.spatialReference},
+      symbol:{type:"text",text:radiusLabel,color:"#005963",haloColor:"#fff",haloSize:3,yoffset:10,
+        font:{family:"Sarabun",size:11,weight:"bold"}}
+    }));
     graphics.add(pointGraphic);
     return;
   }
   if (!map) return;
   overlays.clearLayers();
   if (incident) {
+    const radius = pointMeters(reportRadius);
+    L.circle(incident.point,{radius,color:"#fff",weight:6,fill:false,interactive:false}).addTo(overlays);
     fallbackBuffer = L.circle(incident.point,{
-      radius:pointMeters(reportRadius),className:"incident-radius",color:"#000000",weight:2.7,fill:false,interactive:false
+      radius,className:"incident-radius",color:"#00747e",weight:3,fillColor:"#48c2ce",fillOpacity:.08,interactive:false
     }).addTo(overlays);
-    if (!radiusTooltip) {
-      radiusTooltip = L.tooltip({permanent:true,direction:"top",offset:[0,1],className:"radius-label",opacity:1})
-        .setLatLng([fallbackBuffer.getBounds().getNorth(),incident.point[1]])
-        .setContent(radiusLabel).addTo(map);
-    } else {
-      radiusTooltip.setLatLng([fallbackBuffer.getBounds().getNorth(),incident.point[1]]).setContent(radiusLabel);
-    }
+    L.tooltip({permanent:true,direction:"top",offset:[0,-5],className:"radius-label",opacity:1})
+      .setLatLng([fallbackBuffer.getBounds().getNorth(),incident.point[1]])
+      .setContent(radiusLabel).addTo(overlays);
     if (tip) {
-      L.polygon(sector,{className:"wind-sector",color:"#71539b",weight:2,dashArray:"6 4",
-        fillColor:"#705597",fillOpacity:.16,interactive:false}).addTo(overlays);
-      L.polyline([incident.point,tip],{color:"#563880",weight:2.5,interactive:false}).addTo(overlays);
+      L.polygon(sector,{className:"wind-sector",color:"#3f68a7",weight:1.8,dashArray:"6 4",
+        fillColor:"#4a7bde",fillOpacity:.15,interactive:false}).addTo(overlays);
+      L.polyline([incident.point,tip],{color:"#fff",weight:5,interactive:false}).addTo(overlays);
+      L.polyline([incident.point,tip],{color:"#244e98",weight:2.8,interactive:false}).addTo(overlays);
       const graphic = document.createElement("div");
       graphic.innerHTML = windMapArrowSvg;
       graphic.style.transform = "rotate(" + bearing + "deg)";
@@ -726,7 +730,7 @@ function drawIncident() {
       });
     }
     L.marker(incident.point,{interactive:false,icon:L.icon({
-      iconUrl:incidentIcon,iconSize:[48,57],iconAnchor:[24,54],className:"incident-map-pin"
+      iconUrl:incidentIcon,iconSize:[35,42],iconAnchor:[17.5,40],className:"incident-map-pin"
     })}).addTo(overlays);
   }
 }
@@ -820,7 +824,6 @@ function startLeaflet() {
   }).addTo(map);
   L.control.scale({imperial:false}).addTo(map);
   overlays=L.layerGroup().addTo(map);
-  radiusTooltip=undefined;
   map.on("click",event => onPick([event.latlng.lat,event.latlng.lng]));
   get("mapStatus").textContent = "แผนที่ 2D · สัญลักษณ์ตาม Web Map แสดงในโหมด ArcGIS";
   drawIncident();
