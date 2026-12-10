@@ -1,0 +1,39 @@
+name: GeoHub public news discovery
+on:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/build_geohub_news.py
+      - .github/workflows/geohub-news.yml
+permissions:
+  contents: write
+concurrency:
+  group: geohub-news
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build_geohub_news.py
+      - name: Publish only news data
+        run: |
+          cp docs/data/geohub-news.json /tmp/geohub-news.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/geohub-news.json docs/data/geohub-news.json
+            git add docs/data/geohub-news.json
+            git diff --cached --quiet && exit 0
+            git commit -m 'Refresh GeoHub public news'
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
