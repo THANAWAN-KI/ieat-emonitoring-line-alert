@@ -1,0 +1,206 @@
+[
+  [
+    "dashboards",
+    "Dashboard & Analytics",
+    "ข้อมูล สถิติ และแนวโน้ม",
+    "#B8DFAD",
+    "factory-svgrepo-com.png",
+    [
+      [
+        "E-PP Dashboard",
+        "ข้อมูลผู้ประกอบการและโรงงาน",
+        "https://nawakonnakhonchai-wq.github.io/epp_dashboard/#map",
+        "industrial-estate.svg",
+        "#FC9FCE"
+      ],
+      [
+        "E-Monitoring",
+        "ข้อมูลตรวจวัดคุณภาพสิ่งแวดล้อม",
+        "emonitoring-dashboard.html",
+        "factory-svgrepo-com.png",
+        "#B8DFAD"
+      ],
+      [
+        "DSS Dashboard",
+        "ข้อมูลความปลอดภัยของผู้ประกอบการ",
+        "dss.html",
+        "industrial-estate.svg",
+        "#BD91F4"
+      ],
+      [
+        "Water Use",
+        "ข้อมูลการใช้น้ำและการบำบัดน้ำ",
+        "geohub-water-use.html",
+        "water-estate.svg",
+        "#A0C8FF"
+      ],
+      [
+        "Emergency Statistics",
+        "สถิติเหตุที่ได้รับแจ้ง",
+        "incidents.html",
+        "alert-warning.svg",
+        "#FFC638"
+      ],
+      [
+        "Risk Map Dashboard",
+        "ข้อมูลสนับสนุนแยกรายนิคมฯ",
+        "geohub-risk-dashboard.html",
+        "riskmap-purple-icon.svg",
+        "#FF795B"
+      ]
+    ]
+  ],
+  [
+    "operations",
+    "GIS Operations",
+    "วิเคราะห์พื้นที่และจัดทำรายงานสนับสนุน",
+    "#BD91F4",
+    "riskmap-purple-icon.svg",
+    [
+      [
+        "Emergency",
+        "วิเคราะห์เหตุฉุกเฉินและข้อมูลสนับสนุน",
+        "emergency.html",
+        "alert-warning.svg",
+        "#FFC638"
+      ],
+      [
+        "Risk Map",
+        "เครื่องมือวิเคราะห์รัศมีและข้อมูลพื้นที่",
+        "riskmap-standalone.html",
+        "riskmap-purple-icon.svg",
+        "#FF795B"
+      ],
+      [
+        "Fire Analysis",
+        "พื้นที่ปฏิบัติงานกรณีไฟไหม้",
+        "fire-workspace.html",
+        "fire-svgrepo-com.png",
+        "#FF795B"
+      ],
+      [
+        "Fire Report",
+        "รายงานสนับสนุนเหตุไฟไหม้",
+        "fire-report.html",
+        "fire-svgrepo-com.png",
+        "#FFC638"
+      ],
+      [
+        "Chemical Report",
+        "รายงานสนับสนุนเหตุสารเคมี",
+        "chemical-report.html",
+        "industrial-estate.svg",
+        "#BD91F4"
+      ],
+      [
+        "DSS Risk Map",
+        "ข้อมูลสนับสนุนจาก DSS",
+        "dss-riskmap.html",
+        "riskmap-purple-icon.svg",
+        "#BD91F4"
+      ],
+      [
+        "Industrial Estate — Bangpoo",
+        "แผนที่สาธารณูปโภคบางปู",
+        "bangpoo-overview.html",
+        "industrial-estate.svg",
+        "#FC9FCE"
+      ]
+    ]
+  ],
+  [
+    "disaster",
+    "Disaster Monitoring",
+    "ติดตามภัยพิบัติและสภาพแวดล้อม",
+    "#A0C8FF",
+    "thaiwater-overall-latest.png",
+    [
+      [
+        "Disaster Overview",
+        "ภาพรวมภัยพิบัติ",
+        "disaster.html",
+        "alert-warning.svg",
+        "#FFC638"
+      ],
+      [
+        "Flood & Water Situation",
+        "สถานการณ์น้ำและน้ำท่วม",
+        "flood-dashboard.html",
+        "thaiwater-overall-latest.png",
+        "#A0C8FF"
+      ],
+      [
+        "Flood Report",
+        "รายงานสถานการณ์น้ำท่วม",
+        "flood-report.html",
+        "flood-estate.svg",
+        "#A0C8FF"
+      ],
+      [
+        "Earthquake",
+        "ติดตามแผ่นดินไหว",
+        "earthquake.html",
+        "planet-earth-global-svgrepo-com.png",
+        "#BD91F4"
+      ],
+      [
+        "Drought",
+        "ติดตามภัยแล้ง",
+        "drought.html",
+        "drought-svgrepo-com.png",
+        "#FFC638"
+      ],
+      [
+        "PM2.5",
+        "ติดตามฝุ่นละออง",
+        "pm25.html",
+        "cloudy-cloud-svgrepo-com.png",
+        "#B8DFAD"
+      ],
+      [
+        "Weather",
+        "สภาพอากาศและการเฝ้าระวัง",
+        "weather-dashboard.html",
+        "cloudy-cloud-svgrepo-com.png",
+        "#C7F35A"
+      ],
+      [
+        "Flood 3D",
+        "แผนที่สถานการณ์น้ำสามมิติ",
+        "flood-scene-map.html",
+        "thaiwater-overall-latest.png",
+        "#A0C8FF"
+      ]
+    ]
+  ],
+  [
+    "news",
+    "News & Intelligence",
+    "ข่าวสารและประกาศเตือนภัย",
+    "#FFC638",
+    "alert-warning.svg",
+    [
+      [
+        "News Center",
+        "ค้นพบข่าวจากสื่อและประกาศทางการ",
+        "geohub-news.html",
+        "alert-warning.svg",
+        "#FFC638"
+      ],
+      [
+        "Daily Situation",
+        "รายงานสถานการณ์ล่าสุด",
+        "daily-situation.html",
+        "factory-svgrepo-com.png",
+        "#B8DFAD"
+      ],
+      [
+        "Official Alerts",
+        "ข้อมูลแจ้งเตือนที่เชื่อมต่อ",
+        "geohub-news.html#official",
+        "alert-warning.svg",
+        "#FF795B"
+      ]
+    ]
+  ]
+]
