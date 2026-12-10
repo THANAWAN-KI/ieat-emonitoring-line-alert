@@ -1,0 +1,35 @@
+/* Connected Intelligence – Signature Experience V27 */
+.gh-section-signature{font-family:"Nunito Sans","Noto Sans Thai Looped",Sarabun,sans-serif;color:#202421;background:#fff}
+.gh-section-signature main,.gh-section-signature header,.section-tabs{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+.gh-section-signature header{padding:16px 0;gap:10px}
+.gh-section-signature .brand{font-weight:800;line-height:1.3}
+.gh-section-signature .brand img{width:36px;flex:none}
+.gh-section-signature .back,.gh-section-signature button{border:1px solid #e1e3df;background:#fff;color:#202421;border-radius:999px;min-height:44px;box-shadow:0 3px 12px #20242108}
+.section-tabs{display:flex;gap:6px;align-items:stretch;padding:6px;margin-top:18px;border:1px solid #e1e3df;border-radius:28px;background:#fafbf9;box-shadow:0 5px 18px #20242108}
+.section-tabs a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;border-radius:999px;min-height:48px;font-size:13px;font-weight:700;color:#494e47}
+.section-tabs a[aria-current="page"]{background:#e9ece7;color:#202421}
+.section-tabs img{width:28px;height:28px;object-fit:contain;flex:none}
+.gh-section-signature .intro{position:relative;padding:38px 90px 24px 0}
+.gh-section-signature .intro h1{font-weight:800;letter-spacing:-.045em;font-size:clamp(30px,5vw,60px);line-height:1.15;overflow-wrap:anywhere}
+.gh-section-signature .intro p{margin:8px 0;color:#60685f}
+.section-hero-icon{position:absolute;right:8px;bottom:32px;width:64px;height:64px;object-fit:contain}
+.gh-section-signature .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gh-section-signature .cards .card{display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:stretch;gap:18px;padding:22px;min-height:200px;border-radius:24px;border:1px solid #e1e3df;background:#fff;box-shadow:0 4px 18px #2024210a;transition:transform .22s cubic-bezier(.22,.75,.25,1),box-shadow .22s,border-color .22s}
+.gh-section-signature .card .art{height:54px;background:none;border-radius:0;display:flex;justify-content:flex-start;align-items:center}
+.gh-section-signature .card .art img{width:52px;height:52px;filter:none;object-fit:contain}
+.gh-section-signature .card .copy{padding:0}
+.gh-section-signature .card .copy strong{font-weight:800;font-size:19px;line-height:1.35;display:block}
+.gh-section-signature .card .copy p{font-size:14px;line-height:1.55;margin:6px 0 0;color:#60685f}
+.gh-section-signature .notice,.gh-section-signature .news-item{border-radius:22px;border:1px solid #e1e3df;padding:18px;box-shadow:0 4px 18px #20242109;background:#fff;overflow-wrap:anywhere}
+.gh-section-signature .notice{background:#faf8f1;box-shadow:none}
+.gh-section-signature .news-controls{gap:8px}
+.gh-section-signature .news-controls input,.gh-section-signature .news-controls select{border-radius:999px;background:#fafbf9;border:1px solid #e1e3df;min-height:44px;color:#202421}
+.gh-section-signature .news-controls button[aria-pressed="true"]{background:#e9ece7}
+.gh-section-signature .news-item h3{font-size:17px;line-height:1.55}
+.gh-section-signature .news-item a{display:inline-flex;align-items:center;min-height:44px;color:#305f4b;font-weight:700;text-decoration:none;margin-right:14px}
+.gh-section-signature :is(a,button,input,select):focus-visible{outline:2px solid #7551aa;outline-offset:3px}
+@supports(backdrop-filter:blur(12px)){.section-tabs{background:rgba(255,255,255,.84);backdrop-filter:blur(12px) saturate(1.15)}}
+@media(hover:hover) and (pointer:fine){.gh-section-signature .card:hover{transform:translateY(-3px);border-color:#c8d1c5;box-shadow:0 9px 24px #20242110}}
+@media(max-width:850px){.gh-section-signature .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.gh-section-signature main,.gh-section-signature header,.section-tabs{width:calc(100% - 28px)}.gh-section-signature header{font-size:13px}.gh-section-signature .brand img{width:30px}.section-tabs{gap:2px;padding:5px;margin-top:12px;border-radius:26px}.section-tabs a{flex-direction:column;gap:3px;padding:6px 2px;font-size:10px;line-height:1.2;border-radius:18px;min-height:52px}.section-tabs img{width:25px;height:25px}.gh-section-signature .intro{padding:26px 55px 20px 0}.section-hero-icon{width:44px;height:44px;right:0;bottom:25px}.gh-section-signature .cards{gap:10px}.gh-section-signature .cards .card{padding:15px;min-height:155px;gap:12px;border-radius:22px}.gh-section-signature .card .art{height:43px}.gh-section-signature .card .art img{width:43px;height:43px}.gh-section-signature .card .copy strong{font-size:15px}.gh-section-signature .card .copy p{font-size:13px}.gh-section-signature .news-controls input{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.gh-section-signature .card{transition:none!important}}
