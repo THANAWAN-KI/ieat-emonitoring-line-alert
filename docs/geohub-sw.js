@@ -1,0 +1,6 @@
+// GeoHub only: never cache authentication, source data, other pages or external requests.
+const CACHE='emcc-geohub-shell-v1';
+const page=new URL('geohub.html',self.registration.scope).pathname;
+self.addEventListener('install',e=>{self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('emcc-geohub-shell-')&&k!==CACHE).map(k=>caches.delete(k)))))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||e.request.mode!=='navigate'||u.origin!==self.location.origin||u.pathname!==page)return;e.respondWith(fetch(e.request,{cache:'no-store'}).catch(()=>new Response('<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoHub Offline</title><body style="font:18px system-ui;color:#302b3b;background:white;padding:32px"><h1>EMCC Industry GeoHub</h1><p>ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้ จึงไม่แสดงข้อมูลสถานการณ์เก่าเป็นข้อมูลปัจจุบัน</p><button onclick="location.reload()">ลองอีกครั้ง</button></body></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})))});
