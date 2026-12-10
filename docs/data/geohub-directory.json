@@ -36,8 +36,8 @@
       ],
       [
         "Emergency Statistics",
-        "สถิติเหตุที่ได้รับแจ้ง",
-        "incidents.html",
+        "สถิติเหตุที่ได้รับแจ้ง · รอยืนยัน Dashboard ต้นทาง",
+        "geohub-emergency-statistics.html",
         "alert-warning.svg",
         "#FFC638"
       ],
@@ -58,46 +58,18 @@
     "riskmap-purple-icon.svg",
     [
       [
-        "Emergency",
-        "วิเคราะห์เหตุฉุกเฉินและข้อมูลสนับสนุน",
-        "emergency.html",
+        "Emergency Analysis",
+        "วิเคราะห์เหตุและจัดทำรายงานสนับสนุน",
+        "geohub-emergency-analysis.html",
         "alert-warning.svg",
         "#FFC638"
       ],
       [
-        "Risk Map",
-        "เครื่องมือวิเคราะห์รัศมีและข้อมูลพื้นที่",
-        "riskmap-standalone.html",
-        "riskmap-purple-icon.svg",
-        "#FF795B"
-      ],
-      [
-        "Fire Analysis",
-        "พื้นที่ปฏิบัติงานกรณีไฟไหม้",
-        "fire-workspace.html",
+        "Incident Management",
+        "รับแจ้งเหตุและจัดเก็บรายการเหตุ",
+        "incidents.html",
         "fire-svgrepo-com.png",
         "#FF795B"
-      ],
-      [
-        "Fire Report",
-        "รายงานสนับสนุนเหตุไฟไหม้",
-        "fire-report.html",
-        "fire-svgrepo-com.png",
-        "#FFC638"
-      ],
-      [
-        "Chemical Report",
-        "รายงานสนับสนุนเหตุสารเคมี",
-        "chemical-report.html",
-        "industrial-estate.svg",
-        "#BD91F4"
-      ],
-      [
-        "DSS Risk Map",
-        "ข้อมูลสนับสนุนจาก DSS",
-        "dss-riskmap.html",
-        "riskmap-purple-icon.svg",
-        "#BD91F4"
       ],
       [
         "Industrial Estate — Bangpoo",
@@ -124,16 +96,9 @@
       ],
       [
         "Flood & Water Situation",
-        "สถานการณ์น้ำและน้ำท่วม",
-        "flood-dashboard.html",
+        "ติดตามน้ำ น้ำท่วม และรายงาน",
+        "geohub-flood.html",
         "thaiwater-overall-latest.png",
-        "#A0C8FF"
-      ],
-      [
-        "Flood Report",
-        "รายงานสถานการณ์น้ำท่วม",
-        "flood-report.html",
-        "flood-estate.svg",
         "#A0C8FF"
       ],
       [
@@ -151,25 +116,11 @@
         "#FFC638"
       ],
       [
-        "PM2.5",
-        "ติดตามฝุ่นละออง",
-        "pm25.html",
+        "PM2.5 & Weather",
+        "คุณภาพอากาศและสภาพอากาศ",
+        "geohub-air-weather.html",
         "cloudy-cloud-svgrepo-com.png",
         "#B8DFAD"
-      ],
-      [
-        "Weather",
-        "สภาพอากาศและการเฝ้าระวัง",
-        "weather-dashboard.html",
-        "cloudy-cloud-svgrepo-com.png",
-        "#C7F35A"
-      ],
-      [
-        "Flood 3D",
-        "แผนที่สถานการณ์น้ำสามมิติ",
-        "flood-scene-map.html",
-        "thaiwater-overall-latest.png",
-        "#A0C8FF"
       ]
     ]
   ],
@@ -186,20 +137,6 @@
         "geohub-news.html",
         "alert-warning.svg",
         "#FFC638"
-      ],
-      [
-        "Daily Situation",
-        "รายงานสถานการณ์ล่าสุด",
-        "daily-situation.html",
-        "factory-svgrepo-com.png",
-        "#B8DFAD"
-      ],
-      [
-        "Official Alerts",
-        "ข้อมูลแจ้งเตือนที่เชื่อมต่อ",
-        "geohub-news.html#official",
-        "alert-warning.svg",
-        "#FF795B"
       ]
     ]
   ]
