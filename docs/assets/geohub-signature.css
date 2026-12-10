@@ -1,0 +1,23 @@
+/* EMCC Signature Design 19 — shared studio light, original illustrations, original layout. */
+:root{--sig-ink:#252c27;--sig-muted:#60685f;--sig-contact:0 2px 5px #2024210b;--sig-float:0 8px 24px #2024210f;--sig-light:inset 0 1px 0 #ffffffbf;--sig-ease:cubic-bezier(.22,.7,.25,1)}
+.hero h1{color:var(--sig-ink);letter-spacing:-.06em;line-height:1.045}
+.hero .fan-card .art{background:radial-gradient(ellipse at 18% 4%,#ffffff72,transparent 58%),linear-gradient(145deg,#ffffff1c,transparent 52%,#20242115),var(--tone);box-shadow:inset 0 2px 0 #ffffffc0,inset 0 0 0 1px #20242110;isolation:isolate}
+.hero .fan-card .art-image{filter:drop-shadow(0 3px 3px #20242113) drop-shadow(0 10px 9px #2024211d);transition:transform .3s var(--sig-ease)}
+.hero .fan-card .art-label{font-weight:700;letter-spacing:-.015em}
+.hero .fan-card .art-arrow{font-weight:600}
+.hero .fan-card.sig-entered{animation:none}
+@media(hover:hover) and (pointer:fine){.hero .fan-card:hover .art-image,.hero .fan-card:focus-visible .art-image{transform:translateY(-3px) scale(1.04)}}
+#systems .gh-category{background:radial-gradient(ellipse at 14% 0%,#ffffff75,transparent 63%),linear-gradient(145deg,#ffffff20,transparent 54%,#20242110),var(--tone);border:1px solid #20242113;box-shadow:var(--sig-contact),var(--sig-float),var(--sig-light)}
+#systems .gh-category .gh-cat-art img{width:140px;height:140px;filter:drop-shadow(0 3px 4px #20242113);object-fit:contain}
+#systems .gh-cat-art:before,#systems .gh-cat-art:after{display:none}
+#systems .gh-category .gh-cat-index{letter-spacing:.12em;font-size:10px}
+#systems .gh-category strong{letter-spacing:-.025em;line-height:1.24}
+#systems .gh-category small{line-height:1.65}
+#systems .gh-category .gh-cat-arrow{background:linear-gradient(145deg,#ffffffed,#ffffff75);box-shadow:var(--sig-contact),var(--sig-light)}
+#workspace .gw-kpi,#workspace .gw-panel,#workspace .gh-home-news{box-shadow:var(--sig-contact),var(--sig-light)}
+#workspace .gw-kpi-icon{background:radial-gradient(ellipse at 20% 10%,#ffffff90,transparent 70%),var(--gw-tone,#e9eee6);box-shadow:var(--sig-light),var(--sig-contact)}
+#workspace .gw-control{box-shadow:var(--sig-contact)}
+.footer .gh-footer-install{box-shadow:var(--sig-contact),var(--sig-light)}
+@media(max-width:768px){#systems .gh-category .gh-cat-art img{width:100px;height:100px}.hero h1{letter-spacing:-.045em}}
+@media(max-width:350px){#systems .gh-category .gh-cat-art img{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){.hero .fan-card .art-image{transition:none!important}}
