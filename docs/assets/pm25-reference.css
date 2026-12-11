@@ -217,3 +217,20 @@ main{gap:12px}.shared-filters{padding:10px 12px;gap:8px;display:flex;align-items
 .visual-report .vr-header img{flex-shrink:0;object-fit:contain}
 .visual-report .vr-eyebrow{font-size:9px;letter-spacing:.8px}
 @media(max-width:600px){.report-preview .visual-report .vr-estate-bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V37: final refinement — report only, same neutral design and status palette */
+.visual-report{background:#fff;gap:10px;color:#334155}
+.visual-report .vr-subtitle{font-size:15px;margin:0;font-weight:600}
+.visual-report .vr-title-block h1{font-size:26px;line-height:1.35;margin:0}
+.visual-report .vr-title-block{gap:3px;padding:2px 0}
+.visual-report .vr-section,.visual-report .vr-brief,.visual-report .vr-header,.visual-report .vr-footer{border:1px solid #252525;background:#fff}
+.visual-report .vr-kpis>div{border:1px solid #d8dce0;background:#fff;box-shadow:none}
+.visual-report .vr-kpis>div:before{display:none}
+.visual-report[data-report-mode="executive"] .vr-map-grid,.vr-capture .visual-report[data-report-mode="executive"] .vr-map-grid{grid-template-columns:minmax(0,1fr)}
+.visual-report .vr-map-grid svg{display:block;width:100%;height:auto}
+.visual-report .vr-priority-card{padding:8px 10px}
+.visual-report th,.visual-report td{overflow-wrap:anywhere;vertical-align:middle;font-variant-numeric:tabular-nums}
+.visual-report .vr-footer img,.visual-report .vr-header img{object-fit:contain;flex:none}
+.visual-report .vr-footer{align-items:center}
+.vr-capture .visual-report{gap:10px}
+@media(max-width:600px){.report-preview .visual-report .vr-title-block h1{font-size:22px}.report-preview .visual-report .vr-subtitle{font-size:13px}}
