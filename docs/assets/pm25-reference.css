@@ -303,3 +303,8 @@ main{gap:12px}.shared-filters{padding:10px 12px;gap:8px;display:flex;align-items
 
 /* V41 — remove the two overview text strips; retain internal status for data checks. */
 body[data-view="overview"] #source,body[data-view="overview"] #intelligence{display:none!important}
+
+/* V43: last known readings are deliberately neutral and explicitly marked. */
+#viewDiv .pm-marker.pm-last-known .pm-data{position:relative;background:#e2e8f0!important;color:#475569!important;border:2px solid #64748b!important;box-shadow:none;overflow:visible}
+#viewDiv .pm-last-known .pm-old-tag{position:absolute;top:100%;left:50%;transform:translate(-50%,-3px);background:#475569;color:#fff;font:600 9px/1.2 Sarabun,sans-serif;padding:1px 3px;border-radius:3px;white-space:nowrap}
+#viewDiv .pm-last-known .pm-data:before{display:none!important;animation:none!important}
