@@ -199,3 +199,21 @@ main{gap:12px}.shared-filters{padding:10px 12px;gap:8px;display:flex;align-items
 .visual-report .vr-estate-section table th,.visual-report .vr-estate-section table td{vertical-align:middle;line-height:1.45}
 .visual-report .vr-estate-section table td small{display:block;color:#64748b}
 @media(max-width:600px){#reports .vr-estate-controls{grid-template-columns:1fr 1fr}#reports .vr-estate-controls label:first-child{grid-column:1/-1}.report-preview .visual-report .vr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.report-preview .visual-report .vr-kpis>div:last-child{grid-column:auto}}
+
+/* V34 — compact industrial estate monitoring report */
+.visual-report .vr-estate-bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.visual-report .vr-estate-bands>div{display:flex;align-items:center;gap:5px;border:1px solid #d8dce0;border-radius:5px;padding:6px;min-width:0;font-size:11px}
+.visual-report .vr-estate-bands i{width:9px;height:9px;flex:none;border-radius:50%}
+.visual-report .vr-estate-bands strong{margin-left:auto;font-size:16px}
+.visual-report .vr-priority-grid{display:grid;gap:7px}
+.visual-report .vr-priority-card{border:1px solid #d8dce0;border-radius:6px;padding:8px}
+.visual-report .vr-priority-card>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.visual-report .vr-priority-card p,.visual-report .vr-action-section p{margin:3px 0;font-size:11px}
+.visual-report .vr-priority-card small{font-size:10px;color:#64748b}
+.visual-report .vr-action-section h2:not(:first-child){margin-top:9px}
+.visual-report .vr-kpis>div{gap:2px;align-content:center;min-height:0}
+.visual-report .vr-kpis img{width:26px;height:26px}
+.visual-report .vr-header{padding:8px 10px}
+.visual-report .vr-header img{flex-shrink:0;object-fit:contain}
+.visual-report .vr-eyebrow{font-size:9px;letter-spacing:.8px}
+@media(max-width:600px){.report-preview .visual-report .vr-estate-bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
