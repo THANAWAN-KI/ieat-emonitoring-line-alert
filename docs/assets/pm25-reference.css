@@ -104,3 +104,16 @@ main{gap:12px}.shared-filters{padding:10px 12px;gap:8px;display:flex;align-items
 #viewDiv .pm-observation.pm-selected .pm-data{outline:2px solid #334155;outline-offset:2px}
 #viewDiv .leaflet-marker-icon:focus-visible{outline:2px solid #334155;outline-offset:2px}
 #gis .map-legend-box{max-width:calc(100% - 65px)}
+
+/* V28: canonical PM2.5 palette, populated from JS. */
+#viewDiv .pm-marker:not(.pm-cluster) .pm-data[data-band]{background:var(--c)}
+#viewDiv .pm-marker.pm-pulse-urgent .pm-data:before{border-color:var(--pm-band-5)}
+.air-kpis .air-kpi[style*="--status-color"]{background:#fff!important;border:1px solid var(--status-color);border-top:4px solid var(--status-color);--accent:var(--status-color)}
+.air-kpis .air-kpi[style*="--status-color"][aria-pressed=true]{background:color-mix(in srgb,var(--status-color) 16%,white)!important;border-color:var(--status-color);box-shadow:0 0 0 1px var(--status-color)}
+.air-kpis .air-kpi[style*="--status-color"] strong{color:#334155}
+.air-kpis .air-kpi[style*="--status-color"] .kpi-art{background:var(--status-color);border-radius:10px}
+.vr-kpis>div[style*="--status-color"]{border-top:4px solid var(--status-color)}
+.summary .band:before,.workspace .summary .band:before{background:var(--c)}
+.pill,.popup-state{background:var(--c);color:#263238}
+.pill[style*="#DC2626"],.popup-state[style*="#DC2626"]{color:white}
+.daily-track i{background:var(--pm-band-4)}
