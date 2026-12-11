@@ -186,3 +186,16 @@ main{gap:12px}.shared-filters{padding:10px 12px;gap:8px;display:flex;align-items
 .visual-report th,.visual-report td{border-bottom:1px solid #d1d5db}
 .vr-capture .visual-report{gap:12px}
 @media screen and (max-width:600px){.report-preview .visual-report .vr-distribution{border-left:0;border-top:1px solid var(--vr-frame);padding:10px 0 0}.report-preview .visual-report .vr-section{padding:10px}.report-preview .visual-report .vr-kpis strong{font-size:24px}}
+
+/* V32: estate report scope controls and six neutral summary cards */
+#reports .vr-estate-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.5fr);gap:8px;margin:10px 0}
+#reports .vr-estate-controls label{display:grid;gap:4px;font-size:12px;color:#475569;min-width:0}
+#reports .vr-estate-controls select{min-width:0;width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+.visual-report .vr-kpis,.vr-capture .visual-report .vr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.visual-report .vr-estate-section table th:first-child{width:27%}
+.visual-report .vr-estate-section table th:nth-child(2),.visual-report .vr-estate-section table th:nth-child(3){width:15%}
+.visual-report .vr-estate-section table th:nth-child(4){width:13%}
+.visual-report .vr-estate-section table th:last-child{width:30%}
+.visual-report .vr-estate-section table th,.visual-report .vr-estate-section table td{vertical-align:middle;line-height:1.45}
+.visual-report .vr-estate-section table td small{display:block;color:#64748b}
+@media(max-width:600px){#reports .vr-estate-controls{grid-template-columns:1fr 1fr}#reports .vr-estate-controls label:first-child{grid-column:1/-1}.report-preview .visual-report .vr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.report-preview .visual-report .vr-kpis>div:last-child{grid-column:auto}}
