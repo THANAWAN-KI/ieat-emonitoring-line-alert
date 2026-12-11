@@ -308,3 +308,14 @@ body[data-view="overview"] #source,body[data-view="overview"] #intelligence{disp
 #viewDiv .pm-marker.pm-last-known .pm-data{position:relative;background:#e2e8f0!important;color:#475569!important;border:2px solid #64748b!important;box-shadow:none;overflow:visible}
 #viewDiv .pm-last-known .pm-old-tag{position:absolute;top:100%;left:50%;transform:translate(-50%,-3px);background:#475569;color:#fff;font:600 9px/1.2 Sarabun,sans-serif;padding:1px 3px;border-radius:3px;white-space:nowrap}
 #viewDiv .pm-last-known .pm-data:before{display:none!important;animation:none!important}
+
+/* V48: compact data health and historical controls; existing report and map style retained */
+.pm-data-health{display:flex;flex-wrap:wrap;gap:6px 12px;padding:5px 8px;font-size:11px;color:#536174;align-items:center}
+.pm-health-item{display:inline-flex;align-items:center;gap:4px;line-height:1.5}
+.pm-health-item i{width:7px;height:7px;border-radius:50%;background:#a5adb8;flex:none}
+.pm-health-item i[data-health="good"]{background:#65b741}.pm-health-item i[data-health="warn"]{background:#f28c28}
+.pm-history-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 9px;margin:5px 0 8px;border:1px solid #d8dce0;border-radius:7px;background:#fff;color:#334155;font-size:12px}
+.pm-history-tools>div{display:grid;gap:1px;min-width:155px}.pm-history-tools small{color:#64748b;font-size:10px}
+.pm-history-tools input{flex:1;min-width:75px;accent-color:#1982c4}.pm-history-tools button{padding:6px 9px;border:1px solid #d8dce0;border-radius:5px;background:#fff;color:#334155;cursor:pointer}
+body:not([data-view="overview"]):not([data-view="gis"]) .pm-data-health{display:none}
+@media(max-width:600px){.pm-history-tools>div{width:100%}.pm-history-tools input{min-width:80px}.pm-data-health{font-size:10px}}
