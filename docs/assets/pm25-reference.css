@@ -300,3 +300,6 @@ main{gap:12px}.shared-filters{padding:10px 12px;gap:8px;display:flex;align-items
  .report-preview .visual-report .vr-priority-grid{grid-template-columns:1fr}
  .report-preview .visual-report th,.report-preview .visual-report td{font-size:10px;padding:5px 3px}
 }
+
+/* V41 — remove the two overview text strips; retain internal status for data checks. */
+body[data-view="overview"] #source,body[data-view="overview"] #intelligence{display:none!important}
