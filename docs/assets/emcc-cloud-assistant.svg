@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" role="img" aria-label="น้องเมฆ ผู้ช่วย EMCC">
+<defs>
+<radialGradient id="body" cx="32%" cy="23%" r="87%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f4f5fc"/><stop offset=".77" stop-color="#e6e9f5"/><stop offset="1" stop-color="#ced5e8"/></radialGradient>
+<radialGradient id="shine" cx="35%" cy="30%" r="70%"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="eye" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#171c25"/><stop offset="1" stop-color="#3a414b"/></linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="145%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.3"/><feOffset dy="1.3"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>.float{animation:cloud-float 3.8s ease-in-out infinite;transform-origin:56px 56px}.eyes{transform-origin:56px 48px;animation:cloud-blink 5.2s infinite}@keyframes cloud-float{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}@keyframes cloud-blink{0%,42%,46%,91%,95%,100%{transform:scaleY(1)}44%,93%{transform:scaleY(.09)}}@media(prefers-reduced-motion:reduce){.float,.eyes{animation:none}}</style>
+<g class="float">
+<path d="M34 16C41 8 56 8 64 18C76 12 87 20 89 33C101 39 106 48 101 60C99 68 92 73 87 76C87 90 75 98 63 93C53 104 38 99 33 91C20 92 12 83 13 71C3 65 3 51 12 43C11 31 19 23 30 24C30 20 32 18 34 16Z" fill="url(#body)" stroke="#e0e4f0" stroke-width=".65" filter="url(#soft)"/>
+<path d="M34 18C43 11 55 13 63 23C55 21 49 27 43 30C34 34 27 36 21 43C18 30 25 25 34 25Z" fill="url(#shine)" opacity=".75"/>
+<g class="eyes" fill="url(#eye)"><ellipse cx="47" cy="48" rx="4.2" ry="6.4"/><ellipse cx="64" cy="48" rx="4.2" ry="6.4"/><ellipse cx="45.9" cy="46" rx=".9" ry="1.4" fill="#fff" opacity=".38"/><ellipse cx="62.9" cy="46" rx=".9" ry="1.4" fill="#fff" opacity=".38"/></g>
+</g></svg>
