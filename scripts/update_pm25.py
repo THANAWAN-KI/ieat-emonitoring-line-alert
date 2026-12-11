@@ -1,5 +1,5 @@
 """Publish Air4Thai PM2.5 and retain actual station observations for 30 days."""
-import json, ssl
+import json, ssl, math, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -16,7 +16,7 @@ def update(data, previous, now):
         raw=values.get('PM25',{}).get('value')
         try:
             pm=float(raw)
-            if pm<0 or pm==9999: pm=None
+            if not math.isfinite(pm) or pm<0 or pm>=9999: pm=None
         except (TypeError,ValueError): pm=None
         stamp=None
         try:
@@ -29,12 +29,22 @@ def update(data, previous, now):
     return {'source':SOURCE,'fetched_at':now.isoformat(),'stations':rows,'history_started_at':previous.get('history_started_at') or now.isoformat()}
 if __name__=='__main__':
     request=Request(SOURCE,headers={'User-Agent':'IEAT-PM25-Dashboard/1.0'})
-    try: response=urlopen(request,timeout=90)
-    except URLError as error:
-        if not isinstance(error.reason,ssl.SSLCertVerificationError): raise
-        # Fixed public Air4Thai host currently omits an intermediate certificate.
-        response=urlopen(request,timeout=90,context=ssl._create_unverified_context())
-    with response: data=json.load(response)
+    # Retry temporary failures; never overwrite the previous snapshot on failure.
+    for attempt in range(3):
+        try:
+            try:
+                response=urlopen(request,timeout=40)
+            except URLError as error:
+                if not isinstance(error.reason,ssl.SSLCertVerificationError): raise
+                response=urlopen(request,timeout=40,context=ssl._create_unverified_context())
+            with response: data=json.load(response)
+            if not isinstance(data.get('stations'),list) or not data['stations']:
+                raise ValueError('Empty station feed')
+            break
+        except (OSError, ValueError, TypeError) as error:
+            print(f'Air4Thai attempt {attempt+1}: {error}',flush=True)
+            if attempt==2: raise
+            time.sleep(5*(attempt+1))
     previous=json.loads(DEST.read_text()) if DEST.exists() else {}
     result=update(data,previous,datetime.now(timezone.utc))
     DEST.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
