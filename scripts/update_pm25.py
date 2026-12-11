@@ -1,4 +1,4 @@
-"""Publish Air4Thai PM2.5 and retain actual station observations for 7 days."""
+"""Publish Air4Thai PM2.5 and retain actual station observations for 30 days."""
 import json, ssl
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -10,7 +10,7 @@ def update(data, previous, now):
     if not isinstance(data.get('stations'),list) or not data['stations']:
         raise ValueError('Empty station feed; preserve last successful data')
     old={s['id']:s for s in previous.get('stations',[])}
-    rows=[]; cutoff=now-timedelta(days=7)
+    rows=[]; cutoff=now-timedelta(days=30)
     for station in data['stations']:
         ident=str(station['stationID']); values=station.get('AQILast') or station.get('LastUpdate') or {}
         raw=values.get('PM25',{}).get('value')
