@@ -319,3 +319,20 @@ body[data-view="overview"] #source,body[data-view="overview"] #intelligence{disp
 .pm-history-tools input{flex:1;min-width:75px;accent-color:#1982c4}.pm-history-tools button{padding:6px 9px;border:1px solid #d8dce0;border-radius:5px;background:#fff;color:#334155;cursor:pointer}
 body:not([data-view="overview"]):not([data-view="gis"]) .pm-data-health{display:none}
 @media(max-width:600px){.pm-history-tools>div{width:100%}.pm-history-tools input{min-width:80px}.pm-data-health{font-size:10px}}
+
+/* V50 — balance report map and legend; applies equally to preview and PNG clone. */
+.visual-report .vr-map-section .vr-map-grid,
+.visual-report[data-report-mode="executive"] .vr-map-section .vr-map-grid,
+.vr-capture .visual-report .vr-map-section .vr-map-grid{grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+.visual-report .vr-map-section .vr-map-grid>div:first-child,
+.visual-report[data-report-mode="executive"] .vr-map-section .vr-map-grid>div:first-child{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0}
+.visual-report .vr-map-section .vr-map-grid>div:first-child>div:first-child{width:100%;box-sizing:border-box;background:#dbe8f2;border:1px solid #a8b0ba;border-radius:4px;overflow:hidden}
+.visual-report .vr-map-section .vr-map-grid>div:first-child>div:first-child svg{display:block;width:100%;height:auto}
+.visual-report .vr-map-section .vr-legend,
+.visual-report[data-report-mode="detailed"] .vr-map-section .vr-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;margin:0;padding:8px 10px;border:1px solid #d8dce0;border-radius:4px;box-sizing:border-box;align-items:center;font-size:11px;line-height:1.35}
+.visual-report .vr-map-section .vr-legend span{display:flex;align-items:center;gap:6px;white-space:normal}
+.visual-report .vr-map-section .vr-legend i{width:10px;height:10px;margin-top:0;flex:none}
+.visual-report .vr-map-section .vr-note{margin:7px 0 0;line-height:1.55;overflow-wrap:anywhere}
+.visual-report .vr-map-section .vr-distribution{min-width:0}
+.visual-report .vr-map-section .vr-distribution svg{max-width:160px;margin-inline:auto}
+@media screen and (max-width:600px){.report-preview .visual-report .vr-map-section .vr-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:10px;gap:5px 8px}}
