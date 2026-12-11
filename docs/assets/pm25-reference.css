@@ -81,3 +81,16 @@ main{gap:12px}.shared-filters{padding:10px 12px;gap:8px;display:flex;align-items
 #gis.motion-paused #viewDiv .pm-data{transition:none;scale:1}
 @media(prefers-reduced-motion:reduce){#viewDiv .pm-data:before{display:none!important;animation:none!important}#viewDiv .pm-marker .pm-data{transition:none;scale:1}}
 @media print{#viewDiv .pm-data:before{display:none!important;animation:none!important}}
+
+/* V23 — circular observation markers, outlined count clusters */
+#viewDiv .pm-marker:not(.pm-cluster) .pm-data{background:var(--c);border:2px solid #fff;color:#fff;box-shadow:0 2px 7px #33415555;font-size:13px;gap:0}
+#viewDiv .pm-marker:not(.pm-cluster) .pm-data[data-band="1"]{background:#38bdf8;color:#12354c}
+#viewDiv .pm-marker:not(.pm-cluster) .pm-data[data-band="2"]{background:#65b741;color:#17340d}
+#viewDiv .pm-marker:not(.pm-cluster) .pm-data[data-band="3"]{background:#facc15;color:#423700}
+#viewDiv .pm-marker:not(.pm-cluster) .pm-data[data-band="4"]{background:#f28c28;color:#492400}
+#viewDiv .pm-marker:not(.pm-cluster) .pm-data[data-band="0"]{background:#e2e8f0;color:#475569}
+#viewDiv .pm-cluster .pm-data{background:#fff;color:#334155;border:3px solid var(--c);font-size:15px}
+#viewDiv .pm-cluster .pm-data[data-band="5"]{border-color:#dc2626;background:#fff;color:#991b1b}
+#gis .province-opacity{display:grid;grid-template-columns:1fr auto;gap:4px 8px}
+#gis .province-opacity input{grid-column:1/-1;width:100%;accent-color:#64748b}
+#gis .map-modes button[aria-pressed="true"]{background:#e0f2fe;color:#075985;border-color:#0284c7}
