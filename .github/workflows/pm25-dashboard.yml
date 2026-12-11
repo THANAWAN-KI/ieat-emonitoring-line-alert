@@ -1,7 +1,7 @@
 name: Update PM2.5 map and actual observation history
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     paths:
