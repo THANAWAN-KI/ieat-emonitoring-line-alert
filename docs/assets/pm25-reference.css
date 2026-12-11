@@ -234,3 +234,69 @@ main{gap:12px}.shared-filters{padding:10px 12px;gap:8px;display:flex;align-items
 .visual-report .vr-footer{align-items:center}
 .vr-capture .visual-report{gap:10px}
 @media(max-width:600px){.report-preview .visual-report .vr-title-block h1{font-size:22px}.report-preview .visual-report .vr-subtitle{font-size:13px}}
+
+/* V40 — editorial report layout only. Also applies to the PNG clone. */
+.visual-report{--vr-frame:#252525;--vr-ink:#334155;--vr-muted:#536174;--vr-paper:#f5f7fa;box-sizing:border-box;color:var(--vr-ink);padding:22px;gap:10px;line-height:1.5;background:#fff;counter-reset:report-section;align-content:start}
+.visual-report .vr-header{border:0;border-radius:0;padding:0 0 10px;gap:12px;align-items:center;background:#fff}
+.visual-report .vr-header>img:first-child{width:64px;height:64px;object-fit:contain}
+.visual-report .vr-header b{font-size:17px;font-weight:700;line-height:1.3;color:var(--vr-ink)}
+.visual-report .vr-header small{font-size:11px;line-height:1.5;color:var(--vr-muted)}
+.visual-report .vr-header .vr-weather{width:36px;height:36px}
+.visual-report .vr-title-block{padding:10px 12px;gap:3px;border:1px solid var(--vr-frame);border-radius:5px;background:#fff}
+.visual-report .vr-title-block h1{font-size:25px;font-weight:700;line-height:1.35;letter-spacing:0}
+.visual-report .vr-subtitle{font-size:14px;color:var(--vr-ink);font-weight:600;margin:0 0 4px}
+.visual-report .vr-title-block>div{font-size:11px;color:var(--vr-muted);overflow-wrap:anywhere}
+.visual-report .vr-section,.visual-report .vr-brief,.visual-report .vr-footer{border:1px solid var(--vr-frame);border-radius:5px;background:#fff;padding:11px 12px;min-width:0;box-shadow:none}
+.visual-report .vr-section>h2{font-size:14px;line-height:1.4;font-weight:700;margin:0 0 9px;color:var(--vr-ink);padding:0}
+.visual-report .vr-brief>h2{font-size:16px;margin:0 0 5px}
+.visual-report .vr-brief p{font-size:12px;line-height:1.6;color:var(--vr-ink)}
+.visual-report .vr-kpis,.vr-capture .visual-report .vr-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.visual-report .vr-kpis>div,.visual-report .vr-kpis>div[style*="--status-color"]{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:8px;row-gap:2px;align-items:center;align-content:center;min-height:83px;border:1px solid #d8dce0;border-radius:7px;background:#fff;padding:9px;box-shadow:none}
+.visual-report .vr-kpis>div img{grid-row:1/4;grid-column:1;width:29px;height:29px;object-fit:contain}
+.visual-report .vr-kpis>div span{grid-column:2;font-size:11px;line-height:1.4;color:var(--vr-muted)}
+.visual-report .vr-kpis>div strong{grid-column:2;font-size:26px;line-height:1.12;color:var(--vr-ink);font-variant-numeric:tabular-nums}
+.visual-report .vr-kpis>div small{grid-column:2;font-size:10px;line-height:1.3;color:var(--vr-muted)}
+.visual-report .vr-map-grid{gap:10px}
+.visual-report[data-report-mode="executive"] .vr-map-grid>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,25%);gap:10px;align-items:start}
+.visual-report .vr-map-grid>div:first-child>div:first-child{border:1px solid #a8b0ba;border-radius:4px;overflow:hidden}
+.visual-report .vr-map-grid svg{width:100%;height:auto;display:block}
+.visual-report .vr-legend{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:7px;margin:0;padding:9px 7px;border:1px solid #d8dce0;border-radius:4px;font-size:10px;line-height:1.4}
+.visual-report .vr-legend span{align-items:flex-start;min-width:0;overflow-wrap:anywhere}
+.visual-report .vr-legend i{width:10px;height:10px;border-radius:2px;margin-top:2px}
+.visual-report[data-report-mode="detailed"] .vr-legend{display:flex;flex-wrap:wrap;margin-top:6px}
+.visual-report .vr-note{font-size:10px;line-height:1.55;color:var(--vr-muted);margin:6px 0 0}
+.visual-report .vr-priority-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.visual-report .vr-priority-card{padding:8px;border:1px solid #d8dce0;border-radius:5px;min-width:0}
+.visual-report .vr-priority-card>div{flex-wrap:wrap;gap:3px;align-items:start}
+.visual-report .vr-priority-card p{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.visual-report table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}
+.visual-report th,.visual-report td{font-size:11px;line-height:1.45;padding:7px 5px;vertical-align:middle;border-bottom:1px solid #d8dce0;color:var(--vr-ink)}
+.visual-report th{background:#eef1f5;font-weight:700;text-align:left;border-bottom:1px solid #a5adb8}
+.visual-report tbody tr:nth-child(even){background:#f8fafc}
+.visual-report tbody tr:last-child td{border-bottom:0}
+.visual-report table:has(th:nth-child(5)) th:first-child{width:28%}
+.visual-report table:has(th:nth-child(5)) th:nth-child(2){width:22%}
+.visual-report table:has(th:nth-child(5)) th:nth-child(3),.visual-report table:has(th:nth-child(5)) th:nth-child(4){width:15%}
+.visual-report table:has(th:nth-child(5)) th:nth-child(5){width:20%}
+.visual-report .vr-action-section h2:not(:first-child){margin-top:10px;padding-top:8px;border-top:1px solid #d8dce0}
+.visual-report .vr-action-section p{font-size:11px;line-height:1.65}
+.visual-report .vr-footer{font-size:10px;line-height:1.5;gap:10px}
+.visual-report .vr-footer b{color:var(--vr-ink);font-size:12px}
+.visual-report .vr-footer>div:last-child{width:82px}
+.visual-report .vr-footer svg{width:76px;max-width:100%}
+.vr-capture .visual-report{width:720px;max-width:none;padding:22px;gap:10px}
+@media screen and (max-width:600px){
+ .report-preview .visual-report{padding:10px;gap:8px}
+ .report-preview .visual-report .vr-header>img:first-child{width:50px;height:50px}
+ .report-preview .visual-report .vr-header b{font-size:14px}
+ .report-preview .visual-report .vr-header small{font-size:10px}
+ .report-preview .visual-report .vr-title-block h1{font-size:21px}
+ .report-preview .visual-report .vr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .report-preview .visual-report .vr-kpis>div{min-height:76px;padding:7px;column-gap:5px;grid-template-columns:24px minmax(0,1fr)}
+ .report-preview .visual-report .vr-kpis>div img{width:24px;height:24px}
+ .report-preview .visual-report .vr-kpis>div strong{font-size:23px}
+ .report-preview .visual-report[data-report-mode="executive"] .vr-map-grid>div:first-child{grid-template-columns:minmax(0,1fr)}
+ .report-preview .visual-report .vr-legend{display:flex;flex-wrap:wrap;gap:5px 8px}
+ .report-preview .visual-report .vr-priority-grid{grid-template-columns:1fr}
+ .report-preview .visual-report th,.report-preview .visual-report td{font-size:10px;padding:5px 3px}
+}
