@@ -94,3 +94,13 @@ main{gap:12px}.shared-filters{padding:10px 12px;gap:8px;display:flex;align-items
 #gis .province-opacity{display:grid;grid-template-columns:1fr auto;gap:4px 8px}
 #gis .province-opacity input{grid-column:1/-1;width:100%;accent-color:#64748b}
 #gis .map-modes button[aria-pressed="true"]{background:#e0f2fe;color:#075985;border-color:#0284c7}
+
+/* V24 reference-style observation map: no count clusters */
+#viewDiv .pm-observation .pm-data{width:100%;height:100%;border-radius:50%;background:var(--c);border:1.5px solid #fff;box-shadow:0 2px 5px #33415545;font-size:11px;line-height:1;gap:0}
+#viewDiv .pm-observation .pm-data b{font-size:inherit;letter-spacing:-.25px}
+#viewDiv .pm-observation .pm-data[data-band="5"]{color:#fff}
+#viewDiv .pm-observation .pm-data[data-band="4"]{color:#492400}
+#viewDiv .pm-observation.pm-pulse-urgent .pm-data:before{inset:-2px;animation-duration:3.4s}
+#viewDiv .pm-observation.pm-selected .pm-data{outline:2px solid #334155;outline-offset:2px}
+#viewDiv .leaflet-marker-icon:focus-visible{outline:2px solid #334155;outline-offset:2px}
+#gis .map-legend-box{max-width:calc(100% - 65px)}
