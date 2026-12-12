@@ -623,3 +623,11 @@ html body[data-view] main .pm-favorites{display:flex;flex-wrap:wrap;align-items:
 #pmYesterday:empty{display:none}
 html body[data-view] main .pm-health-item{min-width:0;overflow-wrap:anywhere;white-space:normal}
 @media(max-width:760px){html body[data-view] main .pm-reliability #pmDataHealth{flex-basis:100%;display:grid!important;grid-template-columns:1fr;gap:4px}html body[data-view] main .pm-favorites label{flex-basis:100%}html body[data-view] main .pm-reliability button,html body[data-view] main .pm-favorites button{flex:1 1 auto}html body[data-view] main .pm-analysis-grid>article{min-width:0}html body[data-view] main .pm-calendar>div{min-width:0;padding:4px}}
+
+/* V84: keep all four favorite actions adjacent on desktop. */
+html body[data-view] main .pm-favorites.panel{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:8px!important}
+html body[data-view] main .pm-favorites.panel>label{flex:1 1 200px!important;min-width:0!important}
+html body[data-view] main .pm-favorites.panel>.pm-favorite-actions{display:flex!important;flex:0 0 auto;align-items:center;gap:8px;flex-wrap:nowrap}
+html body[data-view] main .pm-favorite-actions>button{min-height:40px!important;white-space:nowrap;flex:0 0 auto!important}
+html body[data-view] main #pmFavoriteNote{flex-basis:100%}
+@media(max-width:760px){html body[data-view] main .pm-favorites.panel>label{flex-basis:100%!important}html body[data-view] main .pm-favorites.panel>.pm-favorite-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}html body[data-view] main .pm-favorite-actions>button{white-space:normal}}
