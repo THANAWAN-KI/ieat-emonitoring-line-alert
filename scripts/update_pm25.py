@@ -27,24 +27,56 @@ def update(data, previous, now):
             history[stamp.isoformat()]={'time':stamp.isoformat(),'value':pm}
         rows.append({'id':ident,'name':station.get('nameTH',''),'area':station.get('areaTH',''),'lat':station.get('lat'),'lon':station.get('long'), 'value':pm,'time':stamp.isoformat() if stamp else None,'history':sorted(history.values(),key=lambda p:p['time'])})
     return {'source':SOURCE,'fetched_at':now.isoformat(),'stations':rows,'history_started_at':previous.get('history_started_at') or now.isoformat()}
-if __name__=='__main__':
-    request=Request(SOURCE,headers={'User-Agent':'IEAT-PM25-Dashboard/1.0'})
-    # Retry temporary failures; never overwrite the previous snapshot on failure.
+def fetch_json(url):
     for attempt in range(3):
         try:
-            try:
-                response=urlopen(request,timeout=40)
-            except URLError as error:
-                if not isinstance(error.reason,ssl.SSLCertVerificationError): raise
-                response=urlopen(request,timeout=40,context=ssl._create_unverified_context())
-            with response: data=json.load(response)
-            if not isinstance(data.get('stations'),list) or not data['stations']:
-                raise ValueError('Empty station feed')
-            break
-        except (OSError, ValueError, TypeError) as error:
-            print(f'Air4Thai attempt {attempt+1}: {error}',flush=True)
+            with urlopen(Request(url,headers={'User-Agent':'IEAT-PM25-Dashboard/1.0','Accept':'application/json'}),timeout=25) as response:
+                return json.load(response)
+        except (OSError,ValueError,TypeError) as error:
+            print(f'{url}: attempt {attempt+1}: {error}',flush=True)
             if attempt==2: raise
-            time.sleep(5*(attempt+1))
+            time.sleep(3*(attempt+1))
+
+def publish(path,data):
+    temp=path.with_suffix('.tmp')
+    temp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    temp.replace(path)
+
+def air4thai():
     previous=json.loads(DEST.read_text()) if DEST.exists() else {}
-    result=update(data,previous,datetime.now(timezone.utc))
-    DEST.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    result=update(fetch_json(SOURCE),previous,datetime.now(timezone.utc))
+    if not any(s['value'] is not None and s['time'] for s in result['stations']):
+        raise ValueError('No valid observations')
+    publish(DEST,result)
+
+def gistda():
+    data=fetch_json('https://pm25.gistda.or.th/rest/getPm25byProvince')
+    rows=data if isinstance(data,list) else data.get('data',[])
+    if not isinstance(rows,list) or not any(isinstance(x,dict) and x.get('pv_tn') and x.get('dt') and x.get('pm25Avg24hr') is not None for x in rows):
+        raise ValueError('Invalid provincial response')
+    publish(Path('docs/pm25-provinces.json'),{'data':rows,'fetched_at':datetime.now(timezone.utc).isoformat()})
+
+def ieat():
+    data=fetch_json('https://emonitor.ieat.go.th/call_feed/geog/GeoData/station_all.json')
+    fields={'Code','Type','StationTH','StationShort','StationEN','IndustryZone','Zone','PM25_txt','LastUpdate','Status','PM10_txt','SO2_txt','NO2_txt','O3_txt','CO_txt','TEMP_txt','RH_txt','WS_txt','WD_txt'}
+    rows=[]
+    for f in data.get('features',[]):
+        p=f.get('properties') or {}
+        if str(p.get('Type','')).strip().upper() not in ('AIR QUALITY','AQMS') or str(p.get('Code','')).strip() in ('','0','None'): continue
+        rows.append({'type':'Feature','geometry':f.get('geometry'),'properties':{k:v for k,v in p.items() if k in fields}})
+    if not rows or not any(f['properties'].get('LastUpdate') for f in rows): raise ValueError('Invalid AQMs response')
+    publish(Path('docs/pm25-ieat.json'),{'type':'FeatureCollection','features':rows,'fetched_at':datetime.now(timezone.utc).isoformat()})
+
+if __name__=='__main__':
+    from concurrent.futures import ThreadPoolExecutor
+    failures=[]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs={pool.submit(fn):fn.__name__ for fn in (air4thai,gistda,ieat)}
+        for future,name in jobs.items():
+            try:
+                future.result()
+                print(f'{name}: published',flush=True)
+            except Exception as error:
+                failures.append(name)
+                print(f'::warning::{name}: {error}; retain previous snapshot',flush=True)
+    if len(failures)==3: raise SystemExit('All sources failed')
