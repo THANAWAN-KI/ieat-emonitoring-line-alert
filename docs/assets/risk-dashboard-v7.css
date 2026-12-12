@@ -63,15 +63,15 @@ html body[data-risk-view] main :is(.risk-detail-box,.safety-panel,.safety-map-pa
 html body[data-risk-view] main :is(.risk-detail-box>h2,.safety-map-heading,.safety-panel>h2,.risk-support-row>h2,.risk-region-column>h2){background:#fff!important;color:#333!important;border-bottom:1px solid #A6ADA8!important;font-size:14px!important;font-weight:700!important;letter-spacing:0!important}
 html body[data-risk-view] main .risk-detail-pair>.risk-detail-box:first-child>h2{background:#fff!important}
 html body[data-risk-view] main .risk-base-kpis article{padding:12px!important;gap:4px!important;min-height:82px}
-html body[data-risk-view] main .risk-base-kpis article:nth-child(1){background:#A0D65B!important}
-html body[data-risk-view] main .risk-base-kpis article:nth-child(2){background:#DCEEF6!important}
-html body[data-risk-view] main .risk-base-kpis article:nth-child(3){background:#F56B70!important}
+html body[data-risk-view] main .risk-base-kpis article:nth-child(1){background:#199051!important}
+html body[data-risk-view] main .risk-base-kpis article:nth-child(2){background:#0082CA!important}
+html body[data-risk-view] main .risk-base-kpis article:nth-child(3){background:#CE1141!important}
 html body[data-risk-view] main .risk-base-kpis article strong{color:#333!important;font-size:28px!important}
-html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card{background:var(--reference-kpi,#F56B70)!important;background-image:none!important;border:1px solid #A6ADA8!important;border-radius:0!important;box-shadow:none!important;padding:12px!important;min-height:82px!important}
-html body[data-risk-view] main #riskGlassSummary button[data-risk-group="all"]{--reference-kpi:#F56B70}
-html body[data-risk-view] main #riskGlassSummary button[data-risk-group="twelve"]{--reference-kpi:#69B6D5}
-html body[data-risk-view] main #riskGlassSummary button[data-risk-group="psm"]{--reference-kpi:#F5CF49}
-html body[data-risk-view] main #riskGlassSummary button[data-risk-group="fire"]{--reference-kpi:#F56B70}
+html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card{background:var(--reference-kpi,#CE1141)!important;background-image:none!important;border:1px solid #A6ADA8!important;border-radius:0!important;box-shadow:none!important;padding:12px!important;min-height:82px!important}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="all"]{--reference-kpi:#CE1141}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="twelve"]{--reference-kpi:#0082CA}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="psm"]{--reference-kpi:#FFDD00}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="fire"]{--reference-kpi:#CE1141}
 html body[data-risk-view] main .risk-combined-cards #riskGlassSummary button.risk-glass-card :is(strong,.risk-glass-label,.risk-glass-unit,.risk-kpi-share,.risk-glass-action){color:#333!important}
 html body[data-risk-view] main #riskGlassSummary button.risk-glass-card .risk-kpi-progress{background:#ffffff85!important}
 html body[data-risk-view] main #riskGlassSummary button.risk-glass-card .risk-kpi-progress>span{background:#333!important}
@@ -116,3 +116,21 @@ html body[data-risk-view] main .safety-bar:has(#safetyBar-fire){--bar-color:#F56
 html body[data-risk-view] main #factoryDetails td:nth-child(4) .risk-detail-badge.is-flagged{background:#69B6D5!important}
 html body[data-risk-view] main #factoryDetails td:nth-child(5) .risk-detail-badge.is-flagged{background:#F5CF49!important}
 html body[data-risk-view] main #factoryDetails td:nth-child(6) .risk-detail-badge.is-flagged{background:#F56B70!important}
+
+/* KPI only: authoritative palette and readable text in every state. */
+html body[data-risk-view] main .risk-base-kpis article:nth-child(n){background:#FFFFFF!important;border:1px solid #D9DEE5!important;color:#333333!important}
+html body[data-risk-view] main .risk-base-kpis article:nth-child(1){border-top:5px solid #199051!important}
+html body[data-risk-view] main .risk-base-kpis article:nth-child(2){border-top:5px solid #0082CA!important}
+html body[data-risk-view] main .risk-base-kpis article:nth-child(3){border-top:5px solid #CE1141!important}
+html body[data-risk-view] main .risk-base-kpis article:nth-child(n) :is(strong,small){color:#333333!important}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="all"]{--reference-kpi:#199051}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="twelve"]{--reference-kpi:#0082CA}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="psm"]{--reference-kpi:#FFDD00}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="fire"]{--reference-kpi:#CE1141}
+html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group],
+html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group]:is(:hover,[aria-pressed=true]){background:var(--reference-kpi)!important;background-image:none!important;border:1px solid var(--reference-kpi)!important;color:#FFFFFF!important;opacity:1!important}
+html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group="psm"]{color:#333333!important}
+html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group] :is(.kpi-card-head,.risk-glass-label,strong,.risk-glass-unit,.risk-kpi-share,.risk-glass-action){color:inherit!important;opacity:1!important;visibility:visible!important}
+html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group] .kpi-card-head{background:transparent!important}
+html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group] :is(.risk-glass-label,strong){display:block!important}
+html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group][aria-pressed=true]{outline:2px solid #333333!important;outline-offset:-3px!important}
