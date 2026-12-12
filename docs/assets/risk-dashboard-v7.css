@@ -134,3 +134,8 @@ html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glas
 html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group] .kpi-card-head{background:transparent!important}
 html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group] :is(.risk-glass-label,strong){display:block!important}
 html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group][aria-pressed=true]{outline:2px solid #333333!important;outline-offset:-3px!important}
+
+/* Two-tone ranking bars; the track represents the remaining chart scale. */
+html body[data-risk-view] main #riskTopEstates .risk-rank-track{display:block!important;height:12px!important;background:#DCEEF6!important;border:1px solid #A6ADA8!important;border-radius:2px!important;overflow:hidden!important;box-sizing:border-box!important}
+html body[data-risk-view] main #riskTopEstates .risk-rank-track i{display:block!important;height:100%!important;background:var(--rank-color,#CE1141)!important;border-radius:0!important}
+html body[data-risk-view] main #riskTopEstates button.risk-rank-row{padding:7px 0!important;gap:5px!important}
