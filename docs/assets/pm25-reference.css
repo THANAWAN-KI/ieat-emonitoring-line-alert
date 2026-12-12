@@ -558,3 +558,10 @@ html body[data-view] main #detail{min-width:0;max-width:100%}
 html body[data-view] main #trend svg{width:100%;height:auto}
 @media(max-width:760px){:root{--gh-card-gap:8px}html body[data-view] #gis .map-legend-box{max-width:calc(100% - 55px)!important;max-height:100px}html body[data-view] main #source{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#viewDiv .pm-pulse-urgent .pm-data:before{animation:none!important}}
+
+/* V75 — map mode selector uses the same rectangular controls as E-Monitoring. */
+html body[data-view] main #gis .map-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body[data-view] main #gis .map-modes>button[data-map-mode]{width:100%;min-width:0;min-height:36px;padding:7px 5px!important;border:1px solid #A6ADA8!important;border-radius:0!important;background:#FFFFFF!important;color:#333333!important;font-size:12px;font-weight:600;box-shadow:none!important}
+html body[data-view] main #gis .map-modes>button[data-map-mode][aria-pressed="true"]{background:#DCEEF6!important;border-color:#69B6D5!important;color:#333333!important;font-weight:700}
+html body[data-view] main #gis .map-modes>button[data-map-mode]:focus-visible{outline:2px solid #514484;outline-offset:1px}
+@media(max-width:760px){html body[data-view] main #gis .map-modes>button[data-map-mode]{font-size:11px;min-height:34px}}
