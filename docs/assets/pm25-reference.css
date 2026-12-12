@@ -523,3 +523,21 @@ html body[data-view=overview] main .command-ranks button{display:grid;grid-templ
 html body[data-view=overview] main .command-rank-track{grid-column:1/-1;display:flex;height:10px;background:#eef0f3;border:1px solid #A6ADA8}
 html body[data-view=overview] main .command-rank-track i{display:block}
 @media(max-width:760px){html body[data-view=overview] main .pm-bento-board{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;gap:9px!important}html body[data-view=overview] main .pm-bento-board>#airKpis{grid-area:1/1!important}html body[data-view=overview] main .pm-bento-board>#gis{grid-area:2/1!important}html body[data-view=overview] main #pmMatrix{grid-area:3/1!important}html body[data-view=overview] main #pmNetworks{grid-area:4/1!important}html body[data-view=overview] main #pmHealth{grid-area:5/1!important}html body[data-view=overview] main #pmGauge{grid-area:6/1!important}html body[data-view=overview] main #pmPriority{grid-area:7/1!important}html body[data-view=overview] main #airKpis .command-metric{grid-template-columns:1fr!important;grid-template-rows:auto auto auto!important;padding:8px!important}html body[data-view=overview] main .command-metric>small{grid-row:3;text-align:left}html body[data-view=overview] main .command-value strong{font-size:24px}}
+
+/* V73 shared metric design, including detached PNG clone. */
+html body[data-view] main #pmTrendKpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+html body[data-view] main :is(#pmAnalysisKpis,#pmTrendKpis)>article.v23-metric{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:start;gap:5px 8px;min-height:76px;padding:12px;border:1px solid #A6ADA8!important;border-radius:0!important;background:var(--kpi-bg)!important;box-shadow:none!important;color:#333!important}
+html body[data-view] main :is(#pmAnalysisKpis,#pmTrendKpis)>article.v23-metric>small{font-size:12px;font-weight:600;color:#333!important}
+html body[data-view] main :is(#pmAnalysisKpis,#pmTrendKpis)>article.v23-metric>strong{font-size:clamp(19px,2vw,28px);line-height:1.2;font-weight:700;color:#333!important}
+html body[data-view] main :is(#pmAnalysisKpis,#pmTrendKpis)>article.v23-metric>span{font-size:12px;color:#333!important}
+html body .visual-report .vr-kpis>div.pm-report-metric[style*="--status-color"],html body .vr-capture .visual-report .vr-kpis>div.pm-report-metric[style*="--status-color"]{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-content:start!important;gap:4px!important;padding:9px!important;min-height:76px!important;background:var(--status-color)!important;border:1px solid #A6ADA8!important;border-radius:0!important;box-shadow:none!important}
+html body .visual-report .vr-kpis>div.pm-report-metric :is(small,strong,span){grid-column:1!important;grid-row:auto!important;color:#333!important;text-align:left!important}
+html body .visual-report .vr-kpis>div.pm-report-metric>small{font-size:11px!important;font-weight:600}
+html body .visual-report .vr-kpis>div.pm-report-metric>strong{font-size:26px!important;line-height:1.2;font-weight:700}
+html body .visual-report .vr-kpis>div.pm-report-metric>span{font-size:10px!important}
+html body .visual-report .vr-kpis>div.pm-report-metric::before,html body .visual-report .vr-kpis>div.pm-report-metric::after{display:none!important}
+html body .visual-report .vr-kpis,html body .vr-capture .visual-report .vr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+html body .visual-report .vr-brief{border-left:5px solid var(--status-color,#B7C2CC)!important}
+html body[data-view=detail] main #detail{width:100%;min-width:0}
+html body[data-view=detail] main #trend svg{display:block;width:100%;height:auto}
+@media(max-width:760px){html body[data-view] main #pmTrendKpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html body .report-preview .visual-report .vr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
