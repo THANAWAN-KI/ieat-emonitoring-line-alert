@@ -1,0 +1,33 @@
+
+:root{--risk-red:#BD0017;--risk-yellow:#FFC836;--risk-green:#264F36;--risk-red-soft:#FBE3E6;--risk-green-soft:#E7F0EA;--risk-yellow-soft:#FFF4CC}
+html body header.top.unified-header h1.page-heading{color:var(--risk-green)!important}
+html body header.top.unified-header nav.local-tabs>a[data-nav][aria-current=page]{background:var(--risk-yellow)!important;color:var(--risk-green)!important}
+html body main .risk-base-kpis article{background:var(--risk-green-soft)!important;border:1px solid #A6ADA8!important}
+html body main .risk-base-kpis article strong{color:var(--risk-green)!important}
+html body main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card{background:var(--risk-red)!important;color:#fff!important;border-color:var(--risk-red)!important}
+html body main .risk-combined-cards #riskGlassSummary .risk-glass-grid button[data-risk-group="psm"]{background:var(--risk-yellow)!important;border-color:var(--risk-yellow)!important}
+html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card :is(strong,.risk-glass-label,.risk-glass-unit,.risk-kpi-share,.risk-kpi-progress){color:#fff!important}
+html body main .risk-combined-cards #riskGlassSummary button[data-risk-group="psm"] :is(strong,.risk-glass-label,.risk-glass-unit,.risk-kpi-share){color:var(--risk-green)!important}
+html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card[aria-pressed=true]{outline:3px solid var(--risk-yellow)!important}
+html body main .risk-combined-cards #riskGlassSummary button[data-risk-group="psm"][aria-pressed=true]{outline:3px solid var(--risk-green)!important}
+html body main .safety-side .risk-combined-cards #supportGlassSummary .support-glass-grid button.risk-glass-card{background:var(--risk-green-soft)!important;border-top-color:var(--risk-green)!important;min-height:82px!important}
+html body main .safety-side #supportGlassSummary .risk-glass-card strong{color:var(--risk-green)!important}
+html body main .safety-side #supportGlassSummary .risk-glass-card .support-card-symbol{background:var(--risk-green)!important}
+html body main .safety-side #supportGlassSummary .risk-glass-card[aria-pressed=true]{outline:2px solid var(--risk-green)!important;background:var(--risk-yellow-soft)!important}
+html body main .risk-detail-box>h2,html body main .risk-detail-pair>.risk-detail-box:first-child>h2{background:var(--risk-green-soft)!important;color:var(--risk-green)!important}
+html body main .risk-detail-badge.is-flagged{background:var(--risk-red-soft)!important;color:var(--risk-red)!important}
+html body main .risk-rank-track i{background:var(--risk-red)!important}
+html body main .risk-detail-box th,.risk-report-capture th{background:var(--risk-green)!important;color:#fff!important}
+html body main .risk-report-capture h3,.estate-map-context strong{color:var(--risk-green)!important}
+.estate-key-pin{color:var(--risk-green)!important}.estate-key-boundary{border-color:var(--risk-green)!important;background:var(--risk-green-soft)!important}
+html body main #filters button,.risk-buffer-tools button{background:var(--risk-green-soft)!important;color:var(--risk-green)!important}
+#riskPickIncident[aria-pressed=true]{background:var(--risk-yellow)!important}
+.risk-inline{display:inline-flex;align-items:center;gap:6px;padding:5px;font-size:13px}
+#riskFactoryPage{display:flex;align-items:center;gap:6px;padding:5px}
+#riskNearest{flex:1 0 100%;font-size:12px;max-height:180px;overflow:auto}
+#riskNearest:empty{display:none}#riskNearest a{color:var(--risk-green)}
+#coverageMap:fullscreen{background:#fff;overflow:auto;padding:10px}#coverageMap:fullscreen #map{height:75vh!important;min-height:400px!important}
+html body[data-risk-view="overview"] main .risk-decision{grid-column:1/-1}
+html body main .risk-report-capture{width:100%;box-sizing:border-box}
+@media(max-width:760px){html body main .risk-base-kpis article strong{font-size:21px!important}html body main .safety-side #supportGlassSummary .risk-glass-card .risk-support-description{font-size:10px!important}#riskNearest{max-height:140px}}
+@media print{body[data-risk-view="reports"] main>:not(#riskReportPanel){display:none!important}body[data-risk-view="reports"] #riskReportPanel>:not(#riskReportCapture){display:none!important}}
