@@ -565,3 +565,25 @@ html body[data-view] main #gis .map-modes>button[data-map-mode]{width:100%;min-w
 html body[data-view] main #gis .map-modes>button[data-map-mode][aria-pressed="true"]{background:#DCEEF6!important;border-color:#69B6D5!important;color:#333333!important;font-weight:700}
 html body[data-view] main #gis .map-modes>button[data-map-mode]:focus-visible{outline:2px solid #514484;outline-offset:1px}
 @media(max-width:760px){html body[data-view] main #gis .map-modes>button[data-map-mode]{font-size:11px;min-height:34px}}
+
+/* V76 — fill the existing analytics panels, preserve reference chart types and two-column layout. */
+html body[data-view] main #pmAnalysis .pm-analysis-grid>article{display:flex!important;flex-direction:column!important;align-items:stretch!important;align-self:stretch!important;min-width:0!important;gap:0}
+html body[data-view] main #pmAnalysis :is(#pmAnalysisDonut,#pmAnalysisGauge,#pmAnalysisParam){width:100%!important;min-width:0!important;max-width:none!important;flex:1 1 auto}
+html body[data-view] main #pmAnalysis #pmAnalysisParam .v22-param-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+html body[data-view] main #pmAnalysis #pmAnalysisParam .v22-param{width:100%!important;box-sizing:border-box!important;gap:10px!important;padding:12px!important}
+html body[data-view] main #pmAnalysis #pmAnalysisParam .v22-param-stacks{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
+html body[data-view] main #pmAnalysis #pmAnalysisParam .v22-capsules{gap:4px!important}
+html body[data-view] main #pmAnalysis #pmAnalysisParam .v22-capsules i{height:10px!important;width:100%!important;box-sizing:border-box}
+html body[data-view] main #pmAnalysis #pmAnalysisGauge{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;align-content:stretch!important;gap:10px!important}
+html body[data-view] main #pmAnalysis #pmAnalysisGauge .emon-radial-card{width:100%!important;box-sizing:border-box!important;align-content:center!important;padding:12px 8px!important;min-height:180px}
+html body[data-view] main #pmAnalysis #pmAnalysisGauge .emon-radial-card svg{display:block!important;width:100%!important;max-width:230px!important;height:auto!important;margin:auto}
+html body[data-view] main #pmAnalysis #pmAnalysisDonut{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:10px!important}
+html body[data-view] main #pmAnalysis #pmAnalysisDonut .emon-matrix-summary{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:0!important;width:100%!important}
+html body[data-view] main #pmAnalysis #pmAnalysisDonut .emon-matrix-summary span{border:1px solid #A6ADA8;padding:6px;min-width:0;display:flex!important;flex-wrap:wrap;align-items:center!important}
+html body[data-view] main #pmAnalysis #pmAnalysisDonut .emon-matrix-summary span b{margin-left:auto!important}
+html body[data-view] main #pmAnalysis #pmAnalysisDonut .emon-matrix-groups{display:block!important;margin:0!important;width:100%!important}
+html body[data-view] main #pmAnalysis #pmAnalysisDonut .emon-matrix-group{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important}
+html body[data-view] main #pmAnalysis #pmAnalysisDonut .emon-matrix-group>b{display:flex;justify-content:space-between;align-items:center;gap:8px}
+html body[data-view] main #pmAnalysis #pmAnalysisDonut .emon-matrix-cells{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(16px,1fr))!important;gap:4px!important;width:100%!important}
+html body[data-view] main #pmAnalysis #pmAnalysisDonut .emon-matrix-cells button{width:100%!important;aspect-ratio:1!important;max-height:none!important}
+@media(max-width:760px){html body[data-view] main #pmAnalysis #pmAnalysisGauge .emon-radial-card{min-height:145px;padding:8px 4px!important}html body[data-view] main #pmAnalysis #pmAnalysisParam .v22-param-stacks{gap:4px!important}html body[data-view] main #pmAnalysis #pmAnalysisDonut .emon-matrix-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
