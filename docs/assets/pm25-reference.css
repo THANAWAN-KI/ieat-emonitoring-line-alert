@@ -607,3 +607,19 @@ html body[data-view=overview] main .pm-bento-board.workspace>#pmGauge{grid-area:
 .pm-calendar>div{display:grid;gap:3px;padding:6px;text-align:center;border:1px solid #A6ADA8;background:var(--cell);color:#333}
 .pm-calendar small{font-size:10px}.pm-calendar b{font-size:13px}
 @media(max-width:760px){.pm-decision-grid{grid-template-columns:1fr}#pmProvinceCards{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-calendar{grid-template-columns:repeat(5,minmax(0,1fr))}html body[data-view=overview] main .pm-bento-board.workspace>#pmGauge{grid-area:auto!important}}
+
+/* V82 — compact reliability and personal scope controls */
+html body[data-view] main .pm-reliability{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border:1px solid #A6ADA8;padding:8px;background:#fff;color:#333;min-width:0}
+html body[data-view] main .pm-reliability #pmDataHealth{display:flex!important;flex:1 1 420px;flex-wrap:wrap;gap:6px 12px;padding:0}
+html body[data-view] main .pm-reliability button,html body[data-view] main .pm-favorites button{border:1px solid #A6ADA8;border-radius:0;background:#EAF5FF;color:#333;padding:7px 10px;font-size:12px;min-height:34px;box-shadow:none}
+html body[data-view] main .pm-reliability button:disabled{opacity:.55;cursor:wait}
+#pmRefreshNote{flex:1 0 100%;font-size:11px;color:#536174;overflow-wrap:anywhere}
+#pmRefreshNote:empty,#pmFavoriteNote:empty{display:none}
+html body[data-view] main .pm-favorites{display:flex;flex-wrap:wrap;align-items:end;gap:8px;padding:8px;min-width:0}
+.pm-favorites label{flex:1 1 220px;min-width:0;font-size:12px;display:grid;gap:4px}
+.pm-favorites select{width:100%;min-width:0;border:1px solid #A6ADA8;border-radius:0;padding:6px;font-size:12px}
+#pmFavoriteNote{font-size:11px;color:#536174}
+#pmYesterday{padding:8px;background:#F5F7F9;border-left:4px solid #9278C8;font-size:12px;overflow-wrap:anywhere}
+#pmYesterday:empty{display:none}
+html body[data-view] main .pm-health-item{min-width:0;overflow-wrap:anywhere;white-space:normal}
+@media(max-width:760px){html body[data-view] main .pm-reliability #pmDataHealth{flex-basis:100%;display:grid!important;grid-template-columns:1fr;gap:4px}html body[data-view] main .pm-favorites label{flex-basis:100%}html body[data-view] main .pm-reliability button,html body[data-view] main .pm-favorites button{flex:1 1 auto}html body[data-view] main .pm-analysis-grid>article{min-width:0}html body[data-view] main .pm-calendar>div{min-width:0;padding:4px}}
