@@ -24,16 +24,22 @@ jobs:
       - run: python scripts/update_pm25.py
       - name: Publish current values and retained observations
         run: |
-          cp docs/pm25-data.json /tmp/pm25-data.json
+          mkdir -p /tmp/pm25-publish
+          for f in pm25-data.json pm25-provinces.json pm25-ieat.json; do
+            if test -f docs/$f; then cp docs/$f /tmp/pm25-publish/; fi
+          done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            cp /tmp/pm25-data.json docs/pm25-data.json
-            git add docs/pm25-data.json
+            for f in /tmp/pm25-publish/*.json; do
+              test -f "$f" || continue
+              cp "$f" docs/
+              git add "docs/$(basename "$f")"
+            done
             git diff --cached --quiet && exit 0
-            git commit -m "Update Air4Thai PM2.5 values and observation history"
+            git commit -m "Update PM2.5 source snapshots and observation history"
             if git push origin HEAD:main; then exit 0; fi
           done
           exit 1
