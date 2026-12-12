@@ -69,7 +69,7 @@ html body[data-risk-view] main .risk-base-kpis article:nth-child(3){background:#
 html body[data-risk-view] main .risk-base-kpis article strong{color:#333!important;font-size:28px!important}
 html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card{background:var(--reference-kpi,#F56B70)!important;background-image:none!important;border:1px solid #A6ADA8!important;border-radius:0!important;box-shadow:none!important;padding:12px!important;min-height:82px!important}
 html body[data-risk-view] main #riskGlassSummary button[data-risk-group="all"]{--reference-kpi:#F56B70}
-html body[data-risk-view] main #riskGlassSummary button[data-risk-group="twelve"]{--reference-kpi:#F56B70}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="twelve"]{--reference-kpi:#69B6D5}
 html body[data-risk-view] main #riskGlassSummary button[data-risk-group="psm"]{--reference-kpi:#F5CF49}
 html body[data-risk-view] main #riskGlassSummary button[data-risk-group="fire"]{--reference-kpi:#F56B70}
 html body[data-risk-view] main .risk-combined-cards #riskGlassSummary button.risk-glass-card :is(strong,.risk-glass-label,.risk-glass-unit,.risk-kpi-share,.risk-glass-action){color:#333!important}
@@ -105,3 +105,14 @@ html body[data-risk-view="overview"] main .risk-decision{grid-column:1/-1}
 html body main .risk-report-capture{width:100%;box-sizing:border-box}
 @media(max-width:760px){html body main .risk-base-kpis article strong{font-size:21px!important}html body main .safety-side #supportGlassSummary .risk-glass-card .risk-support-description{font-size:10px!important}#riskNearest{max-height:140px}}
 @media print{body[data-risk-view="reports"] main>:not(#riskReportPanel){display:none!important}body[data-risk-view="reports"] #riskReportPanel>:not(#riskReportCapture){display:none!important}}
+
+/* V10 — consistent risk categories; white ranking rows. */
+html body[data-risk-view] main .risk-detail-box button.risk-rank-row{background:#fff!important;background-image:none!important;color:#333!important;border:0!important;border-bottom:1px dashed #A6ADA8!important;box-shadow:none!important}
+html body[data-risk-view] main .risk-detail-box button.risk-rank-row:hover{background:#F5F7F8!important}
+html body[data-risk-view] main .risk-rank-track i{background:var(--rank-color,#F56B70)!important}
+html body[data-risk-view] main .safety-bar:has(#safetyBar-twelve){--bar-color:#69B6D5!important}
+html body[data-risk-view] main .safety-bar:has(#safetyBar-psm){--bar-color:#F5CF49!important}
+html body[data-risk-view] main .safety-bar:has(#safetyBar-fire){--bar-color:#F56B70!important}
+html body[data-risk-view] main #factoryDetails td:nth-child(4) .risk-detail-badge.is-flagged{background:#69B6D5!important}
+html body[data-risk-view] main #factoryDetails td:nth-child(5) .risk-detail-badge.is-flagged{background:#F5CF49!important}
+html body[data-risk-view] main #factoryDetails td:nth-child(6) .risk-detail-badge.is-flagged{background:#F56B70!important}
