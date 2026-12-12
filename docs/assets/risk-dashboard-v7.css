@@ -1,33 +1,101 @@
-/* V8: quiet, semantic dashboard palette */
-:root{--risk-red:#BD0017;--risk-yellow:#FFC836;--risk-green:#264F36;--risk-red-soft:#FDF1F2;--risk-green-soft:#F0F6F2;--risk-yellow-soft:#FFF8E5;--risk-ink:#293B34;--risk-border:#D6DED8}
-html body header.top.unified-header h1.page-heading{color:var(--risk-green)!important}
-html body header.top.unified-header nav.local-tabs>a[data-nav][aria-current=page]{background:#E9ECE7!important;color:#202421!important}
-html body main .risk-base-kpis article{background:#fff!important;border:1px solid var(--risk-border)!important;border-top:3px solid #83A28C!important;color:var(--risk-ink)!important}
-html body main .risk-base-kpis article strong{color:var(--risk-green)!important}
-html body main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card{background:var(--risk-red-soft)!important;background-image:none!important;color:var(--risk-ink)!important;border:1px solid #E8CDD1!important;border-top:3px solid #BD0017!important;--metric-ink:#A40E25}
-html body main .risk-combined-cards #riskGlassSummary .risk-glass-grid button[data-risk-group="all"]{background:#F5F7F5!important;border-color:var(--risk-border)!important;border-top-color:var(--risk-green)!important;--metric-ink:var(--risk-green)}
-html body main .risk-combined-cards #riskGlassSummary .risk-glass-grid button[data-risk-group="psm"]{background:var(--risk-yellow-soft)!important;border-color:#E9DDB7!important;border-top-color:#D5A125!important;--metric-ink:#805600}
-html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card :is(.risk-glass-label,.risk-glass-unit,.risk-kpi-share,.risk-glass-action){color:var(--risk-ink)!important}
-html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card strong{color:var(--metric-ink)!important}
-html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card .risk-kpi-progress{background:#E4E8E4!important}
-html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card .risk-kpi-progress>span{background:var(--metric-ink)!important}
-html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card[aria-pressed=true]{outline:2px solid var(--metric-ink)!important;outline-offset:-2px!important}
-html body main .safety-side .risk-combined-cards #supportGlassSummary .support-glass-grid button.risk-glass-card{background:#fff!important;background-image:none!important;border:1px solid var(--risk-border)!important;border-top:2px solid #90AA97!important;min-height:82px!important}
-html body main .safety-side #supportGlassSummary .risk-glass-card strong{color:var(--risk-green)!important}
-html body main .safety-side #supportGlassSummary .risk-glass-card .support-card-symbol{background:#EAF1EC!important;color:var(--risk-green)!important}
-html body main .safety-side #supportGlassSummary .risk-glass-card[aria-pressed=true]{outline:1px solid #71977D!important;outline-offset:-1px!important;background:var(--risk-green-soft)!important}
-html body main .safety-side #supportGlassSummary .risk-glass-card[data-support="fire"] .support-card-symbol{background:#FBE8E8!important;color:#A83D32!important}
-html body main .safety-side #supportGlassSummary .risk-glass-card[data-extra-support="wqm"] .support-card-symbol,html body main .safety-side #supportGlassSummary .risk-glass-card[data-support="waterWatch"] .support-card-symbol{background:#E7F0F5!important;color:#376C86!important}
-html body main .safety-side #supportGlassSummary .risk-glass-card :is(.risk-glass-label,.risk-glass-unit,.risk-support-description){color:var(--risk-ink)!important}
-html body main .risk-detail-box>h2,html body main .risk-detail-pair>.risk-detail-box:first-child>h2{background:#F5F7F5!important;color:var(--risk-green)!important;border-bottom-color:var(--risk-border)!important}
-html body main .risk-detail-badge.is-flagged{background:var(--risk-red-soft)!important;color:var(--risk-red)!important}
-html body main .risk-rank-track i{background:#B94E56!important}
-html body main .risk-detail-box th,.risk-report-capture th{background:#E7F0EA!important;color:var(--risk-green)!important}
-html body main .risk-report-capture h3,.estate-map-context strong{color:var(--risk-green)!important}
-.estate-key-pin{color:var(--risk-green)!important}.estate-key-boundary{border-color:var(--risk-green)!important;background:var(--risk-green-soft)!important}
-html body main #filters button,.risk-buffer-tools button{background:#F0F5F1!important;color:var(--risk-green)!important}
-#riskPickIncident[aria-pressed=true]{background:var(--risk-yellow-soft)!important;outline:2px solid #B88717!important}
-html body main .risk-region-picker button[aria-pressed=true]{background:var(--risk-green-soft)!important;outline:2px solid var(--risk-green)!important}
+/* V9 — E-Monitoring reference V62: exact shared header rules and matching surface tokens.
+   Risk-specific bindings only; no changes to GIS or data processing. */
+/* V55 — GeoHub shared identity, scoped to outer shell. Dashboard content unchanged. */
+html body header.top.unified-header{position:relative!important;top:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;overflow:visible!important;background:#fff!important;padding:12px 0 0!important;font-family:"Nunito Sans","Noto Sans Thai Looped",Sarabun,sans-serif!important}
+html body header.top.unified-header .unified-brand-row{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px!important;padding:0 0 10px!important;border-bottom:1px solid #e1e3df!important}
+html body header.top.unified-header .unified-brand{font-size:18px!important;font-weight:800!important;line-height:1.3!important;gap:10px!important;color:#202421!important}
+html body header.top.unified-header .unified-brand img{width:36px!important;height:36px!important;object-fit:contain!important}
+html body header.top.unified-header .unified-back{min-height:38px;padding:7px 14px!important;border:1px solid #e1e3df!important;border-radius:999px!important;background:#fff!important;font-size:12px!important;color:#202421!important;box-shadow:0 3px 12px #20242108!important}
+html body header.top.unified-header .gh-global-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;background:#fafbf9;border:1px solid #e1e3df;border-radius:28px;box-shadow:0 5px 18px #20242108;margin:0;width:100%;box-sizing:border-box}
+html body header.top.unified-header .gh-global-tabs a{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px;min-width:0;min-height:42px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:700;line-height:1.2;color:#494e47!important}
+html body header.top.unified-header .gh-global-tabs a[aria-current="true"]{background:#e9ece7;color:#202421!important}
+html body header.top.unified-header .gh-global-tabs img{width:28px;height:28px;object-fit:contain;flex:none}
+html body header.top.unified-header .gh-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:11px;line-height:1.5;padding:1px 0;color:#60685f!important}
+html body header.top.unified-header .gh-breadcrumb a{color:#60685f!important;text-decoration:none}
+html body header.top.unified-header .gh-breadcrumb a:hover{text-decoration:underline}
+html body header.top.unified-header .gh-breadcrumb [aria-current]{font-weight:700;color:#202421!important}
+html body header.top.unified-header .gh-module-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 3px}
+html body header.top.unified-header .gh-module-heading .gh-module-kicker{font-size:10px;letter-spacing:.08em;font-weight:700;color:#60685f!important;margin:0}
+html body header.top.unified-header .gh-module-heading h1.page-heading{display:block!important;font-size:clamp(21px,2.1vw,28px)!important;font-weight:800!important;line-height:1.25!important;letter-spacing:-.02em;margin:2px 0!important;padding:0!important;border:0!important;width:auto!important;color:#202421!important}
+html body header.top.unified-header .gh-module-heading p{font-size:12px;margin:0;color:#60685f!important}
+html body header.top.unified-header .gh-module-art{display:grid;place-items:center;background:#E5F2DC;border:1px solid #dbe8d4;border-radius:14px;width:48px;height:48px;flex:none}
+html body header.top.unified-header .gh-module-art img{width:36px;height:36px;object-fit:contain}
+html body main .platform-footer{border-top:1px solid #e1e3df!important;color:#60685f!important;font-family:"Nunito Sans","Noto Sans Thai Looped",Sarabun,sans-serif!important}
+html body main .platform-footer img{width:34px;height:34px;object-fit:contain}
+html body header.top.unified-header :is(.gh-global-tabs,.gh-breadcrumb) a:focus-visible{outline:2px solid #7551aa;outline-offset:2px}
+@media(max-width:760px){html body header.top.unified-header{gap:8px!important;padding-top:8px!important}html body header.top.unified-header .unified-brand{font-size:14px!important}html body header.top.unified-header .unified-brand img{width:30px!important;height:30px!important}html body header.top.unified-header .unified-back{font-size:10px!important;padding:5px 8px!important;min-height:32px}html body header.top.unified-header .gh-global-tabs{gap:2px;padding:4px;border-radius:24px}html body header.top.unified-header .gh-global-tabs a{flex-direction:column;gap:3px;font-size:10px;padding:4px 1px;min-height:48px;border-radius:17px}html body header.top.unified-header .gh-global-tabs img{width:23px;height:23px}html body header.top.unified-header .gh-module-heading h1.page-heading{font-size:20px!important}html body header.top.unified-header .gh-module-art{width:40px;height:40px}html body header.top.unified-header .gh-module-art img{width:30px;height:30px}}
+@media print{html body header.top.unified-header{display:none!important}}
+
+/* V56 — single compact GeoHub-style module navigation */
+html body header.top.unified-header{gap:10px!important;padding:12px 0 0!important}
+html body header.top.unified-header .unified-brand-row{justify-content:flex-start!important;gap:12px!important}
+html body header.top.unified-header .unified-brand-row h1.page-heading{display:block!important;font-size:18px!important;line-height:1.3!important;font-weight:800!important;letter-spacing:0!important;border-left:1px solid #e1e3df!important;padding:0 0 0 12px!important;margin:0!important;width:auto!important;order:0!important;color:#202421!important}
+html body header.top.unified-header .local-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px!important;padding:6px!important;background:#fafbf9!important;border:1px solid #e1e3df!important;border-radius:28px!important;box-shadow:0 5px 18px #20242108!important}
+html body header.top.unified-header .local-tabs>a{display:flex!important;align-items:center;justify-content:center;gap:8px!important;padding:8px!important;min-height:48px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#494e47!important;font-size:13px!important;font-weight:700!important;line-height:1.3!important}
+html body header.top.unified-header .local-tabs>a span{color:inherit!important}
+html body header.top.unified-header .local-tabs>a img{width:28px!important;height:28px!important;object-fit:contain;flex:none}
+html body header.top.unified-header .local-tabs>a[aria-current=page]{background:#e9ece7!important;border:0!important;color:#202421!important}
+html body header.top.unified-header .local-tabs>a:hover{background:#eef0ec!important}
+html body header.top.unified-header .local-tabs>a:focus-visible{outline:2px solid #7551aa;outline-offset:2px}
+@media(max-width:760px){html body header.top.unified-header .unified-brand-row{gap:6px!important}html body header.top.unified-header .unified-brand-row h1.page-heading{font-size:13px!important;padding-left:7px!important}html body header.top.unified-header .local-tabs{gap:2px!important;padding:5px!important;border-radius:26px!important}html body header.top.unified-header .local-tabs>a{flex-direction:column;gap:3px!important;padding:6px 2px!important;font-size:10px!important;line-height:1.2!important;border-radius:18px!important;min-height:52px!important}html body header.top.unified-header .local-tabs>a img{width:25px!important;height:25px!important}}
+
+/* V57: exact GeoHub pill navigation geometry; scoped to shared header */
+html body[data-risk-view] header.top.unified-header nav.local-tabs{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:6px!important;padding:6px!important;margin:0!important;width:100%!important;box-sizing:border-box!important;background:#fafbf9!important;border:1px solid #e1e3df!important;border-radius:999px!important;box-shadow:0 5px 18px #20242108!important;overflow:visible!important}
+html body[data-risk-view] header.top.unified-header nav.local-tabs>a[data-nav]{flex:1 1 0!important;min-width:0!important;width:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:8px!important;min-height:48px!important;box-sizing:border-box!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#494e47!important;font-size:13px!important;font-weight:700!important;text-decoration:none!important;box-shadow:none!important}
+html body[data-risk-view] header.top.unified-header nav.local-tabs>a[data-nav] img{width:28px!important;height:28px!important;object-fit:contain!important;flex:none!important}
+html body[data-risk-view] header.top.unified-header nav.local-tabs>a[data-nav][aria-current="page"]{background:#e9ece7!important;color:#202421!important}
+html body[data-risk-view] header.top.unified-header nav.local-tabs>a[data-nav]:hover:not([aria-current="page"]){background:#f0f2ee!important}
+html body[data-risk-view] header.top.unified-header a.unified-back.unified-back-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:0!important;margin-left:auto!important;background:#e5f2dc!important;border:1px solid #dbe8d4!important;border-radius:14px!important;box-shadow:none!important}
+html body[data-risk-view] header.top.unified-header a.unified-back-icon img{width:36px!important;height:36px!important;object-fit:contain!important}
+@media(max-width:600px){html body[data-risk-view] header.top.unified-header nav.local-tabs{gap:2px!important;padding:5px!important;border-radius:26px!important}html body[data-risk-view] header.top.unified-header nav.local-tabs>a[data-nav]{flex-direction:column!important;gap:3px!important;padding:6px 2px!important;font-size:10px!important;line-height:1.2!important;border-radius:18px!important;min-height:52px!important}html body[data-risk-view] header.top.unified-header nav.local-tabs>a[data-nav] img{width:25px!important;height:25px!important}html body[data-risk-view] header.top.unified-header a.unified-back.unified-back-icon{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}html body[data-risk-view] header.top.unified-header a.unified-back-icon img{width:29px!important;height:29px!important}}
+
+
+/* V61 — approved corporate brand typography, header only. */
+html body[data-risk-view] header.top.unified-header .unified-brand-row a.brand.unified-brand{color:#514484!important;font-weight:800!important;font-size:18px!important}
+html body[data-risk-view] header.top.unified-header .unified-brand-row h1.page-heading{color:#278D62!important;font-weight:800!important;font-size:18px!important;border-left-color:#D8DCD8!important}
+@media(max-width:760px){html body[data-risk-view] header.top.unified-header .unified-brand-row a.brand.unified-brand,html body[data-risk-view] header.top.unified-header .unified-brand-row h1.page-heading{font-size:14px!important}}
+
+html body[data-risk-view]{--neo-ink:#333;--neo-main:#69B6D5;--neo-peach:#DCEEF6;--neo-good:#A0D65B;--neo-watch:#F5CF49;--neo-over:#F56B70;--neo-off:#B7C2CC;--risk-green:#278D62;--risk-red:#F56B70;--risk-yellow:#F5CF49;--risk-border:#A6ADA8;background:#fff!important;font-family:"Noto Sans Thai Looped","Nunito Sans",Sarabun,sans-serif!important;color:#333!important}
+html body[data-risk-view] main,html body[data-risk-view] header.top.unified-header{width:min(1320px,calc(100% - 32px))!important;max-width:1320px!important;margin-inline:auto!important}
+html body[data-risk-view] main{padding:12px 0 24px!important;gap:10px!important}
+html body[data-risk-view] main :is(button,select,input,table,.leaflet-container){font-family:inherit!important}
+html body[data-risk-view] main :is(.risk-detail-box,.safety-panel,.safety-map-panel,.risk-region-column,.risk-base-kpis article,.risk-report-capture){background:#fff!important;border:1px solid #A6ADA8!important;border-radius:0!important;box-shadow:none!important}
+html body[data-risk-view] main :is(.risk-detail-box>h2,.safety-map-heading,.safety-panel>h2,.risk-support-row>h2,.risk-region-column>h2){background:#fff!important;color:#333!important;border-bottom:1px solid #A6ADA8!important;font-size:14px!important;font-weight:700!important;letter-spacing:0!important}
+html body[data-risk-view] main .risk-detail-pair>.risk-detail-box:first-child>h2{background:#fff!important}
+html body[data-risk-view] main .risk-base-kpis article{padding:12px!important;gap:4px!important;min-height:82px}
+html body[data-risk-view] main .risk-base-kpis article:nth-child(1){background:#A0D65B!important}
+html body[data-risk-view] main .risk-base-kpis article:nth-child(2){background:#DCEEF6!important}
+html body[data-risk-view] main .risk-base-kpis article:nth-child(3){background:#F56B70!important}
+html body[data-risk-view] main .risk-base-kpis article strong{color:#333!important;font-size:28px!important}
+html body[data-risk-view] main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card{background:var(--reference-kpi,#F56B70)!important;background-image:none!important;border:1px solid #A6ADA8!important;border-radius:0!important;box-shadow:none!important;padding:12px!important;min-height:82px!important}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="all"]{--reference-kpi:#F56B70}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="twelve"]{--reference-kpi:#F56B70}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="psm"]{--reference-kpi:#F5CF49}
+html body[data-risk-view] main #riskGlassSummary button[data-risk-group="fire"]{--reference-kpi:#F56B70}
+html body[data-risk-view] main .risk-combined-cards #riskGlassSummary button.risk-glass-card :is(strong,.risk-glass-label,.risk-glass-unit,.risk-kpi-share,.risk-glass-action){color:#333!important}
+html body[data-risk-view] main #riskGlassSummary button.risk-glass-card .risk-kpi-progress{background:#ffffff85!important}
+html body[data-risk-view] main #riskGlassSummary button.risk-glass-card .risk-kpi-progress>span{background:#333!important}
+html body[data-risk-view] main .risk-combined-cards #riskGlassSummary button.risk-glass-card[aria-pressed=true]{outline:2px solid #333!important;outline-offset:-3px!important}
+html body[data-risk-view] main .safety-side .risk-combined-cards #supportGlassSummary .support-glass-grid button.risk-glass-card{background:#fff!important;background-image:none!important;border:1px solid #A6ADA8!important;border-radius:0!important;box-shadow:none!important;min-height:82px!important}
+html body[data-risk-view] main .safety-side #supportGlassSummary .risk-glass-card .support-card-symbol{background:#DCEEF6!important;color:#333!important;border:1px solid #A6ADA8!important;border-radius:0!important}
+html body[data-risk-view] main .safety-side #supportGlassSummary .risk-glass-card :is(strong,.risk-glass-label,.risk-glass-unit,.risk-support-description){color:#333!important}
+html body[data-risk-view] main .safety-side #supportGlassSummary .risk-glass-card[aria-pressed=true]{background:#DCEEF6!important;outline:1px solid #A6ADA8!important;outline-offset:-1px!important}
+html body[data-risk-view] main .risk-detail-badge.is-flagged{background:#F56B70!important;color:#333!important;border:1px solid #A6ADA8!important;border-radius:999px!important}
+html body[data-risk-view] main .risk-detail-box th,html body[data-risk-view] main .risk-report-capture th{background:#fff!important;color:#333!important;border-bottom:1px solid #A6ADA8!important}
+html body[data-risk-view] main .risk-detail-box td{border-bottom:1px solid #aaa!important}
+html body[data-risk-view] main .risk-report-capture h3,.estate-map-context strong{color:#333!important}
+html body[data-risk-view] main .risk-rank-track{background:#fff!important;border:1px solid #A6ADA8!important}
+html body[data-risk-view] main .risk-rank-track i{background:#F56B70!important}
+html body[data-risk-view] main :is(#filters,.map-wrap,.province-risk-legend,.risk-detail-scroll,.leaflet-control-zoom,.leaflet-control-layers,.leaflet-popup-content-wrapper){border-color:#A6ADA8!important;border-radius:0!important;box-shadow:none!important}
+html body[data-risk-view] main :is(#filters input,#filters select,#filters button,.risk-buffer-tools button,.risk-buffer-tools select,#riskReportMode,#riskCsv,#riskPng,#riskPrint){border:1px solid #A6ADA8!important;border-radius:0!important;box-shadow:none!important;color:#333!important;background:#fff!important}
+html body[data-risk-view] main :is(#riskCsv,#riskPng,#riskBufferRun,#riskFullMap,#retry){background:#69B6D5!important;color:#333!important}
+html body[data-risk-view] main #riskPickIncident[aria-pressed=true],html body[data-risk-view] main .risk-region-picker button[aria-pressed=true]{background:#DCEEF6!important;outline:1px solid #A6ADA8!important}
+html body[data-risk-view] main .estate-map-context{background:#fff!important;border-color:#A6ADA8!important}
+html body[data-risk-view] main .risk-report-capture{width:min(100%,760px)!important;padding:12px!important}
+html body[data-risk-view] main .risk-report-title{background:#DCEEF6!important;border:1px solid #A6ADA8!important;border-left:4px solid #69B6D5!important;margin:8px 0!important}
+html body[data-risk-view] main .risk-report-capture header img{object-fit:contain!important;width:85px!important;height:92px!important}
+html body[data-risk-view] main :is(button,a):focus-visible{outline:2px solid #397D9C!important;outline-offset:2px}
+@media(max-width:760px){html body[data-risk-view] main,html body[data-risk-view] header.top.unified-header{width:calc(100% - 20px)!important}html body[data-risk-view] main .risk-base-kpis article{padding:8px!important}html body[data-risk-view] main .risk-base-kpis article strong{font-size:21px!important}}
 .risk-inline{display:inline-flex;align-items:center;gap:6px;padding:5px;font-size:13px}
 #riskFactoryPage{display:flex;align-items:center;gap:6px;padding:5px}
 #riskNearest{flex:1 0 100%;font-size:12px;max-height:180px;overflow:auto}
