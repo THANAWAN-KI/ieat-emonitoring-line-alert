@@ -1,27 +1,33 @@
-
-:root{--risk-red:#BD0017;--risk-yellow:#FFC836;--risk-green:#264F36;--risk-red-soft:#FBE3E6;--risk-green-soft:#E7F0EA;--risk-yellow-soft:#FFF4CC}
+/* V8: quiet, semantic dashboard palette */
+:root{--risk-red:#BD0017;--risk-yellow:#FFC836;--risk-green:#264F36;--risk-red-soft:#FDF1F2;--risk-green-soft:#F0F6F2;--risk-yellow-soft:#FFF8E5;--risk-ink:#293B34;--risk-border:#D6DED8}
 html body header.top.unified-header h1.page-heading{color:var(--risk-green)!important}
-html body header.top.unified-header nav.local-tabs>a[data-nav][aria-current=page]{background:var(--risk-yellow)!important;color:var(--risk-green)!important}
-html body main .risk-base-kpis article{background:var(--risk-green-soft)!important;border:1px solid #A6ADA8!important}
+html body header.top.unified-header nav.local-tabs>a[data-nav][aria-current=page]{background:#E9ECE7!important;color:#202421!important}
+html body main .risk-base-kpis article{background:#fff!important;border:1px solid var(--risk-border)!important;border-top:3px solid #83A28C!important;color:var(--risk-ink)!important}
 html body main .risk-base-kpis article strong{color:var(--risk-green)!important}
-html body main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card{background:var(--risk-red)!important;color:#fff!important;border-color:var(--risk-red)!important}
-html body main .risk-combined-cards #riskGlassSummary .risk-glass-grid button[data-risk-group="psm"]{background:var(--risk-yellow)!important;border-color:var(--risk-yellow)!important}
-html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card :is(strong,.risk-glass-label,.risk-glass-unit,.risk-kpi-share,.risk-kpi-progress){color:#fff!important}
-html body main .risk-combined-cards #riskGlassSummary button[data-risk-group="psm"] :is(strong,.risk-glass-label,.risk-glass-unit,.risk-kpi-share){color:var(--risk-green)!important}
-html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card[aria-pressed=true]{outline:3px solid var(--risk-yellow)!important}
-html body main .risk-combined-cards #riskGlassSummary button[data-risk-group="psm"][aria-pressed=true]{outline:3px solid var(--risk-green)!important}
-html body main .safety-side .risk-combined-cards #supportGlassSummary .support-glass-grid button.risk-glass-card{background:var(--risk-green-soft)!important;border-top-color:var(--risk-green)!important;min-height:82px!important}
+html body main .risk-combined-cards #riskGlassSummary .risk-glass-grid button.risk-glass-card{background:var(--risk-red-soft)!important;background-image:none!important;color:var(--risk-ink)!important;border:1px solid #E8CDD1!important;border-top:3px solid #BD0017!important;--metric-ink:#A40E25}
+html body main .risk-combined-cards #riskGlassSummary .risk-glass-grid button[data-risk-group="all"]{background:#F5F7F5!important;border-color:var(--risk-border)!important;border-top-color:var(--risk-green)!important;--metric-ink:var(--risk-green)}
+html body main .risk-combined-cards #riskGlassSummary .risk-glass-grid button[data-risk-group="psm"]{background:var(--risk-yellow-soft)!important;border-color:#E9DDB7!important;border-top-color:#D5A125!important;--metric-ink:#805600}
+html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card :is(.risk-glass-label,.risk-glass-unit,.risk-kpi-share,.risk-glass-action){color:var(--risk-ink)!important}
+html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card strong{color:var(--metric-ink)!important}
+html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card .risk-kpi-progress{background:#E4E8E4!important}
+html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card .risk-kpi-progress>span{background:var(--metric-ink)!important}
+html body main .risk-combined-cards #riskGlassSummary button.risk-glass-card[aria-pressed=true]{outline:2px solid var(--metric-ink)!important;outline-offset:-2px!important}
+html body main .safety-side .risk-combined-cards #supportGlassSummary .support-glass-grid button.risk-glass-card{background:#fff!important;background-image:none!important;border:1px solid var(--risk-border)!important;border-top:2px solid #90AA97!important;min-height:82px!important}
 html body main .safety-side #supportGlassSummary .risk-glass-card strong{color:var(--risk-green)!important}
-html body main .safety-side #supportGlassSummary .risk-glass-card .support-card-symbol{background:var(--risk-green)!important}
-html body main .safety-side #supportGlassSummary .risk-glass-card[aria-pressed=true]{outline:2px solid var(--risk-green)!important;background:var(--risk-yellow-soft)!important}
-html body main .risk-detail-box>h2,html body main .risk-detail-pair>.risk-detail-box:first-child>h2{background:var(--risk-green-soft)!important;color:var(--risk-green)!important}
+html body main .safety-side #supportGlassSummary .risk-glass-card .support-card-symbol{background:#EAF1EC!important;color:var(--risk-green)!important}
+html body main .safety-side #supportGlassSummary .risk-glass-card[aria-pressed=true]{outline:1px solid #71977D!important;outline-offset:-1px!important;background:var(--risk-green-soft)!important}
+html body main .safety-side #supportGlassSummary .risk-glass-card[data-support="fire"] .support-card-symbol{background:#FBE8E8!important;color:#A83D32!important}
+html body main .safety-side #supportGlassSummary .risk-glass-card[data-extra-support="wqm"] .support-card-symbol,html body main .safety-side #supportGlassSummary .risk-glass-card[data-support="waterWatch"] .support-card-symbol{background:#E7F0F5!important;color:#376C86!important}
+html body main .safety-side #supportGlassSummary .risk-glass-card :is(.risk-glass-label,.risk-glass-unit,.risk-support-description){color:var(--risk-ink)!important}
+html body main .risk-detail-box>h2,html body main .risk-detail-pair>.risk-detail-box:first-child>h2{background:#F5F7F5!important;color:var(--risk-green)!important;border-bottom-color:var(--risk-border)!important}
 html body main .risk-detail-badge.is-flagged{background:var(--risk-red-soft)!important;color:var(--risk-red)!important}
-html body main .risk-rank-track i{background:var(--risk-red)!important}
-html body main .risk-detail-box th,.risk-report-capture th{background:var(--risk-green)!important;color:#fff!important}
+html body main .risk-rank-track i{background:#B94E56!important}
+html body main .risk-detail-box th,.risk-report-capture th{background:#E7F0EA!important;color:var(--risk-green)!important}
 html body main .risk-report-capture h3,.estate-map-context strong{color:var(--risk-green)!important}
 .estate-key-pin{color:var(--risk-green)!important}.estate-key-boundary{border-color:var(--risk-green)!important;background:var(--risk-green-soft)!important}
-html body main #filters button,.risk-buffer-tools button{background:var(--risk-green-soft)!important;color:var(--risk-green)!important}
-#riskPickIncident[aria-pressed=true]{background:var(--risk-yellow)!important}
+html body main #filters button,.risk-buffer-tools button{background:#F0F5F1!important;color:var(--risk-green)!important}
+#riskPickIncident[aria-pressed=true]{background:var(--risk-yellow-soft)!important;outline:2px solid #B88717!important}
+html body main .risk-region-picker button[aria-pressed=true]{background:var(--risk-green-soft)!important;outline:2px solid var(--risk-green)!important}
 .risk-inline{display:inline-flex;align-items:center;gap:6px;padding:5px;font-size:13px}
 #riskFactoryPage{display:flex;align-items:center;gap:6px;padding:5px}
 #riskNearest{flex:1 0 100%;font-size:12px;max-height:180px;overflow:auto}
