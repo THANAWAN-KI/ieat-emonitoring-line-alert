@@ -431,3 +431,43 @@ html body[data-view] main .map-overlay :is(#mapHome,#mapFull){background:#E4DCF7
 html body .visual-report .vr-title-block{background:#E4DCF7!important;border-left-color:#9278C8!important}
 html body .visual-report th{background:#E4DCF7!important}
 @media(max-width:760px){html body[data-view] main #pmAnalysisKpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html body[data-view] main .pm-analysis-grid{grid-template-columns:1fr;gap:8px}html body[data-view] main .pm-analysis-grid>article:nth-child(n){grid-column:1;grid-row:auto}}
+
+/* V70: actual E-Monitoring chart geometry and card typography. */
+html body[data-view] main #pmAnalysisDonut{display:block!important}
+#pmAnalysis .emon-chart-key,#pmAnalysis .emon-matrix-summary{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:#666;padding-top:9px}
+#pmAnalysis .emon-chart-key span,#pmAnalysis .emon-matrix-summary span{display:inline-flex;align-items:center;gap:4px}
+#pmAnalysis .emon-chart-key i,#pmAnalysis .emon-matrix-summary i{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none}
+#pmAnalysis .emon-matrix-groups{display:grid;gap:10px;margin:12px 0}
+#pmAnalysis .emon-matrix-group{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:start;gap:8px}
+#pmAnalysis .emon-matrix-group>b{font-size:12px;color:#333}
+#pmAnalysis .emon-matrix-group small{display:block;color:#697386;font-weight:400}
+#pmAnalysis .emon-matrix-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(15px,1fr));gap:3px}
+#pmAnalysis .emon-matrix-cells button{background:linear-gradient(150deg,color-mix(in srgb,var(--cell) 62%,white),var(--cell) 55%,color-mix(in srgb,var(--cell) 78%,#333))!important;border:0!important;border-radius:4px!important;width:100%;aspect-ratio:1;min-width:0;min-height:0;padding:0!important;box-shadow:inset 0 1px 1px #ffffff80,inset 0 -1px 2px #00000018,0 1px 2px #6950d112}
+#pmAnalysis .emon-matrix-cells button:hover{outline:2px solid #333;outline-offset:1px}
+html body[data-view] main #pmAnalysisGauge{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center;min-height:0;justify-items:stretch}
+#pmAnalysis .emon-radial-card{display:grid;gap:5px;justify-items:center;min-width:0;padding:10px 4px;border:1px solid #A6ADA8;border-radius:0;background:#fff;color:#333}
+html body[data-view] main #pmAnalysisGauge .emon-radial-card svg{width:100%;max-width:150px;height:auto}
+#pmAnalysis .emon-radial-card small{font-size:11px;color:#666;text-align:center}
+#pmAnalysis .v22-param-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#pmAnalysis .v22-param{border:1px solid #A6ADA8;border-radius:0;padding:10px;display:grid;gap:8px;min-width:0}
+#pmAnalysis .v22-param>strong{font-size:12px;overflow-wrap:anywhere}
+#pmAnalysis .v22-param-stacks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#pmAnalysis .v22-param-stack{display:grid;gap:4px;text-align:center;min-width:0}
+#pmAnalysis .v22-param-stack b{font-size:16px}
+#pmAnalysis .v22-param-stack small{font-size:9px;overflow-wrap:anywhere;line-height:1.2}
+#pmAnalysis .v22-capsules{display:grid;gap:3px}
+#pmAnalysis .v22-capsules i{height:7px;border:1px solid #333;border-radius:999px;background:linear-gradient(to right,var(--mark) var(--fill),#e9eaee var(--fill));box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #0001}
+#pmAnalysis .v22-ranking{display:grid;gap:9px}
+#pmAnalysis .v22-ranking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px;align-items:start}
+#pmAnalysis .v22-rank{display:grid;grid-template-rows:auto 160px minmax(32px,auto) auto;gap:6px;text-align:center;min-width:0}
+#pmAnalysis .v22-rank>b{font-size:20px}
+#pmAnalysis .v22-rank-track{background:#fff;border:1px solid #A6ADA8;border-radius:0;width:clamp(26px,60%,52px);height:160px;display:flex;align-items:end;justify-self:center}
+#pmAnalysis .v22-rank-fill{width:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:8px}
+#pmAnalysis .v22-rank-fill i{display:block;background:linear-gradient(180deg,color-mix(in srgb,var(--mark) 65%,white),var(--mark) 55%,color-mix(in srgb,var(--mark) 87%,#333));box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #0002;border-radius:4px}
+#pmAnalysis .v22-rank strong{font-size:11px;overflow-wrap:anywhere}
+#pmAnalysis .v22-rank small{font-size:10px}
+html body[data-view] main #pmAnalysisKpis>article{gap:5px 8px!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;min-height:76px!important}
+html body[data-view] main #pmAnalysisKpis>article strong{font-weight:700!important}
+html body[data-view] main #pmAnalysis .pm-analysis-grid .section-head{padding-bottom:9px!important;margin-bottom:10px!important}
+html body[data-view] main #pmAnalysis .pm-analysis-grid h3{font-size:14px!important;font-weight:650!important}
+@media(max-width:760px){#pmAnalysis .emon-matrix-group{grid-template-columns:55px minmax(0,1fr)}#pmAnalysis .v22-param-grid{grid-template-columns:1fr}#pmAnalysis .v22-rank-track{height:130px}#pmAnalysis .v22-rank{grid-template-rows:auto 130px minmax(32px,auto) auto}}
