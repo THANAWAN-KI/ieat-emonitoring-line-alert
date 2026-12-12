@@ -345,7 +345,7 @@ html body header.top.unified-header .unified-brand-row{display:flex!important;al
 html body header.top.unified-header .unified-brand-row .unified-brand{font-size:18px!important;font-weight:800!important;line-height:1.3!important;display:flex;align-items:center;gap:10px;color:#514484!important}
 html body header.top.unified-header .unified-brand img{width:36px!important;height:36px!important;object-fit:contain}
 html body header.top.unified-header h1.page-heading{font-size:18px!important;font-weight:800!important;line-height:1.3!important;color:#278D62!important;margin:0!important;padding:0 0 0 12px!important;border-left:1px solid #D8DCD8!important;width:auto!important;order:0!important}
-html body header.top.unified-header .unified-back.unified-back-icon{display:grid!important;place-items:center;margin-left:auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;border:1px solid #dbe8d4!important;border-radius:12px!important;background:#E5F2DC!important;box-shadow:none!important}
+html body header.top.unified-header .unified-back.unified-back-icon{display:grid!important;place-items:center;margin-left:auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;border:1px solid #CFE3F2!important;border-radius:12px!important;background:#EAF5FF!important;box-shadow:none!important}
 html body header.top.unified-header .unified-back-icon img{width:34px!important;height:34px!important;object-fit:contain}
 html body header.top.unified-header nav.local-tabs{display:flex!important;align-items:stretch!important;flex-direction:row!important;gap:6px!important;padding:6px!important;margin:0!important;border:1px solid #e1e3df!important;border-radius:999px!important;background:#fafbf9!important;box-shadow:0 5px 18px #20242108!important;width:100%!important;overflow:visible!important;box-sizing:border-box}
 html body header.top.unified-header nav.local-tabs>a[data-nav]{flex:1 1 0!important;min-width:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:48px!important;padding:8px!important;border:0!important;border-radius:999px!important;box-shadow:none!important;background:transparent!important;color:#494e47!important;font-weight:700!important;font-size:13px!important}
@@ -541,3 +541,20 @@ html body .visual-report .vr-brief{border-left:5px solid var(--status-color,#B7C
 html body[data-view=detail] main #detail{width:100%;min-width:0}
 html body[data-view=detail] main #trend svg{display:block;width:100%;height:auto}
 @media(max-width:760px){html body[data-view] main #pmTrendKpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html body .report-preview .visual-report .vr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* V74 — shared GeoHub design tokens, PM2.5 status colors retain their original meaning */
+:root{--gh-card-border:#A6ADA8;--gh-card-radius:0px;--gh-card-gap:12px;--gh-card-padding:12px;--gh-ink:#333333;--gh-purple:#514484;--gh-disaster-bg:#EAF5FF;--gh-disaster-border:#CFE3F2;--gh-disaster-icon:#6FAED4;--gh-pm-blue:#55BFE5;--gh-pm-green:#A0D65B;--gh-pm-yellow:#F5CF49;--gh-pm-orange:#F6A05D;--gh-pm-red:#F56B70;--gh-pm-off:#B7C2CC}
+html body header.top.unified-header .unified-back.unified-back-icon{background:var(--gh-disaster-bg)!important;border-color:var(--gh-disaster-border)!important;color:var(--gh-disaster-icon)!important}
+html body[data-view] main :is(#pmAnalysisKpis,#pmTrendKpis)>article.v23-metric,html body[data-view=overview] main #airKpis.air-kpis>button.command-metric,html body .visual-report .vr-kpis>div.pm-report-metric[style*="--status-color"]{border:1px solid var(--gh-card-border)!important;border-radius:var(--gh-card-radius)!important;box-shadow:none!important;color:var(--gh-ink)!important}
+html body[data-view] main :is(#pmAnalysisKpis,#pmTrendKpis){gap:var(--gh-card-gap)!important}
+html body[data-view] main #source{display:block!important;font-size:11px;line-height:1.5;padding:6px 8px;border:1px solid #DCE5ED;background:#F8FAFC;color:#536174;overflow-wrap:anywhere}
+html body[data-view] #viewDiv .pm-group-v74 .pm-data{display:grid!important;place-items:center;width:100%;height:100%;border:3px double #fff!important;border-radius:50%!important;background:var(--c)!important;color:#263746!important;box-shadow:0 1px 4px #33415555;font-size:13px;font-weight:700}
+html body[data-view] #viewDiv .pm-marker.pm-last-known .pm-data{background:#D6DDE3!important;color:#475569!important;box-shadow:none!important}
+html body[data-view] #gis .map-legend-box{max-width:min(420px,calc(100% - 65px))!important;padding:7px 9px!important;font-size:10px!important;line-height:1.35!important;max-height:125px;overflow:auto}
+html body[data-view] #gis .map-legend-box .legend{gap:3px 7px!important;font-size:10px!important}
+html body[data-view] #gis .map-overlay button:focus-visible,html body[data-view] main button:focus-visible{outline:2px solid #514484;outline-offset:2px}
+html body[data-view] main #stations{min-width:0;max-width:100%;overflow-x:auto}
+html body[data-view] main #detail{min-width:0;max-width:100%}
+html body[data-view] main #trend svg{width:100%;height:auto}
+@media(max-width:760px){:root{--gh-card-gap:8px}html body[data-view] #gis .map-legend-box{max-width:calc(100% - 55px)!important;max-height:100px}html body[data-view] main #source{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#viewDiv .pm-pulse-urgent .pm-data:before{animation:none!important}}
