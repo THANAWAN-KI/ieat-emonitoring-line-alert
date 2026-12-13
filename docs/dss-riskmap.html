@@ -799,6 +799,88 @@ html body[data-risk-view] main #riskReportData table{width:100%;table-layout:aut
 .report-coverage{padding:12px;border:1px solid #A6ADA8;margin:12px 0}.report-coverage-bar{height:12px;background:#DCEEF6;border:1px solid #A6ADA8}.report-coverage-bar i{display:block;height:100%;background:#4CAF50}.report-footer{background:#DCEEF6;color:#333;font-size:11px;text-align:center;padding:8px;margin:12px 0}
 @media(max-width:650px){.contact-directory-grid{grid-template-columns:1fr}.report-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html body[data-risk-view] main #riskReportCapture{padding:10px!important}.report-kpi-grid strong{font-size:19px}}
 </style>
+<style id="risk-dashboard-tab-reference-style">
+/* Dashboard navigation: soft segmented pill matching the supplied reference */
+html body header.top.unified-header nav.local-tabs{
+  display:flex!important;
+  align-items:stretch!important;
+  gap:4px!important;
+  width:100%!important;
+  min-height:70px!important;
+  padding:5px!important;
+  margin:0!important;
+  border:1px solid #D9DDD8!important;
+  border-radius:999px!important;
+  background:#FAFBF8!important;
+  box-shadow:0 1px 3px rgba(25,40,30,.05)!important;
+}
+html body header.top.unified-header nav.local-tabs>a[data-nav]{
+  flex:1 1 0!important;
+  min-width:0!important;
+  min-height:58px!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  padding:8px 12px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#343A36!important;
+  box-shadow:none!important;
+  font-size:15px!important;
+  font-weight:650!important;
+  line-height:1.2!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  transition:background-color .18s ease, color .18s ease!important;
+}
+html body header.top.unified-header nav.local-tabs>a[data-nav] img{
+  display:block!important;
+  width:30px!important;
+  height:30px!important;
+  min-width:30px!important;
+  object-fit:contain!important;
+  flex:none!important;
+}
+html body header.top.unified-header nav.local-tabs>a[data-nav][aria-current=page]{
+  background:#E8EBE6!important;
+  color:#343A36!important;
+  box-shadow:inset 0 0 0 1px #E2E6E0!important;
+}
+html body header.top.unified-header nav.local-tabs>a[data-nav]:hover{
+  background:#F0F2EE!important;
+  color:#26342D!important;
+}
+html body header.top.unified-header nav.local-tabs>a[data-nav][aria-current=page]:hover{
+  background:#E5E9E3!important;
+}
+html body header.top.unified-header nav.local-tabs>a[data-nav]:focus-visible{
+  outline:2px solid #6EAA8A!important;
+  outline-offset:2px!important;
+}
+@media(max-width:760px){
+  html body header.top.unified-header nav.local-tabs{
+    min-height:62px!important;
+    gap:2px!important;
+    padding:4px!important;
+    border-radius:24px!important;
+  }
+  html body header.top.unified-header nav.local-tabs>a[data-nav]{
+    min-height:52px!important;
+    flex-direction:column!important;
+    gap:2px!important;
+    padding:5px 2px!important;
+    font-size:10px!important;
+  }
+  html body header.top.unified-header nav.local-tabs>a[data-nav] img{
+    width:24px!important;
+    height:24px!important;
+    min-width:24px!important;
+  }
+}
+</style>
 </head><body data-risk-view="overview"><header class="top unified-header"><div class="unified-brand-row"><a class="brand unified-brand" style="color:#004B8D!important" href="geohub.html"><img src="assets/emcc-mark-v60.svg" alt="">EMCC Industry GeoHub</a><h1 class="page-heading"  style="color:#004B8D!important">Risk Map Dashboard</h1><a class="back unified-back unified-back-icon" href="geohub-dashboards.html" aria-label="กลับ Dashboard" title="กลับ Dashboard"><img src="assets/soft-factory.svg" alt=""></a></div><nav class="local-tabs" aria-label="เมนู Risk Map"><a href="#overview" data-nav="overview"><img src="assets/soft-home.svg" alt=""><span>ภาพรวม</span></a><a href="#gis" data-nav="gis"><img src="assets/soft-gis.svg" alt=""><span>แผนที่ GIS</span></a><a href="#risk" data-nav="risk"><img src="assets/soft-factory.svg" alt=""><span>ความเสี่ยง</span></a><a href="#support" data-nav="support"><img src="assets/soft-analytics.svg" alt=""><span>ข้อมูลสนับสนุน</span></a><a href="#reports" data-nav="reports"><img src="assets/soft-news.svg" alt=""><span>รายงาน</span></a></nav></header>
 <div class="emcc-site-header"><header class="emcc-brand"><a href="https://emcc-gis.pages.dev/">EMCC</a><span data-en="Geographic Information System for Situation Monitoring and Risk Surveillance in Industrial Estates">ระบบสารสนเทศภูมิศาสตร์เพื่อการติดตามสถานการณ์และเฝ้าระวังความเสี่ยงในนิคมอุตสาหกรรม</span><details id="dashboardExportMenu" data-html2canvas-ignore><summary aria-label="เมนูดาวน์โหลดภาพ" title="ดาวน์โหลดภาพ"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><title>camera</title><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.5" d="M3.25 9.25a2 2 0 0 1 2-2h2.1l1.1-1.85a1.5 1.5 0 0 1 1.3-.75h4.5a1.5 1.5 0 0 1 1.3.75l1.1 1.85h2.1a2 2 0 0 1 2 2v8.5a2.5 2.5 0 0 1-2.5 2.5H5.75a2.5 2.5 0 0 1-2.5-2.5Z"/><circle cx="12" cy="13.25" r="3.5" stroke-width="1.5"/><path stroke-width="2" d="M17.25 10.5h.01"/></g></svg></summary><div class="dashboard-export-panel"><button id="downloadDashboard" type="button">ดาวน์โหลดภาพแดชบอร์ด</button></div></details><details id="dashboardLanguage" class="emcc-header-picker" data-html2canvas-ignore>
   <summary aria-label="เลือกภาษาส่วนหัว / Header language" title="เลือกภาษาส่วนหัว"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg></summary>
