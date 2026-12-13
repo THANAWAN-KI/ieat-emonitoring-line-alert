@@ -4858,4 +4858,49 @@ html.fire-analysis-page #coverageMapView .esri-widget--button{background:#fff!im
 @media(max-width:650px){html.fire-analysis-page #coverageMap #coverageWind:not([hidden]){top:10px!important;right:52px!important;max-width:calc(100% - 64px)!important;padding:7px 9px!important}html.fire-analysis-page #coverageMap .fire-map-key{gap:7px 10px!important;font-size:10px!important}}
 </style>
 <style id="fire-analysis-remove-tabs-final">html body #fireGeoHubHeader nav.local-tabs{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}</style>
+
+<style id="fire-analysis-full-width-20261213">
+/* Expand only the fire-analysis workspace; preserve report mode and mobile layout. */
+@media (min-width:761px) {
+  html.fire-analysis-page body #fireGeoHubHeader {
+    width:calc(100% - 40px)!important;
+    max-width:none!important;
+    margin-left:20px!important;
+    margin-right:20px!important;
+  }
+  html.fire-analysis-page body:has(#fireGeoHubHeader)>main.page {
+    width:calc(100% - 40px)!important;
+    max-width:none!important;
+    margin:12px 20px 0!important;
+  }
+  html.fire-analysis-page body .riskmap-shared-workspace {
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  html.fire-analysis-page body .riskmap-workspace-body,
+  html.fire-analysis-page body #riskmapOverviewPanel {
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+  }
+  html.fire-analysis-page body #riskmapOverviewPanel .coverage-map-layout {
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+}
+@media (min-width:1051px) {
+  html.fire-analysis-page body #riskmapOverviewPanel .coverage-map-layout {
+    grid-template-columns:minmax(320px,35%) minmax(0,1fr)!important;
+  }
+}
+@media (min-width:761px) and (max-width:1050px) {
+  html.fire-analysis-page body #riskmapOverviewPanel .coverage-map-layout {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+</style>
 </body></html>
