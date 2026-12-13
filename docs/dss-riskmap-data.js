@@ -326,6 +326,7 @@
     await layer.load();
     const available=new Set(layer.fields.map(field=>field.name));
     const names=[...new Set([...fields,layer.displayField])].filter(field=>available.has(field)&&field!==layer.objectIdField);
+    const phones=fireAnalysis?layer.fields.filter(f=>/โทร|phone|telephone|(^|_)tel($|_)/i.test(f.name)&&!/fax|แฟกซ์/i.test(f.name)).map(f=>f.name):[];
     const query=layer.createQuery();
     query.geometry=circle;query.spatialRelationship='intersects';
     const ids=await layer.queryObjectIds(query,{signal})||[];
@@ -333,7 +334,7 @@
     const category=categoryById(source.kind)||categoryById('environment');
     for(let start=0;start<ids.length;start+=150){
       const batch=layer.createQuery();
-      batch.objectIds=ids.slice(start,start+150);batch.outFields=[layer.objectIdField,...names];
+      batch.objectIds=ids.slice(start,start+150);batch.outFields=[...new Set([layer.objectIdField,...names,...phones])];
       batch.returnGeometry=true;batch.outSpatialReference={wkid:4326};
       const response=await layer.queryFeatures(batch,{signal});
       for(const feature of response.features){
@@ -344,7 +345,7 @@
         const intersection=geometry.type!=='point'&&distance>km;
         if(geometry.type==='point'&&distance>km)continue;
         rows.push({category,name:names.map(field=>feature.attributes[field]).find(value=>String(value??'').trim())?.toString()||layer.title+' '+feature.attributes[layer.objectIdField],
-          distance,intersection,source:source.source||'กนอ.',lat:anchor.latitude,lng:anchor.longitude});
+          distance,intersection,source:source.source||'กนอ.',lat:anchor.latitude,lng:anchor.longitude,phone:phones.map(f=>feature.attributes[f]).filter(v=>v!=null&&String(v).trim()).join(' / ')});
       }
     }
     return rows;
@@ -357,6 +358,7 @@
     const panel=$('fireExternalPlaces'), status=$('fireExternalStatus'), list=$('fireExternalList');
     const circle=draw(), point=origin, km=Number(radius.value);
     panel.hidden=false;
+    if(fireAnalysis)window.ieatFireNearby={lat:point.latitude,lng:point.longitude,km,status:'loading',rows:[],failures:[]};
     bufferRecords=[];activeCategory='';
     if(fireAnalysis)externalLayer.visible=false;
     $('fireBufferCategories').replaceChildren();list.replaceChildren();
@@ -388,6 +390,7 @@
     if(externalRequest!==request)return;
     status.textContent='รัศมี '+km+' กม. · พบ '+number(bufferRecords.length)+' รายการ';
     if(failures.length)status.append(el('small','โหลดไม่ได้: '+failures.join(', '),'fire-source-status'));
+    if(fireAnalysis){window.ieatFireNearby={lat:point.latitude,lng:point.longitude,km,status:failures.length===providers.length?'error':failures.length?'partial':'ready',rows:bufferRecords.map(r=>({category:r.category.label,kind:r.category.id,name:r.name,distance:r.distance,intersection:r.intersection,lat:r.lat,lng:r.lng,source:r.source,phone:r.phone||''})),failures,updatedAt:new Date().toISOString()};window.dispatchEvent(new Event('ieat-fire-nearby-updated'));}
   }
   if(fireSources)$('fireBufferFilter').addEventListener('input',()=>paintBuffer());
   const compass=['เหนือ','ตะวันออกเฉียงเหนือ','ตะวันออก','ตะวันออกเฉียงใต้','ใต้','ตะวันตกเฉียงใต้','ตะวันตก','ตะวันตกเฉียงเหนือ'];
@@ -422,6 +425,7 @@
     if(!windBox)return;
     const arrow=windBox.querySelector('svg'), reading=windBox.querySelector('strong'), detail=windBox.querySelector('small');
     const speed=Number(weather?.windSpeed), from=weather?.windDegrees;
+    if(fireAnalysis)window.ieatFireWind=origin&&weather&&Number.isFinite(weather.windSpeed)?{...weather,lat:origin.latitude,lng:origin.longitude}:null;
     const known=weather?.windSpeed!==''&&weather?.windSpeed!=null&&Number.isFinite(speed)&&speed>=0;
     const moving=known&&speed>0&&Number.isFinite(from);
     if(windLayer){
@@ -520,7 +524,7 @@
       side:fireAnalysis?label.dataset.side:null,
       line:['x1','y1','x2','y2'].map(key=>Number(line.getAttribute(key)))};
   };
-  const publishPoint=()=>{window.ieatCoverageIncident=origin&&{company:name,lat:origin.latitude,lng:origin.longitude,km:Number(radius.value)};};
+  const publishPoint=()=>{window.ieatCoverageIncident=origin&&{company:name,lat:origin.latitude,lng:origin.longitude,km:Number(radius.value)};if(fireAnalysis){const a=selectedFactory||{};window.ieatFireFactory=origin&&{company:name,lat:origin.latitude,lng:origin.longitude,independent,estate:a['นิคมอุตสาหกรรม']||'',registrations:[a[newReg],a[oldReg]].filter(Boolean),risk:{'ความเสี่ยง_12_ประเภท':a['ความเสี่ยง_12_ประเภท'],'อัคคีภัยสูง':a['อัคคีภัยสูง'],PSM:a.PSM}};}};
   let syncTimer, incidentRevision=0, hasSearched=false;
   const queueReport=()=>{incidentRevision++;clearTimeout(syncTimer);if(hasSearched)syncTimer=setTimeout(()=>syncReport(false),350);};
   const sql=value=>String(value).replace(/'/g,"''");
@@ -780,7 +784,7 @@
     finally{button.disabled=false;}
   };
   $('coverageOpenReport').onclick=event=>{event.preventDefault();hasSearched=true;incidentRevision++;syncReport(true);};
-  radius.onchange=()=>{if(fireSources){nearbyId++;externalRequest?.abort();externalRequest=null;externalLayer.removeAll();selectBufferRecord(null);recordByGraphic.clear();if(bufferLabels)bufferLabels.removeAll();$('fireExternalList').replaceChildren();$('fireExternalStatus').textContent='กดอัปเดตรัศมีเพื่อค้นหาใหม่';}incidentRevision++;if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';window.dispatchEvent(new Event('ieat-coverage-context-updated'));draw();message.textContent=fireSources?'กดอัปเดตรัศมีเพื่อค้นหาตามระยะใหม่':'กดค้นหาเพื่อใช้ระยะค้นหาใหม่ในรายงาน';};
+  radius.onchange=()=>{if(fireAnalysis)window.ieatFireNearby=null;if(fireSources){nearbyId++;externalRequest?.abort();externalRequest=null;externalLayer.removeAll();selectBufferRecord(null);recordByGraphic.clear();if(bufferLabels)bufferLabels.removeAll();$('fireExternalList').replaceChildren();$('fireExternalStatus').textContent='กดอัปเดตรัศมีเพื่อค้นหาใหม่';}incidentRevision++;if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';window.dispatchEvent(new Event('ieat-coverage-context-updated'));draw();message.textContent=fireSources?'กดอัปเดตรัศมีเพื่อค้นหาตามระยะใหม่':'กดค้นหาเพื่อใช้ระยะค้นหาใหม่ในรายงาน';};
   type.onchange=()=>{incidentRevision++;if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';window.dispatchEvent(new Event('ieat-coverage-context-updated'));draw();message.textContent='กดค้นหาเพื่อใช้ประเภทเหตุใหม่ในรายงาน';};
   $('coverageSearchSupport').onclick=()=>{if(origin&&(selectedFactory||independent||fireAnalysis))updateNearby(false,true);else message.textContent='ค้นหาและเลือกโรงงานก่อนค้นหาข้อมูลสนับสนุน';};
   const searchFactories=async event=>{
@@ -991,7 +995,7 @@
   $('coverageOpenReport').onclick=runSearch;
   $('coverageOpenReport').disabled=false;
   $('coverageFactoryQuery').addEventListener('keydown',event=>{if(event.key==='Enter')runSearch(event);});
-  $('coverageFactoryQuery').addEventListener('input',()=>{selectedFactory=null;hasSearched=false;searchId++;auxiliaryId++;matches.replaceChildren();incidentRevision++;if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';window.dispatchEvent(new Event('ieat-coverage-context-updated'));});
+  $('coverageFactoryQuery').addEventListener('input',()=>{if(fireAnalysis){window.ieatFireFactory=null;window.ieatFireNearby=null;}selectedFactory=null;hasSearched=false;searchId++;auxiliaryId++;matches.replaceChildren();incidentRevision++;if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';window.dispatchEvent(new Event('ieat-coverage-context-updated'));});
   form.onsubmit=runSearch;
 
   const chemicalForm=$('coverageChemicalForm'),chemicalOutput=$('coverageChemicalOutput');
