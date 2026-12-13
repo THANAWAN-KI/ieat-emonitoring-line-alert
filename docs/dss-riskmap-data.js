@@ -1018,12 +1018,18 @@
             return;
           }
           if(!saveIncident()){openingFireReport=false;return;}
-          if(image)sessionStorage.setItem(fireMapTransferKey,JSON.stringify({
+          if(!image||!image.startsWith('data:image/'))throw Error('ยังไม่ได้รับภาพแผนที่จากหน้าแผนที่จริง');
+          sessionStorage.setItem(fireMapTransferKey,JSON.stringify({
             lat:origin.latitude,lng:origin.longitude,km,incidentType,company,image
           }));
         }
       }catch(error){
-        console.warn('Analysis map transfer unavailable; restoring the saved map view instead',error);
+        console.warn('Analysis map transfer unavailable',error);
+        if(!empty&&fireAnalysis){
+          message.textContent=error?.message||'ไม่สามารถส่งภาพแผนที่ไปยังหน้ารายงานได้ กรุณาลองอีกครั้ง';
+          openingFireReport=false;
+          return;
+        }
       }
       const url=new URL(location.href);
       url.searchParams.set('workspace','report');
@@ -1717,7 +1723,26 @@
       // Capture the entire source viewport so every visible feature is retained.
       const width=1972,height=Math.max(1,Math.round(width*view.height/view.width));
       const callout=await window.ieatCoverageCalloutSnapshot?.();
-      const shot=await view.takeScreenshot({format:transfer?'jpg':'png',quality:90,width,height});
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      const takeStableShot=async()=>{
+        const result=await view.takeScreenshot({format:transfer?'jpg':'png',quality:90,width,height});
+        if(!result?.dataUrl?.startsWith('data:image/'))throw Error('ไม่สามารถสร้างภาพจากแผนที่วิเคราะห์ได้');
+        const probe=new Image();probe.src=result.dataUrl;await probe.decode();
+        const sample=document.createElement('canvas');sample.width=24;sample.height=24;
+        const sampleContext=sample.getContext('2d',{willReadFrequently:true});
+        sampleContext.fillStyle='#fff';sampleContext.fillRect(0,0,24,24);sampleContext.drawImage(probe,0,0,24,24);
+        const pixels=sampleContext.getImageData(0,0,24,24).data;let brightness=0,visible=0;
+        for(let i=0;i<pixels.length;i+=4){const value=(pixels[i]*.299)+(pixels[i+1]*.587)+(pixels[i+2]*.114);brightness+=value;if(value>14)visible++;}
+        const mean=brightness/(pixels.length/4);
+        return mean<7&&visible<12?null:result;
+      };
+      let shot=await takeStableShot();
+      if(!shot){
+        await new Promise(resolve=>setTimeout(resolve,350));
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        shot=await takeStableShot();
+      }
+      if(!shot)throw Error('ภาพแผนที่จากหน้าแผนที่จริงยังเป็นสีดำ กรุณารอให้ชั้นข้อมูลโหลดครบแล้วลองอีกครั้ง');
       if(!callout)return shot.dataUrl;
       // ArcGIS screenshots omit HTML overlays. Paint the same label and leader onto the exported map.
       const image=new Image();image.src=shot.dataUrl;await image.decode();
