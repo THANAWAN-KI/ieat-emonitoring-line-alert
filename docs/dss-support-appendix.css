@@ -206,3 +206,24 @@ html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-su
 html body .document.document.document.document.document.document.document.document.document :is(small,time,figcaption,caption,th,td,.subtle,.caption,.map-caption,footer){
  font-size:14px!important;font-weight:300!important;line-height:1.5!important;
 }
+
+
+/* Black border lock: all report-page frames, tables and section rules */
+html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report{border:1px solid #000000!important;border-color:#000000!important}
+html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #dssFieldBrief *,
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo *,
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree *,
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page *,
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix *,
+html body .document.document.document.document.document.document.document.document.document *{
+ border-color:#000000!important;
+}
+html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #fieldBriefMap,
+html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #reportNearbySupport,
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo,
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree,
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page,
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix,
+html body .document.document.document.document.document.document.document.document.document{
+ border:1px solid #000000!important;
+}
