@@ -144,6 +144,7 @@
   const fireSources=window.ieatFireAnalysisSources;
   const fireReportPage=document.documentElement.classList.contains('fire-document-page');
   const fireAnalysis=fireSources&&!fireReportPage;
+  if(fireAnalysis&&!type.value)type.value='เหตุไฟไหม้';
   const incidentMarkerSize=fireAnalysis?68:40;
   const externalLayer=fireSources&&new GraphicsLayer({title:'จุดข้อมูลในรัศมี',visible:!fireAnalysis});
   const windLayer=fireSources&&new GraphicsLayer({title:'ลูกศรทิศทางลม',listMode:'hide'});
@@ -611,6 +612,7 @@
     publishPoint();
     const results=auxiliary?$('coverageAuxiliaryResults'): $('coverageNearbyResults');
     const id=auxiliary?++auxiliaryId:++nearbyId, circle=draw(), term=auxiliary?keyword.value.trim().toLowerCase():'';
+    if(!auxiliary)results.hidden=false;
     results.replaceChildren(el('p','กำลังค้นหาข้อมูลสนับสนุน…'));
     const agencies=auxiliary&&fireAnalysis&&$('coverageChemicalRadius');
     const eligible=agencies?sources.filter(({kind})=>['fire','police','hospital','estate'].includes(kind)):sources;
@@ -677,8 +679,23 @@
     if(forReport===true)return settled.map((entry,i)=>entry.status==='fulfilled'?entry.value:{title:sources[i]?.layer.title||'DSS',failed:true}).filter(Boolean);
   }
   function place(point,label){
+    if(fireAnalysis){
+      externalRequest?.abort();externalRequest=null;
+      externalLayer.removeAll();selectBufferRecord(null);recordByGraphic.clear();
+      if(bufferLabels)bufferLabels.removeAll();
+      $('fireExternalPlaces').hidden=true;
+      $('fireExternalList').replaceChildren();
+      $('fireBufferCategories').replaceChildren();
+      $('fireExternalStatus').textContent='เลือกจุดเกิดเหตุแล้ว · กดวิเคราะห์เพื่อค้นหาข้อมูลรอบพื้นที่';
+      $('coverageNearbyResults').replaceChildren();$('coverageNearbyResults').hidden=true;
+    }
     sketch.cancel();
     origin=point;name=label;
+    if(fireAnalysis){
+      const summary=$('fireSelectedIncidentSummary');
+      if(summary){summary.hidden=false;summary.replaceChildren(el('strong','จุดเกิดเหตุที่เลือก'),el('span',name),el('small',origin.latitude.toFixed(5)+', '+origin.longitude.toFixed(5)));}
+      $('fireApplyRadius').disabled=false;
+    }
     pinLayer.removeAll();
     pin=new Graphic({geometry:point,symbol:fireAnalysis?{type:'picture-marker',url:fireIncidentPinUrl,width:56,height:incidentMarkerSize,yoffset:incidentMarkerSize*.45}:fireSources?markerSymbol(fireSources.incident,incidentMarkerSize):fireView?{type:'picture-marker',url:fireIncidentIcon,width:34,height:34}:{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 40"><defs><linearGradient id="pin" x2="1" y2="1"><stop stop-color="#ff9770"/><stop offset=".47" stop-color="#d44938"/><stop offset="1" stop-color="#7b202a"/></linearGradient></defs><path fill="url(#pin)" stroke="#fff" stroke-width="2" d="M16 1C8 1 2 7 2 15c0 10 14 24 14 24s14-14 14-24C30 7 24 1 16 1Z"/><circle cx="16" cy="15" r="8" fill="#fff"/><path stroke="#c64032" stroke-width="2.5" stroke-linecap="round" d="M16 10v6m0 4v.2"/></svg>'),width:26,height:34,yoffset:17}});
     pinLayer.add(pin);
@@ -843,6 +860,11 @@
         hasSearched=false;incidentRevision++;
         independent=false;selectedFactory=feature.attributes;
         matches.replaceChildren();place(point,label);
+        if(fireAnalysis){
+          hasSearched=false;
+          message.textContent='เลือกจุดเกิดเหตุแล้ว · ตรวจสอบหมุดบนแผนที่ จากนั้นกดวิเคราะห์พื้นที่';
+          return;
+        }
         hasSearched=true;incidentRevision++;
         await syncReport(true);
       };
@@ -926,13 +948,51 @@
       }
       location.assign(url);
     };
+    async function analyzeFireArea(){
+      if(!origin||(!selectedFactory&&!independent)){message.textContent='กรุณาเลือกโรงงานหรือปักหมุดจุดเกิดเหตุก่อน';return;}
+      if(!form.reportValidity())return;
+      const button=$('fireApplyRadius'),selectedOrigin=origin,km=Number(radius.value),revision=++incidentRevision;
+      button.disabled=true;
+      $('coverageNearbyResults').hidden=false;
+      $('coverageNearbyResults').replaceChildren(el('p','กำลังค้นหาข้อมูลสนับสนุนจากชั้นข้อมูล GIS…'));
+      message.textContent='กำลังวิเคราะห์พื้นที่รัศมี '+km+' กม. · กำลังค้นหาข้อมูลพื้นที่ หน่วยสนับสนุน และทิศทางลม…';
+      try{
+        const extent=draw()?.extent;
+        if(extent){
+          const target=extent.expand(1.38);
+          if(view.width>=650){const dx=target.width*.24,dy=target.height*.10;target.xmin+=dx;target.xmax+=dx;target.ymin-=dy;target.ymax-=dy;}
+          await view.goTo(target,{animate:false}).catch(()=>{});
+        }
+        const tasks=await Promise.allSettled([refreshFireWind(),refreshExternal(),updateNearby(false)]);
+        if(revision!==incidentRevision||selectedOrigin!==origin)return;
+        const failures=tasks.filter(task=>task.status==='rejected').length;
+        window.ieatCoverageAnalysis={company:name,point:{lat:origin.latitude,lng:origin.longitude},km,incidentType:type.value,analysisPlaces:bufferRecords.map(({category,name,distance,intersection})=>({category:category.label,name,distance,intersection})),status:'ready'};
+        message.textContent='วิเคราะห์เสร็จแล้ว · '+name+' · รัศมี '+km+' กม. · พบข้อมูลพื้นที่ '+bufferRecords.length+' รายการ'+(failures?' · มีบางแหล่งข้อมูลโหลดไม่สำเร็จ':'');
+      }catch(error){
+        if(revision===incidentRevision)message.textContent='วิเคราะห์พื้นที่ไม่สำเร็จ · '+(error?.message||'กรุณาลองอีกครั้ง');
+      }finally{
+        if(revision===incidentRevision)button.disabled=false;
+      }
+    }
     $('fireApplyRadius').onclick=()=>{
+      if(fireAnalysis){void analyzeFireArea();return;}
       if(!origin){message.textContent='เลือกจุดเกิดเหตุก่อนอัปเดตรัศมี';return;}
       if(!form.reportValidity())return;
       hasSearched=true;incidentRevision++;
       void syncReport(true);
     };
-    $('fireApplyRadius').disabled=false;
+    $('fireApplyRadius').disabled=!origin;
+    const radiusPresetButtons=[...document.querySelectorAll('#coverageIncidentForm [data-radius]')];
+    const syncRadiusPresets=()=>{
+      radiusPresetButtons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.radius)===Number(radius.value))));
+    };
+    radiusPresetButtons.forEach(button=>button.addEventListener('click',()=>{
+      radius.value=button.dataset.radius;
+      radius.dispatchEvent(new Event('change',{bubbles:true}));
+      syncRadiusPresets();
+    }));
+    radius.addEventListener('input',syncRadiusPresets);
+    syncRadiusPresets();
     queueMicrotask(async()=>{
       const params=new URLSearchParams(location.search);
       if(!fireReportPage&&!params.has('restoreFire'))return;
@@ -979,6 +1039,11 @@
     window.dispatchEvent(new Event('ieat-coverage-context-updated'));
     matches.replaceChildren();
     place(point,label);
+    if(fireAnalysis){
+      hasSearched=false;
+      message.textContent='เลือกจุดเกิดเหตุแล้ว · ตรวจสอบหมุดบนแผนที่ จากนั้นกดวิเคราะห์พื้นที่';
+      return;
+    }
     hasSearched=true;
     return syncReport(true);
   }
@@ -1021,13 +1086,20 @@
     event.preventDefault();
     if(!form.reportValidity())return;
     if(!$('coverageFactoryQuery').value.trim()){message.textContent='กรอกชื่อโรงงานหรือเลขทะเบียนก่อนค้นหา';$('coverageFactoryQuery').focus();return;}
-    if(selectedFactory&&origin){hasSearched=true;incidentRevision++;await syncReport(true);}
-    else await searchFactories(event);
+    if(selectedFactory&&origin){
+      if(fireAnalysis){message.textContent='เลือกโรงงานนี้เป็นจุดเกิดเหตุแล้ว · กดวิเคราะห์พื้นที่เพื่อดูข้อมูลรอบจุด';return;}
+      hasSearched=true;incidentRevision++;await syncReport(true);
+    }else await searchFactories(event);
   };
   $('coverageOpenReport').onclick=runSearch;
   $('coverageOpenReport').disabled=false;
   $('coverageFactoryQuery').addEventListener('keydown',event=>{if(event.key==='Enter')runSearch(event);});
-  $('coverageFactoryQuery').addEventListener('input',()=>{selectedFactory=null;hasSearched=false;searchId++;auxiliaryId++;matches.replaceChildren();incidentRevision++;if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';window.dispatchEvent(new Event('ieat-coverage-context-updated'));});
+  $('coverageFactoryQuery').addEventListener('input',()=>{
+    selectedFactory=null;hasSearched=false;searchId++;auxiliaryId++;matches.replaceChildren();incidentRevision++;
+    if(fireAnalysis){$('fireSelectedIncidentSummary').hidden=true;$('fireApplyRadius').disabled=true;}
+    if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';
+    window.dispatchEvent(new Event('ieat-coverage-context-updated'));
+  });
   form.onsubmit=runSearch;
 
   const chemicalForm=$('coverageChemicalForm'),chemicalOutput=$('coverageChemicalOutput');
