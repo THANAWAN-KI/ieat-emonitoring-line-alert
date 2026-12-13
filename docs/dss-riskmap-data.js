@@ -587,7 +587,7 @@
         const edge=ringGeometry.rings[0].reduce((top,vertex)=>vertex[1]>top[1]?vertex:top);
         graphics.add(new Graphic({
           geometry:new Point({x:edge[0],y:edge[1],spatialReference:ringGeometry.spatialReference}),
-          symbol:{...fireLabel(fireMapMode?ring.color:'#000',10),text:new Intl.NumberFormat('th',{maximumFractionDigits:1}).format(ring.km)+' กม.',yoffset:7}
+          symbol:{...fireLabel(fireMapMode?ring.color:'#000',11),text:new Intl.NumberFormat('th',{maximumFractionDigits:1}).format(ring.km)+' กม.',backgroundColor:'#fff',borderLineColor:ring.color,borderLineSize:1,yoffset:7,font:{family:'Sarabun',size:11,weight:'bold'}}
         }));
       });
     }else{
@@ -1134,6 +1134,7 @@
     };
     const monitoringSymbol=badge('<path d="M4 20h16M9 20V9h6v11M12 9V5m-4 2a5 5 0 0 1 8 0M6 5a8 8 0 0 1 12 0"/><path d="M11 13h2"/>',fireView?'#08705b':'#55bfba',24);
     const legend=document.querySelector('.riskmap-map-key');
+    if(dedicatedFireAnalysis){const incidentKey=document.querySelector('.fire-map-key .fire-key-incident');if(incidentKey){const icon=document.createElement('img');icon.className='fire-key-incident-icon';icon.src=fireIncidentPinUrl;icon.alt='';incidentKey.replaceWith(icon);}}
     if(legend){
       const legends=[['นิคมฯ',pin],['ดับเพลิง',supportSymbols.fire],['โรงพยาบาล',supportSymbols.hospital],['หัวจ่ายน้ำ',supportSymbols.hydrant],['ตำรวจ',supportSymbols.police],['ชุมชน',supportSymbols.community],['CCTV',supportSymbols.cctv],['โรงเรียน',supportSymbols.school],['เฝ้าระวังน้ำ',supportSymbols.waterWatch]];
       if(fireView)legends.push(['สถานี e-Monitoring · AQMs / WQMs / CEMs',monitoringSymbol]);
@@ -1748,7 +1749,7 @@
       const supportKey=el('ul',null,'fire-support-key');
       for(const category of fireMapIcons.categories.filter(item=>['hospital','fire','police','community','school','hydrant','cctv','business','estate','aqm','wqm','cem'].includes(item.id))){
         const row=el('li'), icon=el('img');
-        icon.src='data:image/svg+xml,'+encodeURIComponent(fireMapIcons.badge(category));
+        icon.src='data:image/svg+xml,'+encodeURIComponent(dedicatedFireAnalysis?fireDssBadge(category):fireMapIcons.badge(category));
         icon.alt='';
         row.append(icon,el('span',category.label));
         supportKey.append(row);
