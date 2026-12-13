@@ -78,7 +78,7 @@
   host.append(el('small',info.verified?'ตรวจจากเว็บไซต์ทางการ · '+info.checked:info.note));
  }
  const cardUnits={estate:'แห่ง',hospital:'แห่ง',fire:'แห่ง',police:'แห่ง',community:'แห่ง',hydrant:'จุด',cctv:'จุด',business:'รายการ'};
- const riskFields=[{field:'ความเสี่ยง_12_ประเภท',label:'ความเสี่ยงสูง 12 ประเภท',short:'12 ประเภท',color:'#2878B9'},{field:'อัคคีภัยสูง',label:'ความเสี่ยงอัคคีภัยสูง',short:'อัคคีภัยสูง',color:'#D92D45'},{field:'PSM',label:'โรงงาน PSM',short:'PSM',color:'#E3B32C'}];
+ const riskFields=[{field:'ความเสี่ยง_12_ประเภท',label:'ความเสี่ยงสูง 12 ประเภท',short:'12 ประเภท',color:'#01b287'},{field:'อัคคีภัยสูง',label:'ความเสี่ยงอัคคีภัยสูง',short:'อัคคีภัยสูง',color:'#e5505a'},{field:'PSM',label:'โรงงาน PSM',short:'PSM',color:'#ff9f1c'}];
  const $=id=>document.getElementById(id),number=n=>Number(n).toLocaleString('th-TH'),normalize=s=>String(s||'').toLowerCase().replace(/นิคมอุตสาหกรรม|นิคมฯ|สำนักงานนิคมฯ|\s+/g,'').trim();
  const pick=(a,fields)=>fields.map(f=>a[f]).find(v=>v!=null&&String(v).trim())||'—';
  const flagged=v=>String(v||'').trim()==='เข้าข่าย';
@@ -1175,7 +1175,7 @@ Object.assign(mapSymbols,{twelve:'<path d="M12 3 22 21H2Z M12 9v5m0 3v.5"/>',psm
     [zones,businesses,eppZones].forEach(item=>{item.labelsVisible=false;});
     const risks=riskFields.map((f,i)=>layer(eppPath,f.label,{
       visible:dedicatedFireAnalysis||!fireView,minScale:fireView?35000:1000000,
-      symbol:{type:'simple-fill',color:[0,0,0,0],outline:{color:dedicatedFireAnalysis?f.color:f.color,width:dedicatedFireAnalysis?[2.5,3,2.5][i]:2.2-i*.45}},
+      symbol:{type:'simple-fill',color:[0,0,0,0],outline:{color:dedicatedFireAnalysis?['#2878B9','#D92D45','#E3B32C'][i]:f.color,width:dedicatedFireAnalysis?[2.5,3,2.5][i]:2.2-i*.45}},
       definitionExpression:f.field+" = 'เข้าข่าย'",fields:['ชื่อบริษัทภาษาไทย','นิคมอุตสาหกรรม',...riskNames]
     }));
     risks.forEach((risk,index)=>{
