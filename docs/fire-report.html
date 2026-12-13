@@ -3075,8 +3075,8 @@ html body header#ieatPortalHeader.standalone-dss-header #hub-alert-button .alert
   previewButton.textContent='ไปหน้ารายงาน';
   const openReport=()=>{
     if(reportPage)return;
-    if(document.documentElement.classList.contains('fire-analysis-page')&&window.ieatFireWorkspaceTabs){
-      window.ieatFireWorkspaceTabs.show('report');return;
+    if(document.documentElement.classList.contains('fire-analysis-page')&&window.ieatFireWorkspaceTabs&&window.ieatOpenFireDocument){
+      window.ieatOpenFireDocument();return;
     }
     if(window.ieatOpenFireDocument)window.ieatOpenFireDocument();
     else get('coverageIncidentStatus').textContent='กำลังเตรียมแผนที่ กรุณารอสักครู่';
@@ -3084,8 +3084,8 @@ html body header#ieatPortalHeader.standalone-dss-header #hub-alert-button .alert
   previewButton.onclick=openReport;
   get('fireReportNav').addEventListener('click',event=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    if(document.documentElement.classList.contains('fire-analysis-page')&&window.ieatFireWorkspaceTabs){
-      event.preventDefault();window.ieatFireWorkspaceTabs.show('report');return;
+    if(document.documentElement.classList.contains('fire-analysis-page')&&window.ieatFireWorkspaceTabs&&window.ieatOpenFireDocument){
+      event.preventDefault();window.ieatOpenFireDocument(true);return;
     }
     if(!window.ieatOpenFireDocument)return;
     event.preventDefault();window.ieatOpenFireDocument(true);
@@ -3171,7 +3171,11 @@ html body header#ieatPortalHeader.standalone-dss-header #hub-alert-button .alert
  nav.addEventListener('click',event=>{
   const tab=event.target.closest('a[data-nav]');
   if(!tab||!nav.contains(tab))return;
-  event.preventDefault();show(tab.dataset.nav);
+  event.preventDefault();
+  if(tab.dataset.nav==='report'&&typeof window.ieatOpenFireDocument==='function'){
+   window.ieatOpenFireDocument();return;
+  }
+  show(tab.dataset.nav);
  });
  nav.addEventListener('keydown',event=>{
   const current=tabs.indexOf(document.activeElement);
