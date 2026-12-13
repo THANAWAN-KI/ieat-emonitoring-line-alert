@@ -2855,7 +2855,7 @@ html body header#ieatPortalHeader.standalone-dss-header #hub-alert-button .alert
   const map=get('coverageMap'),form=get('coverageIncidentForm'),equipment=get('dssEquipmentNearby');
   const links=document.querySelector('.dss-section-bar__links');
   const rail=overview?.querySelector('.riskmap-overview-rail');
-  if(!overview||!rail||!report||!frame||!map||!form||!links)return;
+  if(!overview||!rail||!report||!frame||!map||!form)return;
   const overviewPanel=document.createElement('section');
   overviewPanel.id='riskmapOverviewPanel';overviewPanel.setAttribute('aria-labelledby','riskCoverageTitle');
   const workspace=document.createElement('div');workspace.className='riskmap-shared-workspace';
@@ -3022,7 +3022,7 @@ html body header#ieatPortalHeader.standalone-dss-header #hub-alert-button .alert
   window.addEventListener('ieat-coverage-context-updated',syncDownload);syncDownload();
 
   report.style.removeProperty('display');report.hidden=false;
-  links.querySelectorAll('a:not(.dss-section-link--report)').forEach(link=>link.remove());
+  links?.querySelectorAll('a:not(.dss-section-link--report)').forEach(link=>link.remove());
   const stepLinks=[...get('riskmapRailSteps').querySelectorAll('a')];
   function showMode(isIncident){
     const fireView=document.documentElement.classList.contains('fire-risk-view');
