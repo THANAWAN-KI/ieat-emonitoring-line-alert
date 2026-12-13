@@ -4868,12 +4868,7 @@ html.dss-embedded-report body .report-wrap > .dss-support-appendix{
   box-sizing:border-box!important;
 }
 html.dss-embedded-report body .report-wrap > #dssFactoryReportPreview{
-  grid-column:1/-1!important;
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  align-items:start!important;gap:18px!important;
-  width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
-  box-sizing:border-box!important;
+  display:contents!important;
 }
 html.dss-embedded-report body #dssFactoryReportPreview > #dssPageThree,
 html.dss-embedded-report body #dssFactoryReportPreview > #dssAnalysisAppendixPreview,
@@ -4888,12 +4883,10 @@ html.dss-embedded-report body #dssAnalysisAppendixPreview{
   overflow-x:auto!important;
 }
 @media(max-width:850px){
-  html.dss-embedded-report body .report-wrap,
-  html.dss-embedded-report body .report-wrap > #dssFactoryReportPreview{
+  html.dss-embedded-report body .report-wrap{
     grid-template-columns:minmax(0,1fr)!important;
-    gap:14px!important;
+    gap:14px!important;padding:10px!important;
   }
-  html.dss-embedded-report body .report-wrap{padding:10px!important}
 }
 @media print{
   html.dss-embedded-report body .report-wrap{display:block!important;padding:0!important}
