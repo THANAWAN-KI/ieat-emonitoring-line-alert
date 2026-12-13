@@ -106,6 +106,7 @@ const markerColors={estate:'#004B8D',business:'#004B8D',twelve:'#0082CA',psm:'#F
 Object.assign(mapSymbols,{twelve:'<path d="M12 3 22 21H2Z M12 9v5m0 3v.5"/>',psm:'<path d="M12 3 20 6v6c0 5-8 9-8 9s-8-4-8-9V6Z M12 8v5m0 3v.5"/>',fireRisk:mapSymbols.fire,aqm:'<path d="M3 8h13c5 0 5-6 1-6M3 13h17c4 0 4 6 0 6M3 18h8"/>',wqm:mapSymbols.waterWatch,cem:'<path d="M4 21V8h6v13M14 21V3h6v18M2 21h20M6 5l2-2"/>',office:'<path d="M4 21V3h16v18M8 7h2m4 0h2M8 11h2m4 0h2M10 21v-5h4v5"/>',parcel:'<path d="m3 8 9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/>'});
 
   const key=category.id==='incident'?'fireRisk':category.id==='communityRisk'?'community':category.id;
+  if(key==='business')return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1.2C7.4 1.2 3.7 4.9 3.7 9.5c0 5.5 8.3 13.3 8.3 13.3s8.3-7.8 8.3-13.3c0-4.6-3.7-8.3-8.3-8.3Z" fill="#E4002B" stroke="#FFFFFF" stroke-width="1.1"/><circle cx="12" cy="9.2" r="4.7" fill="#FFFFFF"/><circle cx="12" cy="9.2" r="3.1" fill="none" stroke="#E4002B" stroke-width="1.2"/><circle cx="12" cy="9.2" r="1.7" fill="#B00020"/></svg>';
   const bg=markerColors[key]||category.color||'#004B8D',ink=['#FFDD00','#DCEEF6','#E8ECEF','#C8D96F','#F2C94C','#F2994A','#4CAF50'].includes(bg)?'#333333':'#FFFFFF',drawing=mapSymbols[key]||mapSymbols.estate;
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="'+bg+'" stroke="#FFFFFF" stroke-width="1.8"/><g transform="translate(5 5) scale(.58)" fill="none" stroke="'+ink+'" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g></svg>';
  }
@@ -150,7 +151,7 @@ Object.assign(mapSymbols,{twelve:'<path d="M12 3 22 21H2Z M12 9v5m0 3v.5"/>',psm
   const categoryById=id=>fireSources.categories.find(category=>category.id===id);
   const fireDssStyle=document.documentElement.classList.contains('fire-analysis-page');
   const iconUrl=category=>'data:image/svg+xml,'+encodeURIComponent(fireDssStyle&&category.id!=='incident'?fireDssBadge(category):fireSources.badge(category));
-  const markerSymbol=(category,size=29)=>({type:'picture-marker',url:iconUrl(category),width:size,height:size,yoffset:category.id==='incident'?size*4/9:fireDssStyle?0:category.id==='business'?0:size/9});
+  const markerSymbol=(category,size=29)=>({type:'picture-marker',url:iconUrl(category),width:size,height:size,yoffset:category.id==='incident'?size*4/9:category.id==='business'?size*.42:fireDssStyle?0:size/9});
   let bufferRecords=[], activeCategory='';
   const bufferLabels=fireAnalysis&&new GraphicsLayer({title:'ชื่อจุดข้อมูลในรัศมี',listMode:'hide'});
   if(bufferLabels)map.add(bufferLabels,map.layers.indexOf(windLayer));
@@ -1178,7 +1179,7 @@ Object.assign(mapSymbols,{twelve:'<path d="M12 3 22 21H2Z M12 9v5m0 3v.5"/>',psm
     const supplementalKinds=['waterWatch','wastewater','airWatch','waste'];
     function firePointSymbol(kind,size=26){
       const category=fireMapIcons?.categories.find(item=>item.id===kind);
-      return category?{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent(dedicatedFireAnalysis?fireDssBadge(category):fireMapIcons.badge(category)),width:dedicatedFireAnalysis?22:size,height:dedicatedFireAnalysis?22:size,yoffset:dedicatedFireAnalysis||['aqm','wqm','cem'].includes(kind)?0:size/9}:null;
+      return category?{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent(dedicatedFireAnalysis?fireDssBadge(category):fireMapIcons.badge(category)),width:dedicatedFireAnalysis?22:size,height:dedicatedFireAnalysis?22:size,yoffset:kind==='business'?size*.42:dedicatedFireAnalysis||['aqm','wqm','cem'].includes(kind)?0:size/9}:null;
     }
     function applyFirePointLabels(item,kind,expression){
       const category=fireMapIcons?.categories.find(value=>value.id===kind);
