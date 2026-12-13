@@ -797,7 +797,7 @@ html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView .coverage-wi
  const sub=document.createElement('p');sub.textContent='เลือกประเภทเหตุและค้นหาบริษัท เพื่อจัดทำรายงานในหน้านี้';
  heading.append(title,sub);
  frame.loading='lazy';frame.style.height='1800px';
- function reportUrl(){const url=new URL('./dss-report.html',location.href);url.searchParams.set('embedded','dashboard');url.searchParams.set('v','20261213-teal-black-map-sync-r4');url.searchParams.set('theme','fire-purple');const selected=estate?.selectedOptions[0];if(estate?.value&&selected)url.searchParams.set('estate',selected.textContent.trim());return url.href}
+ function reportUrl(){const url=new URL('./dss-report.html',location.href);url.searchParams.set('embedded','dashboard');url.searchParams.set('v','20261213-static-map-thin-typography-r6');url.searchParams.set('theme','fire-purple');const selected=estate?.selectedOptions[0];if(estate?.value&&selected)url.searchParams.set('estate',selected.textContent.trim());return url.href}
  // Load the embedded report only in the data workspace or on explicit report navigation.
  if(new URLSearchParams(location.search).get('view')==='data')frame.src=reportUrl();
  link.addEventListener('click',event=>{event.preventDefault();const url=reportUrl();if(frame.src!==url)frame.src=url;section.scrollIntoView({behavior:'smooth',block:'start'});});
@@ -2160,19 +2160,28 @@ html body #riskDashboard#riskDashboard#riskDashboard#riskDashboard.continuous-da
 @media(max-width:760px){html body #riskDashboard#riskDashboard#riskDashboard#riskDashboard.continuous-dashboard .risk-analysis-columns{grid-template-columns:1fr!important}html body #riskDashboard#riskDashboard#riskDashboard#riskDashboard.continuous-dashboard .risk-analysis-columns>.risk-stacked{grid-column:1!important;grid-row:2!important}}
 </style><script id="live-dashboard-report-map-bridge">
 (function(){
-const frame=document.getElementById('emergencyReportFrame');let timer,busy=false,again=false;
-async function sendMap(){
- if(busy){again=true;return}
- // The coverage ArcGIS bridge owns report images when available; never overwrite them with the legacy map.
- if(window.ieatCaptureCoverageMap){window.ieatSyncCoverageMapPreview?.().catch(console.warn);return;}
- const renderer=frame.contentWindow?.html2canvas;if(!window.ieatSupportMap||!renderer)return;
- busy=true;try{const image=await window.ieatCaptureReportMap(renderer);frame.contentWindow.postMessage({type:'dss:dashboard-map-image',image},location.origin)}catch(e){console.warn('Report map snapshot',e)}finally{busy=false;if(again){again=false;queue()}}
-}
-function queue(){clearTimeout(timer);timer=setTimeout(sendMap,600)}
-function bind(map){map.on('moveend zoomend overlayadd overlayremove layeradd layerremove',queue);queue()}
-window.addEventListener('ieat-support-map-ready',e=>bind(e.detail.map));if(window.ieatSupportMap)bind(window.ieatSupportMap);
-frame.addEventListener('load',()=>{queue();if(window.ieatSupportSnapshot)frame.contentWindow.postMessage({type:'dss:nearby-support',...window.ieatSupportSnapshot},location.origin)});
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;if(e.data?.type==='dss:request-dashboard-map'){queue();if(window.ieatSupportSnapshot)frame.contentWindow.postMessage({type:'dss:nearby-support',...window.ieatSupportSnapshot},location.origin)}});
+ const frame=document.getElementById('emergencyReportFrame');
+ let timer,busy=false,again=false;
+ async function sendMap(){
+  if(busy){again=true;return;}
+  const context=window.ieatCoverageReport;
+  if(!frame?.contentWindow||!context?.id||context.status!=='ready')return;
+  busy=true;
+  try{
+   let image=context.mapImage;
+   if(!image&&typeof window.ieatCaptureCoverageMap==='function')image=await window.ieatCaptureCoverageMap();
+   if(!image||!image.startsWith('data:image/'))return;
+   frame.contentWindow.dssSetCoverageMapImage?.(image,context.id);
+  }catch(error){console.warn('Analysis screenshot transfer to report',error);}
+  finally{busy=false;if(again){again=false;queue();}}
+ }
+ function queue(){clearTimeout(timer);timer=setTimeout(()=>sendMap(),180);}
+ frame?.addEventListener('load',queue);
+ window.addEventListener('ieat-coverage-context-updated',queue);
+ window.addEventListener('message',event=>{
+  if(event.origin!==location.origin||event.source!==frame?.contentWindow)return;
+  if(event.data?.type==='dss:request-dashboard-map')queue();
+ });
 })();
 </script><style id="equal-dashboard-sections">
 html body #riskDashboard#riskDashboard#riskDashboard#riskDashboard.continuous-dashboard .risk-workspace,html body #riskDashboard#riskDashboard#riskDashboard#riskDashboard.continuous-dashboard .dashboard-lower-pair{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:22px!important;align-items:stretch!important;flex:none!important}
