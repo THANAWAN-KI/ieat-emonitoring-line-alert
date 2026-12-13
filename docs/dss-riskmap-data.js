@@ -139,6 +139,90 @@
   const factoryName='ชื่อบริษัทภาษาไทย', oldReg='เลขทะเบียนเดิม', newReg='เลขทะเบียนใหม่';
   const fields=[factoryName,'ชื่อบริษัทภาษาอังกฤษ',oldReg,newReg,'นิคมอุตสาหกรรม'];
   let origin=null,pin=null,name='',picking=false,searchId=0,nearbyId=0,auxiliaryId=0,selectedFactory=null;
+  async function loadFactoryReport(point,km){
+    const report={rows:[],failed:false,company:name,km};
+    try{
+      await factory.load();
+      const available=new Set((factory.fields||[]).map(field=>field.name));
+      const outFields=[factoryName,'ชื่อบริษัทภาษาอังกฤษ',newReg,oldReg,'นิคมอุตสาหกรรม'].filter(field=>available.has(field));
+      if(!outFields.some(field=>field===factoryName||field==='ชื่อบริษัทภาษาอังกฤษ'))throw Error('ไม่พบฟิลด์ชื่อโรงงานในทะเบียน');
+      const query=factory.createQuery();
+      query.where='1=1';
+      query.geometry=new Circle({center:point,radius:km,radiusUnit:'kilometers',geodesic:true});
+      query.spatialRelationship='intersects';
+      query.returnGeometry=false;
+      const ids=await factory.queryObjectIds(query)||[];
+      if(!Array.isArray(ids))throw Error('ทะเบียนโรงงานส่งรายการรหัสไม่ถูกต้อง');
+      const unique=new Map();
+      const distanceKm=(geometry)=>{
+        const lat=Number(point.latitude),lng=Number(point.longitude);
+        if(!Number.isFinite(lat)||!Number.isFinite(lng)||!geometry)return Infinity;
+        const haversine=(y,x)=>{
+          const rad=Math.PI/180,dLat=(y-lat)*rad,dLng=(x-lng)*rad;
+          const a=Math.sin(dLat/2)**2+Math.cos(lat*rad)*Math.cos(y*rad)*Math.sin(dLng/2)**2;
+          return 6371*2*Math.asin(Math.sqrt(Math.min(1,a)));
+        };
+        if(Number.isFinite(geometry.x)&&Number.isFinite(geometry.y))return haversine(geometry.y,geometry.x);
+        const rings=geometry.rings;
+        if(!Array.isArray(rings)||!rings.length)return Infinity;
+        const sx=111.32*Math.cos(lat*Math.PI/180),sy=110.574;
+        const local=([x,y])=>[(Number(x)-lng)*sx,(Number(y)-lat)*sy];
+        const area=ring=>ring.reduce((sum,p,i)=>{
+          const next=ring[(i+1)%ring.length];return sum+Number(p[0])*Number(next[1])-Number(next[0])*Number(p[1]);
+        },0)/2;
+        const inside=ring=>{
+          let hit=false;
+          for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+            const [ax,ay]=local(ring[i]),[bx,by]=local(ring[j]);
+            if((ay>0)!==(by>0)&&0<ax+(bx-ax)*(-ay)/(by-ay))hit=!hit;
+          }
+          return hit;
+        };
+        const exterior=rings.filter(ring=>area(ring)<0);
+        const holes=exterior.length?rings.filter(ring=>area(ring)>0):[];
+        const shells=exterior.length?exterior:rings;
+        if(shells.some(inside)&&!holes.some(inside))return 0;
+        let nearest=Infinity;
+        for(const ring of rings){
+          for(let i=0;i<ring.length;i++){
+            const [ax,ay]=local(ring[i]),[bx,by]=local(ring[(i+1)%ring.length]);
+            const dx=bx-ax,dy=by-ay,den=dx*dx+dy*dy;
+            const t=den?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/den)):0;
+            nearest=Math.min(nearest,Math.hypot(ax+t*dx,ay+t*dy));
+          }
+        }
+        return nearest;
+      };
+      for(let offset=0;offset<ids.length;offset+=200){
+        const batch=ids.slice(offset,offset+200);
+        const page=await factory.queryFeatures({
+          objectIds:batch,outFields,returnGeometry:true,outSpatialReference:{wkid:4326}
+        });
+        if(page.exceededTransferLimit||!Array.isArray(page.features)||page.features.length!==batch.length)
+          throw Error('ทะเบียนโรงงานส่งข้อมูลมาไม่ครบ');
+        for(const feature of page.features){
+          const attrs=feature.attributes||{};
+          const factoryNameValue=String(attrs[factoryName]||attrs['ชื่อบริษัทภาษาอังกฤษ']||'').trim();
+          if(!factoryNameValue)continue;
+          const distance=distanceKm(feature.geometry);
+          if(!Number.isFinite(distance)||distance>km)continue;
+          const registration=String(attrs[newReg]||'').trim()||'—';
+          const previousRegistration=String(attrs[oldReg]||'').trim()||'—';
+          const estate=String(attrs['นิคมอุตสาหกรรม']||'').trim()||'—';
+          const key=[estate,registration!=='—'?registration:previousRegistration!=='—'?previousRegistration:factoryNameValue].join('|');
+          const row={name:factoryNameValue,estate,registration,previousRegistration,distance};
+          const previous=unique.get(key);
+          if(!previous||distance<previous.distance)unique.set(key,row);
+        }
+      }
+      report.rows=[...unique.values()].sort((a,b)=>a.distance-b.distance||a.name.localeCompare(b.name,'th'));
+    }catch(error){
+      console.warn('Fire report factory-radius query',error);
+      report.failed=true;
+      report.rows=[];
+    }
+    return report;
+  }
   const placeInput=$('coveragePlaceQuery'), windBox=$('coverageWind');
   let independent=false;
   const fireSources=window.ieatFireAnalysisSources;
@@ -756,7 +840,7 @@
     const revision=incidentRevision;
     let externalReady;
     if(inlineReport||fireReportPage){
-      window.ieatCoverageReport={company:name,point,km,incidentType,status:'loading'};
+      window.ieatCoverageReport={company:name,point,km,incidentType,factoryReport:null,status:'loading'};
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
     }
     if(fireSources){
@@ -786,11 +870,14 @@
     window.ieatCoverageReport={company:name,point,km,incidentType,status:'loading'};
     window.dispatchEvent(new Event('ieat-coverage-context-updated'));
     try{
-      const rows=await updateNearby(true);
+      const [rows,factoryReport]=await Promise.all([
+        updateNearby(true),
+        fireSources?loadFactoryReport(origin,km):Promise.resolve(null)
+      ]);
       if(externalReady)await externalReady;
       if(revision!==incidentRevision)return;
       if(!rows)throw Error('จุดเกิดเหตุหรือเงื่อนไขค้นหาเปลี่ยน กรุณาเปิดรายงานอีกครั้ง');
-      window.ieatCoverageReport={company:name,point,km,incidentType,rows,status:'loading'};
+      window.ieatCoverageReport={company:name,point,km,incidentType,rows,factoryReport,status:'loading'};
       let doc;
       for(let i=0;i<60;i++){
         doc=frame.contentDocument;
@@ -800,7 +887,7 @@
       if(!doc?.getElementById('pngBtn')?.onclick||!doc.getElementById('bufferKm1'))throw Error('รายงานยังโหลดไม่เสร็จ');
       if(revision!==incidentRevision)return;
       window.ieatIncidentChosen=true;
-      const context={id:String(Date.now())+'-'+revision,company:name,point,km,incidentType,rows,attributes:attrs,independentLocation:independent,windReading:fireSources?windWeather:null,analysisPlaces:fireSources?bufferRecords.map(({category,name,distance,intersection,source,lat,lng})=>({category:category.label,name,distance,intersection,source:source||'ไม่ระบุแหล่งข้อมูล',lat,lng})):null,status:'loading'};
+      const context={id:String(Date.now())+'-'+revision,company:name,point,km,incidentType,rows,factoryReport,attributes:attrs,independentLocation:independent,windReading:fireSources?windWeather:null,analysisPlaces:fireSources?bufferRecords.map(({category,name,distance,intersection,source,lat,lng})=>({category:category.label,name,distance,intersection,source:source||'ไม่ระบุแหล่งข้อมูล',lat,lng})):null,status:'loading'};
       window.ieatCoverageReport=context;
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
       if(typeof frame.contentWindow.dssApplyIncidentContext!=='function')throw Error('รายงานเวอร์ชันใหม่ยังไม่พร้อม กรุณารีเฟรชหน้า');
