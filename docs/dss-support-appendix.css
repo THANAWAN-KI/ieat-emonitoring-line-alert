@@ -60,95 +60,122 @@ html body .dss-factory-page.dss-factory-page :where(h1,h2,h3,p,span,small,strong
 html body .dss-factory-page .dss-factory-table :is(th,td,th *,td *){font-weight:var(--factory-table-weight)!important}
 
 
-/* Unified report typography and page styling · 2026-12-13 */
+
+/* Unified report PNG style · teal #0085ad, black frames, 16/14px Light */
 :root{
- --emcc-report-red:#E4002B;
- --emcc-report-red-dark:#A30D2B;
- --emcc-report-red-soft:#FFF0F2;
- --emcc-report-line:#F1CDD3;
+ --emcc-report-accent:#0085ad;
+ --emcc-report-frame:#000000;
+ --emcc-report-line:#000000;
+ --emcc-report-tint:#E8F5F9;
  --emcc-report-ink:#263238;
- --emcc-report-muted:#66717B;
+ --emcc-report-muted:#52636B;
 }
-html body :is(#report,#dssPageTwo,#dssPageThree,#dssAnalysisAppendixPreview,#dssFactoryReportPreview,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document,.toolbar){
- font-family:"Sarabun",Tahoma,sans-serif!important;
- font-size:16px!important;
- font-weight:300!important;
- line-height:1.5!important;
- color:var(--emcc-report-ink)!important;
+html[data-report-theme="fire-purple"]{
+ --fire-report-accent:#0085ad!important;
+ --fire-report-danger:#0085ad!important;
+ --fire-report-frame:#000000!important;
+ --fire-report-rule:#000000!important;
+ --fire-report-surface:#FFFFFF!important;
+ --fire-report-tint:#E8F5F9!important;
+ --fire-report-heading:#E8F5F9!important;
+ --fire-report-soft:#F3FAFC!important;
+ --fire-report-grid:#000000!important;
+ --fire-report-paper:#FFFFFF!important;
+ --emcc-report-accent:#0085ad!important;
+ --emcc-report-frame:#000000!important;
+ --emcc-report-line:#000000!important;
 }
-html body :is(#report,#dssPageTwo,#dssPageThree,#dssAnalysisAppendixPreview,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,b,em,a,li,label,button,input,select,textarea,th,td,caption,time,figcaption,dt,dd){
- font-family:"Sarabun",Tahoma,sans-serif!important;
- font-size:16px!important;
- font-weight:300!important;
- line-height:1.5!important;
+html body #report#report#report#report#report,
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo,
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree,
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page,
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix,
+html body .document.document.document.document.document{
+ background:#FFFFFF!important;color:var(--emcc-report-ink)!important;
+ border:1px solid #000000!important;border-radius:0!important;box-shadow:none!important;
+ font-family:"Sarabun",Tahoma,sans-serif!important;font-size:16px!important;font-weight:300!important;line-height:1.5!important;
 }
-html body :is(#report,#dssPageTwo,#dssPageThree,#dssAnalysisAppendixPreview,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(small,time,figcaption,caption,th,td,.p2-meta,.dss-factory-note,.dss-analysis-preview-meta,.dss-analysis-preview-note,.support-appendix-meta,.dss-page-footer,.caption,.subtle,.map-caption,.report-meta,.source-note,.footnote){
- font-size:14px!important;
- font-weight:300!important;
- line-height:1.5!important;
- color:var(--emcc-report-muted)!important;
+html body #report#report#report#report#report *,
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo *,
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree *,
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page *,
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix *,
+html body .document.document.document.document.document *{
+ font-family:"Sarabun",Tahoma,sans-serif!important;font-size:16px!important;font-weight:300!important;line-height:1.5!important;text-shadow:none!important;
 }
-html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document){
- background:#fff!important;
- color:var(--emcc-report-ink)!important;
- border:1px solid var(--emcc-report-red)!important;
- border-radius:0!important;
- box-shadow:none!important;
+html body #report#report#report#report#report :is(small,time,figcaption,caption,th,td,.fb-muted,.fb-distance,.fb-link,.fb-footer,.map-caption,.report-meta,.source-note,.footnote,.p2-meta,.p2-muted,.dss-factory-note,.dss-page-footer,.support-appendix-meta,.subtle),
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo :is(small,time,figcaption,caption,th,td,.p2-meta,.p2-muted,.dss-page-footer),
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree :is(small,time,figcaption,caption,th,td,.p2-meta,.p2-muted,.dss-page-footer),
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page :is(small,time,figcaption,caption,th,td,.dss-factory-note,.dss-page-footer),
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix :is(small,time,figcaption,caption,th,td,.support-appendix-meta,.dss-page-footer),
+html body .document.document.document.document.document :is(small,time,figcaption,caption,th,td,.subtle,.caption,.map-caption,footer){
+ font-size:14px!important;font-weight:300!important;line-height:1.5!important;color:var(--emcc-report-muted)!important;
 }
-html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(h1,h2,h3,h4,h5,h6){
- font-size:16px!important;
- font-weight:300!important;
- line-height:1.45!important;
- color:var(--emcc-report-red-dark)!important;
+html body #report#report#report#report#report :is(h1,h2,h3,h4,h5,h6),
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo :is(h1,h2,h3,h4,h5,h6),
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree :is(h1,h2,h3,h4,h5,h6),
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page :is(h1,h2,h3,h4,h5,h6),
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix :is(h1,h2,h3,h4,h5,h6),
+html body .document.document.document.document.document :is(h1,h2,h3,h4,h5,h6){
+ font-size:16px!important;font-weight:300!important;line-height:1.5!important;color:#0085ad!important;-webkit-text-fill-color:#0085ad!important;
 }
-html body :is(#report .fb-section>h2,#report #reportNearbySupport>h2,#dssPageTwo h2,#dssPageThree h2,.dss-factory-page h2,.dss-support-appendix h2,.dss-analysis-preview h2,.document h2){
- padding:8px 10px!important;
- margin:10px 0 8px!important;
- background:var(--emcc-report-red-soft)!important;
- border:0!important;
- border-left:3px solid var(--emcc-report-red)!important;
- color:var(--emcc-report-red-dark)!important;
- -webkit-text-fill-color:var(--emcc-report-red-dark)!important;
- font-size:16px!important;
- font-weight:300!important;
+html body #report#report#report#report#report :is(.fb-section>h2,#reportNearbySupport>h2,.section-title),
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo h2,
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree h2,
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page h2,
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix h2,
+html body .document.document.document.document.document h2{
+ margin:10px 0 8px!important;padding:8px 10px!important;background:#0085ad!important;
+ border:1px solid #000000!important;border-left:3px solid #000000!important;
+ color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;font-size:16px!important;font-weight:300!important;line-height:1.5!important;
 }
-html body :is(#report,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(.report-header,.fb-header,.fb-head,.p2-header,.support-appendix-header,header){
- border-bottom:1px solid var(--emcc-report-red)!important;
+html body #report#report#report#report#report :is(.report-header,.fb-header,.fb-head,.p2-header,.support-appendix-header,header),
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo :is(.p2-header,header),
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree :is(.p2-header,header),
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page :is(.support-appendix-header,header),
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix :is(.support-appendix-header,header){border-bottom:1px solid #000000!important}
+html body #report#report#report#report#report :is(table,th,td),
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo :is(table,th,td),
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree :is(table,th,td),
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page :is(table,th,td),
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix :is(table,th,td),
+html body .document.document.document.document.document :is(table,th,td){
+ border-color:#000000!important;border-width:1px!important;border-style:solid!important;border-collapse:collapse!important;
+ font-size:14px!important;font-weight:300!important;line-height:1.5!important;
 }
-html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(table,.support-complete-table,.dss-factory-table){
- width:100%;
- border-collapse:collapse!important;
- font-family:"Sarabun",Tahoma,sans-serif!important;
- font-size:14px!important;
- font-weight:300!important;
+html body #report#report#report#report#report :is(thead th,.support-complete-table th,.dss-factory-table th),
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo thead th,
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree thead th,
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page thead th,
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix thead th,
+html body .document.document.document.document.document thead th{
+ background:#0085ad!important;border-color:#000000!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+ font-size:14px!important;font-weight:300!important;
 }
-html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(th,td){
- border:1px solid var(--emcc-report-line)!important;
- padding:6px 8px!important;
- font-size:14px!important;
- font-weight:300!important;
- line-height:1.5!important;
+html body #report#report#report#report#report #fieldBriefMap{border:1px solid #000000!important;background:#FFFFFF!important}
+html body #report#report#report#report#report #fieldBriefMap>img,
+html body #report#report#report#report#report #fieldBriefMap #dashboardReportMapImage{
+ display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;object-fit:cover!important;
 }
-html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(thead th,.support-complete-table th,.dss-factory-table th){
- background:var(--emcc-report-red)!important;
- border-color:var(--emcc-report-red)!important;
- color:#fff!important;
- -webkit-text-fill-color:#fff!important;
- font-size:14px!important;
- font-weight:300!important;
+html body #report#report#report#report#report :is(.fb-fact,.fb-data-box,.company,.weather,.support,.note,#reportNearbySupport),
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo :is(.p2-section,.p2-meta,.p2-table),
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree :is(.p2-section,.p2-meta,.p2-table),
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page :is(.dss-factory-facts>div,.dss-factory-list),
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix :is(.support-complete-table,.support-appendix-meta){border-color:#000000!important}
+html body #report#report#report#report#report .dss-page-footer,
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo .dss-page-footer,
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree .dss-page-footer,
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page .dss-page-footer,
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix .dss-page-footer{
+ border-top:1px solid #000000!important;color:var(--emcc-report-muted)!important;font-size:14px!important;font-weight:300!important;
 }
-html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) tbody tr:nth-child(even){
- background:#FFF8F9!important;
-}
-html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(.dss-page-footer,.support-appendix-meta,.p2-meta,.dss-factory-note,.dss-analysis-preview-meta,.dss-analysis-preview-note){
- border-color:var(--emcc-report-line)!important;
- color:var(--emcc-report-muted)!important;
- font-size:14px!important;
- font-weight:300!important;
+html body .toolbar.toolbar.toolbar.toolbar.toolbar button,html body .top-actions button{
+ background:#0085ad!important;border-color:#0085ad!important;color:#FFFFFF!important;font-weight:300!important;
 }
 @media print{
- html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document){
-  -webkit-print-color-adjust:exact!important;
-  print-color-adjust:exact!important;
- }
+ html body #report#report#report#report#report,html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo,
+ html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree,
+ html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page,
+ html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix,
+ html body .document.document.document.document.document{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
