@@ -78,7 +78,7 @@
   host.append(el('small',info.verified?'ตรวจจากเว็บไซต์ทางการ · '+info.checked:info.note));
  }
  const cardUnits={estate:'แห่ง',hospital:'แห่ง',fire:'แห่ง',police:'แห่ง',community:'แห่ง',hydrant:'จุด',cctv:'จุด',business:'รายการ'};
- const riskFields=[{field:'ความเสี่ยง_12_ประเภท',label:'ความเสี่ยงสูง 12 ประเภท',short:'12 ประเภท',color:'#01b287'},{field:'อัคคีภัยสูง',label:'ความเสี่ยงอัคคีภัยสูง',short:'อัคคีภัยสูง',color:'#e5505a'},{field:'PSM',label:'โรงงาน PSM',short:'PSM',color:'#ff9f1c'}];
+ const riskFields=[{field:'ความเสี่ยง_12_ประเภท',label:'ความเสี่ยงสูง 12 ประเภท',short:'12 ประเภท',color:'#2878B9'},{field:'อัคคีภัยสูง',label:'ความเสี่ยงอัคคีภัยสูง',short:'อัคคีภัยสูง',color:'#D92D45'},{field:'PSM',label:'โรงงาน PSM',short:'PSM',color:'#E3B32C'}];
  const $=id=>document.getElementById(id),number=n=>Number(n).toLocaleString('th-TH'),normalize=s=>String(s||'').toLowerCase().replace(/นิคมอุตสาหกรรม|นิคมฯ|สำนักงานนิคมฯ|\s+/g,'').trim();
  const pick=(a,fields)=>fields.map(f=>a[f]).find(v=>v!=null&&String(v).trim())||'—';
  const flagged=v=>String(v||'').trim()==='เข้าข่าย';
@@ -102,12 +102,12 @@
 
  function fireDssBadge(category){
   const mapSymbols={estate:'<path d="M4 21V9l5 3V7l5 3V3h6v18zM8 16v2m4-2v2m4-2v2"/>',business:'<path d="M3 21V10l6 3V8l6 3V4h6v17zM7 17h1m4 0h1m4 0h1"/>',hospital:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',fire:'<path d="M13 3c2 4-1 6 1 9 1-1 2-3 2-4 4 5 5 11-3 13C5 22 3 16 7 10c0 2 1 4 3 4-2-5 0-8 3-11z"/>',police:'<path d="m12 3 8 3v6c0 5-8 9-8 9S4 17 4 12V6z"/><path d="m9 12 2 2 4-4"/>',community:'<path d="m3 11 5-5 5 5m-8-2v11h7V9m0 1 4-4 5 5m-7-1v10h6V10M8 20v-5h2"/>',hydrant:'<path d="M8 20V9a4 4 0 0 1 8 0v11M6 20h12M8 11H4v4h4m8-4h4v4h-4M8 7h8M12 2v3"/><circle cx="12" cy="13" r="1.5"/>',cctv:'<path d="m5 6 14 4-3 8L2 14zM18 12l4-1-2 6-3-1M9 16v5h9"/><circle cx="7" cy="11" r="1"/>',school:'<path d="m2 8 10-5 10 5-10 5zM6 10v7c4 3 8 3 12 0v-7m4-2v9"/>',waterWatch:'<path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11zM9 16c0 2 1 3 3 3"/>',communityRisk:'<path d="m3 11 5-5 5 5m-8-2v11h7V9m0 1 4-4 5 5m-7-1v10h6V10M8 20v-5h2"/>'};
-const markerColors={estate:'#004B8D',business:'#004B8D',twelve:'#0082CA',psm:'#FFDD00',fireRisk:'#CE1141',hospital:'#D64545',fire:'#F2994A',police:'#DCEEF6',community:'#4CAF50',hydrant:'#F2C94C',cctv:'#DCEEF6',waterWatch:'#C8D96F',school:'#F2C94C',communityRisk:'#4CAF50',aqm:'#C8D96F',wqm:'#C8D96F',cem:'#F2994A',office:'#DCEEF6',parcel:'#F2C94C'};
+const markerColors={estate:'#167B87',business:'#D92D45',twelve:'#2878B9',psm:'#E3B32C',fireRisk:'#D92D45',hospital:'#D92D45',fire:'#EA7A2F',police:'#2878B9',community:'#27966E',hydrant:'#1D8F9A',cctv:'#7452A5',waterWatch:'#1687A1',school:'#C08A22',communityRisk:'#27966E',aqm:'#6A55A5',wqm:'#247E9D',cem:'#27845A',office:'#64748B',parcel:'#94A3B8'};
 Object.assign(mapSymbols,{twelve:'<path d="M12 3 22 21H2Z M12 9v5m0 3v.5"/>',psm:'<path d="M12 3 20 6v6c0 5-8 9-8 9s-8-4-8-9V6Z M12 8v5m0 3v.5"/>',fireRisk:mapSymbols.fire,aqm:'<path d="M3 8h13c5 0 5-6 1-6M3 13h17c4 0 4 6 0 6M3 18h8"/>',wqm:mapSymbols.waterWatch,cem:'<path d="M4 21V8h6v13M14 21V3h6v18M2 21h20M6 5l2-2"/>',office:'<path d="M4 21V3h16v18M8 7h2m4 0h2M8 11h2m4 0h2M10 21v-5h4v5"/>',parcel:'<path d="m3 8 9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/>'});
 
   const key=category.id==='incident'?'fireRisk':category.id==='communityRisk'?'community':category.id;
   if(key==='business')return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1.2C7.4 1.2 3.7 4.9 3.7 9.5c0 5.5 8.3 13.3 8.3 13.3s8.3-7.8 8.3-13.3c0-4.6-3.7-8.3-8.3-8.3Z" fill="#E4002B" stroke="#FFFFFF" stroke-width="1.1"/><circle cx="12" cy="9.2" r="4.7" fill="#FFFFFF"/><circle cx="12" cy="9.2" r="3.1" fill="none" stroke="#E4002B" stroke-width="1.2"/><circle cx="12" cy="9.2" r="1.7" fill="#B00020"/></svg>';
-  const bg=markerColors[key]||category.color||'#004B8D',ink=['#FFDD00','#DCEEF6','#E8ECEF','#C8D96F','#F2C94C','#F2994A','#4CAF50'].includes(bg)?'#333333':'#FFFFFF',drawing=mapSymbols[key]||mapSymbols.estate;
+  const bg=markerColors[key]||category.color||'#004B8D',ink=['#E3B32C','#C08A22','#DCEEF6','#E8ECEF','#F2C94C'].includes(bg)?'#263238':'#FFFFFF',drawing=mapSymbols[key]||mapSymbols.estate;
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="'+bg+'" stroke="#FFFFFF" stroke-width="1.8"/><g transform="translate(5 5) scale(.58)" fill="none" stroke="'+ink+'" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g></svg>';
  }
  function bindIncidentSearch(view,map,factory,sources,GraphicsLayer,Graphic,Circle,SketchViewModel,Point,updateDetailMap){
@@ -558,15 +558,23 @@ Object.assign(mapSymbols,{twelve:'<path d="M12 3 22 21H2Z M12 9v5m0 3v.5"/>',psm
     if(pin)pin.popupTemplate={title:'จุดเกิดเหตุ',content:incidentDetails};
     graphics.removeAll();
     if(fireAnalysis)showWind(windWeather);
-    const circle=new Circle({center:origin,radius:Number(radius.value),radiusUnit:'kilometers',geodesic:true});
+    const selectedRadius=Number(radius.value);
+    const circle=new Circle({center:origin,radius:selectedRadius,radiusUnit:'kilometers',geodesic:true});
     if(fireAnalysis||fireReportPage){
-      graphics.add(new Graphic({geometry:circle,symbol:{type:'simple-fill',style:'none',
-        outline:{color:document.documentElement.classList.contains('fire-analysis-page')?'#CE1141':'#000000',width:2,style:'solid'}}}));
-      const edge=circle.rings[0].reduce((top,vertex)=>vertex[1]>top[1]?vertex:top);
-      graphics.add(new Graphic({
-        geometry:new Point({x:edge[0],y:edge[1],spatialReference:circle.spatialReference}),
-        symbol:{...fireLabel(document.documentElement.classList.contains('fire-analysis-page')?'#CE1141':'#000',11),text:new Intl.NumberFormat('th',{maximumFractionDigits:2}).format(Number(radius.value))+' กม.',yoffset:8}
-      }));
+      const fireMapMode=document.documentElement.classList.contains('fire-analysis-page');
+      const rings=[{km:1,color:'#D92D45',width:2.5},{km:3,color:'#E58A28',width:2.1},{km:5,color:'#D3A72C',width:2}];
+      const activeRings=rings.filter(ring=>ring.km<selectedRadius-.001);
+      activeRings.push({km:selectedRadius,color:selectedRadius<=1?'#D92D45':selectedRadius<=3?'#E58A28':'#D3A72C',width:2.7,selected:true});
+      activeRings.forEach(ring=>{
+        const ringGeometry=new Circle({center:origin,radius:ring.km,radiusUnit:'kilometers',geodesic:true});
+        graphics.add(new Graphic({geometry:ringGeometry,symbol:{type:'simple-fill',style:'none',
+          outline:{color:fireMapMode?ring.color:'#000000',width:ring.selected?2.7:ring.width,style:ring.selected?'solid':'short-dash'}}}));
+        const edge=ringGeometry.rings[0].reduce((top,vertex)=>vertex[1]>top[1]?vertex:top);
+        graphics.add(new Graphic({
+          geometry:new Point({x:edge[0],y:edge[1],spatialReference:ringGeometry.spatialReference}),
+          symbol:{...fireLabel(fireMapMode?ring.color:'#000',10),text:new Intl.NumberFormat('th',{maximumFractionDigits:1}).format(ring.km)+' กม.',yoffset:7}
+        }));
+      });
     }else{
       graphics.add(new Graphic({geometry:circle,symbol:{type:'simple-fill',color:fireView?[37,79,194,.10]:[184,46,52,.025],
         outline:fireView?{color:'#3155d4',width:2.5,style:'short-dash'}:{color:'#b82e34',width:1.5}}}));
@@ -1134,10 +1142,10 @@ Object.assign(mapSymbols,{twelve:'<path d="M12 3 22 21H2Z M12 9v5m0 3v.5"/>',psm
     const dedicatedFireAnalysis=document.documentElement.classList.contains('fire-analysis-page');
     const center=layer('e_PP_2025/FeatureServer/1','จุดศูนย์กลางนิคมฯ / ท่าเรือฯ',{visible:true,fields:['สำนักงานนิคมฯ'],symbol:pin});
     const zones=layer('Map/FeatureServer/10','เขตประกอบการภายในนิคมฯ (กนอ.)',dedicatedFireAnalysis?{
-      visible:true,minScale:1500000,symbol:{type:'simple-fill',style:'none',outline:{color:'#004B8D',width:1.5}}
+      visible:true,minScale:1500000,symbol:{type:'simple-fill',style:'none',outline:{color:'#8196A5',width:1.1}}
     }:{visible:true,opacity:.55,minScale:1500000});
     const businesses=layer('EPP_2026_V1/FeatureServer/0','แปลงผู้ประกอบการ EPP 2026',dedicatedFireAnalysis?{
-      visible:true,minScale:35000,symbol:polygon([0,75,141,.10],'#004B8D')
+      visible:true,minScale:35000,symbol:{type:'simple-fill',color:[220,229,236,.13],outline:{color:'#A8B7C3',width:.75}}
     }:{minScale:350000,symbol:polygon([36,132,90,.12],'#7b9a83')});
     const eppPath='e_PP/FeatureServer/0';
     const zoneField='เขตประกอบการ';
@@ -1162,11 +1170,12 @@ Object.assign(mapSymbols,{twelve:'<path d="M12 3 22 21H2Z M12 9v5m0 3v.5"/>',psm
           return {value,label:value,symbol:polygon([...color.slice(1).match(/../g).map(channel=>parseInt(channel,16)),.19],color)};
         })
       };
+      if(dedicatedFireAnalysis)eppZones.renderer={type:'simple',symbol:{type:'simple-fill',color:[226,233,238,.13],outline:{color:'#A8B7C3',width:.75}}};
     }).catch(()=>{});
     [zones,businesses,eppZones].forEach(item=>{item.labelsVisible=false;});
     const risks=riskFields.map((f,i)=>layer(eppPath,f.label,{
       visible:dedicatedFireAnalysis||!fireView,minScale:fireView?35000:1000000,
-      symbol:{type:'simple-fill',color:[0,0,0,0],outline:{color:dedicatedFireAnalysis?['#0082CA','#CE1141','#FFDD00'][i]:f.color,width:dedicatedFireAnalysis?[4,1.5,2.5][i]:2.2-i*.45}},
+      symbol:{type:'simple-fill',color:[0,0,0,0],outline:{color:dedicatedFireAnalysis?f.color:f.color,width:dedicatedFireAnalysis?[2.5,3,2.5][i]:2.2-i*.45}},
       definitionExpression:f.field+" = 'เข้าข่าย'",fields:['ชื่อบริษัทภาษาไทย','นิคมอุตสาหกรรม',...riskNames]
     }));
     risks.forEach((risk,index)=>{
@@ -1214,9 +1223,9 @@ Object.assign(mapSymbols,{twelve:'<path d="M12 3 22 21H2Z M12 9v5m0 3v.5"/>',psm
       if(def.id==='community'||def.id==='communityRisk')item.minScale=30000;
       item.labelsVisible=!['hydrant','cctv'].includes(def.id);
       item.labelingInfo=[{
-        minScale:7500,labelPlacement:'above-center',
+        minScale:4500,labelPlacement:'above-center',
         labelExpressionInfo:{expression:'$feature["'+def.names[0]+'"]'},
-        symbol:{type:'text',color:'#26312f',haloColor:'#fffdf5',haloSize:2,font:{family:'Sarabun',size:10,weight:'bold'},yoffset:14}
+        symbol:{type:'text',color:'#334155',haloColor:'#ffffff',haloSize:2.5,font:{family:'Sarabun',size:9,weight:'bold'},yoffset:12}
       }];
 
       item.when(()=>{
