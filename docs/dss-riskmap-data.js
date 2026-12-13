@@ -1270,9 +1270,13 @@
       if(dedicatedFireAnalysis)eppZones.renderer={type:'simple',symbol:{type:'simple-fill',color:[226,233,238,.13],outline:{color:'#A8B7C3',width:.75}}};
     }).catch(()=>{});
     [zones,businesses,eppZones].forEach(item=>{item.labelsVisible=false;});
+    const fireRiskFillColors=[[40,120,185,.045],[217,45,69,.055],[227,179,44,.05]];
     const risks=riskFields.map((f,i)=>layer(eppPath,f.label,{
       visible:dedicatedFireAnalysis||!fireView,minScale:fireView?35000:1000000,
-      symbol:{type:'simple-fill',color:[0,0,0,0],outline:{color:dedicatedFireAnalysis?['#2878B9','#D92D45','#E3B32C'][i]:f.color,width:dedicatedFireAnalysis?[2.5,3,2.5][i]:2.2-i*.45}},
+      symbol:{type:'simple-fill',
+        color:dedicatedFireAnalysis?fireRiskFillColors[i]:[0,0,0,0],
+        outline:{color:dedicatedFireAnalysis?['#2878B9','#D92D45','#E3B32C'][i]:f.color,
+          width:dedicatedFireAnalysis?1.15:2.2-i*.45}},
       definitionExpression:f.field+" = 'เข้าข่าย'",fields:['ชื่อบริษัทภาษาไทย','นิคมอุตสาหกรรม',...riskNames]
     }));
     risks.forEach((risk,index)=>{
