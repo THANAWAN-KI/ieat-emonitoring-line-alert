@@ -1,22 +1,22 @@
 (() => {
   const categories = [
-    ['hospital','โรงพยาบาล / คลินิก','#e6004d','amenity','hospital|clinic'],
-    ['fire','สถานีดับเพลิง','#e64f00','amenity','fire_station'],
-    ['police','สถานีตำรวจ','#1f69ff','amenity','police'],
-    ['community','ชุมชน','#008558','place','city|town|village|hamlet|suburb|neighbourhood'],
-    ['school','สถานศึกษา','#6138f5','amenity','school|kindergarten|college|university'],
-    ['hydrant','หัวจ่ายน้ำ','#ffaa00','emergency','fire_hydrant'],
-    ['cctv','กล้อง CCTV','#6138f5','man_made','surveillance'],
-    ['estate','นิคมอุตสาหกรรม / ท่าเรือ','#17677e'],
-    ['business','โรงงาน / ผู้ประกอบการ','#687181'],
-    ['aqm','AQMs · คุณภาพอากาศ','#5A37C3'],
-    ['wqm','WQMs · คุณภาพน้ำ','#946107'],
-    ['cem','CEMs · มลพิษจากปล่อง','#237351'],
-    ['environment','จุดตรวจวัด / สิ่งแวดล้อม','#356831'],
-    ['waterWatch','จุดเฝ้าระวังระดับน้ำ','#16688e'],
-    ['wastewater','ระบบบำบัดน้ำเสีย','#24645d'],
-    ['airWatch','สถานีตรวจวัดคุณภาพอากาศ','#465a92'],
-    ['waste','สถานที่รวบรวมและจัดการขยะ','#666020']
+    ['hospital','โรงพยาบาล / คลินิก','#D92D45','amenity','hospital|clinic'],
+    ['fire','สถานีดับเพลิง','#EA7A2F','amenity','fire_station'],
+    ['police','สถานีตำรวจ','#2878B9','amenity','police'],
+    ['community','ชุมชน','#27966E','place','city|town|village|hamlet|suburb|neighbourhood'],
+    ['school','สถานศึกษา','#C08A22','amenity','school|kindergarten|college|university'],
+    ['hydrant','หัวจ่ายน้ำ','#1D8F9A','emergency','fire_hydrant'],
+    ['cctv','กล้อง CCTV','#7452A5','man_made','surveillance'],
+    ['estate','นิคมอุตสาหกรรม / ท่าเรือ','#167B87'],
+    ['business','โรงงาน / ผู้ประกอบการ','#D92D45'],
+    ['aqm','AQMs · คุณภาพอากาศ','#6A55A5'],
+    ['wqm','WQMs · คุณภาพน้ำ','#247E9D'],
+    ['cem','CEMs · มลพิษจากปล่อง','#27845A'],
+    ['environment','จุดตรวจวัด / สิ่งแวดล้อม','#64748B'],
+    ['waterWatch','จุดเฝ้าระวังระดับน้ำ','#1687A1'],
+    ['wastewater','ระบบบำบัดน้ำเสีย','#247E9D'],
+    ['airWatch','สถานีตรวจวัดคุณภาพอากาศ','#6A55A5'],
+    ['waste','สถานที่รวบรวมและจัดการขยะ','#64748B']
   ].map(([id,label,color,key,pattern])=>({id,label,color,key,pattern}));
   // IBM Carbon Design icons, Apache-2.0. Source: carbon-design-system/carbon, packages/icons/src/svg/32.
   // Adapted for the map with category colors and marker backgrounds. See fire-map-carbon-license.txt.
@@ -41,19 +41,19 @@
   const windArrow='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 82" aria-hidden="true"><path d="M21 5 37 50 21 39 5 50Z" fill="#000000" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   const pinColors = {
-    hospital: ['#fa709e','#d92262'],
-    fire: ['#ffae55','#c65b10'],
-    police: ['#63a5fb','#1756b5'],
-    community: ['#59a983','#237351'],
-    school: ['#be9df4','#7b3fad'],
-    hydrant: ['#67c8d8','#076576'],
-    cctv: ['#9d91d9','#4b3884'],
-    business: ['#adb4c2','#687181'],
-    environment: ['#83bd68','#356831'],
-    waterWatch: ['#76b7e0','#16688e'],
-    wastewater: ['#65baa8','#24645d'],
-    airWatch: ['#9caae2','#465a92'],
-    waste: ['#c2b879','#666020'],
+    hospital: ['#F27A89','#D92D45'],
+    fire: ['#F6A15F','#EA7A2F'],
+    police: ['#78A9D6','#2878B9'],
+    community: ['#78BDA0','#27966E'],
+    school: ['#E9C66B','#C08A22'],
+    hydrant: ['#77C3C9','#1D8F9A'],
+    cctv: ['#A795CC','#7452A5'],
+    business: ['#F27A89','#D92D45'],
+    environment: ['#A8B5C1','#64748B'],
+    waterWatch: ['#83C0D0','#1687A1'],
+    wastewater: ['#82B9C7','#247E9D'],
+    airWatch: ['#A795CC','#6A55A5'],
+    waste: ['#A8B5C1','#64748B'],
   };
 
   const supportGlyphs={
