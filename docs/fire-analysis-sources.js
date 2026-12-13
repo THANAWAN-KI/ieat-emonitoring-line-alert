@@ -91,8 +91,8 @@
         '<path transform="translate(5 4) scale(.8)" d="'+symbol+'" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     }
     if(id==='business')return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">'+
-      '<rect x="4" y="4" width="28" height="28" rx="7" fill="#b94b16" stroke="#fff" stroke-width="2"/>'+
-      '<path d="M9 25V14h4v5l6-4v4l8-4v10H9Zm4-3h2m4 0h2m3 0h1" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      '<path d="M18 1.8C11.1 1.8 5.5 7.4 5.5 14.3c0 8.2 12.5 19.9 12.5 19.9s12.5-11.7 12.5-19.9C30.5 7.4 24.9 1.8 18 1.8Z" fill="#E4002B" stroke="#fff" stroke-width="1.7"/>'+
+      '<circle cx="18" cy="14" r="7" fill="#fff"/><circle cx="18" cy="14" r="4.7" fill="none" stroke="#E4002B" stroke-width="1.7"/><circle cx="18" cy="14" r="2.5" fill="#B00020"/></svg>';
     const glyph=id==='hospital'
       ? '<path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>'
       : glyphs[id];
