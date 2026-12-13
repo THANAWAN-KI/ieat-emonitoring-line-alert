@@ -138,9 +138,9 @@
     return request.pending;
   }
   const categoryById=id=>fireSources.categories.find(category=>category.id===id);
-  const iconUrl=category=>'data:image/svg+xml,'+encodeURIComponent(fireSources.badge(category));
+  const iconUrl=category=>'data:image/svg+xml,'+encodeURIComponent(fireAnalysis&&fireSources.operationalBadge?fireSources.operationalBadge(category):fireSources.badge(category));
   const markerSymbol=(category,size=29)=>({type:'picture-marker',url:iconUrl(category),width:size,height:size,yoffset:category.id==='incident'?size*4/9:category.id==='business'?0:size/9});
-  let bufferRecords=[], activeCategory='';
+  let bufferRecords=[], activeCategory='',fireMode='all',showRings=new Set([1,3,5]),showWindSector=true;const modes={overview:['estate'],support:['fire','hospital','police','hydrant','cctv'],vulnerable:['community','school','hospital'],environment:['aqm','wqm','cem','environment','waterWatch','wastewater','airWatch','waste'],risk:['business']};
   const bufferLabels=fireAnalysis&&new GraphicsLayer({title:'ชื่อจุดข้อมูลในรัศมี',listMode:'hide'});
   if(bufferLabels)map.add(bufferLabels,map.layers.indexOf(windLayer));
   function updateBufferVisibility(){
@@ -159,7 +159,7 @@
     const estateLayer=sources.find(({kind})=>kind==='estate')?.layer;
     const estateDisplayed=estateLayer?.loaded&&estateLayer.visible&&estateLayer.parent?.visible&&
       (!estateLayer.minScale||scale<=estateLayer.minScale);
-    const showOverview=!activeCategory&&!$('fireBufferFilter').value.trim();
+    const showOverview=(!fireAnalysis||fireMode==='all'||fireMode==='overview')&&!activeCategory&&!$('fireBufferFilter').value.trim();
     const overviewMaxScale={estate:600000,hospital:240000,fire:240000,police:180000,community:85000,school:45000,hydrant:24000,cctv:24000,business:7500};
     const host=$('coverageMapView').getBoundingClientRect();
     const blocked=[];
@@ -255,12 +255,22 @@
     selectBufferRecord(null);bufferButtons.clear();
     const list=$('fireExternalList'), fragment=document.createDocumentFragment();
     const term=$('fireBufferFilter').value.trim().toLocaleLowerCase('th');
-    const visible=bufferRecords.filter(row=>(!activeCategory||row.category.id===activeCategory)&&
+    const visible=bufferRecords.filter(row=>(!fireAnalysis||fireMode==='all'||(modes[fireMode]||[]).includes(row.category.id))&&(!activeCategory||row.category.id===activeCategory)&&
       [row.name,row.category.label,row.source].some(value=>value.toLocaleLowerCase('th').includes(term)));
     const position=row=>new Point({latitude:row.lat,longitude:row.lng});
     const popup=row=>{
       const box=el('div');
       box.append(el('strong',row.name),el('p',(row.intersection?'พื้นที่ตัดผ่านวงรัศมี':row.distance.toFixed(2)+' กม. จากจุดเกิดเหตุ')+' · '+row.source));
+      if(fireAnalysis){
+        const actions=el('div',null,'ef-map-popup-actions');
+        box.append(el('p','พิกัด '+row.lat.toFixed(6)+', '+row.lng.toFixed(6)));
+        if(['fire','hospital','police','hydrant'].includes(row.category.id)){
+          box.append(el('p','ความพร้อมปฏิบัติงาน: รอยืนยันจากหน่วยงาน'),el('p','เบอร์ติดต่อ: '+(row.phone||'ไม่พบข้อมูล')));
+          if(/^\+?[\d\s()-]{8,18}$/.test(row.phone||'')){const tel=el('a','โทรศัพท์');tel.href='tel:'+row.phone.replace(/[^\d+]/g,'');actions.append(tel);}
+        }
+        const nav=el('a','เปิดแผนที่นำทาง');nav.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(row.lat+','+row.lng);nav.target='_blank';nav.rel='noopener';actions.append(nav);
+        const copy=el('button','คัดลอกพิกัด');copy.type='button';copy.onclick=async()=>{try{await navigator.clipboard.writeText(row.lat.toFixed(6)+', '+row.lng.toFixed(6));copy.textContent='คัดลอกแล้ว'}catch{copy.textContent='คัดลอกไม่ได้'}};actions.append(copy);box.append(actions);
+      }
       if(row.url){
         const link=el('a','ดูใน OpenStreetMap');
         link.href=row.url;link.target='_blank';link.rel='noopener';box.append(link);
@@ -304,7 +314,7 @@
       if(category){const icon=el('img');icon.src=iconUrl(category);icon.alt='';icon.width=22;icon.height=22;button.append(icon);}
       const label=(category?.label||'ทั้งหมด')+' '+number(count);
       if(fireAnalysis){
-        button.style.setProperty('--filter-color',category?.color||'#262626');
+        button.style.setProperty('--filter-color',fireSources.operationalColors?.[category?.id]||category?.color||'#004B8D');
         button.title=label;
         button.setAttribute('aria-label',label);
         if(!category){
@@ -393,11 +403,21 @@
     if(fireAnalysis){window.ieatFireNearby={lat:point.latitude,lng:point.longitude,km,status:failures.length===providers.length?'error':failures.length?'partial':'ready',rows:bufferRecords.map(r=>({category:r.category.label,kind:r.category.id,name:r.name,distance:r.distance,intersection:r.intersection,lat:r.lat,lng:r.lng,source:r.source,phone:r.phone||''})),failures,updatedAt:new Date().toISOString()};window.dispatchEvent(new Event('ieat-fire-nearby-updated'));}
   }
   if(fireSources)$('fireBufferFilter').addEventListener('input',()=>paintBuffer());
+  if(fireAnalysis){
+    const tools=$('ef-map-tools');
+    if(tools){
+      const mode=$('ef-map-mode');mode.onchange=()=>{fireMode=mode.value;activeCategory='';if(origin){renderCategories();paintBuffer()}window.ieatFireMapMode?.(fireMode);};
+      tools.querySelectorAll('[data-ring]').forEach(b=>b.onchange=()=>{const r=Number(b.dataset.ring);if(b.checked)showRings.add(r);else showRings.delete(r);if(origin)draw()});
+      $('ef-map-wind').onchange=()=>{showWindSector=$('ef-map-wind').checked;if(origin)draw()};
+      $('ef-map-return').onclick=()=>{if(!origin){message.textContent='เลือกจุดเกิดเหตุก่อน';return}selectBufferRecord(null);view.closePopup();const circle=draw();if(circle)view.goTo(circle.extent.expand(1.35),{animate:false}).catch(()=>{})};
+      $('ef-map-refresh').onclick=()=>{if(origin){windKey='';void refreshFireWind();void refreshExternal()}else message.textContent='เลือกจุดเกิดเหตุก่อน'};
+    }
+  }
   const compass=['เหนือ','ตะวันออกเฉียงเหนือ','ตะวันออก','ตะวันออกเฉียงใต้','ใต้','ตะวันตกเฉียงใต้','ตะวันตก','ตะวันตกเฉียงเหนือ'];
   const direction=deg=>compass[Math.round(deg/45)%8];
   const analysisWindArrow='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 82" aria-hidden="true"><path d="M21 5 37 50 21 39 5 50Z" fill="#000000" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function drawAnalysisWind(bearing,speed){
-    const km=Number(radius.value)*.65;
+    const km=Number(radius.value);
     if(!Number.isFinite(km)||km<=0)return;
     const radians=Math.PI/180,lat=origin.latitude*radians,lon=origin.longitude*radians;
     const destination=(degrees,fraction)=>{
@@ -407,18 +427,18 @@
       return [x/radians,y/radians];
     };
     const start=[origin.longitude,origin.latitude],end=destination(bearing,1),sr={wkid:4326};
-    const sector=[start,...Array.from({length:9},(_,i)=>destination(bearing-20+i*5,1)),start];
+    const sector=[start,...Array.from({length:19},(_,i)=>destination(bearing-45+i*5,1)),start];
     const tip=new Point({longitude:end[0],latitude:end[1]});
     windLayer.addMany([
       new Graphic({geometry:{type:'polygon',rings:[sector],spatialReference:sr},symbol:{
-        type:'simple-fill',color:[112,85,151,.16],outline:{color:'#71539B',width:1.4,style:'short-dash'}
+        type:'simple-fill',color:[206,17,65,.045],outline:{color:'#CE1141',width:1.4,style:'short-dash'}
       }}),
       new Graphic({geometry:{type:'polyline',paths:[[start,end]],spatialReference:sr},symbol:{
-        type:'simple-line',color:'#563880',width:2
+        type:'simple-line',color:'#CE1141',width:2
       }}),
       new Graphic({geometry:tip,symbol:{type:'simple-marker',path:'M0 -8 L6 6 L0 3 L-6 6 Z',size:13,
-        angle:(bearing-view.rotation+360)%360,color:'#563880',outline:{color:'#fff',width:1.25}}}),
-      new Graphic({geometry:tip,symbol:{...fireLabel('#473066',10),text:speed+' กม./ชม.',yoffset:-15}})
+        angle:(bearing-view.rotation+360)%360,color:'#CE1141',outline:{color:'#fff',width:1.25}}}),
+      new Graphic({geometry:tip,symbol:{...fireLabel('#CE1141',10),text:speed+' กม./ชม.',yoffset:-15}})
     ]);
   }
   function showWind(weather){
@@ -430,7 +450,7 @@
     const moving=known&&speed>0&&Number.isFinite(from);
     if(windLayer){
       windLayer.removeAll();
-      if(moving&&origin&&fireAnalysis)drawAnalysisWind((from+180)%360,speed);
+      if(moving&&origin&&fireAnalysis&&showWindSector)drawAnalysisWind((from+180)%360,speed);
       if(moving&&origin&&!fireAnalysis){
         const direction=(from+180)%360;
         const angle=(direction-view.rotation+360)%360;
@@ -551,7 +571,14 @@
     graphics.removeAll();
     if(fireAnalysis)showWind(windWeather);
     const circle=new Circle({center:origin,radius:Number(radius.value),radiusUnit:'kilometers',geodesic:true});
-    if(fireAnalysis||fireReportPage){
+    if(fireAnalysis){
+      const km=Number(radius.value), rings=[...new Set([...showRings].filter(r=>r<km).concat(km))].sort((a,b)=>a-b);
+      for(const r of rings){const ring=r===km?circle:new Circle({center:origin,radius:r,radiusUnit:'kilometers',geodesic:true});
+        graphics.add(new Graphic({geometry:ring,symbol:{type:'simple-fill',style:'none',outline:{color:'#CE1141',width:r===km?2:1.15,style:r===km?'solid':'short-dash'}}}));
+        const edge=ring.rings[0].reduce((top,v)=>v[1]>top[1]?v:top);
+        graphics.add(new Graphic({geometry:new Point({x:edge[0],y:edge[1],spatialReference:ring.spatialReference}),symbol:{...fireLabel('#CE1141',10),text:r+' กม.',yoffset:8}}));
+      }
+    }else if(fireReportPage){
       graphics.add(new Graphic({geometry:circle,symbol:{type:'simple-fill',style:'none',
         outline:{color:'#000000',width:2,style:'solid'}}}));
       const edge=circle.rings[0].reduce((top,vertex)=>vertex[1]>top[1]?vertex:top);
@@ -648,7 +675,7 @@
     sketch.cancel();
     origin=point;name=label;
     pinLayer.removeAll();
-    pin=new Graphic({geometry:point,symbol:fireAnalysis?{type:'picture-marker',url:fireIncidentPinUrl,width:52,height:incidentMarkerSize,yoffset:incidentMarkerSize*.45}:fireSources?markerSymbol(fireSources.incident,incidentMarkerSize):fireView?{type:'picture-marker',url:fireIncidentIcon,width:34,height:34}:{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 40"><defs><linearGradient id="pin" x2="1" y2="1"><stop stop-color="#ff9770"/><stop offset=".47" stop-color="#d44938"/><stop offset="1" stop-color="#7b202a"/></linearGradient></defs><path fill="url(#pin)" stroke="#fff" stroke-width="2" d="M16 1C8 1 2 7 2 15c0 10 14 24 14 24s14-14 14-24C30 7 24 1 16 1Z"/><circle cx="16" cy="15" r="8" fill="#fff"/><path stroke="#c64032" stroke-width="2.5" stroke-linecap="round" d="M16 10v6m0 4v.2"/></svg>'),width:26,height:34,yoffset:17}});
+    pin=new Graphic({geometry:point,symbol:fireAnalysis?{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 76"><path d="M32 3A27 27 0 0 0 23 56L32 73 41 56A27 27 0 0 0 32 3Z" fill="#CE1141" stroke="white" stroke-width="3"/><path d="M34 12c3 10-7 13-4 21 3-2 4-5 6-9 8 8 12 15 7 22-6 9-22 7-25-3-3-8 3-16 8-22 0 6 1 9 3 10-1-9 4-14 5-19Z" fill="white"/></svg>'),width:52,height:incidentMarkerSize,yoffset:incidentMarkerSize*.45}:fireSources?markerSymbol(fireSources.incident,incidentMarkerSize):fireView?{type:'picture-marker',url:fireIncidentIcon,width:34,height:34}:{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 40"><defs><linearGradient id="pin" x2="1" y2="1"><stop stop-color="#ff9770"/><stop offset=".47" stop-color="#d44938"/><stop offset="1" stop-color="#7b202a"/></linearGradient></defs><path fill="url(#pin)" stroke="#fff" stroke-width="2" d="M16 1C8 1 2 7 2 15c0 10 14 24 14 24s14-14 14-24C30 7 24 1 16 1Z"/><circle cx="16" cy="15" r="8" fill="#fff"/><path stroke="#c64032" stroke-width="2.5" stroke-linecap="round" d="M16 10v6m0 4v.2"/></svg>'),width:26,height:34,yoffset:17}});
     pinLayer.add(pin);
     view.closePopup();draw();if(!independent&&!fireSources)updateNearby();queueReport();
     if(!fireSources)view.goTo({target:point,zoom:Math.max(view.zoom,17)},{animate:false}).catch(()=>{});
@@ -1171,7 +1198,7 @@
     const supplementalKinds=['waterWatch','wastewater','airWatch','waste'];
     function firePointSymbol(kind,size=26){
       const category=fireMapIcons?.categories.find(item=>item.id===kind);
-      return category?{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent(fireMapIcons.badge(category)),width:size,height:size,yoffset:['aqm','wqm','cem'].includes(kind)?0:size/9}:null;
+      return category?{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent((fireMapIcons.operationalBadge||fireMapIcons.badge)(category)),width:size,height:size,yoffset:['aqm','wqm','cem'].includes(kind)?0:size/9}:null;
     }
     function applyFirePointLabels(item,kind,expression){
       const category=fireMapIcons?.categories.find(value=>value.id===kind);
@@ -1313,12 +1340,12 @@
       styledBasemap=basemap;
       styleNavigationBasemap(basemap).catch(error=>console.warn('Fire navigation basemap palette:',error));
     }
-    const map=new ArcMap({basemap:$('coverageBasemap')?.value||'gray-vector',layers:[parcelGroup,...(dedicatedFireAnalysis?[]:[group('ความเสี่ยงโรงงาน กนอ.',risks)]),group('ข้อมูลเสริม GISTDA',supplemental),group('ข้อมูลสนับสนุน กนอ.',support),group('ตำแหน่งนิคมฯ กนอ.',[center])]});
-    if(fireView)window.ieatMonitoringReport.load().then(dataset=>map.add(new GeoJSONLayer({
+    const map=new ArcMap({basemap:$('coverageBasemap')?.value||'gray-vector',layers:[parcelGroup,group('ความเสี่ยงโรงงาน กนอ.',risks),group('ข้อมูลเสริม GISTDA',supplemental),group('ข้อมูลสนับสนุน กนอ.',support),group('ตำแหน่งนิคมฯ กนอ.',[center])]});
+    let fireStationLayer; if(fireView)window.ieatMonitoringReport.load().then(dataset=>map.add(fireStationLayer=new GeoJSONLayer({
       url:URL.createObjectURL(new Blob([JSON.stringify({type:'FeatureCollection',features:dataset.features})],{type:'application/json'})),
       title:'สถานี e-Monitoring',
       copyright:'การนิคมอุตสาหกรรมแห่งประเทศไทย',
-      visible:true,
+      visible:!dedicatedFireAnalysis,
       minScale:fireMapIcons?firePointScale('aqm'):0,
       renderer:fireMapIcons?{
         type:'unique-value',
@@ -1341,6 +1368,11 @@
       ]}]}
     }))).catch(error=>console.warn('Monitoring stations',error));
     const view=new MapView({container:host,map,center:[101,14],zoom:5});
+    if(dedicatedFireAnalysis)window.ieatFireMapMode=mode=>{
+      risks.forEach(l=>l.visible=mode==='risk');
+      if(fireStationLayer)fireStationLayer.visible=mode==='environment'||mode==='all';
+      support.forEach((l,i)=>{const k=supportDefinitions[i].id;l.visible=mode==='support'?['fire','hospital','police','hydrant','cctv'].includes(k):mode==='vulnerable'?['community','communityRisk','school','hospital'].includes(k):mode==='all'?['hydrant'].includes(k):false});
+    };
     const detailBasemap=dedicatedFireAnalysis?'streets':'satellite';
     let detailView,detailPin,detailLabel,detailPoint;
     const positionDetailLabel=()=>{
@@ -1715,7 +1747,7 @@
       const supportKey=el('ul',null,'fire-support-key');
       for(const category of fireMapIcons.categories.filter(item=>['hospital','fire','police','community','school','hydrant','cctv','business','estate','aqm','wqm','cem'].includes(item.id))){
         const row=el('li'), icon=el('img');
-        icon.src='data:image/svg+xml,'+encodeURIComponent(fireMapIcons.badge(category));
+        icon.src='data:image/svg+xml,'+encodeURIComponent((fireMapIcons.operationalBadge||fireMapIcons.badge)(category));
         icon.alt='';
         row.append(icon,el('span',category.label));
         supportKey.append(row);
