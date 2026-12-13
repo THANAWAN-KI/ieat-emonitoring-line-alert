@@ -4136,6 +4136,7 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
       render();window.dssSyncSupportMarkers?.();
       if(window.dssRefreshPageTwo)await window.dssRefreshPageTwo();
       const summary=activeSummary();
+      window.dssRenderFactoryReport?.(context.factoryReport||null);
       window.dssRenderAnalysisPreview?.(summary);
       parent.postMessage({type:'dss:context-applied',summary},location.origin);
       return summary;
@@ -4416,7 +4417,7 @@ html body #report#report#report#report#report#report#report#report#report#report
 })();
 </script>
 <link rel="stylesheet" href="./dss-support-appendix.css?v=20261209-logo-ratio">
-<script src="./dss-support-appendix.js?v=20261213-formal-linked-report-r1"></script>
+<script src="./dss-support-appendix.js?v=20261213-fire-red-grid-r3"></script>
 <style id="weather-overlay-restored">
 html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #fieldBriefMap{position:relative!important}
 html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #fieldBriefMap #fbWeather{
@@ -4891,6 +4892,18 @@ html.dss-embedded-report body #dssAnalysisAppendixPreview{
 @media print{
   html.dss-embedded-report body .report-wrap{display:block!important;padding:0!important}
   html.dss-embedded-report body .report-wrap > #dssFactoryReportPreview{display:block!important}
+}
+</style>
+
+<style id="fire-factory-report-page-red-r3">
+html[data-report-theme="fire-purple"] body .dss-factory-page h2{
+  border-left:4px solid #E4002B!important;background:#FFF0F2!important;color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body .dss-factory-page .dss-factory-table th{
+  background:#E4002B!important;border-color:#E4002B!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html[data-report-theme="fire-purple"] body .dss-factory-page .dss-factory-table td{
+  border-color:#F1CDD3!important;
 }
 </style>
 </body></html>
