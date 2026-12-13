@@ -47,6 +47,72 @@
  function appendEmpty(body,text,columns){
   const tr=node('tr'),td=node('td',text);td.colSpan=columns;tr.append(td);body.append(tr);
  }
+
+ function dataTable(headers,className){
+  const t=node('table',undefined,'support-complete-table '+className),head=node('thead'),tr=node('tr'),body=node('tbody');
+  headers.forEach(label=>tr.append(node('th',label)));
+  head.append(tr);t.append(head,body);return t;
+ }
+ function analysisDistance(value){
+  const n=Number(value);
+  return Number.isFinite(n)?n.toFixed(2)+' กม.':'—';
+ }
+ function normalizeAnalysisRows(summary){
+  return Array.isArray(summary?.analysisPlaces)?summary.analysisPlaces:[];
+ }
+ function normalizeSearchRows(summary){
+  const groups=Array.isArray(summary?.analysisSearchRows)?summary.analysisSearchRows:[];
+  return groups.flatMap(group=>{
+   const title=String(group?.title||'ชั้นข้อมูลไม่ระบุ');
+   if(group?.failed)return [{title,item:'ไม่สามารถเชื่อมต่อแหล่งข้อมูลได้',status:'โหลดไม่สำเร็จ'}];
+   const items=Array.isArray(group?.items)?group.items:[];
+   if(!items.length)return [{title,item:'ไม่พบรายการในรัศมีที่ค้นหา',status:'ไม่พบข้อมูล'}];
+   return items.map(item=>({
+    title,
+    item:typeof item==='string'?item:String(item?.name||item?.title||'รายการข้อมูล'),
+    status:group?.truncated?'ผลลัพธ์อาจถูกจำกัดตามจำนวนที่แหล่งข้อมูลส่งกลับ':'พบข้อมูล'
+   }));
+  });
+ }
+ function previewTable(headers,rows,empty){
+  const t=dataTable(headers,'analysis-preview-table'),body=t.querySelector('tbody');
+  if(rows.length)rows.forEach(values=>{
+   const tr=node('tr');values.forEach(value=>tr.append(node('td',value)));body.append(tr);
+  });
+  else{
+   const tr=node('tr'),td=node('td',empty);td.colSpan=headers.length;tr.append(td);body.append(tr);
+  }
+  return t;
+ }
+ window.dssRenderAnalysisPreview=summary=>{
+  const wrap=document.querySelector('.report-wrap');if(!wrap)return;
+  let host=document.getElementById('dssAnalysisAppendixPreview');
+  if(!host){host=node('section');host.id='dssAnalysisAppendixPreview';host.className='dss-analysis-preview';}
+  host.replaceChildren();
+  const title=node('h1','ผลการวิเคราะห์พื้นที่และข้อมูลสนับสนุนจาก GIS');
+  const meta=node('p',(summary?.company||'ไม่ระบุสถานประกอบการ')+' · รัศมี '+Number(summary?.km||0)+' กม. · จัดทำ '+(summary?.generatedAt||'ไม่ระบุเวลา'),'dss-analysis-preview-meta');
+  const layerRows=normalizeAnalysisRows(summary);
+  const searchRows=normalizeSearchRows(summary);
+  const layerSection=node('section',undefined,'dss-analysis-preview-section');
+  layerSection.append(node('h2','1. รายการจากชั้นข้อมูล GIS ในพื้นที่วิเคราะห์'));
+  layerSection.append(node('p','แสดงรายการที่ตรวจพบจากชั้นข้อมูลซึ่งนำมาวิเคราะห์รอบจุดเกิดเหตุ โดยแยกประเภท แหล่งข้อมูล และความสัมพันธ์กับรัศมีค้นหา','dss-analysis-preview-note'));
+  layerSection.append(previewTable(['ลำดับ','ประเภทข้อมูล','ชื่อสถานที่ / รายการ','ระยะทาง','ความสัมพันธ์กับรัศมี','แหล่งข้อมูล'],
+   layerRows.map((row,index)=>[
+    index+1,row.category||'ไม่ระบุประเภท',row.name||'ไม่ระบุชื่อ',analysisDistance(row.distance),
+    row.intersection?'ขอบเขตตัดกับรัศมีค้นหา':'ตำแหน่งอยู่ภายในรัศมีค้นหา',
+    row.source||'ไม่ระบุแหล่งข้อมูล'
+   ]),'ไม่พบรายการจากชั้นข้อมูล GIS ในรัศมีที่กำหนด'));
+  const searchSection=node('section',undefined,'dss-analysis-preview-section');
+  searchSection.append(node('h2','2. ผลการค้นหาข้อมูลสนับสนุนจากแหล่งข้อมูล'));
+  searchSection.append(node('p','ผลการค้นหาจากแหล่งข้อมูลที่เชื่อมต่อกับหน้า Fire Analysis พร้อมสถานะการโหลดข้อมูล','dss-analysis-preview-note'));
+  searchSection.append(previewTable(['ลำดับ','ชั้นข้อมูล / แหล่งข้อมูล','รายการที่พบ','สถานะ'],
+   searchRows.map((row,index)=>[index+1,row.title,row.item,row.status]),
+   'ไม่มีผลการค้นหาจากแหล่งข้อมูลสนับสนุน'));
+  host.append(title,meta,layerSection,searchSection);
+  const pageThree=document.getElementById('dssPageThree');
+  if(pageThree?.parentElement===wrap)pageThree.after(host);
+  else wrap.append(host);
+ };
  function factoryPage(data){
   const page=node('section',undefined,'dss-factory-page dss-support-appendix');
   const header=document.querySelector('#dssPageTwo .p2-header')?.cloneNode(true)||node('header');
@@ -117,6 +183,9 @@
  };
  window.dssBuildSupportAppendix=factoryData=>{
   const data=window.dssSupportReportData;
+  const summary=window.dssGetIncidentSummary?.()||{};
+  const analysisPlaces=normalizeAnalysisRows(summary);
+  const analysisSearchRows=normalizeSearchRows(summary);
   if(!data||data.unselected||data.loading)throw Error('ข้อมูลสนับสนุนยังไม่พร้อมสำหรับภาคผนวก');
   const rows=rowsOf(data),stage=node('div');
   stage.style.cssText='position:absolute;left:-100000px;top:0;width:1050px;pointer-events:none';
@@ -151,13 +220,39 @@
   }
   try{
    if(factoryData)pages.push(...paginateFactoryReport(factoryData));
+   if(Array.isArray(summary.analysisPlaces)){
+    addPages('analysis','รายการจากชั้นข้อมูล GIS ในพื้นที่วิเคราะห์',analysisPlaces,
+     ()=>dataTable(['ลำดับ','ประเภทข้อมูล','ชื่อสถานที่ / รายการ','ระยะทาง','ความสัมพันธ์กับรัศมี','แหล่งข้อมูล'],'analysis-layer-table'),
+     (row,index)=>{
+      const tr=node('tr');
+      [index+1,row.category||'ไม่ระบุประเภท',row.name||'ไม่ระบุชื่อ',analysisDistance(row.distance),
+       row.intersection?'ขอบเขตตัดกับรัศมีค้นหา':'ตำแหน่งอยู่ภายในรัศมีค้นหา',row.source||'ไม่ระบุแหล่งข้อมูล']
+       .forEach(value=>tr.append(node('td',value)));
+      return tr;
+     },
+     ()=>node('p',(summary.company||'')+' · รัศมี '+Number(summary.km||0)+' กม. · '+analysisPlaces.length+' รายการ','support-appendix-meta'),
+     'ไม่พบรายการจากชั้นข้อมูล GIS ในรัศมีที่กำหนด',6);
+   }
+   if(Array.isArray(summary.analysisSearchRows)){
+    addPages('analysis-search','ผลการค้นหาข้อมูลสนับสนุนจากหน้า Fire Analysis',analysisSearchRows,
+     ()=>dataTable(['ลำดับ','ชั้นข้อมูล / แหล่งข้อมูล','รายการที่พบ','สถานะ'],'analysis-search-table'),
+     (row,index)=>{
+      const tr=node('tr');
+      [index+1,row.title,row.item,row.status].forEach(value=>tr.append(node('td',value)));
+      return tr;
+     },
+     ()=>node('p',(summary.company||'')+' · รัศมี '+Number(summary.km||0)+' กม. · '+analysisSearchRows.length+' รายการ','support-appendix-meta'),
+     'ไม่มีผลการค้นหาจากแหล่งข้อมูลสนับสนุน',4);
+   }
    addPages('support','ภาคผนวกข้อมูลสนับสนุนทั้งหมด',rows,table,rowOf,()=>{
     const notes=data.failures?.length?' · บางแหล่งข้อมูลเชื่อมต่อไม่สำเร็จ':'';
     return node('p',(data.company||'')+' · รัศมี '+data.radius+' กม. · '+rows.length+' รายการ'+notes,'support-appendix-meta');
    },emptyText(data),5);
    const total=3+pages.length;
+   const sourceLabels={factories:'กนอ. · ทะเบียนโรงงาน',analysis:'ArcGIS · ชั้นข้อมูล GIS', 'analysis-search':'DSS · แหล่งข้อมูลสนับสนุน',support:'DSS · หน่วยงานสนับสนุน'};
    pages.forEach((page,index)=>{
-    page.querySelector('.dss-page-footer').textContent='แหล่งข้อมูล: กนอ. · ระยะทางเส้นตรง | หน้า '+(index+4)+' / '+total;
+    const sourceLabel=sourceLabels[page.dataset.reportKind]||'DSS · GIS';
+    page.querySelector('.dss-page-footer').textContent='แหล่งข้อมูล: '+sourceLabel+' | '+(summary.generatedAt||'')+' | หน้า '+(index+4)+' / '+total;
    });
    return pages;
   }finally{stage.remove();}
