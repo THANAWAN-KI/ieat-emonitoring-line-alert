@@ -4774,6 +4774,132 @@ html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview .analysis
  html[data-report-theme="fire-purple"] body .report-wrap{display:block!important;overflow:visible!important;padding:0!important}
 }
 </style>
+
+<style id="fire-report-red-2x2-layout-r2">
+/* Fire report theme: replace the former cream/yellow accent with IEAT red. */
+html[data-report-theme="fire-purple"]{
+  --fire-report-accent:#E4002B!important;
+  --fire-report-danger:#E4002B!important;
+  --fire-report-frame:#E9AAB6!important;
+  --fire-report-rule:#F1CDD3!important;
+  --fire-report-surface:#FFF9FA!important;
+  --fire-report-tint:#FFF0F2!important;
+  --fire-report-heading:#FFF0F2!important;
+  --fire-report-soft:#FFF4F5!important;
+  --fire-report-grid:#F1CDD3!important;
+  --fire-report-paper:#FFFFFF!important;
+}
+html[data-report-theme="fire-purple"] body .primary{
+  background:#E4002B!important;border-color:#E4002B!important;color:#fff!important;
+}
+html[data-report-theme="fire-purple"] body .secondary{
+  border-color:#E4002B!important;color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report#report#report{
+  border-top-color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-header{
+  border-bottom-color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-header h1,
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-analysis-count{
+  color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-section>h2{
+  border-left-color:#E4002B!important;background:#FFF0F2!important;color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-data-box{
+  border-top-color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-data-box strong{
+  color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo .p2-header,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree .p2-header,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix .support-appendix-header{
+  border-bottom-color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo :is(h1,h2),
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree :is(h1,h2),
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix :is(h1,h2){
+  color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo h2,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree h2,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix h2{
+  border-left-color:#E4002B!important;background:#FFF0F2!important;color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo th,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree th,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix th,
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview .analysis-preview-table th{
+  background:#E4002B!important;border-color:#E4002B!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview{
+  border-top-color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview>h1,
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview h2{
+  color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview h2{
+  border-left-color:#E4002B!important;background:#FFF0F2!important;
+}
+
+/* Two report pages per row on desktop: page 1 + 2, then page 3 + appendix. */
+html.dss-embedded-report body .report-wrap{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start!important;
+  justify-content:stretch!important;
+  gap:18px!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  height:auto!important;margin:0!important;padding:12px!important;
+  overflow:visible!important;box-sizing:border-box!important;
+}
+html.dss-embedded-report body .report-wrap > #report,
+html.dss-embedded-report body .report-wrap > #dssPageTwo,
+html.dss-embedded-report body .report-wrap > #dssPageThree,
+html.dss-embedded-report body .report-wrap > #dssAnalysisAppendixPreview,
+html.dss-embedded-report body .report-wrap > .dss-support-appendix{
+  grid-column:auto!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  min-height:0!important;height:auto!important;margin:0!important;
+  box-sizing:border-box!important;
+}
+html.dss-embedded-report body .report-wrap > #dssFactoryReportPreview{
+  grid-column:1/-1!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start!important;gap:18px!important;
+  width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+  box-sizing:border-box!important;
+}
+html.dss-embedded-report body #dssFactoryReportPreview > #dssPageThree,
+html.dss-embedded-report body #dssFactoryReportPreview > #dssAnalysisAppendixPreview,
+html.dss-embedded-report body #dssFactoryReportPreview > .dss-support-appendix,
+html.dss-embedded-report body #dssFactoryReportPreview > .dss-factory-page{
+  grid-column:auto!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  min-height:0!important;height:auto!important;margin:0!important;
+  box-sizing:border-box!important;
+}
+html.dss-embedded-report body #dssAnalysisAppendixPreview{
+  overflow-x:auto!important;
+}
+@media(max-width:850px){
+  html.dss-embedded-report body .report-wrap,
+  html.dss-embedded-report body .report-wrap > #dssFactoryReportPreview{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+  }
+  html.dss-embedded-report body .report-wrap{padding:10px!important}
+}
+@media print{
+  html.dss-embedded-report body .report-wrap{display:block!important;padding:0!important}
+  html.dss-embedded-report body .report-wrap > #dssFactoryReportPreview{display:block!important}
+}
+</style>
 </body></html>
 
 
