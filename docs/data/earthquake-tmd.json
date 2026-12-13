@@ -3,13 +3,59 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-13T06:26:36.186258+00:00",
+    "fetchedAt": "2026-12-13T23:49:32.454471+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1796871408000,
-    "latestEvent": 1797139317000
+    "oldestEvent": 1796899264000,
+    "latestEvent": 1797194868000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17569",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.922,
+          20.01,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 2.3,
+        "place": "ประเทศเมียนมา",
+        "time": 1797194868000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17569",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17568",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.149,
+          22.601,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 4.3,
+        "place": "ประเทศเมียนมา",
+        "time": 1797164342000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17568",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17567",
@@ -187,52 +233,6 @@
         "place": "ประเทศลาว",
         "time": 1796899264000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17560",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17559",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          96.261,
-          18.325,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 3.2,
-        "place": "ประเทศเมียนมา",
-        "time": 1796880066000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17559",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17558",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          95.723,
-          5.458,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 4.6,
-        "place": "ตอนเหนือของหมู่เกาะสุมาตรา ประเทศอินโดนีเซีย",
-        "time": 1796871408000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17558",
         "source": "TMD",
         "types": "",
         "detail": null,
