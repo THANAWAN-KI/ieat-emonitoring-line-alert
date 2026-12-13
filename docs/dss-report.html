@@ -1625,7 +1625,12 @@ async function downloadReportPng(){
    if(!mapImage)throw Error('ไม่พบภาพแผนที่จากหน้าวิเคราะห์ กรุณากลับไปหน้าวิเคราะห์ รอให้แผนที่โหลดครบ แล้วเปิดรายงานใหม่');
   }else{
    if(window.dssWaitMapReady)await window.dssWaitMapReady();
-   mapImage=(await html2canvas(window.dssLeafletMap?.getContainer()||document.getElementById('map'),{backgroundColor:'#f7f8fa',scale:2,useCORS:true,allowTaint:false,logging:false,ignoreElements:e=>e.classList?.contains('leaflet-control-container')})).toDataURL('image/png');
+   const staticMap=document.getElementById('dashboardReportMapImage');
+   if(staticMap?.complete&&staticMap.naturalWidth&&staticMap.src.startsWith('data:image/')){
+    mapImage=staticMap.src;
+   }else{
+    mapImage=(await html2canvas(window.dssLeafletMap?.getContainer()||document.getElementById('map'),{backgroundColor:'#f7f8fa',scale:2,useCORS:true,allowTaint:false,logging:false,ignoreElements:e=>e.classList?.contains('leaflet-control-container')})).toDataURL('image/png');
+   }
   }
   if(typeof mapImage!=='string'||!mapImage.startsWith('data:image/'))throw Error('ภาพแผนที่ไม่ถูกต้อง กรุณาเปิดรายงานจากหน้าวิเคราะห์อีกครั้ง');
   const mapRaster=new Image();await new Promise((resolve,reject)=>{mapRaster.onload=resolve;mapRaster.onerror=reject;mapRaster.src=mapImage});
@@ -3928,29 +3933,53 @@ html body #dssPageTwo#dssPageTwo#dssPageTwo table tbody tr:nth-child(even){backg
 html body #report#report#report#report .report-map-zoom-controls button{color:#3949ab!important}
 </style><style id="dss-sarabun-font">html body,html body *:not(.esri-icon):not([class^="esri-icon-"]):not([class*=" esri-icon-"]):not(.leaflet-control-zoom-in):not(.leaflet-control-zoom-out){font-family:"Sarabun",sans-serif!important}</style><link rel="stylesheet" href="./dss-report-workbench.css?v=20261029-1"><script src="./dss-report-workbench.js?v=20261029-1"></script><script id="dss-report-map-fallback">
 (function(){
- const slot=document.getElementById('fieldBriefMap'),image=document.getElementById('dashboardReportMapImage'),live=document.getElementById('dssLiveMap'),map=window.dssLeafletMap;
- if(!slot||!image||!live||!map)return;
- const home=live.parentElement;
- function showLive(){
-  if(document.documentElement.classList.contains('dss-embedded-report')){
-   slot.classList.remove('has-live-report-map');image.hidden=!image.naturalWidth;
-   slot.dataset.mapPending=image.naturalWidth?'false':'true';
-   return;
-  }
-  slot.classList.add('has-live-report-map');image.hidden=true;
-  if(live.parentElement!==slot)slot.prepend(live);
-  requestAnimationFrame(()=>{map.invalidateSize();window.dssSyncSupportMarkers?.()});
+ const slot=document.getElementById('fieldBriefMap');
+ const live=document.getElementById('dssLiveMap');
+ const map=window.dssLeafletMap;
+ if(!slot||!live||!map)return;
+ let image=slot.querySelector('#dashboardReportMapImage');
+ if(!image){
+  image=document.createElement('img');
+  image.id='dashboardReportMapImage';
+  image.alt='ภาพแผนที่ประกอบรายงาน';
+  image.draggable=false;
+  slot.prepend(image);
  }
- function showImage(){
-  slot.dataset.mapPending='false';
-  if(!image.naturalWidth){showLive();return}
-  slot.classList.remove('has-live-report-map');image.hidden=false;
-  if(live.parentElement!==home)home.append(live);
-  requestAnimationFrame(()=>map.invalidateSize());
+ const embedded=document.documentElement.classList.contains('dss-embedded-report');
+ const showStaticImage=src=>{
+  image.onload=()=>{image.hidden=false;slot.dataset.mapPending='false';slot.dataset.mapSource=embedded?'analysis-screenshot':'report-map-screenshot';};
+  image.onerror=()=>{slot.dataset.mapPending='error';};
+  image.src=src;
+  image.hidden=false;
+  image.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important';
+  slot.classList.remove('has-live-report-map');
+  slot.dataset.mapPending='loading';
+ };
+ if(embedded){
+  live.style.setProperty('display','none','important');
+  slot.classList.remove('has-live-report-map');
+  slot.dataset.mapPending=image.naturalWidth?'false':'waiting-analysis-screenshot';
+  return;
  }
- image.addEventListener('load',showImage);image.addEventListener('error',showLive);
- showLive();
- if(window.ResizeObserver)new ResizeObserver(()=>map.invalidateSize()).observe(slot);
+ let busy=false,timer;
+ const capture=async()=>{
+  if(busy)return;
+  busy=true;
+  try{
+   await window.dssWaitMapReady?.();
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   if(typeof window.html2canvas!=='function')throw Error('เครื่องมือบันทึกภาพแผนที่ยังไม่พร้อม');
+   const canvas=await window.html2canvas(live,{backgroundColor:'#f7f8fa',scale:2,useCORS:true,allowTaint:false,logging:false,ignoreElements:node=>node.classList?.contains('leaflet-control-container')});
+   const src=canvas.toDataURL('image/png');
+   if(!src.startsWith('data:image/png'))throw Error('สร้างภาพแผนที่ไม่สำเร็จ');
+   showStaticImage(src);
+  }catch(error){slot.dataset.mapPending='error';console.warn('Static DSS report map snapshot',error);}
+  finally{busy=false;}
+ };
+ const queue=()=>{clearTimeout(timer);timer=setTimeout(capture,300);};
+ live.style.setProperty('display','block','important');
+ capture();
+ map.on('moveend zoomend baselayerchange overlayadd overlayremove',queue);
 })();
 </script>
 <style>
@@ -4066,6 +4095,9 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
       target.draggable=false;
       slot.prepend(target);
     }
+    target.onload=()=>{slot.dataset.mapPending='false';};
+    target.onerror=()=>{slot.dataset.mapPending='error';};
+    target.decoding='sync';
     target.src=image;
     target.hidden=false;
     target.style.setProperty('display','block','important');
@@ -4077,6 +4109,9 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
     target.style.setProperty('height','100%','important');
     target.style.setProperty('object-fit','cover','important');
     slot.dataset.analysisContextId=state.coverageContextId||'';
+    slot.dataset.mapSource='analysis-screenshot';
+    slot.dataset.mapPending='loading';
+    slot.classList.remove('has-live-report-map');
     const open=slot.querySelector('#fbOpenMap');
     if(open)open.textContent='ดูแผนที่วิเคราะห์ฉบับเต็ม';
     const weather=document.getElementById('fbWeather');
@@ -4928,6 +4963,34 @@ html[data-report-theme="fire-purple"] body .dss-factory-page .dss-factory-table 
 }
 </style>
 <link rel="stylesheet" href="./dss-support-appendix.css?v=20261213-teal-black-map-sync-r4">
+
+<style id="dss-report-png-thin-typography-final">
+/* All report PNG pages use the same thin Sarabun weight, including section titles and table headings. */
+html body #report,html body #report *,
+html body #dssPageTwo,html body #dssPageTwo *,
+html body #dssPageThree,html body #dssPageThree *,
+html body .monitoring-report,html body .monitoring-report *,
+html body .dss-support-appendix,html body .dss-support-appendix *,
+html body .dss-factory-page,html body .dss-factory-page *,
+html body .support-complete-table,html body .support-complete-table *,
+html body .dss-factory-table,html body .dss-factory-table *{
+ font-family:"Sarabun",sans-serif!important;
+ font-weight:300!important;
+}
+html body #report table thead th,
+html body #dssPageTwo table thead th,
+html body #dssPageThree table thead th,
+html body .monitoring-report table thead th,
+html body .dss-support-appendix table thead th{
+ font-weight:300!important;
+}
+html.dss-embedded-report #fieldBriefMap #dssLiveMap{display:none!important;visibility:hidden!important}
+html.dss-embedded-report #fieldBriefMap #dashboardReportMapImage{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center!important;
+}
+</style>
 </body></html>
 
 
