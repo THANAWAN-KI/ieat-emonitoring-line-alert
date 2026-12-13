@@ -145,7 +145,7 @@
   const fireReportPage=document.documentElement.classList.contains('fire-document-page');
   const fireAnalysis=fireSources&&!fireReportPage;
   if(fireAnalysis&&!type.value)type.value='เหตุไฟไหม้';
-  const incidentMarkerSize=fireAnalysis?68:40;
+  const incidentMarkerSize=fireAnalysis?44:40;
   const externalLayer=fireSources&&new GraphicsLayer({title:'จุดข้อมูลในรัศมี',visible:!fireAnalysis});
   const windLayer=fireSources&&new GraphicsLayer({title:'ลูกศรทิศทางลม',listMode:'hide'});
   if(fireSources){map.add(externalLayer);map.add(windLayer);map.reorder(pinLayer,map.layers.length-1);}
@@ -192,7 +192,7 @@
     const overviewMaxScale={estate:600000,hospital:240000,fire:240000,police:180000,community:85000,school:45000,hydrant:24000,cctv:24000,business:7500};
     const host=$('coverageMapView').getBoundingClientRect();
     const blocked=[];
-    for(const element of [$('coverageMapView').querySelector('.fire-incident-name'),document.querySelector('.fire-map-detail'),$('coverageWind')]){
+    for(const element of [$('coverageMapView').querySelector('.fire-incident-name'),$('coverageWind')]){
       if(!element||element.closest('[hidden]'))continue;
       const box=element.getBoundingClientRect();
       if(box.width&&box.height)blocked.push({left:box.left-host.left-5,right:box.right-host.left+5,top:box.top-host.top-5,bottom:box.bottom-host.top+5});
@@ -698,7 +698,7 @@
       $('fireApplyRadius').disabled=false;
     }
     pinLayer.removeAll();
-    pin=new Graphic({geometry:point,symbol:fireAnalysis?{type:'picture-marker',url:fireIncidentPinUrl,width:56,height:incidentMarkerSize,yoffset:incidentMarkerSize*.45}:fireSources?markerSymbol(fireSources.incident,incidentMarkerSize):fireView?{type:'picture-marker',url:fireIncidentIcon,width:34,height:34}:{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 40"><defs><linearGradient id="pin" x2="1" y2="1"><stop stop-color="#ff9770"/><stop offset=".47" stop-color="#d44938"/><stop offset="1" stop-color="#7b202a"/></linearGradient></defs><path fill="url(#pin)" stroke="#fff" stroke-width="2" d="M16 1C8 1 2 7 2 15c0 10 14 24 14 24s14-14 14-24C30 7 24 1 16 1Z"/><circle cx="16" cy="15" r="8" fill="#fff"/><path stroke="#c64032" stroke-width="2.5" stroke-linecap="round" d="M16 10v6m0 4v.2"/></svg>'),width:26,height:34,yoffset:17}});
+    pin=new Graphic({geometry:point,symbol:fireAnalysis?{type:'picture-marker',url:fireIncidentPinUrl,width:incidentMarkerSize,height:incidentMarkerSize,yoffset:incidentMarkerSize/2}:fireSources?markerSymbol(fireSources.incident,incidentMarkerSize):fireView?{type:'picture-marker',url:fireIncidentIcon,width:34,height:34}:{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 40"><defs><linearGradient id="pin" x2="1" y2="1"><stop stop-color="#ff9770"/><stop offset=".47" stop-color="#d44938"/><stop offset="1" stop-color="#7b202a"/></linearGradient></defs><path fill="url(#pin)" stroke="#fff" stroke-width="2" d="M16 1C8 1 2 7 2 15c0 10 14 24 14 24s14-14 14-24C30 7 24 1 16 1Z"/><circle cx="16" cy="15" r="8" fill="#fff"/><path stroke="#c64032" stroke-width="2.5" stroke-linecap="round" d="M16 10v6m0 4v.2"/></svg>'),width:27.2,height:34,yoffset:17}});
     pinLayer.add(pin);
     view.closePopup();draw();if(!independent&&!fireSources)updateNearby();queueReport();
     if(!fireSources)view.goTo({target:point,zoom:Math.max(view.zoom,17)},{animate:false}).catch(()=>{});
@@ -717,8 +717,8 @@
         drag=null;
         if(!pin||picking||event.button>0)return;
         const screen=view.toScreen(pin.geometry),start=event.origin||event;
-        const halfWidth=fireAnalysis?26:17;
-        const markerHeight=fireAnalysis?incidentMarkerSize*.9:35;
+        const halfWidth=fireAnalysis?incidentMarkerSize/2+4:17;
+        const markerHeight=fireAnalysis?incidentMarkerSize:35;
         if(!screen||Math.abs(start.x-screen.x)>halfWidth||start.y<screen.y-markerHeight||start.y>screen.y+6)return;
         drag={pin,offsetX:screen.x-start.x,offsetY:screen.y-start.y};
         incidentRevision++;nearbyId++;auxiliaryId++;clearTimeout(syncTimer);
@@ -1455,41 +1455,7 @@
       ]}]}
     }))).catch(error=>console.warn('Monitoring stations',error));
     const view=new MapView({container:host,map,center:[101,14],zoom:5});
-    const detailBasemap=dedicatedFireAnalysis?'streets':'satellite';
-    let detailView,detailPin,detailLabel,detailPoint;
-    const positionDetailLabel=()=>{
-      const screen=detailView.toScreen(detailPoint);
-      positionFireIncidentLabel(detailLabel,screen,detailView.width,detailView.height,detailPin.symbol.height);
-    };
-    function updateDetailMap(point,symbol,title){
-      const panel=$('fireIncidentInset');
-      if(!panel||!symbol)return;
-      if(detailLabel)detailLabel.textContent=title||'จุดเกิดเหตุ';
-      if(point===detailPoint)return;
-      detailPoint=point;
-      if(!detailView){
-        const detailGraphics=new GraphicsLayer();
-        detailPin=new Graphic({geometry:point,symbol:symbol.clone()});
-        detailPin.symbol.width=36;
-        detailPin.symbol.height=43;
-        detailPin.symbol.yoffset=19;
-        detailLabel=el('div',title||'จุดเกิดเหตุ','fire-incident-name');
-        detailLabel.hidden=true;
-        panel.append(detailLabel);
-        detailGraphics.add(detailPin);
-        const detailMap=new ArcMap({basemap:detailBasemap,layers:[detailGraphics]});
-        panel.hidden=false;
-        detailView=new MapView({container:$('fireIncidentInsetView'),map:detailMap,center:point,zoom:17,
-          ui:{components:['attribution']},constraints:{rotationEnabled:false}});
-        detailView.when(()=>{
-          for(const property of ['viewpoint','width','height'])detailView.watch(property,positionDetailLabel);
-          positionDetailLabel();
-        }).catch(()=>{});
-        return;
-      }
-      detailPin.geometry=point;
-      detailView.center=point;
-    }
+    function updateDetailMap(){}
     const trafficServiceUrl=window.ieatFireTrafficServiceUrl;
     if(fireMapIcons&&!trafficServiceUrl){
       const trafficLink=el('a','ดูสภาพจราจรจาก กทพ.');
@@ -1605,7 +1571,7 @@
     };
 
     function resizeSupportSymbols(){
-      const baseSize=fireMapIcons?(view.scale>100000?26:view.scale>20000?30:view.scale>5000?34:38):(view.scale>100000?18:view.scale>20000?21:view.scale>5000?24:27);
+      const baseSize=fireMapIcons?(view.scale>100000?24:view.scale>20000?28:view.scale>5000?32:34):(view.scale>100000?18:view.scale>20000?21:view.scale>5000?24:27);
       support.forEach((item,index)=>{
         if(item.renderer?.symbol?.type!=='picture-marker')return;
         const def=supportDefinitions[index],size=fireView?baseSize:Math.max(9,baseSize-(['hydrant','cctv'].includes(def.id)?7:3));
@@ -1660,34 +1626,12 @@
       const width=1972,height=Math.max(1,Math.round(width*view.height/view.width));
       const callout=await window.ieatCoverageCalloutSnapshot?.();
       const shot=await view.takeScreenshot({format:transfer?'jpg':'png',quality:90,width,height});
-      let inset, insetBounds;
-      if(transfer&&detailView?.ready&&detailView.stationary&&!detailView.updating){
-        const host=view.container.getBoundingClientRect();
-        const bounds=detailView.container.getBoundingClientRect();
-        if(bounds.width&&bounds.height){
-          try{
-            const shot=await detailView.takeScreenshot({format:'jpg',quality:90});
-            inset=new Image();inset.src=shot.dataUrl;await inset.decode();
-            insetBounds={x:bounds.left-host.left,y:bounds.top-host.top,w:bounds.width,h:bounds.height};
-          }catch{inset=null;}
-        }
-      }
-      if(!callout&&!inset)return shot.dataUrl;
+      if(!callout)return shot.dataUrl;
       // ArcGIS screenshots omit HTML overlays. Paint the same label and leader onto the exported map.
       const image=new Image();image.src=shot.dataUrl;await image.decode();
       const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
       const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,width,height);
       ctx.save();ctx.scale(width/view.width,height/view.height);
-      if(inset){
-        const {x,y,w,h}=insetBounds;
-        ctx.drawImage(inset,x,y,w,h);
-        ctx.strokeStyle='#A5ADB5';ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);
-        ctx.fillStyle='#fff';ctx.fillRect(x,y+h-16,w,16);
-        ctx.fillStyle='#52616B';ctx.font='10px Sarabun, sans-serif';
-        const attribution=detailView.container.querySelector('.esri-attribution')?.innerText.replace(/\s+/g,' ').trim()||(detailBasemap==='streets'?'Esri World Street Map':'Esri World Imagery');
-        ctx.fillText(attribution,x+4,y+h-5,w-8);
-      }
-      if(!callout){ctx.restore();return canvas.toDataURL('image/jpeg',.9);}
       ctx.fillStyle=callout.background;
       if(callout.side){
         const left=callout.side==='right',x=left?callout.x:callout.x+callout.width,y=callout.y+callout.height/2;
@@ -2256,15 +2200,19 @@ $('searchButton').onclick=()=>{clearTimeout(searchTimer);changed();zoomMatches(t
 
   const style=symbolStyle(def,feature.properties||{}),s=style.symbol;
   if(s?.type==='esriPMS'&&s.imageData){
-   const width=Math.min(38,(s.width||20)*1.33),height=Math.min(38,(s.height||20)*1.33);
+   const sourceWidth=Math.max(1,Number(s.width)||20),sourceHeight=Math.max(1,Number(s.height)||20);
+   const scale=Math.min(1.33,38/Math.max(sourceWidth,sourceHeight));
+   const width=sourceWidth*scale,height=sourceHeight*scale;
    return L.marker(latlng,{icon:L.icon({iconUrl:'data:'+(s.contentType||'image/png')+';base64,'+s.imageData,iconSize:[width,height],iconAnchor:[width/2,height/2]})});
   }
   if(s?.type==='CIMSymbolReference'){
    const marker=s.symbol?.symbolLayers?.find(v=>v.type==='CIMVectorMarker'),frame=marker?.frame;
    if(marker&&frame){const w=frame.xmax-frame.xmin,h=frame.ymax-frame.ymin,paths=[];
     for(const graphic of marker.markerGraphics||[]){const paint=graphic.symbol?.symbolLayers?.find(v=>v.type==='CIMSolidFill')?.color||[210,9,98,255];const d=(graphic.geometry?.rings||graphic.geometry?.paths||[]).map(r=>'M'+r.map(p=>(p[0]-frame.xmin)+','+(frame.ymax-p[1])).join('L')+'Z').join('');paths.push('<path fill="rgb('+paint.slice(0,3).join(',')+')" fill-rule="evenodd" d="'+d+'"/>');}
-    const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+paths.join('')+'</svg>',size=Math.min(34,(marker.size||18)*1.33);
-    return L.marker(latlng,{icon:L.icon({iconUrl:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),iconSize:[size,size],iconAnchor:[size/2,size]})});
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+paths.join('')+'</svg>';
+    const maxSize=Math.min(34,(marker.size||18)*1.33),scale=maxSize/Math.max(w,h);
+    const width=w*scale,height=h*scale;
+    return L.marker(latlng,{icon:L.icon({iconUrl:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),iconSize:[width,height],iconAnchor:[width/2,height]})});
    }
   }
   return L.circleMarker(latlng,{radius:5,color:'#fff',weight:1,fillColor:style.fillColor,fillOpacity:1});
