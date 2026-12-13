@@ -797,7 +797,7 @@ html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView .coverage-wi
  const sub=document.createElement('p');sub.textContent='เลือกประเภทเหตุและค้นหาบริษัท เพื่อจัดทำรายงานในหน้านี้';
  heading.append(title,sub);
  frame.loading='lazy';frame.style.height='1800px';
- function reportUrl(){const url=new URL('./dss-report.html',location.href);url.searchParams.set('embedded','dashboard');url.searchParams.set('v','20261213-unified-report-typography-r1');url.searchParams.set('theme','fire-purple');const selected=estate?.selectedOptions[0];if(estate?.value&&selected)url.searchParams.set('estate',selected.textContent.trim());return url.href}
+ function reportUrl(){const url=new URL('./dss-report.html',location.href);url.searchParams.set('embedded','dashboard');url.searchParams.set('v','20261213-teal-black-map-sync-r2');url.searchParams.set('theme','fire-purple');const selected=estate?.selectedOptions[0];if(estate?.value&&selected)url.searchParams.set('estate',selected.textContent.trim());return url.href}
  // Load the embedded report only in the data workspace or on explicit report navigation.
  if(new URLSearchParams(location.search).get('view')==='data')frame.src=reportUrl();
  link.addEventListener('click',event=>{event.preventDefault();const url=reportUrl();if(frame.src!==url)frame.src=url;section.scrollIntoView({behavior:'smooth',block:'start'});});
@@ -1297,10 +1297,11 @@ body>footer{color:#0072cf;background:#f3f8fd;border-top:1px solid #deebf8;font-s
  const samePoint=!incident||snapshot&&Math.abs(snapshot.point.lat-incident.lat)<0.00001&&Math.abs(snapshot.point.lng-incident.lng)<0.00001;
  if(snapshot?.id){
    if(!samePoint)throw Error('พิกัดรายงานไม่ตรงกับผลค้นหา กรุณาค้นหาใหม่');
+   let image=null;
+   try{image=await window.ieatCaptureCoverageMap?.()}catch(error){console.warn('Capture current analysis map',error)}
+   if(image)return image;
    if(snapshot.mapImage)return snapshot.mapImage;
-   const image=await window.ieatCaptureCoverageMap?.();
-   if(!image)throw Error('แผนที่ผลค้นหายังไม่พร้อม');
-   return image;
+   throw Error('แผนที่ผลค้นหายังไม่พร้อม กรุณารอให้แผนที่วิเคราะห์โหลดครบ');
  }
  if(samePoint&&window.ieatCaptureCoverageMap){
    try{const image=await window.ieatCaptureCoverageMap();if(image)return image;}catch(error){console.warn('Risk Map capture',error);}
