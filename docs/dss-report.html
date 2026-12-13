@@ -3948,9 +3948,9 @@ html body #report#report#report#report .report-map-zoom-controls button{color:#3
  const embedded=document.documentElement.classList.contains('dss-embedded-report');
  const showStaticImage=src=>{
   image.onload=()=>{image.hidden=false;slot.dataset.mapPending='false';slot.dataset.mapSource=embedded?'analysis-screenshot':'report-map-screenshot';};
-  image.onerror=()=>{slot.dataset.mapPending='error';};
+  image.onerror=()=>{image.hidden=true;slot.dataset.mapPending='error';};
+  image.hidden=true;
   image.src=src;
-  image.hidden=false;
   image.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important';
   slot.classList.remove('has-live-report-map');
   slot.dataset.mapPending='loading';
@@ -3958,7 +3958,13 @@ html body #report#report#report#report .report-map-zoom-controls button{color:#3
  if(embedded){
   live.style.setProperty('display','none','important');
   slot.classList.remove('has-live-report-map');
-  slot.dataset.mapPending=image.naturalWidth?'false':'waiting-analysis-screenshot';
+  if(image.naturalWidth){
+   image.hidden=false;
+   slot.dataset.mapPending='false';
+  }else{
+   image.hidden=true;
+   slot.dataset.mapPending='waiting-analysis-screenshot';
+  }
   return;
  }
  let busy=false,timer;
@@ -4095,11 +4101,13 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
       target.draggable=false;
       slot.prepend(target);
     }
-    target.onload=()=>{slot.dataset.mapPending='false';};
-    target.onerror=()=>{slot.dataset.mapPending='error';};
-    target.decoding='sync';
+    target.onload=()=>{target.hidden=false;slot.dataset.mapPending='false';};
+    target.onerror=()=>{target.hidden=true;slot.dataset.mapPending='error';};
+    target.decoding='async';
+    target.hidden=true;
+    slot.dataset.mapSource='analysis-screenshot';
+    slot.dataset.mapPending='loading';
     target.src=image;
-    target.hidden=false;
     target.style.setProperty('display','block','important');
     target.style.setProperty('visibility','visible','important');
     target.style.setProperty('opacity','1','important');
@@ -4109,8 +4117,6 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
     target.style.setProperty('height','100%','important');
     target.style.setProperty('object-fit','cover','important');
     slot.dataset.analysisContextId=state.coverageContextId||'';
-    slot.dataset.mapSource='analysis-screenshot';
-    slot.dataset.mapPending='loading';
     slot.classList.remove('has-live-report-map');
     const open=slot.querySelector('#fbOpenMap');
     if(open)open.textContent='ดูแผนที่วิเคราะห์ฉบับเต็ม';
@@ -4989,6 +4995,18 @@ html.dss-embedded-report #fieldBriefMap #dashboardReportMapImage{
  display:block!important;visibility:visible!important;opacity:1!important;
  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
  object-fit:cover!important;object-position:center!important;
+}
+
+html.dss-embedded-report #fieldBriefMap[data-map-pending="loading"] #dashboardReportMapImage,
+html.dss-embedded-report #fieldBriefMap[data-map-pending="waiting-analysis-screenshot"] #dashboardReportMapImage,
+html.dss-embedded-report #fieldBriefMap[data-map-pending="error"] #dashboardReportMapImage{display:none!important}
+html.dss-embedded-report #fieldBriefMap[data-map-pending="waiting-analysis-screenshot"]::after{
+ content:"กำลังรับภาพแผนที่จากหน้าแผนที่วิเคราะห์…";position:absolute;inset:0;display:grid;place-items:center;
+ padding:16px;background:#f3f6f8;color:#5b6570;font:300 14px/1.5 Sarabun,sans-serif;text-align:center;
+}
+html.dss-embedded-report #fieldBriefMap[data-map-pending="error"]::after{
+ content:"ไม่สามารถโหลดภาพแผนที่ได้ กรุณากลับไปหน้าวิเคราะห์แล้วลองอีกครั้ง";position:absolute;inset:0;display:grid;place-items:center;
+ padding:16px;background:#f3f6f8;color:#5b6570;font:300 14px/1.5 Sarabun,sans-serif;text-align:center;
 }
 </style>
 </body></html>
