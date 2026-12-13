@@ -35,7 +35,7 @@
   "wastewater": "<path d=\"M18,28H14a2,2,0,0,1-2-2V18.41L4.59,11A2,2,0,0,1,4,9.59V6A2,2,0,0,1,6,4H26a2,2,0,0,1,2,2V9.59A2,2,0,0,1,27.41,11L20,18.41V26A2,2,0,0,1,18,28ZM6,6V9.59l8,8V26h4V17.59l8-8V6Z\"/>",
   "airWatch": "<path d=\"M21,15H8V13H21a3,3,0,1,0-3-3H16a5,5,0,1,1,5,5Z\"/><path d=\"M23,28a5.0057,5.0057,0,0,1-5-5h2a3,3,0,1,0,3-3H4V18H23a5,5,0,0,1,0,10Z\"/>",
   "waste": "<rect x=\"12\" y=\"12\" width=\"2\" height=\"12\"/><rect x=\"18\" y=\"12\" width=\"2\" height=\"12\"/><path d=\"M4,6V8H6V28a2,2,0,0,0,2,2H24a2,2,0,0,0,2-2V8h2V6ZM8,28V8H24V28Z\"/><rect x=\"12\" y=\"2\" width=\"8\" height=\"2\"/>",
-  "incident": '<g transform="scale(.0625)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"><path d="M256,80c-8.66,0-16.58,7.36-16,16l8,216a8,8,0,0,0,8,8h0a8,8,0,0,0,8-8l8-216C272.58,87.36,264.66,80,256,80Z"/><circle cx="256" cy="416" r="16"/></g>',
+  "incident": '<path d="M18 3c1.4 4.5-1.4 6.8.8 10 1.2-1.6 2.8-3.3 3.2-5.1 4.8 5.2 5.6 11.1 1.7 15.5-3.4 3.9-10.7 4.2-14.2.1-3.7-4.4-1.9-10.2 2.6-15.1.1 2.7 1 4.1 2.8 5.2C16.1 10.8 16.8 7.1 18 3Z"/>',
 };
   const incident={id:'incident',color:'#CE1126'};
   const windArrow='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 82" aria-hidden="true"><path d="M21 5 37 50 21 39 5 50Z" fill="#000000" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
