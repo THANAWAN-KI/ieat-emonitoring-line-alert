@@ -4765,4 +4765,38 @@ $('ec-copy').onclick=async()=>{if(!point())return;try{await navigator.clipboard.
 window.addEventListener('ieat-fire-nearby-updated',render);setInterval(render,1200);render();
 })();
 </script>
+<style id="ef-balanced-layout-20261213">
+/* Analysis only: report pages and map interaction remain unchanged. */
+html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{display:grid!important;grid-template-columns:minmax(320px, 36%) minmax(0,1fr)!important;gap:12px!important;align-items:stretch!important;margin:0!important}
+html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>#riskCoverage,
+html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>#coverageMap{box-sizing:border-box!important;min-width:0!important;margin:0!important;width:100%!important;padding:12px!important;max-width:none!important}
+html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel #coverageMap{display:flex!important;flex-direction:column!important;position:relative!important;top:auto!important;height:auto!important;min-height:0!important;max-height:none!important;align-self:stretch!important}
+html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel #coverageMapView{flex:1 0 auto!important;width:100%!important;height:clamp(460px,65vh,760px)!important;min-height:460px!important;max-height:none!important;border-radius:0!important}
+html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel #riskCoverage .coverage-incident-controls{gap:6px 8px!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .riskmap-overview-heading{margin:0 0 8px!important;padding:0 0 8px!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #coverageIncidentTitle{margin:0 0 6px!important;font-size:16px!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-step{margin:3px 0 0!important;padding:5px 0!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .ef-note{margin:4px 0!important;line-height:1.45}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #fireExternalList{max-height:210px!important;overflow:auto!important;overscroll-behavior:contain}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #fireExternalPlaces{margin:10px 0 0!important;padding-top:10px!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search{margin:10px 0 0!important;padding:8px!important}
+html.fire-analysis-page body #ef-command{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:12px 0!important;padding:12px!important;align-items:start}
+html.fire-analysis-page body #ef-command>h2,html.fire-analysis-page body #ef-command>#ec-location,html.fire-analysis-page body #ef-command>#ec-risk,html.fire-analysis-page body #ef-command>#ec-source,html.fire-analysis-page body #ef-command>#ec-distance,html.fire-analysis-page body #ef-command>h3,html.fire-analysis-page body #ef-command>#ec-checks,html.fire-analysis-page body #ef-command>.ef-note{grid-column:1/-1}
+html.fire-analysis-page body #ef-command>h3{margin:4px 0 0!important;padding-top:6px;border-top:1px solid #A6ADA8}
+html.fire-analysis-page body #ef-command>p{margin:0!important}
+html.fire-analysis-page body #ef-command>details{margin:0!important;border:1px solid #A6ADA8;padding:0 10px;min-width:0}
+html.fire-analysis-page body #ef-command>details:last-of-type{grid-column:2}
+html.fire-analysis-page body #ef-command>details>summary{padding:10px 0!important;min-height:42px}
+html.fire-analysis-page body #ef-command>details[open]{padding-bottom:10px}
+html.fire-analysis-page body #ef-command>#ec-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+html.fire-analysis-page body #ef-command>#ec-checks .ec-row{border:1px solid #D6D9D6;padding:8px;background:#F8F9F7}
+html.fire-analysis-page body #ef-command .ec-grid{gap:6px}
+html.fire-analysis-page body #ef-command .ec-card{padding:9px 10px;min-height:62px}
+html.fire-analysis-page body #ef-command .ec-card strong{font-size:16px}
+html.fire-analysis-page body #ef-command details .ec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.fire-analysis-page body #ef-monitor{margin:12px 0!important;padding:12px!important}
+html.fire-analysis-page body #ef-stations{grid-template-columns:repeat(3,minmax(0,1fr));max-height:480px;overflow:auto;overscroll-behavior:contain}
+@media(max-width:850px){html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr)!important;align-items:start!important}html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel #coverageMapView{flex:none!important;height:clamp(340px,55svh,520px)!important;min-height:340px!important}html.fire-analysis-page body #ef-command{grid-template-columns:minmax(0,1fr)}html.fire-analysis-page body #ef-command>details:last-of-type{grid-column:1}html.fire-analysis-page body #ef-command>#ec-checks{grid-template-columns:1fr}html.fire-analysis-page body #ef-stations{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}}
+@media(max-width:520px){html.fire-analysis-page body #ef-stations{grid-template-columns:1fr}html.fire-analysis-page body #ef-command .ec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}html.fire-analysis-page body #ef-command details .ec-grid{grid-template-columns:1fr}html.fire-analysis-page body #ef-command .ec-card{padding:7px;min-height:65px;font-size:12px}html.fire-analysis-page body #ef-command .ec-card strong{font-size:14px}}
+</style>
 </body></html>
