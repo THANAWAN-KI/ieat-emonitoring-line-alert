@@ -104,6 +104,15 @@
       (id==='incident'||id==='estate'?'<circle cx="18" cy="34" r="1.8" fill="'+bottom+'" stroke="#fff" stroke-width="1.25"/>':'')+'</svg>';
   }
 
+  // Flat operational symbols, isolated to the dedicated fire analysis screen.
+  const operationalColors={hospital:'#CE1141',fire:'#E76829',police:'#004B8D',community:'#199051',school:'#FFDD00',hydrant:'#0082CA',cctv:'#004B8D',estate:'#004B8D',business:'#004B8D',aqm:'#199051',wqm:'#0082CA',cem:'#E76829'};
+  function operationalBadge(category){
+    const {id}=category,color=operationalColors[id]||category.color||'#52616B',ink=id==='school'?'#333333':'#ffffff';
+    const paths={fire:'M4 10h15v14H4zM19 15h6l4 5v4H19M8 24a3 3 0 1 0 6 0m8 0a3 3 0 1 0 6 0M7 6h9M10 3v6',business:'M4 27V7h6v12l8-5v5l10-5v13H4M9 23h2m5 0h2m5 0h2',aqm:'M4 10h16a4 4 0 1 0-4-4M4 17h22a4 4 0 1 1-4 4M7 24h8',wqm:'M16 4C12 10 7 16 7 21a9 9 0 0 0 18 0c0-5-5-11-9-17Z',cem:'M4 27V15l8 4v-7l8 5V5h5v22H4M8 23h2m5 0h2',incident:'M17 3c2 6-5 8-3 13 2-1 3-4 4-6 5 5 7 9 6 13-2 8-14 9-17 1-2-5 1-11 5-15 0 4 1 5 2 6'};
+    const d=paths[id]||supportGlyphs[id];
+    const shape=d?'<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>':'<g fill="'+ink+'">'+(glyphs[id]||glyphs.environment)+'</g>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect x="2" y="2" width="32" height="32" rx="5" fill="'+color+'" stroke="white" stroke-width="2"/><g transform="translate(5 5) scale(.81)">'+shape+'</g></svg>';
+  }
   async function getJSON(url, signal) {
     const response = await fetch(url, { signal });
     if (!response.ok) throw Error('HTTP ' + response.status);
@@ -136,7 +145,7 @@
       const distance = distanceKm(lat, lng, coords.lat, coords.lon);
       if (!category || !name || distance > km) continue;
       const key = JSON.stringify([category.label, name, coords.lat.toFixed(4), coords.lon.toFixed(4)]);
-      seen.set(key, { category, name, distance, source:'OpenStreetMap', lat: coords.lat, lng: coords.lon, url: 'https://www.openstreetmap.org/' + item.type + '/' + item.id });
+      seen.set(key, { category, name, distance, source:'OpenStreetMap', phone: item.tags?.['contact:phone']||item.tags?.phone||'', lat: coords.lat, lng: coords.lon, url: 'https://www.openstreetmap.org/' + item.type + '/' + item.id });
     }
     return [...seen.values()].sort((a, b) => a.distance - b.distance);
   }
@@ -157,5 +166,5 @@
     };
   }
 
-  window.ieatFireAnalysisSources = { categories, incident, windArrow, badge, distanceKm, nearby, wind };
+  window.ieatFireAnalysisSources = { categories, incident, windArrow, badge, operationalBadge, operationalColors, distanceKm, nearby, wind };
 })();
