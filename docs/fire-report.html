@@ -4964,4 +4964,76 @@ html.fire-analysis-page #fireMapInfo .fire-support-key li{
   html.fire-analysis-page #fireMapInfo .fire-support-key img{width:28px!important;height:28px!important}
 }
 </style>
+
+<style id="fire-analysis-half-layout-and-ieat-red-20261213">
+/* Analysis workspace: equal columns on desktop; preserve stacked tablet/mobile layout. */
+@media (min-width:1051px){
+  html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:14px!important;
+    align-items:start!important;
+  }
+  html.fire-analysis-page body #riskmapOverviewPanel .coverage-map-layout>:is(#riskCoverage,#coverageMap){
+    width:100%!important;min-width:0!important;max-width:none!important;
+    box-sizing:border-box!important;
+  }
+}
+/* IEAT red action buttons in the analysis panel. */
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+  #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+  .report-search-actions>button,button[type="submit"]
+),
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:not(#fireNavigation){
+  background:#e4002b!important;
+  background-image:none!important;
+  border:1px solid #e4002b!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  box-shadow:none!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+  #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+  .report-search-actions>button,button[type="submit"]
+):is(:hover,:focus-visible):enabled,
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:not(#fireNavigation):is(:hover,:focus-visible):enabled{
+  background:#bd0024!important;
+  border-color:#bd0024!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+  #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+  .report-search-actions>button,button[type="submit"]
+):active:enabled,
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:active:enabled{
+  background:#a90020!important;border-color:#a90020!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+  #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+  .report-search-actions>button,button[type="submit"]
+):disabled,
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:disabled{
+  background:#e4002b!important;border-color:#e4002b!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;opacity:.48!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #fireBufferCategories button[aria-pressed=true]{
+  outline:2px solid #e4002b!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #fireExternalList button.fire-result-row:is(:hover,[aria-pressed=true]){
+  background:#fff0f2!important;border-bottom-color:#e4002b!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #coverageIncidentStatus:not(:empty){
+  background:#fff0f2!important;border-left-color:#e4002b!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel :is(button,a,input,select,summary):focus-visible{
+  outline-color:#e4002b!important;
+}
+@media(max-width:1050px){
+  html.fire-analysis-page body #riskmapOverviewPanel .coverage-map-layout{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+</style>
+
 </body></html>
