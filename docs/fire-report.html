@@ -4903,4 +4903,65 @@ html.fire-analysis-page #coverageMapView .esri-widget--button{background:#fff!im
   }
 }
 </style>
+
+<style id="fire-map-icon-family-polish-20261213">
+/* Consistent illustrated map symbols and a quieter map key. */
+html.fire-analysis-page #coverageMap .fire-map-key{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:9px 17px!important;margin:12px 0 0!important;padding:11px 14px!important;
+  border:1px solid #D7E0E5!important;border-radius:10px!important;
+  background:#FBFCFC!important;color:#334155!important;
+  box-shadow:0 2px 8px rgba(34,56,70,.045)!important;
+  font:500 12px/1.45 "Noto Sans Thai Looped",Sarabun,sans-serif!important;
+}
+html.fire-analysis-page #coverageMap .fire-map-key li{
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  min-height:26px!important;color:#334155!important;white-space:nowrap!important;
+}
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-incident-icon{
+  display:block!important;width:21px!important;height:27px!important;
+  object-fit:contain!important;flex:none!important;
+}
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-radius-1,
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-radius-3,
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-radius-5{
+  display:inline-block!important;width:25px!important;height:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  flex:none!important;
+}
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-radius-1{border-top:3px solid #D92D45!important}
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-radius-3{border-top:3px dashed #E58A28!important}
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-radius-5{border-top:3px solid #C69B22!important}
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-risk-12,
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-risk-fire,
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-risk-psm{
+  display:inline-block!important;width:12px!important;height:12px!important;
+  border-radius:3px!important;flex:none!important;
+}
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-risk-12{background:#2878B9!important}
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-risk-fire{background:#D92D45!important}
+html.fire-analysis-page #coverageMap .fire-map-key .fire-key-risk-psm{background:#E3B32C!important}
+html.fire-analysis-page #fireMapInfo .fire-support-key img{
+  width:30px!important;height:30px!important;object-fit:contain!important;flex:none!important;
+}
+html.fire-analysis-page #fireMapInfo .fire-support-key li{
+  gap:8px!important;min-height:34px!important;padding:3px 0!important;
+  border-bottom:1px solid #EDF1F3!important;color:#334155!important;
+  font:500 12px/1.4 "Noto Sans Thai Looped",Sarabun,sans-serif!important;
+}
+@media(min-width:651px){
+  html.fire-analysis-page #coverageMap:has(.fire-map-detail > :not([hidden])){
+    --fire-map-detail-bottom:18px;--fire-map-detail-edge:18px;--fire-map-detail-height:156px;
+  }
+  html.fire-analysis-page #coverageMap .fire-map-detail:has(> :not([hidden])){
+    width:min(248px,calc(100% - 36px))!important;
+    border:1px solid #CBD5DC!important;border-radius:10px!important;
+    box-shadow:0 5px 16px rgba(31,51,65,.16)!important;
+  }
+}
+@media(max-width:650px){
+  html.fire-analysis-page #coverageMap .fire-map-key{gap:7px 11px!important;padding:9px!important;font-size:11px!important}
+  html.fire-analysis-page #fireMapInfo .fire-support-key img{width:28px!important;height:28px!important}
+}
+</style>
 </body></html>
