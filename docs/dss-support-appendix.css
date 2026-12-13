@@ -58,3 +58,97 @@ html body .dss-factory-page.dss-factory-page :where(h1,h2,h3,p,span,small,strong
 
 .dss-factory-page .dss-factory-table{--factory-table-weight:300}
 html body .dss-factory-page .dss-factory-table :is(th,td,th *,td *){font-weight:var(--factory-table-weight)!important}
+
+
+/* Unified report typography and page styling · 2026-12-13 */
+:root{
+ --emcc-report-red:#E4002B;
+ --emcc-report-red-dark:#A30D2B;
+ --emcc-report-red-soft:#FFF0F2;
+ --emcc-report-line:#F1CDD3;
+ --emcc-report-ink:#263238;
+ --emcc-report-muted:#66717B;
+}
+html body :is(#report,#dssPageTwo,#dssPageThree,#dssAnalysisAppendixPreview,#dssFactoryReportPreview,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document,.toolbar){
+ font-family:"Sarabun",Tahoma,sans-serif!important;
+ font-size:16px!important;
+ font-weight:300!important;
+ line-height:1.5!important;
+ color:var(--emcc-report-ink)!important;
+}
+html body :is(#report,#dssPageTwo,#dssPageThree,#dssAnalysisAppendixPreview,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,b,em,a,li,label,button,input,select,textarea,th,td,caption,time,figcaption,dt,dd){
+ font-family:"Sarabun",Tahoma,sans-serif!important;
+ font-size:16px!important;
+ font-weight:300!important;
+ line-height:1.5!important;
+}
+html body :is(#report,#dssPageTwo,#dssPageThree,#dssAnalysisAppendixPreview,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(small,time,figcaption,caption,th,td,.p2-meta,.dss-factory-note,.dss-analysis-preview-meta,.dss-analysis-preview-note,.support-appendix-meta,.dss-page-footer,.caption,.subtle,.map-caption,.report-meta,.source-note,.footnote){
+ font-size:14px!important;
+ font-weight:300!important;
+ line-height:1.5!important;
+ color:var(--emcc-report-muted)!important;
+}
+html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document){
+ background:#fff!important;
+ color:var(--emcc-report-ink)!important;
+ border:1px solid var(--emcc-report-red)!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+}
+html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(h1,h2,h3,h4,h5,h6){
+ font-size:16px!important;
+ font-weight:300!important;
+ line-height:1.45!important;
+ color:var(--emcc-report-red-dark)!important;
+}
+html body :is(#report .fb-section>h2,#report #reportNearbySupport>h2,#dssPageTwo h2,#dssPageThree h2,.dss-factory-page h2,.dss-support-appendix h2,.dss-analysis-preview h2,.document h2){
+ padding:8px 10px!important;
+ margin:10px 0 8px!important;
+ background:var(--emcc-report-red-soft)!important;
+ border:0!important;
+ border-left:3px solid var(--emcc-report-red)!important;
+ color:var(--emcc-report-red-dark)!important;
+ -webkit-text-fill-color:var(--emcc-report-red-dark)!important;
+ font-size:16px!important;
+ font-weight:300!important;
+}
+html body :is(#report,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(.report-header,.fb-header,.fb-head,.p2-header,.support-appendix-header,header){
+ border-bottom:1px solid var(--emcc-report-red)!important;
+}
+html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(table,.support-complete-table,.dss-factory-table){
+ width:100%;
+ border-collapse:collapse!important;
+ font-family:"Sarabun",Tahoma,sans-serif!important;
+ font-size:14px!important;
+ font-weight:300!important;
+}
+html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(th,td){
+ border:1px solid var(--emcc-report-line)!important;
+ padding:6px 8px!important;
+ font-size:14px!important;
+ font-weight:300!important;
+ line-height:1.5!important;
+}
+html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(thead th,.support-complete-table th,.dss-factory-table th){
+ background:var(--emcc-report-red)!important;
+ border-color:var(--emcc-report-red)!important;
+ color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+ font-size:14px!important;
+ font-weight:300!important;
+}
+html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) tbody tr:nth-child(even){
+ background:#FFF8F9!important;
+}
+html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document) :is(.dss-page-footer,.support-appendix-meta,.p2-meta,.dss-factory-note,.dss-analysis-preview-meta,.dss-analysis-preview-note){
+ border-color:var(--emcc-report-line)!important;
+ color:var(--emcc-report-muted)!important;
+ font-size:14px!important;
+ font-weight:300!important;
+}
+@media print{
+ html body :is(#report,#dssPageTwo,#dssPageThree,.dss-factory-page,.dss-support-appendix,.dss-analysis-preview,.document){
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+ }
+}
