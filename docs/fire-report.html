@@ -187,13 +187,13 @@ html body header#ieatPortalHeader.standalone-dss-header {
 .coverage-map-layout,.coverage-map-layout * { border-radius:0!important; }
 </style>
 <style id="coverage-map-layout">
-.coverage-map-layout { max-width:1440px; margin:0 auto 24px; display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); align-items:start; gap:16px; }
+.coverage-map-layout { max-width:1600px; margin:0 auto 28px; display:grid; grid-template-columns:minmax(320px,.9fr) minmax(0,1.1fr); align-items:start; gap:22px; }
 .coverage-map-layout #riskCoverage { margin:0; min-width:0; }
-#coverageMap { min-width:0; padding:16px; border:1px solid #ebe3f0; background:#fff; scroll-margin-top:16px; }
-#coverageMap h2 { margin:0 0 6px; font-size:clamp(17px,2vw,22px); font-weight:600; }
-#coverageMapStatus,.coverage-map-note { color:#645b6c; margin:8px 0; font-size:13px; line-height:1.55; }
-#coverageMapView { width:100%; height:clamp(430px,65vh,700px); background:#f1eff3; overflow:hidden; }
-@media(max-width:850px){ .coverage-map-layout { grid-template-columns:minmax(0,1fr); } #coverageMapView { height:clamp(340px,58vh,550px); } }
+#coverageMap { min-width:0; padding:18px; border:1px solid #dce4eb; border-radius:14px; background:#fff; scroll-margin-top:16px; box-shadow:0 6px 22px rgba(23,42,58,.06); }
+#coverageMap h2 { margin:0 0 8px; color:#1f2937; font-size:clamp(18px,2vw,23px); font-weight:600; }
+#coverageMapStatus,.coverage-map-note { color:#64748b; margin:9px 0; font-size:13px; line-height:1.55; }
+#coverageMapView { width:100%; height:clamp(460px,68vh,760px); background:#edf2f6; overflow:hidden; border:1px solid #d8e1e8; border-radius:12px; }
+@media(max-width:850px){ .coverage-map-layout { grid-template-columns:minmax(0,1fr); gap:16px; } #coverageMapView { height:clamp(390px,62svh,620px); } }
 </style>
 <style id="coverage-incident-style">
 #coverageIncidentForm { margin:16px 0; padding:12px; border:1px solid #e2dce8; }
@@ -345,18 +345,72 @@ html body.fire-rail-collapsed #fireAlertSlot #hub-alert-button { font-size:0; }
 #coverageIncidentForm .coverage-place-actions { display:flex; flex-wrap:wrap; gap:8px; }
 #coverageMapView { position:relative; }
 #coverageWind:not([hidden]) {
-  position:absolute; z-index:4; inset:auto auto 34px 12px; display:flex; align-items:center; gap:9px;
-  max-width:min(310px,calc(100% - 84px)); box-sizing:border-box; pointer-events:none;
-  padding:8px 10px; border:1px solid #d5c9e0; border-radius:10px; background:#fff; color:#292035;
-  box-shadow:0 2px 8px #21142c2b; font:500 12px/1.45 Sarabun,sans-serif;
+  position:absolute; z-index:4; inset:auto auto 18px 14px; display:flex; align-items:center; gap:8px;
+  max-width:min(260px,calc(100% - 76px)); box-sizing:border-box; pointer-events:none;
+  padding:7px 9px; border:1px solid #d7e0e8; border-radius:9px; background:rgba(255,255,255,.96); color:#263746;
+  box-shadow:0 3px 10px rgba(25,45,62,.12); font:500 12px/1.4 Sarabun,sans-serif;
 }
 #coverageWind strong,#coverageWind small { display:block; }
-#coverageWind strong { color:#a51d2d; font-size:14px; }
-#coverageWind small { color:#50465a; }
+#coverageWind strong { color:#6b4b00; font-size:13px; }
+#coverageWind small { color:#64748b; font-size:11px; }
+#coverageWind small:not(:first-of-type) { display:none; }
 #coverageWind small:empty { display:none; }
 .coverage-wind-compass { flex:none; display:grid; justify-items:center; gap:2px; font-weight:700; }
-.coverage-wind-compass svg { transform-origin:center; }
+.coverage-wind-compass svg { width:24px; height:auto; max-height:46px; transform-origin:center; object-fit:contain; }
 .coverage-wind-compass:has(svg[hidden]) { display:none; }
+</style>
+<style id="fire-map-layout-final-20261213">
+@media(min-width:1051px){
+  html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{
+    display:grid!important;grid-template-columns:minmax(300px,32%) minmax(0,1fr)!important;
+    gap:18px!important;align-items:start!important;
+  }
+}
+html.fire-analysis-page body #riskmapOverviewPanel #coverageMap{
+  padding:14px!important;border:1px solid #dce4eb!important;border-radius:14px!important;
+  background:#fff!important;box-shadow:0 5px 18px rgba(23,42,58,.06)!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView{
+  background:#edf2f6!important;border:1px solid #d8e1e8!important;border-radius:12px!important;
+}
+@media(min-width:1051px){
+  html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView{
+    height:clamp(460px,68vh,760px)!important;min-height:460px!important;max-height:760px!important;
+  }
+}
+@media(min-width:851px) and (max-width:1050px){
+  html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView{
+    height:clamp(440px,58svh,620px)!important;min-height:440px!important;max-height:620px!important;
+  }
+}
+@media(max-width:850px){
+  html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView{
+    height:clamp(420px,62svh,620px)!important;min-height:420px!important;max-height:620px!important;
+  }
+}
+html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView #coverageWind:not([hidden]){
+  position:absolute!important;inset:auto auto 14px 14px!important;z-index:5!important;
+  width:auto!important;max-width:min(250px,calc(100% - 76px))!important;
+  margin:0!important;padding:7px 9px!important;gap:8px!important;
+  border:1px solid #d7e0e8!important;border-radius:10px!important;
+  background:rgba(255,255,255,.96)!important;color:#263746!important;
+  box-shadow:0 3px 10px rgba(25,45,62,.12)!important;
+  font:500 12px/1.4 Sarabun,sans-serif!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView #coverageWind strong{
+  color:#6b4b00!important;background:#fff8d6!important;border:0!important;
+  border-inline-start:3px solid #e3b32c!important;border-radius:0 5px 5px 0!important;
+  padding:3px 6px!important;margin:3px 0 4px!important;font-size:13px!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView #coverageWind small{
+  color:#64748b!important;font-size:11px!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView #coverageWind small:not(:first-of-type){
+  display:none!important;
+}
+html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView .coverage-wind-compass svg{
+  width:24px!important;height:auto!important;max-height:46px!important;object-fit:contain!important;
+}
 </style>
 </head>
 <body>
@@ -648,11 +702,6 @@ html body.fire-rail-collapsed #fireAlertSlot #hub-alert-button { font-size:0; }
 </div>
   <p id="coverageMapStatus" role="status">กำลังเตรียมแผนที่และชั้นข้อมูล…</p>
   <div id="coverageMapView" aria-label="แผนที่จุดเกิดเหตุและข้อมูลสนับสนุน"></div>
-  <div class="fire-map-detail">
-    <div id="fireIncidentInset" role="region" aria-label="แผนที่ซูมจุดเกิดเหตุ" hidden>
-      <div id="fireIncidentInsetView"></div>
-    </div>
-  </div>
   <div id="fireMapInfo" aria-label="คำอธิบายสัญลักษณ์แผนที่"></div>
   <div id="coverageWind" role="status" hidden>
     <div class="coverage-wind-compass" aria-hidden="true">
@@ -4201,34 +4250,14 @@ html.fire-analysis-page #coverageMapView :is(.esri-button,.esri-layer-list__visi
   outline-offset:-2px;
 }
 </style>
-<style id="fire-map-symbols-and-inset">
-.fire-map-detail,
-.fire-map-detail > [hidden]{display:none!important}
-html.fire-analysis-page #coverageMap:has(.fire-map-detail > :not([hidden])){
-  --fire-map-detail-bottom:40px;
-  --fire-map-detail-edge:24px;
-  --fire-map-detail-height:178px;
-}
-html.fire-analysis-page #coverageMap .fire-map-detail:has(> :not([hidden])){
-  position:absolute;z-index:5;right:var(--fire-map-detail-edge);bottom:var(--fire-map-detail-bottom);
-  width:min(280px,calc(100% - var(--fire-map-detail-edge) * 2));
-  height:var(--fire-map-detail-height);box-sizing:border-box;
-  display:grid!important;grid-template-columns:minmax(0,1fr);align-items:stretch;
-  padding:0;border:1px solid #A5ADB5!important;border-radius:4px!important;overflow:hidden;
-  background:#fff!important;color:#203741;
-  box-shadow:0 4px 14px #17374b2b,inset 0 1px 0 #fff;
-  backdrop-filter:blur(12px) saturate(135%);
-}
-html.fire-analysis-page #coverageMap #fireMapInfo .fire-map-key,html.fire-analysis-page #fireMapInfo .fire-support-key{color:#000}
-html.fire-analysis-page #fireIncidentInset{
-  position:relative;overflow:hidden;border:0;border-radius:0!important;background:#fff;
-}
-html.fire-analysis-page #fireIncidentInsetView{width:100%;height:100%}
+<style id="fire-map-symbols-and-legend">
+html.fire-analysis-page #fireMapInfo .fire-map-key,
+html.fire-analysis-page #fireMapInfo .fire-support-key{color:#1f2937}
 html.fire-analysis-page .fire-incident-name{
   position:absolute;z-index:3;box-sizing:border-box;padding:4px 9px;
   border:1px solid #e6dba3;border-radius:7px;background:#fff9d8;color:#524500;
   font:600 15px/1.25 Sarabun,Tahoma,sans-serif;overflow-wrap:anywhere;
-  box-shadow:0 2px 7px #37231d26;pointer-events:none;
+  box-shadow:0 2px 7px rgba(55,35,29,.15);pointer-events:none;
 }
 html.fire-analysis-page .fire-incident-name::before{
   content:"";position:absolute;top:50%;width:8px;height:8px;
@@ -4236,22 +4265,14 @@ html.fire-analysis-page .fire-incident-name::before{
 }
 html.fire-analysis-page .fire-incident-name[data-side="right"]::before{left:-5px}
 html.fire-analysis-page .fire-incident-name[data-side="left"]::before{right:-5px}
-html.fire-analysis-page #fireIncidentInset .fire-incident-name{display:none!important}
-html.fire-analysis-page #coverageMap:has(.fire-map-detail > :not([hidden])) .esri-ui-bottom-right{
-  bottom:calc(var(--fire-map-detail-bottom) + var(--fire-map-detail-height) + 8px);
-}
 html.fire-analysis-page #fireMapInfo .fire-support-key{margin:0 0 8px;padding:0;list-style:none}
 html.fire-analysis-page #fireMapInfo .fire-support-key li{display:flex;align-items:center;gap:6px}
-html.fire-analysis-page #fireMapInfo .fire-support-key img{width:26px;height:26px}
-html.fire-analysis-page #coverageMapView .esri-compass{border-radius:50%!important}
-@media(max-width:600px){
-  html.fire-analysis-page #coverageMap:has(.fire-map-detail > :not([hidden])){
-    --fire-map-detail-edge:10px;
-    --fire-map-detail-bottom:28px;
-    --fire-map-detail-height:144px;
-  }
-  html.fire-analysis-page #coverageMap .fire-map-detail:has(> :not([hidden])){width:min(230px,calc(100% - 64px))}
+html.fire-analysis-page #fireMapInfo .fire-support-key img,
+html.fire-analysis-page .fire-key-incident-icon{
+  width:26px;height:26px;max-width:26px;max-height:26px;
+  object-fit:contain;flex:0 0 auto;
 }
+html.fire-analysis-page #coverageMapView .esri-compass{border-radius:50%!important}
 </style>
 <style id="fire-map-tool-cards">
 html.fire-analysis-page #coverageMapView{
@@ -4632,13 +4653,7 @@ html:is(.fire-document-page,.fire-inline-report-open) body #riskmapReportPanel #
     min-height:44px!important;
   }
   html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel #coverageMapView {
-    height:clamp(190px,30svh,250px)!important;min-width:0;
-  }
-  html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel #coverageMap:has(.fire-map-detail > :not([hidden])) {
-    --fire-map-detail-height:72px;
-  }
-  html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel #coverageMap .fire-map-detail:has(> :not([hidden])) {
-    width:min(104px,40%);
+    height:clamp(420px,58svh,620px)!important;min-width:0;min-height:420px!important;max-height:620px!important;
   }
   html body #riskmapReportPanel :is(#emergencyReportPage,#emergencyReportFrame,#riskMapLinePanel) {
     min-width:0!important;max-width:100%!important;box-sizing:border-box;
@@ -4971,16 +4986,6 @@ html.fire-analysis-page #fireMapInfo .fire-support-key li{
   gap:8px!important;min-height:34px!important;padding:3px 0!important;
   border-bottom:1px solid #EDF1F3!important;color:#334155!important;
   font:500 12px/1.4 "Noto Sans Thai Looped",Sarabun,sans-serif!important;
-}
-@media(min-width:651px){
-  html.fire-analysis-page #coverageMap:has(.fire-map-detail > :not([hidden])){
-    --fire-map-detail-bottom:18px;--fire-map-detail-edge:18px;--fire-map-detail-height:156px;
-  }
-  html.fire-analysis-page #coverageMap .fire-map-detail:has(> :not([hidden])){
-    width:min(248px,calc(100% - 36px))!important;
-    border:1px solid #CBD5DC!important;border-radius:10px!important;
-    box-shadow:0 5px 16px rgba(31,51,65,.16)!important;
-  }
 }
 @media(max-width:650px){
   html.fire-analysis-page #coverageMap .fire-map-key{gap:7px 11px!important;padding:9px!important;font-size:11px!important}
