@@ -607,8 +607,8 @@ html body.fire-rail-collapsed #fireAlertSlot #hub-alert-button { font-size:0; }
   <h2 id="coverageMapTitle">แผนที่พื้นที่รอบจุดเกิดเหตุ</h2>
   <div class="coverage-basemap-control"><label for="coverageBasemap">แผนที่พื้นฐาน</label>
     <select id="coverageBasemap" disabled aria-label="เลือกแผนที่พื้นฐาน">
-      <option value="gray-vector">สีเทาอ่อน · โทนแดชบอร์ด</option>
-      <option value="streets" selected>World Street Map</option>
+      <option value="gray-vector" selected>แผนที่สีอ่อน · Light Gray</option>
+      <option value="streets">World Street Map</option>
       <option value="topo-vector">ภูมิประเทศ</option>
       <option value="streets-navigation-vector">แผนที่ถนนโทนอ่อน</option>
       <option value="streets-vector">แผนที่ถนน</option>
@@ -617,6 +617,7 @@ html body.fire-rail-collapsed #fireAlertSlot #hub-alert-button { font-size:0; }
       <option value="dark-gray-vector">แผนที่สีเข้ม</option>
     </select>
     <div id="fireBasemapChoices" aria-label="แผนที่พื้นฐาน" hidden>
+      <button type="button" value="gray-vector"><span style="--preview:url(https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/16/30277/51032)"></span>แผนที่สีอ่อน</button>
       <button type="button" value="streets"><span style="--preview:url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/16/30277/51032')"></span>World Street Map</button>
       <button type="button" value="hybrid"><span style="--preview:url('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/16/30277/51032'),url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/30277/51032')"></span>ผสม</button>
       <button type="button" value="satellite"><span style="--preview:url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/30277/51032')"></span>ดาวเทียม</button>
@@ -4773,4 +4774,40 @@ html body #fireGeoHubHeader nav.local-tabs>a[data-nav][aria-current=page]{backgr
 html body #fireGeoHubHeader nav.local-tabs>a[data-nav]:focus-visible{outline:2px solid #69B6D5!important;outline-offset:2px}
 html body #fireGeoHubHeader nav.local-tabs>a[data-nav] img{flex:none}
 </style>
+
+<style id="fire-emergency-map-polish-20261213">
+/* Light tactical cartography; keep existing GIS services, layers and interactions. */
+html.fire-analysis-page body #riskmapOverviewPanel #coverageMap{background:#fff!important;border:1px solid #d7e0e7!important;border-radius:14px!important;box-shadow:0 5px 20px rgba(28,48,66,.06)!important;padding:14px!important}
+html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView{height:clamp(500px,68vh,820px)!important;min-height:500px!important;background:#edf1f4!important;border:1px solid #d5dfe6!important;border-radius:12px!important;overflow:hidden!important}
+html.fire-analysis-page #coverageMapView .esri-view-surface,html.fire-analysis-page #coverageMapView .esri-view-surface canvas{border-radius:12px!important}
+html.fire-analysis-page #coverageMapView :is(.esri-widget--button,.esri-expand__container,.esri-popup__main-container){background:#fff!important;color:#243746!important;border:1px solid #d6e0e7!important;border-radius:10px!important;box-shadow:0 3px 12px rgba(29,52,70,.14)!important}
+html.fire-analysis-page #coverageMapView .esri-widget--button:hover{background:#eaf4f8!important;color:#075985!important}
+html.fire-analysis-page #coverageMapView .esri-widget--button:focus-visible{outline:2px solid #1685a8!important;outline-offset:2px}
+html.fire-analysis-page #coverageMapView .esri-expand__content-container:has(.fire-layer-panel),html.fire-analysis-page #coverageMapView .esri-expand__content-container:has(.coverage-basemap-control){background:rgba(255,255,255,.97)!important;border:1px solid #d5e0e7!important;border-radius:14px!important;box-shadow:0 8px 26px rgba(24,47,65,.16)!important;backdrop-filter:blur(10px)!important}
+html.fire-analysis-page #coverageMapView .fire-layer-panel{width:min(330px,calc(100vw - 94px))!important;max-height:min(64vh,560px)!important;padding:12px!important;background:#fff!important;color:#263746!important}
+html.fire-analysis-page #coverageMapView .fire-layer-panel h3{margin:0 0 5px!important;padding:0 0 9px!important;border-bottom:1px solid #e1e8ed!important;color:#123b55!important;font-size:15px!important;font-weight:700!important}
+html.fire-analysis-page #coverageMapView .fire-dss-layer-note{margin:0 0 10px!important;color:#647786!important;font-size:11px!important;line-height:1.55!important}
+html.fire-analysis-page #coverageMapView .fire-layer-panel .esri-layer-list__item{border-bottom:1px solid #edf1f4!important;background:#fff!important}
+html.fire-analysis-page #coverageMapView .fire-layer-panel .esri-layer-list__item-title{color:#263746!important;font-size:12px!important;font-weight:600!important}
+html.fire-analysis-page #coverageMapView .fire-layer-panel .esri-layer-list__item--invisible .esri-layer-list__item-title{color:#84919b!important}
+html.fire-analysis-page #coverageMapView .fire-layer-panel .esri-layer-list__visible-toggle{color:#08799d!important;border-radius:7px!important}
+html.fire-analysis-page #coverageMapView .fire-layer-panel .esri-layer-list__visible-toggle:hover{background:#e8f4f8!important}
+html.fire-analysis-page #fireBasemapChoices{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+html.fire-analysis-page #fireBasemapChoices button{min-width:0!important;padding:4px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#314657!important;font:600 11px/1.4 "Noto Sans Thai Looped",Sarabun,sans-serif!important}
+html.fire-analysis-page #fireBasemapChoices button:hover{background:#f1f7fa!important}
+html.fire-analysis-page #fireBasemapChoices span{aspect-ratio:1.35!important;margin-bottom:6px!important;border:2px solid #dbe4ea!important;border-radius:8px!important;background-color:#eef2f4!important}
+html.fire-analysis-page #fireBasemapChoices button[aria-pressed=true]{background:#eaf4f8!important;border-color:#1685a8!important;color:#075985!important}
+html.fire-analysis-page #fireBasemapChoices button[aria-pressed=true] span{border:2px solid #08799d!important;box-shadow:0 0 0 2px #d7edf5!important}
+html.fire-analysis-page #coverageMapView #coverageWind:not([hidden]){inset:12px 62px auto auto!important;bottom:auto!important;left:auto!important;width:min(300px,calc(100% - 90px))!important;max-width:300px!important;display:flex!important;align-items:center!important;gap:10px!important;padding:10px 12px!important;border:1px solid #d5e0e7!important;border-left:4px solid #1685a8!important;border-radius:12px!important;background:rgba(255,255,255,.97)!important;color:#263746!important;box-shadow:0 5px 18px rgba(24,47,65,.14)!important;font:500 12px/1.5 "Noto Sans Thai Looped",Sarabun,sans-serif!important}
+html.fire-analysis-page #coverageMapView #coverageWind strong{color:#075985!important;font-size:15px!important;font-weight:700!important}
+html.fire-analysis-page #coverageMapView #coverageWind small{color:#647786!important;font-size:10px!important}
+html.fire-analysis-page #coverageMapView .coverage-wind-compass{color:#075985!important}
+html.fire-analysis-page #coverageMapView .fire-incident-name{max-width:min(260px,55vw)!important;padding:7px 10px!important;border:1px solid #d4a1a7!important;border-radius:9px!important;background:#fff!important;color:#7f1d2d!important;box-shadow:0 3px 12px rgba(83,25,35,.16)!important;font:700 12px/1.4 "Noto Sans Thai Looped",Sarabun,sans-serif!important}
+html.fire-analysis-page #coverageMapView .esri-popup__main-container{max-width:min(360px,calc(100vw - 36px))!important;border-radius:12px!important}
+html.fire-analysis-page #coverageMapView .esri-popup__header-title{color:#123b55!important;font-weight:700!important}
+html.fire-analysis-page #coverageMapView .esri-popup__content{color:#334b5b!important;line-height:1.6!important}
+html.fire-analysis-page #coverageMapView .esri-attribution{font-size:10px!important;color:#647786!important}
+@media(max-width:650px){html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView{height:clamp(420px,62vh,620px)!important;min-height:420px!important}html.fire-analysis-page #fireBasemapChoices{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.fire-analysis-page #coverageMapView #coverageWind:not([hidden]){inset:10px 54px auto auto!important;width:min(230px,calc(100% - 72px))!important;padding:7px 8px!important;font-size:10px!important}}
+</style>
+
 </body></html>
