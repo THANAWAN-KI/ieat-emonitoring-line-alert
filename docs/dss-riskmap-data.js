@@ -1345,7 +1345,8 @@
       styledBasemap=basemap;
       styleNavigationBasemap(basemap).catch(error=>console.warn('Fire navigation basemap palette:',error));
     }
-    if(dedicatedFireAnalysis&&$('coverageBasemap'))$('coverageBasemap').value=referenceBasemap;\n    const map=new ArcMap({basemap:dedicatedFireAnalysis?referenceBasemap:($('coverageBasemap')?.value||'gray-vector'),layers:[parcelGroup,group('ความเสี่ยงโรงงาน',risks),group('ข้อมูลภูมิศาสตร์เสริม · GISTDA',supplemental),group('หน่วยสนับสนุนเหตุฉุกเฉิน',support),group('ขอบเขตนิคมอุตสาหกรรม',[center])]});
+    if(dedicatedFireAnalysis&&$('coverageBasemap'))$('coverageBasemap').value=referenceBasemap;
+    const map=new ArcMap({basemap:dedicatedFireAnalysis?referenceBasemap:($('coverageBasemap')?.value||'gray-vector'),layers:[parcelGroup,group('ความเสี่ยงโรงงาน',risks),group('ข้อมูลภูมิศาสตร์เสริม · GISTDA',supplemental),group('หน่วยสนับสนุนเหตุฉุกเฉิน',support),group('ขอบเขตนิคมอุตสาหกรรม',[center])]});
     if(fireView)window.ieatMonitoringReport.load().then(dataset=>map.add(new GeoJSONLayer({
       url:URL.createObjectURL(new Blob([JSON.stringify({type:'FeatureCollection',features:dataset.features})],{type:'application/json'})),
       title:'สถานี e-Monitoring',
