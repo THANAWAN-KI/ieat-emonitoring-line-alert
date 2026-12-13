@@ -1272,7 +1272,7 @@
     [zones,businesses,eppZones].forEach(item=>{item.labelsVisible=false;});
     const fireRiskFillColors=[[40,120,185,.045],[217,45,69,.055],[227,179,44,.05]];
     const risks=riskFields.map((f,i)=>layer(eppPath,f.label,{
-      visible:dedicatedFireAnalysis||!fireView,minScale:fireView?35000:1000000,
+      visible:!dedicatedFireAnalysis&&!fireView,minScale:fireView?35000:1000000,
       symbol:{type:'simple-fill',
         color:dedicatedFireAnalysis?fireRiskFillColors[i]:[0,0,0,0],
         outline:{color:dedicatedFireAnalysis?['#2878B9','#D92D45','#E3B32C'][i]:f.color,
