@@ -5502,4 +5502,266 @@ html.fire-analysis-page body #coverageMapView .esri-feature__field-header{
 }
 </style>
 
+
+<style id="fire-dashboard-tabs-report-line-cohesion-20261213">
+/* Match the E-Monitoring dashboard navigation: white bar, blue active underline. */
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs{
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  width:100%!important;
+  min-height:50px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0 26px!important;
+  box-sizing:border-box!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  background:#fff!important;
+  border:0!important;
+  border-bottom:1px solid #E5E7EB!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  scrollbar-width:thin;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav]{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-width:112px!important;
+  min-height:50px!important;
+  margin:0!important;
+  padding:0 18px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-bottom:2px solid transparent!important;
+  border-radius:0!important;
+  background:#fff!important;
+  color:#667085!important;
+  font:400 14px/1.4 "Sarabun",sans-serif!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  box-shadow:none!important;
+  transition:color .16s ease,border-color .16s ease,background .16s ease!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav] .neo-nav-icon{
+  width:18px!important;
+  height:18px!important;
+  flex:0 0 18px!important;
+  color:currentColor!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav][aria-current="page"],
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav][aria-selected="true"]{
+  color:#3268E8!important;
+  background:#fff!important;
+  border:0!important;
+  border-bottom:2px solid #3268E8!important;
+  font-weight:500!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav]:hover{
+  color:#3268E8!important;
+  background:#F6F8FF!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav]:focus-visible{
+  outline:2px solid #3268E8!important;
+  outline-offset:-3px!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapOverviewPanel[hidden],
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel[hidden],
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel[hidden]{
+  display:none!important;
+}
+
+/* Keep the report, analysis and LINE workspaces visually related. */
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel .fire-report-header{
+  display:block!important;
+  margin:0 0 14px!important;
+  padding:14px 16px!important;
+  border:1px solid #E1E7EF!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:0 2px 10px rgba(16,24,40,.045)!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel .fire-report-header h1{
+  margin:0 0 5px!important;
+  color:#253247!important;
+  font:600 19px/1.4 "Sarabun",sans-serif!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel #fireReturnToAnalysis{
+  display:none!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel #fireReportStatus{
+  margin:0!important;
+  color:#667085!important;
+  font:300 13px/1.5 "Sarabun",sans-serif!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel #emergencyReportPage{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:14px!important;
+  box-sizing:border-box!important;
+  border:1px solid #E1E7EF!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:0 2px 10px rgba(16,24,40,.045)!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel #coverageReportTitle{
+  margin:0 0 6px!important;
+  color:#253247!important;
+  font:600 18px/1.45 "Sarabun",sans-serif!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel #coverageReportHint{
+  margin:0 0 12px!important;
+  color:#667085!important;
+  font:300 13px/1.6 "Sarabun",sans-serif!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel #emergencyReportFrame{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  border:0!important;
+  background:#fff!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel .report-workspace-bottom{
+  margin:0!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel .report-workspace-bottom>section{
+  border:1px solid #E1E7EF!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:0 2px 10px rgba(16,24,40,.035)!important;
+}
+
+/* LINE copy workspace uses the same quiet card language and blue action colour. */
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel{
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:16px!important;
+  box-sizing:border-box!important;
+  border:1px solid #E1E7EF!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:0 2px 10px rgba(16,24,40,.045)!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel .fire-line-tab-intro{
+  margin:0 0 14px!important;
+  padding:10px 13px!important;
+  border:0!important;
+  border-left:3px solid #3268E8!important;
+  border-radius:0 6px 6px 0!important;
+  background:#F2F6FF!important;
+  color:#475467!important;
+  font:300 13px/1.65 "Sarabun",sans-serif!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel{
+  display:grid!important;
+  gap:9px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel h3{
+  margin:0 0 3px!important;
+  color:#253247!important;
+  font:600 17px/1.45 "Sarabun",sans-serif!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel label{
+  margin:3px 0 0!important;
+  color:#475467!important;
+  font:400 13px/1.5 "Sarabun",sans-serif!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel :is(select,textarea){
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:10px 12px!important;
+  border:1px solid #D7DFE8!important;
+  border-radius:7px!important;
+  background:#FBFCFE!important;
+  color:#344054!important;
+  font:300 14px/1.6 "Sarabun",sans-serif!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel textarea{
+  min-height:230px!important;
+  resize:vertical!important;
+  white-space:pre-wrap!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel #riskMapLineCopy{
+  justify-self:start!important;
+  min-width:190px!important;
+  min-height:44px!important;
+  margin-top:3px!important;
+  padding:10px 18px!important;
+  border:0!important;
+  border-radius:7px!important;
+  background:#3268E8!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font:500 14px/1.4 "Sarabun",sans-serif!important;
+  cursor:pointer!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel #riskMapLineCopy:hover:enabled{
+  background:#2456CC!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel #riskMapLineCopy:disabled{
+  opacity:.48!important;
+  cursor:not-allowed!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLineStatus{
+  margin:0!important;
+  color:#667085!important;
+  font:300 12px/1.6 "Sarabun",sans-serif!important;
+}
+@media(max-width:760px){
+  html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs{
+    gap:0!important;
+    padding:0 8px!important;
+  }
+  html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav]{
+    flex:1 0 auto!important;
+    min-width:0!important;
+    min-height:48px!important;
+    padding:0 10px!important;
+    gap:6px!important;
+    font-size:13px!important;
+  }
+  html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav] .neo-nav-icon{
+    width:17px!important;height:17px!important;flex-basis:17px!important;
+  }
+  html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel #emergencyReportPage,
+  html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel{
+    padding:10px!important;
+  }
+  html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel #riskMapLineCopy{
+    width:100%!important;
+  }
+}
+@media print{
+  html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs{
+    display:none!important;
+  }
+}
+</style>
+
 </body></html>
