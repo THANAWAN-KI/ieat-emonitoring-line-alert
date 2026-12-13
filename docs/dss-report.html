@@ -26,10 +26,10 @@ html.dss-embedded-report .editor,html.dss-embedded-report #dssReportWorkbench{di
 :root{--p:#64249b;--p2:#f5effa;--red:#c31543;--ink:#25232a;--muted:#6c6871;--line:#ddd8e2;--blue:#eaf4ff;--green:#18794e}*{box-sizing:border-box}body{margin:0;background:#f3f4f7;color:var(--ink);font-family:"Sarabun",sans-serif;font-size:18px}.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:14px}.top h1{font-size:23px;margin:0}.top span{color:var(--muted);font-size:16px}.top-actions{margin-left:auto;display:flex;gap:8px}button{font:600 17px inherit;border:0;border-radius:9px;padding:10px 16px;cursor:pointer}.primary{background:var(--p);color:#fff}.secondary{background:#fff;color:var(--p);border:1px solid var(--p)}.workspace{max-width:1500px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:minmax(320px,430px) minmax(700px,1fr);gap:18px;align-items:start}.editor{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;max-height:calc(100vh - 92px);overflow:auto;position:sticky;top:82px}.editor h2{font-size:20px;margin:0 0 12px;color:var(--p)}.group{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.group h3{font-size:18px;margin:0 0 8px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{margin-bottom:8px}.field label{display:block;font-size:14px;font-weight:600;margin-bottom:3px;color:#4d4952}.field input,.field textarea,.field select{width:100%;border:1px solid #cbc6cf;border-radius:7px;padding:8px 10px;font:16px "Sarabun",sans-serif;background:#fff}.field textarea{min-height:64px;resize:vertical}.hint{font-size:13px;color:var(--muted);margin:5px 0}.mini-actions{display:flex;gap:7px;flex-wrap:wrap}.mini-actions button{font-size:14px;padding:7px 10px}.report-wrap{overflow:auto;padding-bottom:20px}.report{width:1050px;min-height:1485px;background:#fff;margin:0 auto;padding:48px 50px 35px;box-shadow:0 4px 24px #27212d1a}.report-header{border-bottom:4px solid var(--p);padding-bottom:18px}.report-header h1{font-size:34px;margin:0;line-height:1.15}.report-header p{font-size:20px;color:#666;margin:5px 0 0}.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.meta{background:#f7f3f9;border:1px solid #e3d7e9;border-radius:10px;padding:12px 14px}.meta small{display:block;color:#6d6870;font-size:15px}.meta b{font-size:18px;line-height:1.2}.section-title{color:var(--p);font-size:24px;font-weight:700;margin:21px 0 9px}.company{border:1px solid var(--line);border-radius:11px;overflow:hidden}.row{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row b,.row span{padding:9px 12px}.row b{background:#f7f7f7}.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.event-card{border:1px solid var(--line);border-radius:10px;padding:10px}.event-card small{display:block;color:var(--muted)}.map-weather{display:grid;grid-template-columns:1.55fr .85fr;gap:12px}.mapbox{border:1px solid var(--line);border-radius:11px;overflow:hidden}.map{height:300px;background:#eef1f4}.map-caption{padding:8px 11px;font-size:14px;color:var(--muted)}.weather{border:1px solid #9dc8ee;background:var(--blue);border-radius:11px;padding:15px}.weather .temp{font-size:38px;font-weight:700;color:#1769aa}.wind-arrow{display:inline-block;font-size:42px;color:#1769aa;transform-origin:center}.weather p{margin:4px 0}.support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.support{border:1px solid var(--line);border-radius:10px;padding:11px;min-height:93px}.support b{display:block;color:var(--p);font-size:18px}.support strong{font-size:20px}.support span{display:block;color:var(--muted);font-size:14px}.note{border:1px solid #d4bce5;background:#fbf8fd;border-radius:10px;padding:13px;margin-top:20px;font-size:15px}.loading{display:none;position:fixed;inset:0;background:#ffffffdf;z-index:3000;place-items:center;color:var(--p);font-size:22px;font-weight:700}.loading.show{display:grid}.leaflet-control-attribution{font-size:9px}@media(max-width:1050px){.workspace{display:block;padding:0}.editor{position:static;max-height:none;border-radius:0}.report-wrap{padding:14px}.top span{display:none}}@media print{.top,.editor{display:none}.workspace{display:block;margin:0;padding:0}.report-wrap{padding:0}.report{box-shadow:none;margin:0}}
 
 .incident-div-icon{background:transparent!important;border:0!important}
-.incident-pin{width:28px;height:28px;background:#d20962;border:3px solid #fff;border-radius:50% 50% 50% 0;box-shadow:0 2px 7px rgba(0,0,0,.55);transform:rotate(-45deg)}
+.incident-pin{width:28px;height:28px;background:#0085ad;border:3px solid #fff;border-radius:50% 50% 50% 0;box-shadow:0 2px 7px rgba(0,0,0,.55);transform:rotate(-45deg)}
 .incident-pin:after{content:'';position:absolute;width:8px;height:8px;left:7px;top:7px;background:#fff;border-radius:50%}
-.incident-tooltip{background:#fff!important;border:2px solid #d20962!important;color:#222!important;font-size:12px!important;font-weight:700!important;padding:4px 7px!important;box-shadow:0 2px 6px rgba(0,0,0,.25)!important}
-.incident-tooltip:before{border-top-color:#d20962!important}
+.incident-tooltip{background:#fff!important;border:2px solid #0085ad!important;color:#222!important;font-size:12px!important;font-weight:700!important;padding:4px 7px!important;box-shadow:0 2px 6px rgba(0,0,0,.25)!important}
+.incident-tooltip:before{border-top-color:#0085ad!important}
 /* Black report-grid borders matching the DSS reference */
 :root{--line:#000}
 body{background:#fff}
@@ -1600,7 +1600,9 @@ async function downloadReportPng(){
   if(new URLSearchParams(location.search).get('embedded')==='dashboard'&&parent.ieatCoverageReport&&parent.ieatCoverageReport.status!=='ready')throw Error('กรุณารอผลค้นหาและรายงานอัปเดตครบก่อนดาวน์โหลด');
   if(window.dssIncidentContextPending)throw Error('กำลังอัปเดตรายงานตามผลค้นหา กรุณารอสักครู่');
   if(!validPoint()||(state.company===defaults.company&&state.positionSource!=='manual'))throw Error('กรุณาเลือกโรงงานก่อนดาวน์โหลด');
-  const fireSnapshot=new URLSearchParams(location.search).get('embedded')==='dashboard'&&parent.ieatCoverageReport?.mapImage;
+  const embeddedDashboard=new URLSearchParams(location.search).get('embedded')==='dashboard'&&parent!==window;
+  const activeReport=embeddedDashboard?parent.ieatCoverageReport:null;
+  const fireSnapshot=embeddedDashboard&&activeReport?.status==='ready';
   if(!fireSnapshot){
    await loadWeather();
    if(!state.weatherTime)throw Error('ยังโหลดสภาพอากาศล่าสุดไม่ได้ กรุณาลองดาวน์โหลดอีกครั้ง');
@@ -1610,13 +1612,22 @@ async function downloadReportPng(){
   if(window.dssRefreshPageTwo)await window.dssRefreshPageTwo();
   render();await document.fonts.ready;
   if(typeof html2canvas!=='function')throw Error('ไม่สามารถโหลดเครื่องมือบันทึกภาพได้');
-  const activeReport=new URLSearchParams(location.search).get('embedded')==='dashboard'?parent.ieatCoverageReport:null;
   let mapImage;
-  if(new URLSearchParams(location.search).get('embedded')==='dashboard'&&typeof parent.ieatCaptureReportMap==='function')mapImage=await parent.ieatCaptureReportMap(html2canvas,{lat:Number(state.lat),lng:Number(state.lng),points:['fire','hospital','hydrant','police','community','cctv'].map(type=>(state.supportLocations||[]).filter(p=>p.type===type).sort((a,b)=>a.distance-b.distance)[0]).filter(p=>p&&Number.isFinite(Number(p.distance))&&Number(p.distance)<=50)});
-  else{
+  if(embeddedDashboard){
+   const incident={lat:Number(state.lat),lng:Number(state.lng),points:['fire','hospital','hydrant','police','community','cctv'].map(type=>(state.supportLocations||[]).filter(p=>p.type===type).sort((a,b)=>a.distance-b.distance)[0]).filter(p=>p&&Number.isFinite(Number(p.distance))&&Number(p.distance)<=50)};
+   if(typeof parent.ieatCaptureReportMap==='function'){
+    try{mapImage=await parent.ieatCaptureReportMap(html2canvas,incident)}catch(error){console.warn('Capture linked analysis map',error)}
+   }
+   if(!mapImage&&typeof parent.ieatCaptureCoverageMap==='function'){
+    try{mapImage=await parent.ieatCaptureCoverageMap()}catch(error){console.warn('Capture live analysis map',error)}
+   }
+   if(!mapImage&&typeof activeReport?.mapImage==='string')mapImage=activeReport.mapImage;
+   if(!mapImage)throw Error('ไม่พบภาพแผนที่จากหน้าวิเคราะห์ กรุณากลับไปหน้าวิเคราะห์ รอให้แผนที่โหลดครบ แล้วเปิดรายงานใหม่');
+  }else{
    if(window.dssWaitMapReady)await window.dssWaitMapReady();
    mapImage=(await html2canvas(window.dssLeafletMap?.getContainer()||document.getElementById('map'),{backgroundColor:'#f7f8fa',scale:2,useCORS:true,allowTaint:false,logging:false,ignoreElements:e=>e.classList?.contains('leaflet-control-container')})).toDataURL('image/png');
   }
+  if(typeof mapImage!=='string'||!mapImage.startsWith('data:image/'))throw Error('ภาพแผนที่ไม่ถูกต้อง กรุณาเปิดรายงานจากหน้าวิเคราะห์อีกครั้ง');
   const mapRaster=new Image();await new Promise((resolve,reject)=>{mapRaster.onload=resolve;mapRaster.onerror=reject;mapRaster.src=mapImage});
   const supportPages=window.dssBuildSupportAppendix?.(activeReport?.factoryReport);
   if(!supportPages?.length)throw Error('ภาคผนวกข้อมูลสนับสนุนยังไม่พร้อม');
@@ -1830,9 +1841,9 @@ async function downloadReportPng(){
 
 <style id="dss-incident-pin-label">
 .dss-incident-marker{background:transparent;border:0}
-.dss-incident-pin{width:32px;height:32px;background:#d20962;border:3px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 7px #0008;position:relative}
+.dss-incident-pin{width:32px;height:32px;background:#0085ad;border:3px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 7px #0008;position:relative}
 .dss-incident-pin:after{content:'';position:absolute;width:10px;height:10px;left:8px;top:8px;border-radius:50%;background:white}
-.dss-company-tooltip{background:white!important;border:2px solid #d20962!important;color:#25232a!important;font-weight:700!important;font-size:14px!important;white-space:normal!important;width:360px;max-width:calc(100vw - 64px);min-width:240px;line-height:1.5;text-align:center;box-shadow:0 2px 7px #0004}
+.dss-company-tooltip{background:white!important;border:2px solid #0085ad!important;color:#25232a!important;font-weight:700!important;font-size:14px!important;white-space:normal!important;width:360px;max-width:calc(100vw - 64px);min-width:240px;line-height:1.5;text-align:center;box-shadow:0 2px 7px #0004}
 </style><style id="dss-readable-company-and-incident-copy">
 #report .company .row{grid-template-columns:220px minmax(0,1fr)}
 #report .company .row>span{min-width:0;white-space:pre-line;overflow-wrap:break-word}
@@ -2348,40 +2359,40 @@ html body #report .dss-support-legend{display:flex!important;flex-wrap:wrap!impo
 html body #report .dss-support-legend .dss-support-symbol{width:18px!important;height:18px!important}
 html body #report .dss-support-legend .dss-support-symbol svg{width:12px!important;height:12px!important}
 </style><style id="dss-red-charcoal-report-theme">
-:root{--p:#cb202d;--p2:#f4f4f2;--ink:#2d2d2d;--line:#deded9}
+:root{--p:#0085ad;--p2:#f4f4f2;--ink:#2d2d2d;--line:#deded9}
 html body{background:#f4f4f2!important;color:#2d2d2d!important}
 html body .editor #dssSimplePanel{width:100%!important;padding:0!important;margin:0!important}
-html body .editor #dssIncidentMode{width:calc(100% + 32px)!important;max-width:none!important;margin:-16px -16px 16px!important;padding:18px 16px!important;border-radius:13px 13px 0 0!important;background:#cb202d!important;color:#fff!important}
+html body .editor #dssIncidentMode{width:calc(100% + 32px)!important;max-width:none!important;margin:-16px -16px 16px!important;padding:18px 16px!important;border-radius:13px 13px 0 0!important;background:#0085ad!important;color:#fff!important}
 html body .editor #dssIncidentMode select{height:46px!important;background:#f4f4f2!important;color:#2d2d2d!important;border:1px solid #f4f4f2!important}
-html body .primary{background:#cb202d!important;color:#fff!important}
-html body .secondary{color:#cb202d!important;border-color:#cb202d!important}
+html body .primary{background:#0085ad!important;color:#fff!important}
+html body .secondary{color:#0085ad!important;border-color:#0085ad!important}
 html body #report{color:#2d2d2d!important;border-color:#deded9!important}
-html body #report .report-header{border-bottom-color:#cb202d!important}
+html body #report .report-header{border-bottom-color:#0085ad!important}
 html body #report .report-header h1,html body #report [data-out="company"]{color:#2d2d2d!important;-webkit-text-fill-color:#2d2d2d!important}
 html body #report .report-header p{color:#62625e!important;-webkit-text-fill-color:#62625e!important}
-html body #report .section-title{background:#2d2d2d!important;border-color:#2d2d2d!important;border-left-color:#cb202d!important;color:#f4f4f2!important;-webkit-text-fill-color:#f4f4f2!important}
+html body #report .section-title{background:#2d2d2d!important;border-color:#2d2d2d!important;border-left-color:#0085ad!important;color:#f4f4f2!important;-webkit-text-fill-color:#f4f4f2!important}
 html body #report .company .row > b{background:#f4f4f2!important;color:#2d2d2d!important;-webkit-text-fill-color:#2d2d2d!important;border-right-color:#deded9!important}
 html body #report .company .row > span{color:#2d2d2d!important;-webkit-text-fill-color:#2d2d2d!important}
-html body #report [data-out="event"]{color:#cb202d!important;-webkit-text-fill-color:#cb202d!important}
+html body #report [data-out="event"]{color:#0085ad!important;-webkit-text-fill-color:#0085ad!important}
 html body #report .company,html body #report .company .row,html body #report .mapbox{border-color:#deded9!important}
 html body #report .map-caption,html body #report .dss-support-legend{background:#f4f4f2!important;color:#2d2d2d!important;border-color:#deded9!important}
 html body #dssNearbyPanel h2{color:#2d2d2d!important}
 html body #supportList button{background:#f4f4f2!important;color:#2d2d2d!important;border-color:#deded9!important}
-html body #supportList button:hover,html body #supportList button:focus-visible{background:#fcecee!important;border-color:#cb202d!important}
+html body #supportList button:hover,html body #supportList button:focus-visible{background:#fcecee!important;border-color:#0085ad!important}
 </style><style id="dss-soft-report-palette">
 html body{background:#f4f4f2!important}
-html body .editor #dssIncidentMode{background:#f4f4f2!important;color:#2d2d2d!important;border-bottom:3px solid #cb202d!important;box-shadow:none!important}
+html body .editor #dssIncidentMode{background:#f4f4f2!important;color:#2d2d2d!important;border-bottom:3px solid #0085ad!important;box-shadow:none!important}
 html body .editor #dssIncidentMode label{color:#2d2d2d!important;-webkit-text-fill-color:#2d2d2d!important}
 html body .editor #dssIncidentMode select{background:#fff!important;border:1px solid #d9d9d4!important;color:#2d2d2d!important}
 html body .editor #dssIncidentMode .hint{color:#686863!important}
-html body #report .section-title{background:#f4f4f2!important;border:1px solid #e3e3de!important;border-left:3px solid #cb202d!important;color:#2d2d2d!important;-webkit-text-fill-color:#2d2d2d!important;font-weight:600!important}
-html body #report .report-header{border-bottom:2px solid #cb202d!important}
+html body #report .section-title{background:#f4f4f2!important;border:1px solid #e3e3de!important;border-left:3px solid #0085ad!important;color:#2d2d2d!important;-webkit-text-fill-color:#2d2d2d!important;font-weight:600!important}
+html body #report .report-header{border-bottom:2px solid #0085ad!important}
 html body #report .company .row > b{background:#fafaf8!important;color:#5d5d58!important;-webkit-text-fill-color:#5d5d58!important}
 html body #report .company .row > span{background:#fff!important}
 html body #report .map-caption,html body #report .dss-support-legend{background:#fafaf8!important;color:#5d5d58!important}
 html body #supportList button{background:#fff!important;border-color:#e3e3de!important}
 html body #dssNearbyPanel{background:#fff!important;border-color:#e3e3de!important}
-html body #report #supportGrid .row:hover,html body #report #supportGrid .row:focus{background:#faf4f3!important;outline-color:#cb202d!important}
+html body #report #supportGrid .row:hover,html body #report #supportGrid .row:focus{background:#faf4f3!important;outline-color:#0085ad!important}
 </style><style id="dss-close-balanced-columns">
 html body .workspace{grid-template-columns:minmax(360px,420px) minmax(0,1fr)!important;max-width:1600px!important;gap:10px!important;padding:0 12px!important}
 html body .report-wrap{margin-top:0!important}
@@ -2396,7 +2407,7 @@ html body .workspace > .editor{width:100%!important;max-width:none!important;min
 html body .workspace > .report-wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;justify-self:stretch!important}
 html body .report-wrap > #report{width:100%!important;max-width:none!important;margin:0!important}
 </style><style id="dss-support-red-divider">
-html body .editor #dssNearbyPanel{border-top:3px solid #cb202d!important;border-radius:0 0 8px 8px!important;margin-top:18px!important;padding-top:14px!important}
+html body .editor #dssNearbyPanel{border-top:3px solid #0085ad!important;border-radius:0 0 8px 8px!important;margin-top:18px!important;padding-top:14px!important}
 html body .editor #dssNearbyPanel h2{padding-bottom:10px!important;border-bottom:1px solid #e4e4df!important;margin-bottom:12px!important}
 html body #report .dss-support-legend > span{color:#2d2d2d!important;-webkit-text-fill-color:#2d2d2d!important;display:inline-flex;align-items:center;gap:5px}
 </style>
@@ -2468,7 +2479,7 @@ html body #dssNotifiedChemicalChoice{display:block!important;margin:12px 0!impor
 html body #leakCatalog{display:block!important;width:100%!important;min-width:0!important;padding:9px!important;background:#fff;color:#17324f;border:1px solid #c8d2dc;border-radius:5px;font:15px "Kanit",sans-serif}
 </style><style id="dss-company-chemical-list">html body #leakCatalog{height:auto!important;min-height:80px!important;white-space:normal!important}html body #leakCatalog option{padding:8px 6px;font-size:14px;line-height:1.6}</style><style>#dssChemicalSearch{display:block;width:100%;box-sizing:border-box;margin:5px 0 10px;padding:10px;border:1px solid #c8d2dc;border-radius:5px;font:14px "Kanit",sans-serif;color:#17324f;background:#fff}</style>
 <style id="dss-dashboard-theme-20261015">
-:root{--p:#8B1E2D;--p2:#fff3f4;--ink:#111;--line:#e9e9eb}
+:root{--p:#0085ad;--p2:#fff3f4;--ink:#111;--line:#e9e9eb}
 html body{background:#f7f8fa!important;color:#111!important}
 html body .top{background:#fff!important;border:0!important;box-shadow:0 2px 18px #19253609;padding:16px 28px!important;gap:16px!important}
 html body .top h1{color:#111!important;font-size:21px!important;font-weight:600!important}
@@ -2476,16 +2487,16 @@ html body .top span{color:#555!important;font-size:13px!important}
 html body .top .dss-brand-logo{width:36px;height:54px;object-fit:contain}
 html body .top-actions{gap:8px!important;align-items:center}
 html body .top-actions button,html body .top-actions #backToRiskmapBtn{border:0!important;border-radius:12px!important;padding:11px 15px!important;font-size:14px!important;box-shadow:none!important}
-html body .top-actions #backToRiskmapBtn{background:#f5f0f1!important;color:#8B1E2D!important}
+html body .top-actions #backToRiskmapBtn{background:#f5f0f1!important;color:#0085ad!important}
 html body .top-actions #resetBtn{background:#f0f1f3!important;color:#111!important}
-html body .top-actions #pngBtn,html body #factoryLookupBtn{background:#8B1E2D!important;color:#fff!important;border:0!important}
+html body .top-actions #pngBtn,html body #factoryLookupBtn{background:#0085ad!important;color:#fff!important;border:0!important}
 html body .workspace{max-width:1640px!important;padding:0 24px!important;margin:24px auto!important;grid-template-columns:340px minmax(0,1fr)!important;gap:24px!important}
 html body .editor{background:#fff!important;border:0!important;border-radius:20px!important;padding:22px!important;box-shadow:0 5px 24px #19253606!important}
 html body .editor #dssIncidentMode{width:100%!important;margin:0 0 20px!important;padding:16px!important;border:0!important;border-radius:14px!important;background:#fff3f4!important}
-html body .editor #dssIncidentMode label{color:#8B1E2D!important;-webkit-text-fill-color:#8B1E2D!important}
+html body .editor #dssIncidentMode label{color:#0085ad!important;-webkit-text-fill-color:#0085ad!important}
 html body .editor #dssIncidentMode select{color:#111!important;-webkit-text-fill-color:#111!important;border:0!important;border-radius:9px!important;background:#fff!important}
 html body .field input,html body .field textarea,html body .field select{border:1px solid #e1e3e7!important;border-radius:10px!important;color:#111!important;font-size:14px!important}
-html body .field input:focus,html body .field select:focus{outline:2px solid #8B1E2D33;outline-offset:2px}
+html body .field input:focus,html body .field select:focus{outline:2px solid #0085ad33;outline-offset:2px}
 html body .editor .mini-actions button{border-radius:10px!important}
 html body #factoryLookupResults button{background:#faf6f7!important;color:#111!important;border:0!important;margin:3px 0!important;padding:12px!important}
 html body .editor #dssNearbyPanel{border:0!important;border-radius:14px!important;background:#f8f9fa!important;padding:14px!important;margin-top:20px!important}
@@ -2510,7 +2521,7 @@ html body #report .company{border:0!important;border-radius:12px!important;overf
 html body #report .company .row{border:0!important;border-bottom:3px solid #fff!important;grid-template-columns:175px minmax(0,1fr)!important}
 html body #report .company .row > b{background:#f5f6f8!important;color:#111!important;-webkit-text-fill-color:#111!important;border:0!important;font-weight:500!important}
 html body #report .company .row > span{color:#111!important;-webkit-text-fill-color:#111!important}
-html body #report [data-out="event"]{color:#8B1E2D!important;-webkit-text-fill-color:#8B1E2D!important}
+html body #report [data-out="event"]{color:#0085ad!important;-webkit-text-fill-color:#0085ad!important}
 html body #report .mapbox{border:0!important;border-radius:14px!important}
 html body #report .map{height:510px!important;min-height:510px!important}
 html body #report .map-caption{border:0!important;background:#f8f9fa!important}
@@ -2525,7 +2536,7 @@ html body #report #supportGrid .row:nth-child(4n+4){background:#fceeea!important
 html body #report #supportGrid .row > b,html body #report #supportGrid .row > span{background:transparent!important;padding:0!important;border:0!important;color:#111!important;-webkit-text-fill-color:#111!important}
 html body #report #supportGrid .row > b{margin-bottom:8px!important;font-weight:600!important}
 html body #report #supportGrid .row > span{font-size:14px!important}
-html body #report #supportGrid .row:focus-visible{outline:2px solid #8B1E2D!important}
+html body #report #supportGrid .row:focus-visible{outline:2px solid #0085ad!important}
 html body #report .dss-support-contact{font-size:12px!important}
 .dss-report-jump{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
 .dss-report-jump a{flex:1;min-width:130px;background:#fff;border-radius:12px;padding:13px 16px;text-decoration:none;color:#111;font-size:14px;box-shadow:0 3px 12px #19253604}
@@ -2601,7 +2612,7 @@ html body .dss-report-jump a{box-shadow:none!important;font-size:14px!important}
 #dssUnifiedStatus{margin:14px 0 0;padding:12px 16px;background:#f5f6f8;border-radius:12px;font-size:14px;color:#111}
 #dssUnifiedStatus[data-state="ready"]{background:#edf4e8;color:#254519}
 #dssUnifiedStatus[data-state="loading"]{background:#fff5d9;color:#111}
-#dssUnifiedStatus[data-state="error"]{background:#fceeea;color:#8B1E2D}
+#dssUnifiedStatus[data-state="error"]{background:#fceeea;color:#0085ad}
 @media(min-width:1100px){html body #dssReportIncident > .company .row{grid-template-columns:210px minmax(0,1fr)!important}html body #chemicalIncidentEditor:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}#chemicalIncidentEditor > h3,#chemicalIncidentEditor > #dssNotifiedChemicalChoice{grid-column:1/-1}}
 @media(max-width:750px){html body .workspace{padding:0 10px!important;margin:12px auto!important}html body .workspace > .editor{padding:16px!important}html body #dssSimplePanel{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}html body #dssSingleIntro{align-items:flex-start;flex-direction:column;gap:8px}#dssSingleIntro h2{font-size:19px!important}html body #factoryLookupBtn{min-width:110px!important;padding:8px!important;font-size:14px!important}html body #supportList{grid-template-columns:minmax(0,1fr)!important}html body #report{padding:18px!important}}
 </style>
@@ -2677,7 +2688,7 @@ html body #report #supportGrid .row{padding:16px!important;transition:box-shadow
 html body #report #supportGrid .row:hover{box-shadow:0 3px 12px #19253612}
 html body .dss-report-jump a{border-radius:12px!important;padding:12px 16px!important}
 html body #report .map{height:480px!important;min-height:480px!important}
-html body .top-actions #pngBtn{background:#8B1E2D!important;border-radius:12px!important}
+html body .top-actions #pngBtn{background:#0085ad!important;border-radius:12px!important}
 @media(max-width:750px){html body #dssSimplePanel{grid-template-columns:minmax(0,1fr)!important}html body #report{padding:16px!important}html body #report .company .row > b,html body #report .company .row > span{font-size:13px!important;padding:9px 10px!important}html body #report .map{height:380px!important;min-height:380px!important}}
 </style>
 <script id="dss-one-png-label">
@@ -2690,7 +2701,7 @@ html body #dssSingleIntro{display:block!important;margin:0 0 22px!important}
 html body #dssSingleIntro > div{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;align-items:center}
 html body #dssSingleIntro h2{font-size:21px!important;font-weight:600!important;line-height:1.4!important;margin:0!important;grid-column:2}
 html body #dssSingleIntro p{font-size:13px!important;color:#737782!important;line-height:1.6!important;margin:4px 0 0!important;grid-column:2}
-#dssSingleIntro .dss-form-icon{grid-row:1/3;grid-column:1;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:#f9e9ec;color:#8B1E2D}
+#dssSingleIntro .dss-form-icon{grid-row:1/3;grid-column:1;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:#f9e9ec;color:#0085ad}
 #dssSingleIntro .dss-form-icon svg{width:23px;height:23px}
 html body #dssSingleIntro .dss-auto-badge{display:none!important}
 html body #dssSimplePanel{display:grid!important;grid-template-columns:230px minmax(0,1fr)!important;gap:20px!important;align-items:start!important}
@@ -2699,7 +2710,7 @@ html body #dssSimplePanel label,html body .editor #dssIncidentMode label{display
 html body .editor #dssIncidentMode select,html body #dssSimplePanel #factoryLookup{height:50px!important;border-radius:12px!important;border:1px solid #e5e7ec!important;background:#fafbfc!important;box-shadow:none!important;font-size:15px!important;color:#111!important;padding:12px 14px!important}
 html body #dssSimplePanel #factoryLookup{flex:1 1 auto!important}
 html body #dssSimplePanel .mini-actions{gap:10px!important}
-html body #factoryLookupBtn{height:50px!important;min-width:136px!important;border-radius:12px!important;font-weight:500!important;font-size:15px!important;padding:12px 18px!important;box-shadow:0 4px 10px #8B1E2D17!important}
+html body #factoryLookupBtn{height:50px!important;min-width:136px!important;border-radius:12px!important;font-weight:500!important;font-size:15px!important;padding:12px 18px!important;box-shadow:0 4px 10px #0085ad17!important}
 html body #factoryLookupStatus{font-size:12px!important;color:#666d78!important;margin:9px 2px 0!important;line-height:1.6!important}
 html body #factoryLookupResults{margin-top:10px!important}
 html body #factoryLookupResults button{background:#fafbfc!important;border:1px solid #eef0f3!important;padding:13px 15px!important;border-radius:10px!important}
@@ -2771,20 +2782,20 @@ html body .workspace>.editor{padding:18px 20px!important;margin-bottom:18px!impo
 html body .editor > #dssOptionalDetails,html body .editor > #dssNearbyDetails{padding-top:10px!important;margin-top:12px!important}
 html body .workspace{padding:0 16px!important}
 html body #report{padding:30px 26px!important;border:1px solid #e2e5ea!important;border-radius:8px!important;box-shadow:0 3px 16px #24364b06!important;background:#fff!important;color:#15191f!important}
-html body #report .report-header{align-items:center!important;gap:16px!important;padding:0 0 22px!important;margin:0 0 24px!important;border:0!important;border-bottom:2px solid #8B1E2D!important;background:#fff!important}
+html body #report .report-header{align-items:center!important;gap:16px!important;padding:0 0 22px!important;margin:0 0 24px!important;border:0!important;border-bottom:2px solid #0085ad!important;background:#fff!important}
 html body #report .report-header h1{font-size:21px!important;line-height:1.6!important;font-weight:600!important;color:#111!important;-webkit-text-fill-color:#111!important}
 html body #report .report-header p{font-size:12px!important;line-height:1.7!important;margin:4px 0 0!important;color:#67717f!important;-webkit-text-fill-color:#67717f!important}
 html body #report .ieat-report-logo{width:auto!important;height:60px!important;flex:none}
 html body #report .dss-report-section{margin:0 0 24px!important;padding:0!important;background:#fff!important}
 html body #report .section-title{display:flex!important;align-items:center!important;gap:9px!important;padding:10px 12px!important;margin:0 0 12px!important;border:0!important;border-radius:4px!important;background:#f3f4f6!important;color:#202630!important;-webkit-text-fill-color:#202630!important;font-size:16px!important;font-weight:600!important;line-height:1.6!important}
-html body #report .dss-step-number{width:22px!important;height:22px!important;font-size:12px!important;font-style:normal!important;border-radius:4px!important;background:#8B1E2D!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #report .dss-step-number{width:22px!important;height:22px!important;font-size:12px!important;font-style:normal!important;border-radius:4px!important;background:#0085ad!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body #report .company{border:0!important;border-radius:0!important;overflow:visible!important}
 html body #report .company .row{grid-template-columns:145px minmax(0,1fr)!important;border:0!important;border-bottom:1px solid #edf0f3!important}
 html body #report .company .row > b{background:#fafbfc!important;border:0!important;color:#4f5967!important;-webkit-text-fill-color:#4f5967!important;font-size:13px!important;font-weight:500!important;padding:11px 12px!important;line-height:1.8!important}
 html body #report .company .row > span{background:#fff!important;color:#15191f!important;-webkit-text-fill-color:#15191f!important;font-size:13px!important;padding:11px 12px!important;line-height:1.9!important;overflow-wrap:anywhere!important}
 html body #report #supportGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 html body #report #supportGrid .row{border:1px solid #e8ebef!important;border-radius:6px!important;background:#fff!important;padding:14px!important;min-width:0!important}
-html body #report #supportGrid .row > b{font-size:13px!important;color:#8B1E2D!important;-webkit-text-fill-color:#8B1E2D!important;background:transparent!important;padding:0!important;margin:0 0 5px!important}
+html body #report #supportGrid .row > b{font-size:13px!important;color:#0085ad!important;-webkit-text-fill-color:#0085ad!important;background:transparent!important;padding:0!important;margin:0 0 5px!important}
 html body #report #supportGrid .row > span{font-size:12px!important;line-height:1.8!important;background:transparent!important;padding:0!important;color:#15191f!important;-webkit-text-fill-color:#15191f!important}
 html body #report .dss-support-contact{font-size:11px!important;color:#67717f!important;-webkit-text-fill-color:#67717f!important}
 html body #report .dss-shared-map-link{background:#f6f7f9!important;border:1px solid #e7eaef!important;color:#41536a!important;padding:11px 13px!important;font-size:12px!important;border-radius:5px!important}
@@ -2816,7 +2827,7 @@ html body #report{border-radius:3px!important;border:1px solid #e1e5e9!important
 html body #report .report-header{padding-bottom:18px!important;margin-bottom:20px!important}
 html body #report .report-header h1{font-size:20px!important;font-weight:700!important;line-height:1.5!important}
 html body #report .report-header p{font-size:12px!important}
-html body #report .section-title,html body #report #dssReportMap .section-title,html body #report #dssReportSupport .section-title{background:#f4f4f3!important;border:1px solid #e4e5e7!important;border-left:3px solid #8B1E2D!important;border-radius:0!important;font-size:15px!important;padding:10px 12px!important;margin:0!important;color:#252a32!important;-webkit-text-fill-color:#252a32!important}
+html body #report .section-title,html body #report #dssReportMap .section-title,html body #report #dssReportSupport .section-title{background:#f4f4f3!important;border:1px solid #e4e5e7!important;border-left:3px solid #0085ad!important;border-radius:0!important;font-size:15px!important;padding:10px 12px!important;margin:0!important;color:#252a32!important;-webkit-text-fill-color:#252a32!important}
 html body #report .dss-step-number{display:none!important}
 html body #report .company{border:1px solid #e4e5e7!important;border-top:0!important;border-radius:0!important;overflow:hidden!important}
 html body #report .company .row{grid-template-columns:138px minmax(0,1fr)!important;border:0!important;border-bottom:1px solid #e6e8eb!important}
@@ -2891,13 +2902,13 @@ html body .group{border-top-color:#e6e9ee!important}
 html body .field input,html body .field textarea,html body .field select{border:1px solid #d9dee6!important;border-radius:7px!important}
 html body .row{border-bottom:1px solid #e6e9ee!important}
 html body .row b{background:#f7f8fa!important;border-right:1px solid #e6e9ee!important;color:#4b5563!important}
-html body .report-header{border-bottom:2px solid #8B1E2D!important}
-html body .section-title{background:#f2f3f5!important;border:1px solid #e2e5e9!important;border-left:3px solid #8B1E2D!important;color:#27313e!important;padding:9px 12px!important}
+html body .report-header{border-bottom:2px solid #0085ad!important}
+html body .section-title{background:#f2f3f5!important;border:1px solid #e2e5e9!important;border-left:3px solid #0085ad!important;color:#27313e!important;padding:9px 12px!important}
 html body .company{border:1px solid #e2e6ec!important}
 html body .mapbox,html body .weather,html body .support,html body .note,html body .event-card,html body .meta{border:1px solid #e2e6ec!important;border-radius:5px!important}
 html body .map-caption{border-top:1px solid #e2e6ec!important;color:#687384!important}
 html body .weather{background:#f7f9fc!important}
-html body .weather .temp,html body .wind-arrow,html body .support b,html body .report-header h1{color:#8B1E2D!important}
+html body .weather .temp,html body .wind-arrow,html body .support b,html body .report-header h1{color:#0085ad!important}
 html body .dss-toolbar-settings>summary{border:1px solid #dfe3e9!important;border-radius:8px!important;background:#f7f8fa!important;color:#344054!important}
 html body .dss-toolbar-settings .dss-settings-content{border:1px solid #dfe3e9!important}
 html body .report{width:min(1050px,100%)!important;min-height:0!important;padding:34px 38px!important;margin:0 auto!important;background:#fff!important}
@@ -3012,7 +3023,7 @@ html body #report #dssWeatherRows .row>b,html body #report #dssWeatherRows .row>
 html body #report #dssWeatherRows .row>b{background:#f7f8fa!important;font-size:12px!important}
 html body #report #dssWeatherRows .dss-wind-reading{display:block!important;font-size:14px!important;font-weight:600!important;color:#202630!important;-webkit-text-fill-color:#202630!important;background:transparent!important}
 html body #report #dssWeatherRows .dss-wind-context{display:block!important;margin-top:8px!important;font-size:11px!important;line-height:1.65!important;color:#596270!important;-webkit-text-fill-color:#596270!important}
-html body #report #dssWeatherRows .wind-arrow{color:#8B1E2D!important}
+html body #report #dssWeatherRows .wind-arrow{color:#0085ad!important}
 html body #report #supportGrid .row:nth-child(n),html body #report #supportGrid .row:nth-child(n)>span{background:#fff!important;color:#202630!important;-webkit-text-fill-color:#202630!important;box-shadow:none!important;border-left:0!important}
 html body #report #supportGrid .row:nth-child(n)>b{background:#f7f8fa!important;color:#4b535d!important;-webkit-text-fill-color:#4b535d!important}
 html body #report #supportGrid .row:nth-child(n)>span *,html body #report #supportGrid .row:nth-child(n)>b *{background:transparent!important;color:inherit!important;-webkit-text-fill-color:inherit!important}
@@ -3044,7 +3055,7 @@ html body #report .dss-duplicate-chemical[hidden]{display:grid!important}
 html body #report .dss-report-section{margin-bottom:16px!important}
 html body #report .company .row>b,html body #report .company .row>span,html body #report #supportGrid .row>b,html body #report #supportGrid .row>span{padding:8px 10px!important}
 html body #report .dss-full-list{margin:8px 0 0;border-top:1px solid #e2e6ec;padding-top:6px}
-html body #report .dss-full-list summary{font-size:12px;color:#8B1E2D;cursor:pointer}
+html body #report .dss-full-list summary{font-size:12px;color:#0085ad;cursor:pointer}
 html body #report .dss-full-list p{white-space:pre-line;font-size:12px;margin:8px 0}
 html body #report .dss-list-count{display:block;margin-top:5px;color:#596270;font-size:11px}
 </style>
@@ -3081,11 +3092,11 @@ html body #report.dss-field-document:not(.dss-full-view)>:not(#dssFieldBrief){po
 html body #report.dss-full-view>#dssFieldBrief{display:none!important}
 #dssFieldBrief{font:14px/1.55 Kanit,"Thai Kanit PSK",sans-serif;color:#171c22}
 #dssFieldBrief *{box-sizing:border-box}
-#dssFieldBrief .fb-header{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:3px solid #8B1E2D}
+#dssFieldBrief .fb-header{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:3px solid #0085ad}
 #dssFieldBrief .fb-logo{width:auto;height:58px;object-fit:contain}
 #dssFieldBrief h1{font-size:22px;line-height:1.4;margin:0 0 4px;color:#171c22}
 #dssFieldBrief .fb-muted{color:#596270;font-size:11px}
-#dssFieldBrief h2{font-size:16px;margin:0 0 10px;padding:8px 10px;background:#f4f5f6;border-left:3px solid #8B1E2D}
+#dssFieldBrief h2{font-size:16px;margin:0 0 10px;padding:8px 10px;background:#f4f5f6;border-left:3px solid #0085ad}
 #dssFieldBrief .fb-section{margin-top:16px}
 #dssFieldBrief .fb-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
 #dssFieldBrief .fb-wide{grid-column:1/-1}
@@ -3094,7 +3105,7 @@ html body #report.dss-full-view>#dssFieldBrief{display:none!important}
 #dssFieldBrief .fb-situation{background:#f8f9fa;border:1px solid #e2e6ec;padding:9px 12px;margin-top:10px}
 #dssFieldBrief .fb-map-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
 #dssFieldBrief .fb-map{height:440px;border:1px solid #e2e6ec;background:#f7f8fa;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center}
-#dssFieldBrief .fb-map button{font-size:13px;color:#8B1E2D;background:#fff;border:1px solid #dedfe3}
+#dssFieldBrief .fb-map button{font-size:13px;color:#0085ad;background:#fff;border:1px solid #dedfe3}
 #dssFieldBrief .fb-map img{display:block;width:100%;height:100%;object-fit:cover}
 #dssFieldBrief .fb-weather{padding:12px;border:1px solid #e2e6ec;background:#fff;margin-bottom:12px}
 #dssFieldBrief .fb-wind{font-size:17px;font-weight:600;margin:5px 0}
@@ -3102,13 +3113,13 @@ html body #report.dss-full-view>#dssFieldBrief{display:none!important}
 #dssFieldBrief .fb-support th,#dssFieldBrief .fb-support td{padding:9px 8px;border:1px solid #e2e6ec;text-align:left;vertical-align:top;color:#171c22;background:#fff}
 #dssFieldBrief .fb-support th{width:28%;background:#f7f8fa;font-weight:500}
 #dssFieldBrief .fb-support tr{cursor:pointer}
-#dssFieldBrief .fb-distance{display:block;color:#8B1E2D;font-weight:600;margin-top:2px}
+#dssFieldBrief .fb-distance{display:block;color:#0085ad;font-weight:600;margin-top:2px}
 #dssFieldBrief .fb-data-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #dssFieldBrief .fb-data-box{padding:12px;border:1px solid #e2e6ec;font-size:13px}
 #dssFieldBrief .fb-data-box strong{display:block;margin-bottom:5px}
 #dssFieldBrief .fb-footer{display:flex;align-items:center;gap:14px;border-top:1px solid #e2e6ec;padding-top:12px;margin-top:16px}
 #dssFieldBrief .fb-qr{width:94px;height:94px;flex:none}
-#dssFieldBrief .fb-link{color:#8B1E2D;font-size:12px;text-decoration:none}
+#dssFieldBrief .fb-link{color:#0085ad;font-size:12px;text-decoration:none}
 html body #report.dss-field-export{width:1050px!important;height:1485px!important;min-height:1485px!important;padding:32px!important;border:0!important;overflow:hidden!important}
 html body #report.dss-field-export #dssFieldBrief{font-size:16px!important;line-height:1.55!important}
 html body #report.dss-field-export #dssFieldBrief h1{font-size:25px!important}
@@ -3194,7 +3205,7 @@ html body #report.dss-field-export #dssFieldBrief .fb-data-box{font-size:14px!im
 <style id="dss-field-text-and-shared-map-final">
 html body #report #dssFieldBrief,html body #report #dssFieldBrief *{color:#171c22!important;-webkit-text-fill-color:#171c22!important}
 html body #report #dssFieldBrief .fb-muted{color:#596270!important;-webkit-text-fill-color:#596270!important}
-html body #report #dssFieldBrief .fb-distance,html body #report #dssFieldBrief .fb-link{color:#8B1E2D!important;-webkit-text-fill-color:#8B1E2D!important}
+html body #report #dssFieldBrief .fb-distance,html body #report #dssFieldBrief .fb-link{color:#0085ad!important;-webkit-text-fill-color:#0085ad!important}
 html body.dss-inline-dashboard #report:not(.dss-field-export) #dssFieldBrief .fb-map-grid{grid-template-columns:1fr!important}
 html body.dss-inline-dashboard #report:not(.dss-field-export) #dssFieldBrief .fb-map{height:54px!important;background:#fff!important;border:0!important;justify-content:flex-start!important}
 html body #report.dss-field-export #dssFieldBrief .fb-map-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}
@@ -3204,16 +3215,16 @@ document.getElementById('pngBtn').onclick=function(){return downloadReportPng()}
 </script>
 <style id="field-numbered-map-style">
 .field-reference-marker{background:transparent!important;border:0!important}
-.field-reference-number{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:5px;border:2px solid #fff;background:#8B1E2D;color:#fff!important;-webkit-text-fill-color:#fff!important;font:bold 15px/1 Arial,sans-serif;box-shadow:0 1px 5px #0006}
+.field-reference-number{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:5px;border:2px solid #fff;background:#0085ad;color:#fff!important;-webkit-text-fill-color:#fff!important;font:bold 15px/1 Arial,sans-serif;box-shadow:0 1px 5px #0006}
 .field-reference-ready{background:#006400!important}
 .field-report-wind{position:absolute;right:12px;top:12px;z-index:800;width:190px;padding:9px 11px;border:1px solid #d7dce2;border-radius:7px;background:#fffffff2;color:#171c22;font:11px/1.5 Kanit,sans-serif;pointer-events:none;box-shadow:0 1px 6px #0002}
 .field-report-wind strong{display:block;font-size:12px}
 .field-report-wind small{display:block;font-size:9px;color:#596270}
-.field-wind-arrow{display:block;width:38px;height:38px;margin:2px auto;font:bold 34px/38px Arial,sans-serif;color:#8B1E2D;transform-origin:center}
+.field-wind-arrow{display:block;width:38px;height:38px;margin:2px auto;font:bold 34px/38px Arial,sans-serif;color:#0085ad;transform-origin:center}
 </style>
 <script src="./dss-field-map-20261017.js?v=20261019-red-wind-svg"></script>
 <style id="field-coordination-report-style">
-html body #report #dssFieldBrief .fb-reference{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;margin-right:5px;border-radius:4px;background:#8B1E2D;color:#fff!important;-webkit-text-fill-color:#fff!important;font:600 12px Arial,sans-serif}
+html body #report #dssFieldBrief .fb-reference{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;margin-right:5px;border-radius:4px;background:#0085ad;color:#fff!important;-webkit-text-fill-color:#fff!important;font:600 12px Arial,sans-serif}
 html body #report #dssFieldBrief .fb-coordination{display:inline-block;margin:3px 0 0 7px;font-size:10px;line-height:1.45;color:#596270!important;-webkit-text-fill-color:#596270!important}
 html body #report #dssFieldBrief .fb-distance{display:inline-block!important}
 html body #report #dssFieldBrief .fb-support td>span:first-child{display:block}
@@ -3503,13 +3514,13 @@ html body #report.dss-two-page-first #dssFieldBrief .fb-support td,html body #re
 .dss-page-footer{border-top:1px solid #dfe3e9;padding-top:10px;margin-top:20px;font-size:11px;color:#5f6873;text-align:right}
 #dssPageTwo{box-sizing:border-box;background:#fff;padding:28px 30px;margin-top:24px;border:1px solid #dfe3e9;color:#171c22;font:14px/1.6 Kanit,Tahoma,sans-serif}
 #dssPageTwo *{box-sizing:border-box}
-#dssPageTwo .p2-header{display:flex;align-items:center;gap:14px;border-bottom:2px solid #8B1E2D;padding-bottom:14px;margin-bottom:16px}
+#dssPageTwo .p2-header{display:flex;align-items:center;gap:14px;border-bottom:2px solid #0085ad;padding-bottom:14px;margin-bottom:16px}
 #dssPageTwo .p2-header img{width:auto;height:58px;object-fit:contain}#dssPageTwo h1{font-size:22px;line-height:1.5;margin:0}
 #dssPageTwo .p2-meta{font-size:11px;color:#5f6873}
 #dssPageTwo .p2-company{font-size:18px;font-weight:700;margin:8px 0 4px}
 #dssPageTwo .p2-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 20px}
 #dssPageTwo .p2-facts>div{border:1px solid #e2e6ec;padding:8px;font-size:13px}
-#dssPageTwo h2{font-size:17px;background:#f3f4f6;border-left:3px solid #8B1E2D;padding:8px 10px;margin:20px 0 10px}
+#dssPageTwo h2{font-size:17px;background:#f3f4f6;border-left:3px solid #0085ad;padding:8px 10px;margin:20px 0 10px}
 #dssPageTwo .p2-scroll{overflow-x:auto}#dssPageTwo table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.5}
 #dssPageTwo th,#dssPageTwo td{padding:8px 7px;border:1px solid #dfe3e9;vertical-align:top;text-align:left;overflow-wrap:anywhere}
  #dssPageTwo table th:first-child,#dssPageTwo table td:first-child{width:50px;min-width:50px;white-space:nowrap}
@@ -4057,12 +4068,23 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
     }
     target.src=image;
     target.hidden=false;
+    target.style.setProperty('display','block','important');
+    target.style.setProperty('visibility','visible','important');
+    target.style.setProperty('opacity','1','important');
+    target.style.setProperty('position','absolute','important');
+    target.style.setProperty('inset','0','important');
+    target.style.setProperty('width','100%','important');
+    target.style.setProperty('height','100%','important');
+    target.style.setProperty('object-fit','cover','important');
     slot.dataset.analysisContextId=state.coverageContextId||'';
     const open=slot.querySelector('#fbOpenMap');
     if(open)open.textContent='ดูแผนที่วิเคราะห์ฉบับเต็ม';
     const weather=document.getElementById('fbWeather');
     if(weather&&weather.parentElement!==slot)slot.append(weather);
   };
+  if(new URLSearchParams(location.search).get('embedded')==='dashboard'&&parent!==window){
+    parent.postMessage({type:'dss:request-dashboard-map'},location.origin);
+  }
   window.dssApplyIncidentContext=context=>{
     const token=++revision;window.dssIncidentContextPending=true;
     const run=queue.catch(()=>{}).then(async()=>{
@@ -4137,7 +4159,6 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
       if(window.dssRefreshPageTwo)await window.dssRefreshPageTwo();
       const summary=activeSummary();
       window.dssRenderFactoryReport?.(context.factoryReport||null);
-      window.dssRenderAnalysisPreview?.(summary);
       parent.postMessage({type:'dss:context-applied',summary},location.origin);
       return summary;
     }).finally(()=>{if(token===revision)window.dssIncidentContextPending=false;});
@@ -4417,7 +4438,7 @@ html body #report#report#report#report#report#report#report#report#report#report
 })();
 </script>
 
-<script src="./dss-support-appendix.js?v=20261213-fire-red-grid-r3"></script>
+<script src="./dss-support-appendix.js?v=20261213-teal-black-map-sync-r2"></script>
 <style id="weather-overlay-restored">
 html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #fieldBriefMap{position:relative!important}
 html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #fieldBriefMap #fbWeather{
@@ -4779,72 +4800,72 @@ html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview .analysis
 <style id="fire-report-red-2x2-layout-r2">
 /* Fire report theme: replace the former cream/yellow accent with IEAT red. */
 html[data-report-theme="fire-purple"]{
-  --fire-report-accent:#E4002B!important;
-  --fire-report-danger:#E4002B!important;
-  --fire-report-frame:#E9AAB6!important;
-  --fire-report-rule:#F1CDD3!important;
-  --fire-report-surface:#FFF9FA!important;
-  --fire-report-tint:#FFF0F2!important;
-  --fire-report-heading:#FFF0F2!important;
-  --fire-report-soft:#FFF4F5!important;
-  --fire-report-grid:#F1CDD3!important;
+  --fire-report-accent:#0085ad!important;
+  --fire-report-danger:#0085ad!important;
+  --fire-report-frame:#000000!important;
+  --fire-report-rule:#000000!important;
+  --fire-report-surface:#FFFFFF!important;
+  --fire-report-tint:#E8F5F9!important;
+  --fire-report-heading:#E8F5F9!important;
+  --fire-report-soft:#F3FAFC!important;
+  --fire-report-grid:#000000!important;
   --fire-report-paper:#FFFFFF!important;
 }
 html[data-report-theme="fire-purple"] body .primary{
-  background:#E4002B!important;border-color:#E4002B!important;color:#fff!important;
+  background:#0085ad!important;border-color:#0085ad!important;color:#fff!important;
 }
 html[data-report-theme="fire-purple"] body .secondary{
-  border-color:#E4002B!important;color:#E4002B!important;
+  border-color:#0085ad!important;color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report#report#report{
-  border-top-color:#E4002B!important;
+  border-top-color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-header{
-  border-bottom-color:#E4002B!important;
+  border-bottom-color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-header h1,
 html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-analysis-count{
-  color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+  color:#0085ad!important;-webkit-text-fill-color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-section>h2{
-  border-left-color:#E4002B!important;background:#FFF0F2!important;color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+  border-left-color:#0085ad!important;background:#E8F5F9!important;color:#0085ad!important;-webkit-text-fill-color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-data-box{
-  border-top-color:#E4002B!important;
+  border-top-color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-data-box strong{
-  color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+  color:#0085ad!important;-webkit-text-fill-color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo .p2-header,
 html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree .p2-header,
 html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix .support-appendix-header{
-  border-bottom-color:#E4002B!important;
+  border-bottom-color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo :is(h1,h2),
 html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree :is(h1,h2),
 html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix :is(h1,h2){
-  color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+  color:#0085ad!important;-webkit-text-fill-color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo h2,
 html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree h2,
 html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix h2{
-  border-left-color:#E4002B!important;background:#FFF0F2!important;color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+  border-left-color:#0085ad!important;background:#E8F5F9!important;color:#0085ad!important;-webkit-text-fill-color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo th,
 html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree th,
 html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix th,
 html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview .analysis-preview-table th{
-  background:#E4002B!important;border-color:#E4002B!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:#0085ad!important;border-color:#0085ad!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
 html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview{
-  border-top-color:#E4002B!important;
+  border-top-color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview>h1,
 html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview h2{
-  color:#E4002B!important;-webkit-text-fill-color:#E4002B!important;
+  color:#0085ad!important;-webkit-text-fill-color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview h2{
-  border-left-color:#E4002B!important;background:#FFF0F2!important;
+  border-left-color:#0085ad!important;background:#E8F5F9!important;
 }
 
 /* Two report pages per row on desktop: page 1 + 2, then page 3 + appendix. */
@@ -4897,16 +4918,16 @@ html.dss-embedded-report body #dssAnalysisAppendixPreview{
 
 <style id="fire-factory-report-page-red-r3">
 html[data-report-theme="fire-purple"] body .dss-factory-page h2{
-  border-left:4px solid #E4002B!important;background:#FFF0F2!important;color:#E4002B!important;
+  border-left:4px solid #0085ad!important;background:#E8F5F9!important;color:#0085ad!important;
 }
 html[data-report-theme="fire-purple"] body .dss-factory-page .dss-factory-table th{
-  background:#E4002B!important;border-color:#E4002B!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:#0085ad!important;border-color:#0085ad!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
 html[data-report-theme="fire-purple"] body .dss-factory-page .dss-factory-table td{
-  border-color:#F1CDD3!important;
+  border-color:#000000!important;
 }
 </style>
-<link rel="stylesheet" href="./dss-support-appendix.css?v=20261213-unified-report-typography-r1">
+<link rel="stylesheet" href="./dss-support-appendix.css?v=20261213-teal-black-map-sync-r2">
 </body></html>
 
 
