@@ -220,7 +220,7 @@
   }
   try{
    if(factoryData)pages.push(...paginateFactoryReport(factoryData));
-   if(Array.isArray(summary.analysisPlaces)){
+   if(summary.id&&Array.isArray(summary.analysisPlaces)){
     addPages('analysis','รายการจากชั้นข้อมูล GIS ในพื้นที่วิเคราะห์',analysisPlaces,
      ()=>dataTable(['ลำดับ','ประเภทข้อมูล','ชื่อสถานที่ / รายการ','ระยะทาง','ความสัมพันธ์กับรัศมี','แหล่งข้อมูล'],'analysis-layer-table'),
      (row,index)=>{
@@ -233,7 +233,7 @@
      ()=>node('p',(summary.company||'')+' · รัศมี '+Number(summary.km||0)+' กม. · '+analysisPlaces.length+' รายการ','support-appendix-meta'),
      'ไม่พบรายการจากชั้นข้อมูล GIS ในรัศมีที่กำหนด',6);
    }
-   if(Array.isArray(summary.analysisSearchRows)){
+   if(summary.id&&Array.isArray(summary.analysisSearchRows)){
     addPages('analysis-search','ผลการค้นหาข้อมูลสนับสนุนจากหน้า Fire Analysis',analysisSearchRows,
      ()=>dataTable(['ลำดับ','ชั้นข้อมูล / แหล่งข้อมูล','รายการที่พบ','สถานะ'],'analysis-search-table'),
      (row,index)=>{
