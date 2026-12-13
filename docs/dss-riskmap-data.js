@@ -1320,7 +1320,7 @@ Object.assign(mapSymbols,{twelve:'<path d="M12 3 22 21H2Z M12 9v5m0 3v.5"/>',psm
       styledBasemap=basemap;
       styleNavigationBasemap(basemap).catch(error=>console.warn('Fire navigation basemap palette:',error));
     }
-    const map=new ArcMap({basemap:$('coverageBasemap')?.value||'gray-vector',layers:[parcelGroup,group('ความเสี่ยงโรงงาน กนอ.',risks),group('ข้อมูลเสริม GISTDA',supplemental),group('ข้อมูลสนับสนุน กนอ.',support),group('ตำแหน่งนิคมฯ กนอ.',[center])]});
+    const map=new ArcMap({basemap:$('coverageBasemap')?.value||'gray-vector',layers:[parcelGroup,group('ความเสี่ยงโรงงาน',risks),group('ข้อมูลภูมิศาสตร์เสริม · GISTDA',supplemental),group('หน่วยสนับสนุนเหตุฉุกเฉิน',support),group('ขอบเขตนิคมอุตสาหกรรม',[center])]});
     if(fireView)window.ieatMonitoringReport.load().then(dataset=>map.add(new GeoJSONLayer({
       url:URL.createObjectURL(new Blob([JSON.stringify({type:'FeatureCollection',features:dataset.features})],{type:'application/json'})),
       title:'สถานี e-Monitoring',
