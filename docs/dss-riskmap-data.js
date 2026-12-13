@@ -680,6 +680,7 @@
   }
   function place(point,label){
     if(fireAnalysis){
+      nearbyId++;auxiliaryId++;
       externalRequest?.abort();externalRequest=null;
       externalLayer.removeAll();selectBufferRecord(null);recordByGraphic.clear();
       if(bufferLabels)bufferLabels.removeAll();
@@ -833,8 +834,8 @@
     finally{button.disabled=false;}
   };
   $('coverageOpenReport').onclick=event=>{event.preventDefault();hasSearched=true;incidentRevision++;syncReport(true);};
-  radius.onchange=()=>{if(fireSources){nearbyId++;externalRequest?.abort();externalRequest=null;externalLayer.removeAll();selectBufferRecord(null);recordByGraphic.clear();if(bufferLabels)bufferLabels.removeAll();$('fireExternalList').replaceChildren();$('fireExternalStatus').textContent='กดอัปเดตรัศมีเพื่อค้นหาใหม่';}incidentRevision++;if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';window.dispatchEvent(new Event('ieat-coverage-context-updated'));draw();message.textContent=fireSources?'กดอัปเดตรัศมีเพื่อค้นหาตามระยะใหม่':'กดค้นหาเพื่อใช้ระยะค้นหาใหม่ในรายงาน';};
-  type.onchange=()=>{incidentRevision++;if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';window.dispatchEvent(new Event('ieat-coverage-context-updated'));draw();message.textContent='กดค้นหาเพื่อใช้ประเภทเหตุใหม่ในรายงาน';};
+  radius.onchange=()=>{if(fireSources){nearbyId++;externalRequest?.abort();externalRequest=null;externalLayer.removeAll();selectBufferRecord(null);recordByGraphic.clear();if(bufferLabels)bufferLabels.removeAll();$('fireExternalList').replaceChildren();$('fireExternalStatus').textContent='กดวิเคราะห์พื้นที่เพื่อค้นหาตามรัศมีใหม่';if(fireAnalysis){$('fireExternalPlaces').hidden=true;$('coverageNearbyResults').replaceChildren();$('coverageNearbyResults').hidden=true;}}incidentRevision++;if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';window.dispatchEvent(new Event('ieat-coverage-context-updated'));draw();message.textContent=fireSources?'กดอัปเดตรัศมีเพื่อค้นหาตามระยะใหม่':'กดค้นหาเพื่อใช้ระยะค้นหาใหม่ในรายงาน';};
+  type.onchange=()=>{incidentRevision++;if(fireAnalysis){nearbyId++;externalRequest?.abort();externalRequest=null;externalLayer.removeAll();$('fireExternalPlaces').hidden=true;$('coverageNearbyResults').replaceChildren();$('coverageNearbyResults').hidden=true;}if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';window.dispatchEvent(new Event('ieat-coverage-context-updated'));draw();message.textContent=fireAnalysis?'กดวิเคราะห์พื้นที่อีกครั้งเพื่อใช้ประเภทเหตุใหม่':'กดค้นหาเพื่อใช้ประเภทเหตุใหม่ในรายงาน';};
   $('coverageSearchSupport').onclick=()=>{if(origin&&(selectedFactory||independent||fireAnalysis))updateNearby(false,true);else message.textContent='ค้นหาและเลือกโรงงานก่อนค้นหาข้อมูลสนับสนุน';};
   const searchFactories=async event=>{
     event.preventDefault();
@@ -971,7 +972,7 @@
       }catch(error){
         if(revision===incidentRevision)message.textContent='วิเคราะห์พื้นที่ไม่สำเร็จ · '+(error?.message||'กรุณาลองอีกครั้ง');
       }finally{
-        if(revision===incidentRevision)button.disabled=false;
+        button.disabled=!origin||(!selectedFactory&&!independent);
       }
     }
     $('fireApplyRadius').onclick=()=>{
@@ -1096,7 +1097,13 @@
   $('coverageFactoryQuery').addEventListener('keydown',event=>{if(event.key==='Enter')runSearch(event);});
   $('coverageFactoryQuery').addEventListener('input',()=>{
     selectedFactory=null;hasSearched=false;searchId++;auxiliaryId++;matches.replaceChildren();incidentRevision++;
-    if(fireAnalysis){$('fireSelectedIncidentSummary').hidden=true;$('fireApplyRadius').disabled=true;}
+    if(fireAnalysis){
+      nearbyId++;auxiliaryId++;externalRequest?.abort();externalRequest=null;
+      externalLayer.removeAll();selectBufferRecord(null);recordByGraphic.clear();if(bufferLabels)bufferLabels.removeAll();
+      $('fireExternalPlaces').hidden=true;$('fireExternalList').replaceChildren();$('fireBufferCategories').replaceChildren();
+      $('coverageNearbyResults').replaceChildren();$('coverageNearbyResults').hidden=true;
+      $('fireSelectedIncidentSummary').hidden=true;$('fireApplyRadius').disabled=true;
+    }
     if(window.ieatCoverageReport)window.ieatCoverageReport.status='changed';
     window.dispatchEvent(new Event('ieat-coverage-context-updated'));
   });
