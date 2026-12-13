@@ -546,46 +546,69 @@ html body.fire-rail-collapsed #fireAlertSlot #hub-alert-button { font-size:0; }
   </section>
   </div>
   <form id="coverageIncidentForm" aria-labelledby="coverageIncidentTitle">
-  <h2 id="coverageIncidentTitle">ค้นหาจุดเกิดเหตุ</h2>
-  <div class="coverage-incident-controls">
-    <h3 class="coverage-wide fire-step">1. ระบุจุดเกิดเหตุ</h3>
-    <label class="coverage-wide">ชื่อโรงงานหรือเลขทะเบียน <input id="coverageFactoryQuery" type="search" placeholder="เช่น 72250000325534 หรือ น.53(1)-3/2553-ญอต."></label>
-    <button id="coverageOpenReport" type="button" disabled>ค้นหาโรงงาน</button>
-    <div class="coverage-wide" id="coverageFactoryMatches"></div>
-
-    <label class="coverage-wide">ชื่อหรือประเภทหน่วยงาน (ไม่บังคับ) <input id="coverageSupportQuery" type="search" placeholder="เช่น ดับเพลิง โรงพยาบาล หรือตำรวจ"></label>
-    <button id="coverageSearchSupport" type="button">ค้นหาหน่วยงานในรัศมีหลัก</button>
-    <div class="coverage-wide coverage-place-search">
-      <label>ค้นหาสถานที่หรือพิกัดนอกทะเบียนโรงงาน <input id="coveragePlaceQuery" type="search" maxlength="200" placeholder="ชื่อสถานที่ ที่อยู่ หรือ 13.7563, 100.5018"></label>
-      <div class="coverage-place-actions">
-        <button id="coverageSearchPlace" type="button" disabled>ค้นหาสถานที่ / พิกัด</button>
-        <button id="coveragePickIncident" type="button">ปักหมุดบนแผนที่</button>
+  <h2 id="coverageIncidentTitle">วิเคราะห์พื้นที่รอบจุดเกิดเหตุ</h2>
+  <p class="fire-analysis-intro">เลือกตำแหน่งเหตุ กำหนดรัศมี แล้วกดวิเคราะห์ ระบบจะแสดงข้อมูลพื้นที่และหน่วยสนับสนุนบนแผนที่</p>
+  <div class="coverage-incident-controls fire-analysis-flow">
+    <h3 class="coverage-wide fire-step"><span>1</span> เลือกจุดเกิดเหตุ</h3>
+    <div class="coverage-wide fire-location-primary">
+      <label for="coverageFactoryQuery">ค้นหาชื่อโรงงานหรือเลขทะเบียน</label>
+      <div class="fire-location-search-row">
+        <input id="coverageFactoryQuery" type="search" placeholder="พิมพ์ชื่อโรงงานหรือเลขทะเบียน กนอ.">
+        <button id="coverageOpenReport" type="button" disabled>ค้นหาโรงงาน</button>
       </div>
     </div>
-    <h3 class="coverage-wide fire-step">2. กำหนดประเภทเหตุและรัศมี</h3>
-    <label>ประเภทเหตุ <select id="coverageIncidentType" required><option value="">ยังไม่ระบุ</option><option>เหตุไฟไหม้</option><option>สารเคมีรั่วไหล</option><option>อุบัติเหตุ</option><option>อื่น ๆ</option></select></label>
-    <label>รัศมีค้นหา (กม.) <input id="coverageIncidentRadius" type="number" min="0.1" max="50" step="0.1" value="1" required></label>
-    <button id="fireApplyRadius" type="button" disabled>อัปเดตรัศมี</button>
-    <h3 class="coverage-wide fire-step">3. ดูผลและจัดทำรายงาน</h3>
+    <div class="coverage-wide" id="coverageFactoryMatches"></div>
+    <div id="fireSelectedIncidentSummary" class="coverage-wide fire-selected-incident" role="status" hidden></div>
+    <details class="coverage-wide fire-advanced-location">
+      <summary>ตัวเลือกเพิ่มเติม — ค้นหาสถานที่อื่น ปักหมุด หรือค้นหาหน่วยสนับสนุน</summary>
+      <div class="fire-advanced-location-content">
+        <div class="coverage-place-search">
+          <label for="coveragePlaceQuery">ค้นหาสถานที่หรือพิกัดนอกทะเบียนโรงงาน</label>
+          <input id="coveragePlaceQuery" type="search" maxlength="200" placeholder="ชื่อสถานที่ ที่อยู่ หรือ 13.7563, 100.5018">
+          <div class="coverage-place-actions">
+            <button id="coverageSearchPlace" type="button" disabled>ค้นหาสถานที่ / พิกัด</button>
+            <button id="coveragePickIncident" type="button">ปักหมุดบนแผนที่</button>
+          </div>
+        </div>
+        <div class="fire-support-search">
+          <label for="coverageSupportQuery">ค้นหาหน่วยงานเฉพาะประเภท (ไม่บังคับ)</label>
+          <div class="fire-location-search-row">
+            <input id="coverageSupportQuery" type="search" placeholder="เช่น ดับเพลิง โรงพยาบาล หรือตำรวจ">
+            <button id="coverageSearchSupport" type="button">ค้นหาหน่วยงาน</button>
+          </div>
+        </div>
+      </div>
+    </details>
+    <h3 class="coverage-wide fire-step"><span>2</span> กำหนดประเภทเหตุและรัศมี</h3>
+    <div class="fire-analysis-settings">
+      <label for="coverageIncidentType">ประเภทเหตุ
+        <select id="coverageIncidentType" required><option value="">ยังไม่ระบุ</option><option>เหตุไฟไหม้</option><option>สารเคมีรั่วไหล</option><option>อุบัติเหตุ</option><option>อื่น ๆ</option></select>
+      </label>
+      <div class="fire-radius-field">
+        <label for="coverageIncidentRadius">รัศมีค้นหา (กม.)</label>
+        <input id="coverageIncidentRadius" type="number" min="0.1" max="50" step="0.1" value="1" required>
+        <div class="fire-radius-presets" role="group" aria-label="เลือกรัศมีค้นหา">
+          <button type="button" data-radius="1" aria-pressed="true">1 กม.</button>
+          <button type="button" data-radius="3" aria-pressed="false">3 กม.</button>
+          <button type="button" data-radius="5" aria-pressed="false">5 กม.</button>
+          <button type="button" data-radius="10" aria-pressed="false">10 กม.</button>
+        </div>
+      </div>
+    </div>
+    <button id="fireApplyRadius" class="fire-analyze-primary coverage-wide" type="button" disabled>วิเคราะห์พื้นที่รอบจุดเกิดเหตุ</button>
+    <h3 class="coverage-wide fire-step"><span>3</span> ผลการวิเคราะห์พื้นที่</h3>
   </div>
-  <p id="coverageIncidentStatus" role="status"></p>
+  <p id="coverageIncidentStatus" role="status" aria-live="polite"></p>
   <div id="coverageNearbyResults" hidden></div>
   <section id="fireExternalPlaces" aria-labelledby="fireExternalTitle" hidden>
     <h2 id="fireExternalTitle">ข้อมูลรอบจุดเกิดเหตุ</h2>
-    <p id="fireExternalStatus" role="status"></p>
+    <p id="fireExternalStatus" role="status" aria-live="polite"></p>
     <div id="fireBufferCategories" role="group" aria-label="กรองประเภทข้อมูลบนแผนที่"></div>
-    <small>เลือกหมวดหรือค้นหาชื่อเพื่อกรองหมุด กดผลค้นหาเพื่อดูตำแหน่งบนแผนที่</small>
-    <label class="fire-buffer-filter">กรองผลในรัศมี <input id="fireBufferFilter" type="search" placeholder="ชื่อสถานที่ ประเภท หรือแหล่งข้อมูล"></label>
+    <small>เลือกหมวดเพื่อกรองรายการ กดรายการเพื่อซูมไปยังตำแหน่งบนแผนที่</small>
+    <label class="fire-buffer-filter">กรองผลในรัศมี <input id="fireBufferFilter" type="search" placeholder="ค้นหาชื่อสถานที่หรือประเภทข้อมูล"></label>
     <div id="fireExternalList"></div>
     <small>เรียงตามระยะเส้นตรง · หมุดของข้อมูลพื้นที่ใช้จุดกึ่งกลาง · ข้อมูลจาก กนอ., GISTDA และ <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></small>
   </section>
-</form>
-<section id="dssEquipmentNearby" aria-labelledby="dssEquipmentNearbyTitle">
-  <h3 id="dssEquipmentNearbyTitle">ค้นหาอุปกรณ์ระงับเหตุของโรงงานใกล้เคียง</h3>
-  <form id="dssEquipmentNearbyForm">
-    <label>ชื่อหรือประเภทอุปกรณ์ <input id="dssEquipmentNearbyQuery" type="search" value="" placeholder="เช่น Class D หรือเครื่องสูบน้ำดับเพลิง" required></label>
-    <label>ขอบเขต <select id="dssEquipmentNearbyScope"><option value="radius">รอบจุดเกิดเหตุ</option><option value="estate">ในนิคมฯ ที่เลือก</option></select></label><label>รัศมีจากจุดเกิดเหตุ (กม.) <input id="dssEquipmentNearbyRadius" type="number" min="0.1" max="50" step="0.1" value="5" required></label>
-    <button type="submit">ค้นหาใน DSS</button>
   </form>
   <p id="dssEquipmentNearbyStatus" role="status">ใช้โรงงานหรือจุดเกิดเหตุที่เลือกบนแผนที่ Dashboard เป็นจุดอ้างอิง</p>
   <div id="dssEquipmentNearbyOutput"></div>
@@ -5064,6 +5087,52 @@ html.fire-analysis-page body #riskmapOverviewPanel :is(button,a,input,select,sum
     flex:none!important;
     aspect-ratio:16/10!important;
   }
+}
+</style>
+<style id="fire-analysis-workflow-ux-20261213">
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #coverageIncidentForm{padding:0!important;margin:0!important;border:0!important;background:#fff!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #coverageIncidentTitle{font-size:19px!important;font-weight:750!important;margin:0 0 6px!important;border:0!important;padding:0!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-analysis-intro{font-size:13px!important;line-height:1.65;margin:0 0 14px;color:#555!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-analysis-flow{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-step{display:flex;align-items:center;gap:8px;margin:8px 0 0!important;padding:8px 0!important;border:0!important;border-bottom:1px solid #e2e2e2!important;background:#fff!important;font-size:15px!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-step span{display:inline-grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:#fce8ec;color:#e4002b!important;font-weight:800}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-location-primary label,
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-analysis-settings label,
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-support-search label,
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .coverage-place-search label{display:block;font-weight:650;margin:0 0 5px}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-location-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-location-search-row input{min-width:0;width:100%}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-location-search-row button{min-width:112px}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #coverageFactoryMatches{display:grid;gap:6px;max-height:180px;overflow:auto}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #coverageFactoryMatches button{text-align:left;white-space:normal;min-height:44px}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-selected-incident:not([hidden]){display:grid;gap:3px;padding:10px 12px;background:#f7f8f9;border-left:3px solid #e4002b}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-selected-incident strong{font-size:13px}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-selected-incident span{font-size:14px;font-weight:700}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-selected-incident small{font-size:12px;color:#666!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-advanced-location{border:1px solid #dedede;background:#fff}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-advanced-location>summary{padding:10px 12px;cursor:pointer;font-size:13px;font-weight:650}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-advanced-location[open]>summary{border-bottom:1px solid #e5e5e5}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-advanced-location-content{display:grid;gap:12px;padding:12px}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-advanced-location-content .coverage-place-search{display:grid;gap:7px;padding:0;border:0;background:transparent}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-advanced-location-content .coverage-place-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-analysis-settings{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-analysis-settings select,
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-radius-field>input{width:100%;box-sizing:border-box}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-radius-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-radius-presets button{min-width:0;min-height:36px;padding:5px 3px!important;font-size:13px!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-radius-presets button[aria-pressed="true"]{background:#fce8ec!important;border:1px solid #e4002b!important;color:#b50022!important;font-weight:800}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage button.fire-analyze-primary{min-height:48px!important;background:#e4002b!important;border:1px solid #e4002b!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:15px!important;font-weight:750!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage button.fire-analyze-primary:hover:enabled{background:#bd0024!important;border-color:#bd0024!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage button.fire-analyze-primary:disabled{opacity:.45!important}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #coverageIncidentStatus:not(:empty){padding:9px 11px;background:#f7f8f9!important;border-left:3px solid #e4002b!important;font-size:13px}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #coverageNearbyResults:not([hidden]){display:block!important;margin-top:10px;padding:10px;border:1px solid #e1e1e1;background:#fff;max-height:320px;overflow:auto}
+html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage #fireExternalPlaces:not([hidden]){display:block!important}
+html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important}
+@media(max-width:850px){
+ html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-analysis-settings{grid-template-columns:minmax(0,1fr)}
+ html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-location-search-row{grid-template-columns:minmax(0,1fr)}
+ html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .fire-location-search-row button{width:100%}
+ html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
 </body></html>
