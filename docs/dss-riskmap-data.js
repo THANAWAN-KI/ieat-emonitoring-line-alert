@@ -908,6 +908,7 @@
         const panel=$('riskmapReportPanel');
         document.documentElement.classList.add('fire-inline-report-open');
         panel.hidden=false;
+        window.ieatFireWorkspaceTabs?.show('report');
         panel.scrollIntoView({block:'start',behavior:'smooth'});
         openingFireReport=true;
         clearTimeout(syncTimer);
