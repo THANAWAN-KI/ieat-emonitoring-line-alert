@@ -27,7 +27,7 @@
   if(data?.failures?.length)dialog.querySelector('#supportAllDialogContent').append(node('p','บางแหล่งข้อมูลเชื่อมต่อไม่สำเร็จ','support-source-note'));
  };
  window.dssOpenAllSupport=()=>{const d=ensureDialog();window.dssUpdateSupportDialog(window.dssSupportReportData);if(!d.open)d.showModal();};
- const factoryTitle='รายชื่อโรงงานในรัศมีจุดเกิดเหตุ';
+ const factoryTitle='รายละเอียดรายชื่อโรงงานในรัศมีจุดเกิดเหตุ';
  const factoryDistance=new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
  function factoryTable(){
   const t=node('table',undefined,'support-complete-table dss-factory-table'),head=node('thead'),tr=node('tr');
@@ -171,7 +171,7 @@
   }
   const preview=node('section');
   preview.id='dssFactoryReportPreview';
-  preview.setAttribute('aria-label','สถานี e-Monitoring และรายชื่อโรงงานในรัศมีจุดเกิดเหตุ');
+  preview.setAttribute('aria-label','รายละเอียดรายชื่อโรงงานในรัศมีจุดเกิดเหตุ');
   paginateFactoryReport(data).forEach((page,index)=>{
    page.classList.remove('dss-support-appendix');
    page.querySelector('.dss-page-footer').textContent='แหล่งข้อมูล: กนอ. · ระยะทางเส้นตรง | หน้า '+(index+4);
