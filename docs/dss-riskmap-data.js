@@ -1779,7 +1779,7 @@
       ...supplemental.map((item,i)=>({layer:item,kind:supplementalKinds[i],source:'GISTDA',fields:['Name','name','ชื่อ']}))
     ],GraphicsLayer,Graphic,Circle,SketchViewModel,Point,updateDetailMap)).catch(()=>{});
     const layers=[center,zones,businesses,eppZones,...support,...risks,...supplemental];
-    view.when(()=>{status.textContent='ซูมเข้าหรือเลือกนิคมฯ เพื่อดูเขตประกอบการและทรัพยากรใกล้เคียง';},()=>{status.textContent='โหลดแผนที่ไม่ได้';});
+    view.when(()=>{view.resize();requestAnimationFrame(()=>view.resize());status.textContent='ซูมเข้าหรือเลือกนิคมฯ เพื่อดูเขตประกอบการและทรัพยากรใกล้เคียง';},error=>{console.error('Fire analysis map failed to initialize',error);status.textContent='โหลดแผนที่ไม่ได้ · '+(error?.message||'กรุณาลองโหลดหน้าใหม่');});
     Promise.allSettled(layers.map(l=>l.load())).then(results=>{
       const failures=results.flatMap((r,i)=>r.status==='rejected'?[layers[i].title]:[]);
       if(failures.length)status.textContent='โหลดบางชั้นไม่ได้ · '+failures.join(' · ');
