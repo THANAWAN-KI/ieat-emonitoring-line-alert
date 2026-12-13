@@ -5036,4 +5036,34 @@ html.fire-analysis-page body #riskmapOverviewPanel :is(button,a,input,select,sum
 }
 </style>
 
+<style id="fire-map-tablet-height-fix-20261213">
+/* Prevent the tablet single-column layout from inheriting the desktop full-viewport panel height. */
+@media (min-width:851px) and (max-width:1050px){
+  html.fire-analysis-page body #riskmapOverviewPanel .coverage-map-layout{
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:start!important;
+  }
+  html.fire-analysis-page body #riskmapOverviewPanel :is(#riskCoverage,#coverageMap){
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    align-self:start!important;
+  }
+  html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage{
+    overflow:visible!important;
+  }
+  html.fire-analysis-page body #riskmapOverviewPanel #coverageMap{
+    display:block!important;
+  }
+  html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView{
+    display:block!important;
+    width:100%!important;
+    height:clamp(440px,58svh,620px)!important;
+    min-height:440px!important;
+    max-height:620px!important;
+    flex:none!important;
+    aspect-ratio:16/10!important;
+  }
+}
+</style>
 </body></html>
