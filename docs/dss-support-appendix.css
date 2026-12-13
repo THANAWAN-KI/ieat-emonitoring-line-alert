@@ -179,3 +179,30 @@ html body .toolbar.toolbar.toolbar.toolbar.toolbar button,html body .top-actions
  html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix,
  html body .document.document.document.document.document{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
+
+
+/* Final high-specificity font lock for the exported PNG pages */
+html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #dssFieldBrief,
+html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #dssFieldBrief *{
+ font-family:"Sarabun",Tahoma,sans-serif!important;
+ font-size:16px!important;font-weight:300!important;line-height:1.5!important;
+}
+html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #dssFieldBrief :is(small,time,figcaption,caption,th,td,.fb-muted,.fb-distance,.fb-link,.fb-footer,.map-caption,.report-meta,.source-note,.footnote,.dss-page-footer),
+html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #dssFieldBrief table :is(th,td){
+ font-size:14px!important;font-weight:300!important;line-height:1.5!important;
+}
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo *,
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree *,
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page *,
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix *,
+html body .document.document.document.document.document.document.document.document.document *{
+ font-family:"Sarabun",Tahoma,sans-serif!important;
+ font-size:16px!important;font-weight:300!important;line-height:1.5!important;
+}
+html body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo :is(small,time,figcaption,caption,th,td,.p2-meta,.p2-muted,.dss-page-footer),
+html body #dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree#dssPageThree :is(small,time,figcaption,caption,th,td,.p2-meta,.p2-muted,.dss-page-footer),
+html body .dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page.dss-factory-page :is(small,time,figcaption,caption,th,td,.dss-factory-note,.dss-page-footer),
+html body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix :is(small,time,figcaption,caption,th,td,.support-appendix-meta,.dss-page-footer),
+html body .document.document.document.document.document.document.document.document.document :is(small,time,figcaption,caption,th,td,.subtle,.caption,.map-caption,footer){
+ font-size:14px!important;font-weight:300!important;line-height:1.5!important;
+}
