@@ -800,7 +800,7 @@
       if(!doc?.getElementById('pngBtn')?.onclick||!doc.getElementById('bufferKm1'))throw Error('รายงานยังโหลดไม่เสร็จ');
       if(revision!==incidentRevision)return;
       window.ieatIncidentChosen=true;
-      const context={id:String(Date.now())+'-'+revision,company:name,point,km,incidentType,rows,attributes:attrs,independentLocation:independent,windReading:fireSources?windWeather:null,analysisPlaces:fireSources?bufferRecords.map(({category,name,distance,intersection})=>({category:category.label,name,distance,intersection})):null,status:'loading'};
+      const context={id:String(Date.now())+'-'+revision,company:name,point,km,incidentType,rows,attributes:attrs,independentLocation:independent,windReading:fireSources?windWeather:null,analysisPlaces:fireSources?bufferRecords.map(({category,name,distance,intersection,source,lat,lng})=>({category:category.label,name,distance,intersection,source:source||'ไม่ระบุแหล่งข้อมูล',lat,lng})):null,status:'loading'};
       window.ieatCoverageReport=context;
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
       if(typeof frame.contentWindow.dssApplyIncidentContext!=='function')throw Error('รายงานเวอร์ชันใหม่ยังไม่พร้อม กรุณารีเฟรชหน้า');
