@@ -638,7 +638,7 @@ html body.fire-rail-collapsed #fireAlertSlot #hub-alert-button { font-size:0; }
     </div>
     <div><span>ลมที่จุดเกิดเหตุ · ลูกศรชี้ทิศที่ลมพัดไป</span><strong></strong><small></small><small>ค่าประมาณจากแบบจำลอง Open-Meteo ที่ระดับ 10 ม.</small><small class="fire-wind-direction-note">แนวทิศลมบนแผนที่เป็นสัญลักษณ์ประกอบ</small></div>
   </div>
-  <ul class="fire-map-key" aria-label="คำอธิบายแผนที่"><li><i class="fire-key-incident"></i>จุดเกิดเหตุ</li><li><i class="fire-key-radius"></i>รัศมีค้นหา</li><li><i class="fire-key-wind" aria-hidden="true"></i>ทิศที่ลมพัดไป</li></ul>
+  <ul class="fire-map-key" aria-label="คำอธิบายแผนที่"><li><i class="fire-key-incident"></i>จุดเกิดเหตุ</li><li><i class="fire-key-radius-1"></i>รัศมี 1 กม.</li><li><i class="fire-key-radius-3"></i>รัศมี 3 กม.</li><li><i class="fire-key-radius-5"></i>รัศมี 5 กม.</li><li><i class="fire-key-risk-12"></i>ความเสี่ยง 12 ประเภท</li><li><i class="fire-key-risk-fire"></i>อัคคีภัยสูง</li><li><i class="fire-key-risk-psm"></i>PSM</li><li><i class="fire-key-wind" aria-hidden="true"></i>ทิศที่ลมพัดไป</li></ul>
   <ul class="riskmap-map-key" aria-label="คำอธิบายสัญลักษณ์แผนที่"><li style="--key:#c64032">จุดเกิดเหตุ</li><li class="radius">รัศมีค้นหา</li><li style="--key:#7942a0">นิคมฯ</li><li style="--key:#d34a32">ดับเพลิง</li><li style="--key:#c53e58">โรงพยาบาล</li><li style="--key:#167dad">หัวจ่ายน้ำ</li><li style="--key:#365c9d">ตำรวจ</li><li style="--key:#23866b">ชุมชน</li><li style="--key:#365477">CCTV</li></ul>
   <p class="coverage-map-note">เปิดชั้นข้อมูลเพื่อดูสัญลักษณ์และรายละเอียดของข้อมูลเพิ่มเติม</p>
 </section>
@@ -4833,5 +4833,28 @@ html body #fireGeoHubHeader nav.local-tabs>a[data-nav][aria-current=page]{backgr
 html body #fireGeoHubHeader nav.local-tabs>a[data-nav]:hover:not([aria-current=page]){background:#EFF1ED!important;color:#263B32!important}
 html body #fireGeoHubHeader nav.local-tabs>a[data-nav]:focus-visible{outline:2px solid #78A997!important;outline-offset:-3px!important}
 @media(max-width:650px){html body #fireGeoHubHeader nav.local-tabs{min-height:64px!important;padding:4px!important}html body #fireGeoHubHeader nav.local-tabs>a[data-nav]{min-height:54px!important;flex-direction:column!important;gap:3px!important;padding:5px 2px!important;font-size:10px!important}html body #fireGeoHubHeader nav.local-tabs>a[data-nav] img{width:25px!important;height:25px!important;min-width:25px!important}}
+</style>
+<style id="fire-map-cartography-finish">
+html.fire-analysis-page #coverageMapView{background:#F1F4F6!important;border:1px solid #D5DEE5!important;border-radius:12px!important}
+html.fire-analysis-page #coverageMap .fire-map-key{display:flex!important;gap:8px 15px!important;padding:10px 12px!important;margin:10px 0 0!important;border:1px solid #DCE4E9!important;border-radius:10px!important;background:#FAFBFC!important;color:#334155!important;font:500 11px/1.4 Sarabun,sans-serif!important}
+html.fire-analysis-page #coverageMap .fire-map-key li{gap:6px!important}
+html.fire-analysis-page #coverageMap .fire-map-key i{width:13px!important;height:13px!important;flex:none!important;border-radius:3px!important}
+html.fire-analysis-page #coverageMap .fire-key-incident{background:#D92D45!important;border:1px solid #A91D31!important;border-radius:50%!important}
+html.fire-analysis-page #coverageMap .fire-key-radius{display:none!important}
+html.fire-analysis-page #coverageMap .fire-key-radius-1{background:transparent!important;border:2px solid #D92D45!important;border-radius:50%!important}
+html.fire-analysis-page #coverageMap .fire-key-radius-3{background:transparent!important;border:2px dashed #E58A28!important;border-radius:50%!important}
+html.fire-analysis-page #coverageMap .fire-key-radius-5{background:transparent!important;border:2px dashed #D3A72C!important;border-radius:50%!important}
+html.fire-analysis-page #coverageMap .fire-key-risk-12{background:#2878B9!important}
+html.fire-analysis-page #coverageMap .fire-key-risk-fire{background:#D92D45!important}
+html.fire-analysis-page #coverageMap .fire-key-risk-psm{background:#E3B32C!important}
+html.fire-analysis-page #coverageMap #coverageWind:not([hidden]){inset:12px 62px auto auto!important;bottom:auto!important;left:auto!important;right:62px!important;max-width:min(300px,calc(100% - 88px))!important;padding:9px 12px!important;border:1px solid #D6E0E7!important;border-left:4px solid #1685A8!important;border-radius:11px!important;background:rgba(255,255,255,.97)!important;color:#334155!important;box-shadow:0 4px 14px rgba(31,55,73,.14)!important}
+html.fire-analysis-page #coverageMap #coverageWind strong{color:#075985!important;font-weight:700!important}
+html.fire-analysis-page #coverageMap #coverageWind small{color:#64748B!important}
+html.fire-analysis-page #coverageMap #coverageWind .coverage-wind-compass svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
+html.fire-analysis-page #coverageMapView .fire-layer-panel{background:#fff!important;color:#334155!important;border:1px solid #DCE4E9!important;border-radius:12px!important}
+html.fire-analysis-page #coverageMapView .fire-layer-panel h3{color:#173B55!important;border-bottom:1px solid #E5EBEF!important}
+html.fire-analysis-page #coverageMapView .fire-layer-panel .esri-layer-list__item-title{color:#334155!important}
+html.fire-analysis-page #coverageMapView .esri-widget--button{background:#fff!important;color:#334155!important;border:1px solid #D7E0E7!important;border-radius:9px!important}
+@media(max-width:650px){html.fire-analysis-page #coverageMap #coverageWind:not([hidden]){top:10px!important;right:52px!important;max-width:calc(100% - 64px)!important;padding:7px 9px!important}html.fire-analysis-page #coverageMap .fire-map-key{gap:7px 10px!important;font-size:10px!important}}
 </style>
 </body></html>
