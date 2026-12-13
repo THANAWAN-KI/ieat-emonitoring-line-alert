@@ -2966,7 +2966,7 @@ html body header#ieatPortalHeader.standalone-dss-header #hub-alert-button .alert
   if(!reportPage){
     const results=get('fireExternalPlaces');
     const narrow=matchMedia('(max-width:850px)');
-    const placeResults=()=>{if(document.getElementById('ef-v2-review'))return;if(narrow.matches)map.after(results);else controls.append(results);};
+    const placeResults=()=>{if(document.getElementById('ef-final-shell'))return;if(narrow.matches)map.after(results);else controls.append(results);};
     placeResults();narrow.addEventListener('change',placeResults);
   }else{
     get('coverageBasemap').value='streets-navigation-vector';
@@ -4888,33 +4888,39 @@ if(!document.documentElement.classList.contains('fire-analysis-page'))return;
 const $=id=>document.getElementById(id),overview=$('riskmapOverviewPanel'),form=$('coverageIncidentForm'),layout=overview?.querySelector('.coverage-map-layout'),map=$('coverageMap'),left=$('riskCoverage'),results=$('fireExternalPlaces'),support=$('ef-command'),monitor=$('ef-monitor');
 if(!overview||!form||!layout||!map||!left||!results||!support||!monitor)return;
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
+const button=(txt,fn)=>{const b=el('button',txt);b.type='button';b.onclick=fn;return b};
 const controls=form.querySelector('.coverage-incident-controls'),headings=[...controls.querySelectorAll('.fire-step')];
-const title=$('coverageIncidentTitle');title.textContent='ตั้งค่าการวิเคราะห์';
-const bar=el('section',null,'ef-v2-intro');bar.id='ef-v2-intro';bar.append(el('h2','วิเคราะห์เหตุเพลิงไหม้'),el('p','เลือกจุดเกิดเหตุ → กำหนดรัศมี → ตรวจสอบข้อมูล → จัดทำรายงาน'));
-const status=el('div','ยังไม่ระบุจุดเกิดเหตุ','ef-v2-status');status.id='ef-v2-status';status.setAttribute('role','status');bar.append(status);overview.before(bar);
-const flow=el('div',null,'ef-v2-flow');flow.id='ef-workflow';flow.setAttribute('aria-label','ลำดับการวิเคราะห์');
-const labels=['ระบุจุดเกิดเหตุ','กำหนดรัศมี','ตรวจสอบผล','จัดทำรายงาน'];labels.forEach((label,i)=>{const b=el('button');b.type='button';b.append(el('span',String(i+1)),el('span',label));b.onclick=()=>{if(i===0)form.scrollIntoView({block:'start',behavior:'smooth'});if(i===1){$('coverageIncidentRadius').scrollIntoView({block:'center',behavior:'smooth'});$('coverageIncidentRadius').focus({preventScroll:true})}if(i===2)review.scrollIntoView({block:'start',behavior:'smooth'});if(i===3)reportButton.click()};flow.append(b)});bar.after(flow);
-// Preserve existing controls, IDs, handlers and map instance. Move only the result and support sections.
-const review=el('section',null,'ef-v2-review');review.id='ef-v2-review';
-const reviewHead=el('div',null,'ef-v2-review-head');reviewHead.append(el('h2','ผลการวิเคราะห์รอบจุดเกิดเหตุ'),el('p','ตรวจสอบแหล่งข้อมูลและรายละเอียดก่อนนำไปใช้ประสานงาน'));review.append(reviewHead);
-const pending=el('p','เลือกจุดเกิดเหตุและวิเคราะห์ข้อมูลเพื่อแสดงผลในส่วนนี้','ef-v2-empty');pending.id='ef-v2-empty';review.append(pending);
-const resultBody=el('div',null,'ef-v2-results');resultBody.append(results);review.append(resultBody);layout.after(review);
-const auxiliary=document.querySelector('#riskCoverage .dss-auxiliary-search');if(auxiliary){auxiliary.querySelector('summary').textContent='ค้นหาสารเคมี อุปกรณ์ และหน่วยงานเพิ่มเติม';support.append(auxiliary)}
-review.after(support);support.after(monitor);
-const footer=el('section',null,'ef-v2-report');footer.id='ef-v2-report';const copy=el('div');copy.append(el('h2','จัดทำรายงานสนับสนุนเหตุการณ์'),el('p','ตรวจสอบผลการวิเคราะห์ล่าสุดก่อนจัดทำรายงาน PNG และข้อความ LINE'));const reportButton=el('button','ตรวจสอบและจัดทำรายงาน');reportButton.type='button';reportButton.onclick=()=>{if(!reportButton.disabled)document.querySelector('#emccFireHeader [data-ef="report"]')?.click()};footer.append(copy,reportButton);monitor.after(footer);
+$('coverageIncidentTitle').textContent='ระบุขอบเขตการวิเคราะห์';
 if(headings[2])headings[2].classList.add('ef-v2-duplicate');
-const tools=$('ef-map-tools');if(tools){const d=el('details');d.id=tools.id;const summary=el('summary','ตัวเลือกแผนที่และวงค้นหา');d.append(summary,...Array.from(tools.childNodes));tools.replaceWith(d)}
-// Keep the shared navigation markup and its click handlers; the new report button uses the same entry point.
-let prev='';function refresh(){
-const p=window.ieatCoverageIncident,n=window.ieatFireNearby,r=Number($('coverageIncidentRadius')?.value),same=!!(p&&n&&n.lat===p.lat&&n.lng===p.lng&&n.km===r),ready=same&&['ready','partial'].includes(n.status),loading=same&&n.status==='loading',stage=!p?0:ready?2:1;
-const key=JSON.stringify([p?.company,p?.lat,p?.lng,r,n?.status,same,n?.updatedAt]);
-if(key===prev)return;prev=key;
-status.textContent=!p?'เริ่มต้นโดยระบุจุดเกิดเหตุ':loading?'กำลังค้นหาข้อมูลรอบจุดเกิดเหตุ…':ready?(n.status==='partial'?'ผลวิเคราะห์พร้อมบางส่วน — ตรวจสอบแหล่งที่โหลดไม่ได้':'ผลวิเคราะห์พร้อมตรวจสอบ'):'เลือกหรืออัปเดตรัศมีเพื่อวิเคราะห์ข้อมูล';
-status.dataset.state=ready?(n.status==='partial'?'partial':'ready'):loading?'loading':'idle';
-[...flow.children].forEach((b,i)=>{if(i===stage)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.disabled=i===3&&!ready});
-reportButton.disabled=!ready;pending.hidden=!!(p&&same);resultBody.hidden=!(p&&same);support.dataset.pending=String(!ready);monitor.dataset.pending=String(!p);
+const shell=el('div',null,'ef-final-shell');shell.id='ef-final-shell';overview.before(shell);shell.append(overview,support,monitor);
+const bar=el('section',null,'ef-final-context');const heading=el('div');heading.append(el('h2','วิเคราะห์เหตุเพลิงไหม้'),el('p','ระบุจุดเกิดเหตุและรัศมีค้นหา'));const status=el('p','ยังไม่ระบุจุดเกิดเหตุ','ef-final-status');status.setAttribute('role','status');bar.append(heading,status);shell.prepend(bar);
+const metrics=el('section',null,'ef-final-metrics');metrics.setAttribute('aria-label','สรุปผลการค้นหาข้อมูล');const groups=[['โรงงาน','business','#5E92AC'],['หน่วยสนับสนุน','support','#D49360'],['พื้นที่เปราะบาง','vulnerable','#D6B965'],['สถานีตรวจวัด','environment','#719C87']];const values=[];
+groups.forEach(([label,mode,color])=>{const b=button('',()=>{show(mode==='business'?'map':mode==='support'?'support':mode==='environment'?'monitor':'map');if(mode==='business'||mode==='vulnerable'){const sel=$('ef-map-mode');if(sel){sel.value=mode==='business'?'risk':mode;sel.dispatchEvent(new Event('change',{bubbles:true}))}}});b.style.setProperty('--metric-accent',color);const v=el('strong','—');values.push(v);b.append(el('span',label),v,el('small','รอผลวิเคราะห์'));metrics.append(b)});layout.after(metrics);
+const review=el('section',null,'ef-final-review');review.id='ef-v2-review';review.append(el('h2','ข้อมูลพื้นที่จากการค้นหา'));const pending=el('p','ระบุจุดเกิดเหตุและวิเคราะห์ข้อมูลก่อน','ef-v2-empty');review.append(pending,results);metrics.after(review);
+const auxiliary=document.querySelector('#riskCoverage .dss-auxiliary-search');if(auxiliary){auxiliary.querySelector('summary').textContent='ค้นหาข้อมูลเพิ่มเติมจาก DSS';support.append(auxiliary)}
+const footer=el('section',null,'ef-final-report');footer.append(el('div','ตรวจสอบข้อมูลล่าสุดก่อนส่งต่อ'));const report=button('จัดทำรายงาน',()=>document.querySelector('#emccFireHeader [data-ef="report"]')?.click());footer.append(report);shell.append(footer);
+const tools=$('ef-map-tools');if(tools){const d=el('details');d.id=tools.id;d.append(el('summary','เครื่องมือแผนที่เพิ่มเติม'),...Array.from(tools.childNodes));tools.replaceWith(d)}
+const tabs=[...document.querySelectorAll('#emccFireHeader [data-ef]')];let current='analysis';
+function show(k){current=k;shell.dataset.view=k;tabs.forEach(b=>{if(b.dataset.ef===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));shell.scrollIntoView({block:'start',behavior:'auto'})})}
+tabs.forEach(b=>{if(b.dataset.ef==='report')return;b.onclick=()=>show(b.dataset.ef)});
+show('analysis');
+const note=el('p','ผลค้นหาจากทะเบียนและแหล่งข้อมูลที่เชื่อมต่อได้ ไม่ใช่การยืนยันผลกระทบจากเหตุ','ef-final-note');metrics.after(note);
+const summary=el('section',null,'ef-final-summary');summary.append(el('h2','ประเด็นจากผลวิเคราะห์'));const summaryBody=el('div');summary.append(summaryBody);note.after(summary);
+let previous='';function refresh(){
+const p=window.ieatCoverageIncident,n=window.ieatFireNearby,r=Number($('coverageIncidentRadius')?.value),same=!!(p&&n&&n.lat===p.lat&&n.lng===p.lng&&n.km===r),ready=same&&['ready','partial'].includes(n.status),rows=ready?n.rows:[],partial=ready&&n.status==='partial';
+const stationText=$('ef-stations')?.previousElementSibling?.textContent||'',stationMatch=stationText.match(/พบ\s+(\d+)\s+สถานี/);
+const key=JSON.stringify([p?.company,p?.lat,p?.lng,r,n?.status,n?.updatedAt,stationText,window.ieatFireWind?.time]);if(key===previous)return;previous=key;
+heading.querySelector('p').textContent=p?(p.company||'จุดเกิดเหตุ')+' · '+p.lat.toFixed(5)+', '+p.lng.toFixed(5)+' · รัศมี '+r+' กม.':'ระบุจุดเกิดเหตุและรัศมีค้นหา';
+status.textContent=!p?'ยังไม่ระบุจุดเกิดเหตุ':ready?(partial?'ผลค้นหาบางส่วน · ตรวจสอบแหล่งข้อมูล':'ผลค้นหาพร้อมตรวจสอบ'):same&&n.status==='loading'?'กำลังวิเคราะห์ข้อมูล':same&&n.status==='error'?'โหลดข้อมูลไม่สำเร็จ · ลองอัปเดต':'กำหนดรัศมีและวิเคราะห์ข้อมูล';
+status.dataset.state=ready?(partial?'partial':'ready'):'idle';report.disabled=!ready;pending.hidden=ready;results.dataset.current=String(ready);
+const counts=[rows.filter(x=>x.kind==='business').length,rows.filter(x=>['fire','hospital','police','hydrant','cctv'].includes(x.kind)).length,rows.filter(x=>['community','school','hospital'].includes(x.kind)).length,stationMatch?Number(stationMatch[1]):null];
+values.forEach((v,i)=>{v.textContent=ready&&counts[i]!=null?String(counts[i]):'—';v.nextElementSibling.textContent=ready?(i===3?'จากชุดข้อมูลสถานี':partial?'จากข้อมูลบางส่วน':'จากผลค้นหา'):'รอผลวิเคราะห์'});
+summaryBody.replaceChildren();if(!ready){summaryBody.append(el('p','รอผลค้นหาที่ตรงกับจุดเกิดเหตุและรัศมี'));return}
+const nearest=rows.filter(x=>['fire','hospital','police','hydrant'].includes(x.kind)).sort((a,b)=>a.distance-b.distance)[0];const wind=window.ieatFireWind,w=wind&&wind.lat===p.lat&&wind.lng===p.lng&&Number.isFinite(wind.windDegrees)&&wind.windSpeed>0?wind:null;
+const down=w?rows.filter(x=>['community','school','hospital'].includes(x.kind)&&x.distance>.05&&(()=>{const d=Math.PI/180,dl=(x.lng-p.lng)*d,a=(Math.atan2(Math.sin(dl)*Math.cos(x.lat*d),Math.cos(p.lat*d)*Math.sin(x.lat*d)-Math.sin(p.lat*d)*Math.cos(x.lat*d)*Math.cos(dl))/d+360)%360;return Math.abs((a-(w.windDegrees+180)%360+540)%360-180)<=45})()).length:null;
+for(const [title,txt] of [['หน่วยสนับสนุนใกล้ที่สุด',nearest?nearest.name+' · '+nearest.distance.toFixed(2)+' กม. (ระยะตรง)':'ไม่พบจากแหล่งที่โหลดได้'],['พื้นที่เปราะบางในแนวใต้ลม',down==null?'ยังไม่มีข้อมูลลมที่ใช้คัดกรองได้':down+' จุดข้อมูล · แนวคัดกรอง ±45° ไม่ใช่ขอบเขตอันตราย'],['ความครบถ้วน',partial?'โหลดไม่ได้: '+n.failures.join(', '):'โหลดครบตามแหล่งที่เรียกใช้'],['เวลาอัปเดต',new Date(n.updatedAt).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})]]){const a=el('article');a.append(el('strong',title),el('p',txt));summaryBody.append(a)}
 }
-window.addEventListener('ieat-fire-nearby-updated',refresh);window.addEventListener('ieat-coverage-context-updated',refresh);setInterval(refresh,800);refresh();
+window.addEventListener('ieat-fire-nearby-updated',refresh);window.addEventListener('ieat-coverage-context-updated',refresh);setInterval(refresh,1000);refresh();
 })();
 </script>
 <style id="ef-v2-analysis-layout">
@@ -4955,5 +4961,44 @@ html.fire-analysis-page body #ef-v2-report{display:flex;align-items:center;justi
 #ef-v2-review [hidden]{display:none!important}
 @media(max-width:850px){html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout:has(#riskCoverage){grid-template-columns:minmax(0,1fr)!important}html.fire-analysis-page:not(.fire-map-expanded) body #riskmapOverviewPanel #coverageMap #coverageMapView#coverageMapView{height:clamp(340px,52svh,500px)!important;min-height:340px!important}html.fire-analysis-page body .ef-v2-intro{grid-template-columns:1fr}.ef-v2-status{grid-column:1;grid-row:auto;max-width:none}html.fire-analysis-page body #ef-v2-review #fireExternalList{grid-template-columns:1fr!important}html.fire-analysis-page body #ef-v2-report{display:grid}#ef-v2-report button{width:100%}}
 @media print{#ef-v2-intro,#ef-v2-review,#ef-v2-report{display:none!important}}
+</style>
+<style id="ef-final-operational-design">
+/* One dedicated workspace. Header and report document styles are not modified. */
+html.fire-analysis-page body #ef-final-shell{--ink:#344354;--line:#C4CDD4;--action:#456B80;--selected:#DCE9EE;--soft:#F6F8FA;display:block!important;color:var(--ink);font:14px/1.5 Sarabun,sans-serif;min-width:0;width:100%}
+#ef-final-shell .ef-final-context{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;margin-bottom:10px;border-bottom:1px solid var(--line)}
+#ef-final-shell .ef-final-context h2{font:700 18px/1.4 Sarabun,sans-serif;color:var(--ink);margin:0}
+#ef-final-shell .ef-final-context p{margin:3px 0 0;font-size:13px;color:var(--ink)}
+#ef-final-shell .ef-final-status{border-left:3px solid #C4CDD4;padding:5px 10px;background:var(--soft);max-width:45%}
+#ef-final-shell .ef-final-status[data-state=ready]{border-color:#719C87}#ef-final-shell .ef-final-status[data-state=partial]{border-color:#D6B965}
+html.fire-analysis-page body #ef-final-shell[data-view=support] #riskmapOverviewPanel,html.fire-analysis-page body #ef-final-shell[data-view=monitor] #riskmapOverviewPanel,html.fire-analysis-page body #ef-final-shell:not([data-view=support]) #ef-command,html.fire-analysis-page body #ef-final-shell:not([data-view=monitor]) #ef-monitor{display:none!important}
+html.fire-analysis-page:not(.fire-map-expanded) body #ef-final-shell[data-view=map] #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr)!important}
+html.fire-analysis-page:not(.fire-map-expanded) body #ef-final-shell[data-view=map] #riskCoverage{display:none!important}
+html.fire-analysis-page:not(.fire-map-expanded) body #ef-final-shell[data-view=map] #coverageMap #coverageMapView#coverageMapView{height:clamp(420px,70vh,850px)!important}
+html.fire-analysis-page body #ef-final-shell[data-view=map] :is(.ef-final-metrics,.ef-final-note,.ef-final-summary){display:none!important}
+html.fire-analysis-page body #ef-final-shell #riskmapOverviewPanel .coverage-map-layout{gap:12px!important}
+html.fire-analysis-page body #ef-final-shell #riskmapOverviewPanel :is(#riskCoverage,#coverageMap),html.fire-analysis-page body #ef-final-shell :is(#ef-command,#ef-monitor){border:1px solid #C4CDD4!important;background:#fff!important;color:#344354!important;box-shadow:none!important}
+html.fire-analysis-page body #ef-final-shell #riskmapOverviewPanel #riskCoverage :is(#coverageIncidentTitle,.fire-step),html.fire-analysis-page body #ef-final-shell #riskmapOverviewPanel #coverageMap #coverageMapTitle{color:#344354!important;font:700 14px/1.5 Sarabun,sans-serif!important}
+html.fire-analysis-page body #ef-final-shell #riskmapOverviewPanel #riskCoverage :is(#coverageOpenReport,#coverageSearchPlace,#fireApplyRadius):enabled{background:#456B80!important;border-color:#456B80!important;color:white!important}
+html.fire-analysis-page body #ef-final-shell #riskmapOverviewPanel #riskCoverage :is(.ef-methods,.ef-radius) button[aria-pressed=true]{background:#DCE9EE!important;color:#344354!important;outline:1px solid #456B80!important}
+html.fire-analysis-page body #ef-final-shell #riskmapOverviewPanel #riskCoverage :is(input:not([type=hidden]),select){border-color:#C4CDD4!important;color:#344354!important}
+#ef-final-shell .ef-final-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+#ef-final-shell .ef-final-metrics button{display:grid;grid-template-columns:1fr auto;gap:5px 8px;text-align:left;padding:12px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--metric-accent);color:var(--ink);font:14px Sarabun,sans-serif;cursor:pointer;min-width:0;border-radius:0;box-shadow:none}
+#ef-final-shell .ef-final-metrics strong{font-size:25px;line-height:1.2;grid-column:2;grid-row:1/3}#ef-final-shell .ef-final-metrics small{font-size:11px;color:#64748B}
+#ef-final-shell .ef-final-note{font-size:12px;color:#64748B;margin:7px 0}
+#ef-final-shell .ef-final-summary{border:1px solid var(--line);padding:12px;margin:12px 0;background:#fff}
+#ef-final-shell .ef-final-summary h2,#ef-final-shell .ef-final-review h2{font:700 15px Sarabun,sans-serif;color:var(--ink);margin:0 0 10px}
+#ef-final-shell .ef-final-summary>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#ef-final-shell .ef-final-summary article{border-left:3px solid #5E92AC;background:var(--soft);padding:8px 10px}
+#ef-final-shell .ef-final-summary article p{margin:4px 0 0;font-size:13px;overflow-wrap:anywhere}
+#ef-final-shell #fireExternalPlaces[data-current=false]{display:none!important}
+#ef-final-shell .ef-final-report{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0;margin-top:12px}
+#ef-final-shell .ef-final-report button{font:600 14px Sarabun,sans-serif;background:var(--action);color:#fff;border:1px solid var(--action);padding:10px 18px;border-radius:0;cursor:pointer}
+#ef-final-shell .ef-final-report button:disabled{color:#64748B;background:var(--soft);border-color:var(--line);cursor:default}
+html.fire-analysis-page body #ef-final-shell #ef-command #ec-risk .ec-card:nth-child(1){background:#fff!important;border:1px solid #C4CDD4!important;border-top:3px solid #5E92AC!important}
+html.fire-analysis-page body #ef-final-shell #ef-command #ec-risk .ec-card:nth-child(2){background:#fff!important;border:1px solid #C4CDD4!important;border-top:3px solid #D6B965!important}
+html.fire-analysis-page body #ef-final-shell #ef-command #ec-risk .ec-card:nth-child(3){background:#fff!important;border:1px solid #C4CDD4!important;border-top:3px solid #C75A5A!important}
+html.fire-analysis-page body #ef-final-shell #ef-command #ec-risk .ec-card:nth-child(n)>*{color:#344354!important}
+@media(max-width:850px){#ef-final-shell .ef-final-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#ef-final-shell .ef-final-context{align-items:flex-start;flex-direction:column}#ef-final-shell .ef-final-status{max-width:100%}#ef-final-shell .ef-final-summary>div{grid-template-columns:1fr}}
+@media(max-width:480px){#ef-final-shell .ef-final-report{align-items:stretch;flex-direction:column}#ef-final-shell .ef-final-metrics button{padding:8px;font-size:12px}#ef-final-shell .ef-final-metrics strong{font-size:20px}}
 </style>
 </body></html>
