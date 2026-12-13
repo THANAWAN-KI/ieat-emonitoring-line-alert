@@ -3125,7 +3125,7 @@ html body #report.dss-field-export #dssFieldBrief .fb-data-box{font-size:14px!im
  const report=document.getElementById('report');if(!report)return;
  report.classList.add('dss-field-document');
  const brief=document.createElement('article');brief.id='dssFieldBrief';
- brief.innerHTML='<header class="fb-header"><img class="fb-logo" alt="กนอ."><div><h1>รายงานสรุปสนับสนุนหน้างาน</h1><div class="fb-muted" id="fbDocumentMeta"></div></div></header>'+
+ brief.innerHTML='<header class="fb-header"><img class="fb-logo" alt="กนอ."><div><h1>รายงานวิเคราะห์เหตุและข้อมูลสนับสนุนการระงับเหตุ</h1><div class="fb-muted" id="fbDocumentMeta"></div></div></header>'+
  '<section class="fb-section"><h2>1. ข้อมูลเหตุและพื้นที่</h2><div class="fb-facts" id="fbFacts"></div><div class="fb-situation" id="fbSituation"></div></section>'+
  '<section class="fb-section"><h2>2. แผนที่และสภาพอากาศ</h2><div class="fb-map-grid"><div><div class="fb-map" id="fieldBriefMap"><button type="button" data-export-exclude id="fbOpenMap">ดูจุดเกิดเหตุบนแผนที่ด้านขวา →</button></div><div class="fb-muted" id="fbMapCaption"></div></div><div><div class="fb-weather" id="fbWeather"></div><table class="fb-support"><tbody id="fbSupport"></tbody></table><div class="fb-muted" style="margin-top:7px">ระยะเส้นตรง · พบในฐานข้อมูล ยังไม่ยืนยันความพร้อม</div></div></div></section>'+
  '<section class="fb-section"><h2>3. ข้อมูลประกอบการประสานงาน</h2><div class="fb-data-grid"><div class="fb-data-box" id="fbChemicals"></div><div class="fb-data-box" id="fbEquipment"></div></div></section>'+
@@ -3145,6 +3145,8 @@ html body #report.dss-field-export #dssFieldBrief .fb-data-box{font-size:14px!im
   const summary=document.getElementById('fbSituation');summary.replaceChildren();
   summary.append(el('strong','ข้อมูลสถานการณ์ที่ได้รับแจ้ง: '),document.createTextNode(short(state.incidentDetails)||'ยังไม่มีรายละเอียดจากหน้างาน'));
   const status=el('div','สถานะ: '+(state.incidentStatus||'ยังไม่ยืนยัน')+(state.occurredAt?' · เวลาเกิดเหตุ '+state.occurredAt.replace('T',' '):''),'fb-muted');summary.append(status);
+  const analysisCount=Array.isArray(state.analysisPlaces)?state.analysisPlaces.length:0;
+  summary.append(el('div','ผลวิเคราะห์ชั้นข้อมูล GIS รอบจุดเกิดเหตุ: '+analysisCount+' รายการ','fb-analysis-count'));
   if(/สารเคมี/.test(state.event||'')){
    summary.append(el('div','สารที่ได้รับแจ้ง: '+(state.leakChemical||'ยังไม่ยืนยันชนิดสาร')+' · ปริมาณที่แจ้ง: '+(state.leakQuantity||'ยังไม่ยืนยัน')));
   }
@@ -4033,6 +4035,8 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
       support:(state.supportLocations||[]).filter(p=>Number.isFinite(Number(p.distance))&&Number(p.distance)<=km).map(p=>({...p})),
       supportStatus:Object.fromEntries(types.map(type=>[type,state[type+'Name']||'ไม่พบข้อมูล'])),
       supportTotals:{community:state.communityDistance,cctv:state.cctvDistance},
+      analysisPlaces:Array.isArray(state.analysisPlaces)?state.analysisPlaces.map(row=>({...row})):[],
+      analysisSearchRows:Array.isArray(state.analysisSearchRows)?state.analysisSearchRows.map(group=>({...group,items:Array.isArray(group.items)?group.items.map(item=>typeof item==='string'?item:{...item}):[]})):[],
       chemical:state.leakChemical||'',chemicalCAS:state.leakCAS||'',chemicalUN:state.leakUN||'',
       generatedAt:new Date().toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})
     };
@@ -4040,8 +4044,24 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
   window.dssGetIncidentSummary=activeSummary;
   window.dssSetCoverageMapImage=(image,id)=>{
     if(id&&id!==state.coverageContextId)return;
-    const target=document.getElementById('dashboardReportMapImage');
-    if(target&&image){target.src=image;target.hidden=false;}
+    if(!image)return;
+    const slot=document.getElementById('fieldBriefMap');
+    if(!slot)return;
+    let target=slot.querySelector('#dashboardReportMapImage');
+    if(!target){
+      target=document.createElement('img');
+      target.id='dashboardReportMapImage';
+      target.alt='แผนที่วิเคราะห์พื้นที่จากหน้า Fire Analysis พร้อมชั้นข้อมูลและรัศมีค้นหา';
+      target.draggable=false;
+      slot.prepend(target);
+    }
+    target.src=image;
+    target.hidden=false;
+    slot.dataset.analysisContextId=state.coverageContextId||'';
+    const open=slot.querySelector('#fbOpenMap');
+    if(open)open.textContent='ดูแผนที่วิเคราะห์ฉบับเต็ม';
+    const weather=document.getElementById('fbWeather');
+    if(weather&&weather.parentElement!==slot)slot.append(weather);
   };
   window.dssApplyIncidentContext=context=>{
     const token=++revision;window.dssIncidentContextPending=true;
@@ -4074,6 +4094,8 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
       if(/สารเคมี/.test(state.event)&&!state.leakChemical)state.leakChemical='ยังไม่ทราบชนิดสาร';
       state.bufferRadii=[km,km,km];state.bufferEnabled=[true,false,false];state.bufferKm=km;
       state.coverageContextId=context.id;state.weatherLocation=context.company;
+      state.analysisPlaces=Array.isArray(context.analysisPlaces)?context.analysisPlaces.map(row=>({...row})):[];
+      state.analysisSearchRows=Array.isArray(context.rows)?context.rows.map(group=>({...group,items:Array.isArray(group.items)?group.items.map(item=>typeof item==='string'?item:{...item}):[]})):[];
       const reading=context.windReading;
       incidentWind=reading&&Number.isFinite(reading.windSpeed)&&reading.windSpeed>=0&&
         (reading.windSpeed===0||Number.isFinite(reading.windDegrees))?{id:context.id,lat:p.lat,lng:p.lng,reading}:null;
@@ -4114,6 +4136,7 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
       render();window.dssSyncSupportMarkers?.();
       if(window.dssRefreshPageTwo)await window.dssRefreshPageTwo();
       const summary=activeSummary();
+      window.dssRenderAnalysisPreview?.(summary);
       parent.postMessage({type:'dss:context-applied',summary},location.origin);
       return summary;
     }).finally(()=>{if(token===revision)window.dssIncidentContextPending=false;});
@@ -4393,7 +4416,7 @@ html body #report#report#report#report#report#report#report#report#report#report
 })();
 </script>
 <link rel="stylesheet" href="./dss-support-appendix.css?v=20261209-logo-ratio">
-<script src="./dss-support-appendix.js?v=20261209-hide-estate"></script>
+<script src="./dss-support-appendix.js?v=20261213-formal-linked-report-r1"></script>
 <style id="weather-overlay-restored">
 html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #fieldBriefMap{position:relative!important}
 html body #report#report#report#report#report#report#report#report#report#report#report#report#report#report#report #fieldBriefMap #fbWeather{
@@ -4569,6 +4592,187 @@ html body #report.dss-field-export #reportNearbySupport .support-reference-table
 #fieldBriefMap .emergency-report-wind strong{display:block;margin-bottom:4px;font-size:12px;font-weight:500}
 #fieldBriefMap .emergency-report-wind-direction{padding:4px 6px;border-left:3px solid #eec72e;background:#fdf7dc;color:#473a0a;font-weight:700}
 #fieldBriefMap .emergency-report-wind-direction+div{margin-top:4px}
+</style>
+<style id="fire-formal-report-final-20261213">
+html[data-report-theme="fire-purple"]{
+ --fire-report-accent:#183B56!important;--fire-report-danger:#B42332!important;
+ --fire-report-frame:#C9D4DF!important;--fire-report-rule:#D9E1EA!important;
+ --fire-report-surface:#F7F9FC!important;--fire-report-heading:#EDF2F7!important;
+ --fire-report-ink:#202B38!important;--fire-report-muted:#667085!important;
+ --fire-report-soft:#FFF4F3!important;--fire-report-grid:#D9E1EA!important;
+ --fire-report-paper:#FFFFFF!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report#report#report,
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix{
+ background:#fff!important;color:#202B38!important;border:1px solid #C9D4DF!important;
+ border-radius:0!important;box-shadow:none!important;font-family:"Sarabun",Tahoma,sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report#report#report{border-top:4px solid #183B56!important}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-header{
+ display:grid!important;grid-template-columns:58px minmax(0,1fr)!important;align-items:center!important;
+ gap:15px!important;padding:0 0 15px!important;margin:0 0 16px!important;
+ border:0!important;border-bottom:2px solid #183B56!important;background:#fff!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-logo{
+ display:block!important;width:50px!important;height:68px!important;max-width:50px!important;object-fit:contain!important;background:#fff!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-header h1{
+ margin:0 0 4px!important;color:#183B56!important;-webkit-text-fill-color:#183B56!important;font:700 22px/1.4 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-muted{
+ color:#667085!important;-webkit-text-fill-color:#667085!important;font:400 11px/1.55 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-section{
+ margin:14px 0!important;padding:0 0 12px!important;border:0!important;border-bottom:1px solid #D9E1EA!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-section>h2{
+ display:block!important;margin:0 0 9px!important;padding:7px 11px!important;border:0!important;
+ border-left:4px solid #183B56!important;border-radius:0!important;background:#EDF2F7!important;
+ color:#183B56!important;-webkit-text-fill-color:#183B56!important;text-align:left!important;font:700 15px/1.45 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-facts{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:8px 0!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-fact{
+ min-width:0!important;padding:9px 11px!important;border:1px solid #D9E1EA!important;border-radius:0!important;background:#F7F9FC!important;box-shadow:none!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-fact small{
+ display:block!important;margin:0 0 3px!important;color:#667085!important;-webkit-text-fill-color:#667085!important;font:400 11px/1.4 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-fact strong{
+ display:block!important;color:#202B38!important;-webkit-text-fill-color:#202B38!important;font:600 14px/1.5 "Sarabun",sans-serif!important;overflow-wrap:anywhere!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-situation{
+ margin:10px 0 0!important;padding:10px 12px!important;border:1px solid #F0D5D5!important;border-left:3px solid #B42332!important;
+ border-radius:0!important;background:#FFF8F7!important;color:#202B38!important;font:400 12px/1.65 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-analysis-count{margin-top:5px!important;color:#183B56!important;font-weight:600!important}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief #fieldBriefMap{
+ position:relative!important;width:100%!important;height:440px!important;min-height:0!important;border:1px solid #C9D4DF!important;
+ border-radius:0!important;background:#F3F6F9!important;overflow:hidden!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief #fieldBriefMap>#dashboardReportMapImage{
+ display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;object-fit:contain!important;background:#F3F6F9!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief #fbOpenMap{
+ position:absolute!important;left:10px!important;top:10px!important;z-index:1001!important;padding:5px 9px!important;
+ border:1px solid #C9D4DF!important;border-radius:0!important;background:#fff!important;color:#183B56!important;font:600 11px "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief #fbWeather{
+ border:1px solid #C9D4DF!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;color:#202B38!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-support{
+ width:100%!important;border-collapse:collapse!important;border:1px solid #D9E1EA!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-support :is(th,td){
+ padding:7px 9px!important;border:1px solid #D9E1EA!important;background:#fff!important;color:#202B38!important;font:400 12px/1.5 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-support th{
+ width:28%!important;background:#F1F4F8!important;color:#183B56!important;font-weight:600!important;text-align:left!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-data-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-data-box{
+ padding:11px 12px!important;border:1px solid #D9E1EA!important;border-top:3px solid #183B56!important;
+ border-radius:0!important;background:#F7F9FC!important;color:#202B38!important;font:400 12px/1.6 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #report#report#report#report#report#report#report#report #dssFieldBrief .fb-data-box strong{margin:0 0 6px!important;color:#183B56!important;font-weight:700!important}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo .p2-header,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree .p2-header,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix .support-appendix-header{
+ display:flex!important;align-items:center!important;gap:14px!important;padding:0 0 14px!important;margin:0 0 16px!important;
+ border:0!important;border-bottom:2px solid #183B56!important;background:#fff!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo .p2-header img,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree .p2-header img,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix .support-appendix-header img{
+ width:auto!important;height:58px!important;max-width:60px!important;object-fit:contain!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo :is(h1,h2),
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree :is(h1,h2),
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix :is(h1,h2){
+ color:#183B56!important;-webkit-text-fill-color:#183B56!important;font-family:"Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo h2,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree h2,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix h2{
+ margin:17px 0 9px!important;padding:7px 10px!important;border:0!important;border-left:4px solid #183B56!important;
+ border-radius:0!important;background:#EDF2F7!important;font:700 15px/1.5 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo table,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree table,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix table{
+ width:100%!important;border-collapse:collapse!important;table-layout:fixed!important;font:400 12px/1.5 "Sarabun",sans-serif!important;color:#202B38!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo th,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree th,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix th{
+ padding:8px 7px!important;border:1px solid #C9D4DF!important;background:#183B56!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font:600 12px/1.4 "Sarabun",sans-serif!important;text-align:left!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo td,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree td,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix td{
+ padding:7px!important;border:1px solid #D9E1EA!important;background:#fff!important;color:#202B38!important;-webkit-text-fill-color:#202B38!important;
+ vertical-align:top!important;overflow-wrap:anywhere!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo tbody tr:nth-child(even) td,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree tbody tr:nth-child(even) td,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix tbody tr:nth-child(even) td{background:#F7F9FC!important}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo .p2-company{
+ margin:8px 0!important;color:#202B38!important;font:700 17px/1.5 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo .p2-facts>div{
+ padding:9px 10px!important;border:1px solid #D9E1EA!important;background:#F7F9FC!important;border-radius:0!important;
+}
+html[data-report-theme="fire-purple"] body #dssPageTwo#dssPageTwo#dssPageTwo#dssPageTwo .dss-page-footer,
+html[data-report-theme="fire-purple"] body #dssPageThree#dssPageThree#dssPageThree#dssPageThree .dss-page-footer,
+html[data-report-theme="fire-purple"] body .dss-support-appendix.dss-support-appendix.dss-support-appendix.dss-support-appendix .dss-page-footer{
+ margin-top:18px!important;padding-top:9px!important;border-top:1px solid #C9D4DF!important;color:#667085!important;
+ font:400 10px/1.5 "Sarabun",sans-serif!important;text-align:right!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview{
+ grid-column:1/-1!important;width:100%!important;min-width:0!important;padding:24px!important;
+ border:1px solid #C9D4DF!important;border-top:4px solid #183B56!important;border-radius:0!important;background:#fff!important;color:#202B38!important;box-sizing:border-box!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview>h1{
+ margin:0 0 5px!important;color:#183B56!important;font:700 21px/1.4 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview .dss-analysis-preview-meta{
+ margin:0 0 18px!important;color:#667085!important;font:400 12px/1.5 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview h2{
+ margin:16px 0 7px!important;padding:7px 10px!important;border:0!important;border-left:4px solid #183B56!important;background:#EDF2F7!important;
+ color:#183B56!important;font:700 14px/1.5 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview .dss-analysis-preview-note{
+ margin:0 0 8px!important;color:#667085!important;font:400 11px/1.5 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview .analysis-preview-table{
+ width:100%!important;border-collapse:collapse!important;table-layout:fixed!important;font:400 12px/1.5 "Sarabun",sans-serif!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview .analysis-preview-table th{
+ padding:8px 7px!important;border:1px solid #C9D4DF!important;background:#183B56!important;color:#fff!important;text-align:left!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview .analysis-preview-table td{
+ padding:7px!important;border:1px solid #D9E1EA!important;color:#202B38!important;vertical-align:top!important;overflow-wrap:anywhere!important;
+}
+html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview .analysis-preview-table tbody tr:nth-child(even) td{background:#F7F9FC!important}
+@media(max-width:760px){
+ html[data-report-theme="fire-purple"] body #report #dssFieldBrief .fb-facts,
+ html[data-report-theme="fire-purple"] body #report #dssFieldBrief .fb-data-grid{grid-template-columns:1fr!important}
+ html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview{padding:12px!important;overflow-x:auto!important}
+ html[data-report-theme="fire-purple"] body #dssAnalysisAppendixPreview .analysis-preview-table{min-width:760px!important}
+}
+@media print{
+ html[data-report-theme="fire-purple"] body .editor,html[data-report-theme="fire-purple"] body .top,
+ html[data-report-theme="fire-purple"] body .top-actions,html[data-report-theme="fire-purple"] body [data-export-exclude]{display:none!important}
+ html[data-report-theme="fire-purple"] body .report-wrap{display:block!important;overflow:visible!important;padding:0!important}
+}
 </style>
 </body></html>
 
