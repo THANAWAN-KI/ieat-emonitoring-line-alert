@@ -3075,14 +3075,20 @@ html body header#ieatPortalHeader.standalone-dss-header #hub-alert-button .alert
   previewButton.textContent='ไปหน้ารายงาน';
   const openReport=()=>{
     if(reportPage)return;
+    if(document.documentElement.classList.contains('fire-analysis-page')&&window.ieatFireWorkspaceTabs){
+      window.ieatFireWorkspaceTabs.show('report');return;
+    }
     if(window.ieatOpenFireDocument)window.ieatOpenFireDocument();
     else get('coverageIncidentStatus').textContent='กำลังเตรียมแผนที่ กรุณารอสักครู่';
   };
   previewButton.onclick=openReport;
   get('fireReportNav').addEventListener('click',event=>{
-    if(!window.ieatOpenFireDocument||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    event.preventDefault();
-    window.ieatOpenFireDocument(true);
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    if(document.documentElement.classList.contains('fire-analysis-page')&&window.ieatFireWorkspaceTabs){
+      event.preventDefault();window.ieatFireWorkspaceTabs.show('report');return;
+    }
+    if(!window.ieatOpenFireDocument)return;
+    event.preventDefault();window.ieatOpenFireDocument(true);
   });
   showMode(['#coverageIncidentTitle','#emergencyReportPage'].includes(location.hash));
   document.addEventListener('click',event=>{
@@ -3100,7 +3106,89 @@ html body header#ieatPortalHeader.standalone-dss-header #hub-alert-button .alert
 })();
 </script>
 
-
+<script id="fire-analysis-three-tab-workspace-20261213">
+(()=>{
+ const root=document.documentElement;
+ if(!root.classList.contains('fire-analysis-page')||root.classList.contains('fire-document-page'))return;
+ const header=document.getElementById('fireGeoHubHeader');
+ const brand=header?.querySelector('.unified-brand-row');
+ const overview=document.getElementById('riskmapOverviewPanel');
+ const report=document.getElementById('riskmapReportPanel');
+ const line=document.getElementById('riskMapLinePanel');
+ const frame=document.getElementById('emergencyReportFrame');
+ if(!header||!brand||!overview||!report||!line)return;
+ root.classList.add('fire-tab-workspace');
+ const nav=document.createElement('nav');
+ nav.className='local-tabs fire-workspace-tabs';
+ nav.setAttribute('aria-label','เมนูวิเคราะห์เหตุไฟไหม้');
+ nav.setAttribute('role','tablist');
+ const definitions=[
+  {id:'fireTabAnalysis',key:'analysis',label:'วิเคราะห์',target:'riskmapOverviewPanel',icon:'<svg class="neo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/></svg>'},
+  {id:'fireTabReport',key:'report',label:'รายงาน',target:'riskmapReportPanel',icon:'<svg class="neo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>'},
+  {id:'fireTabLine',key:'line',label:'คัดลอกข้อความส่ง LINE',target:'fireLineTabPanel',icon:'<svg class="neo-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.5-3.4A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 10h7M8.5 13.5h5"/></svg>'}
+ ];
+ const tabs=definitions.map(def=>{
+  const a=document.createElement('a');
+  a.id=def.id;a.href='#'+def.target;a.dataset.nav=def.key;
+  a.setAttribute('role','tab');a.setAttribute('aria-controls',def.target);
+  a.setAttribute('aria-selected','false');
+  a.innerHTML=def.icon+'<span>'+def.label+'</span>';
+  nav.append(a);return a;
+ });
+ brand.after(nav);
+ const linePanel=document.createElement('section');
+ linePanel.id='fireLineTabPanel';
+ linePanel.setAttribute('role','tabpanel');
+ linePanel.setAttribute('aria-labelledby','fireTabLine');
+ linePanel.setAttribute('aria-label','ข้อความสำหรับส่งทาง LINE');
+ linePanel.tabIndex=-1;
+ linePanel.hidden=true;
+ const intro=document.createElement('p');
+ intro.className='fire-line-tab-intro';
+ intro.textContent='ข้อความจะอัปเดตจากจุดเกิดเหตุ ประเภทเหตุ รัศมี และผลการค้นหาหน่วยสนับสนุนล่าสุด เพื่อคัดลอกไปส่งใน LINE พร้อมแนบภาพรายงาน';
+ linePanel.append(intro,line);
+ report.after(linePanel);
+ const panels={analysis:overview,report,line:linePanel};
+ function show(name,focus=false){
+  if(!panels[name])name='analysis';
+  root.classList.toggle('fire-inline-report-open',name!=='analysis');
+  Object.entries(panels).forEach(([key,panel])=>{panel.hidden=key!==name;});
+  tabs.forEach((tab,index)=>{
+   const active=definitions[index].key===name;
+   tab.setAttribute('aria-selected',String(active));
+   if(active)tab.setAttribute('aria-current','page');
+   else tab.removeAttribute('aria-current');
+   if(focus&&active)tab.focus();
+  });
+  if(name==='analysis'){
+   requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));});
+  }else if(name==='report'){
+   requestAnimationFrame(()=>{try{frame?.contentWindow?.dispatchEvent(new Event('resize'));}catch{}});
+  }
+  root.dataset.fireWorkspaceTab=name;
+  return name;
+ }
+ nav.addEventListener('click',event=>{
+  const tab=event.target.closest('a[data-nav]');
+  if(!tab||!nav.contains(tab))return;
+  event.preventDefault();show(tab.dataset.nav);
+ });
+ nav.addEventListener('keydown',event=>{
+  const current=tabs.indexOf(document.activeElement);
+  if(current<0)return;
+  let next=current;
+  if(event.key==='ArrowRight')next=(current+1)%tabs.length;
+  else if(event.key==='ArrowLeft')next=(current+tabs.length-1)%tabs.length;
+  else if(event.key==='Home')next=0;
+  else if(event.key==='End')next=tabs.length-1;
+  else return;
+  event.preventDefault();show(definitions[next].key,true);
+ });
+ window.ieatFireWorkspaceTabs={show,get active(){return root.dataset.fireWorkspaceTab||'analysis';}};
+ const initial=location.hash==='#emergencyReportPage'?'report':location.hash==='#riskMapLinePanel'?'line':'analysis';
+ show(initial);
+})();
+</script>
 
 <style id="report-search-action-row-20261106">
 #riskmapOverviewPanel .report-search-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;grid-column:1/-1!important;margin:6px 0 0!important;align-items:stretch}
@@ -3706,6 +3794,11 @@ html body #riskMapLinePanel#riskMapLinePanel p{margin:0!important;color:#17201d!
   if(!line)return;
   const compact=matchMedia('(max-width:767px), (max-width:900px) and (pointer:coarse)');
   const place=()=>{
+    const tabPanel=document.getElementById('fireLineTabPanel');
+    if(document.documentElement.classList.contains('fire-tab-workspace')&&tabPanel){
+      if(line.parentElement!==tabPanel)tabPanel.append(line);
+      return;
+    }
     const auxiliary=document.querySelector('#riskmapOverviewPanel .dss-auxiliary-search');
     if(document.documentElement.matches('.fire-document-page,.fire-inline-report-open')){
       const report=document.getElementById('riskmapReportPanel');
@@ -4779,20 +4872,7 @@ html.fire-analysis-page body #riskmapOverviewPanel #riskCoverage .riskmap-overvi
 @media print{#fireGeoHubHeader{display:none!important}}
 </style>
 <script id="fire-emon-shared-navigation">
-(()=>{
-const header=document.getElementById('fireGeoHubHeader');if(!header)return;
-const links=[...header.querySelectorAll('[data-nav]')],reportPage=document.documentElement.classList.contains('fire-document-page');
-function active(link){links.forEach(a=>a===link?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
-if(reportPage)active(links[4]);
-links.forEach((link,i)=>link.addEventListener('click',ev=>{
-if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();
-if(reportPage&&i!==4){const u=new URL(location.href);u.searchParams.delete('workspace');u.searchParams.delete('emptyReport');u.searchParams.set('restoreFire','1');u.hash=link.hash;window.ieatSaveFireReportView?.();location.href=u.href;return}
-if(i===4){if(reportPage){document.getElementById('riskmapReportPanel')?.scrollIntoView({block:'start'});return}if(window.ieatShowRiskmapReport)window.ieatShowRiskmapReport();return}
-let target=document.querySelector(link.hash);
-if(!target||target.hidden||!target.getClientRects().length){target=document.getElementById(i===2?'coverageIncidentForm':'coverageMap');}
-active(link);target?.scrollIntoView({block:'start',behavior:'smooth'});
-}));
-})();
+/* Three-tab Fire Analysis navigation is initialized by fire-analysis-three-tab-workspace. */
 </script>
 <style id="fire-dss-map-reference">
 html.fire-analysis-page #coverageMap .fire-key-radius{border-color:#CE1141!important;background:transparent!important}
@@ -5210,5 +5290,82 @@ html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView #coverageWin
 html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView .coverage-wind-compass svg{
   width:24px!important;height:auto!important;max-height:46px!important;object-fit:contain!important;
 }
+</style>
+<style id="fire-analysis-three-tab-style-20261213">
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:stretch!important;gap:6px!important;padding:8px!important;margin:0!important;
+ width:100%!important;box-sizing:border-box!important;background:#69B6D5!important;
+ border:1.5px solid #333!important;border-radius:0!important;box-shadow:none!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav]{
+ display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;
+ gap:8px!important;min-width:0!important;min-height:48px!important;padding:8px 10px!important;
+ box-sizing:border-box!important;border:1px solid transparent!important;border-radius:0!important;
+ background:transparent!important;color:#fff!important;font:600 14px/1.35 "Noto Sans Thai Looped",Sarabun,sans-serif!important;
+ text-align:center!important;text-decoration:none!important;white-space:normal!important;box-shadow:none!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav] .neo-nav-icon{
+ width:21px!important;height:21px!important;flex:0 0 21px!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav][aria-current=page]{
+ background:#DCEEF6!important;border:1.5px solid #333!important;color:#333!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav] span{color:inherit!important}
+html.fire-analysis-page.fire-tab-workspace body #riskmapOverviewPanel[hidden],
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel[hidden],
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel[hidden]{display:none!important}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel{
+ display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel .fire-report-header{
+ display:block!important;margin:0 0 12px!important;padding:12px 14px!important;
+ border:1px solid #A6ADA8!important;border-radius:0!important;background:#fff!important;
+ box-shadow:none!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel .fire-report-header h1{
+ margin:0 0 5px!important;color:#333!important;font-size:20px!important;font-weight:700!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel #fireReturnToAnalysis{display:none!important}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel #fireReportStatus{margin:0!important;color:#52616B!important}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel .report-workspace-bottom{margin:0!important}
+html.fire-analysis-page.fire-tab-workspace body #riskmapReportPanel #emergencyReportPage{
+ margin:0!important;width:100%!important;max-width:none!important;min-width:0!important;
+ border:1.5px solid #333!important;border-radius:0!important;background:#fff!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel{
+ width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:14px!important;
+ border:1.5px solid #333!important;border-radius:0!important;background:#fff!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel .fire-line-tab-intro{
+ margin:0 0 12px!important;padding:9px 12px!important;background:#DCEEF6!important;
+ border-left:3px solid #69B6D5!important;color:#333!important;font:400 13px/1.6 "Noto Sans Thai Looped",Sarabun,sans-serif!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel{
+ margin:0!important;padding:14px!important;border:1px solid #A6ADA8!important;background:#fff!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel h3{
+ color:#333!important;font-size:18px!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel #riskMapLineCopy{
+ min-height:46px!important;background:#69B6D5!important;border:1.5px solid #333!important;
+ border-radius:0!important;color:#333!important;-webkit-text-fill-color:#333!important;font-weight:700!important;
+}
+html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel #riskMapLineCopy:disabled{opacity:.55!important}
+@media(max-width:760px){
+ html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs{
+  gap:4px!important;padding:5px!important;
+ }
+ html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav]{
+  flex-direction:column!important;gap:4px!important;min-height:62px!important;padding:6px 3px!important;
+  font-size:11px!important;line-height:1.25!important;
+ }
+ html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs>a[data-nav] .neo-nav-icon{
+  width:20px!important;height:20px!important;flex-basis:20px!important;
+ }
+ html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel{padding:9px!important}
+ html.fire-analysis-page.fire-tab-workspace body #fireLineTabPanel #riskMapLinePanel{padding:10px!important}
+}
+@media print{html.fire-analysis-page.fire-tab-workspace body #fireGeoHubHeader nav.local-tabs.fire-workspace-tabs{display:none!important}}
 </style>
 </body></html>
