@@ -648,3 +648,9 @@ html body[data-view] main #stations table thead th{position:sticky;top:0;z-index
 html body[data-view] main #stations :is(td,th){overflow-wrap:anywhere}
 html body[data-view] main .pm-report-export img{object-fit:contain}
 @media(max-width:760px){html body[data-view] main .pm-inline-key{gap:4px 6px;font-size:10px}html body[data-view] main #pmMatchedDays{padding:5px}}
+
+/* Last-known readings use the measured band, never the current alert animation. */
+html body[data-view] #viewDiv .pm-marker.pm-last-known .pm-data{background:var(--c)!important;background:color-mix(in srgb,var(--c) 76%,white)!important;color:#334155!important;border:2px dashed #64748b!important;box-shadow:none!important;overflow:visible!important;position:relative}
+html body[data-view] #viewDiv .pm-marker.pm-last-known .pm-data .pm-old-tag{position:absolute!important;top:-5px!important;right:-5px!important;left:auto!important;transform:none!important;width:14px;height:14px;display:grid!important;place-items:center;background:#fff!important;color:#475569!important;border:1px solid #64748b;border-radius:50%;font:700 11px/1 sans-serif!important;padding:0!important}
+html body[data-view] #viewDiv .pm-last-known .pm-data:before{display:none!important;animation:none!important}
+html body[data-view] main .pill.pm-stale-pill{background:var(--c)!important;background:color-mix(in srgb,var(--c) 76%,white)!important;border:1px dashed #64748b!important;color:#334155!important}
