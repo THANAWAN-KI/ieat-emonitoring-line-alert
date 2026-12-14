@@ -831,6 +831,7 @@
     if(placeInput)selectPlace(event.mapPoint,'จุดเกิดเหตุ ('+event.mapPoint.latitude.toFixed(5)+', '+event.mapPoint.longitude.toFixed(5)+')');
     else place(event.mapPoint,name||'จุดเกิดเหตุ');
   });
+  let completedFireAnalysisRevision=-1;
   async function syncReport(manual=true,inlineReport=document.documentElement.classList.contains('fire-inline-report-open')){
     if(!origin||(!selectedFactory&&!independent)){message.textContent='เลือกโรงงานก่อนเปิดรายงาน';return;}
     if(!form.reportValidity())return;
@@ -845,7 +846,9 @@
     }
     if(fireSources){
       window.ieatIncidentChosen=true;
-      externalReady=Promise.allSettled([refreshFireWind(),refreshExternal()]);
+      const reuseAnalysis=dedicatedFireAnalysis&&inlineReport&&completedFireAnalysisRevision===revision-1;
+      externalReady=reuseAnalysis?Promise.resolve():Promise.allSettled([refreshFireWind(),refreshExternal()]);
+      if(inlineReport)completedFireAnalysisRevision=-1;
       if(fireAnalysis){
         const extent=draw().extent;
         if(manual){
@@ -860,6 +863,7 @@
         if(revision!==incidentRevision)return;
         await externalReady;
         if(revision===incidentRevision)message.textContent='จุดเกิดเหตุ · '+name+' · รัศมี '+km+' กม.';
+        if(!inlineReport&&revision===incidentRevision&&dedicatedFireAnalysis)completedFireAnalysisRevision=revision;
         if(!inlineReport||revision!==incidentRevision)return;
       }
     }
@@ -904,10 +908,17 @@
           showWind(windWeather);
         }
       }else if(!fireSources)showWind(summary.weather);
-      await window.ieatMonitoringReport?.update(context);
-      if(revision!==incidentRevision)return;
-      draw();
-      const mapImage=await window.ieatCaptureCoverageMap({transfer:inlineReport});
+      let mapImage;
+      if(dedicatedFireAnalysis&&inlineReport){
+        draw();
+        const monitoring=Promise.resolve(window.ieatMonitoringReport?.update(context));
+        [mapImage]=await Promise.all([window.ieatCaptureCoverageMap({transfer:true}),monitoring]);
+      }else{
+        await window.ieatMonitoringReport?.update(context);
+        if(revision!==incidentRevision)return;
+        draw();
+        mapImage=await window.ieatCaptureCoverageMap({transfer:inlineReport});
+      }
       if(!mapImage)throw Error('ยังบันทึกภาพแผนที่ไม่ได้');
       if(revision!==incidentRevision)return;
       frame.contentWindow.dssSetCoverageMapImage(mapImage,context.id);
@@ -994,13 +1005,22 @@
         if(!form.reportValidity())return;
         const panel=$('riskmapReportPanel');
         document.documentElement.classList.add('fire-inline-report-open');
-        panel.hidden=false;
-        window.ieatFireWorkspaceTabs?.show('report');
-        panel.scrollIntoView({block:'start',behavior:'smooth'});
+        const current=window.ieatCoverageReport;
+        if(current?.status==='ready'&&current.mapImage){window.ieatFireWorkspaceTabs?.show('report');return;}
         openingFireReport=true;
+        document.documentElement.classList.add('fire-report-capturing');
+        window.ieatFireWorkspaceTabs?.show('analysis');
         clearTimeout(syncTimer);
         incidentRevision++;
-        try{await syncReport(false,true);}finally{openingFireReport=false;}
+        try{
+          await syncReport(false,true);
+          const result=window.ieatCoverageReport;
+          if(result?.status==='ready'&&result.mapImage){
+            document.documentElement.classList.remove('fire-report-capturing');
+            window.ieatFireWorkspaceTabs?.show('report');
+            panel.scrollIntoView({block:'start',behavior:'smooth'});
+          }
+        }finally{openingFireReport=false;document.documentElement.classList.remove('fire-report-capturing');}
         return;
       }
       if(!empty&&!saveIncident())return;
@@ -1774,6 +1794,7 @@
     window.ieatSyncCoverageMapPreview=async()=>{
       const context=window.ieatCoverageReport;
       if(!context?.id||context.status!=='ready')return;
+      if(dedicatedFireAnalysis&&document.documentElement.dataset.fireWorkspaceTab!=='analysis')return;
       if(previewBusy){previewAgain=true;return;}
       previewBusy=true;
       const id=previewSequence;
@@ -1781,6 +1802,7 @@
         const image=await window.ieatCaptureCoverageMap({transfer:dedicatedFireAnalysis});
         if(!image||id!==previewSequence||window.ieatCoverageReport?.id!==context.id)return;
         const frame=$('emergencyReportFrame');
+        if(dedicatedFireAnalysis)context.mapImage=image;
         frame?.contentWindow?.dssSetCoverageMapImage?.(image,context.id);
       }finally{
         previewBusy=false;
