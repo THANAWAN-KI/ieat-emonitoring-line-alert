@@ -7,7 +7,7 @@ html #coverageMapView button.chemical-map-proxy:hover{background:#f4f6f4!importa
 html #coverageMapView button.chemical-map-proxy:focus-visible{outline:2px solid #687f70!important;outline-offset:2px!important}
 html #coverageMapView button.chemical-map-proxy:disabled{opacity:.5!important;cursor:default!important}
 
-html body .emcc-map-control:not([hidden]){display:inline-grid!important;place-items:center!important;width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;padding:0!important;border:1px solid #d4d9d5!important;border-radius:9px!important;background:#fff!important;color:#424a45!important;box-sizing:border-box!important;box-shadow:0 2px 5px #26302b14!important;line-height:1!important;cursor:pointer}
+html body .emcc-map-control:not([hidden]){place-items:center!important;align-items:center!important;justify-content:center!important;text-align:center!important;width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;padding:0!important;border:1px solid #d4d9d5!important;border-radius:9px!important;background:#fff!important;color:#424a45!important;box-sizing:border-box!important;box-shadow:0 2px 5px #26302b14!important;line-height:1!important;cursor:pointer}
 html body .emcc-map-control::before,html body .emcc-map-control::after{content:none!important;display:none!important}
 html body .emcc-map-control > svg[data-emcc-glyph]{display:block!important;width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;pointer-events:none!important}
 html body .emcc-map-control:hover,html body .emcc-map-control[aria-expanded=true]{background:#f4f6f4!important;border-color:#aab7af!important}
@@ -15,3 +15,7 @@ html body .emcc-map-control:focus-visible{outline:2px solid #687f70!important;ou
 html body .leaflet-control-zoom:has(.emcc-map-control){background:transparent!important;border:0!important;box-shadow:none!important;display:grid!important;gap:7px!important}
 html body .leaflet-control-zoom .emcc-map-control.leaflet-disabled{opacity:.5!important}
 @media(max-width:650px){html body .emcc-map-control:not([hidden]),html #coverageMapView .chemical-map-proxy-row,html #coverageMapView button.chemical-map-proxy{width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important}}
+
+html body .leaflet-control-zoom .emcc-map-control,html body .leaflet-control-layers:not(.leaflet-control-layers-expanded) .emcc-map-control{display:grid!important;place-items:center!important;background-image:none!important}
+html body .leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none!important}
+html body .emcc-map-control > svg[data-emcc-glyph]{margin:auto!important}
