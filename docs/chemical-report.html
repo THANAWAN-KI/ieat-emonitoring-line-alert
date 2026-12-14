@@ -5093,4 +5093,56 @@ html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn #chemica
 @media(max-width:1050px){html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr)!important}html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel #chemicalMapColumn #coverageMapView{height:clamp(340px,52vh,500px)!important;min-height:340px!important}}
 @media(max-width:600px){html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .chemical-initial-grid{grid-template-columns:minmax(0,1fr)!important}}
 </style>
+<style id="chemical-fit-content-20261214">
+/* Keep the desktop workspace balanced without stretching empty form cards. */
+@media(min-width:1051px){
+html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;align-items:start!important;gap:10px!important}
+html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel #chemicalMapColumn #coverageMapView{height:var(--chemical-fit-map-height,390px)!important;min-height:340px!important;max-height:none!important}
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-analysis-flow{gap:6px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-step{margin:2px 0 0!important;padding:5px 0!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #chemicalInitialInfo{padding:8px!important;gap:6px!important}
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn{gap:10px!important}
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn #chemicalAloha .aloha-workspace:not([open]){margin:6px 0 0!important}
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn #chemicalAloha header{margin-bottom:6px!important;padding-bottom:6px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage :is(.fire-advanced-location,.dss-auxiliary-search) details:not([open]){margin-block:4px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList{max-height:460px;overflow:auto;overscroll-behavior:contain}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageNearbyResults:not([hidden]){max-height:260px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #chemicalInitialInfo .chemical-initial-note{font-size:12px!important;line-height:1.45!important}
+@media(max-width:1050px){html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+<script id="chemical-fit-content-layout-20261214">
+(()=>{
+ const root=document.documentElement;
+ const get=id=>document.getElementById(id);
+ let observer,frame=0,previous=0,attempt=0;
+ const desktop=matchMedia('(min-width:1051px)');
+ function schedule(){if(!frame)frame=requestAnimationFrame(fit);}
+ function fit(){
+   frame=0;
+   const left=get('riskCoverage'),column=get('chemicalMapColumn'),map=get('coverageMapView'),aloha=get('chemicalAloha');
+   if(!left||!column||!map||!aloha)return;
+   if(!desktop.matches||root.classList.contains('fire-map-expanded')){
+     root.style.removeProperty('--chemical-fit-map-height');previous=0;return;
+   }
+   if(!left.offsetWidth||!column.offsetWidth||!map.offsetHeight)return;
+   // Measure the non-map content rather than imposing empty minimum heights.
+   const overhead=column.getBoundingClientRect().height-map.getBoundingClientRect().height;
+   const desired=Math.max(340,Math.round(left.getBoundingClientRect().height-overhead));
+   // Avoid resize feedback and avoid creating an excessively tall interactive map.
+   const height=Math.min(desired,Math.max(750,Math.round(innerHeight*1.25)));
+   if(Math.abs(height-previous)>2){previous=height;root.style.setProperty('--chemical-fit-map-height',height+'px');}
+ }
+ function connect(){
+   const nodes=['riskCoverage','chemicalMapColumn','coverageMap','chemicalAloha'].map(get);
+   if(nodes.some(n=>!n)){if(++attempt<120)setTimeout(connect,100);return;}
+   if(typeof ResizeObserver==='function'){observer=new ResizeObserver(schedule);nodes.forEach(n=>observer.observe(n));}
+   addEventListener('resize',schedule,{passive:true});
+   desktop.addEventListener?.('change',schedule);
+   document.addEventListener('toggle',schedule,true);
+   schedule();
+ }
+ connect();
+})();
+</script>
 </body></html>
