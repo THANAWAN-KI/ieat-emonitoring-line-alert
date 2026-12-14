@@ -243,12 +243,28 @@ html.emcc-local-sidebar body #emccSidebarToggle{background:transparent!important
 html.emcc-local-sidebar body #emccSidebarToggle:hover{background:#e9ede7!important}
 html.emcc-local-sidebar body #emccSidebarToggle svg{width:28px!important;height:28px!important;display:block!important;fill:none!important;stroke:none!important}
 html.emcc-local-sidebar body #emccSidebarToggle svg path{stroke:#278D62!important;stroke-width:5!important}
+
+/* Final local navigation polish; no map or report styles. */
+html.emcc-local-sidebar[data-emcc-side="expanded"]{--emcc-side-width:190px;--emcc-side-space:214px}
+html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{border-color:#E0E4DF!important;box-shadow:0 2px 8px rgba(39,53,45,.045)!important;gap:5px!important}
+html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]{color:#424A45!important;font-weight:500!important;border-radius:12px!important;transition:background-color 150ms ease,color 150ms ease!important}
+html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]>span{font-weight:inherit!important}
+html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]:is([aria-current="page"],[aria-selected="true"]){background:#E9EDE7!important;color:#424A45!important}
+html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]:not([aria-current="page"]):not([aria-selected="true"]):hover{background:#F3F5F2!important}
+html.emcc-local-sidebar body #emccSidebarToggle{transition:background-color 150ms ease!important;margin:0!important}
+html.emcc-local-sidebar body #emccSidebarDivider{height:1px!important;min-height:1px!important;flex:0 0 1px!important;background:#E0E4DF!important;border:0!important;margin:0 5px 3px!important;padding:0!important}
+@media screen and (min-width:761px){
+ html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]{height:64px!important;min-height:64px!important;font-size:12px!important}
+ html.emcc-local-sidebar[data-emcc-side="expanded"] body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]{height:54px!important;min-height:54px!important;font-size:13px!important}
+}
+@media(max-width:760px){html.emcc-local-sidebar body #emccSidebarDivider{display:none!important}}
+@media(prefers-reduced-motion:reduce){html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav],html.emcc-local-sidebar body #emccSidebarToggle{transition:none!important}}
 </style>
 <script id="emcc-local-sidebar-script">(()=>{
  const root=document.documentElement,nav=document.getElementById('emccLocalSidebar');
  if(!nav||root.classList.contains('fire-document-page'))return;
  const button=document.createElement('button');button.id='emccSidebarToggle';button.type='button';button.setAttribute('aria-controls',nav.id);button.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="5" y="8" width="54" height="48" rx="11" fill="#B8DFCA"/><rect x="5" y="8" width="19" height="48" rx="9" fill="#369E68"/><rect x="27" y="12" width="28" height="40" rx="6" fill="#E4F3E9"/><path d="M34 23l10 9-10 9" fill="none" stroke="#278D62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- nav.prepend(button);nav.setAttribute('data-html2canvas-ignore','true');
+ const divider=document.createElement('div');divider.id='emccSidebarDivider';divider.setAttribute('aria-hidden','true');nav.prepend(button,divider);nav.setAttribute('data-html2canvas-ignore','true');
  let expanded=false;try{expanded=localStorage.getItem('emcc-local-sidebar-expanded')==='1';}catch{}
  const mobile=matchMedia('(max-width:760px)');
  function updateDock(){let bottom=0;if(mobile.matches){for(const dock of document.querySelectorAll('nav.global-dock')){const s=getComputedStyle(dock),r=dock.getBoundingClientRect();if(s.display!=='none'&&s.visibility!=='hidden'&&r.height&&r.bottom>=innerHeight-30&&r.top<innerHeight)bottom=Math.max(bottom,innerHeight-r.top);}}root.style.setProperty('--emcc-local-bottom',Math.ceil(bottom)+'px');}
