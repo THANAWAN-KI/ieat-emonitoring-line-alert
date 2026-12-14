@@ -4981,31 +4981,40 @@ html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeade
  if(panel.parentElement!==column)column.append(panel);
 }
  let pendingTab=null;
- function requestTab(name){
- if(name==='analysis'){pendingTab=null;show(name);return;}
+ function reportReady(){
  const ctx=window.ieatCoverageReport;
- if(window.ieatChemicalAnalysisBusy||['loading','rendering-map'].includes(ctx?.status)){pendingTab=name;get('coverageIncidentStatus').textContent='กำลังจัดเตรียมผลวิเคราะห์และรายงาน · ระบบจะเปิดแท็บที่เลือกเมื่อข้อมูลพร้อม';return;}
- if(ctx?.status!=='ready'){get('coverageIncidentStatus').textContent='กรุณาวิเคราะห์พื้นที่ให้สำเร็จก่อนเปิดรายงานหรือ LINE';return;}
- if(name==='report')void openReport();else{show(name);window.ieatUpdateRiskMapCase?.();}
+ try{return !!(ctx?.status==='ready'&&ctx.id&&get('emergencyReportFrame')?.contentWindow?.dssGetIncidentSummary?.()?.id===ctx.id&&ctx.mapImage);}catch{return false;}
  }
- async function openReport(){
- if(window.ieatChemicalCaptureBusy)return;
- const context=window.ieatCoverageReport;
- if(context?.status!=='ready'){requestTab('report');return;}
- const frame=get('emergencyReportFrame');
- if(frame?.contentWindow?.dssGetIncidentSummary?.()?.id!==context.id){get('coverageIncidentStatus').textContent='รายงานยังไม่ตรงกับผลวิเคราะห์ กรุณากดวิเคราะห์ใหม่';return;}
- if(root.dataset.chemicalWorkspaceTab==='analysis'){
- window.ieatChemicalCaptureBusy=true;
- try{const image=await window.ieatCaptureCoverageMap?.({transfer:true});if(!image||window.ieatCoverageReport!==context||context.status!=='ready')throw Error('ยังบันทึกภาพแผนที่ไม่ได้');context.mapImage=image;get('emergencyReportFrame')?.contentWindow?.dssSetCoverageMapImage?.(image,context.id);}catch(e){get('coverageIncidentStatus').textContent=e.message;return;}finally{window.ieatChemicalCaptureBusy=false;}
+ const reportNotice=get('fireReportStatus')||document.createElement('p');
+ if(!reportNotice.parentElement)report.prepend(reportNotice);
+ const reportBody=report.querySelector('.report-workspace-bottom');
+ const lineNotice=document.createElement('p');lineNotice.setAttribute('role','status');linePanel.prepend(lineNotice);
+ function refreshTabs(){
+ const ctx=window.ieatCoverageReport;
+ const busy=window.ieatChemicalAnalysisBusy||['loading','rendering-map'].includes(ctx?.status);
+ const ready=reportReady();
+ const msg=busy?'กำลังจัดเตรียมผลวิเคราะห์และรายงาน':ctx?.status==='changed'?'ข้อมูลเปลี่ยนแล้ว กรุณากลับไปวิเคราะห์พื้นที่อีกครั้ง':ctx?.status==='error'?'จัดทำรายงานไม่สำเร็จ กรุณากลับไปตรวจสอบสถานะในหน้าวิเคราะห์':'กรุณาเลือกจุดเกิดเหตุและวิเคราะห์พื้นที่ก่อน';
+ reportNotice.textContent=ready?'รายงานพร้อม · '+(ctx.company||'')+' · รัศมี '+ctx.km+' กม.':msg;
+ if(reportBody)reportBody.hidden=!ready;
+ lineNotice.textContent=ready?'':msg;lineNotice.hidden=ready;
+ window.ieatUpdateRiskMapCase?.();
  }
- show('report');
+ function requestTab(name){
+ if(!['analysis','report','line'].includes(name))return;
+ const ctx=window.ieatCoverageReport;
+ if(name!=='analysis'&&(window.ieatChemicalAnalysisBusy||['loading','rendering-map'].includes(ctx?.status))){
+ pendingTab=name;
+ get('coverageIncidentStatus').textContent='กำลังจัดเตรียมผลวิเคราะห์และรายงาน · ระบบจะเปิดแท็บที่เลือกเมื่อข้อมูลพร้อม';
+ return;
+ }
+ pendingTab=null;
+ show(name);
  }
  function show(name){
  if(!['analysis','report','line'].includes(name))name='analysis';
- if(name==='report'&&window.ieatCoverageReport?.status!=='ready'){get('coverageIncidentStatus').textContent='กรุณาเลือกจุดเกิดเหตุและกดวิเคราะห์พื้นที่ให้เสร็จก่อนเปิดรายงาน';return;}
- if(window.ieatChemicalCaptureBusy||window.ieatCoverageReport?.status==='loading'||window.ieatCoverageReport?.status==='rendering-map'){if(name!=='analysis')get('coverageIncidentStatus').textContent='กำลังจัดเตรียมข้อมูลและภาพแผนที่ กรุณาตรวจสถานะก่อนเปิดรายงาน';if(name!=='analysis')return;}
  root.dataset.chemicalWorkspaceTab=name;overview.hidden=name!=='analysis';report.hidden=name!=='report';linePanel.hidden=name!=='line';
  tabs.forEach(t=>{const active=t.dataset.nav===name;t.setAttribute('aria-selected',String(active));if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');});
+ refreshTabs();
  if(name==='analysis')requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
  if(name==='report')requestAnimationFrame(()=>{try{get('emergencyReportFrame')?.contentWindow?.dispatchEvent(new Event('resize'));}catch{}});
  }
@@ -5013,7 +5022,9 @@ html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeade
  nav.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();if(!window.ieatChemicalCaptureBusy)requestTab(tabs[n].dataset.nav);tabs[n].focus();});
  document.addEventListener('click',e=>{const target=e.target.closest('a[href="#emergencyReportPage"],.report-search-actions button');if(!target)return;if(target.matches('.report-search-actions button')&&target.textContent.trim()!=='รายงาน')return;e.preventDefault();e.stopPropagation();requestTab('report');},true);
  window.ieatShowRiskmapReport=()=>requestTab('report');
- function finishPending(){const ctx=window.ieatCoverageReport;if(window.ieatChemicalAnalysisBusy)return;if(ctx?.status==='ready'&&pendingTab){const tab=pendingTab;pendingTab=null;requestTab(tab);}else if(['error','changed'].includes(ctx?.status))pendingTab=null;}
+ function finishPending(){refreshTabs();if(window.ieatChemicalAnalysisBusy)return;if(pendingTab&&!['loading','rendering-map'].includes(window.ieatCoverageReport?.status)){const tab=pendingTab;pendingTab=null;requestTab(tab);}}
+ get('emergencyReportFrame')?.addEventListener('load',refreshTabs);
+ window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===get('emergencyReportFrame')?.contentWindow&&event.data?.type==='dss:context-applied')refreshTabs();});
  window.addEventListener('ieat-coverage-context-updated',finishPending);
  window.addEventListener('ieat-chemical-analysis-finished',finishPending);
  const observer=new MutationObserver(placeAloha);observer.observe(report.parentElement,{childList:true});placeAloha();
@@ -5158,4 +5169,5 @@ html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #chemicalInit
  connect();
 })();
 </script>
+<style id="chemical-report-readiness">html.chemical-report-view #riskmapReportPanel .report-workspace-bottom[hidden]{display:none!important}</style>
 </body></html>
