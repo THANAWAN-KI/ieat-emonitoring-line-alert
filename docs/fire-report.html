@@ -522,7 +522,7 @@ html.fire-analysis-page body #riskmapOverviewPanel #coverageMapView .coverage-wi
 
 </div>
 <header class="top unified-header" id="fireGeoHubHeader"><div class="unified-brand-row"><a class="brand unified-brand" style="color:#514484!important" href="https://thanawan-ki.github.io/ieat-emonitoring-line-alert/geohub.html">EMCC Industry GeoHub</a><h1 class="page-heading" style="color:#278D62!important;border-left-color:#D8DCD8!important">Fire Analysis</h1><a class="back unified-back unified-back-icon" href="https://thanawan-ki.github.io/ieat-emonitoring-line-alert/geohub.html" aria-label="กลับหน้าหลัก EMCC Industry GeoHub" title="กลับหน้าหลัก EMCC Industry GeoHub" style="background:transparent!important;border-color:transparent!important;box-shadow:none!important"><svg style="width:32px!important;height:32px!important;min-width:32px!important;flex:0 0 32px!important;display:block" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="#70C7A0" d="M8 29 28 11q4-4 8 0l20 18v23q0 6-6 6H14q-6 0-6-6Z"/><path fill="#339D74" d="M4 29 28 7q4-4 8 0l24 22-5 6L32 14 9 35Z"/><rect x="25" y="37" width="14" height="21" rx="4" fill="#E5F6ED"/></svg></a></div>
-<nav class="local-tabs fire-workspace-tabs" aria-label="เมนูวิเคราะห์เหตุไฟไหม้" role="tablist">
+<nav id="emccLocalSidebar" class="local-tabs fire-workspace-tabs" aria-label="เมนูวิเคราะห์เหตุไฟไหม้" role="tablist">
   <a id="fireTabAnalysis" href="#riskmapOverviewPanel" data-nav="analysis" role="tab" aria-controls="riskmapOverviewPanel" aria-selected="true" aria-current="page">
     <svg class="neo-nav-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="5" y="34" width="15" height="24" rx="5" fill="#A7DCB4"/><rect x="24" y="22" width="15" height="36" rx="5" fill="#69BE88"/><rect x="43" y="9" width="15" height="49" rx="5" fill="#369E68"/></svg><span>วิเคราะห์</span>
   </a>
@@ -6063,4 +6063,48 @@ let queued=false;function schedule(){if(queued)return;queued=true;requestAnimati
 })();
 </script>
 
+
+<style id="emcc-local-sidebar-style">
+html.emcc-local-sidebar{--emcc-side-width:76px;--emcc-side-space:100px;--emcc-local-bottom:0px}
+html.emcc-local-sidebar[data-emcc-side="expanded"]{--emcc-side-width:200px;--emcc-side-space:224px}
+html.emcc-local-sidebar body{box-sizing:border-box!important;min-width:0!important}
+html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{position:fixed!important;inset:12px auto auto 12px!important;width:var(--emcc-side-width)!important;max-width:var(--emcc-side-width)!important;height:auto!important;max-height:calc(100dvh - 24px)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:5px!important;margin:0!important;padding:6px!important;border:1px solid #dedfdd!important;border-radius:16px!important;background:#fff!important;box-shadow:0 3px 12px #27352d0c!important;overflow:auto!important;box-sizing:border-box!important;z-index:1100!important;transform:none!important}
+html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;width:100%!important;min-height:64px!important;height:auto!important;margin:0!important;padding:7px 3px!important;box-sizing:border-box!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#39433d!important;font-size:11px!important;font-weight:600!important;text-align:center!important;white-space:normal!important;line-height:1.25!important;box-shadow:none!important;text-decoration:none!important}
+html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]>span{color:inherit!important;font-size:inherit!important;line-height:inherit!important;white-space:normal!important}
+html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]>:is(svg,img){display:block!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;flex:0 0 28px!important;object-fit:contain!important}
+html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]:is([aria-current="page"],[aria-selected="true"]){background:#e9ede7!important;color:#263b2e!important}
+html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]:hover{background:#f0f3ef!important}
+html.emcc-local-sidebar body #emccLocalSidebar a:focus-visible,html.emcc-local-sidebar body #emccSidebarToggle:focus-visible{outline:2px solid #638a72!important;outline-offset:-2px!important}
+html.emcc-local-sidebar body #emccSidebarToggle{display:grid!important;place-items:center!important;flex:none!important;width:100%!important;height:36px!important;min-height:36px!important;margin:0 0 3px!important;padding:0!important;border:0!important;border-radius:9px!important;background:#f5f7f5!important;color:#424a45!important;cursor:pointer!important;box-shadow:none!important}
+html.emcc-local-sidebar body #emccSidebarToggle svg{width:20px!important;height:20px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important}
+html.emcc-local-sidebar[data-emcc-side="expanded"] body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]{flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;padding:10px!important;min-height:52px!important;font-size:14px!important;text-align:left!important}
+@media(min-width:761px){html.emcc-local-sidebar:not(.fire-map-expanded) body{padding-left:var(--emcc-side-space)!important}html.emcc-local-sidebar body>main,html.emcc-local-sidebar body>header.top{max-width:100%!important;box-sizing:border-box!important}}
+@media(max-width:760px){
+ html.emcc-local-sidebar:not(.fire-map-expanded) body{padding-bottom:calc(var(--emcc-local-bottom) + 84px + env(safe-area-inset-bottom,0px))!important}
+ html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{inset:auto 8px calc(var(--emcc-local-bottom) + 8px + env(safe-area-inset-bottom,0px)) 8px!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;flex-direction:row!important;justify-content:space-between!important;gap:3px!important;padding:5px!important;border-radius:14px!important;overflow:visible!important}
+ html.emcc-local-sidebar body #emccSidebarToggle{display:none!important}
+ html.emcc-local-sidebar[data-emcc-side] body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]{flex:1 1 0!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;width:auto!important;min-width:0!important;min-height:52px!important;padding:4px 2px!important;font-size:10px!important;text-align:center!important}
+ html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]>:is(svg,img){width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;flex-basis:24px!important}
+}
+html.emcc-local-sidebar.fire-map-expanded body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{display:none!important}
+html.emcc-local-sidebar body:has(:fullscreen) #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{display:none!important}
+@media print{html.emcc-local-sidebar body{padding-left:0!important;padding-bottom:0!important}html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{display:none!important}}
+</style>
+<script id="emcc-local-sidebar-script">(()=>{
+ const root=document.documentElement,nav=document.getElementById('emccLocalSidebar');
+ if(!nav||root.classList.contains('fire-document-page'))return;
+ const button=document.createElement('button');button.id='emccSidebarToggle';button.type='button';button.setAttribute('aria-controls',nav.id);button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-12-3 4 3 4"/></svg>';
+ nav.prepend(button);nav.setAttribute('data-html2canvas-ignore','true');
+ let expanded=false;try{expanded=localStorage.getItem('emcc-local-sidebar-expanded')==='1';}catch{}
+ const mobile=matchMedia('(max-width:760px)');
+ function updateDock(){let bottom=0;if(mobile.matches){for(const dock of document.querySelectorAll('nav.global-dock')){const s=getComputedStyle(dock),r=dock.getBoundingClientRect();if(s.display!=='none'&&s.visibility!=='hidden'&&r.height&&r.bottom>=innerHeight-30&&r.top<innerHeight)bottom=Math.max(bottom,innerHeight-r.top);}}root.style.setProperty('--emcc-local-bottom',Math.ceil(bottom)+'px');}
+ let resizeFrame=0;function resizeMaps(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));});}
+ function render(){root.dataset.emccSide=expanded?'expanded':'collapsed';button.setAttribute('aria-expanded',String(expanded));button.title=expanded?'ย่อเมนูด้านข้าง':'ขยายเมนูด้านข้าง';button.setAttribute('aria-label',button.title);button.querySelector('path').setAttribute('d',expanded?'M9 4v16m7-12-3 4 3 4':'M9 4v16m4-12 3 4-3 4');updateDock();}
+ button.addEventListener('click',()=>{expanded=!expanded;try{localStorage.setItem('emcc-local-sidebar-expanded',expanded?'1':'0');}catch{}render();resizeMaps();});
+ root.classList.add('emcc-local-sidebar');render();mobile.addEventListener('change',()=>{render();resizeMaps();});
+ window.addEventListener('resize',updateDock);window.addEventListener('load',()=>{updateDock();resizeMaps();},{once:true});
+ if(window.ResizeObserver){const observer=new ResizeObserver(updateDock);document.querySelectorAll('nav.global-dock').forEach(d=>observer.observe(d));}
+ nav.querySelectorAll('a[data-nav]').forEach(a=>{if(!a.title)a.title=a.textContent.trim();});
+ resizeMaps();
+})();</script>
 </body></html>
