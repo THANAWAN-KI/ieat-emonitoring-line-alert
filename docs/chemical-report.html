@@ -4973,7 +4973,13 @@ html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeade
  const linePanel=document.createElement('section');linePanel.id='chemicalLineTabPanel';linePanel.setAttribute('role','tabpanel');linePanel.setAttribute('aria-labelledby','chemicalTabLine');
  report.after(linePanel);linePanel.append(line);
  root.classList.add('chemical-tab-workspace');
- function placeAloha(){const panel=get('chemicalAloha');if(panel&&panel.parentElement!==overview)overview.append(panel);}
+ function placeAloha(){
+ const panel=get('chemicalAloha'),map=get('coverageMap');
+ if(!panel||!map||!map.parentElement)return;
+ let column=get('chemicalMapColumn');
+ if(!column){column=document.createElement('div');column.id='chemicalMapColumn';map.before(column);column.append(map);}
+ if(panel.parentElement!==column)column.append(panel);
+}
  async function openReport(){
  if(window.ieatChemicalCaptureBusy)return;
  const context=window.ieatCoverageReport;
@@ -5049,4 +5055,17 @@ window.addEventListener('ieat-chemical-incident-selected',async e=>{
 });
 })();
 </script>
+<style id="chemical-aloha-under-map-20261214">
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn{display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important;width:100%!important;align-self:start!important;box-sizing:border-box!important}
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn>#coverageMap{position:relative!important;top:auto!important;min-width:0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:12px!important;background:#fff!important;border:1px solid #d9ddd8!important}
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn>#chemicalAloha{width:100%!important;min-width:0!important;margin:0!important;padding:14px!important;box-sizing:border-box!important}
+html.chemical-report-view body #chemicalMapColumn #chemicalAloha header{gap:8px!important;margin-bottom:8px!important;padding-bottom:8px!important;flex-wrap:wrap}
+html.chemical-report-view body #chemicalMapColumn #chemicalAloha h2{font-size:17px!important;line-height:1.45!important}
+html.chemical-report-view body #chemicalMapColumn #chemicalAloha .aloha-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.chemical-report-view body #chemicalMapColumn #chemicalAloha .aloha-zone-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.chemical-report-view body #chemicalMapColumn #chemicalAloha .aloha-zone-row>strong{grid-column:1/-1}
+html.chemical-report-view.fire-map-expanded body #chemicalMapColumn{display:contents!important}
+html.chemical-report-view.fire-map-expanded body #chemicalAloha{display:none!important}
+@media(max-width:600px){html.chemical-report-view body #chemicalMapColumn #chemicalAloha .aloha-grid,html.chemical-report-view body #chemicalMapColumn #chemicalAloha .aloha-zone-row{grid-template-columns:minmax(0,1fr)}html.chemical-report-view body #chemicalMapColumn #chemicalAloha .aloha-wide{grid-column:1/-1}}
+</style>
 </body></html>
