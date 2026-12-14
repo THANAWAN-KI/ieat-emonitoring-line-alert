@@ -3,13 +3,82 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-13T23:49:32.454471+00:00",
+    "fetchedAt": "2026-12-14T14:10:12.317484+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1796899264000,
-    "latestEvent": 1797194868000
+    "oldestEvent": 1797038308000,
+    "latestEvent": 1797243514000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17572",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.725,
+          14.887,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 3.2,
+        "place": "ประเทศเวียดนาม",
+        "time": 1797243514000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17572",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17571",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.699,
+          14.92,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 3.8,
+        "place": "ประเทศเวียดนาม",
+        "time": 1797237995000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17571",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17570",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.382,
+          8.912,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 3.2,
+        "place": "ต.ทุ่งเตา  อ.บ้านนาสาร จ.สุราษฎร์ธานี",
+        "time": 1797208053000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17570",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17569",
@@ -164,75 +233,6 @@
         "place": "ประเทศเมียนมา",
         "time": 1797038308000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17563",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17562",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.26,
-          20.162,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 1.7,
-        "place": "ประเทศเมียนมา",
-        "time": 1797019359000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17562",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17561",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          97.673,
-          4.568,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 3.8,
-        "place": "ตอนเหนือของหมู่เกาะสุมาตรา ประเทศอินโดนีเซีย",
-        "time": 1796924498000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17561",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17560",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          101.07,
-          20.018,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 1.8,
-        "place": "ประเทศลาว",
-        "time": 1796899264000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17560",
         "source": "TMD",
         "types": "",
         "detail": null,
