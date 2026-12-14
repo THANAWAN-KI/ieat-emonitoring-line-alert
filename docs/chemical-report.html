@@ -5334,6 +5334,14 @@ html.emcc-local-sidebar[data-emcc-side="expanded"] body #emccLocalSidebar#emccLo
 html.emcc-local-sidebar.fire-map-expanded body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{display:none!important}
 html.emcc-local-sidebar body:has(:fullscreen) #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{display:none!important}
 @media print{html.emcc-local-sidebar body{padding-left:0!important;padding-bottom:0!important}html.emcc-local-sidebar body #emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{display:none!important}}
+
+/* Sidebar must be outside the header's transformed containing block. Reserve its own viewport column. */
+@media screen and (min-width:761px){
+ html.emcc-local-sidebar:not(.fire-map-expanded) body{margin-left:var(--emcc-side-space)!important;margin-right:0!important;width:calc(100% - var(--emcc-side-space))!important;max-width:none!important;padding-left:0!important;box-sizing:border-box!important;transform:none!important;filter:none!important;perspective:none!important;contain:none!important}
+ html.emcc-local-sidebar:not(.fire-map-expanded) body>header.top.unified-header,html.emcc-local-sidebar:not(.fire-map-expanded) body>main{max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ html.emcc-local-sidebar:not(.fire-map-expanded) body>#emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{position:fixed!important;left:12px!important;right:auto!important;top:12px!important;bottom:auto!important;margin:0!important;transform:none!important}
+}
+@media print{html.emcc-local-sidebar body{margin-left:0!important;width:100%!important}}
 </style>
 <script id="emcc-local-sidebar-script">(()=>{
  const root=document.documentElement,nav=document.getElementById('emccLocalSidebar');
@@ -5346,6 +5354,7 @@ html.emcc-local-sidebar body:has(:fullscreen) #emccLocalSidebar#emccLocalSidebar
  let resizeFrame=0;function resizeMaps(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));});}
  function render(){root.dataset.emccSide=expanded?'expanded':'collapsed';button.setAttribute('aria-expanded',String(expanded));button.title=expanded?'ย่อเมนูด้านข้าง':'ขยายเมนูด้านข้าง';button.setAttribute('aria-label',button.title);button.querySelector('path').setAttribute('d',expanded?'M9 4v16m7-12-3 4 3 4':'M9 4v16m4-12 3 4-3 4');updateDock();}
  button.addEventListener('click',()=>{expanded=!expanded;try{localStorage.setItem('emcc-local-sidebar-expanded',expanded?'1':'0');}catch{}render();resizeMaps();});
+ document.body.appendChild(nav);
  root.classList.add('emcc-local-sidebar');render();mobile.addEventListener('change',()=>{render();resizeMaps();});
  window.addEventListener('resize',updateDock);window.addEventListener('load',()=>{updateDock();resizeMaps();},{once:true});
  if(window.ResizeObserver){const observer=new ResizeObserver(updateDock);document.querySelectorAll('nav.global-dock').forEach(d=>observer.observe(d));}
