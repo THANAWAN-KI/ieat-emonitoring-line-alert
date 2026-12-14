@@ -652,7 +652,7 @@ document.querySelector('.emcc-gis-nav details').addEventListener('click', functi
  const sub=document.createElement('p');sub.textContent='เลือกประเภทเหตุและค้นหาบริษัท เพื่อจัดทำรายงานในหน้านี้';
  heading.append(title,sub);
  frame.loading='eager';frame.style.height='1800px';
- function reportUrl(){const url=new URL('./dss-report.html',location.href);url.searchParams.set('embedded','dashboard');url.searchParams.set('v','20261214-chemical-context-r1');url.searchParams.set('hazard','chemical');url.searchParams.set('incidentType','chemical');url.searchParams.set('reportMapFit','cover');url.searchParams.set('theme','fire-purple');const selected=estate?.selectedOptions[0];if(estate?.value&&selected)url.searchParams.set('estate',selected.textContent.trim());return url.href}
+ function reportUrl(){const url=new URL('./dss-report.html',location.href);url.searchParams.set('embedded','dashboard');url.searchParams.set('v','20261214-chemical-map-r2');url.searchParams.set('hazard','chemical');url.searchParams.set('incidentType','chemical');url.searchParams.set('reportMapFit','cover');url.searchParams.set('theme','fire-purple');const selected=estate?.selectedOptions[0];if(estate?.value&&selected)url.searchParams.set('estate',selected.textContent.trim());return url.href}
  // Load the embedded report only in the data workspace or on explicit report navigation.
  if(new URLSearchParams(location.search).get('view')==='data')frame.src=reportUrl();
  link.addEventListener('click',event=>{event.preventDefault();const url=reportUrl();if(frame.src!==url)frame.src=url;section.scrollIntoView({behavior:'smooth',block:'start'});});
@@ -4986,7 +4986,7 @@ html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeade
  if(ctx?.status!=='ready'||!ctx.mapImage)return;
  try{if(frame?.contentWindow?.dssGetIncidentSummary?.()?.id!==ctx.id)return;
  const slot=frame.contentDocument?.getElementById('fieldBriefMap'),img=slot?.querySelector('#dashboardReportMapImage');
- if(!img||img.src!==ctx.mapImage||slot.dataset.mapPending==='error'||slot.dataset.mapPending==='waiting-analysis-screenshot')frame.contentWindow.dssSetCoverageMapImage(ctx.mapImage,ctx.id);
+ if(!img||img.src!==ctx.mapImage||img.hidden||!img.naturalWidth||slot.dataset.mapPending!=='false')Promise.resolve(frame.contentWindow.dssSetCoverageMapImage(ctx.mapImage,ctx.id)).catch(console.warn);
  }catch(e){console.warn('Chemical report map restore',e);}
  }
  function reportReady(){
@@ -5024,7 +5024,7 @@ html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeade
  tabs.forEach(t=>{const active=t.dataset.nav===name;t.setAttribute('aria-selected',String(active));if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');});
  refreshTabs();
  if(name==='analysis')requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
- if(name==='report')requestAnimationFrame(()=>{restoreReportMap();try{get('emergencyReportFrame')?.contentWindow?.dispatchEvent(new Event('resize'));}catch{}});
+ if(name==='report')requestAnimationFrame(()=>{restoreReportMap();try{get('emergencyReportFrame')?.contentWindow?.dispatchEvent(new Event('resize'));}catch{};setTimeout(()=>{if(root.dataset.chemicalWorkspaceTab==='report')restoreReportMap();},500);});
  }
  nav.addEventListener('click',e=>{const tab=e.target.closest('a[data-nav]');if(tab){e.preventDefault();if(!window.ieatChemicalCaptureBusy)requestTab(tab.dataset.nav);}});
  nav.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();if(!window.ieatChemicalCaptureBusy)requestTab(tabs[n].dataset.nav);tabs[n].focus();});
