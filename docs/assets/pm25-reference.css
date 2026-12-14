@@ -654,3 +654,8 @@ html body[data-view] #viewDiv .pm-marker.pm-last-known .pm-data{background:var(-
 html body[data-view] #viewDiv .pm-marker.pm-last-known .pm-data .pm-old-tag{position:absolute!important;top:-5px!important;right:-5px!important;left:auto!important;transform:none!important;width:14px;height:14px;display:grid!important;place-items:center;background:#fff!important;color:#475569!important;border:1px solid #64748b;border-radius:50%;font:700 11px/1 sans-serif!important;padding:0!important}
 html body[data-view] #viewDiv .pm-last-known .pm-data:before{display:none!important;animation:none!important}
 html body[data-view] main .pill.pm-stale-pill{background:var(--c)!important;background:color-mix(in srgb,var(--c) 76%,white)!important;border:1px dashed #64748b!important;color:#334155!important}
+
+html body[data-view] main .bento-cells button.pm-stale-cell{background:var(--mark)!important;border:1px dashed #475569!important}
+html body[data-view] main #pmAnalysis .emon-matrix-cells button.pm-stale-cell{background:var(--cell)!important;border:1px dashed #475569!important}
+html body[data-view] main #pmProvinceCards article.pm-province-stale{background:var(--kpi-bg)!important;border:1px dashed #64748b!important}
+html body[data-view] #viewDiv .pm-marker.pm-last-known .pm-data{background:var(--c)!important;border:2px dashed #64748b!important}
