@@ -4154,6 +4154,7 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
       state.registration=[attrs['เลขทะเบียนใหม่'],attrs['เลขทะเบียนเดิม']].filter(Boolean).join(' / ')||state.registration;
       state.lat=String(p.lat);state.lng=String(p.lng);state.positionSource='manual';state.keepManualPosition=true;state.positionConfirmed=true;
       state.event=context.incidentType==='เหตุไฟไหม้'?'เหตุเพลิงไหม้':context.incidentType;
+      if(/สารเคมี/.test(state.event)&&context.chemicalInitial){const c=context.chemicalInitial;state.leakChemical=c.name||'ยังไม่ทราบชนิดสาร';state.leakCAS=c.cas||'';state.leakUN=c.un||'';state.leakQuantity=c.quantity||'';}
       if(/สารเคมี/.test(state.event)&&!state.leakChemical)state.leakChemical='ยังไม่ทราบชนิดสาร';
       state.bufferRadii=[km,km,km];state.bufferEnabled=[true,false,false];state.bufferKm=km;
       state.coverageContextId=context.id;state.weatherLocation=context.company;
