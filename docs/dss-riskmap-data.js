@@ -128,7 +128,7 @@
  function bindIncidentSearch(view,map,factory,sources,GraphicsLayer,Graphic,Circle,SketchViewModel,Point,updateDetailMap){
   // Reuse the fire report's map presentation and layers without changing the incident type.
   const fireView=new URLSearchParams(location.search).get('hazard')==='fire'||document.documentElement.classList.contains('chemical-report-view');
-    const dedicatedFireAnalysis=document.documentElement.classList.contains('fire-analysis-page');
+    const dedicatedFireAnalysis=document.documentElement.matches('.fire-analysis-page,.chemical-report-view');
   const form=$('coverageIncidentForm'), matches=$('coverageFactoryMatches'), results=$('coverageNearbyResults');
   if(!form)return;
   const message=$('coverageIncidentStatus'), radius=$('coverageIncidentRadius'), type=$('coverageIncidentType'), keyword=$('coverageSupportQuery');
@@ -228,7 +228,8 @@
   const fireSources=window.ieatFireAnalysisSources;
   const fireReportPage=document.documentElement.classList.contains('fire-document-page');
   const fireAnalysis=fireSources&&!fireReportPage;
-  if(fireAnalysis&&!type.value)type.value='เหตุไฟไหม้';
+  const chemicalWorkspace=document.documentElement.classList.contains('chemical-report-view');
+  if(fireAnalysis&&!type.value)type.value=chemicalWorkspace?'สารเคมีรั่วไหล':'เหตุไฟไหม้';
   const incidentMarkerSize=fireAnalysis?44:40;
   const externalLayer=fireSources&&new GraphicsLayer({title:'จุดข้อมูลในรัศมี',visible:!fireAnalysis});
   const windLayer=fireSources&&new GraphicsLayer({title:'ลูกศรทิศทางลม',listMode:'hide'});
@@ -250,7 +251,7 @@
     return request.pending;
   }
   const categoryById=id=>fireSources.categories.find(category=>category.id===id);
-  const fireDssStyle=document.documentElement.classList.contains('fire-analysis-page');
+  const fireDssStyle=document.documentElement.matches('.fire-analysis-page,.chemical-report-view');
   const iconUrl=category=>'data:image/svg+xml,'+encodeURIComponent(fireDssStyle&&category.id!=='incident'?fireDssBadge(category):fireSources.badge(category));
   const markerSymbol=(category,size=29)=>({type:'picture-marker',url:iconUrl(category),width:fireDssStyle?34:size,height:fireDssStyle?34:size,yoffset:category.id==='incident'?size*4/9:fireDssStyle?0:category.id==='business'?size*.42:size/9});
   let bufferRecords=[], activeCategory='';
@@ -521,14 +522,14 @@
     const tip=new Point({longitude:end[0],latitude:end[1]});
     windLayer.addMany([
       new Graphic({geometry:{type:'polygon',rings:[sector],spatialReference:sr},symbol:{
-        type:'simple-fill',color:document.documentElement.classList.contains('fire-analysis-page')?[206,17,65,.045]:[112,85,151,.16],outline:{color:document.documentElement.classList.contains('fire-analysis-page')?'#CE1141':'#71539B',width:1.4,style:'short-dash'}
+        type:'simple-fill',color:document.documentElement.matches('.fire-analysis-page,.chemical-report-view')?[206,17,65,.045]:[112,85,151,.16],outline:{color:document.documentElement.matches('.fire-analysis-page,.chemical-report-view')?'#CE1141':'#71539B',width:1.4,style:'short-dash'}
       }}),
       new Graphic({geometry:{type:'polyline',paths:[[start,end]],spatialReference:sr},symbol:{
-        type:'simple-line',color:document.documentElement.classList.contains('fire-analysis-page')?'#CE1141':'#563880',width:2
+        type:'simple-line',color:document.documentElement.matches('.fire-analysis-page,.chemical-report-view')?'#CE1141':'#563880',width:2
       }}),
       new Graphic({geometry:tip,symbol:{type:'simple-marker',path:'M0 -8 L6 6 L0 3 L-6 6 Z',size:13,
-        angle:(bearing-view.rotation+360)%360,color:document.documentElement.classList.contains('fire-analysis-page')?'#CE1141':'#563880',outline:{color:'#fff',width:1.25}}}),
-      new Graphic({geometry:tip,symbol:{...fireLabel(document.documentElement.classList.contains('fire-analysis-page')?'#CE1141':'#473066',10),text:speed+' กม./ชม.',yoffset:-15}})
+        angle:(bearing-view.rotation+360)%360,color:document.documentElement.matches('.fire-analysis-page,.chemical-report-view')?'#CE1141':'#563880',outline:{color:'#fff',width:1.25}}}),
+      new Graphic({geometry:tip,symbol:{...fireLabel(document.documentElement.matches('.fire-analysis-page,.chemical-report-view')?'#CE1141':'#473066',10),text:speed+' กม./ชม.',yoffset:-15}})
     ]);
   }
   function showWind(weather){
@@ -662,7 +663,7 @@
     const selectedRadius=Number(radius.value);
     const circle=new Circle({center:origin,radius:selectedRadius,radiusUnit:'kilometers',geodesic:true});
     if(fireAnalysis||fireReportPage){
-      const fireMapMode=document.documentElement.classList.contains('fire-analysis-page');
+      const fireMapMode=document.documentElement.matches('.fire-analysis-page,.chemical-report-view');
       const rings=[{km:1,color:'#D92D45',width:3.2},{km:3,color:'#E58A28',width:2.8},{km:5,color:'#C69B22',width:2.6}];
       const activeRings=rings.filter(ring=>ring.km<selectedRadius-.001);
       activeRings.push({km:selectedRadius,color:selectedRadius<=1?'#D92D45':selectedRadius<=3?'#E58A28':'#D3A72C',width:2.7,selected:true});
@@ -846,7 +847,7 @@
     }
     if(fireSources){
       window.ieatIncidentChosen=true;
-      const reuseAnalysis=dedicatedFireAnalysis&&inlineReport&&completedFireAnalysisRevision===revision-1;
+      const reuseAnalysis=dedicatedFireAnalysis&&inlineReport&&(completedFireAnalysisRevision===revision-1||(chemicalWorkspace&&completedFireAnalysisRevision===revision));
       externalReady=reuseAnalysis?Promise.resolve():Promise.allSettled([refreshFireWind(),refreshExternal()]);
       if(inlineReport)completedFireAnalysisRevision=-1;
       if(fireAnalysis){
@@ -976,7 +977,7 @@
     }catch(error){if(id===searchId)message.textContent='ค้นหาทะเบียนโรงงานไม่ได้ กรุณาลองอีกครั้ง';}
   };
   if(fireSources){
-    const sessionKey='ieat-fire-analysis-v1';
+    const sessionKey=chemicalWorkspace?'ieat-chemical-analysis-v1':'ieat-fire-analysis-v1';
     const saveIncident=()=>{
       if(!origin||(!independent&&!selectedFactory)){message.textContent='เลือกจุดเกิดเหตุก่อนเปิดรายงาน';return false;}
       if(!form.reportValidity())return false;
@@ -998,6 +999,7 @@
     };
     let openingFireReport=false;
     window.ieatOpenFireDocument=async (allowEmpty=false)=>{
+      if(chemicalWorkspace){window.ieatShowRiskmapReport?.();return;}
       if(openingFireReport)return;
       const empty=allowEmpty&&!origin;
       if(fireAnalysis&&window.parent===window){
@@ -1083,6 +1085,7 @@
         const failures=tasks.filter(task=>task.status==='rejected').length;
         window.ieatCoverageAnalysis={company:name,point:{lat:origin.latitude,lng:origin.longitude},km,incidentType:type.value,analysisPlaces:bufferRecords.map(({category,name,distance,intersection})=>({category:category.label,name,distance,intersection})),status:'ready'};
         message.textContent='วิเคราะห์เสร็จแล้ว · '+name+' · รัศมี '+km+' กม. · พบข้อมูลพื้นที่ '+bufferRecords.length+' รายการ'+(failures?' · มีบางแหล่งข้อมูลโหลดไม่สำเร็จ':'');
+        if(chemicalWorkspace){completedFireAnalysisRevision=revision;await syncReport(false,true);}
       }catch(error){
         if(revision===incidentRevision)message.textContent='วิเคราะห์พื้นที่ไม่สำเร็จ · '+(error?.message||'กรุณาลองอีกครั้ง');
       }finally{
@@ -1304,7 +1307,7 @@
     (ArcMap,MapView,FeatureLayer,GroupLayer,LayerList,Expand,Home,Legend,GraphicsLayer,Graphic,Circle,SketchViewModel,GeoJSONLayer,DistanceMeasurement2D,Point,Compass)=>{
     // Reuse the fire report's map presentation and layers without changing the incident type.
   const fireView=new URLSearchParams(location.search).get('hazard')==='fire'||document.documentElement.classList.contains('chemical-report-view');
-    const dedicatedFireAnalysis=document.documentElement.classList.contains('fire-analysis-page');
+    const dedicatedFireAnalysis=document.documentElement.matches('.fire-analysis-page,.chemical-report-view');
     const riskNames=riskFields.map(f=>f.field);
     const marker=(style,color,size=11)=>({type:'simple-marker',style,color,size,outline:{color:'#fff',width:1}});
     const svgMarker=(drawing,width,height,yoffset=0)=>({
@@ -1398,7 +1401,7 @@
       risk.watch('visible',syncRiskCards);
     });
     syncRiskCards();
-    const fireMapIcons=document.documentElement.classList.contains('fire-analysis-page')?window.ieatFireAnalysisSources:null;
+    const fireMapIcons=document.documentElement.matches('.fire-analysis-page,.chemical-report-view')?window.ieatFireAnalysisSources:null;
     const supplementalKinds=['waterWatch','wastewater','airWatch','waste'];
     function firePointSymbol(kind,size=26){
       const category=fireMapIcons?.categories.find(item=>item.id===kind);
@@ -1494,7 +1497,7 @@
       applyFirePointLabels(center,'estate','$feature["สำนักงานนิคมฯ"]');
     }
     const referenceBasemap='streets-navigation-vector';
-    const dedicatedFireMap=document.documentElement.matches('.fire-analysis-page,.fire-document-page');
+    const dedicatedFireMap=document.documentElement.matches('.fire-analysis-page,.fire-document-page,.chemical-report-view');
     const useReferencePalette=dedicatedFireMap;
     async function styleNavigationBasemap(basemap){
       await basemap.load();
@@ -1794,7 +1797,7 @@
     window.ieatSyncCoverageMapPreview=async()=>{
       const context=window.ieatCoverageReport;
       if(!context?.id||context.status!=='ready')return;
-      if(dedicatedFireAnalysis&&document.documentElement.dataset.fireWorkspaceTab!=='analysis')return;
+      if(dedicatedFireAnalysis&&(document.documentElement.dataset.fireWorkspaceTab||document.documentElement.dataset.chemicalWorkspaceTab)!=='analysis')return;
       if(previewBusy){previewAgain=true;return;}
       previewBusy=true;
       const id=previewSequence;
@@ -1859,7 +1862,7 @@
       layerPanel.append(el('h3','ชั้นข้อมูลแผนที่'),el('p','เปิด–ปิดชั้นข้อมูลตามภารกิจ · ผลค้นหาในรัศมีใช้ตัวกรองเดิม','fire-dss-layer-note'),listHost);
       layerList.container=listHost;
     }
-    if(document.documentElement.classList.contains('fire-analysis-page')){
+    if(document.documentElement.matches('.fire-analysis-page,.chemical-report-view')){
       const picker=$('coverageBasemap')?.closest('.coverage-basemap-control');
       if(picker){
         const choices=$('fireBasemapChoices');
