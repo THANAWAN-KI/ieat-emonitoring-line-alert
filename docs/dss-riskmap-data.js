@@ -885,9 +885,11 @@
       if(!rows)throw Error('จุดเกิดเหตุหรือเงื่อนไขค้นหาเปลี่ยน กรุณาเปิดรายงานอีกครั้ง');
       window.ieatCoverageReport={company:name,point,km,incidentType,rows,factoryReport,status:'loading'};
       let doc;
-      for(let i=0;i<60;i++){
+      if(chemicalWorkspace)frame.loading='eager';
+      for(let i=0;i<(chemicalWorkspace?200:60);i++){
+        if(revision!==incidentRevision)return;
         doc=frame.contentDocument;
-        if(typeof frame.contentWindow?.dssApplyIncidentContext==='function')break;
+        if(typeof frame.contentWindow?.dssApplyIncidentContext==='function'&&(!chemicalWorkspace||(doc?.getElementById('pngBtn')?.onclick&&doc.getElementById('bufferKm1'))))break;
         await new Promise(resolve=>setTimeout(resolve,150));
       }
       if(!doc?.getElementById('pngBtn')?.onclick||!doc.getElementById('bufferKm1'))throw Error('รายงานยังโหลดไม่เสร็จ');
@@ -899,7 +901,9 @@
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
       if(typeof frame.contentWindow.dssApplyIncidentContext!=='function')throw Error('รายงานเวอร์ชันใหม่ยังไม่พร้อม กรุณารีเฟรชหน้า');
       const summary=await frame.contentWindow.dssApplyIncidentContext(context);
-      if(revision!==incidentRevision||!summary||(chemicalWorkspace&&context.status==='changed'))return;
+      if(revision!==incidentRevision||(chemicalWorkspace&&context.status==='changed'))return;
+      if(!summary){if(chemicalWorkspace)throw Error('รายงานยังไม่ได้รับผลวิเคราะห์ กรุณาวิเคราะห์อีกครั้ง');return;}
+      if(chemicalWorkspace&&summary.id!==context.id)throw Error('ข้อมูลรายงานไม่ตรงกับผลวิเคราะห์');
       context.summary=summary;
       context.status='rendering-map';
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
@@ -1072,6 +1076,7 @@
       if(!origin||(!selectedFactory&&!independent)){message.textContent='กรุณาเลือกโรงงานหรือปักหมุดจุดเกิดเหตุก่อน';return;}
       if(!form.reportValidity())return;
       const button=$('fireApplyRadius'),selectedOrigin=origin,km=Number(radius.value),revision=++incidentRevision;
+      if(chemicalWorkspace){window.ieatChemicalAnalysisBusy=true;window.ieatCoverageReport={company:name,point:{lat:origin.latitude,lng:origin.longitude},km,incidentType:type.value,status:'loading'};window.dispatchEvent(new Event('ieat-coverage-context-updated'));}
       button.disabled=true;
       $('coverageNearbyResults').hidden=false;
       $('coverageNearbyResults').replaceChildren(el('p','กำลังค้นหาข้อมูลสนับสนุนจากชั้นข้อมูล GIS…'));
@@ -1090,8 +1095,9 @@
         message.textContent='วิเคราะห์เสร็จแล้ว · '+name+' · รัศมี '+km+' กม. · พบข้อมูลพื้นที่ '+bufferRecords.length+' รายการ'+(failures?' · มีบางแหล่งข้อมูลโหลดไม่สำเร็จ':'');
         if(chemicalWorkspace){completedFireAnalysisRevision=revision;await syncReport(false,true);}
       }catch(error){
-        if(revision===incidentRevision)message.textContent='วิเคราะห์พื้นที่ไม่สำเร็จ · '+(error?.message||'กรุณาลองอีกครั้ง');
+        if(revision===incidentRevision){message.textContent='วิเคราะห์พื้นที่ไม่สำเร็จ · '+(error?.message||'กรุณาลองอีกครั้ง');if(chemicalWorkspace&&window.ieatCoverageReport){window.ieatCoverageReport.status='error';window.dispatchEvent(new Event('ieat-coverage-context-updated'));}}
       }finally{
+        if(chemicalWorkspace){window.ieatChemicalAnalysisBusy=false;window.dispatchEvent(new Event('ieat-chemical-analysis-finished'));}
         button.disabled=!origin||(!selectedFactory&&!independent);
       }
     }
