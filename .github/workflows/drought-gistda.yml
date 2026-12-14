@@ -1,0 +1,43 @@
+name: Refresh GISTDA drought imagery
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch_gistda_drought.py
+      - .github/workflows/drought-gistda.yml
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: drought-gistda-refresh
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Retrieve official WMS snapshots
+        env:
+          GISTDA_API_KEY: ${{ secrets.GISTDA_API_KEY }}
+        run: python scripts/fetch_gistda_drought.py
+      - name: Publish validated snapshots
+        run: |
+          git add docs/data/drought-gistda*
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh GISTDA weekly drought imagery'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Request Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
