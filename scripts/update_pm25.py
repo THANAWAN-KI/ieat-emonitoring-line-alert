@@ -54,6 +54,9 @@ def air4thai():
     now=datetime.now(timezone.utc)
     if not any(s['value'] is not None and s['time'] and timedelta(0)<=now-datetime.fromisoformat(s['time'])<=timedelta(hours=3) for s in result['stations']):
         raise ValueError('Air4Thai has no observations within 3 hours; retain last snapshot')
+    # Preserve stations omitted by a partial response, without changing their observation time.
+    seen={s['id'] for s in result['stations']}
+    result['stations'].extend(s for s in previous.get('stations',[]) if s['id'] not in seen)
     publish(DEST,result)
 
 def gistda():
@@ -61,7 +64,25 @@ def gistda():
     rows=data if isinstance(data,list) else data.get('data',[])
     if not isinstance(rows,list) or not any(isinstance(x,dict) and x.get('pv_tn') and x.get('dt') and x.get('pm25Avg24hr') is not None for x in rows):
         raise ValueError('Invalid provincial response')
-    publish(Path('docs/pm25-provinces.json'),{'data':rows,'fetched_at':datetime.now(timezone.utc).isoformat()})
+    def valid(row):
+        try:
+            return bool(row.get('pv_tn')) and math.isfinite(float(row['pm25Avg24hr'])) and 0<=float(row['pm25Avg24hr'])<9999 and datetime.fromisoformat(row['dt'].replace('Z','+00:00')).tzinfo is not None
+        except (AttributeError,KeyError,TypeError,ValueError): return False
+    rows=[row for row in rows if valid(row)]
+    if len({row['pv_tn'] for row in rows})<70: raise ValueError('Incomplete GISTDA snapshot; retain previous data')
+    dest=Path('docs/pm25-provinces.json')
+    previous=json.loads(dest.read_text()) if dest.exists() else {}
+    merged={row['pv_tn']:row for row in previous.get('data',[]) if valid(row)}
+    now=datetime.now(timezone.utc)
+    for row in rows:
+        old=merged.get(row['pv_tn'])
+        t=datetime.fromisoformat(row['dt'].replace('Z','+00:00'))
+        ot=datetime.fromisoformat(old['dt'].replace('Z','+00:00')) if old else None
+        if not old or (t<=now and (ot>now or t>=ot)) or (t>now and ot>now and t<ot):
+            merged[row['pv_tn']]=row
+    publish(dest,{'data':list(merged.values()),'fetched_at':now.isoformat()})
+    if not any(timedelta(0)<=now-datetime.fromisoformat(row['dt'].replace('Z','+00:00'))<=timedelta(hours=3) for row in merged.values()):
+        raise ValueError('GISTDA observation time outside freshness window; snapshot retained for display only')
 
 def ieat():
     data=fetch_json('https://emonitor.ieat.go.th/call_feed/geog/GeoData/station_all.json')
