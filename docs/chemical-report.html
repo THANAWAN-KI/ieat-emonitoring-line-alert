@@ -5178,4 +5178,46 @@ html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #chemicalInit
 })();
 </script>
 <style id="chemical-report-readiness">html.chemical-report-view #riskmapReportPanel .report-workspace-bottom[hidden]{display:none!important}</style>
+
+<style id="chemical-map-tools-neutral-20261214">
+/* Only the map's corner controls. Preserve ArcGIS actions, panels and map rendering. */
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{
+ --chemical-tool-size:40px;--chemical-tool-gap:7px;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView :is(.esri-ui-top-left,.esri-ui-top-right,.esri-zoom){
+ gap:var(--chemical-tool-gap)!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView :is(.esri-ui-top-left,.esri-ui-top-right)>.esri-component{
+ margin:0!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView :is(.esri-ui-top-left,.esri-ui-top-right) :is(.esri-zoom,.esri-home,.esri-compass,.esri-expand__container){
+ background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView .esri-zoom{display:flex!important;flex-direction:column!important}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView :is(.esri-ui-top-left,.esri-ui-top-right) .esri-widget--button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:var(--chemical-tool-size)!important;height:var(--chemical-tool-size)!important;min-width:var(--chemical-tool-size)!important;
+ box-sizing:border-box!important;margin:0!important;padding:0!important;
+ border:1px solid #d4d9d5!important;border-radius:9px!important;
+ background:#fff!important;color:#424a45!important;
+ box-shadow:0 2px 5px rgba(38,48,43,.08)!important;backdrop-filter:none!important;
+ transition:background-color .15s,border-color .15s,color .15s;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView :is(.esri-ui-top-left,.esri-ui-top-right) .esri-widget--button :is([class^="esri-icon"],[class*=" esri-icon"]){
+ color:inherit!important;font-size:18px!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView :is(.esri-ui-top-left,.esri-ui-top-right) .esri-widget--button:hover{
+ background:#f4f6f4!important;border-color:#aab7af!important;color:#263a2e!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView :is(.esri-ui-top-left,.esri-ui-top-right) .esri-widget--button:focus-visible{
+ outline:2px solid #687f70!important;outline-offset:2px!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView :is(.esri-ui-top-left,.esri-ui-top-right) .esri-widget--button:active,
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView .esri-expand--expanded>.esri-expand__container>.esri-widget--button{
+ background:#e8eee9!important;border-color:#aab7af!important;color:#263a2e!important;
+}
+@media(max-width:650px){
+ html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{--chemical-tool-size:36px;--chemical-tool-gap:6px}
+}
+</style>
 </body></html>
