@@ -1,10 +1,14 @@
 """Publish Air4Thai PM2.5 and retain actual station observations for 30 days."""
 import json, ssl, math, time
+import certifi
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import URLError
 SOURCE='https://air4thai.pcd.go.th/services/getNewAQI_JSON.php'
+# Keep TLS hostname and certificate verification enabled; extend system trust with current public roots.
+TLS=ssl.create_default_context()
+TLS.load_verify_locations(cafile=certifi.where())
 DEST=Path('docs/pm25-data.json')
 def update(data, previous, now):
     if not isinstance(data.get('stations'),list) or not data['stations']:
@@ -30,7 +34,7 @@ def update(data, previous, now):
 def fetch_json(url):
     for attempt in range(3):
         try:
-            with urlopen(Request(url,headers={'User-Agent':'IEAT-PM25-Dashboard/1.0','Accept':'application/json'}),timeout=25) as response:
+            with urlopen(Request(url,headers={'User-Agent':'IEAT-PM25-Dashboard/1.0','Accept':'application/json'}),timeout=25,context=TLS) as response:
                 return json.load(response)
         except (OSError,ValueError,TypeError) as error:
             print(f'{url}: attempt {attempt+1}: {error}',flush=True)
@@ -47,6 +51,9 @@ def air4thai():
     result=update(fetch_json(SOURCE),previous,datetime.now(timezone.utc))
     if not any(s['value'] is not None and s['time'] for s in result['stations']):
         raise ValueError('No valid observations')
+    now=datetime.now(timezone.utc)
+    if not any(s['value'] is not None and s['time'] and timedelta(0)<=now-datetime.fromisoformat(s['time'])<=timedelta(hours=3) for s in result['stations']):
+        raise ValueError('Air4Thai has no observations within 3 hours; retain last snapshot')
     publish(DEST,result)
 
 def gistda():
@@ -79,4 +86,4 @@ if __name__=='__main__':
             except Exception as error:
                 failures.append(name)
                 print(f'::warning::{name}: {error}; retain previous snapshot',flush=True)
-    if len(failures)==3: raise SystemExit('All sources failed')
+    if failures: raise SystemExit('PM2.5 source failures: '+', '.join(failures))
