@@ -4089,10 +4089,11 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
   };
   window.dssGetIncidentSummary=activeSummary;
   window.dssSetCoverageMapImage=(image,id)=>{
-    if(id&&id!==state.coverageContextId)return;
-    if(!image)return;
+    if(id&&id!==state.coverageContextId)return false;
+    if(!image)return false;
+    const chemical=new URLSearchParams(location.search).get('hazard')==='chemical';
     const slot=document.getElementById('fieldBriefMap');
-    if(!slot)return;
+    if(!slot)return false;
     let target=slot.querySelector('#dashboardReportMapImage');
     if(!target){
       target=document.createElement('img');
@@ -4101,13 +4102,14 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
       target.draggable=false;
       slot.prepend(target);
     }
-    target.onload=()=>{target.hidden=false;slot.dataset.mapPending='false';};
-    target.onerror=()=>{target.hidden=true;slot.dataset.mapPending='error';};
+    const reveal=()=>{if(target.getAttribute('src')!==image||id&&state.coverageContextId!==id||!target.naturalWidth)return false;target.hidden=false;slot.dataset.mapPending='false';slot.classList.remove('has-live-report-map');if(chemical){target.style.setProperty('z-index','2','important');target.style.setProperty('object-fit','contain','important');}return true;};
+    target.onload=reveal;
+    target.onerror=()=>{if(target.getAttribute('src')===image){target.hidden=true;slot.dataset.mapPending='error';}};
     target.decoding='async';
     target.hidden=true;
     slot.dataset.mapSource='analysis-screenshot';
     slot.dataset.mapPending='loading';
-    target.src=image;
+    if(target.getAttribute('src')!==image)target.src=image;
     target.style.setProperty('display','block','important');
     target.style.setProperty('visibility','visible','important');
     target.style.setProperty('opacity','1','important');
@@ -4122,6 +4124,9 @@ html body #report#report#report#report #fbWeather{border-radius:0!important}
     if(open)open.textContent='ดูแผนที่วิเคราะห์ฉบับเต็ม';
     const weather=document.getElementById('fbWeather');
     if(weather&&weather.parentElement!==slot)slot.append(weather);
+    if(reveal())return true;
+    if(chemical)return target.decode().then(reveal,()=>{if(target.getAttribute('src')===image)slot.dataset.mapPending='error';return false;});
+    return true;
   };
   if(new URLSearchParams(location.search).get('embedded')==='dashboard'&&parent!==window){
     parent.postMessage({type:'dss:request-dashboard-map'},location.origin);
