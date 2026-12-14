@@ -5223,7 +5223,15 @@ html.chemical-report-view body #riskmapOverviewPanel #coverageMapView .esri-expa
 
 <style id="chemical-direct-toolbar-icons">
 html.chemical-report-view #coverageMapView [data-chemical-tool-icon]{position:relative!important;background-image:none!important;color:#424a45!important}
-html.chemical-report-view #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph]){opacity:0!important}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]{font-size:0!important;text-shadow:none!important}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph]),
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph]) *{visibility:hidden!important;opacity:0!important}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph])::before,
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph])::after,
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph]) *::before,
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph]) *::after{content:none!important;display:none!important}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]::before,
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]::after{content:none!important;display:none!important}
 html.chemical-report-view #coverageMapView [data-chemical-tool-icon]::before,
 html.chemical-report-view #coverageMapView [data-chemical-tool-icon]::after{content:none!important}
 html.chemical-report-view #coverageMapView [data-chemical-tool-icon]>svg[data-chemical-glyph]{position:absolute!important;inset:0!important;margin:auto!important;width:22px!important;height:22px!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;overflow:visible!important}
@@ -5246,7 +5254,10 @@ html.chemical-report-view #coverageMapView [data-chemical-tool-icon]>svg[data-ch
   }
   let svg=button.querySelector(':scope > svg[data-chemical-glyph]');
   if(!svg){svg=document.createElementNS(ns,'svg');svg.setAttribute('data-chemical-glyph','');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','#424a45');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.append(document.createElementNS(ns,'path'));button.append(svg);}
-  if(button.dataset.chemicalToolIcon!==key){button.dataset.chemicalToolIcon=key;svg.firstElementChild.setAttribute('d',paths[key]);}
+  if(button.dataset.chemicalToolIcon!==key||svg.firstElementChild.getAttribute('d')!==paths[key]){button.dataset.chemicalToolIcon=key;svg.firstElementChild.setAttribute('d',paths[key]);}
+  // Suppress the native glyph even when a previous map style sets display or opacity with !important.
+  for(const child of button.children){if(child===svg)continue;child.style.setProperty('visibility','hidden','important');child.style.setProperty('opacity','0','important');}
+  svg.style.setProperty('visibility','visible','important');svg.style.setProperty('opacity','1','important');
   if(!button.getAttribute('aria-label')&&labels[key])button.setAttribute('aria-label',labels[key]);
   svg.style.transform=key==='compass'?'rotate('+angle+'deg)':'none';
  }
