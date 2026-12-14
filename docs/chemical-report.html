@@ -5221,65 +5221,54 @@ html.chemical-report-view body #riskmapOverviewPanel #coverageMapView .esri-expa
 }
 </style>
 
-<style id="chemical-direct-toolbar-icons">
-html.chemical-report-view #coverageMapView [data-chemical-tool-icon]{position:relative!important;background-image:none!important;color:#424a45!important}
-html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]{font-size:0!important;text-shadow:none!important}
-html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph]),
-html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph]) *{visibility:hidden!important;opacity:0!important}
-html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph])::before,
-html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph])::after,
-html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph]) *::before,
-html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]>:not(svg[data-chemical-glyph]) *::after{content:none!important;display:none!important}
-html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]::before,
-html.chemical-report-view body #riskmapOverviewPanel #coverageMapView [data-chemical-tool-icon]::after{content:none!important;display:none!important}
-html.chemical-report-view #coverageMapView [data-chemical-tool-icon]::before,
-html.chemical-report-view #coverageMapView [data-chemical-tool-icon]::after{content:none!important}
-html.chemical-report-view #coverageMapView [data-chemical-tool-icon]>svg[data-chemical-glyph]{position:absolute!important;inset:0!important;margin:auto!important;width:22px!important;height:22px!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;overflow:visible!important}
+<style id="chemical-isolated-toolbar">
+html.chemical-report-view #coverageMapView .chemical-map-proxy-row{position:relative!important;display:block!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important;flex:none!important}
+html.chemical-report-view #coverageMapView .chemical-native-control{opacity:0!important;visibility:hidden!important;pointer-events:none!important;position:absolute!important;inset:0!important}
+html.chemical-report-view #coverageMapView button.chemical-map-proxy{position:relative!important;display:grid!important;place-items:center!important;width:40px!important;height:40px!important;min-width:0!important;padding:0!important;margin:0!important;background:#fff!important;border:1px solid #d4d9d5!important;border-radius:9px!important;box-shadow:0 2px 5px #26302b14!important;color:#424a45!important;cursor:pointer!important}
+html.chemical-report-view #coverageMapView button.chemical-map-proxy svg{width:22px!important;height:22px!important;display:block!important;pointer-events:none!important}
+html.chemical-report-view #coverageMapView button.chemical-map-proxy:hover{background:#f4f6f4!important}
+html.chemical-report-view #coverageMapView button.chemical-map-proxy:focus-visible{outline:2px solid #687f70!important;outline-offset:2px!important}
+html.chemical-report-view #coverageMapView button.chemical-map-proxy:disabled{opacity:.5!important;cursor:default!important}
 </style>
-<script id="chemical-direct-toolbar-icons-script">
+<script id="chemical-isolated-toolbar-script">
 (()=>{
  const host=document.getElementById('coverageMapView');if(!host)return;
- const ns='http://www.w3.org/2000/svg';
- const paths={plus:'M12 5v14M5 12h14',minus:'M5 12h14',home:'M3 10l9-7 9 7M5 9v12h5v-7h4v7h5V9',measure:'M3 8h18v8H3zM7 8v4m5-4v3m5-3v4',basemap:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15',layers:'M12 3 3 8l9 5 9-5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',compass:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M16 8l-2 6-6 2 2-6z',full:'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6',exit:'M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6',close:'M6 6l12 12M18 6 6 18'};
- const labels={plus:'ซูมเข้า',minus:'ซูมออก',home:'กลับสู่มุมมองเริ่มต้น',measure:'วัดระยะทาง',basemap:'แผนที่พื้นฐาน',layers:'ชั้นข้อมูลแผนที่',compass:'เข็มทิศ',full:'เปิดแผนที่เต็มจอ',exit:'ออกจากแผนที่เต็มจอ'};
- const nativeSelector='.esri-widget--button,button,[role="button"],calcite-action';
- const control=node=>node?.matches(nativeSelector)?node:node?.querySelector(nativeSelector);
- let angle=0,rotationHandle=null;
- function decorate(button,key){
-  if(!button)return;
-  if(button.tagName==='CALCITE-ACTION'){
-   const names={plus:'plus',minus:'minus',home:'home',measure:'measure-line',basemap:'map',layers:'layers',compass:'compass',full:'expand',exit:'collapse',close:'x'};
-   const icon=names[key];if(icon&&button.getAttribute('icon')!==icon)button.setAttribute('icon',icon);
-   return;
+ const ns='http://www.w3.org/2000/svg',paths={plus:'M12 5v14M5 12h14',minus:'M5 12h14',home:'M3 10l9-7 9 7M5 9v12h5v-7h4v7h5V9',measure:'M3 8h18v8H3zM7 8v4m5-4v3m5-3v4',basemap:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15',layers:'M12 3 3 8l9 5 9-5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',compass:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M16 8l-2 6-6 2 2-6z',full:'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6',exit:'M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6',close:'M6 6l12 12M18 6 6 18'},labels={plus:'ซูมเข้า',minus:'ซูมออก',home:'กลับสู่มุมมองเริ่มต้น',measure:'วัดระยะทาง',basemap:'แผนที่พื้นฐาน',layers:'ชั้นข้อมูลแผนที่',compass:'เข็มทิศ',full:'เปิดแผนที่เต็มจอ',exit:'ออกจากแผนที่เต็มจอ'};
+ const controls=new Map();let angle=0,rotationHandle,pending=false;
+ function attach(native,key){
+  if(!native||native.classList.contains('chemical-map-proxy'))return;
+  let entry=controls.get(key);
+  if(entry?.native!==native){
+   if(entry){entry.row.remove();entry.native.classList.remove('chemical-native-control');}
+   const proxy=document.createElement('button');proxy.type='button';proxy.className='chemical-map-proxy';proxy.dataset.tool=key;
+   const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(ns,'path');svg.append(path);proxy.append(svg);
+   const row=document.createElement('div');row.className='chemical-map-proxy-row';
+   native.before(row);row.append(proxy);
+   native.classList.add('chemical-native-control');native.setAttribute('tabindex','-1');
+   proxy.addEventListener('click',()=>native.click());
+   entry={native,proxy,path,svg,row};controls.set(key,entry);
   }
-  let svg=button.querySelector(':scope > svg[data-chemical-glyph]');
-  if(!svg){svg=document.createElementNS(ns,'svg');svg.setAttribute('data-chemical-glyph','');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','#424a45');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.append(document.createElementNS(ns,'path'));button.append(svg);}
-  if(button.dataset.chemicalToolIcon!==key||svg.firstElementChild.getAttribute('d')!==paths[key]){button.dataset.chemicalToolIcon=key;svg.firstElementChild.setAttribute('d',paths[key]);}
-  // Suppress the native glyph even when a previous map style sets display or opacity with !important.
-  for(const child of button.children){if(child===svg)continue;child.style.setProperty('visibility','hidden','important');child.style.setProperty('opacity','0','important');}
-  svg.style.setProperty('visibility','visible','important');svg.style.setProperty('opacity','1','important');
-  if(!button.getAttribute('aria-label')&&labels[key])button.setAttribute('aria-label',labels[key]);
+  const {proxy,path,svg}=entry;const active=native.getAttribute('aria-pressed')==='true'||native.getAttribute('aria-expanded')==='true';
+  const icon=key==='full'&&active?'exit':active&&['measure','basemap','layers'].includes(key)?'close':key;
+  if(path.getAttribute('d')!==paths[icon])path.setAttribute('d',paths[icon]);
+  const label=labels[icon]||labels[key];if(proxy.title!==label){proxy.title=label;proxy.setAttribute('aria-label',label);}
+  proxy.disabled=native.disabled===true||native.getAttribute('aria-disabled')==='true';
+  if(['full','measure','basemap','layers'].includes(key))proxy.setAttribute('aria-pressed',String(active));
   svg.style.transform=key==='compass'?'rotate('+angle+'deg)':'none';
  }
- const expanded=node=>node.classList.contains('esri-expand--expanded')||control(node)?.getAttribute('aria-expanded')==='true';
+ const selector='.esri-widget--button:not(.chemical-map-proxy),calcite-action';
+ const control=node=>node?.matches(selector)?node:node?.querySelector(selector);
  function apply(){
   const left=host.querySelector('.esri-ui-top-left'),right=host.querySelector('.esri-ui-top-right');
-  const zoom=left?.querySelector('.esri-zoom');
-  const zoomButtons=zoom?.querySelectorAll('.esri-widget--button,button,[role="button"]');
-  if(zoomButtons?.length>=2){decorate(zoomButtons[0],'plus');decorate(zoomButtons[1],'minus');}
-  decorate(control(left?.querySelector('.esri-home')),'home');
-  if(right){
-   const expands=[...right.querySelectorAll('.esri-expand')].filter(n=>!n.parentElement?.closest('.esri-expand'));
-   ['measure','basemap','layers'].forEach((key,i)=>{const item=expands[i];if(item)decorate(control(item),expanded(item)?'close':key);});
-   decorate(control(right.querySelector('.esri-compass')),'compass');
-   const full=right.querySelector('.fire-map-fullscreen-button');decorate(full,full?.getAttribute('aria-pressed')==='true'?'exit':'full');
-  }
-  const view=window.ieatChemicalMap?.view||window.ieatCoverageOverviewMap?.view;
-  if(view&&!rotationHandle){angle=Number(view.rotation)||0;rotationHandle=view.watch('rotation',r=>{angle=Number(r)||0;schedule();});}
+  const zoom=left?.querySelector('.esri-zoom');const z=zoom?.querySelectorAll(selector);
+  if(z?.length>=2){attach(z[0],'plus');attach(z[1],'minus');}
+  attach(control(left?.querySelector('.esri-home')),'home');
+  if(right){const expands=[...right.querySelectorAll('.esri-expand')].filter(n=>!n.parentElement?.closest('.esri-expand'));['measure','basemap','layers'].forEach((key,i)=>attach(control(expands[i]),key));attach(control(right.querySelector('.esri-compass')),'compass');attach(right.querySelector('.fire-map-fullscreen-button'),'full');}
+  for(const [key,e] of controls){if(!e.native.isConnected){e.row.remove();controls.delete(key);}}
+  const view=window.ieatChemicalMap?.view||window.ieatCoverageOverviewMap?.view;if(view&&!rotationHandle){angle=Number(view.rotation)||0;rotationHandle=view.watch('rotation',r=>{angle=Number(r)||0;schedule();});}
  }
- let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;apply();});}
- const observer=new MutationObserver(schedule);observer.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-expanded','class']});
- window.addEventListener('ieat-chemical-map-ready',schedule);schedule();
+ function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;apply();});}
+ const observer=new MutationObserver(schedule);observer.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-expanded','aria-disabled','disabled']});window.addEventListener('ieat-chemical-map-ready',schedule);schedule();
 })();
 </script>
 </body></html>
