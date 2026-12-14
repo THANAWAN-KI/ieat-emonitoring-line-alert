@@ -446,22 +446,71 @@ document.querySelector('.emcc-gis-nav details').addEventListener('click', functi
     <a href="https://nawakonnakhonchai-wq.github.io/Emergency_dashboard/" target="_blank" rel="noopener noreferrer">เปิดสถิติส่วนกลางใน Emergency Dashboard</a>
   </section>
   </div>
-  <form id="coverageIncidentForm" aria-labelledby="coverageIncidentTitle" aria-describedby="coverageFactoryGuide">
-  <h2 id="coverageIncidentTitle">ค้นหาโรงงานเพื่อทำรายงานสารเคมีรั่วไหล</h2>
-  <p id="coverageFactoryGuide" class="riskmap-search-guide">ระบุโรงงานและรัศมีค้นหา ระบบจะเชื่อมแผนที่ ข้อมูลสนับสนุน รายงานสารเคมีรั่วไหล และข้อความ LINE</p>
-  <div class="coverage-incident-controls">
-    <label class="coverage-wide">1. ชื่อโรงงานหรือเลขทะเบียน (เดิมหรือใหม่) <input id="coverageFactoryQuery" type="search" placeholder="เช่น 72250000325534 หรือ น.53(1)-3/2553-ญอต."></label>
-    <label>2. ประเภทเหตุ <select id="coverageIncidentType" required><option value="สารเคมีรั่วไหล" selected>สารเคมีรั่วไหล</option></select></label>
-    <label>3. รัศมีค้นหา (กม.) <input id="coverageIncidentRadius" type="number" min="0.1" max="50" step="0.1" value="5" required></label>
-    <label class="coverage-wide">ค้นหาข้อมูลสนับสนุน <input id="coverageSupportQuery" type="search" placeholder="ชื่อสารเคมี / CAS / หัวจ่ายน้ำ / โรงงานใกล้เคียง"></label>
-    <button id="coverageSearchSupport" type="button">ค้นหาในรัศมี</button>
-    <button id="coveragePickIncident" type="button">ปักหมุดบนแผนที่</button>
-    <button id="coverageOpenReport" type="button" disabled>ค้นหาโรงงาน</button>
+  <form id="coverageIncidentForm" aria-labelledby="coverageIncidentTitle">
+  <h2 id="coverageIncidentTitle">วิเคราะห์พื้นที่รอบจุดเกิดเหตุ</h2>
+  <p id="coverageFactoryGuide" class="fire-analysis-intro">เลือกตำแหน่งเหตุ กำหนดรัศมี แล้วกดวิเคราะห์ ระบบจะแสดงข้อมูลพื้นที่และหน่วยสนับสนุนบนแผนที่</p>
+  <div class="coverage-incident-controls fire-analysis-flow">
+    <h3 class="coverage-wide fire-step"><span>1</span> เลือกจุดเกิดเหตุ</h3>
+    <div class="coverage-wide fire-location-primary">
+      <label for="coverageFactoryQuery">ค้นหาชื่อโรงงานหรือเลขทะเบียน</label>
+      <div class="fire-location-search-row">
+        <input id="coverageFactoryQuery" type="search" placeholder="พิมพ์ชื่อโรงงานหรือเลขทะเบียน กนอ.">
+        <button id="coverageOpenReport" type="button" disabled>ค้นหาโรงงาน</button>
+      </div>
+    </div>
+    <div class="coverage-wide" id="coverageFactoryMatches"></div>
+    <div id="fireSelectedIncidentSummary" class="coverage-wide fire-selected-incident" role="status" hidden></div>
+    <details class="coverage-wide fire-advanced-location">
+      <summary>ตัวเลือกเพิ่มเติม — ค้นหาสถานที่อื่น ปักหมุด หรือค้นหาหน่วยสนับสนุน</summary>
+      <div class="fire-advanced-location-content">
+        <div class="coverage-place-search">
+          <label for="coveragePlaceQuery">ค้นหาสถานที่หรือพิกัดนอกทะเบียนโรงงาน</label>
+          <input id="coveragePlaceQuery" type="search" maxlength="200" placeholder="ชื่อสถานที่ ที่อยู่ หรือ 13.7563, 100.5018">
+          <div class="coverage-place-actions">
+            <button id="coverageSearchPlace" type="button" disabled>ค้นหาสถานที่ / พิกัด</button>
+            <button id="coveragePickIncident" type="button">ปักหมุดบนแผนที่</button>
+          </div>
+        </div>
+        <div class="fire-support-search">
+          <label for="coverageSupportQuery">ค้นหาหน่วยงานเฉพาะประเภท (ไม่บังคับ)</label>
+          <div class="fire-location-search-row">
+            <input id="coverageSupportQuery" type="search" placeholder="เช่น ดับเพลิง โรงพยาบาล หรือตำรวจ">
+            <button id="coverageSearchSupport" type="button">ค้นหาหน่วยงาน</button>
+          </div>
+        </div>
+      </div>
+    </details>
+    <h3 class="coverage-wide fire-step"><span>2</span> กำหนดประเภทเหตุและรัศมี</h3>
+    <div class="fire-analysis-settings">
+      <label for="coverageIncidentType">ประเภทเหตุ
+        <select id="coverageIncidentType" required><option value="สารเคมีรั่วไหล" selected>สารเคมีรั่วไหล</option></select>
+      </label>
+      <div class="fire-radius-field">
+        <label for="coverageIncidentRadius">รัศมีค้นหา (กม.)</label>
+        <input id="coverageIncidentRadius" type="number" min="0.1" max="50" step="0.1" value="5" required>
+        <div class="fire-radius-presets" role="group" aria-label="เลือกรัศมีค้นหา">
+          <button type="button" data-radius="1" aria-pressed="false">1 กม.</button>
+          <button type="button" data-radius="3" aria-pressed="false">3 กม.</button>
+          <button type="button" data-radius="5" aria-pressed="true">5 กม.</button>
+          <button type="button" data-radius="10" aria-pressed="false">10 กม.</button>
+        </div>
+      </div>
+    </div>
+    <button id="fireApplyRadius" class="fire-analyze-primary coverage-wide" type="button" disabled>วิเคราะห์พื้นที่รอบจุดเกิดเหตุ</button>
+    <h3 class="coverage-wide fire-step"><span>3</span> ผลการวิเคราะห์พื้นที่</h3>
   </div>
-  <p id="coverageIncidentStatus" role="status">หากพบหลายโรงงาน ให้เลือกจากผลค้นหา เมื่อรายงานพร้อม ให้ตรวจตัวอย่างก่อนดาวน์โหลดภาพ 3 หน้า + ภาคผนวกหรือคัดลอกข้อความ LINE</p>
-  <div id="coverageFactoryMatches"></div>
+  <p id="coverageIncidentStatus" role="status" aria-live="polite"></p>
   <div id="coverageNearbyResults" hidden></div>
-</form>
+  <section id="fireExternalPlaces" aria-labelledby="fireExternalTitle" hidden>
+    <h2 id="fireExternalTitle">ข้อมูลรอบจุดเกิดเหตุ</h2>
+    <p id="fireExternalStatus" role="status" aria-live="polite"></p>
+    <div id="fireBufferCategories" role="group" aria-label="กรองประเภทข้อมูลบนแผนที่"></div>
+    <small>เลือกหมวดเพื่อกรองรายการ กดรายการเพื่อซูมไปยังตำแหน่งบนแผนที่</small>
+    <label class="fire-buffer-filter">กรองผลในรัศมี <input id="fireBufferFilter" type="search" placeholder="ค้นหาชื่อสถานที่หรือประเภทข้อมูล"></label>
+    <div id="fireExternalList"></div>
+    <small>เรียงตามระยะเส้นตรง · หมุดของข้อมูลพื้นที่ใช้จุดกึ่งกลาง · ข้อมูลจาก กนอ., GISTDA และ <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></small>
+  </section>
+  </form>
 <section id="dssEquipmentNearby" aria-labelledby="dssEquipmentNearbyTitle">
   <h3 id="dssEquipmentNearbyTitle">ค้นหาอุปกรณ์ระงับเหตุของโรงงานใกล้เคียง</h3>
   <form id="dssEquipmentNearbyForm">
@@ -485,19 +534,36 @@ document.querySelector('.emcc-gis-nav details').addEventListener('click', functi
   </section>
 </section>
 <section id="coverageMap" aria-labelledby="coverageMapTitle">
-  <h2 id="coverageMapTitle">แผนที่นิคมฯ และจุดช่วยเหลือ</h2>
+  <h2 id="coverageMapTitle">แผนที่พื้นที่รอบจุดเกิดเหตุ</h2>
   <div class="coverage-basemap-control"><label for="coverageBasemap">แผนที่พื้นฐาน</label>
     <select id="coverageBasemap" disabled aria-label="เลือกแผนที่พื้นฐาน">
-      <option value="gray-vector" selected>สีเทาอ่อน · โทนแดชบอร์ด</option>
+      <option value="gray-vector" selected>แผนที่สีอ่อน · Light Gray</option>
+      <option value="streets">World Street Map</option>
       <option value="topo-vector">ภูมิประเทศ</option>
-      <option value="streets-vector">ถนน</option>
+      <option value="streets-navigation-vector">แผนที่ถนนโทนอ่อน</option>
+      <option value="streets-vector">แผนที่ถนน</option>
       <option value="satellite">ภาพถ่ายดาวเทียม</option>
       <option value="hybrid">ดาวเทียมพร้อมชื่อสถานที่</option>
-      <option value="dark-gray-vector">สีเทาเข้ม</option>
+      <option value="dark-gray-vector">แผนที่สีเข้ม</option>
     </select>
-  </div>
+    <div id="fireBasemapChoices" aria-label="แผนที่พื้นฐาน" hidden>
+      <button type="button" value="gray-vector"><span style="--preview:url(https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/16/30277/51032)"></span>แผนที่สีอ่อน</button>
+      <button type="button" value="streets"><span style="--preview:url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/16/30277/51032')"></span>World Street Map</button>
+      <button type="button" value="hybrid"><span style="--preview:url('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/16/30277/51032'),url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/30277/51032')"></span>ผสม</button>
+      <button type="button" value="satellite"><span style="--preview:url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/30277/51032')"></span>ดาวเทียม</button>
+    </div>
+</div>
   <p id="coverageMapStatus" role="status">กำลังเตรียมแผนที่และชั้นข้อมูล…</p>
-  <div id="coverageMapView" aria-label="แผนที่นิคมอุตสาหกรรมและข้อมูลสนับสนุน"></div>
+  <div id="coverageMapView" aria-label="แผนที่จุดเกิดเหตุและข้อมูลสนับสนุน"></div>
+  <div id="fireMapInfo" aria-label="คำอธิบายสัญลักษณ์แผนที่"></div>
+  <div id="coverageWind" role="status" hidden>
+    <div class="coverage-wind-compass" aria-hidden="true">
+      <span>เหนือ</span>
+      <svg viewBox="0 0 40 40" width="36" height="36" hidden><path d="M20 3 34 24H24v12h-8V24H6z" fill="#c82333" stroke="#fff" stroke-width="1.5"/></svg>
+    </div>
+    <div><span>ลมที่จุดเกิดเหตุ · ลูกศรชี้ทิศที่ลมพัดไป</span><strong></strong><small></small><small>ค่าประมาณจากแบบจำลอง Open-Meteo ที่ระดับ 10 ม.</small><small class="fire-wind-direction-note">แนวทิศลมเป็นสัญลักษณ์ประกอบ ไม่ใช่เขตแพร่กระจายสารเคมี</small></div>
+  </div>
+  <ul class="fire-map-key" aria-label="คำอธิบายแผนที่"><li><i class="fire-key-incident"></i>จุดเกิดเหตุ</li><li><i class="fire-key-radius-1"></i>รัศมี 1 กม.</li><li><i class="fire-key-radius-3"></i>รัศมี 3 กม.</li><li><i class="fire-key-radius-5"></i>รัศมี 5 กม.</li><li><i class="fire-key-risk-psm"></i>PSM</li><li><i class="fire-key-wind" aria-hidden="true"></i>ทิศที่ลมพัดไป</li></ul>
   <ul class="riskmap-map-key" aria-label="คำอธิบายสัญลักษณ์แผนที่"><li style="--key:#c64032">จุดเกิดเหตุ</li><li class="radius">รัศมีค้นหา</li><li style="--key:#7942a0">นิคมฯ</li><li style="--key:#d34a32">ดับเพลิง</li><li style="--key:#c53e58">โรงพยาบาล</li><li style="--key:#167dad">หัวจ่ายน้ำ</li><li style="--key:#365c9d">ตำรวจ</li><li style="--key:#23866b">ชุมชน</li><li style="--key:#365477">CCTV</li></ul>
   <p class="coverage-map-note">เปิดชั้นข้อมูลเพื่อดูสัญลักษณ์และรายละเอียดของข้อมูลเพิ่มเติม</p>
 </section>
@@ -561,7 +627,8 @@ document.querySelector('.emcc-gis-nav details').addEventListener('click', functi
 <footer>ศูนย์เฝ้าระวังสิ่งแวดล้อมและความปลอดภัย กนอ. · EMCC GIS</footer>
 <script id="hub-card-icon">window.ieatInventoryCardIcons={"estate":"<svg viewBox=\"-3.2 -3.2 38.40 38.40\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#8B1E2D\" aria-hidden=\"true\"><rect x=\"-3.2\" y=\"-3.2\" width=\"38.4\" height=\"38.4\" rx=\"19.2\" fill=\"#ffd6da\"/><path d=\"M26,14V4h-6v10h-1V4h-6v10H4v14h24V14H26z M22,6h2v8h-2V6z M15,6h2v8h-2V6z M10,26v-4h4v4H10z M26,26H16v-6H8v6H6V16h20V26z M18,20h2v2h-2V20z M24,22h-2v-2h2V22z\"/></svg>","hospital":"<svg viewBox=\"-32.47 -32.47 389.61 389.61\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#8B1E2D\" aria-hidden=\"true\"><rect x=\"-32.47\" y=\"-32.47\" width=\"389.61\" height=\"389.61\" rx=\"194.805\" fill=\"#ffd6da\"/><path d=\"m168.333,69.539v-2.739h2.738c3.313,0 6-2.687 6-6s-2.687-6-6-6h-2.738v-2.738c0-3.313-2.687-6-6-6s-6,2.687-6,6v2.738h-2.738c-3.313,0-6,2.687-6,6s2.687,6 6,6h2.738v2.738c0,3.313 2.687,6 6,6s6-2.686 6-5.999z\"/><path d=\"m54.919,199.478c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m54.919,229.12c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m54.919,258.762c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m78.748,199.478c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m78.748,229.12c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m78.748,258.762c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m245.919,199.478c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m245.919,229.12c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m245.919,258.762c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m269.748,199.478c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m269.748,229.12c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m269.748,258.762c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m150.419,169.835c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m150.419,199.478c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m150.419,229.12c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m174.248,169.835c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m174.248,199.478c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m174.248,229.12c3.313,0 6-2.687 6-6v-8.614c0-3.313-2.687-6-6-6s-6,2.687-6,6v8.614c0,3.313 2.687,6 6,6z\"/><path d=\"m318.667,284.144h-12.611v-127.376c0-3.314-2.687-6-6-6h-78v-42.943c0-3.313-2.687-6-6-6h-47.723v-8.747h20.277c3.313,0 6-2.687 6-6v-52.555c0-3.313-2.687-6-6-6h-52.555c-3.313,0-6,2.687-6,6v52.555c0,3.313 2.687,6 6,6h20.277v8.747h-47.723c-3.313,0-6,2.687-6,6v42.943h-78c-3.313,0-6,2.686-6,6v127.376h-12.609c-3.313,0-6,2.687-6,6s2.687,6 6,6h312.667c3.313,0 6-2.687 6-6s-2.687-6-6-6zm-108.611-170.319v170.319h-10.056v-26.374c0-3.313-2.687-6-6-6h-63.333c-3.313,0-6,2.687-6,6v26.375h-10.056v-170.32h95.445zm-22.056,170.319h-51.333v-20.374h51.333v20.374zm106.056,0h-72v-121.376h72v121.376zm-191.445,0h-72v-121.376h72v121.376zm39.445-243.621h40.555v40.555h-40.555v-40.555z\"/></svg>","fire":"<svg viewBox=\"-51.2 -51.2 614.40 614.40\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#8B1E2D\" aria-hidden=\"true\"><rect x=\"-51.2\" y=\"-51.2\" width=\"614.4\" height=\"614.4\" rx=\"307.2\" fill=\"#ffd6da\"/><path d=\"M502.179,266.503c5.425,0,9.821-4.397,9.821-9.821V131.495c0-5.424-4.396-9.821-9.821-9.821h-58.271V13.857c0-5.424-4.396-9.821-9.821-9.821H77.913c-5.425,0-9.821,4.397-9.821,9.821v84.598c0,5.424,4.396,9.821,9.821,9.821s9.821-4.397,9.821-9.821V23.678h336.532v97.995H9.821c-5.425,0-9.821,4.397-9.821,9.821v366.65c0,5.424,4.396,9.821,9.821,9.821h492.358c5.425,0,9.821-4.397,9.821-9.821V286.362c0-5.424-4.396-9.821-9.821-9.821s-9.821,4.397-9.821,9.821v201.96h-26.189V330.91c0-5.424-4.396-9.821-9.821-9.821h-98.722c-5.425,0-9.821,4.397-9.821,9.821v157.412h-25.677V240.179c0-5.424-4.396-9.821-9.821-9.821H54.343c-5.425,0-9.821,4.397-9.821,9.821v248.143h-24.88V141.315h472.716v115.366C492.358,262.106,496.754,266.503,502.179,266.503z M367.447,340.731h79.08v147.591h-79.08V340.731z M64.164,300.414h24.229c5.425,0,9.821-4.397,9.821-9.821s-4.396-9.821-9.821-9.821H64.164V250h238.322v30.772H116.327c-5.425,0-9.821,4.397-9.821,9.821s4.396,9.821,9.821,9.821h186.158v34.642H64.164V300.414z M64.164,408.983H225.45c5.425,0,9.821-4.397,9.821-9.821c0-5.424-4.396-9.821-9.821-9.821H64.164v-34.642h238.322v34.642h-47.791c-5.425,0-9.821,4.397-9.821,9.821c0,5.424,4.396,9.821,9.821,9.821h47.791v34.642H64.164V408.983z M64.164,463.267h238.322v25.057H64.164V463.267z\"/><path d=\"M456.348,174.43h-55.43c-5.425,0-9.821,4.397-9.821,9.821c0,5.424,4.396,9.821,9.821,9.821h45.609v79.08h-29.718v-54.523c0-5.424-4.396-9.821-9.821-9.821s-9.821,4.397-9.821,9.821v54.523h-29.718v-79.08h4.662c5.425,0,9.821-4.397,9.821-9.821c0-5.424-4.396-9.821-9.821-9.821h-14.484c-5.425,0-9.821,4.397-9.821,9.821v98.722c0,5.424,4.396,9.821,9.821,9.821h98.722c5.425,0,9.821-4.397,9.821-9.821v-98.722C466.169,178.827,461.773,174.43,456.348,174.43z\"/><path d=\"M211.11,35.331c-5.425,0-9.821,4.397-9.821,9.821V100.2c0,5.424,4.396,9.821,9.821,9.821s9.821-4.398,9.821-9.822V45.152C220.931,39.728,216.535,35.331,211.11,35.331z\"/><path d=\"M158.661,45.152c0-5.424-4.396-9.821-9.821-9.821h-23.593c-5.425,0-9.821,4.397-9.821,9.821V100.2c0,5.424,4.396,9.821,9.821,9.821s9.821-4.397,9.821-9.821V82.889h9.052c5.425,0,9.821-4.397,9.821-9.821c0-5.424-4.396-9.821-9.821-9.821h-9.052v-8.276h13.772v0.001C154.265,54.973,158.661,50.575,158.661,45.152z\"/><path d=\"M386.753,90.379h-13.772v-7.49h9.052c5.425,0,9.821-4.397,9.821-9.821c0-5.424-4.396-9.821-9.821-9.821h-9.052v-8.276h13.772v0.001c5.425,0,9.821-4.397,9.821-9.821c0-5.424-4.396-9.821-9.821-9.821H363.16c-5.425,0-9.821,4.397-9.821,9.821V100.2c0,5.424,4.396,9.821,9.821,9.821h23.593c5.425,0,9.821-4.397,9.821-9.821C396.573,94.776,392.178,90.379,386.753,90.379z\"/><path d=\"M315.451,94.995l-9.378-15.004c6.103-4.516,10.084-11.742,10.084-19.899c0-13.654-11.108-24.762-24.763-24.762h-13.762c-5.425,0-9.821,4.397-9.821,9.821V100.2c0,5.424,4.396,9.821,9.821,9.821s9.821-4.397,9.821-9.821V87.257l11.344,18.148c1.863,2.98,5.062,4.617,8.336,4.617c1.778,0,3.577-0.483,5.197-1.494C316.928,105.653,318.326,99.594,315.451,94.995z M291.395,65.214h-3.941V54.973h3.941c2.823,0,5.121,2.297,5.121,5.12C296.516,62.916,294.218,65.214,291.395,65.214z\"/><path d=\"M399.786,407.488H386.95c-5.425,0-9.821,4.397-9.821,9.821c0,5.424,4.396,9.821,9.821,9.821h12.835c5.425,0,9.821-4.397,9.821-9.821C409.607,411.885,405.209,407.488,399.786,407.488z\"/></svg>","police":"<svg viewBox=\"-50.8 -50.8 609.60 609.60\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#8B1E2D\" aria-hidden=\"true\"><rect x=\"-50.8\" y=\"-50.8\" width=\"609.6\" height=\"609.6\" rx=\"304.8\" fill=\"#ffd6da\"/><path d=\"M493.949,0h-479.8c-7.8,0-14.1,6.3-14.1,14.1v124.2c0,7.8,6.3,14.1,14.1,14.1h12.6v341.5c0,7.8,6.3,14.1,14.1,14.1h426.3c7.8,0,14.1-6.3,14.1-14.1V152.4h12.6c7.8,0,14.1-6.3,14.1-14.1V14.1C508.049,6.3,501.749,0,493.949,0z M289.949,479.8h-71.7v-99.2h71.7V479.8z M453.049,479.8h-134.9V366.5c0-7.8-6.3-14.1-14.1-14.1h-100c-7.8,0-14.1,6.3-14.1,14.1v113.3h-134.9V152.4h398V479.8z M479.849,124.2L479.849,124.2h-451.6v-96h451.6V124.2z\"/><path d=\"M125.349,47h-25.7v59.2h13.2V89.6h0.1h12.4c11.8,0,21.3-9.6,21.3-21.3C146.649,56.5,137.049,47,125.349,47z M123.249,78.1h-10.3V58.3h10.3c5.5,0,9.9,4.5,9.9,9.9C133.149,73.6,128.649,78.1,123.249,78.1z\"/><polygon points=\"240.149,94.4 240.149,47 226.949,47 226.949,106.1 265.349,106.1 265.349,94.4\"/><rect x=\"275.049\" y=\"47\" width=\"13.2\" height=\"59.2\"/><polygon points=\"377.949,94.4 377.949,82.2 404.549,82.2 404.549,70.9 377.949,70.9 377.949,58.7 407.449,58.7 407.449,47 364.749,47 364.749,106.1 408.349,106.1 408.349,94.4\"/><path d=\"M108.149,190c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M181.049,190c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M254.049,190c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M327.049,190c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M399.949,190c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M108.149,284.8c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M181.049,284.8c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M254.049,284.8c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M327.049,284.8c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M399.949,284.8c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M108.149,379.7c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M399.949,379.7c-7.8,0-14.1,6.3-14.1,14.1v21.7c0,7.8,6.3,14.1,14.1,14.1s14.1-6.3,14.1-14.1v-21.7c0-7.8-6.3-14.1-14.1-14.1z\"/><path d=\"M184.649,45.5c-17.1,0-31,13.7-31,30.6c0,16.9,13.9,30.6,31,30.6c17.1,0,31.1-13.7,31.1-30.6C215.749,59.2,201.749,45.5,184.649,45.5z M184.649,95.2c-9.7,0-17.6-8.5-17.6-19c0.1-10.6,7.9-19.1,17.6-19.1c9.7,0,17.6,8.5,17.6,19.1C202.249,86.7,194.349,95.2,184.649,95.2z\"/><path d=\"M331.149,94.5c-10.2,0-18.4-8.1-18.4-18.1s8.2-18.1,18.4-18.1c6.3,0,11.9,3.2,15.3,8l8-9.1c-5.7-6.9-14.3-11.5-24.1-11.5c-17.1,0-31,13.7-31,30.6c-0.1,16.7,13.8,30.4,31,30.4c9.7,0,18.3-4.5,24-11.3l-8.3-8.5C342.749,91.5,337.249,94.5,331.149,94.5z\"/></svg>","community":"<svg viewBox=\"-51.2 -51.2 614.40 614.40\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#8B1E2D\" aria-hidden=\"true\"><rect x=\"-51.2\" y=\"-51.2\" width=\"614.4\" height=\"614.4\" rx=\"307.2\" fill=\"#ffd6da\"/><path d=\"M378.08,212.88H261.84A30.93,30.93,0,0,0,231,243.77v72.12L180.33,266a11.31,11.31,0,0,0-15.88,0L83,346.34A11.31,11.31,0,0,0,90.9,365.7h13v99.64A16.16,16.16,0,0,0,120,481.48H392.83A16.15,16.15,0,0,0,409,465.34V243.77A30.92,30.92,0,0,0,378.08,212.88ZM231,464.48H197.73V431.07a9.55,9.55,0,0,0-9.55-9.54H163.67a9.54,9.54,0,0,0-9.54,9.54v33.41H120.9V365.7H231Zm161,0h-50.2V431.07a9.55,9.55,0,0,0-9.55-9.54h-24.5a9.54,9.54,0,0,0-9.55,9.54v33.41H248V243.77a13.9,13.9,0,0,1,13.89-13.89H378.08A13.9,13.9,0,0,1,392,243.77Z\"/><rect height=\"42.75\" rx=\"4.87\" width=\"32.95\" x=\"276.22\" y=\"262.7\"/><rect height=\"42.75\" rx=\"4.87\" width=\"32.95\" x=\"330.74\" y=\"262.7\"/><rect height=\"42.75\" rx=\"4.87\" width=\"32.95\" x=\"276.22\" y=\"322.95\"/><rect height=\"42.75\" rx=\"4.87\" width=\"32.95\" x=\"330.74\" y=\"322.95\"/><path d=\"M249.06,178.15c.94,0,18.73,0,21.28-.15,30.11-1.34,53.63-10.61,70-27.6,24-24.85,26.06-59.73,25.18-78.31a23.87,23.87,0,0,0-22.8-22.8c-18.59-.88-53.46,1.21-78.31,25.17a78.83,78.83,0,0,0-7.2,8,78.83,78.83,0,0,0-7.2-8c-24.85-24-59.73-26-78.31-25.17a23.87,23.87,0,0,0-22.8,22.8c-.88,18.58,1.21,53.45,25.17,78.31C191.36,168.32,216.56,177.64,249.06,178.15Zm27.85-90.73c17.7-17.06,42.68-20.29,59.06-20.29,2.12,0,4.1.05,5.9.14A6,6,0,0,1,347.55,73c.74,15.68-.88,45-20.16,65-11.71,12.15-28.58,19.36-50.21,21.54a24.66,24.66,0,0,0,.6-5.13c.23-21.48-3.23-39.92-10.31-55.16A61.45,61.45,0,0,1,276.91,87.42ZM166.89,73a6,6,0,0,1,5.68-5.68c15.67-.75,45,.88,65,20.15,13.5,13,20.9,32.35,22.08,57.53a67.86,67.86,0,0,0-32.15-25.2l-5.55,16.78c.86.3,17.55,6.18,26.06,23.59-26.82-.66-47.33-8.12-60.92-22.21C167.77,117.92,166.14,88.63,166.89,73Z\"/></svg>","hydrant":"<svg viewBox=\"-51.2 -51.2 614.40 614.40\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#8B1E2D\" aria-hidden=\"true\"><rect x=\"-51.2\" y=\"-51.2\" width=\"614.4\" height=\"614.4\" rx=\"307.2\" fill=\"#ffd6da\"/><path d=\"M256,196.676c-37.426,0-67.875,30.448-67.875,67.875s30.448,67.875,67.875,67.875s67.875-30.448,67.875-67.875S293.426,196.676,256,196.676z M256,316.393c-28.585,0-51.841-23.256-51.841-51.841S227.415,212.71,256,212.71s51.841,23.256,51.841,51.841S284.585,316.393,256,316.393z\"/><path d=\"M289.172,258.76c-0.757-4.363-4.904-7.284-9.271-6.527c-4.362,0.758-7.283,4.908-6.526,9.271c0.173,0.997,0.261,2.022,0.261,3.047c0,9.725-7.912,17.637-17.637,17.637c-9.725,0-17.637-7.912-17.637-17.637s7.912-17.637,17.637-17.637c0.99,0,1.982,0.082,2.951,0.245c4.371,0.734,8.499-2.217,9.23-6.583c0.731-4.366-2.216-8.499-6.583-9.23c-1.841-0.309-3.724-0.465-5.598-0.465c-18.566,0-33.67,15.104-33.67,33.67s15.105,33.67,33.67,33.67s33.67-15.105,33.67-33.67C289.67,262.609,289.502,260.66,289.172,258.76z\"/><path d=\"M409.921,230.881h-17.637v-4.284c0-11.547-7.824-21.568-19.027-24.369l-15.177-3.795v-19.928h9.086c9.136,0,16.568-7.432,16.568-16.568v-17.102c0-9.136-7.432-16.568-16.568-16.568h-9.4c-3.439-44.055-34.969-80.347-76.646-90.932V16.568C281.119,7.432,273.687,0,264.551,0h-17.102c-9.136,0-16.568,7.432-16.568,16.568v20.768c-41.677,10.585-73.207,46.876-76.646,90.932h-9.4c-9.136,0-16.568,7.432-16.568,16.568v17.102c0,9.136,7.432,16.568,16.568,16.568h9.086v19.928l-15.177,3.795c-11.203,2.8-19.027,12.821-19.027,24.369v4.284h-17.637c-9.136,0-16.568,7.432-16.568,16.568v34.205c0,9.136,7.432,16.568,16.568,16.568h17.637v4.284c0,11.547,7.824,21.568,19.027,24.369l15.177,3.795v131.093h-34.739c-9.136,0-16.568,7.432-16.568,16.568v17.102c0,9.136,7.432,16.568,16.568,16.568h273.637c9.136,0,16.568-7.432,16.568-16.568V478.33c0-9.136-7.432-16.568-16.568-16.568h-34.739V330.669l15.177-3.795c11.203-2.801,19.027-12.821,19.027-24.369v-4.284h17.637c9.136,0,16.568-7.432,16.568-16.568v-34.205C426.489,238.313,419.057,230.881,409.921,230.881z M119.716,282.188h-17.637c-0.295,0-0.534-0.239-0.534-0.534v-34.205c0-0.295,0.239-0.534,0.534-0.534h17.637V282.188z M246.914,16.568c0-0.295,0.239-0.534,0.534-0.534h17.102c0.295,0,0.534,0.239,0.534,0.534v18.046c-2.994-0.265-6.023-0.409-9.086-0.409c-3.062,0-6.092,0.143-9.086,0.409V16.568z M142.631,311.32c-4.052-1.013-6.882-4.638-6.882-8.814v-75.909c0-4.176,2.829-7.801,6.882-8.814l11.29-2.822v99.182L142.631,311.32z M392.818,477.795c0.295,0,0.534,0.239,0.534,0.534v17.102c0,0.295-0.239,0.534-0.534,0.534H119.182c-0.295,0-0.534-0.239-0.534-0.534V478.33c0-0.295,0.239-0.534,0.534-0.534h162.472c4.427,0,8.017-3.589,8.017-8.017c0-4.427-3.589-8.017-8.017-8.017H169.954V178.505h172.092v283.257h-26.19c-4.427,0-8.017,3.589-8.017,8.017c0,4.427,3.589,8.017,8.017,8.017H392.818z M144.835,162.472c-0.295,0-0.534-0.239-0.534-0.534v-17.102c0-0.295,0.239-0.534,0.534-0.534H281.65c4.427,0,8.017-3.589,8.017-8.017s-3.589-8.017-8.017-8.017H170.341c4.059-43.7,40.918-78.029,85.659-78.029s81.602,34.33,85.659,78.029H315.86c-4.427,0-8.017,3.589-8.017,8.017s3.589,8.017,8.017,8.017h51.305c0.295,0,0.534,0.239,0.534,0.534v17.102c0,0.295-0.239,0.534-0.534,0.534H144.835z M376.251,302.505c0,4.176-2.829,7.801-6.882,8.814l-11.29,2.822V214.96l11.29,2.822c4.052,1.013,6.882,4.638,6.882,8.814V302.505z M410.455,281.653c0,0.295-0.239,0.534-0.534,0.534h-17.637v-35.273h17.637c0.295,0,0.534,0.239,0.534,0.534V281.653z\"/></svg>","cctv":"<svg viewBox=\"-3.2 -3.2 38.40 38.40\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#8B1E2D\" aria-hidden=\"true\"><rect x=\"-3.2\" y=\"-3.2\" width=\"38.4\" height=\"38.4\" rx=\"19.2\" fill=\"#ffd6da\"/><path d=\"M30.65 15.016c-0.070-0.189-0.208-0.338-0.384-0.421l-0.005-0.002-2.218-1.034 0.601-1.289c0.045-0.093 0.071-0.202 0.071-0.318 0-0.299-0.176-0.558-0.429-0.678l-0.005-0.002-21.254-9.911c-0.093-0.045-0.202-0.071-0.318-0.071-0.299 0-0.557 0.175-0.677 0.428l-0.002 0.005-4.589 9.842c-0.044 0.093-0.070 0.202-0.070 0.317 0 0.299 0.175 0.557 0.428 0.678l0.005 0.002 8.212 3.829-2.51 5.859h-4.756v-4.25c0-0.414-0.336-0.75-0.75-0.75s-0.75 0.336-0.75 0.75v0 10c0 0.414 0.336 0.75 0.75 0.75s0.75-0.336 0.75-0.75v0-4.25h5.25c0.307-0 0.572-0.186 0.688-0.45l0.002-0.005 2.687-6.269 11.682 5.447c0.091 0.044 0.198 0.070 0.311 0.070 0.002 0 0.003 0 0.005-0h-0c0.299-0 0.558-0.175 0.678-0.429l0.002-0.005 0.6-1.287 2.22 1.035c0.091 0.044 0.198 0.070 0.311 0.070 0.002 0 0.003 0 0.005-0h-0c0.299-0 0.558-0.175 0.678-0.429l0.002-0.005 2.754-5.904c0.044-0.093 0.070-0.202 0.070-0.318 0-0.092-0.017-0.18-0.047-0.262l0.002 0.005zM23.012 20.797l-11.615-5.417c-0.030-0.025-0.062-0.048-0.097-0.068l-0.003-0.002c-0.024-0.007-0.054-0.013-0.084-0.018l-0.004-0-8.090-3.773 3.955-8.482 19.896 9.276-1.047 2.244zM26.828 20.182l-1.539-0.719 0.176-0.377 1.945-4.167 1.539 0.717z\"/></svg>","business":"<svg viewBox=\"-3.2 -3.2 38.40 38.40\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#8B1E2D\" aria-hidden=\"true\"><rect x=\"-3.2\" y=\"-3.2\" width=\"38.4\" height=\"38.4\" rx=\"19.2\" fill=\"#ffd6da\"/><path d=\"M 20 5 L 20 10.46875 L 17 12.25 L 17 9.21875 L 15.5 10.15625 L 12 12.25 L 12 9.21875 L 10.5 10.15625 L 5.5 13.15625 L 5 13.4375 L 5 27 L 27 27 L 27 5 Z M 22 7 L 25 7 L 25 25 L 7 25 L 7 14.53125 L 10 12.75 L 10 15.78125 L 11.5 14.84375 L 15 12.75 L 15 15.78125 L 16.5 14.84375 L 21.5 11.84375 L 22 11.5625 Z M 9 17 L 9 19 L 11 19 L 11 17 Z M 13 17 L 13 19 L 15 19 L 15 17 Z M 17 17 L 17 19 L 19 19 L 19 17 Z M 21 17 L 21 19 L 23 19 L 23 17 Z M 9 21 L 9 23 L 11 23 L 11 21 Z M 13 21 L 13 23 L 15 23 L 15 21 Z M 17 21 L 17 23 L 19 23 L 19 21 Z M 21 21 L 21 23 L 23 23 L 23 21 Z\"/></svg>"};window.ieatInventoryCardColors={"estate":"#8B1E2D","hospital":"#8B1E2D","fire":"#8B1E2D","police":"#8B1E2D","community":"#8B1E2D","hydrant":"#8B1E2D","cctv":"#8B1E2D","business":"#8B1E2D"};</script>
 <script src="./dss-monitoring-report.js?v=20261113-cleanup-1"></script>
-<script src="./dss-riskmap-data.js?v=20261120-chemical-pin-drag"></script>
+<script src="./fire-analysis-sources.js?v=fire-map-polish-20261213-9"></script>
+<script src="./dss-riskmap-data.js?v=chemical-workflow-20261214-2"></script>
 <script id="emergency-report-navigation">
 (function(){
  const section=document.getElementById('emergencyReportPage'),frame=document.getElementById('emergencyReportFrame'),dashboard=document.getElementById('riskDashboard'),link=document.getElementById('openEmergencyReport'),estate=document.getElementById('estate');
@@ -572,7 +639,7 @@ document.querySelector('.emcc-gis-nav details').addEventListener('click', functi
  const sub=document.createElement('p');sub.textContent='เลือกประเภทเหตุและค้นหาบริษัท เพื่อจัดทำรายงานในหน้านี้';
  heading.append(title,sub);
  frame.loading='lazy';frame.style.height='1800px';
- function reportUrl(){const url=new URL('./dss-report.html',location.href);url.searchParams.set('embedded','dashboard');url.searchParams.set('v','20261126-full-width-map');url.searchParams.set('reportMapFit','cover');url.searchParams.set('theme','fire-purple');const selected=estate?.selectedOptions[0];if(estate?.value&&selected)url.searchParams.set('estate',selected.textContent.trim());return url.href}
+ function reportUrl(){const url=new URL('./dss-report.html',location.href);url.searchParams.set('embedded','dashboard');url.searchParams.set('v','20261213-static-map-thin-typography-r7');url.searchParams.set('hazard','chemical');url.searchParams.set('incidentType','chemical');url.searchParams.set('reportMapFit','cover');url.searchParams.set('theme','fire-purple');const selected=estate?.selectedOptions[0];if(estate?.value&&selected)url.searchParams.set('estate',selected.textContent.trim());return url.href}
  // Load the embedded report only in the data workspace or on explicit report navigation.
  if(new URLSearchParams(location.search).get('view')==='data')frame.src=reportUrl();
  link.addEventListener('click',event=>{event.preventDefault();const url=reportUrl();if(frame.src!==url)frame.src=url;section.scrollIntoView({behavior:'smooth',block:'start'});});
@@ -2645,9 +2712,9 @@ html body header#ieatPortalHeader.standalone-dss-header #hub-alert-button .alert
   const auxiliaryTitle=document.createElement('summary');auxiliaryTitle.textContent='เครื่องมือเสริม: ค้นหาสารเคมีและอุปกรณ์ระงับเหตุจาก DSS';
   auxiliary.append(auxiliaryTitle);
   const supportInput=get('coverageSupportQuery')?.closest('label');
-  if(supportInput)auxiliary.append(supportInput);
-  const supportSearch=get('coverageSearchSupport');if(supportSearch)auxiliary.append(supportSearch);
-  const pick=get('coveragePickIncident');if(pick)pick.hidden=true;
+  if(supportInput&&!supportInput.closest('.fire-advanced-location'))auxiliary.append(supportInput);
+  const supportSearch=get('coverageSearchSupport');if(supportSearch&&!supportSearch.closest('.fire-advanced-location'))auxiliary.append(supportSearch);
+  const pick=get('coveragePickIncident');if(pick)pick.hidden=false;
   controls.append(form);
   const bottom=document.createElement('div');bottom.className='report-workspace-bottom';bottom.append(report);
   auxiliaryTitle.textContent='ค้นหาสารเคมี อุปกรณ์ และข้อมูลสนับสนุน';
@@ -2673,7 +2740,7 @@ html body header#ieatPortalHeader.standalone-dss-header #hub-alert-button .alert
   const estateContent=get('riskmapEstateContent');
   if(document.documentElement.classList.contains('fire-risk-view')||document.documentElement.classList.contains('chemical-report-view'))estateContent.before(controls);
   else estateContent.after(controls);
-  panel.append(bottom);overviewPanel.after(panel);
+  panel.append(bottom);const reportStatus=document.createElement('p');reportStatus.id='fireReportStatus';reportStatus.setAttribute('role','status');panel.prepend(reportStatus);overviewPanel.after(panel);
   const editReportButton=document.createElement('button');
   editReportButton.id='dashboardEditReportText';editReportButton.type='button';
   editReportButton.textContent='แก้ไขข้อความรายงาน';editReportButton.setAttribute('aria-pressed','false');
@@ -2701,7 +2768,7 @@ html body header#ieatPortalHeader.standalone-dss-header #hub-alert-button .alert
       if(report.firstElementChild!==toolbar)report.prepend(toolbar);
       if(toolbar.firstElementChild!==editReportButton)toolbar.prepend(editReportButton);
       const search=get('coverageOpenReport');
-      if(search&&searchActions.firstElementChild!==search)searchActions.prepend(search);
+      if(search&&!search.closest('.fire-location-primary')&&searchActions.firstElementChild!==search)searchActions.prepend(search);
       const controls=form.querySelector('.coverage-incident-controls');
       if(controls&&searchActions.parentElement!==controls)controls.append(searchActions);
     }
@@ -3487,6 +3554,1394 @@ html.chemical-report-view body #chemicalAloha{max-width:none!important;width:100
 @media(max-width:760px){html.chemical-report-view body #chemicalGeoHubHeader,html.chemical-report-view body main.page{width:calc(100% - 20px)!important}html.chemical-report-view body #chemicalGeoHubHeader .unified-brand-row{gap:6px!important}html.chemical-report-view body #chemicalGeoHubHeader .unified-brand,html.chemical-report-view body #chemicalGeoHubHeader h1.page-heading{font-size:14px!important}}
 @media print{#chemicalGeoHubHeader{display:none!important}}
 </style>
+<style id="chemical-copy-fire-map-layout-final-20261213">
+@media(min-width:1051px){
+  html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{
+    display:grid!important;grid-template-columns:minmax(300px,32%) minmax(0,1fr)!important;
+    gap:18px!important;align-items:start!important;
+  }
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMap{
+  padding:14px!important;border:1px solid #dce4eb!important;border-radius:14px!important;
+  background:#fff!important;box-shadow:0 5px 18px rgba(23,42,58,.06)!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{
+  background:#edf2f6!important;border:1px solid #d8e1e8!important;border-radius:12px!important;
+}
+@media(min-width:1051px){
+  html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{
+    height:clamp(460px,68vh,760px)!important;min-height:460px!important;max-height:760px!important;
+  }
+}
+@media(min-width:851px) and (max-width:1050px){
+  html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{
+    height:clamp(440px,58svh,620px)!important;min-height:440px!important;max-height:620px!important;
+  }
+}
+@media(max-width:850px){
+  html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{
+    height:clamp(420px,62svh,620px)!important;min-height:420px!important;max-height:620px!important;
+  }
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView #coverageWind:not([hidden]){
+  position:absolute!important;inset:auto auto 14px 14px!important;z-index:5!important;
+  width:auto!important;max-width:min(250px,calc(100% - 76px))!important;
+  margin:0!important;padding:7px 9px!important;gap:8px!important;
+  border:1px solid #d7e0e8!important;border-radius:10px!important;
+  background:rgba(255,255,255,.96)!important;color:#263746!important;
+  box-shadow:0 3px 10px rgba(25,45,62,.12)!important;
+  font:500 12px/1.4 Sarabun,sans-serif!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView #coverageWind strong{
+  color:#6b4b00!important;background:#fff8d6!important;border:0!important;
+  border-inline-start:3px solid #e3b32c!important;border-radius:0 5px 5px 0!important;
+  padding:3px 6px!important;margin:3px 0 4px!important;font-size:13px!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView #coverageWind small{
+  color:#64748b!important;font-size:11px!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView #coverageWind small:not(:first-of-type){
+  display:none!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView .coverage-wind-compass svg{
+  width:24px!important;height:auto!important;max-height:46px!important;object-fit:contain!important;
+}
+</style>
+<style id="chemical-copy-fire-analysis-layout">
+html.chemical-report-view body{background:#eef2f7;color:#172538}
+html.chemical-report-view #riskmapOverviewPanel .coverage-map-layout{
+  max-width:none!important;margin-inline:auto!important;
+  grid-template-columns:minmax(320px,min(38vw,540px)) minmax(0,1fr)!important;
+  gap:16px!important;align-items:start;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage{
+  margin:0!important;padding:17px!important;border:1px solid #dce3ed!important;
+  border-radius:18px!important;background:#fff!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .riskmap-overview-heading{
+  background:#233248!important;border:0!important;border-radius:12px!important;
+  margin:0 0 16px!important;padding:13px 14px!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .riskmap-overview-heading h1{
+  color:#fff!important;font-size:23px!important;
+}
+html.chemical-report-view #coverageIncidentStatus:empty{margin:0}
+html.chemical-report-view #coverageIncidentForm .coverage-incident-controls{gap:8px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage :is(input,select,button){
+  border-radius:8px!important;border-color:#d6dfea!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage :is(#coverageOpenReport,#coverageSearchPlace,.report-search-actions>button:last-child){
+  background:#3b55d6!important;color:#fff!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage :is(#coveragePickIncident,#fireApplyRadius){
+  background:#eef2ff!important;color:#293faa!important;
+}
+html.chemical-report-view #coverageIncidentForm .coverage-place-search{background:#f5f7fb;border-color:#dce3ee}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMap{
+  position:relative;top:auto;
+  border:1px solid #dce3ed!important;border-radius:18px!important;padding:14px!important;
+  display:flow-root;background:#fff!important;min-width:0;
+}
+html.chemical-report-view #coverageMapView{
+  border-radius:13px!important;height:clamp(460px,65vh,790px)!important;background:#e9edf1;
+}
+html.chemical-report-view #coverageMap .riskmap-map-key,html.chemical-report-view #coverageMap .coverage-map-note{display:none!important}
+.fire-map-key{display:flex;gap:12px 18px;flex-wrap:wrap;padding:0;margin:10px 2px 0;list-style:none;font-size:13px;color:#37465b}
+.fire-map-key li{display:flex;align-items:center;gap:6px}
+.fire-map-key i{display:inline-block;width:13px;height:13px;border-radius:50%!important;font-style:normal}
+.fire-key-incident{background:#be202c}
+.fire-key-radius{border:2px solid #3155d4;background:#e4eaff}
+.chemical-report-view .fire-key-radius{border:2px solid #000000;background:transparent}
+.chemical-report-view .fire-key-incident{background:#CE1126}
+.chemical-report-view .fire-map-key .fire-key-wind{
+  display:inline-block;width:22px;height:27px;border:0;background:center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2042%2082%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M21%204%2038%2027H27V76H15V27H4Z%22%20fill%3D%22%23d32643%22%20stroke%3D%22%237e1429%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+html.chemical-report-view #coverageWind strong{color:#5A37C3!important}
+
+.fire-map-key .fire-key-wind{color:#067e99;font-size:20px;font-weight:800;line-height:12px}
+html.chemical-report-view #coverageWind strong{color:#006b84}
+html.chemical-report-view #fireExternalPlaces{
+  grid-column:2;padding:16px!important;border:1px solid #dce3ed!important;border-radius:18px!important;
+  margin:0!important;min-width:0;background:#fff;
+}
+#fireExternalPlaces h2{font-size:20px;margin:0}
+#fireExternalStatus{color:#46556a;font-size:13px;margin:6px 0 12px}
+#fireBufferCategories{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+#fireBufferCategories button{
+  display:inline-flex;align-items:center;gap:5px;background:#f3f6fc;color:#22334a;
+  border:1px solid #dae3f1;border-radius:9px!important;padding:5px 9px;min-height:34px;font:600 13px Sarabun,sans-serif;
+}
+#fireBufferCategories button[aria-pressed=true]{background:#e5ebff;border-color:#526be0;color:#273c9c}
+.fire-buffer-filter{display:grid;gap:4px;color:#26364b;font-size:13px}
+.fire-buffer-filter input{width:min(100%,360px);padding:8px 10px;border:1px solid #dae3f1;border-radius:8px!important;font:inherit}
+html.chemical-report-view #fireExternalList{display:block;max-height:340px;overflow:auto}
+#fireExternalList .fire-result-row{
+  display:grid;grid-template-columns:30px minmax(0,1fr) auto;width:100%;gap:9px;align-items:center;
+  padding:8px!important;background:#fff;color:#172538;border:0!important;border-bottom:1px solid #e6ebf2!important;margin:0!important;font:inherit;
+}
+.fire-result-row small{display:block;color:#4e5d71}
+#fireExternalList .fire-result-row:hover{background:#f1f5ff}
+@media(max-width:850px){
+  html.chemical-report-view #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr)!important}
+  html.chemical-report-view #fireExternalPlaces{grid-column:1}
+  html.chemical-report-view #coverageMapView{height:clamp(360px,61svh,620px)!important}
+}
+</style>
+<style id="chemical-copy-fire-map-toolbar-layout">
+.chemical-report-view #coverageMapTitle,.chemical-report-view #coverageMapStatus,
+.chemical-report-view #coverageMap > .coverage-basemap-control,
+#fireNavigation #fireReportNav{display:none!important}
+.chemical-report-view #coverageMapView{margin-top:0!important}
+.chemical-report-view #coverageMapView .coverage-basemap-control{
+  margin:0;padding:12px;background:#fff;color:#24374e;max-width:min(250px,calc(100vw - 90px));
+}
+.chemical-report-view #coverageMapView .coverage-basemap-control label{display:block;margin-bottom:5px}
+.chemical-report-view #coverageMapView .coverage-basemap-control select{width:100%}
+</style>
+<style id="chemical-copy-fire-glass-map-tools">
+html.chemical-report-view body > footer,
+html.chemical-report-view body #riskDashboard#riskDashboard,
+html.chemical-report-view body #otherPage,
+html.chemical-report-view #coverageMap > :is(#coverageWind,.fire-map-key,#fireMapInfo){display:none!important}
+
+html.chemical-report-view #coverageMapView{
+  --fire-map-glass:rgba(248,252,255,.63);
+  --fire-map-glass-edge:rgba(255,255,255,.85);
+  --fire-map-glass-radius:12px;
+  --fire-map-tool-gap:10px;
+  --fire-map-glass-ink:#17374b;
+  --fire-map-glass-shadow:0 4px 14px rgba(19,48,69,.16),inset 0 1px 0 rgba(255,255,255,.8);
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView :is(
+  .esri-widget--button,.esri-expand__container
+){
+  background:var(--fire-map-glass)!important;
+  border:1px solid var(--fire-map-glass-edge)!important;
+  border-radius:var(--fire-map-glass-radius)!important;
+  color:var(--fire-map-glass-ink)!important;
+  box-shadow:var(--fire-map-glass-shadow)!important;
+  backdrop-filter:blur(12px) saturate(135%);
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView .esri-widget--button{
+  width:44px!important;height:44px!important;
+}
+html.chemical-report-view #coverageMapView :is(.esri-ui-top-left,.esri-ui-top-right,.esri-zoom){
+  gap:var(--fire-map-tool-gap);
+}
+html.chemical-report-view #coverageMapView :is(.esri-ui-top-left,.esri-ui-top-right) > .esri-component{
+  margin-bottom:0;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView .esri-widget--button:hover{
+  background:rgba(248,252,255,.88)!important;
+}
+html.chemical-report-view #coverageMapView .esri-component.esri-widget,
+html.chemical-report-view #coverageMapView .esri-expand__content > .esri-widget{
+  background:transparent;box-shadow:none;
+}
+html.chemical-report-view #coverageMapView .coverage-basemap-control{background:transparent}
+html.chemical-report-view #coverageMapView #fireMapInfo{
+  width:min(300px,calc(100vw - 100px));max-height:min(310px,34svh);
+  box-sizing:border-box;overflow:auto;padding:12px;
+  color:#17374b;background:rgba(248,252,255,.86);border-radius:12px;
+}
+html.chemical-report-view #coverageMapView .fire-wind-panel{
+  width:min(300px,calc(100vw - 100px));color:var(--fire-map-glass-ink);
+}
+html.chemical-report-view #coverageMap #coverageMapView .fire-wind-panel #coverageWind:not([hidden]){
+  margin:0;padding:0;border:0;background:transparent;
+}
+html.chemical-report-view #coverageMap #fireMapInfo .fire-map-key{
+  display:grid;gap:7px;padding:10px 0;margin:0;
+}
+html.chemical-report-view #fireMapInfo .fire-layer-legend{
+  border-top:1px solid #c8d6df;padding-top:8px;font-size:13px;
+}
+html.chemical-report-view #fireMapInfo summary{cursor:pointer}
+</style>
+<style id="chemical-copy-fire-glass-expanded-tools">
+html.chemical-report-view #coverageMapView .esri-expand:has(:is(.coverage-basemap-control,.esri-measurement-widget-content,.fire-layer-panel,.fire-wind-panel)){
+  --calcite-color-foreground-1:transparent;
+  --calcite-popover-background-color:transparent;
+  --calcite-popover-border-color:transparent;
+  --calcite-popover-corner-radius:24px;
+  --calcite-corner-radius:24px;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView .esri-expand
+  :is(.esri-expand__content-container,.esri-expand__panel-content):has(:is(.coverage-basemap-control,.esri-measurement-widget-content,.fire-layer-panel,.fire-wind-panel)){
+  box-sizing:border-box;
+  max-width:min(422px,calc(100vw - 78px));
+  padding:16px 18px;
+  border:0!important;border-radius:24px!important;overflow:hidden;
+  background:rgba(255,255,255,.92)!important;
+  color:#172c2a;box-shadow:0 5px 18px #17374b21;
+  backdrop-filter:blur(12px) saturate(135%);
+}
+html.chemical-report-view #coverageMapView .esri-expand__popover-content:has(:is(.coverage-basemap-control,.esri-measurement-widget-content,.fire-layer-panel,.fire-wind-panel)){
+  border-radius:24px;overflow:hidden;
+}
+html.chemical-report-view #coverageMapView .esri-expand__content-container:has(.coverage-basemap-control){
+  width:min(422px,calc(100vw - 78px));
+  padding:clamp(12px,3vw,28px);
+}
+html.chemical-report-view #coverageMapView .esri-expand__content-container:has(.esri-measurement-widget-content){
+  overflow-x:hidden;
+}
+html.chemical-report-view #coverageMapView .esri-expand__content-container:has(.esri-measurement-widget-content) .esri-widget{
+  min-width:0;max-width:100%;overflow-x:hidden;
+}
+html.chemical-report-view #coverageMapView .esri-widget:has(> .esri-measurement-widget-content){
+  background:transparent;
+}
+html.chemical-report-view #coverageMapView :is(.esri-measurement-widget-content,.esri-layer-list){
+  width:min(320px,calc(100vw - 104px));
+  max-height:min(360px,42svh);
+  box-sizing:border-box;
+  overflow:auto;
+  overscroll-behavior:contain;
+  background:transparent;
+  color:#193c53;
+  font-family:Sarabun,Tahoma,sans-serif;
+}
+html.chemical-report-view #coverageMapView .esri-measurement-widget-content{
+  width:min(320px,calc(100vw - 112px));min-width:0;padding:0;overflow-x:hidden;
+}
+html.chemical-report-view #coverageMapView .esri-measurement-widget-content :is(p,div){overflow-wrap:anywhere}
+html.chemical-report-view #coverageMapView .esri-measurement-widget-content .esri-button{
+  min-height:42px;
+  border:1px solid #dae3e8;
+  border-radius:2px;
+  background:#f4f8fa;
+  color:#20312c;
+  box-shadow:none;
+  font-weight:700;
+}
+html.chemical-report-view #coverageMapView .esri-measurement-widget-content .esri-button:hover:enabled{
+  background:rgba(248,252,255,.88);
+}
+html.chemical-report-view #coverageMapView .esri-layer-list{padding:8px}
+html.chemical-report-view #coverageMapView .esri-layer-list__item{
+  margin:0;
+  border:0;border-bottom:1px solid #b4cbd370;border-radius:0;
+  background:transparent;color:#20312c;
+}
+html.chemical-report-view #coverageMapView .esri-layer-list__item-content{font-weight:600}
+html.chemical-report-view #coverageMapView .esri-layer-list__item--invisible .esri-layer-list__item-content{color:#526b7c}
+html.chemical-report-view #coverageMapView .esri-layer-list__visible-toggle{
+  color:#245b7b;
+  border-radius:7px;
+}
+html.chemical-report-view #coverageMapView .esri-layer-list__visible-toggle:hover{background:rgba(187,222,244,.58)}
+html.chemical-report-view #coverageMapView :is(.esri-button,.esri-layer-list__visible-toggle):focus-visible{
+  outline:2px solid #24688f;
+  outline-offset:-2px;
+}
+</style>
+<style id="chemical-copy-fire-map-symbols-and-legend">
+html.chemical-report-view #fireMapInfo .fire-map-key,
+html.chemical-report-view #fireMapInfo .fire-support-key{color:#1f2937}
+html.chemical-report-view .fire-incident-name{
+  position:absolute;z-index:3;box-sizing:border-box;padding:4px 9px;
+  border:1px solid #e6dba3;border-radius:7px;background:#fff9d8;color:#524500;
+  font:600 15px/1.25 Sarabun,Tahoma,sans-serif;overflow-wrap:anywhere;
+  box-shadow:0 2px 7px rgba(55,35,29,.15);pointer-events:none;
+}
+html.chemical-report-view .fire-incident-name::before{
+  content:"";position:absolute;top:50%;width:8px;height:8px;
+  background:#fff9d8;transform:translateY(-50%) rotate(45deg);
+}
+html.chemical-report-view .fire-incident-name[data-side="right"]::before{left:-5px}
+html.chemical-report-view .fire-incident-name[data-side="left"]::before{right:-5px}
+html.chemical-report-view #fireMapInfo .fire-support-key{margin:0 0 8px;padding:0;list-style:none}
+html.chemical-report-view #fireMapInfo .fire-support-key li{display:flex;align-items:center;gap:6px}
+html.chemical-report-view #fireMapInfo .fire-support-key img,
+html.chemical-report-view .fire-key-incident-icon{
+  width:26px;height:26px;max-width:26px;max-height:26px;
+  object-fit:contain;flex:0 0 auto;
+}
+html.chemical-report-view #coverageMapView .esri-compass{border-radius:50%!important}
+</style>
+<style id="chemical-copy-fire-map-tool-cards">
+html.chemical-report-view #coverageMapView{
+  --fire-map-glass:rgba(246,246,246,.90);
+  --fire-map-glass-radius:16px;
+  --fire-map-glass-ink:#222222;
+}
+html.chemical-report-view #coverageMapView .coverage-basemap-control{
+  max-width:none;width:100%;padding:0;box-sizing:border-box;
+}
+html.chemical-report-view #coverageMapView .coverage-basemap-control [hidden]{display:none!important}
+html.chemical-report-view #fireBasemapChoices{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.5vw,26px);
+  width:100%;max-width:none;
+}
+html.chemical-report-view #fireBasemapChoices button{
+  min-width:0;padding:0 0 3px;border:0;background:transparent;color:#222222;
+  font:700 clamp(12px,2.2vw,17px)/1.35 Sarabun,sans-serif;cursor:pointer;
+}
+html.chemical-report-view #fireBasemapChoices span{
+  display:block;box-sizing:border-box;width:100%;aspect-ratio:1.24;margin-bottom:10px;
+  border:3px solid transparent;border-radius:15px;
+  background-color:#d8e8d9;background-image:var(--preview);background-size:cover;background-position:center;
+}
+html.chemical-report-view #fireBasemapChoices button[aria-pressed=true] span{border-color:#222222}
+html.chemical-report-view #coverageMapView .fire-layer-panel{
+  width:min(310px,calc(100vw - 112px));max-height:min(390px,48svh);overflow:auto;
+  box-sizing:border-box;padding:0;color:#303030;
+}
+html.chemical-report-view #coverageMapView .fire-layer-panel h3{margin:0 0 5px;font:700 15px Sarabun,sans-serif}
+html.chemical-report-view #coverageMapView .fire-layer-panel :is(.esri-layer-list,#fireMapInfo){
+  width:100%;background:transparent;padding:0;
+}
+html.chemical-report-view #coverageMapView .fire-layer-details summary{padding:5px;cursor:pointer}
+html.chemical-report-view #coverageMapView .esri-compass .esri-widget--button{border-radius:50%!important}
+</style>
+<style id="chemical-copy-fire-analysis-step-styles">
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage :is(h2,h3,p,summary,label,small,input,select,strong,span,a){
+  color:#303030!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .riskmap-overview-heading h1{color:#191919!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageIncidentTitle{color:#333333!important}
+html.chemical-report-view #riskCoverage .fire-step{
+  margin:8px 0 2px;padding-top:8px;border-top:1px solid #dddddd;
+  font:700 15px/1.4 Sarabun,sans-serif;
+}
+html.chemical-report-view #riskCoverage #coverageFactoryMatches:empty{display:none}
+html.chemical-report-view #riskmapOverviewPanel #riskCoverage .report-search-actions{
+  grid-template-columns:minmax(0,1fr)!important;margin-top:0!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation){
+  background:linear-gradient(145deg,#ffffffb8,#22222235),#22222226!important;
+  border:1px solid #22222275!important;border-radius:10px!important;
+  color:#222222!important;-webkit-text-fill-color:currentColor!important;
+  box-shadow:inset 0 1px 0 #fff,0 2px 8px #22222222!important;
+  backdrop-filter:blur(10px) saturate(130%);
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation) :is(strong,span){color:inherit!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(:hover,:focus-visible,:active,[aria-pressed="true"]):enabled{
+  background:linear-gradient(145deg,#ffffff80,#22222270)!important;border-color:#191919!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):disabled{opacity:.55;cursor:default}
+</style>
+<style id="chemical-copy-fire-analysis-solid-panel">
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage{
+  --analysis-ink:#1E1E1E;
+  --analysis-line:#A7A8AA;
+  --analysis-surface:#f3f3f3;
+  --analysis-action:#F7F6D5;
+  padding:clamp(14px,1.4vw,24px)!important;
+  background:#fff!important;color:var(--analysis-ink);
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageIncidentForm{
+  margin:0;padding:0;border:0;background:#fff;box-shadow:none;
+}
+html.chemical-report-view #riskCoverage #coverageIncidentTitle{margin:0 0 12px;font-size:19px}
+html.chemical-report-view #riskCoverage .coverage-incident-controls{gap:10px 12px}
+html.chemical-report-view #riskCoverage .fire-step{
+  margin:4px 0 0;padding:8px 10px;
+  border:0;border-inline-start:3px solid #F7F6D5;
+  border-radius:0 6px 6px 0;background:var(--analysis-surface);
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage :is(label,input,select){font-size:14px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage :is(input:not([type="hidden"]),select){
+  min-height:42px;padding:8px 10px;
+  border:1px solid var(--analysis-line)!important;border-radius:7px!important;
+  background:#fff!important;box-shadow:none!important;
+}
+html.chemical-report-view #riskCoverage #coverageIncidentForm .coverage-place-search{
+  padding:10px;border:1px solid #A7A8AA;border-radius:8px;background:var(--analysis-surface);
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation){
+  min-height:40px;padding:7px 12px;
+  border:1px solid var(--analysis-line)!important;border-radius:7px!important;
+  background:#fff!important;color:#1E1E1E!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(#coverageOpenReport,#coverageSearchPlace,.report-search-actions > button,#coverageSearchSupport,button[type="submit"]) {
+  background:var(--analysis-action)!important;border-color:var(--analysis-action)!important;color:#1E1E1E!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(:hover,:active):enabled{
+  background:#ededed!important;border-color:#A7A8AA!important;color:#1E1E1E!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation)[aria-pressed="true"]{
+  background:#ededed!important;border-color:#A7A8AA!important;color:#1E1E1E!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage :is(button,summary,input,select):focus-visible{
+  outline:2px solid #1E1E1E;outline-offset:2px;
+}
+html.chemical-report-view #riskCoverage #coverageIncidentStatus:not(:empty){
+  padding:8px 10px;border-radius:6px;background:var(--analysis-surface);font-size:14px;
+}
+html.chemical-report-view #riskCoverage #fireExternalPlaces{
+  margin:16px 0 0;padding:14px 0 0!important;border:0;border-top:1px solid var(--analysis-line)!important;
+}
+html.chemical-report-view #riskCoverage #fireBufferCategories{
+  flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireBufferCategories button{
+  display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;
+  min-height:40px;padding:0!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireBufferCategories button{
+  background:var(--filter-color,#1E1E1E)!important;
+  border-color:transparent!important;color:#fff!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireBufferCategories button[aria-pressed="true"]{
+  box-shadow:inset 0 0 0 2px #fff!important;
+  outline:2px solid #1E1E1E;outline-offset:1px;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireBufferCategories button:focus-visible{
+  outline:2px dashed #1E1E1E;outline-offset:1px;
+}
+html.chemical-report-view #riskCoverage #fireBufferCategories :is(img,svg){width:22px;height:22px;display:block}
+html.chemical-report-view #riskCoverage #fireExternalList{grid-template-columns:minmax(0,1fr)}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList .fire-result-row,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList .fire-result-row :is(strong,small){
+  font-size:14px!important;
+  font-weight:300!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search{
+  margin:16px 0 0;padding:0;border:0!important;
+  border-radius:0;background:#fff!important;box-shadow:none;backdrop-filter:none;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search > summary{
+  margin:0;padding:8px 10px;border-inline-start:3px solid #F7F6D5;
+  background:#f0f0f0;color:var(--analysis-ink)!important;
+  font:700 15px/1.4 Sarabun,sans-serif;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search > details{
+  margin:10px 0 0;padding:0;
+  border:1px solid var(--analysis-line)!important;border-radius:8px;
+  background:var(--analysis-surface)!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search > details > summary{margin:0;padding:10px 12px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search > details[open]{padding:0 12px 12px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search > details[open] > summary{
+  margin:0 -12px 8px;border-radius:8px 8px 0 0;background:var(--analysis-surface);
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search summary::marker{color:#1E1E1E}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search :is(input:not([type="hidden"]),select){
+  min-height:42px;padding:8px 10px;
+  border:1px solid var(--analysis-line)!important;border-radius:7px!important;
+  background:#fff!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:not(#fireNavigation){
+  min-height:40px;padding:7px 12px;border:1px solid var(--analysis-action)!important;
+  border-radius:7px!important;background:var(--analysis-action)!important;color:#1E1E1E!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:not(#fireNavigation):is(:hover,:active):enabled{
+  background:#1E1E1E!important;border-color:#1E1E1E!important;color:#fff!important;
+}
+</style>
+<style id="chemical-copy-fire-analysis-typography">
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage, html.chemical-report-view body #riskmapOverviewPanel #riskCoverage :is(p,label,input,select,small,span,strong,a,li,td){
+  font-size:14px!important;font-weight:300!important;color:#1E1E1E!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage input::placeholder{color:#1E1E1E!important;opacity:1}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation){
+  font-size:14px!important;font-weight:300!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation) :is(strong,small,span){color:inherit!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList .fire-result-row,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList .fire-result-row :is(strong,small){color:#1E1E1E!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage :is(h2,h3,h4,h5,h6,summary),
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search > summary,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search > details > summary{
+  font-size:16px!important;font-weight:700!important;color:#1E1E1E!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .riskmap-overview-heading h1{
+  font-size:18px!important;font-weight:700!important;color:#1E1E1E!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageIncidentTitle{color:#1E1E1E!important}
+</style>
+<style id="chemical-copy-fire-wind-card">
+html.chemical-report-view #coverageMap #coverageMapView #coverageWind:not([hidden]){
+  position:absolute;inset:12px 66px auto auto;z-index:5;
+  width:max-content;max-width:min(330px,calc(100% - 125px));
+  margin:0;padding:12px 14px;border:1px solid #D5D8DC;border-radius:4px;
+  background:#fff;color:#26394f;box-shadow:0 4px 16px #24354624;
+  font:500 12px/1.4 Sarabun,sans-serif;overflow-wrap:anywhere;
+}
+.fire-wind-direction-note{display:none!important}
+html.chemical-report-view #coverageMap .fire-wind-direction-note{display:block!important}
+html.chemical-report-view #coverageMap #coverageWind strong{
+  color:#524500!important;background:#fff9d8;
+  padding:5px 8px;margin:4px 0 5px;border-inline-start:3px solid #FEDF00;
+  border-radius:0 5px 5px 0;font-weight:700;line-height:1.45;
+}
+html.chemical-report-view #coverageMap #coverageWind small{color:#52616B;font-weight:400}
+@media(max-width:600px){
+  html.chemical-report-view #coverageMap #coverageMapView #coverageWind:not([hidden]){
+    inset:10px 60px auto auto;padding:8px 9px;
+    max-width:min(255px,calc(100% - 120px));font-size:11px;
+  }
+}
+</style>
+<style id="chemical-copy-fire-map-expanded-styles">
+html.chemical-report-view.fire-map-expanded{overflow:hidden}
+html.chemical-report-view.fire-map-expanded body #riskmapOverviewPanel #coverageMap{
+  position:fixed!important;inset:0!important;z-index:15000;
+  display:flex;flex-direction:column;box-sizing:border-box;
+  width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+  margin:0!important;border:0!important;border-radius:0!important;
+}
+html.chemical-report-view.fire-map-expanded #coverageMap #coverageMapView{
+  width:100%;height:auto!important;min-height:0;max-height:none;flex:1;
+}
+</style>
+<style id="chemical-copy-fire-radius-list">
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList{gap:0}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList button.fire-result-row{
+  grid-template-columns:30px minmax(0,1fr) auto;
+  column-gap:10px;padding:9px 6px!important;text-align:start;
+  border:0!important;border-bottom:1px solid #D5D8DC!important;
+  border-radius:0!important;background:#fff!important;line-height:1.45;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList button.fire-result-row:is(:hover,[aria-pressed="true"]){
+  background:#f3f6f8!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList .fire-result-row > span{min-width:0}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList .fire-result-row strong{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;overflow-wrap:anywhere;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList .fire-result-row > small{white-space:nowrap;text-align:end}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalStatus .fire-source-status{display:block;font-size:12px!important;color:#52616B!important}
+</style>
+<style id="chemical-copy-fire-emon-shared-structure">
+/* E-Monitoring shared shell; content and GIS controls remain the original Fire Analysis. */
+html body:has(#chemicalGeoHubHeader){--fire-rail-inset:0px!important;background:white!important}
+html body #fireNavigation{display:none!important}
+html body #chemicalGeoHubHeader{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:min(1320px,calc(100% - 32px))!important;max-width:1320px!important;margin:0 auto!important;padding:12px 0 0!important;position:relative!important;inset:auto!important;background:#fff!important;border:0!important;box-shadow:none!important;box-sizing:border-box!important;font-family:"Nunito Sans","Noto Sans Thai Looped",Sarabun,sans-serif!important}
+html body #chemicalGeoHubHeader .unified-brand-row{display:flex!important;align-items:center!important;gap:12px!important;padding:0 0 10px!important;background:white!important}
+html body #chemicalGeoHubHeader .unified-brand{display:flex!important;align-items:center!important;gap:10px!important;text-decoration:none!important;white-space:nowrap;font-size:18px!important;font-weight:800!important}
+html body #chemicalGeoHubHeader .unified-brand img{width:36px!important;height:36px!important;object-fit:contain}
+html body #chemicalGeoHubHeader h1.page-heading{font-size:18px!important;font-weight:800!important;margin:0!important;padding-left:12px!important;border-left:1px solid #D8DCD8!important}
+html body #chemicalGeoHubHeader .unified-back{margin-left:auto!important;display:grid!important;place-items:center!important;width:44px!important;height:44px!important;min-width:44px!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
+html body #chemicalGeoHubHeader .unified-back img{width:34px!important;height:34px!important}
+html body #chemicalGeoHubHeader nav.local-tabs{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:6px!important;padding:6px!important;margin:0!important;width:100%!important;box-sizing:border-box!important;background:#fff!important;border:1px solid #004B8D!important;border-radius:999px!important;box-shadow:none!important}
+html body #chemicalGeoHubHeader nav.local-tabs>a[data-nav]{flex:1 1 0!important;min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:8px!important;min-height:48px!important;box-sizing:border-box!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#333!important;font-size:13px!important;font-weight:700!important;text-decoration:none!important;box-shadow:none!important}
+html body #chemicalGeoHubHeader nav.local-tabs>a[data-nav] img{width:28px!important;height:28px!important;object-fit:contain!important;flex:none}
+html body #chemicalGeoHubHeader nav.local-tabs>a[data-nav][aria-current=page]{background:#004B8D!important;color:#fff!important}
+html body #chemicalGeoHubHeader nav.local-tabs>a[data-nav] span{color:inherit!important}
+html body:has(#chemicalGeoHubHeader)>main.page{width:min(1320px,calc(100% - 32px))!important;max-width:1320px!important;min-width:0!important;margin:12px auto 0!important;padding:0!important;box-sizing:border-box!important;background:#fff!important}
+html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout{gap:12px!important;border:0!important;box-shadow:none!important}
+html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(300px,35%) minmax(0,1fr)!important;align-items:start!important}
+html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout>:is(#riskCoverage,#coverageMap){min-width:0!important;max-width:none!important;width:100%!important;box-sizing:border-box!important;padding:12px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .coverage-incident-controls{gap:8px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageIncidentTitle,html.chemical-report-view body #riskmapOverviewPanel #coverageMap #coverageMapTitle{font-size:16px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .riskmap-overview-heading{background:white!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .riskmap-overview-heading h1{color:#333!important}
+@media(max-width:850px){html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:760px){html body #chemicalGeoHubHeader,html body:has(#chemicalGeoHubHeader)>main.page{width:calc(100% - 20px)!important}html body #chemicalGeoHubHeader .unified-brand-row{gap:6px!important}html body #chemicalGeoHubHeader .unified-brand,html body #chemicalGeoHubHeader h1.page-heading{font-size:14px!important}html body #chemicalGeoHubHeader nav.local-tabs{gap:2px!important;padding:5px!important}html body #chemicalGeoHubHeader nav.local-tabs>a[data-nav]{flex-direction:column!important;gap:3px!important;padding:6px 2px!important;font-size:10px!important;min-height:52px!important}html body #chemicalGeoHubHeader nav.local-tabs>a[data-nav] img{width:25px!important;height:25px!important}}
+@media print{#chemicalGeoHubHeader{display:none!important}}
+</style>
+<style id="chemical-copy-fire-map-cartography-finish">
+html.chemical-report-view #coverageMapView{background:#F1F4F6!important;border:1px solid #D5DEE5!important;border-radius:12px!important}
+html.chemical-report-view #coverageMap .fire-map-key{display:flex!important;gap:8px 15px!important;padding:10px 12px!important;margin:10px 0 0!important;border:1px solid #DCE4E9!important;border-radius:10px!important;background:#FAFBFC!important;color:#334155!important;font:500 11px/1.4 Sarabun,sans-serif!important}
+html.chemical-report-view #coverageMap .fire-map-key li{gap:6px!important}
+html.chemical-report-view #coverageMap .fire-map-key i{width:13px!important;height:13px!important;flex:none!important;border-radius:3px!important}
+html.chemical-report-view #coverageMap .fire-key-incident{background:#D92D45!important;border:1px solid #A91D31!important;border-radius:50%!important}
+html.chemical-report-view #coverageMap .fire-key-radius{display:none!important}
+html.chemical-report-view #coverageMap .fire-key-radius-1{background:transparent!important;border:2px solid #D92D45!important;border-radius:50%!important}
+html.chemical-report-view #coverageMap .fire-key-radius-3{background:transparent!important;border:2px dashed #E58A28!important;border-radius:50%!important}
+html.chemical-report-view #coverageMap .fire-key-radius-5{background:transparent!important;border:2px dashed #D3A72C!important;border-radius:50%!important}
+html.chemical-report-view #coverageMap .fire-key-risk-12{background:#2878B9!important}
+html.chemical-report-view #coverageMap .fire-key-risk-fire{background:#D92D45!important}
+html.chemical-report-view #coverageMap .fire-key-risk-psm{background:#E3B32C!important}
+html.chemical-report-view #coverageMap #coverageWind:not([hidden]){inset:12px 62px auto auto!important;bottom:auto!important;left:auto!important;right:62px!important;max-width:min(300px,calc(100% - 88px))!important;padding:9px 12px!important;border:1px solid #D6E0E7!important;border-left:4px solid #1685A8!important;border-radius:11px!important;background:rgba(255,255,255,.97)!important;color:#334155!important;box-shadow:0 4px 14px rgba(31,55,73,.14)!important}
+html.chemical-report-view #coverageMap #coverageWind strong{color:#075985!important;font-weight:700!important}
+html.chemical-report-view #coverageMap #coverageWind small{color:#64748B!important}
+html.chemical-report-view #coverageMap #coverageWind .coverage-wind-compass svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
+html.chemical-report-view #coverageMapView .fire-layer-panel{background:#fff!important;color:#334155!important;border:1px solid #DCE4E9!important;border-radius:12px!important}
+html.chemical-report-view #coverageMapView .fire-layer-panel h3{color:#173B55!important;border-bottom:1px solid #E5EBEF!important}
+html.chemical-report-view #coverageMapView .fire-layer-panel .esri-layer-list__item-title{color:#334155!important}
+html.chemical-report-view #coverageMapView .esri-widget--button{background:#fff!important;color:#334155!important;border:1px solid #D7E0E7!important;border-radius:9px!important}
+@media(max-width:650px){html.chemical-report-view #coverageMap #coverageWind:not([hidden]){top:10px!important;right:52px!important;max-width:calc(100% - 64px)!important;padding:7px 9px!important}html.chemical-report-view #coverageMap .fire-map-key{gap:7px 10px!important;font-size:10px!important}}
+</style>
+<style id="chemical-copy-fire-analysis-full-width-20261213">
+/* Expand only the fire-analysis workspace; preserve report mode and mobile layout. */
+@media (min-width:761px) {
+  html.chemical-report-view body #chemicalGeoHubHeader {
+    width:calc(100% - 40px)!important;
+    max-width:none!important;
+    margin-left:20px!important;
+    margin-right:20px!important;
+  }
+  html.chemical-report-view body:has(#chemicalGeoHubHeader)>main.page {
+    width:calc(100% - 40px)!important;
+    max-width:none!important;
+    margin:12px 20px 0!important;
+  }
+  html.chemical-report-view body .riskmap-shared-workspace {
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  html.chemical-report-view body .riskmap-workspace-body,
+  html.chemical-report-view body #riskmapOverviewPanel {
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+  }
+  html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout {
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+}
+@media (min-width:1051px) {
+  html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout {
+    grid-template-columns:minmax(320px,35%) minmax(0,1fr)!important;
+  }
+}
+@media (min-width:761px) and (max-width:1050px) {
+  html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+</style>
+<style id="chemical-copy-fire-map-icon-family-polish-20261213">
+/* Consistent illustrated map symbols and a quieter map key. */
+html.chemical-report-view #coverageMap .fire-map-key{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:9px 17px!important;margin:12px 0 0!important;padding:11px 14px!important;
+  border:1px solid #D7E0E5!important;border-radius:10px!important;
+  background:#FBFCFC!important;color:#334155!important;
+  box-shadow:0 2px 8px rgba(34,56,70,.045)!important;
+  font:500 12px/1.45 "Noto Sans Thai Looped",Sarabun,sans-serif!important;
+}
+html.chemical-report-view #coverageMap .fire-map-key li{
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  min-height:26px!important;color:#334155!important;white-space:nowrap!important;
+}
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-incident-icon{
+  display:block!important;width:21px!important;height:27px!important;
+  object-fit:contain!important;flex:none!important;
+}
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-radius-1,
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-radius-3,
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-radius-5{
+  display:inline-block!important;width:25px!important;height:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  flex:none!important;
+}
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-radius-1{border-top:3px solid #D92D45!important}
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-radius-3{border-top:3px dashed #E58A28!important}
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-radius-5{border-top:3px solid #C69B22!important}
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-risk-12,
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-risk-fire,
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-risk-psm{
+  display:inline-block!important;width:12px!important;height:12px!important;
+  border-radius:3px!important;flex:none!important;
+}
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-risk-12{background:#2878B9!important}
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-risk-fire{background:#D92D45!important}
+html.chemical-report-view #coverageMap .fire-map-key .fire-key-risk-psm{background:#E3B32C!important}
+html.chemical-report-view #fireMapInfo .fire-support-key img{
+  width:30px!important;height:30px!important;object-fit:contain!important;flex:none!important;
+}
+html.chemical-report-view #fireMapInfo .fire-support-key li{
+  gap:8px!important;min-height:34px!important;padding:3px 0!important;
+  border-bottom:1px solid #EDF1F3!important;color:#334155!important;
+  font:500 12px/1.4 "Noto Sans Thai Looped",Sarabun,sans-serif!important;
+}
+@media(max-width:650px){
+  html.chemical-report-view #coverageMap .fire-map-key{gap:7px 11px!important;padding:9px!important;font-size:11px!important}
+  html.chemical-report-view #fireMapInfo .fire-support-key img{width:28px!important;height:28px!important}
+}
+</style>
+<style id="chemical-copy-fire-analysis-half-layout-and-ieat-red-20261213">
+/* Analysis workspace: equal columns on desktop; preserve stacked tablet/mobile layout. */
+@media (min-width:1051px){
+  html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:14px!important;
+    align-items:start!important;
+  }
+  html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout>:is(#riskCoverage,#coverageMap){
+    width:100%!important;min-width:0!important;max-width:none!important;
+    box-sizing:border-box!important;
+  }
+}
+/* IEAT red action buttons in the analysis panel. */
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+  #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+  .report-search-actions>button,button[type="submit"]
+),
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:not(#fireNavigation){
+  background:#e4002b!important;
+  background-image:none!important;
+  border:1px solid #e4002b!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  box-shadow:none!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+  #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+  .report-search-actions>button,button[type="submit"]
+):is(:hover,:focus-visible):enabled,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:not(#fireNavigation):is(:hover,:focus-visible):enabled{
+  background:#bd0024!important;
+  border-color:#bd0024!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+  #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+  .report-search-actions>button,button[type="submit"]
+):active:enabled,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:active:enabled{
+  background:#a90020!important;border-color:#a90020!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+  #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+  .report-search-actions>button,button[type="submit"]
+):disabled,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:disabled{
+  background:#e4002b!important;border-color:#e4002b!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;opacity:.48!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireBufferCategories button[aria-pressed=true]{
+  outline:2px solid #e4002b!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList button.fire-result-row:is(:hover,[aria-pressed=true]){
+  background:#fff0f2!important;border-bottom-color:#e4002b!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageIncidentStatus:not(:empty){
+  background:#fff0f2!important;border-left-color:#e4002b!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel :is(button,a,input,select,summary):focus-visible{
+  outline-color:#e4002b!important;
+}
+@media(max-width:1050px){
+  html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+</style>
+<style id="chemical-copy-fire-map-tablet-height-fix-20261213">
+/* Prevent the tablet single-column layout from inheriting the desktop full-viewport panel height. */
+@media (min-width:851px) and (max-width:1050px){
+  html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout{
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:start!important;
+  }
+  html.chemical-report-view body #riskmapOverviewPanel :is(#riskCoverage,#coverageMap){
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    align-self:start!important;
+  }
+  html.chemical-report-view body #riskmapOverviewPanel #riskCoverage{
+    overflow:visible!important;
+  }
+  html.chemical-report-view body #riskmapOverviewPanel #coverageMap{
+    display:block!important;
+  }
+  html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{
+    display:block!important;
+    width:100%!important;
+    height:clamp(440px,58svh,620px)!important;
+    min-height:440px!important;
+    max-height:620px!important;
+    flex:none!important;
+    aspect-ratio:16/10!important;
+  }
+}
+</style>
+<style id="chemical-copy-fire-analysis-workflow-ux-20261213">
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageIncidentForm{padding:0!important;margin:0!important;border:0!important;background:#fff!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageIncidentTitle{font-size:19px!important;font-weight:750!important;margin:0 0 6px!important;border:0!important;padding:0!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-analysis-intro{font-size:13px!important;line-height:1.65;margin:0 0 14px;color:#555!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-analysis-flow{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-step{display:flex;align-items:center;gap:8px;margin:8px 0 0!important;padding:8px 0!important;border:0!important;border-bottom:1px solid #e2e2e2!important;background:#fff!important;font-size:15px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-step span{display:inline-grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:#fce8ec;color:#e4002b!important;font-weight:800}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-location-primary label,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-analysis-settings label,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-support-search label,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .coverage-place-search label{display:block;font-weight:650;margin:0 0 5px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-location-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-location-search-row input{min-width:0;width:100%}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-location-search-row button{min-width:112px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageFactoryMatches{display:grid;gap:6px;max-height:180px;overflow:auto}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageFactoryMatches button{text-align:left;white-space:normal;min-height:44px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-selected-incident:not([hidden]){display:grid;gap:3px;padding:10px 12px;background:#f7f8f9;border-left:3px solid #e4002b}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-selected-incident strong{font-size:13px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-selected-incident span{font-size:14px;font-weight:700}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-selected-incident small{font-size:12px;color:#666!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-advanced-location{border:1px solid #dedede;background:#fff}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-advanced-location>summary{padding:10px 12px;cursor:pointer;font-size:13px;font-weight:650}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-advanced-location[open]>summary{border-bottom:1px solid #e5e5e5}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-advanced-location-content{display:grid;gap:12px;padding:12px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-advanced-location-content .coverage-place-search{display:grid;gap:7px;padding:0;border:0;background:transparent}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-advanced-location-content .coverage-place-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-analysis-settings{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-analysis-settings select,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-radius-field>input{width:100%;box-sizing:border-box}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-radius-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-radius-presets button{min-width:0;min-height:36px;padding:5px 3px!important;font-size:13px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-radius-presets button[aria-pressed="true"]{background:#fce8ec!important;border:1px solid #e4002b!important;color:#b50022!important;font-weight:800}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button.fire-analyze-primary{min-height:48px!important;background:#e4002b!important;border:1px solid #e4002b!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:15px!important;font-weight:750!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button.fire-analyze-primary:hover:enabled{background:#bd0024!important;border-color:#bd0024!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button.fire-analyze-primary:disabled{opacity:.45!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageIncidentStatus:not(:empty){padding:9px 11px;background:#f7f8f9!important;border-left:3px solid #e4002b!important;font-size:13px}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageNearbyResults:not([hidden]){display:block!important;margin-top:10px;padding:10px;border:1px solid #e1e1e1;background:#fff;max-height:320px;overflow:auto}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalPlaces:not([hidden]){display:block!important}
+html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important}
+@media(max-width:850px){
+ html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-analysis-settings{grid-template-columns:minmax(0,1fr)}
+ html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-location-search-row{grid-template-columns:minmax(0,1fr)}
+ html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-location-search-row button{width:100%}
+ html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr)!important}
+}
+
+/* Keep the established IEAT red action color above older page-level theme rules. */
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:is(#coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius){
+  background:#e4002b!important;border:1px solid #e4002b!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:is(#coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius):hover:enabled{
+  background:#bd0024!important;border-color:#bd0024!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button#fireApplyRadius.fire-analyze-primary{
+  min-height:48px!important;background:#e4002b!important;border-color:#e4002b!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+</style>
+<style id="chemical-copy-fire-map-finish-final-20261213">
+@media(min-width:1051px){
+  html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{
+    display:grid!important;
+    grid-template-columns:minmax(300px,32%) minmax(0,1fr)!important;
+    gap:18px!important;align-items:start!important;
+  }
+}
+@media(max-width:850px){
+  html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;
+  }
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMap{
+  padding:14px!important;border:1px solid #dce4eb!important;border-radius:14px!important;
+  background:#fff!important;box-shadow:0 5px 18px rgba(23,42,58,.06)!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{
+  background:#edf2f6!important;border:1px solid #d8e1e8!important;
+  border-radius:12px!important;box-shadow:none!important;
+}
+@media(min-width:1051px){
+  html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{
+    height:clamp(460px,68vh,760px)!important;min-height:460px!important;max-height:760px!important;
+  }
+}
+@media(min-width:851px) and (max-width:1050px){
+  html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{
+    height:clamp(440px,58svh,620px)!important;min-height:440px!important;max-height:620px!important;
+  }
+}
+@media(max-width:850px){
+  html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{
+    height:clamp(420px,62svh,620px)!important;min-height:420px!important;max-height:620px!important;
+  }
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView #coverageWind:not([hidden]){
+  position:absolute!important;inset:auto auto 14px 14px!important;z-index:5!important;
+  width:auto!important;max-width:min(250px,calc(100% - 76px))!important;
+  margin:0!important;padding:7px 9px!important;gap:8px!important;
+  border:1px solid #d7e0e8!important;border-radius:10px!important;
+  background:rgba(255,255,255,.96)!important;color:#263746!important;
+  box-shadow:0 3px 10px rgba(25,45,62,.12)!important;
+  font:500 12px/1.4 Sarabun,sans-serif!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView #coverageWind strong{
+  color:#6b4b00!important;background:#fff8d6!important;border:0!important;
+  border-inline-start:3px solid #e3b32c!important;border-radius:0 5px 5px 0!important;
+  padding:3px 6px!important;margin:3px 0 4px!important;font-size:13px!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView #coverageWind small{
+  color:#64748b!important;font-size:11px!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView #coverageWind small:not(:first-of-type){
+  display:none!important;
+}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView .coverage-wind-compass svg{
+  width:24px!important;height:auto!important;max-height:46px!important;object-fit:contain!important;
+}
+</style>
+<style id="chemical-copy-fire-dashboard-visual-refinement-20261213">
+/* 1) Risk polygons: retain the original category colours, but keep the outlines quiet. */
+html.chemical-report-view body #coverageMapView .esri-view .esri-view-surface{outline:0}
+html.chemical-report-view body #coverageMapView .fire-incident-name{
+  box-sizing:border-box!important;
+  max-width:min(270px,calc(100% - 20px))!important;
+  padding:6px 10px!important;
+  border:1px solid #D7DFE7!important;
+  border-radius:5px!important;
+  background:rgba(255,255,255,.97)!important;
+  color:#344054!important;
+  font:400 13px/1.45 "Sarabun",sans-serif!important;
+  font-weight:400!important;
+  text-align:left!important;
+  box-shadow:0 2px 8px rgba(16,24,40,.12)!important;
+  overflow-wrap:anywhere!important;
+}
+
+/* 2) Wind information: compact, calm dashboard card with a restrained fire-red accent. */
+html.chemical-report-view body #coverageMapView #coverageWind:not([hidden]){
+  inset:auto auto 14px 14px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  width:auto!important;
+  max-width:min(280px,calc(100% - 28px))!important;
+  padding:8px 10px!important;
+  border:1px solid #D9E1E8!important;
+  border-radius:6px!important;
+  background:rgba(255,255,255,.97)!important;
+  color:#344054!important;
+  box-shadow:0 2px 8px rgba(16,24,40,.10)!important;
+  font:400 13px/1.45 "Sarabun",sans-serif!important;
+}
+html.chemical-report-view body #coverageMapView #coverageWind .coverage-wind-compass{
+  gap:2px!important;
+  color:#667085!important;
+  font-size:11px!important;
+  font-weight:400!important;
+}
+html.chemical-report-view body #coverageMapView #coverageWind .coverage-wind-compass svg{
+  width:23px!important;
+  max-height:38px!important;
+}
+html.chemical-report-view body #coverageMapView #coverageWind > div:last-child > span{
+  display:block!important;
+  margin:0 0 3px!important;
+  color:#667085!important;
+  font-size:12px!important;
+  font-weight:300!important;
+  line-height:1.4!important;
+}
+html.chemical-report-view body #coverageMapView #coverageWind strong{
+  display:block!important;
+  margin:2px 0 3px!important;
+  padding:3px 7px!important;
+  border:0!important;
+  border-inline-start:2px solid #D92D45!important;
+  border-radius:0 4px 4px 0!important;
+  background:#FFF3F4!important;
+  color:#71323B!important;
+  font-size:13px!important;
+  font-weight:400!important;
+  line-height:1.4!important;
+}
+html.chemical-report-view body #coverageMapView #coverageWind small{
+  color:#667085!important;
+  font-size:11px!important;
+  font-weight:300!important;
+  line-height:1.4!important;
+}
+
+/* 3) ArcGIS feature popups: 14px light type, clear spacing and quiet table separators. */
+html.chemical-report-view body #coverageMapView .esri-popup__main-container{
+  max-width:min(390px,calc(100vw - 24px))!important;
+  border:1px solid #DCE3EA!important;
+  border-radius:7px!important;
+  box-shadow:0 4px 16px rgba(16,24,40,.14)!important;
+  overflow:hidden!important;
+}
+html.chemical-report-view body #coverageMapView .esri-popup__header{
+  min-height:0!important;
+  padding:9px 13px!important;
+  border-bottom:1px solid #E7ECF1!important;
+  background:#fff!important;
+}
+html.chemical-report-view body #coverageMapView .esri-popup__header-title{
+  color:#344054!important;
+  font-family:"Sarabun",sans-serif!important;
+  font-size:14px!important;
+  font-weight:300!important;
+  line-height:1.45!important;
+  white-space:normal!important;
+}
+html.chemical-report-view body #coverageMapView .esri-popup__content{
+  margin:0!important;
+  padding:8px 12px 12px!important;
+  color:#344054!important;
+  font-family:"Sarabun",sans-serif!important;
+  font-size:14px!important;
+  font-weight:300!important;
+  line-height:1.5!important;
+}
+html.chemical-report-view body #coverageMapView .esri-popup__content :is(p,span,div,td,th,li,a,strong,b,label){
+  font-family:"Sarabun",sans-serif!important;
+  font-size:14px!important;
+  font-weight:300!important;
+  line-height:1.5!important;
+}
+html.chemical-report-view body #coverageMapView .esri-feature__fields{
+  width:100%!important;
+  border-collapse:collapse!important;
+  font-size:14px!important;
+}
+html.chemical-report-view body #coverageMapView :is(.esri-feature__field-header,.esri-feature__field-data){
+  padding:7px 9px!important;
+  border-bottom:1px solid #E8EDF2!important;
+  color:#475467!important;
+  font-size:14px!important;
+  font-weight:300!important;
+  line-height:1.5!important;
+  vertical-align:top!important;
+}
+html.chemical-report-view body #coverageMapView .esri-feature__field-header{
+  background:#F7F9FB!important;
+  color:#667085!important;
+}
+</style>
+<style id="chemical-copy-fire-dashboard-tabs-report-line-cohesion-20261213">
+/* Match the E-Monitoring dashboard navigation: white bar, blue active underline. */
+html.chemical-report-view.chemical-tab-workspace body #chemicalGeoHubHeader nav.local-tabs.chemical-workspace-tabs{
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  width:100%!important;
+  min-height:50px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0 26px!important;
+  box-sizing:border-box!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  background:#fff!important;
+  border:0!important;
+  border-bottom:1px solid #E5E7EB!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  scrollbar-width:thin;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalGeoHubHeader nav.local-tabs.chemical-workspace-tabs>a[data-nav]{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-width:112px!important;
+  min-height:50px!important;
+  margin:0!important;
+  padding:0 18px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-bottom:2px solid transparent!important;
+  border-radius:0!important;
+  background:#fff!important;
+  color:#667085!important;
+  font:400 14px/1.4 "Sarabun",sans-serif!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  box-shadow:none!important;
+  transition:color .16s ease,border-color .16s ease,background .16s ease!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalGeoHubHeader nav.local-tabs.chemical-workspace-tabs>a[data-nav] .neo-nav-icon{
+  width:18px!important;
+  height:18px!important;
+  flex:0 0 18px!important;
+  color:currentColor!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalGeoHubHeader nav.local-tabs.chemical-workspace-tabs>a[data-nav][aria-current="page"],
+html.chemical-report-view.chemical-tab-workspace body #chemicalGeoHubHeader nav.local-tabs.chemical-workspace-tabs>a[data-nav][aria-selected="true"]{
+  color:#3268E8!important;
+  background:#fff!important;
+  border:0!important;
+  border-bottom:2px solid #3268E8!important;
+  font-weight:500!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalGeoHubHeader nav.local-tabs.chemical-workspace-tabs>a[data-nav]:hover{
+  color:#3268E8!important;
+  background:#F6F8FF!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalGeoHubHeader nav.local-tabs.chemical-workspace-tabs>a[data-nav]:focus-visible{
+  outline:2px solid #3268E8!important;
+  outline-offset:-3px!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #riskmapOverviewPanel[hidden],
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel[hidden],
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel[hidden]{
+  display:none!important;
+}
+
+/* Keep the report, analysis and LINE workspaces visually related. */
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel .fire-report-header{
+  display:block!important;
+  margin:0 0 14px!important;
+  padding:14px 16px!important;
+  border:1px solid #E1E7EF!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:0 2px 10px rgba(16,24,40,.045)!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel .fire-report-header h1{
+  margin:0 0 5px!important;
+  color:#253247!important;
+  font:600 19px/1.4 "Sarabun",sans-serif!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel #fireReturnToAnalysis{
+  display:none!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel #fireReportStatus{
+  margin:0!important;
+  color:#667085!important;
+  font:300 13px/1.5 "Sarabun",sans-serif!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel #emergencyReportPage{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:14px!important;
+  box-sizing:border-box!important;
+  border:1px solid #E1E7EF!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:0 2px 10px rgba(16,24,40,.045)!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel #coverageReportTitle{
+  margin:0 0 6px!important;
+  color:#253247!important;
+  font:600 18px/1.45 "Sarabun",sans-serif!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel #coverageReportHint{
+  margin:0 0 12px!important;
+  color:#667085!important;
+  font:300 13px/1.6 "Sarabun",sans-serif!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel #emergencyReportFrame{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  border:0!important;
+  background:#fff!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel .report-workspace-bottom{
+  margin:0!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel .report-workspace-bottom>section{
+  border:1px solid #E1E7EF!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:0 2px 10px rgba(16,24,40,.035)!important;
+}
+
+/* LINE copy workspace uses the same quiet card language and blue action colour. */
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel{
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:16px!important;
+  box-sizing:border-box!important;
+  border:1px solid #E1E7EF!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:0 2px 10px rgba(16,24,40,.045)!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel .fire-line-tab-intro{
+  margin:0 0 14px!important;
+  padding:10px 13px!important;
+  border:0!important;
+  border-left:3px solid #3268E8!important;
+  border-radius:0 6px 6px 0!important;
+  background:#F2F6FF!important;
+  color:#475467!important;
+  font:300 13px/1.65 "Sarabun",sans-serif!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel #riskMapLinePanel{
+  display:grid!important;
+  gap:9px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel #riskMapLinePanel h3{
+  margin:0 0 3px!important;
+  color:#253247!important;
+  font:600 17px/1.45 "Sarabun",sans-serif!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel #riskMapLinePanel label{
+  margin:3px 0 0!important;
+  color:#475467!important;
+  font:400 13px/1.5 "Sarabun",sans-serif!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel #riskMapLinePanel :is(select,textarea){
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:10px 12px!important;
+  border:1px solid #D7DFE8!important;
+  border-radius:7px!important;
+  background:#FBFCFE!important;
+  color:#344054!important;
+  font:300 14px/1.6 "Sarabun",sans-serif!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel #riskMapLinePanel textarea{
+  min-height:230px!important;
+  resize:vertical!important;
+  white-space:pre-wrap!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel #riskMapLinePanel #riskMapLineCopy{
+  justify-self:start!important;
+  min-width:190px!important;
+  min-height:44px!important;
+  margin-top:3px!important;
+  padding:10px 18px!important;
+  border:0!important;
+  border-radius:7px!important;
+  background:#3268E8!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font:500 14px/1.4 "Sarabun",sans-serif!important;
+  cursor:pointer!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel #riskMapLinePanel #riskMapLineCopy:hover:enabled{
+  background:#2456CC!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel #riskMapLinePanel #riskMapLineCopy:disabled{
+  opacity:.48!important;
+  cursor:not-allowed!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel #riskMapLineStatus{
+  margin:0!important;
+  color:#667085!important;
+  font:300 12px/1.6 "Sarabun",sans-serif!important;
+}
+@media(max-width:760px){
+  html.chemical-report-view.chemical-tab-workspace body #chemicalGeoHubHeader nav.local-tabs.chemical-workspace-tabs{
+    gap:0!important;
+    padding:0 8px!important;
+  }
+  html.chemical-report-view.chemical-tab-workspace body #chemicalGeoHubHeader nav.local-tabs.chemical-workspace-tabs>a[data-nav]{
+    flex:1 0 auto!important;
+    min-width:0!important;
+    min-height:48px!important;
+    padding:0 10px!important;
+    gap:6px!important;
+    font-size:13px!important;
+  }
+  html.chemical-report-view.chemical-tab-workspace body #chemicalGeoHubHeader nav.local-tabs.chemical-workspace-tabs>a[data-nav] .neo-nav-icon{
+    width:17px!important;height:17px!important;flex-basis:17px!important;
+  }
+  html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel #emergencyReportPage,
+  html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel{
+    padding:10px!important;
+  }
+  html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel #riskMapLinePanel #riskMapLineCopy{
+    width:100%!important;
+  }
+}
+@media print{
+  html.chemical-report-view.chemical-tab-workspace body #chemicalGeoHubHeader nav.local-tabs.chemical-workspace-tabs{
+    display:none!important;
+  }
+}
+</style>
+<style id="chemical-copy-fire-line-copy-report-standard-20261213-r1">
+/* LINE copy tab follows the same report-page system: teal, black frames, Sarabun Light. */
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel{
+ width:100%!important;min-width:0!important;max-width:1440px!important;
+ margin:0 auto!important;padding:18px!important;box-sizing:border-box!important;
+ background:#FFFFFF!important;color:#263238!important;
+ border:1px solid #000000!important;border-radius:0!important;box-shadow:none!important;
+ font-family:"Sarabun",Tahoma,sans-serif!important;font-size:16px!important;font-weight:300!important;line-height:1.5!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel .fire-line-tab-intro{
+ margin:0 0 12px!important;padding:0 0 10px!important;
+ border-bottom:1px solid #000000!important;
+ color:#52636B!important;font:300 14px/1.5 "Sarabun",Tahoma,sans-serif!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+ width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+ background:#FFFFFF!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ color:#263238!important;font-family:"Sarabun",Tahoma,sans-serif!important;font-size:16px!important;font-weight:300!important;line-height:1.5!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel *{
+ box-sizing:border-box!important;font-family:"Sarabun",Tahoma,sans-serif!important;
+ font-size:16px!important;font-weight:300!important;line-height:1.5!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel h3{
+ display:block!important;width:100%!important;margin:0 0 4px!important;padding:9px 12px!important;
+ background:#0085ad!important;border:1px solid #000000!important;border-left:3px solid #000000!important;
+ border-radius:0!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+ font-size:16px!important;font-weight:300!important;line-height:1.5!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel label{
+ display:block!important;margin:2px 0 0!important;padding:0!important;
+ color:#263238!important;-webkit-text-fill-color:#263238!important;
+ font-size:16px!important;font-weight:300!important;line-height:1.5!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel :is(select,textarea){
+ display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;padding:10px 12px!important;box-sizing:border-box!important;
+ background:#FFFFFF!important;color:#263238!important;-webkit-text-fill-color:#263238!important;
+ border:1px solid #000000!important;border-radius:0!important;box-shadow:none!important;
+ font-family:"Sarabun",Tahoma,sans-serif!important;font-size:16px!important;font-weight:300!important;line-height:1.5!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel select{
+ min-height:44px!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel textarea{
+ min-height:240px!important;resize:vertical!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel #riskMapLineCopy{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ justify-self:start!important;min-width:220px!important;min-height:44px!important;
+ margin:2px 0 0!important;padding:10px 18px!important;
+ background:#0085ad!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+ border:1px solid #000000!important;border-radius:0!important;box-shadow:none!important;
+ font-family:"Sarabun",Tahoma,sans-serif!important;font-size:16px!important;font-weight:300!important;line-height:1.5!important;
+ cursor:pointer!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel #riskMapLineCopy:hover:enabled{
+ background:#006F90!important;border-color:#000000!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel #riskMapLineCopy:disabled{
+ background:#0085ad!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;opacity:.55!important;cursor:not-allowed!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel #riskMapLineStatus{
+ margin:0!important;padding:8px 10px!important;
+ background:#E8F5F9!important;border:1px solid #000000!important;border-radius:0!important;
+ color:#52636B!important;-webkit-text-fill-color:#52636B!important;
+ font-family:"Sarabun",Tahoma,sans-serif!important;font-size:14px!important;font-weight:300!important;line-height:1.5!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel :is(p,label,select,textarea,button){
+ text-shadow:none!important;letter-spacing:0!important;
+}
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel :is(select,textarea):focus-visible,
+html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLineCopy:focus-visible{
+ outline:2px solid #0085ad!important;outline-offset:2px!important;
+}
+@media(max-width:760px){
+ html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel{padding:12px!important}
+ html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel #riskMapLineCopy{
+  width:100%!important;min-width:0!important;justify-self:stretch!important;
+ }
+ html.chemical-report-view.chemical-tab-workspace body #chemicalLineTabPanel#chemicalLineTabPanel#chemicalLineTabPanel #riskMapLinePanel#riskMapLinePanel textarea{min-height:220px!important}
+}
+</style>
 <style id="chemical-geohub-original-tabs-20261214">
 html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeader.top.unified-header .unified-back.unified-back-icon{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeader.top.unified-header nav.local-tabs.chemical-workspace-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;padding:6px!important;background:#fff!important;border:1px solid #dedfdd!important;border-radius:40px!important;box-shadow:none!important;overflow:visible!important;align-items:stretch!important;width:100%!important;box-sizing:border-box!important}
@@ -3506,20 +4961,39 @@ html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeade
  report.after(linePanel);linePanel.append(line);
  root.classList.add('chemical-tab-workspace');
  function placeAloha(){const panel=get('chemicalAloha');if(panel&&panel.parentElement!==overview)overview.append(panel);}
+ async function openReport(){
+ if(window.ieatChemicalCaptureBusy)return;
+ const context=window.ieatCoverageReport;
+ if(context?.status!=='ready'){show('report');return;}
+ if(root.dataset.chemicalWorkspaceTab==='analysis'){
+ window.ieatChemicalCaptureBusy=true;
+ try{const image=await window.ieatCaptureCoverageMap?.({transfer:true});if(!image||window.ieatCoverageReport!==context||context.status!=='ready')throw Error('ยังบันทึกภาพแผนที่ไม่ได้');context.mapImage=image;get('emergencyReportFrame')?.contentWindow?.dssSetCoverageMapImage?.(image,context.id);}catch(e){get('coverageIncidentStatus').textContent=e.message;return;}finally{window.ieatChemicalCaptureBusy=false;}
+ }
+ show('report');
+ }
  function show(name){
  if(!['analysis','report','line'].includes(name))name='analysis';
+ if(name==='report'&&window.ieatCoverageReport?.status!=='ready'){get('coverageIncidentStatus').textContent='กรุณาเลือกจุดเกิดเหตุและกดวิเคราะห์พื้นที่ให้เสร็จก่อนเปิดรายงาน';return;}
+ if(name==='report'&&window.ieatChemicalCaptureBusy)return;
  root.dataset.chemicalWorkspaceTab=name;overview.hidden=name!=='analysis';report.hidden=name!=='report';linePanel.hidden=name!=='line';
  tabs.forEach(t=>{const active=t.dataset.nav===name;t.setAttribute('aria-selected',String(active));if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');});
  if(name==='analysis')requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
  if(name==='report')requestAnimationFrame(()=>{try{get('emergencyReportFrame')?.contentWindow?.dispatchEvent(new Event('resize'));}catch{}});
  }
- nav.addEventListener('click',e=>{const tab=e.target.closest('a[data-nav]');if(tab){e.preventDefault();show(tab.dataset.nav);}});
- nav.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();show(tabs[n].dataset.nav);tabs[n].focus();});
- document.addEventListener('click',e=>{const target=e.target.closest('a[href="#emergencyReportPage"],.report-search-actions button');if(!target)return;if(target.matches('.report-search-actions button')&&target.textContent.trim()!=='รายงาน')return;e.preventDefault();e.stopPropagation();show('report');},true);
- window.ieatShowRiskmapReport=()=>show('report');
+ nav.addEventListener('click',e=>{const tab=e.target.closest('a[data-nav]');if(tab){e.preventDefault();if(tab.dataset.nav==='report')void openReport();else if(!window.ieatChemicalCaptureBusy)show(tab.dataset.nav);}});
+ nav.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();if(tabs[n].dataset.nav==='report')void openReport();else if(!window.ieatChemicalCaptureBusy)show(tabs[n].dataset.nav);tabs[n].focus();});
+ document.addEventListener('click',e=>{const target=e.target.closest('a[href="#emergencyReportPage"],.report-search-actions button');if(!target)return;if(target.matches('.report-search-actions button')&&target.textContent.trim()!=='รายงาน')return;e.preventDefault();e.stopPropagation();void openReport();},true);
+ window.ieatShowRiskmapReport=openReport;
  const observer=new MutationObserver(placeAloha);observer.observe(report.parentElement,{childList:true});placeAloha();
  document.addEventListener('DOMContentLoaded',placeAloha,{once:true});
  show(location.hash==='#emergencyReportPage'?'report':location.hash==='#riskMapLinePanel'?'line':'analysis');
 })();
 </script>
+<style id="chemical-final-workflow-layout">
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{position:relative!important}
+html.chemical-report-view body #riskmapOverviewPanel #coverageIncidentForm .report-search-actions{grid-template-columns:1fr!important}
+html.chemical-report-view body #riskmapOverviewPanel #coverageIncidentForm [hidden]{display:none!important}
+html.chemical-report-view body #chemicalAloha{display:block!important;max-width:none!important}
+html.chemical-report-view body #riskmapOverviewPanel[hidden],html.chemical-report-view body #riskmapReportPanel[hidden],html.chemical-report-view body #chemicalLineTabPanel[hidden]{display:none!important}
+</style>
 </body></html>
