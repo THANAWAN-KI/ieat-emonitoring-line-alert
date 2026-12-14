@@ -1,0 +1,25 @@
+name: Publish drought dashboard UI
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - docs/drought.html
+      - docs/drought-dashboard.js
+      - docs/drought-dashboard.css
+      - .github/workflows/publish-drought-ui.yml
+permissions:
+  contents: read
+  pages: write
+concurrency:
+  group: drought-ui-pages-rebuild
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
