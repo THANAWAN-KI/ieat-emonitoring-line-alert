@@ -21,8 +21,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python scripts/update_pm25.py
+      - name: Refresh trusted CA certificates
+        run: python -m pip install --upgrade certifi
+      - name: Fetch PM2.5 sources
+        id: fetch_pm25
+        run: python scripts/update_pm25.py
       - name: Publish current values and retained observations
+        if: ${{ !cancelled() && steps.fetch_pm25.outcome != 'skipped' }}
         run: |
           mkdir -p /tmp/pm25-publish
           for f in pm25-data.json pm25-provinces.json pm25-ieat.json; do
