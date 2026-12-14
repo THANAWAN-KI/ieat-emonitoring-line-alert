@@ -6,7 +6,7 @@ const $=id=>document.getElementById(id),el=(tag,text)=>{const n=document.createE
 const labels={red:'แดง',orange:'ส้ม',yellow:'เหลือง'},colors={red:'#c74444',orange:'#df8e28',yellow:'#d8b832'};
 let draft=[],filename='',applied=null,layer=null,revision=0,reportHookWindow=null,lastContextId=null,queryRevision=0;
 const panel=el('section');panel.id='chemicalAloha';panel.className='chemical-aloha';
-panel.innerHTML=`<header><div><h2>วิเคราะห์พื้นที่อันตรายจากผล ALOHA</h2><p>นำผลจำลองมาซ้อนบนแผนที่และจัดทำรายงานสนับสนุนการรับมือสารเคมีรั่วไหล</p></div><span id="alohaBadge">ยังไม่มีผลจำลอง</span></header>
+panel.innerHTML=`<header><div><h2>5. ผลการประเมินพื้นที่อันตราย (ALOHA)</h2><p>นำผลจำลองมาซ้อนบนแผนที่และจัดทำรายงานสนับสนุนการรับมือสารเคมีรั่วไหล</p></div><span id="alohaBadge">ยังไม่มีผลจำลอง</span></header>
 <p class="aloha-intro">ค้นหาโรงงานเพื่อทำรายงาน → จำลองเหตุในโปรแกรม ALOHA และ Export to KML → นำเข้าไฟล์ ตรวจข้อมูลและเกณฑ์ แล้วกดใช้ผลในรายงาน</p>
 <p class="aloha-note">เว็บนี้ไม่คำนวณการแพร่กระจายแทน ALOHA · รัศมีค้นหาทรัพยากรไม่ใช่เขตอันตราย · ผลจำลองไม่ใช่ค่าตรวจวัดหรือคำสั่งอพยพ</p>
 <form id="alohaScenarioForm">
@@ -54,7 +54,7 @@ panel.innerHTML=`<header><div><h2>วิเคราะห์พื้นที�
 <footer>อ้างอิง: <a href="https://response.restoration.noaa.gov/aloha" target="_blank" rel="noopener">NOAA ALOHA</a> · <a href="https://response.restoration.noaa.gov/oil-and-chemical-spills/chemical-spills/response-tools/alohas-limitations.html" target="_blank" rel="noopener">ข้อจำกัดของแบบจำลอง</a> · ตรวจผลร่วมกับข้อมูลตรวจวัดและการประเมินของผู้เชี่ยวชาญ</footer>`;
 $('riskmapReportPanel').before(panel);
 const form=$('alohaScenarioForm'),status=$('alohaStatus'),findings=$('alohaFindings');
-const workspace=el('details'),workspaceTitle=el('summary','เพิ่ม / ตรวจผลวิเคราะห์ ALOHA');workspace.className='aloha-workspace';form.before(workspace);workspace.append(workspaceTitle,form);
+const workspace=el('details'),workspaceTitle=el('summary','นำเข้าผล ALOHA (ถ้ามี)');workspace.className='aloha-workspace';form.before(workspace);workspace.append(workspaceTitle,form);
 const field=n=>form.elements.namedItem(n),context=()=>window.ieatCoverageReport;
 // Keep the common import workflow short. Missing scenario details are disclosed, not invented.
 form.noValidate=true;
@@ -67,7 +67,7 @@ const makeStep=(title)=>{const box=el('fieldset');box.className='aloha-simple-st
 const move=(name,host)=>{const label=field(name)?.closest('label');if(label)host.append(label);};
 const step1=makeStep('1. ระบุสารที่เกี่ยวข้อง');const basic=el('div');basic.className='aloha-grid';move('chemical',basic);move('cas',basic);step1.append(basic);
 const step2=makeStep('2. เลือกไฟล์ผล ALOHA');const fileGrid=el('div');fileGrid.className='aloha-grid';fileGrid.append($('alohaImport').closest('label'));move('hazard',fileGrid);step2.append(fileGrid,el('p','ใช้ไฟล์ KML หรือ GeoJSON ที่มีเขตอันตรายจากผลจำลอง ระบบไม่สร้างเขตอันตรายแทน ALOHA'));
-const skip=el('button','ยังไม่มีไฟล์ ALOHA → ไปดูรายงานข้อมูลสนับสนุน');skip.type='button';skip.onclick=()=>{setStatus('รายงานข้อมูลสนับสนุนยังใช้ได้ โดยระบุว่ายังไม่มีผล ALOHA');$('emergencyReportPage')?.scrollIntoView({behavior:'smooth',block:'start'});};step2.append(skip);
+const skip=el('button','ยังไม่มีไฟล์ ALOHA → ไปดูรายงานข้อมูลสนับสนุน');skip.type='button';skip.onclick=()=>{setStatus('รายงานข้อมูลสนับสนุนยังใช้ได้ โดยระบุว่ายังไม่มีผล ALOHA');window.ieatShowRiskmapReport?.();};step2.append(skip);
 const step3=makeStep('3. ตรวจเกณฑ์และยืนยัน');step3.append($('alohaZoneRows'));const reviewerGrid=el('div');reviewerGrid.className='aloha-grid';move('reviewer',reviewerGrid);step3.append(reviewerGrid);const confirm=field('confirmed').closest('label');confirm.lastChild.textContent='ยืนยันสาร พิกัด และเกณฑ์ในไฟล์ตรงกับเหตุนี้ ข้อมูลการจำลองที่ยังไม่มีจะระบุว่า “ไม่ระบุ” ในรายงาน';step3.append(confirm);
 for(const detail of oldDetails){detail.open=false;more.append(detail);}
 const advancedTools=el('div');advancedTools.id='alohaAdvancedTools';more.prepend(advancedTools);
@@ -95,7 +95,7 @@ const link=el('a');link.href='#chemicalAloha';link.append(el('span','วิเ�
 function metadata(){return Object.fromEntries(new FormData(form).entries());}
 function setStatus(text){status.textContent=text;}
 function invalidate(message){const hadResult=!!applied;revision++;queryRevision++;const applyButton=form.querySelector('button[type=submit]');if(applyButton){applyButton.disabled=false;applyButton.textContent='ใช้ผลจำลองในแผนที่และรายงาน';}applied=null;layer?.removeAll();findings.replaceChildren();field('confirmed').checked=false;$('alohaBadge').textContent=draft.length?'รอตรวจสอบผลใหม่':'ยังไม่มีผลจำลอง';$('alohaJson').disabled=true;$('alohaPng').disabled=true;if(message)setStatus(message);refreshReport();window.ieatUpdateRiskMapCase?.();if(hadResult)window.ieatSyncCoverageMapPreview?.().catch(()=>{});}
-function setFieldsFromIncident(){const p=context()?.point;if(!p)return;for(const [key,value] of [['sourceLat',p.lat],['sourceLng',p.lng]])if(!field(key).value)field(key).value=Number(value).toFixed(6);}
+function setFieldsFromIncident(){const p=context()?.point;if(!p)return;const initial=context()?.chemicalInitial;if(initial){for(const [key,val] of [['chemical',initial.name],['cas',initial.cas],['sds',initial.sds]])if(val&&!field(key).value)field(key).value=val;}for(const [key,value] of [['sourceLat',p.lat],['sourceLng',p.lng]])if(!field(key).value)field(key).value=Number(value).toFixed(6);}
 function rows(){
  const host=$('alohaZoneRows');host.replaceChildren();
  draft.forEach(z=>{
@@ -184,8 +184,9 @@ function showFindings(){
  for(const r of s.results.rows.slice(0,200)){const tr=el('tr');[r.name,r.layer,'เขต'+labels[r.level]].forEach(v=>tr.append(el('td',v)));body.append(tr);}table.append(body);const wrap=el('div');wrap.className='aloha-table-scroll';wrap.append(table);findings.append(wrap);if(s.results.rows.length>200)findings.append(el('p','แสดง 200 รายการแรกบนหน้าเว็บ · ชุดข้อมูลดาวน์โหลดมีรายการที่ดึงได้ทั้งหมด'));
 }
 function textLines(){
- if(!valid())return ['สถานะ ALOHA: ยังไม่มีผลจำลองที่ยืนยันสำหรับเงื่อนไขรายงานปัจจุบัน','รัศมีค้นหาทรัพยากรไม่ใช่เขตอันตรายจากสารเคมี'];
- const s=applied,d={...s.data};for(const key of Object.keys(d))if(d[key]==='')d[key]='ไม่ระบุ';return [
+ const initial=context()?.chemicalInitial||{};const initialLines=['ข้อมูลสารที่ได้รับแจ้ง: '+(initial.name||'ยังไม่ทราบชนิดสาร'),'CAS: '+(initial.cas||'ไม่ระบุ')+' · UN: '+(initial.un||'ไม่ระบุ'),'ปริมาณที่ได้รับแจ้ง: '+(initial.quantity||'ยังไม่ยืนยัน'),'สถานะข้อมูล: '+(initial.confidence||'ยังไม่ยืนยัน'),'แหล่งข้อมูล: '+(initial.source||'ไม่ระบุ')+' · SDS: '+(initial.sds||'ยังไม่แนบ'),'ข้อมูลทะเบียนจัดเก็บไม่ใช่ปริมาณรั่วจริง'];
+ if(!valid())return [...initialLines,'สถานะ ALOHA: ยังไม่มีผลจำลองที่ยืนยันสำหรับเงื่อนไขรายงานปัจจุบัน','รัศมีค้นหาทรัพยากรไม่ใช่เขตอันตรายจากสารเคมี'];
+ const s=applied,d={...s.data};for(const key of Object.keys(d))if(d[key]==='')d[key]='ไม่ระบุ';return [...initialLines,
  'ผลนำเข้าจาก ALOHA · '+s.company,'สารที่ใช้จำลอง: '+d.chemical+' · CAS '+d.cas+' · '+d.concentration+' · '+d.state,
  'ประเภทผล: '+field('hazard').selectedOptions[0].textContent+' · '+d.caseKind,
  'แหล่งรั่ว: '+d.source+' · '+d.release+' · ระยะเวลา '+d.duration,'รายละเอียดแหล่งรั่ว: '+(d.sourceDetail||'ไม่ระบุ')+' · อุณหภูมิ/ความดัน: '+(d.storage||'ไม่ระบุ'),
