@@ -1322,6 +1322,7 @@
     // Reuse the fire report's map presentation and layers without changing the incident type.
   const fireView=new URLSearchParams(location.search).get('hazard')==='fire'||document.documentElement.classList.contains('chemical-report-view');
     const dedicatedFireAnalysis=document.documentElement.matches('.fire-analysis-page,.chemical-report-view');
+    const chemicalWorkspace=document.documentElement.classList.contains('chemical-report-view');
     const riskNames=riskFields.map(f=>f.field);
     const marker=(style,color,size=11)=>({type:'simple-marker',style,color,size,outline:{color:'#fff',width:1}});
     const svgMarker=(drawing,width,height,yoffset=0)=>({
@@ -1510,9 +1511,9 @@
     if(fireMapIcons){
       applyFirePointLabels(center,'estate','$feature["สำนักงานนิคมฯ"]');
     }
-    const referenceBasemap='streets-navigation-vector';
+    const referenceBasemap=chemicalWorkspace?'streets':'streets-navigation-vector';
     const dedicatedFireMap=document.documentElement.matches('.fire-analysis-page,.fire-document-page,.chemical-report-view');
-    const useReferencePalette=dedicatedFireMap;
+    const useReferencePalette=dedicatedFireMap&&!chemicalWorkspace;
     async function styleNavigationBasemap(basemap){
       await basemap.load();
       const palette={
@@ -1590,6 +1591,13 @@
       ]}]}
     }))).catch(error=>console.warn('Monitoring stations',error));
     const view=new MapView({container:host,map,center:[101,14],zoom:5});
+    if(chemicalWorkspace){
+      let fallbackUsed=false;
+      const recoverBasemap=()=>{if(fallbackUsed)return;fallbackUsed=true;map.basemap='satellite';const select=$('coverageBasemap');if(select)select.value='satellite';};
+      map.basemap.load().catch(recoverBasemap);
+      view.watch('fatalError',error=>{if(error){try{view.tryFatalErrorRecovery();}catch{}recoverBasemap();}});
+      view.when(()=>{const layer=map.basemap.baseLayers.getItemAt(0);if(layer)view.whenLayerView(layer).catch(recoverBasemap);},recoverBasemap);
+    }
     function updateDetailMap(){}
     const trafficServiceUrl=window.ieatFireTrafficServiceUrl;
     if(fireMapIcons&&!trafficServiceUrl){
@@ -1960,7 +1968,7 @@
       ...supplemental.map((item,i)=>({layer:item,kind:supplementalKinds[i],source:'GISTDA',fields:['Name','name','ชื่อ']}))
     ],GraphicsLayer,Graphic,Circle,SketchViewModel,Point,updateDetailMap)).catch(()=>{});
     const layers=[center,zones,businesses,eppZones,...support,...risks,...supplemental];
-    view.when(()=>{view.resize();requestAnimationFrame(()=>view.resize());status.textContent='ซูมเข้าหรือเลือกนิคมฯ เพื่อดูเขตประกอบการและทรัพยากรใกล้เคียง';},error=>{console.error('Fire analysis map failed to initialize',error);status.textContent='โหลดแผนที่ไม่ได้ · '+(error?.message||'กรุณาลองโหลดหน้าใหม่');});
+    view.when(()=>{view.resize?.();requestAnimationFrame(()=>view.resize?.());status.textContent='ซูมเข้าหรือเลือกนิคมฯ เพื่อดูเขตประกอบการและทรัพยากรใกล้เคียง';},error=>{console.error('Fire analysis map failed to initialize',error);status.textContent='โหลดแผนที่ไม่ได้ · '+(error?.message||'กรุณาลองโหลดหน้าใหม่');});
     Promise.allSettled(layers.map(l=>l.load())).then(results=>{
       const failures=results.flatMap((r,i)=>r.status==='rejected'?[layers[i].title]:[]);
       if(failures.length)status.textContent='โหลดบางชั้นไม่ได้ · '+failures.join(' · ');
