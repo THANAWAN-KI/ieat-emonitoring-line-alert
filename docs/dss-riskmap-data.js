@@ -777,6 +777,7 @@
     }
     sketch.cancel();
     origin=point;name=label;
+    if(chemicalWorkspace)window.dispatchEvent(new CustomEvent('ieat-chemical-incident-selected',{detail:{company:name,point:{lat:origin.latitude,lng:origin.longitude},attributes:{...selectedFactory},independent}}));
     if(fireAnalysis){
       const summary=$('fireSelectedIncidentSummary');
       if(summary){summary.hidden=false;summary.replaceChildren(el('strong','จุดเกิดเหตุที่เลือก'),el('span',name),el('small',origin.latitude.toFixed(5)+', '+origin.longitude.toFixed(5)));}
@@ -893,11 +894,12 @@
       if(revision!==incidentRevision)return;
       window.ieatIncidentChosen=true;
       const context={id:String(Date.now())+'-'+revision,company:name,point,km,incidentType,rows,factoryReport,attributes:attrs,independentLocation:independent,windReading:fireSources?windWeather:null,analysisPlaces:fireSources?bufferRecords.map(({category,name,distance,intersection,source,lat,lng})=>({category:category.label,name,distance,intersection,source:source||'ไม่ระบุแหล่งข้อมูล',lat,lng})):null,status:'loading'};
+      if(chemicalWorkspace)context.chemicalInitial=window.ieatReadChemicalInitial?.()||null;
       window.ieatCoverageReport=context;
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
       if(typeof frame.contentWindow.dssApplyIncidentContext!=='function')throw Error('รายงานเวอร์ชันใหม่ยังไม่พร้อม กรุณารีเฟรชหน้า');
       const summary=await frame.contentWindow.dssApplyIncidentContext(context);
-      if(revision!==incidentRevision||!summary)return;
+      if(revision!==incidentRevision||!summary||(chemicalWorkspace&&context.status==='changed'))return;
       context.summary=summary;
       context.status='rendering-map';
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
@@ -914,6 +916,7 @@
         draw();
         const monitoring=Promise.resolve(window.ieatMonitoringReport?.update(context));
         [mapImage]=await Promise.all([window.ieatCaptureCoverageMap({transfer:true}),monitoring]);
+        if(chemicalWorkspace&&context.status==='changed')return;
       }else{
         await window.ieatMonitoringReport?.update(context);
         if(revision!==incidentRevision)return;
