@@ -5384,4 +5384,20 @@ html.emcc-local-sidebar body #emccSidebarDivider{height:1px!important;min-height
  nav.querySelectorAll('a[data-nav]').forEach(a=>{if(!a.title)a.title=a.textContent.trim();});
  resizeMaps();
 })();</script>
+<style id="chemical-sidebar-no-scroll-20261214">
+@media screen and (min-width:761px){
+html.chemical-report-view.emcc-local-sidebar{--emcc-side-width:88px;--emcc-side-space:112px}
+html.chemical-report-view.emcc-local-sidebar[data-emcc-side="expanded"]{--emcc-side-width:200px;--emcc-side-space:224px}
+html.chemical-report-view.emcc-local-sidebar body>#emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{height:max-content!important;max-height:none!important;min-height:0!important;overflow:visible!important;scrollbar-width:none!important;gap:4px!important;padding:6px!important}
+html.chemical-report-view.emcc-local-sidebar body>#emccLocalSidebar#emccLocalSidebar#emccLocalSidebar::-webkit-scrollbar{display:none!important}
+html.chemical-report-view.emcc-local-sidebar body>#emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]{height:auto!important;min-height:64px!important;flex:0 0 auto!important;padding:6px 2px!important;font-weight:400!important}
+html.chemical-report-view.emcc-local-sidebar body>#emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav="line"]>span{max-width:100%!important;overflow-wrap:normal!important;word-break:normal!important}
+html.chemical-report-view.emcc-local-sidebar[data-emcc-side="expanded"] body>#emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]{min-height:52px!important;padding:8px!important}
+html.chemical-report-view.emcc-local-sidebar body #emccSidebarToggle{height:36px!important;min-height:36px!important}
+}
+@media screen and (min-width:761px) and (max-height:340px){
+html.chemical-report-view.emcc-local-sidebar body>#emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]{min-height:42px!important;gap:2px!important;padding:2px!important}
+html.chemical-report-view.emcc-local-sidebar body>#emccLocalSidebar#emccLocalSidebar#emccLocalSidebar>a[data-nav]>svg{width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;flex-basis:20px!important}
+}
+</style>
 </body></html>
