@@ -32,7 +32,7 @@ html.riskmap-booting body::after{content:"กำลังเตรียมแ�
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://js.arcgis.com/4.30/"></script>
-<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22200%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22%23000000%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2220%22%20rx%3D%2235%22%20ry%3D%2210%22%20stroke-width%3D%225%22%20stroke%3D%22%23222222%22%20fill%3D%22none%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2280%22%20rx%3D%2235%22%20ry%3D%2210%22%20stroke-width%3D%222%22%20stroke%3D%22%23222222%22%20fill%3D%22%23d82237%22%20fill-opacity%3D%220.3%22%2F%3E%3Cpath%20fill%3D%22%23d82237%22%20fill-opacity%3D%220.8%22%20d%3D%22m%2015%2C50%20c%200%2C-6%2016%2C-10%2036%2C-10%2018%2C0%2034%2C4%2034%2C10%20l%200%2C31%20C%2082%2C86%2069%2C90%2052%2C90%2036%2C90%2018%2C87%2015%2C81%20z%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2250%22%20rx%3D%2235%22%20ry%3D%2210%22%20stroke-width%3D%222%22%20stroke%3D%22%23890111%22%20fill%3D%22none%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23890111%22%20stroke-width%3D%222%22%20d%3D%22m%2015%2C52%20c%206%2C6%2021%2C8%2036%2C8%2015%2C0%2027%2C-2%2034%2C-8%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23222222%22%20stroke-width%3D%223.5%22%20d%3D%22m%2015%2C21%20c%200%2C0%200%2C0%200%2C61%207%2C6%2022%2C8%2037%2C8%2014%2C0%2027%2C-2%2033%2C-9%200%2C0%200%2C-58%200%2C-60%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/svg+xml" sizes="any" href="https://thanawan-ki.github.io/ieat-emonitoring-line-alert/assets/soft-home.svg?v=20261214">
 <style id="disaster-header-tools-style">
 .portal-top{gap:16px}
 .disaster-header-tools{display:flex;align-items:center;gap:14px;color:#000;min-width:0}
@@ -357,6 +357,18 @@ document.querySelector('.emcc-gis-nav details').addEventListener('click', functi
 </nav>
 
 </div>
+<header class="top unified-header" id="chemicalGeoHubHeader"><div class="unified-brand-row"><a class="brand unified-brand" style="color:#514484!important" href="https://thanawan-ki.github.io/ieat-emonitoring-line-alert/geohub.html">EMCC Industry GeoHub</a><h1 class="page-heading" style="color:#278D62!important;border-left-color:#D8DCD8!important">Chemical Analysis</h1><a class="back unified-back unified-back-icon" href="https://thanawan-ki.github.io/ieat-emonitoring-line-alert/geohub.html" aria-label="กลับหน้าหลัก EMCC Industry GeoHub" title="กลับหน้าหลัก EMCC Industry GeoHub" style="background:transparent!important;border-color:transparent!important;box-shadow:none!important"><svg style="width:32px!important;height:32px!important;min-width:32px!important;flex:0 0 32px!important;display:block" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="#70C7A0" d="M8 29 28 11q4-4 8 0l20 18v23q0 6-6 6H14q-6 0-6-6Z"/><path fill="#339D74" d="M4 29 28 7q4-4 8 0l24 22-5 6L32 14 9 35Z"/><rect x="25" y="37" width="14" height="21" rx="4" fill="#E5F6ED"/></svg></a></div>
+<nav class="local-tabs chemical-workspace-tabs" aria-label="เมนูวิเคราะห์เหตุสารเคมีรั่วไหล" role="tablist">
+  <a id="chemicalTabAnalysis" href="#riskmapOverviewPanel" data-nav="analysis" role="tab" aria-controls="riskmapOverviewPanel" aria-selected="true" aria-current="page">
+    <svg class="neo-nav-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="5" y="34" width="15" height="24" rx="5" fill="#A7DCB4"/><rect x="24" y="22" width="15" height="36" rx="5" fill="#69BE88"/><rect x="43" y="9" width="15" height="49" rx="5" fill="#369E68"/></svg><span>วิเคราะห์</span>
+  </a>
+  <a id="chemicalTabReport" href="#riskmapReportPanel" data-nav="report" role="tab" aria-controls="riskmapReportPanel" aria-selected="false">
+    <svg class="neo-nav-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="13" y="10" width="43" height="49" rx="8" fill="#F4B344" transform="rotate(8 34 34)"/><rect x="7" y="6" width="43" height="49" rx="8" fill="#FFE17A"/><rect x="15" y="15" width="14" height="13" rx="3" fill="#F1AF43"/><path d="M34 17h8m-8 8h8M15 35h27M15 43h22" stroke="#C58A30" stroke-width="3.5" stroke-linecap="round"/></svg><span>รายงาน</span>
+  </a>
+  <a id="chemicalTabLine" href="#chemicalLineTabPanel" data-nav="line" role="tab" aria-controls="chemicalLineTabPanel" aria-selected="false">
+    <svg class="neo-nav-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="#A7DCB4" d="M13 8h38q9 0 9 9v22q0 9-9 9H31L17 58V48h-4q-9 0-9-9V17q0-9 9-9Z"/><path d="M17 21h30M17 29h30M17 37h20" stroke="#369E68" stroke-width="4" stroke-linecap="round"/></svg><span>คัดลอกข้อความส่ง LINE</span>
+  </a>
+</nav></header>
 <main class="page">
 <div class="coverage-map-layout">
 <nav class="riskmap-overview-rail" aria-label="เมนู DSS / RiskMap">
@@ -3423,6 +3435,7 @@ html body #riskMapLinePanel#riskMapLinePanel p{margin:0!important;color:#17201d!
   const line=document.getElementById('riskMapLinePanel');
   if(!line)return;
   const place=()=>{
+    if(document.documentElement.classList.contains('chemical-tab-workspace'))return;
     const auxiliary=document.querySelector('#riskmapOverviewPanel .dss-auxiliary-search');
     if(auxiliary&&auxiliary.nextElementSibling!==line)auxiliary.after(line);
   };
@@ -3450,4 +3463,63 @@ html body #riskMapLinePanel#riskMapLinePanel p{margin:0!important;color:#17201d!
 </script>
 <script src="./aloha-core.js?v=20261116-1" defer></script>
 <script src="./chemical-aloha.js?v=20261126-map-legend" defer></script>
+<style id="chemical-shell-20261214">
+html.chemical-report-view body{background:#fff!important}
+html.chemical-report-view body .emcc-gis-header,html.chemical-report-view body #ieatPortalHeader,html.chemical-report-view body .dss-section-bar{display:none!important}
+html.chemical-report-view body #chemicalGeoHubHeader{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:calc(100% - 40px)!important;max-width:none!important;margin:0 auto!important;padding:12px 0 0!important;position:relative!important;inset:auto!important;background:#fff!important;border:0!important;box-shadow:none!important;box-sizing:border-box!important;font-family:"Nunito Sans","Noto Sans Thai Looped",Sarabun,sans-serif!important}
+html.chemical-report-view body #chemicalGeoHubHeader .unified-brand-row{display:flex!important;align-items:center!important;gap:12px!important;padding:0 0 10px!important;background:#fff!important}
+html.chemical-report-view body #chemicalGeoHubHeader .unified-brand{font-size:18px!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important}
+html.chemical-report-view body #chemicalGeoHubHeader h1.page-heading{font-size:18px!important;font-weight:800!important;margin:0!important;padding-left:12px!important;border-left:1px solid #D8DCD8!important}
+html.chemical-report-view body #chemicalGeoHubHeader .unified-back{margin-left:auto!important;display:grid!important;place-items:center!important;width:44px!important;height:44px!important;min-width:44px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html.chemical-report-view body main.page{width:calc(100% - 40px)!important;max-width:none!important;min-width:0!important;margin:12px auto 0!important;padding:0!important;box-sizing:border-box!important;background:#fff!important}
+html.chemical-report-view body .riskmap-shared-workspace{max-width:none!important;gap:0!important}
+html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout{display:grid!important;grid-template-columns:minmax(300px,35%) minmax(0,1fr)!important;gap:12px!important;align-items:start!important}
+html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout>:is(#riskCoverage,#coverageMap){min-width:0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;background:white!important;border:1px solid #d9ddd8!important;padding:12px!important}
+html.chemical-report-view body #riskmapOverviewPanel #coverageMapView{height:clamp(430px,calc(100dvh - 235px),900px)!important}
+html.chemical-report-view.chemical-tab-workspace body :is(#riskmapOverviewPanel,#riskmapReportPanel,#chemicalLineTabPanel)[hidden]{display:none!important}
+html.chemical-report-view.chemical-tab-workspace body #riskmapReportPanel:not([hidden]){display:block!important;width:100%!important;margin:0!important}
+html.chemical-report-view body #riskmapReportPanel .report-workspace-bottom{display:block!important;margin:0!important}
+html.chemical-report-view body #chemicalLineTabPanel{width:100%;box-sizing:border-box;padding:16px;border:1px solid #d9ddd8;border-radius:10px;background:#fff}
+html.chemical-report-view body #chemicalLineTabPanel #riskMapLinePanel{display:grid!important;gap:9px!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+html.chemical-report-view body #chemicalLineTabPanel textarea{width:100%!important;min-height:230px!important;box-sizing:border-box!important}
+html.chemical-report-view body #chemicalAloha{max-width:none!important;width:100%!important;box-sizing:border-box!important;margin:12px 0!important}
+@media(max-width:850px){html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr)!important}html.chemical-report-view body #riskmapOverviewPanel #coverageMap{position:relative!important;top:auto!important}}
+@media(max-width:760px){html.chemical-report-view body #chemicalGeoHubHeader,html.chemical-report-view body main.page{width:calc(100% - 20px)!important}html.chemical-report-view body #chemicalGeoHubHeader .unified-brand-row{gap:6px!important}html.chemical-report-view body #chemicalGeoHubHeader .unified-brand,html.chemical-report-view body #chemicalGeoHubHeader h1.page-heading{font-size:14px!important}}
+@media print{#chemicalGeoHubHeader{display:none!important}}
+</style>
+<style id="chemical-geohub-original-tabs-20261214">
+html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeader.top.unified-header .unified-back.unified-back-icon{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeader.top.unified-header nav.local-tabs.chemical-workspace-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;padding:6px!important;background:#fff!important;border:1px solid #dedfdd!important;border-radius:40px!important;box-shadow:none!important;overflow:visible!important;align-items:stretch!important;width:100%!important;box-sizing:border-box!important}
+html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeader.top.unified-header nav.local-tabs.chemical-workspace-tabs>a[data-nav]{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;min-width:0!important;width:auto!important;min-height:72px!important;padding:8px 2px!important;border:0!important;border-radius:24px!important;background:transparent!important;color:#494e47!important;box-shadow:none!important;font-size:14px!important;font-weight:700!important;line-height:1.2!important;white-space:normal!important;text-align:center!important}
+html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeader.top.unified-header nav.local-tabs.chemical-workspace-tabs>a[data-nav] .neo-nav-icon{display:block!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;flex:0 0 32px!important;object-fit:contain!important}
+html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeader.top.unified-header nav.local-tabs.chemical-workspace-tabs>a[data-nav][aria-selected="true"]{background:#e9ece7!important;color:#202421!important;border:0!important;box-shadow:none!important}
+html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeader.top.unified-header nav.local-tabs.chemical-workspace-tabs>a[data-nav]:hover:not([aria-selected="true"]){background:#f0f2ee!important;color:#494e47!important}
+@media(max-width:650px){html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeader.top.unified-header nav.local-tabs.chemical-workspace-tabs>a[data-nav]{font-size:10px!important;min-height:54px!important;gap:3px!important;border-radius:18px!important}html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeader.top.unified-header nav.local-tabs.chemical-workspace-tabs>a[data-nav] .neo-nav-icon{width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;flex-basis:25px!important}}
+</style>
+<script id="chemical-three-tab-workspace-20261214">
+(()=>{
+ const root=document.documentElement,get=id=>document.getElementById(id);
+ const nav=get('chemicalGeoHubHeader')?.querySelector('nav'),overview=get('riskmapOverviewPanel'),report=get('riskmapReportPanel'),line=get('riskMapLinePanel');
+ if(!nav||!overview||!report||!line)return;
+ const tabs=Array.from(nav.querySelectorAll('a[data-nav]'));
+ const linePanel=document.createElement('section');linePanel.id='chemicalLineTabPanel';linePanel.setAttribute('role','tabpanel');linePanel.setAttribute('aria-labelledby','chemicalTabLine');
+ report.after(linePanel);linePanel.append(line);
+ root.classList.add('chemical-tab-workspace');
+ function placeAloha(){const panel=get('chemicalAloha');if(panel&&panel.parentElement!==overview)overview.append(panel);}
+ function show(name){
+ if(!['analysis','report','line'].includes(name))name='analysis';
+ root.dataset.chemicalWorkspaceTab=name;overview.hidden=name!=='analysis';report.hidden=name!=='report';linePanel.hidden=name!=='line';
+ tabs.forEach(t=>{const active=t.dataset.nav===name;t.setAttribute('aria-selected',String(active));if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');});
+ if(name==='analysis')requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+ if(name==='report')requestAnimationFrame(()=>{try{get('emergencyReportFrame')?.contentWindow?.dispatchEvent(new Event('resize'));}catch{}});
+ }
+ nav.addEventListener('click',e=>{const tab=e.target.closest('a[data-nav]');if(tab){e.preventDefault();show(tab.dataset.nav);}});
+ nav.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();show(tabs[n].dataset.nav);tabs[n].focus();});
+ document.addEventListener('click',e=>{const target=e.target.closest('a[href="#emergencyReportPage"],.report-search-actions button');if(!target)return;if(target.matches('.report-search-actions button')&&target.textContent.trim()!=='รายงาน')return;e.preventDefault();e.stopPropagation();show('report');},true);
+ window.ieatShowRiskmapReport=()=>show('report');
+ const observer=new MutationObserver(placeAloha);observer.observe(report.parentElement,{childList:true});placeAloha();
+ document.addEventListener('DOMContentLoaded',placeAloha,{once:true});
+ show(location.hash==='#emergencyReportPage'?'report':location.hash==='#riskMapLinePanel'?'line':'analysis');
+})();
+</script>
 </body></html>
