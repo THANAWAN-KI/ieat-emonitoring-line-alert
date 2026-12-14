@@ -1507,17 +1507,24 @@ html.emcc-local-sidebar body:has(:fullscreen) #emccLocalSidebar#emccLocalSidebar
  html.emcc-local-sidebar:not(.fire-map-expanded) body>#emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{position:fixed!important;left:12px!important;right:auto!important;top:12px!important;bottom:auto!important;margin:0!important;transform:none!important}
 }
 @media print{html.emcc-local-sidebar body{margin-left:0!important;width:100%!important}}
+
+/* Center the local navigation vertically and match the colored menu artwork. */
+@media screen and (min-width:761px){html.emcc-local-sidebar:not(.fire-map-expanded) body>#emccLocalSidebar#emccLocalSidebar#emccLocalSidebar{top:50%!important;bottom:auto!important;left:12px!important;transform:translateY(-50%)!important;max-height:calc(100dvh - 24px)!important}}
+html.emcc-local-sidebar body #emccSidebarToggle{background:transparent!important;min-height:42px!important;height:42px!important;border:0!important;box-shadow:none!important}
+html.emcc-local-sidebar body #emccSidebarToggle:hover{background:#e9ede7!important}
+html.emcc-local-sidebar body #emccSidebarToggle svg{width:28px!important;height:28px!important;display:block!important;fill:none!important;stroke:none!important}
+html.emcc-local-sidebar body #emccSidebarToggle svg path{stroke:#278D62!important;stroke-width:5!important}
 </style>
 <script id="emcc-local-sidebar-script">(()=>{
  const root=document.documentElement,nav=document.getElementById('emccLocalSidebar');
  if(!nav||root.classList.contains('fire-document-page'))return;
- const button=document.createElement('button');button.id='emccSidebarToggle';button.type='button';button.setAttribute('aria-controls',nav.id);button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-12-3 4 3 4"/></svg>';
+ const button=document.createElement('button');button.id='emccSidebarToggle';button.type='button';button.setAttribute('aria-controls',nav.id);button.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="5" y="8" width="54" height="48" rx="11" fill="#B8DFCA"/><rect x="5" y="8" width="19" height="48" rx="9" fill="#369E68"/><rect x="27" y="12" width="28" height="40" rx="6" fill="#E4F3E9"/><path d="M34 23l10 9-10 9" fill="none" stroke="#278D62" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  nav.prepend(button);nav.setAttribute('data-html2canvas-ignore','true');
  let expanded=false;try{expanded=localStorage.getItem('emcc-local-sidebar-expanded')==='1';}catch{}
  const mobile=matchMedia('(max-width:760px)');
  function updateDock(){let bottom=0;if(mobile.matches){for(const dock of document.querySelectorAll('nav.global-dock')){const s=getComputedStyle(dock),r=dock.getBoundingClientRect();if(s.display!=='none'&&s.visibility!=='hidden'&&r.height&&r.bottom>=innerHeight-30&&r.top<innerHeight)bottom=Math.max(bottom,innerHeight-r.top);}}root.style.setProperty('--emcc-local-bottom',Math.ceil(bottom)+'px');}
  let resizeFrame=0;function resizeMaps(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));});}
- function render(){root.dataset.emccSide=expanded?'expanded':'collapsed';button.setAttribute('aria-expanded',String(expanded));button.title=expanded?'ย่อเมนูด้านข้าง':'ขยายเมนูด้านข้าง';button.setAttribute('aria-label',button.title);button.querySelector('path').setAttribute('d',expanded?'M9 4v16m7-12-3 4 3 4':'M9 4v16m4-12 3 4-3 4');updateDock();}
+ function render(){root.dataset.emccSide=expanded?'expanded':'collapsed';button.setAttribute('aria-expanded',String(expanded));button.title=expanded?'ย่อเมนูด้านข้าง':'ขยายเมนูด้านข้าง';button.setAttribute('aria-label',button.title);button.querySelector('path').setAttribute('d',expanded?'M44 23l-10 9 10 9':'M34 23l10 9-10 9');updateDock();}
  button.addEventListener('click',()=>{expanded=!expanded;try{localStorage.setItem('emcc-local-sidebar-expanded',expanded?'1':'0');}catch{}render();resizeMaps();});
  document.body.appendChild(nav);
  root.classList.add('emcc-local-sidebar');render();mobile.addEventListener('change',()=>{render();resizeMaps();});
