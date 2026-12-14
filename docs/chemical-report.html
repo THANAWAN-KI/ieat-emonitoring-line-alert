@@ -5068,4 +5068,29 @@ html.chemical-report-view.fire-map-expanded body #chemicalMapColumn{display:cont
 html.chemical-report-view.fire-map-expanded body #chemicalAloha{display:none!important}
 @media(max-width:600px){html.chemical-report-view body #chemicalMapColumn #chemicalAloha .aloha-grid,html.chemical-report-view body #chemicalMapColumn #chemicalAloha .aloha-zone-row{grid-template-columns:minmax(0,1fr)}html.chemical-report-view body #chemicalMapColumn #chemicalAloha .aloha-wide{grid-column:1/-1}}
 </style>
+<style id="chemical-balanced-layout-20261214">
+/* Chemical workspace only: consistent columns, compact controls, no forced empty rows. */
+html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{display:grid!important;grid-template-columns:minmax(0,44fr) minmax(0,56fr)!important;align-items:start!important;gap:12px!important;margin:0!important}
+html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout>#riskCoverage,
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn>#coverageMap,
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn>#chemicalAloha{min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:12px!important;border:1px solid #d9ddd8!important;border-radius:10px!important;background:#fff!important;box-sizing:border-box!important;box-shadow:none!important}
+html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout>#riskCoverage{height:auto!important;min-height:0!important;align-self:start!important}
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn{gap:12px!important}
+html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel #chemicalMapColumn #coverageMapView{height:clamp(390px,49vh,550px)!important;min-height:390px!important;max-height:550px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-analysis-flow{gap:7px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-step{margin:3px 0 0!important;padding:6px 0!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-analysis-intro{margin:0 0 8px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageFactoryMatches:empty{display:none!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #chemicalInitialInfo{padding:9px!important;gap:6px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .chemical-initial-grid{gap:6px 8px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #chemicalInitialInfo :is(input,select){min-height:36px!important;height:auto!important;padding:6px 8px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #chemicalInitialInfo label{margin:0!important;gap:3px!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-advanced-location>summary{padding:8px 10px!important}
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn #chemicalAloha :is(.aloha-intro,.aloha-note){margin:6px 0!important;font-size:13px!important;line-height:1.5!important}
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn #chemicalAloha .aloha-workspace{margin:8px 0 0!important;padding:0 10px!important}
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn #chemicalAloha .aloha-workspace>summary{padding:9px 0!important;font-size:14px!important}
+html.chemical-report-view body #riskmapOverviewPanel #chemicalMapColumn #chemicalAloha .aloha-workspace[open]{padding-bottom:10px!important}
+@media(max-width:1050px){html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:minmax(0,1fr)!important}html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel #chemicalMapColumn #coverageMapView{height:clamp(340px,52vh,500px)!important;min-height:340px!important}}
+@media(max-width:600px){html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .chemical-initial-grid{grid-template-columns:minmax(0,1fr)!important}}
+</style>
 </body></html>
