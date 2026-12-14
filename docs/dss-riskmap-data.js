@@ -834,6 +834,7 @@
     else place(event.mapPoint,name||'จุดเกิดเหตุ');
   });
   let completedFireAnalysisRevision=-1;
+  let chemicalNearbyCache=null;
   async function syncReport(manual=true,inlineReport=document.documentElement.classList.contains('fire-inline-report-open')){
     if(!origin||(!selectedFactory&&!independent)){message.textContent='เลือกโรงงานก่อนเปิดรายงาน';return;}
     if(!form.reportValidity())return;
@@ -877,7 +878,7 @@
     window.dispatchEvent(new Event('ieat-coverage-context-updated'));
     try{
       const [rows,factoryReport]=await Promise.all([
-        updateNearby(true),
+        chemicalWorkspace&&chemicalNearbyCache?.revision===revision?chemicalNearbyCache.promise:updateNearby(true),
         fireSources?loadFactoryReport(origin,km):Promise.resolve(null)
       ]);
       if(externalReady)await externalReady;
@@ -900,6 +901,8 @@
       window.ieatCoverageReport=context;
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
       if(typeof frame.contentWindow.dssApplyIncidentContext!=='function')throw Error('รายงานเวอร์ชันใหม่ยังไม่พร้อม กรุณารีเฟรชหน้า');
+      // Capture while the analysis map is still visible, in parallel with report data.
+      const chemicalShot=chemicalWorkspace?window.ieatCaptureCoverageMap({transfer:true}).catch(()=>null):null;
       const summary=await frame.contentWindow.dssApplyIncidentContext(context);
       if(revision!==incidentRevision||(chemicalWorkspace&&context.status==='changed'))return;
       if(!summary){if(chemicalWorkspace)throw Error('รายงานยังไม่ได้รับผลวิเคราะห์ กรุณาวิเคราะห์อีกครั้ง');return;}
@@ -917,9 +920,9 @@
       }else if(!fireSources)showWind(summary.weather);
       let mapImage;
       if(dedicatedFireAnalysis&&inlineReport){
-        draw();
+        if(!chemicalWorkspace)draw();
         const monitoring=Promise.resolve(window.ieatMonitoringReport?.update(context));
-        [mapImage]=await Promise.all([window.ieatCaptureCoverageMap({transfer:true}),monitoring]);
+        [mapImage]=await Promise.all([chemicalWorkspace?chemicalShot.then(image=>image||window.ieatCaptureCoverageMap({transfer:true})):window.ieatCaptureCoverageMap({transfer:true}),monitoring]);
         if(chemicalWorkspace&&context.status==='changed')return;
       }else{
         await window.ieatMonitoringReport?.update(context);
@@ -929,8 +932,8 @@
       }
       if(!mapImage)throw Error('ยังบันทึกภาพแผนที่ไม่ได้');
       if(revision!==incidentRevision)return;
-      frame.contentWindow.dssSetCoverageMapImage(mapImage,context.id);
       if(fireSources)context.mapImage=mapImage;
+      frame.contentWindow.dssSetCoverageMapImage(mapImage,context.id);
       context.status='ready';
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
       if(manual)$('dashboardDownloadImage')?.focus({preventScroll:true});
@@ -1088,7 +1091,9 @@
           if(view.width>=650){const dx=target.width*.24,dy=target.height*.10;target.xmin+=dx;target.xmax+=dx;target.ymin-=dy;target.ymax-=dy;}
           await view.goTo(target,{animate:false}).catch(()=>{});
         }
-        const tasks=await Promise.allSettled([refreshFireWind(),refreshExternal(),updateNearby(false)]);
+        const nearbyPromise=updateNearby(chemicalWorkspace);
+        if(chemicalWorkspace)chemicalNearbyCache={revision,promise:nearbyPromise};
+        const tasks=await Promise.allSettled([refreshFireWind(),refreshExternal(),nearbyPromise]);
         if(revision!==incidentRevision||selectedOrigin!==origin)return;
         const failures=tasks.filter(task=>task.status==='rejected').length;
         window.ieatCoverageAnalysis={company:name,point:{lat:origin.latitude,lng:origin.longitude},km,incidentType:type.value,analysisPlaces:bufferRecords.map(({category,name,distance,intersection})=>({category:category.label,name,distance,intersection})),status:'ready'};
@@ -1749,11 +1754,11 @@
         const cleanup=()=>{clearTimeout(timer);handles.forEach(handle=>handle.remove());};
         const ready=()=>{if(view.stationary&&!view.updating){cleanup();resolve();}};
         handles.push(view.watch('stationary',ready),view.watch('updating',ready));
-        timer=setTimeout(()=>{cleanup();reject(Error('แผนที่ยังโหลดไม่ครบ กรุณารอสักครู่'));},12000);
+        timer=setTimeout(()=>{cleanup();if(chemicalWorkspace)resolve();else reject(Error('แผนที่ยังโหลดไม่ครบ กรุณารอสักครู่'));},chemicalWorkspace?4500:12000);
         ready();
       });
       // Capture the entire source viewport so every visible feature is retained.
-      const width=1972,height=Math.max(1,Math.round(width*view.height/view.width));
+      const width=chemicalWorkspace?1600:1972,height=Math.max(1,Math.round(width*view.height/view.width));
       const callout=await window.ieatCoverageCalloutSnapshot?.();
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       const takeStableShot=async()=>{
@@ -1824,7 +1829,8 @@
     const schedulePreview=()=>{
       ++previewSequence;
       clearTimeout(previewTimer);
-      previewTimer=setTimeout(()=>window.ieatSyncCoverageMapPreview().catch(error=>console.warn('Report map sync',error)),200);
+      if(chemicalWorkspace&&(!view.stationary||view.updating||window.ieatCoverageReport?.status!=='ready'))return;
+      previewTimer=setTimeout(()=>window.ieatSyncCoverageMapPreview().catch(error=>console.warn('Report map sync',error)),chemicalWorkspace?900:200);
     };
     // Use the ArcGIS source, including group visibility and graphics edits.
     for(const property of ['stationary','updating','width','height','rotation'])
