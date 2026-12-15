@@ -26,7 +26,7 @@ function init(){
  }
  card.innerHTML='<header>รายงานสรุปตามผู้รับ</header><div class="fields"><label>ผู้รับรายงาน<select>'+options+'</select></label><label>กรณีรายงาน<select>'+mode.innerHTML+'</select></label></div><article></article><button type="button">พิมพ์ / บันทึก PDF เฉพาะฉบับนี้</button>';
  const recipient=document.createElement('select');recipient.id='emccRecipient';recipient.setAttribute('aria-label','ผู้รับข้อความ LINE');recipient.innerHTML=options;
- const modes=$('emergencyModes');if(modes){modes.after(review);review.querySelector('label').remove()}else home.prepend(review);report.prepend(card);mode.before(recipient);
+ const modes=$('emergencyModes');if(modes){($('coverageIncidentStatus')||modes).after(review);review.querySelector('label').remove()}else home.prepend(review);report.prepend(card);mode.before(recipient);
  const [audience,kind]=card.querySelectorAll('select'),type=modes?$('coverageIncidentType'):$('emccType');
  const showField=key=>!modes||!(document.documentElement.dataset.emergency==='fire'&&key==='toxic'||document.documentElement.dataset.emergency==='chemical'&&['smoke','heat'].includes(key));
  const base=window.ieatBuildRiskMapMessage;

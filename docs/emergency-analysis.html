@@ -5888,14 +5888,14 @@ html.chemical-report-view body #chemicalLineTabPanel #riskMapLinePanel #riskMapL
 #emergencyModes label:has(:checked){background:#eaf5ff;border-color:#0085ad}
 #emergencyModes input{width:16px;height:16px;accent-color:#0085ad;margin:0}
 html[data-emergency="fire"] body #riskmapOverviewPanel #coverageIncidentForm :is(#chemicalInitialInfo,.chemicalOnly),html[data-emergency="fire"] body #riskmapOverviewPanel #chemicalMapColumn #chemicalAloha,html[data-emergency] #emccReview label[hidden]{display:none!important}
-@media(min-width:1000px){html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>.eaMap{grid-column:1!important;grid-row:1!important;order:-1!important}
-html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>.eaForm{grid-column:2!important;grid-row:1!important}}
+@media(min-width:1000px){html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>.eaMap{grid-column:2!important;grid-row:1!important;order:0!important}
+html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>.eaForm{grid-column:1!important;grid-row:1!important;order:-1!important}}
 @media(max-width:680px){#emergencyModes{grid-template-columns:1fr 1fr}#emergencyModes label:last-child{grid-column:1/-1}}</style><script>(()=>{
  const $=id=>document.getElementById(id),root=document.documentElement;
  const values={fire:'เหตุไฟไหม้',chemical:'สารเคมีรั่วไหล',combined:'เพลิงไหม้ร่วมกับสารเคมีรั่วไหล'};
  const box=document.createElement('fieldset');
  box.id='emergencyModes';
- box.innerHTML='<legend>ประเภทเหตุการณ์</legend>'+Object.keys(values).map(k=>'<label><input type="radio" name="emergencyMode" value="'+k+'"><span>'+(k==='fire'?'เพลิงไหม้':values[k])+'</span></label>').join('');
+ box.innerHTML='<legend class="fire-step"><span>1</span> เลือกประเภทเหตุการณ์</legend>'+Object.keys(values).map(k=>'<label><input type="radio" name="emergencyMode" value="'+k+'"><span>'+(k==='fire'?'เพลิงไหม้':values[k])+'</span></label>').join('');
  const form=$('coverageIncidentForm'),source=$('coverageIncidentType'),frame=$('emergencyReportFrame');
  const steps=[...form.querySelectorAll('.fire-step')];
  const read=window.ieatReadChemicalInitial;
@@ -5914,12 +5914,13 @@ html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .co
   $('coverageFactoryGuide').textContent=fire?'ยืนยันจุดเกิดเหตุ เลือกรัศมี แล้ววิเคราะห์พื้นที่โดยรอบ':'ยืนยันจุดเกิดเหตุ ตรวจสอบข้อมูลสาร เลือกรัศมี แล้ววิเคราะห์พื้นที่โดยรอบ';
   $('coverageReportTitle').textContent='รายงาน'+values[k];
   steps[1]?.classList.add('chemicalOnly');
-  [2,3].forEach(i=>{const n=steps[i]?.querySelector('span');if(n)n.textContent=String(i+(fire?0:1))});
+  [2,3].forEach(i=>{const n=steps[i]?.querySelector('span');if(n)n.textContent=String(i+(fire?1:2))});
+  $('eaResults').innerHTML='<span>'+(fire?5:6)+'</span> ตรวจสอบผลการวิเคราะห์';
   if(!change&&fire){
    $('coverageIncidentRadius').value='1';
    form.querySelectorAll('[data-radius]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.radius==='1')));
   }
-  const hint=form.querySelector('.chemical-radius-advanced summary');if(hint)hint.textContent='กำหนดรัศมีเอง (กม.)';
+  const hint=form.querySelector('.chemical-radius-advanced summary');if(hint)hint.textContent='เลือกระยะหรือกรอกเอง (กม.)';
   if(change&&prev!==k){
    const c=window.ieatCoverageReport;if(c){c.status='changed';c.mapImage=null}
    source.dispatchEvent(new Event('change',{bubbles:true}));
@@ -5934,12 +5935,21 @@ html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .co
  }
  function mount(){
   const host=$('riskmapOverviewPanel');if(!host)return;
-  host.prepend(box);
+  steps[0].before(box);
+  steps[0].innerHTML='<span>2</span> ระบุจุดเกิดเหตุ';
+  steps[1].innerHTML='<span>3</span> ระบุสารเคมีที่ทราบ';
+  steps[2].innerHTML='<span></span> กำหนดรัศมีค้นหา';
+  $('fireApplyRadius').before(steps[3]);
+  $('fireApplyRadius').textContent='วิเคราะห์พื้นที่และจัดทำรายงาน';
+  steps[3].innerHTML='<span></span> วิเคราะห์พื้นที่';
+  const result=document.createElement('h3');result.className='fire-step coverage-wide';result.id='eaResults';
+  $('coverageIncidentStatus').before(result);
+  const radius=form.querySelector('.chemical-radius-advanced');if(radius)radius.open=true;
   if(!document.createElement('canvas').getContext('webgl2')){
    const warning=document.createElement('p');warning.setAttribute('role','status');
    warning.style.cssText='grid-column:1/-1;padding:10px;background:#fff5db;color:#333;font-size:14px';
    warning.textContent='เบราว์เซอร์นี้ไม่รองรับ WebGL2 จึงเปิดแผนที่ GIS และค้นหาโรงงานไม่ได้ กรุณาเปิดการเร่งกราฟิกในเบราว์เซอร์หรือใช้อุปกรณ์ที่รองรับ WebGL2';
-   box.before(warning);
+   $('coverageMap').before(warning);
   }
   const key=root.dataset.emergency;
   apply(key,false);
@@ -5953,4 +5963,23 @@ html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .co
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
-})();</script><script defer src="./emcc-incident-brief.js?v=unified01"></script></body></html>
+})();</script><style id="ea-clean-layout">
+html.chemical-report-view[data-emergency] body #riskmapOverviewPanel :is(#riskCoverage,#coverageMap,#chemicalMapColumn,#coverageMapView,#coverageIncidentForm,#chemicalInitialInfo,#chemicalAloha,#emccReview,#fireSelectedIncidentSummary,.coverage-incident-controls,.fire-advanced-location,.chemical-radius-advanced,.chemical-extra-fields,.dss-auxiliary-search,.fire-analysis-settings,.aloha-workspace,.aloha-simple-step,.fire-location-primary,.fire-radius-field,.chemical-initial-grid,.chemical-one-click-note,.chemical-initial-note,.fire-advanced-location-content,.fire-buffer-results){
+ border:0!important;box-shadow:none!important;border-radius:0!important}
+html.chemical-report-view[data-emergency] body #riskmapOverviewPanel #riskCoverage #coverageIncidentForm{padding:0 10px!important}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm :is(#coverageFactoryGuide,#coverageIncidentTitle){display:none!important}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm #emergencyModes{display:flex!important;flex-wrap:wrap;gap:6px 16px;grid-column:1/-1;width:100%;border:0!important;padding:0!important;margin:0 0 6px!important}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm #emergencyModes label{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;background:none!important;border:0!important;box-shadow:none!important;padding:4px 0!important;font-weight:300!important;font-size:14px!important;min-height:30px}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm #emergencyModes input{width:16px!important;min-width:16px!important;height:16px!important;min-height:16px!important;padding:0!important;appearance:auto!important;accent-color:#0085ad}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm .fire-step{display:flex;align-items:center;gap:6px;font-size:16px!important;font-weight:300!important;margin:12px 0 5px!important}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm .fire-step>span{border-radius:50%!important;border:0!important;background:#eaf5ff!important;color:#222!important;margin:0!important}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm :is(input:not([type=radio],[type=checkbox]),select,textarea){border:0!important;border-bottom:1px solid #aab6c1!important;box-shadow:none!important;border-radius:0!important;background:#f7f9fb!important}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm :is(input,select,textarea,button):focus-visible{outline:2px solid #0085ad!important;outline-offset:2px}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm :is(#chemicalInitialInfo,.fire-advanced-location,.chemical-radius-advanced,#emccReview){padding:4px 0!important;background:transparent!important}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm #emccReview summary{padding:0!important;border:0!important;font-size:14px!important}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm .fire-radius-presets button{border:0!important;border-radius:20px!important;background:#f0f3f6!important;color:#222!important}
+html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm .fire-radius-presets button[aria-pressed=true]{background:#d5ebfa!important}
+@media(max-width:999px){html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>.eaForm{order:-1!important;grid-column:1!important;grid-row:auto!important}
+html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>.eaMap{order:0!important;grid-column:1!important;grid-row:auto!important}}
+</style><script defer src="./emcc-incident-brief.js?v=layout04"></script></body></html>
