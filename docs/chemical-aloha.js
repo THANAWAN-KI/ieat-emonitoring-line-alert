@@ -183,7 +183,7 @@ function showFindings(){
  const table=el('table'),head=el('tr');['ชื่อรายการ','ชั้นข้อมูล','เขตอันตราย'].forEach(t=>head.append(el('th',t)));const thead=el('thead');thead.append(head);table.append(thead);const body=el('tbody');
  for(const r of s.results.rows.slice(0,200)){const tr=el('tr');[r.name,r.layer,'เขต'+labels[r.level]].forEach(v=>tr.append(el('td',v)));body.append(tr);}table.append(body);const wrap=el('div');wrap.className='aloha-table-scroll';wrap.append(table);findings.append(wrap);if(s.results.rows.length>200)findings.append(el('p','แสดง 200 รายการแรกบนหน้าเว็บ · ชุดข้อมูลดาวน์โหลดมีรายการที่ดึงได้ทั้งหมด'));
 }
-function textLines(){
+function textLines(){if(document.documentElement.dataset.emergency==='fire')return [];
  const initial=context()?.chemicalInitial||{};const initialLines=['ข้อมูลสารที่ได้รับแจ้ง: '+(initial.name||'ยังไม่ทราบชนิดสาร'),'CAS: '+(initial.cas||'ไม่ระบุ')+' · UN: '+(initial.un||'ไม่ระบุ'),'ปริมาณที่ได้รับแจ้ง: '+(initial.quantity||'ยังไม่ยืนยัน'),'สถานะข้อมูล: '+(initial.confidence||'ยังไม่ยืนยัน'),'แหล่งข้อมูล: '+(initial.source||'ไม่ระบุ')+' · SDS: '+(initial.sds||'ยังไม่แนบ'),'ข้อมูลทะเบียนจัดเก็บไม่ใช่ปริมาณรั่วจริง'];
  if(!valid())return [...initialLines,'สถานะ ALOHA: ยังไม่มีผลจำลองที่ยืนยันสำหรับเงื่อนไขรายงานปัจจุบัน','รัศมีค้นหาทรัพยากรไม่ใช่เขตอันตรายจากสารเคมี'];
  const s=applied,d={...s.data};for(const key of Object.keys(d))if(d[key]==='')d[key]='ไม่ระบุ';return [...initialLines,
@@ -202,7 +202,7 @@ function textLines(){
  'ผลคาดการณ์จากแบบจำลอง ไม่ใช่ค่าตรวจวัดหรือคำสั่งอพยพ ต้องใช้ร่วมกับข้อมูลหน้างานและการประเมินของผู้เชี่ยวชาญ'
  ];
 }
-function appendixPages(doc){
+function appendixPages(doc){if(document.documentElement.dataset.emergency==='fire')return [];
  const lines=textLines(),pages=[];let page,used=0;
  const begin=()=>{page=doc.createElement('section');page.className='aloha-report-appendix';page.style.cssText='box-sizing:border-box;width:1050px;min-height:1485px;padding:32px;background:#fff;color:#17201d;font:16px/1.65 Sarabun,Tahoma,sans-serif;border:1px solid #4d6055';const h=doc.createElement('h2');h.textContent='ภาคผนวกผลวิเคราะห์สารเคมี / ALOHA · '+(pages.length+1);h.style.cssText='font-size:24px;color:#4d6055;margin:0 0 18px';page.append(h);pages.push(page);used=0;};
  const add=text=>{for(let i=0;i<text.length||i===0;i+=280){const piece=text.slice(i,i+280),weight=Math.ceil(Math.max(1,piece.length)/65)*30+20;if(!page||used+weight>1120)begin();const p=doc.createElement('p');p.textContent=piece;p.style.cssText='margin:7px 0;overflow-wrap:anywhere;white-space:pre-wrap';page.append(p);used+=weight;}};
@@ -213,7 +213,7 @@ function appendixPages(doc){
  }
  return pages;
 }
-function refreshReport(){
+function refreshReport(){if(document.documentElement.dataset.emergency==='fire')return;
  const frame=$('emergencyReportFrame');const doc=frame?.contentDocument;if(!doc?.body)return;
  let preview=doc.getElementById('alohaReportPreview');if(!preview){preview=doc.createElement('section');preview.id='alohaReportPreview';preview.style.cssText='border:1px solid #4d6055;padding:14px;background:#fff;white-space:pre-wrap;font:14px/1.6 Sarabun,Tahoma,sans-serif';doc.querySelector('.report-wrap')?.append(preview);}
  const previewText='ภาคผนวก ALOHA (รวมในชุด PNG)\n'+textLines().join('\n');if(preview.textContent!==previewText)preview.textContent=previewText;

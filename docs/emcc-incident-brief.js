@@ -26,11 +26,12 @@ function init(){
  }
  card.innerHTML='<header>รายงานสรุปตามผู้รับ</header><div class="fields"><label>ผู้รับรายงาน<select>'+options+'</select></label><label>กรณีรายงาน<select>'+mode.innerHTML+'</select></label></div><article></article><button type="button">พิมพ์ / บันทึก PDF เฉพาะฉบับนี้</button>';
  const recipient=document.createElement('select');recipient.id='emccRecipient';recipient.setAttribute('aria-label','ผู้รับข้อความ LINE');recipient.innerHTML=options;
- home.prepend(review);report.prepend(card);mode.before(recipient);
- const [audience,kind]=card.querySelectorAll('select'),type=$('emccType');
+ const modes=$('emergencyModes');if(modes){modes.after(review);review.querySelector('label').remove()}else home.prepend(review);report.prepend(card);mode.before(recipient);
+ const [audience,kind]=card.querySelectorAll('select'),type=modes?$('coverageIncidentType'):$('emccType');
+ const showField=key=>!modes||!(document.documentElement.dataset.emergency==='fire'&&key==='toxic'||document.documentElement.dataset.emergency==='chemical'&&['smoke','heat'].includes(key));
  const base=window.ieatBuildRiskMapMessage;
  let last='';
- function ready(c){return c?.status==='ready'&&c.id&&c.summary?.id===c.id}
+ function ready(c){return (!modes||c?.incidentType===type.value)&&c?.status==='ready'&&c.id&&c.summary?.id===c.id}
  function gis(c){
   const s=c.summary,w=s.weather||{},p=c.point||s.point,km=Number(c.km??s.km);
   const places=[...(c.analysisPlaces||[]),...(s.support||[])].filter(a=>a.intersection||(a.distance!=null&&Number(a.distance)<=km));
@@ -58,10 +59,10 @@ function init(){
   const drill=k==='drill'?'[ซ้อมแผนเท่านั้น] ':'';
   if(role==='public')return v.notice&&v.source?[drill+'ประกาศ'+type.value,v.notice,'ที่มา '+v.source,'โปรดติดตามประกาศและปฏิบัติตามคำแนะนำของเจ้าหน้าที่ในพื้นที่',drill].filter(Boolean).join('\n'):'';
   const s=c.summary,info=c.chemicalInitial||{},lines=[drill+type.value+' · '+(role==='field'?'เจ้าหน้าที่หน้างาน':'ผู้บริหาร'),[c.company||s.company,s.estate].filter(Boolean).join(' · ')];
-  for(const key of ['time','state','substance','sds','smoke','toxic','heat','blast','people','measure','model','action'])if(inputs[key])lines.push(fields[key]+' · '+(v[key]||'รอยืนยัน'));
-  if(chem)lines.push('สารที่แจ้ง · '+(info.name||'รอยืนยัน')+' · '+(info.confidence||'ไม่ระบุสถานะ'));
+  for(const key of ['time','state','substance','sds','smoke','toxic','heat','blast','people','measure','model','action'])if(inputs[key]&&showField(key))lines.push(fields[key]+' · '+(v[key]||'รอยืนยัน'));
+  if(chem&&document.documentElement.dataset.emergency!=='fire')lines.push('สารที่แจ้ง · '+(info.name||'รอยืนยัน')+' · '+(info.confidence||'ไม่ระบุสถานะ'));
   lines.push(...gis(c));
-  if(chem)lines.push(...(window.ieatChemicalAloha?.getReportLines?.()||['ยังไม่มีผล ALOHA']));
+  if(chem&&document.documentElement.dataset.emergency!=='fire')lines.push(...(window.ieatChemicalAloha?.getReportLines?.()||['ยังไม่มีผล ALOHA']));
   if(role==='field')lines.push('ตรวจสอบข้อมูลลม ผลตรวจภาคสนาม และ SDS กับผู้บัญชาการเหตุการณ์ก่อนใช้ข้อมูล',(base?.(c,k)||'').split('ข้อมูลสารที่ได้รับแจ้ง:')[0]);
   return lines.join('\n');
  }
@@ -69,9 +70,10 @@ function init(){
  function draw(){
   const c=window.ieatCoverageReport;
   const position=c?.point||c?.summary?.point;
-  const key=c?.id&&position&&JSON.stringify([position.lat,position.lng,c.company,c.km,c.chemicalInitial,c.incidentType]);
-  if(key&&last&&last!==key){Object.values(inputs).forEach(i=>i.value='');type.selectedIndex=0}
+  const key=c?.id&&position&&JSON.stringify([position.lat,position.lng,c.company]);
+  if(key&&last&&last!==key){Object.values(inputs).forEach(i=>i.value='');if(!modes)type.selectedIndex=0}
   if(key)last=key;
+  if(modes)for(const [k,i] of Object.entries(inputs))i.parentElement.hidden=!showField(k);
   review.querySelector('span').textContent=type.value;
   const wait='โปรดวิเคราะห์พื้นที่และรอข้อมูลพร้อมก่อนจัดทำรายงาน';
   review.querySelector('article').textContent=ready(c)?gis(c).join('\n'):wait;
@@ -84,8 +86,9 @@ function init(){
   $('riskMapLineStatus').textContent=msg?'ตรวจสอบข้อมูลและผู้รับก่อนคัดลอก':reason;
  }
  const reset=document.createElement('button');reset.type='button';reset.textContent='ล้างข้อมูลที่กรอกเพิ่มเติม';
- reset.onclick=()=>{if(confirm('ล้างข้อมูลเพิ่มเติมทั้งหมดในส่วนนี้หรือไม่')){Object.values(inputs).forEach(i=>i.value='');type.selectedIndex=0;draw()}};
+ reset.onclick=()=>{if(confirm('ล้างข้อมูลเพิ่มเติมทั้งหมดในส่วนนี้หรือไม่')){Object.values(inputs).forEach(i=>i.value='');if(!modes)type.selectedIndex=0;draw()}};
  review.append(reset);
+ window.addEventListener('emcc-mode-changed',()=>{for(const key of ['notice','source','model','action'])inputs[key].value='';draw()});
  review.oninput=recipient.onchange=draw;
  audience.onchange=()=>{recipient.value=audience.value;draw()};
  kind.onchange=()=>{mode.value=kind.value;mode.dispatchEvent(new Event('change'))};

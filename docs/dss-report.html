@@ -1936,7 +1936,7 @@ button:disabled{opacity:.6;cursor:wait}input[type=checkbox]{width:auto!important
 <script id="dss-workflow">
 (function(){
 const eventInput=document.getElementById('event');const eventSelect=document.createElement('select');eventSelect.id='event';eventSelect.dataset.key='event';
-['ยังไม่ได้รับแจ้ง','เหตุเพลิงไหม้','สารเคมีรั่วไหล'].forEach(value=>{const option=new Option(value,value);eventSelect.add(option)});if(!Array.from(eventSelect.options).some(o=>o.value===state.event))state.event=/สารเคมี/.test(state.event||'')?'สารเคมีรั่วไหล':'ยังไม่ได้รับแจ้ง';eventInput.replaceWith(eventSelect);const modeHint=document.createElement('p');modeHint.className='hint';modeHint.textContent='';eventSelect.after(modeHint);
+['ยังไม่ได้รับแจ้ง','เหตุเพลิงไหม้','สารเคมีรั่วไหล','เพลิงไหม้ร่วมกับสารเคมีรั่วไหล'].forEach(value=>{const option=new Option(value,value);eventSelect.add(option)});if(!Array.from(eventSelect.options).some(o=>o.value===state.event))state.event=/สารเคมี/.test(state.event||'')?'สารเคมีรั่วไหล':'ยังไม่ได้รับแจ้ง';eventInput.replaceWith(eventSelect);const modeHint=document.createElement('p');modeHint.className='hint';modeHint.textContent='';eventSelect.after(modeHint);
 const checks=document.createElement('div');checks.id='incidentChecks';checks.innerHTML='<button id="refreshAnalysis" class="secondary" type="button">อัปเดตข้อมูลรอบจุดเกิดเหตุ</button>';document.getElementById('zoomIncidentBtn').after(checks);
 const list=document.createElement('div');list.id='supportList';list.setAttribute('data-export-exclude','');list.setAttribute('aria-label','รายการสำหรับคลิกดูตำแหน่งบนแผนที่');const panel=document.createElement('aside');panel.id='dssNearbyPanel';panel.setAttribute('data-export-exclude','');panel.setAttribute('aria-label','ตำแหน่งสนับสนุนใกล้เคียง');const heading=document.createElement('h2');heading.textContent='ตำแหน่งสนับสนุนใกล้เคียง';panel.append(heading,list);document.querySelector('.workspace').append(panel);
 const previousRender=render;render=function(){previousRender();list.replaceChildren();if((state.supportLocations||[]).length>100){const summary=document.createElement('p');summary.className='hint';summary.textContent='แสดงรายการใกล้ที่สุด 100 ตำแหน่ง จาก '+state.supportLocations.length+' ตำแหน่งที่โหลดได้';list.append(summary)}(state.supportLocations||[]).slice().sort((a,b)=>a.distance-b.distance).slice(0,100).forEach(item=>{const b=document.createElement('button');b.type='button';b.textContent=supportMapTypes()[item.type].label+' · '+item.name+' · '+item.distance.toFixed(2)+' กม.';b.onclick=()=>window.dssZoomSupport?.(item.type,item.id);list.append(b)})};
@@ -2913,7 +2913,7 @@ html body #report .dss-shared-map-link{margin:10px 0!important;border-radius:3px
   if(weather&&support&&weather.parentElement!==support.parentElement)support.before(weather);
   window.addEventListener('message',event=>{
    if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='dss:set-incident-type')return;
-   const value=event.data.value;if(!['ยังไม่ได้รับแจ้ง','เหตุเพลิงไหม้','สารเคมีรั่วไหล'].includes(value))return;
+   const value=event.data.value;if(!['ยังไม่ได้รับแจ้ง','เหตุเพลิงไหม้','สารเคมีรั่วไหล','เพลิงไหม้ร่วมกับสารเคมีรั่วไหล'].includes(value))return;
    const select=document.getElementById('event');
    if(select){state.event=value;select.value=value;render();select.dispatchEvent(new Event('change',{bubbles:true}))}
   });
@@ -5240,7 +5240,7 @@ html[data-chemical-infographic="true"] body #report.dss-field-export #dssFieldBr
  const brief=document.getElementById('dssFieldBrief');
  if(!brief)return;
  const title=brief.querySelector('.fb-header h1');
- if(title)title.textContent='รายงานวิเคราะห์เหตุสารเคมีรั่วไหลและแนวโน้มการแพร่กระจาย';
+ if(title)title.textContent=params.get('incidentType')==='combined'?'รายงานเหตุเพลิงไหม้ร่วมกับสารเคมีรั่วไหล':'รายงานวิเคราะห์เหตุสารเคมีรั่วไหลและแนวโน้มการแพร่กระจาย';
  const section=brief.querySelector('.fb-section');
  if(section){
   const strip=document.createElement('div');strip.className='chemical-incident-strip';strip.id='chemicalIncidentStrip';
@@ -5426,7 +5426,7 @@ html[data-chemical-infographic="true"] #dssFieldBrief>.fb-footer{display:none!im
  const symbol=document.createElement('svg');symbol.classList.add('chemical-infographic-symbol');symbol.setAttribute('viewBox','0 0 64 64');symbol.innerHTML='<circle cx="32" cy="32" r="30" fill="#ffffff" opacity=".16"/><path d="M11 32h12l8-12v24l-8-12H11m26-10a14 14 0 0 1 0 20m5-26a22 22 0 0 1 0 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
  const titleWrap=header.querySelector('div');
  const subtitle=document.createElement('div');subtitle.className='chemical-infographic-subtitle';
- subtitle.textContent='เหตุสารเคมีรั่วไหล · '+(state.company||state.address||'พื้นที่เกิดเหตุ');
+ subtitle.textContent=(params.get('incidentType')==='combined'?'เพลิงไหม้ร่วมกับสารเคมีรั่วไหล':'เหตุสารเคมีรั่วไหล')+' · '+(state.company||state.address||'พื้นที่เกิดเหตุ');
  const title=header.querySelector('h1');if(title)title.textContent='แนวโน้มทิศทางลมและพื้นที่เฝ้าระวัง';
  if(titleWrap){titleWrap.append(subtitle);brand.append(symbol,titleWrap)}
  dateBox.innerHTML='<strong id="chemicalReportDateValue">วันที่ —</strong><span id="chemicalReportTimeValue">เวลาอัปเดต —</span>';

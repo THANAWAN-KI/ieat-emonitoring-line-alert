@@ -1,2 +1,10 @@
-<!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fire Analysis | EMCC Industry GeoHub</title><link rel="icon" type="image/svg+xml" sizes="any" href="https://thanawan-ki.github.io/ieat-emonitoring-line-alert/assets/soft-home.svg?v=20261214"><meta http-equiv="refresh" content="0;url=fire-report.html?view=data&amp;hazard=fire#riskCoverage"></head><body><p><a href="fire-report.html?view=data&amp;hazard=fire#riskCoverage">เข้าสู่ Fire Analysis</a></p><script>location.replace('fire-report.html?view=data&hazard=fire#riskCoverage');</script></body></html>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>Emergency Analysis | EMCC</title><script>
+const target=new URL('emergency-analysis.html',location.href);
+target.search=location.search;target.hash=location.hash;
+const kind=target.searchParams.get('incidentType')||target.searchParams.get('hazard');
+const mode=['fire','chemical','combined'].includes(kind)?kind:'fire';
+target.searchParams.set('view','data');
+target.searchParams.set('hazard',mode);
+target.searchParams.set('incidentType',mode);
+location.replace(target.href);
+</script></head><body><a href="emergency-analysis.html?incidentType=fire">เปิดระบบวิเคราะห์เหตุฉุกเฉิน</a></body></html>
