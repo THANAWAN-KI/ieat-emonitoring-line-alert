@@ -1660,7 +1660,33 @@ async function downloadReportPng(){
   try{
    const firstHeight=firstPageHeight;
    window.dssFitFirstReportPage?.(firstNode,firstHeight);
-   if(firstNode.scrollHeight>firstPageHeight+2)throw Error('เนื้อหาหน้าแรกมากเกินพื้นที่รายงาน กรุณาย่อข้อความรายละเอียดก่อนดาวน์โหลด');
+   if(chemicalLandscape){
+    // Fit the complete infographic into the landscape canvas instead of rejecting
+    // the export when long incident details make the first page taller than A4.
+    const availableWidth=firstPageWidth-64,availableHeight=firstPageHeight-64;
+    let contentHeight=Math.max(brief.scrollHeight,brief.getBoundingClientRect().height);
+    let fitScale=Math.min(1,availableHeight/Math.max(1,contentHeight));
+    fitScale=Math.max(0.55,fitScale);
+    for(let attempt=0;attempt<4;attempt++){
+     brief.style.setProperty('width',(availableWidth/fitScale)+'px','important');
+     brief.style.setProperty('max-width','none','important');
+     brief.style.setProperty('transform-origin','top left','important');
+     brief.style.setProperty('transform','scale('+fitScale+')','important');
+     firstNode.style.setProperty('overflow','hidden','important');
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+     const renderedHeight=brief.getBoundingClientRect().height;
+     if(renderedHeight<=availableHeight+1)break;
+     fitScale=Math.max(0.55,fitScale*(availableHeight/renderedHeight)*0.985);
+    }
+    if(brief.getBoundingClientRect().height>availableHeight+2){
+     const finalScale=Math.max(0.45,fitScale*0.92);
+     brief.style.setProperty('width',(availableWidth/finalScale)+'px','important');
+     brief.style.setProperty('transform','scale('+finalScale+')','important');
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    }
+   }else if(firstNode.scrollHeight>firstPageHeight+2){
+    throw Error('เนื้อหาหน้าแรกมากเกินพื้นที่รายงาน กรุณาย่อข้อความรายละเอียดก่อนดาวน์โหลด');
+   }
 
    // Bake the fit into the raster because html2canvas does not apply object-fit.
    const width=slot.clientWidth,height=slot.clientHeight;
