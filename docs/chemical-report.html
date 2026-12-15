@@ -287,6 +287,20 @@ html body #riskDashboard#riskDashboard#riskDashboard#riskDashboard.continuous-da
 :is(.fire-risk-view,.chemical-report-view) .riskmap-shared-workspace > .riskmap-workspace-body { grid-column: 1; min-width: 0; }
 </style>
 <link rel="stylesheet" href="./chemical-aloha.css?v=20261116-1">
+
+<style id="chemical-hide-nearby-category-grid-20261215">
+/* ซ่อนเฉพาะแผงปุ่มหมวดหมู่ข้อมูลรอบจุดเกิดเหตุ ตามคำขอ */
+html.chemical-report-view #fireExternalPlaces #fireBufferCategories,
+html.chemical-report-view #fireExternalPlaces #fireBufferCategories + small {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+</style>
+
 </head>
 <body>
 <div class="emcc-gis-header">
