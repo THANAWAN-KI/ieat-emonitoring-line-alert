@@ -14,8 +14,8 @@ function init(){
  #emccReview summary{border-left:4px solid ${chem?'#537b35':'#e4002b'};padding-left:10px}
  #emccRecipient{grid-column:1/-1}
  `;document.head.append(style);
- const review=document.createElement('details'),card=document.createElement('div');
- review.id='emccReview';card.id='emccReport';review.className=card.className='emccBrief';
+ const review=document.createElement('details');
+ review.id='emccReview';review.className='emccBrief';
  const options='<option value="field">เจ้าหน้าที่หน้างาน</option><option value="management">ผู้บริหาร</option><option value="public">ประชาชน</option>';
  review.innerHTML='<summary>ประเมินผลกระทบและเหตุร่วม · <span></span></summary><div class="fields"><label>ประเภทเหตุสำหรับสรุป<select id="emccType"><option>'+ (chem?'สารเคมีรั่วไหล':'เพลิงไหม้')+'</option><option>เพลิงไหม้ร่วมกับสารเคมีรั่วไหล</option></select></label></div><article></article>';
  const fields={time:'วันและเวลาเกิดเหตุ',state:'สถานการณ์ล่าสุดและเวลารายงาน',...(chem?{}:{substance:'สารที่เกี่ยวข้อง · CAS / UN / ปริมาณ / สถานะยืนยัน',sds:'เอกสาร SDS / แหล่งอ้างอิง'}),smoke:'กลุ่มควันและทิศทางที่สังเกต',toxic:'การกระจายของสารพิษ',heat:'รังสีความร้อน',blast:'ความเสี่ยงการระเบิด',model:'ผล ALOHA เพิ่มเติม · เกณฑ์ / ระยะ / เวลา / ที่มา',measure:'ผลตรวจจริง · สถานี / ค่า / หน่วย / เวลา',people:'ชุมชน โรงเรียน และกลุ่มเปราะบางที่ตรวจสอบแล้ว',action:'ข้อแนะนำจากผู้บัญชาการเหตุการณ์',notice:'ข้อความและพื้นที่ที่อนุมัติให้แจ้งประชาชน',source:'หน่วยงานผู้ออกประกาศและเวลา'};
@@ -24,10 +24,10 @@ function init(){
   const label=document.createElement('label'),el=document.createElement('textarea');
   el.rows=2;el.maxLength=500;el.placeholder='รอยืนยัน';label.append(title,el);review.querySelector('.fields').append(label);inputs[key]=el;
  }
- card.innerHTML='<header>รายงานสรุปตามผู้รับ</header><div class="fields"><label>ผู้รับรายงาน<select>'+options+'</select></label><label>กรณีรายงาน<select>'+mode.innerHTML+'</select></label></div><article></article><button type="button">พิมพ์ / บันทึก PDF เฉพาะฉบับนี้</button>';
+
  const recipient=document.createElement('select');recipient.id='emccRecipient';recipient.setAttribute('aria-label','ผู้รับข้อความ LINE');recipient.innerHTML=options;
- const modes=$('emergencyModes');if(modes){($('coverageIncidentStatus')||modes).after(review);review.querySelector('label').remove()}else home.prepend(review);report.prepend(card);mode.before(recipient);
- const [audience,kind]=card.querySelectorAll('select'),type=modes?$('coverageIncidentType'):$('emccType');
+ const modes=$('emergencyModes');if(modes){($('coverageIncidentStatus')||modes).after(review);review.querySelector('label').remove()}else home.prepend(review);mode.before(recipient);
+ const type=modes?$('coverageIncidentType'):$('emccType');
  const showField=key=>!modes||!(document.documentElement.dataset.emergency==='fire'&&key==='toxic'||document.documentElement.dataset.emergency==='chemical'&&['smoke','heat'].includes(key));
  const base=window.ieatBuildRiskMapMessage;
  let last='';
@@ -77,11 +77,11 @@ function init(){
   review.querySelector('span').textContent=type.value;
   const wait='โปรดวิเคราะห์พื้นที่และรอข้อมูลพร้อมก่อนจัดทำรายงาน';
   review.querySelector('article').textContent=ready(c)?gis(c).join('\n'):wait;
-  audience.value=recipient.value;kind.value=mode.value;
+
   const msg=build(c,mode.value,recipient.value);
   const reason=ready(c)?'กรอกข้อความที่อนุมัติและหน่วยงานพร้อมเวลาในหน้าวิเคราะห์ก่อน':' '+wait;
-  card.querySelector('article').textContent=msg||reason;
-  card.querySelector('button').disabled=!msg;
+
+
   $('riskMapLineText').value=msg;$('riskMapLineCopy').disabled=!msg;
   $('riskMapLineStatus').textContent=msg?'ตรวจสอบข้อมูลและผู้รับก่อนคัดลอก':reason;
  }
@@ -90,8 +90,8 @@ function init(){
  review.append(reset);
  window.addEventListener('emcc-mode-changed',()=>{for(const key of ['notice','source','model','action'])inputs[key].value='';draw()});
  review.oninput=recipient.onchange=draw;
- audience.onchange=()=>{recipient.value=audience.value;draw()};
- kind.onchange=()=>{mode.value=kind.value;mode.dispatchEvent(new Event('change'))};
+
+
  mode.addEventListener('change',draw);
  window.ieatUpdateRiskMapCase=draw;
  window.addEventListener('ieat-coverage-context-updated',draw);
@@ -99,15 +99,6 @@ function init(){
  $('riskMapLineCopy').onclick=async()=>{
   draw();const out=$('riskMapLineText');if(!out.value)return;
   try{await navigator.clipboard.writeText(out.value);$('riskMapLineStatus').textContent='คัดลอกแล้ว'}catch{out.focus();out.select();$('riskMapLineStatus').textContent='กด Ctrl+C เพื่อคัดลอก'}
- };
- card.querySelector('button').onclick=()=>{
-  draw();if(!ready(window.ieatCoverageReport)||card.querySelector('button').disabled)return;
-  const win=window.open('','_blank');if(!win)return;
-  win.opener=null;win.document.title='EMCC · '+audience.selectedOptions[0].text;
-  const fonts=document.querySelector('link[href*="Noto+Sans+Thai+Looped"]');
-  if(fonts)win.document.head.append(fonts.cloneNode(true));
-  win.document.body.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.35 "Noto Sans Thai Looped","Nunito Sans",Sarabun,sans-serif;color:#333;margin:24px';
-  win.document.body.textContent=card.querySelector('article').textContent;win.document.fonts.ready.then(()=>win.print());
  };
  draw();
 }
