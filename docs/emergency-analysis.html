@@ -5964,6 +5964,19 @@ html.chemical-report-view:not(.fire-map-expanded) body #riskmapOverviewPanel .co
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();</script><style id="ea-clean-layout">
+@layer analysisSurface {
+ #riskmapOverviewPanel :is(.report-workspace-controls,#coverageMap,#coverageMapView,#chemicalMapColumn,#riskCoverage,#chemicalAloha),
+ #riskmapOverviewPanel :is(#riskCoverage,#chemicalAloha) :is(form,section,article,details,fieldset,summary,p,button,div,label){
+  border:0!important;box-shadow:none!important
+ }
+ #riskmapOverviewPanel :is(#riskCoverage,#chemicalAloha) :is(input:not([type=radio],[type=checkbox],[type=range]),select,textarea){
+  border:0!important;border-bottom:1px solid #aab6c1!important;border-radius:0!important;box-shadow:none!important;background-color:#f7f9fb!important
+ }
+ #riskmapOverviewPanel :is(#riskCoverage,#chemicalAloha) :focus-visible{outline:2px solid #0085ad!important;outline-offset:2px!important}
+ #riskmapOverviewPanel #coverageIncidentForm .fire-radius-presets button[aria-pressed=true]{background:#d5ebfa!important;color:#222!important}
+ #riskmapOverviewPanel #coverageIncidentForm .fire-radius-presets button{border-radius:20px!important}
+}
+
 html.chemical-report-view[data-emergency] body #riskmapOverviewPanel :is(#riskCoverage,#coverageMap,#chemicalMapColumn,#coverageMapView,#coverageIncidentForm,#chemicalInitialInfo,#chemicalAloha,#emccReview,#fireSelectedIncidentSummary,.coverage-incident-controls,.fire-advanced-location,.chemical-radius-advanced,.chemical-extra-fields,.dss-auxiliary-search,.fire-analysis-settings,.aloha-workspace,.aloha-simple-step,.fire-location-primary,.fire-radius-field,.chemical-initial-grid,.chemical-one-click-note,.chemical-initial-note,.fire-advanced-location-content,.fire-buffer-results){
  border:0!important;box-shadow:none!important;border-radius:0!important}
 html.chemical-report-view[data-emergency] body #riskmapOverviewPanel #riskCoverage #coverageIncidentForm{padding:0 10px!important}
