@@ -2,6 +2,25 @@
 <html lang="th">
 <head>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@300;400;500;600;700&amp;family=Nunito+Sans:wght@300;400;500;600;700&amp;family=Sarabun:wght@300;400;500;600;700&amp;display=swap">
+<style id="incident-button-colors">
+@layer incidentButtons {
+  #emccLocalSidebar #chemicalTabAnalysis[aria-selected="true"] {
+    background:#c8edcf!important;
+    box-shadow:inset 4px 0 #11862f!important;
+  }
+  #emccLocalSidebar #chemicalTabAnalysis[aria-selected="true"] span {color:#163b22!important}
+  #riskCoverage #coverageOpenReport {
+    background:#11862f!important;
+    border:1px solid #11862f!important;
+    color:white!important;
+    -webkit-text-fill-color:white!important;
+    font-size:14px!important;
+    opacity:1!important;
+  }
+  #riskCoverage #coverageOpenReport:enabled:hover {background:#096927!important}
+  #riskCoverage #coverageOpenReport:disabled {background:#54745c!important;border-color:#54745c!important}
+}
+</style>
 <style id="emergency-type">@layer emccTrendPanels{
 :is(#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel){
  background:#fff!important;border:1px solid #a6ada8!important;border-radius:0!important;box-shadow:none!important;padding:12px!important;box-sizing:border-box!important;min-width:0!important}
@@ -99,10 +118,10 @@ html:not([data-ea-stage="0"]) #riskCoverage #eaSite,html:not([data-ea-stage="1"]
 #riskCoverage .fire-location-search-row input{flex:1!important;width:0!important;min-width:0!important}
 #riskCoverage #coverageOpenReport{width:auto!important;min-width:72px!important;white-space:nowrap!important}
 #riskCoverage #coveragePickIncident{display:block!important;width:auto!important;background:transparent!important;color:#11862f!important;font-weight:600!important;box-shadow:none!important;padding:3px!important}
-#coveragePickIncident:before{content:"⌖  ";font-size:20px}
+
 #riskCoverage #fireSelectedIncidentSummary:not([hidden]){display:grid!important;gap:5px!important;padding:12px!important;background:#edf8ef!important;border-radius:12px!important}
 #riskCoverage #fireSelectedIncidentSummary strong{color:#11862f!important}
-#fireSelectedIncidentSummary strong:before{content:"✓  "}
+
 #riskCoverage #fireSelectedIncidentSummary span{font-weight:600!important;font-size:15px!important}
 #eaFoot{display:flex;gap:10px;position:sticky;bottom:-18px;padding:12px 0 16px;background:white!important;z-index:3;margin-top:auto}
 #riskCoverage #eaNext{flex:1;background:#11862f!important;color:white!important;font-size:16px!important;font-weight:600!important;padding:12px!important;min-height:46px!important;border-radius:10px!important}
@@ -6321,8 +6340,7 @@ function organizeAnalysis(){
  footer.innerHTML='<button type="button" id="eaBack">← ย้อนกลับ</button><button id="eaNext" type="button">ถัดไป →</button>';
  form.after(footer);
  const next=$('eaNext'),back=$('eaBack');
- const pin=$('coveragePickIncident');
- pin.textContent='เลือกจุดบนแผนที่';$('coverageFactoryMatches').after(pin);
+
  const selected=$('fireSelectedIncidentSummary');
  const fire='<path fill="#ff6349" d="M24 3c3 14-17 15-17 29a17 17 0 0 0 34 0c0-9-5-15-9-18 1 5-1 8-4 10 2-8 0-16-4-21Z"/><path fill="#ffbd62" d="M24 25c-1 6-8 9-8 15a8 8 0 1 0 16 0c0-7-5-9-8-15Z"/>';
  const flask='<path d="M17 5h14m-11 1v14L6 42q-2 4 4 4h28q6 0 4-4L28 20V6" fill="none" stroke="#eea209" stroke-width="4" stroke-linecap="round"/><path fill="#ffb313" d="M14 29h20l9 16H5Z"/><circle cx="23" cy="34" r="2" fill="white"/><circle cx="30" cy="40" r="2" fill="white"/>';
