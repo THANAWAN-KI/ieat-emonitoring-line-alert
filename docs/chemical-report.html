@@ -5518,4 +5518,217 @@ html.chemical-report-view body #riskmapOverviewPanel #coverageIncidentForm #fire
 })();
 </script>
 
+<style id="chemical-riskmap-unified-theme-20261215">
+/* Chemical Report visual system aligned with DSS RiskMap typography and panel language. */
+html.chemical-report-view{
+  --chemical-primary:#537b35;
+  --chemical-secondary:#8ec06c;
+  --chemical-pale:#f2f7ed;
+  --chemical-border:#a6ada8;
+  --chemical-ink:#333333;
+  --chemical-white:#ffffff;
+  font-family:Sarabun,Tahoma,"Noto Sans Thai",sans-serif!important;
+}
+html.chemical-report-view body,
+html.chemical-report-view body *{
+  font-family:Sarabun,Tahoma,"Noto Sans Thai",sans-serif!important;
+}
+html.chemical-report-view body{
+  margin:0!important;
+  background:#fff!important;
+  color:#333!important;
+  font-size:14px!important;
+  line-height:1.6!important;
+}
+html.chemical-report-view body :is(h1,h2,h3,h4,h5,h6,p,label,summary,button,input,select,textarea,table,th,td,li,a,small,strong,span){
+  font-family:Sarabun,Tahoma,"Noto Sans Thai",sans-serif!important;
+}
+html.chemical-report-view body :is(#riskCoverage,#coverageMap,#coverageIncidentForm,#riskmapReportPanel,#emergencyReportPage,#riskMapLinePanel,#chemicalAloha,#dssEquipmentNearby,#coverageChemicalSearch,#coverageAuxiliarySearch,#fireExternalPlaces){
+  border-color:var(--chemical-border)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html.chemical-report-view body :is(#riskCoverage,#riskmapReportPanel,#emergencyReportPage,#riskMapLinePanel,#chemicalAloha,#dssEquipmentNearby,#coverageChemicalSearch,#coverageAuxiliarySearch,#fireExternalPlaces){
+  background:#fff!important;
+  color:var(--chemical-ink)!important;
+}
+html.chemical-report-view body :is(#coverageIncidentForm,#chemicalInitialInfo,.chemical-extra-fields,.chemical-radius-advanced,.fire-advanced-location,.dss-auxiliary-search,#fireSelectedIncidentSummary,.chemical-quick-guide,.chemical-quick-guide .quick-step,#chemicalAloha .aloha-simple-step,#chemicalAloha .aloha-workspace,#chemicalAloha details){
+  border-color:#d5e2cc!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html.chemical-report-view body :is(.chemical-quick-guide,#chemicalInitialInfo,#fireSelectedIncidentSummary,#chemicalAloha .aloha-simple-step){
+  background:var(--chemical-pale)!important;
+}
+html.chemical-report-view body :is(#coverageIncidentTitle,#coverageReportTitle,#riskMapLineTitle,#chemicalAloha h2,#chemicalAloha h3){
+  color:var(--chemical-ink)!important;
+  font-family:Sarabun,Tahoma,"Noto Sans Thai",sans-serif!important;
+}
+html.chemical-report-view body :is(#coverageFactoryGuide,#coverageReportHint,.chemical-one-click-note,#chemicalAloha .aloha-intro){
+  color:#5d665c!important;
+}
+html.chemical-report-view body :is(#coverageIncidentForm input,#coverageIncidentForm select,#coverageIncidentForm textarea,#chemicalAloha input,#chemicalAloha select,#chemicalAloha textarea,#riskMapLinePanel input,#riskMapLinePanel select,#riskMapLinePanel textarea,#dssEquipmentNearby input,#dssEquipmentNearby select){
+  border:1px solid #b8c7b0!important;
+  border-radius:0!important;
+  background:#fff!important;
+  color:#333!important;
+  font-size:14px!important;
+}
+html.chemical-report-view body :is(#coverageIncidentForm input,#coverageIncidentForm select,#coverageIncidentForm textarea,#chemicalAloha input,#chemicalAloha select,#chemicalAloha textarea,#riskMapLinePanel input,#riskMapLinePanel select,#riskMapLinePanel textarea,#dssEquipmentNearby input):focus{
+  outline:2px solid #8ec06c!important;
+  outline-offset:1px!important;
+  border-color:#537b35!important;
+}
+html.chemical-report-view body :is(#coverageIncidentForm button,#riskMapLinePanel button,#dssEquipmentNearby button,#chemicalAloha .aloha-actions button,#chemicalAloha button[type="submit"],#emergencyReportPage .report-download-toolbar button,#emergencyReportPage button){
+  min-height:40px;
+  border:1px solid #537b35!important;
+  border-radius:0!important;
+  background:#537b35!important;
+  background-image:none!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  box-shadow:none!important;
+  font-family:Sarabun,Tahoma,"Noto Sans Thai",sans-serif!important;
+  font-size:14px!important;
+  font-weight:500!important;
+}
+html.chemical-report-view body :is(#coverageIncidentForm button:hover:enabled,#riskMapLinePanel button:hover:enabled,#dssEquipmentNearby button:hover:enabled,#chemicalAloha button:hover:enabled,#emergencyReportPage button:hover:enabled){
+  background:#416329!important;
+  border-color:#416329!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html.chemical-report-view body :is(#coverageIncidentForm button:disabled,#riskMapLinePanel button:disabled,#dssEquipmentNearby button:disabled,#chemicalAloha button:disabled,#emergencyReportPage button:disabled){
+  opacity:.48!important;
+}
+html.chemical-report-view body #coverageIncidentForm #fireApplyRadius,
+html.chemical-report-view body #coverageIncidentForm .report-search-actions #coverageOpenReport{
+  background:#537b35!important;
+  border-color:#537b35!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html.chemical-report-view body #coverageIncidentForm .fire-step{
+  color:#333!important;
+  font-size:14px!important;
+  font-weight:500!important;
+}
+html.chemical-report-view body #coverageIncidentForm .fire-step>span,
+html.chemical-report-view body .chemical-quick-guide .quick-number{
+  background:#8ec06c!important;
+  color:#263b1b!important;
+}
+html.chemical-report-view body .chemical-quick-guide .quick-step[aria-current="step"]{
+  background:#f2f7ed!important;
+  border-color:#537b35!important;
+}
+html.chemical-report-view body .chemical-quick-guide .quick-step[aria-current="step"] .quick-number,
+html.chemical-report-view body .chemical-quick-guide .quick-step[data-done="true"] .quick-number{
+  background:#537b35!important;
+  color:#fff!important;
+}
+html.chemical-report-view body #emccLocalSidebar,
+html.chemical-report-view body #emccLocalSidebar a[data-nav]{
+  font-family:Sarabun,Tahoma,"Noto Sans Thai",sans-serif!important;
+}
+html.chemical-report-view body #emccLocalSidebar a[data-nav][aria-current="page"],
+html.chemical-report-view body #emccLocalSidebar a[data-nav][aria-selected="true"]{
+  background:#537b35!important;
+  border-color:#537b35!important;
+  color:#fff!important;
+}
+html.chemical-report-view body #emccLocalSidebar a[data-nav]:focus-visible,
+html.chemical-report-view body a:focus-visible,
+html.chemical-report-view body button:focus-visible{
+  outline:2px solid #8ec06c!important;
+  outline-offset:2px!important;
+}
+html.chemical-report-view body a:not(.esri-widget a){
+  text-decoration-color:#8ec06c;
+}
+html.chemical-report-view body #riskMapLinePanel{
+  border:1px solid var(--chemical-border)!important;
+  border-radius:0!important;
+  background:#fff!important;
+}
+html.chemical-report-view body #riskMapLineCopy{
+  background:#537b35!important;
+  border-color:#537b35!important;
+  color:#fff!important;
+}
+html.chemical-report-view body #coverageIncidentStatus:not(:empty){
+  border-left:3px solid #537b35!important;
+  background:#f2f7ed!important;
+  color:#333!important;
+}
+html.chemical-report-view body #fireSelectedIncidentSummary{
+  border:1px solid #d5e2cc!important;
+  background:#f2f7ed!important;
+}
+html.chemical-report-view body #chemicalAloha{
+  border:1px solid var(--chemical-border)!important;
+  border-radius:0!important;
+  background:#fff!important;
+  color:#333!important;
+  font-family:Sarabun,Tahoma,"Noto Sans Thai",sans-serif!important;
+}
+html.chemical-report-view body #chemicalAloha header{
+  border-bottom:1px solid var(--chemical-border)!important;
+}
+html.chemical-report-view body #chemicalAloha :is(summary,legend){
+  color:#537b35!important;
+  font-family:Sarabun,Tahoma,"Noto Sans Thai",sans-serif!important;
+}
+html.chemical-report-view body #chemicalAloha .aloha-note{
+  border-left-color:#8ec06c!important;
+  background:#f2f7ed!important;
+  color:#333!important;
+}
+html.chemical-report-view body #chemicalAloha #alohaBadge{
+  border:1px solid #d5e2cc!important;
+  background:#f2f7ed!important;
+  color:#416329!important;
+}
+html.chemical-report-view body #coverageNearbyResults{
+  display:none!important;
+  visibility:hidden!important;
+  max-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  overflow:hidden!important;
+}
+/* Keep the incident's hazard-class colours and map symbology meaningful; only UI accents change. */
+@media(max-width:850px){
+  html.chemical-report-view body #riskmapOverviewPanel .coverage-map-layout{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+</style>
+<script id="chemical-riskmap-report-frame-theme-20261215">
+(()=>{
+ const frame=document.getElementById('emergencyReportFrame');
+ if(!frame)return;
+ const apply=()=>{
+  try{
+   const doc=frame.contentDocument;
+   if(!doc?.head)return;
+   let style=doc.getElementById('chemical-riskmap-report-font-theme');
+   if(!style){style=doc.createElement('style');style.id='chemical-riskmap-report-font-theme';doc.head.append(style);}
+   style.textContent=`
+    html,body,body *{font-family:Sarabun,Tahoma,"Noto Sans Thai",sans-serif!important}
+    html,body{font-size:14px!important;line-height:1.6!important;color:#333!important;background:#fff!important}
+    a{color:#537b35!important}
+    :is(header,.report-header,.report-title){border-color:#537b35!important}
+    :is(button,.report-download-toolbar button){font-family:Sarabun,Tahoma,"Noto Sans Thai",sans-serif!important}
+    table{border-color:#a6ada8!important}
+    th{background:#f2f7ed!important;color:#333!important;font-weight:400!important}
+    td,th{border-color:#a6ada8!important}
+   `;
+  }catch(_){}
+ };
+ frame.addEventListener('load',apply);
+ if(frame.contentDocument?.readyState==='complete')apply();
+})();
+</script>
 </body></html>
