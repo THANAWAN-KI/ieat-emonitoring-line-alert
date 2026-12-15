@@ -2,7 +2,45 @@
 <html lang="th">
 <head>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@300;400;500;600;700&amp;family=Nunito+Sans:wght@300;400;500;600;700&amp;family=Sarabun:wght@300;400;500;600;700&amp;display=swap">
-<style id="emergency-type">@layer trendLayout{
+<style id="emergency-type">@layer emccTrendPanels{
+:is(#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel){
+ background:#fff!important;border:1px solid #a6ada8!important;border-radius:0!important;box-shadow:none!important;padding:12px!important;box-sizing:border-box!important;min-width:0!important}
+:is(#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel) :is(.eaSectionHead,.section-head){
+ display:flex!important;align-items:center!important;gap:8px!important;background:transparent!important;border:0!important;border-bottom:1px dashed #a6ada8!important;padding:0 0 10px!important;margin:0!important;min-height:39px!important;box-sizing:border-box!important;grid-column:1/-1}
+.eaSectionHead>span,#eaNearby .uc-title-icon{display:grid!important;place-items:center!important;width:28px!important;height:28px!important;flex:0 0 28px!important;box-sizing:border-box!important;border:1px solid #333!important;border-radius:0!important;background:#e0eff0!important}
+:is(#riskCoverage,#riskmapReportPanel,#chemicalLineTabPanel) .eaSectionHead :is(h2,h3){
+ display:block!important;background:transparent!important;color:#171717!important;border:none!important;margin:0!important;padding:0!important;font:700 14px/1.45 "Avenir Next","Noto Sans Thai Looped","Nunito Sans",Arial,sans-serif!important}
+:is(#riskCoverage,#riskmapReportPanel,#chemicalLineTabPanel) :is(.eaSectionHead h2,.eaSectionHead h3)::before{display:none!important}
+#riskCoverage #eaSite,#riskCoverage #eaRun,#riskCoverage #eaOutput,#eaLineControls,#riskmapReportPanel #fireReportStatus,#riskmapReportPanel .report-download-toolbar,#riskCoverage #chemicalAloha{
+ background:#fff!important;border:1px solid #dadce2!important;box-shadow:none!important;border-radius:10px!important;margin:12px 0 0!important;padding:12px!important;box-sizing:border-box!important;min-width:0!important;width:100%!important}
+#riskCoverage #eaSite .fire-step,#riskCoverage #eaRun .fire-step,#riskCoverage #eaSite legend,#riskCoverage #eaRun label,#eaLineControls label,#riskMapLinePanel label{
+ font-size:12px!important;font-weight:600!important;line-height:1.4!important;margin:0 0 5px!important;padding:0!important;color:#171717!important}
+#riskCoverage #eaSite #emergencyModes{gap:8px!important;margin:0 0 14px!important}
+#riskCoverage #eaSite #emergencyModes label{border:1px solid #dadce2!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;min-height:74px!important}
+#riskCoverage #eaSite #emergencyModes label:has(:checked){border:1px solid #11862f!important;background:#f2faf4!important}
+#riskCoverage #emergencyModes label span{font-size:12px!important;font-weight:600!important}
+#riskCoverage :is(input:not([type=radio],[type=checkbox],[type=range]),select,textarea),#eaLineControls select,#riskMapLineText{
+ background:white!important;border:1px solid #dadce2!important;border-radius:0!important;box-shadow:none!important;min-width:0!important;padding:8px 12px!important;box-sizing:border-box!important;color:#171717!important;font-size:12px!important;font-weight:600!important;line-height:1.4!important}
+#riskCoverage :is(input:not([type=radio],[type=checkbox]),select),#eaLineControls select{height:44px!important}
+#riskCoverage #coverageOpenReport,#riskCoverage #eaBack,#riskCoverage #eaNext,#riskMapLineCopy,#riskmapReportPanel .report-download-toolbar button,#riskCoverage .fire-radius-presets button{
+ border:1px solid #a6ada8!important;border-radius:0!important;box-shadow:none!important;min-height:42px!important;font-size:13px!important;font-weight:600!important;background:white!important;color:#171717!important}
+#riskCoverage #eaNext,#riskMapLineCopy:enabled,#riskCoverage .fire-radius-presets button[aria-pressed=true],#riskmapReportPanel #dashboardDownloadImage:enabled{color:#fff!important;background:#11862f!important;border-color:#11862f!important}
+#riskCoverage #eaFoot{bottom:-12px!important;padding:12px 0!important}
+#riskCoverage #eaSite #coveragePickIncident{min-height:30px!important;margin:4px 0!important;box-shadow:none!important}
+#riskCoverage #eaSite .fire-advanced-location{border-top:1px dashed #a6ada8!important;border-radius:0!important;padding:9px 0 0!important;margin:8px 0 0!important}
+#riskCoverage #eaLive,#chemicalLineTabPanel>p,#riskMapLineStatus,#coverageReportHint{padding:0!important;margin:10px 0 0!important;background:none!important;box-shadow:none!important;border:0!important;font-size:13px!important;line-height:1.5!important}
+#chemicalLineTabPanel #riskMapLinePanel{display:block!important;margin:0!important;padding:0!important;border:none!important;box-shadow:none!important;min-width:0!important;max-width:none!important;width:100%!important}
+#eaLineControls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#eaLineControls>div{display:flex!important;flex-direction:column!important;min-width:0!important}
+#eaLineControls select{width:100%!important}
+#riskMapLinePanel label[for=riskMapLineText]{display:block!important;margin-top:16px!important}
+#riskMapLineText{width:100%!important;min-height:220px!important;font-size:14px!important;font-weight:400!important;line-height:1.6!important}
+#riskMapLineCopy{margin-top:10px!important;padding:8px 14px!important}
+#riskmapReportPanel #fireReportStatus{display:block!important;font-size:13px!important;line-height:1.5!important;height:auto!important}
+#riskmapReportPanel .report-workspace-bottom[hidden]{display:none!important}
+@media(max-width:620px){#eaLineControls{grid-template-columns:1fr}#riskCoverage #eaSite .fire-location-search-row{flex-wrap:wrap!important}#riskCoverage #eaSite #coverageFactoryQuery{flex-basis:100%!important;width:100%!important}}
+}
+@layer trendLayout{
 html body #chemicalGeoHubHeader{--offset:0px;box-sizing:border-box!important;position:relative!important;left:auto!important;right:auto!important;top:0!important;margin:0 0 0 calc(-1 * var(--offset))!important;width:calc(100% + var(--offset))!important;max-width:none!important;padding:10px 20px!important;z-index:40}
 @media(min-width:761px){html.emcc-local-sidebar:not(.fire-map-expanded) body #chemicalGeoHubHeader{--offset:var(--emcc-side-space)}}
 #chemicalGeoHubHeader .unified-brand-row{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:42px;box-sizing:border-box}
@@ -6410,4 +6448,35 @@ html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm .fire-radi
 @media(max-width:999px){html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
 html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>.eaForm{order:-1!important;grid-column:1!important;grid-row:auto!important}
 html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>.eaMap{order:0!important;grid-column:1!important;grid-row:auto!important}}
-</style><script defer src="./emcc-incident-brief.js?v=compact07"></script></body></html>
+</style><script defer src="./emcc-incident-brief.js?v=compact07"></script><script>(()=>{
+ const get=id=>document.getElementById(id);
+ function heading(title,path){
+  const head=document.createElement('div');head.className='eaSectionHead';
+  head.innerHTML='<span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" stroke="#333" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg></span>';
+  head.append(title);return head;
+ }
+ function mount(){
+  const title=get('eaStageTitle'),panel=get('riskmapReportPanel'),line=get('chemicalLineTabPanel'),recipient=get('emccRecipient');
+  if(!title||!panel||!line||title.closest('.eaSectionHead'))return;
+  const form=get('coverageIncidentForm');
+  form.prepend(heading(title,'M3 20V4m0 16h18M6 15l5-6 4 3 6-8M16 4h5v5'));
+  const reportTitle=document.createElement('h2');reportTitle.textContent='รายงานเหตุฉุกเฉิน';
+  panel.prepend(heading(reportTitle,'M5 2h10l4 4v16H5zM14 2v5h5M8 11h8M8 15h8M8 19h5'));
+  const reportStatus=get('fireReportStatus');reportStatus.setAttribute('role','status');
+  const headingLine=get('riskMapLineTitle');headingLine.textContent='ข้อความสำหรับส่งทาง LINE';
+  line.prepend(heading(headingLine,'M3 4h18v13H10l-5 4v-4H3zM7 9h10M7 13h7'));
+  if(recipient){
+   const kind=get('riskMapCase'),controls=document.createElement('div');
+   controls.id='eaLineControls';
+   const recLabel=document.createElement('label');recLabel.htmlFor=recipient.id;recLabel.textContent='ผู้รับข้อความ';
+   const kindLabel=line.querySelector('label[for="riskMapCase"]');
+   const textLabel=line.querySelector('label[for="riskMapLineText"]');
+   textLabel.textContent='ตัวอย่างข้อความ';
+   kindLabel.before(controls);
+   for(const [label,input] of [[recLabel,recipient],[kindLabel,kind]]){
+    const field=document.createElement('div');field.append(label,input);controls.append(field);
+   }
+  }
+ }
+ if(document.readyState==='complete')mount();else window.addEventListener('load',mount,{once:true});
+})();</script></body></html>
