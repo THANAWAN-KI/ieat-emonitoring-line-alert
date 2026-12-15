@@ -2,25 +2,46 @@
 <html lang="th">
 <head>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@300;400;500;600;700&amp;family=Nunito+Sans:wght@300;400;500;600;700&amp;family=Sarabun:wght@300;400;500;600;700&amp;display=swap">
-<style id="incident-button-colors">
-@layer incidentButtons {
-  #emccLocalSidebar #chemicalTabAnalysis[aria-selected="true"] {
-    background:#c8edcf!important;
-    box-shadow:inset 4px 0 #11862f!important;
-  }
-  #emccLocalSidebar #chemicalTabAnalysis[aria-selected="true"] span {color:#163b22!important}
-  #riskCoverage #coverageOpenReport {
-    background:#11862f!important;
-    border:1px solid #11862f!important;
-    color:white!important;
-    -webkit-text-fill-color:white!important;
-    font-size:14px!important;
-    opacity:1!important;
-  }
-  #riskCoverage #coverageOpenReport:enabled:hover {background:#096927!important}
-  #riskCoverage #coverageOpenReport:disabled {background:#54745c!important;border-color:#54745c!important}
+<style id="incident-monitor-detail">
+@layer monitorDetail {
+#emccLocalSidebar {background:white!important;border:1px solid #d4dcd8!important;box-shadow:none!important;border-radius:14px!important}
+#emccLocalSidebar a[data-nav]{background:white!important;box-shadow:none!important;border:1px solid transparent!important;border-radius:10px!important;color:#252b2d!important}
+#emccLocalSidebar a[data-nav]:hover{background:#f0f5f6!important}
+#emccLocalSidebar a[data-nav][aria-selected=true]{background:#dceef6!important;border-color:#8db9ca!important;box-shadow:inset 4px 0 #39768c!important}
+#emccLocalSidebar a[data-nav] span{font-size:14px!important;color:#252b2d!important;font-weight:400!important}
+.eaSectionHead>span,#eaNearby .uc-title-icon{background:#8db9ca!important;border:1px solid #333!important}
+.eaSectionHead :is(h2,h3),#eaNearby #fireExternalTitle{font-size:16px!important;font-weight:500!important;color:#222!important}
+#riskCoverage :is(#eaSite,#eaRun,#eaOutput),#eaNearby .trend-controls,#eaLineControls{
+ background:#f4f8fa!important;border:1px solid #bdcdd4!important;border-radius:8px!important;padding:12px!important;box-shadow:none!important}
+#eaSite :is(input:not([type=radio]),button),#eaNearby .trend-controls :is(input,select),#eaLineControls select,#riskMapLineText,#riskMapLineCopy,#eaNext,#eaBack{
+ box-sizing:border-box!important;box-shadow:none!important;border:1px solid #a6ada8!important;border-radius:6px!important;background:white!important;color:#222!important;font-size:14px!important;font-weight:400!important}
+#eaSite input:not([type=radio]),#eaLineControls select,#eaNearby .trend-controls :is(input,select){height:44px!important;padding:8px 10px!important}
+#eaSite :is(#coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#coveragePickIncident),#riskMapLineCopy,#eaNext{
+ background:#11862f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #10752c!important;min-height:44px!important;padding:8px 12px!important;opacity:1!important;line-height:1.45!important}
+#eaSite #coveragePickIncident,#eaBack{background:#dceef6!important;border-color:#8db9ca!important;color:#222!important;-webkit-text-fill-color:#222!important}
+#eaSite .coverage-place-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#eaSite .coverage-place-actions button{margin:0!important;width:100%!important;min-width:0!important;white-space:normal!important}
+#eaSite :is(#coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport):enabled:hover,#riskMapLineCopy:enabled:hover,#eaNext:enabled:hover{background:#0a6927!important}
+#eaSite :is(#coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport):disabled,#riskMapLineCopy:disabled,#eaNext:disabled{background:#536b60!important;border-color:#536b60!important;cursor:not-allowed!important}
+#emergencyModes label{border-radius:6px!important;background:#fff!important;border:1px solid #bac6cc!important}
+#emergencyModes label:has(:checked),#fireSelectedIncidentSummary{background:#e7f5eb!important;border:1px solid #11862f!important;border-radius:6px!important}
+#eaSite #coverageFactoryMatches:has(button){background:#fff!important;padding:0!important;max-height:260px!important;overflow:auto!important;border:1px solid #a6ada8!important;border-radius:6px!important;scrollbar-width:thin}
+#eaSite #coverageFactoryMatches button,#eaNearby #fireExternalList .fire-result-row{width:100%!important;text-align:left!important;box-shadow:none!important;margin:0!important;border:none!important;border-bottom:1px solid #d8e1e5!important;border-radius:0!important;padding:10px 12px!important;background:white!important;color:#222!important;line-height:1.5!important}
+#eaSite #coverageFactoryMatches button{display:block!important;height:auto!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#eaSite #coverageFactoryMatches .factory-meta{display:block!important;color:#526068!important;font-size:14px!important;font-weight:300!important}
+#eaSite #coverageFactoryMatches button:is(:hover,:focus-visible,[aria-selected=true]),#eaNearby #fireExternalList .fire-result-row:is(:hover,:focus-visible,[aria-pressed=true]){background:#dceef6!important;box-shadow:inset 3px 0 #39768c!important}
+#eaNearby #eaMatchCount{background:#dceef6!important;padding:6px 10px!important;border-radius:6px!important;color:#222!important}
+#eaNearby .trend-controls label,#eaSite label,#eaSite summary,#riskMapLinePanel label{font-size:14px!important;font-weight:400!important;color:#222!important}
+#eaNearby .dss-auxiliary-search details{border-bottom:1px solid #d8e1e5!important;box-shadow:none!important}
+#riskMapLinePanel{width:100%!important;max-width:1040px!important;margin:12px auto!important;box-sizing:border-box!important}
+#eaLineControls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-bottom:14px!important;grid-column:1/-1!important}
+#eaLineControls label{margin:0 0 5px!important}
+#riskMapLineText{width:100%!important;min-height:clamp(280px,43vh,580px)!important;padding:14px!important;line-height:1.7!important;resize:vertical!important}
+@media(max-width:620px){#eaLineControls{grid-template-columns:1fr!important}#riskMapLineCopy{width:100%!important}}
+@media(max-width:420px){#eaSite .coverage-place-actions{grid-template-columns:1fr!important}}
 }
 </style>
+
 <style id="emergency-type">@layer emccTrendPanels{
 :is(#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel){
  background:#fff!important;border:1px solid #a6ada8!important;border-radius:0!important;box-shadow:none!important;padding:12px!important;box-sizing:border-box!important;min-width:0!important}
@@ -6483,17 +6504,43 @@ html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapO
   const reportStatus=get('fireReportStatus');reportStatus.setAttribute('role','status');
   const headingLine=get('riskMapLineTitle');headingLine.textContent='ข้อความสำหรับส่งทาง LINE';
   line.prepend(heading(headingLine,'M3 4h18v13H10l-5 4v-4H3zM7 9h10M7 13h7'));
-  if(recipient){
+  const matches=get('coverageFactoryMatches');
+  if(matches){
+   const formatMatches=()=>matches.querySelectorAll('button').forEach(button=>{
+    if(button.childElementCount)return;
+    const parts=button.textContent.split(' · ');
+    if(parts.length<2)return;
+    const meta=document.createElement('span');
+    meta.className='factory-meta';
+    const name=parts.shift();
+    meta.textContent=parts.join(' · ');
+    meta.style.pointerEvents='none';
+    button.replaceChildren(name,meta);
+   });
+   new MutationObserver(formatMatches).observe(matches,{childList:true,subtree:true});
+   formatMatches();
+  }
+  function arrangeLine(recipient){
+   if(get('eaLineControls'))return;
    const kind=get('riskMapCase'),controls=document.createElement('div');
    controls.id='eaLineControls';
    const recLabel=document.createElement('label');recLabel.htmlFor=recipient.id;recLabel.textContent='ผู้รับข้อความ';
-   const kindLabel=line.querySelector('label[for="riskMapCase"]');
-   const textLabel=line.querySelector('label[for="riskMapLineText"]');
+   const kindLabel=document.querySelector('label[for="riskMapCase"]');
+   const textLabel=document.querySelector('label[for="riskMapLineText"]');
+   if(!kindLabel||!textLabel)return;
    textLabel.textContent='ตัวอย่างข้อความ';
    kindLabel.before(controls);
    for(const [label,input] of [[recLabel,recipient],[kindLabel,kind]]){
     const field=document.createElement('div');field.append(label,input);controls.append(field);
    }
+  }
+  if(recipient)arrangeLine(recipient);
+  else {
+   const observer=new MutationObserver(()=>{
+    const field=get('emccRecipient');
+    if(field){observer.disconnect();arrangeLine(field)}
+   });
+   observer.observe(get('riskMapCase').parentNode,{childList:true});
   }
  }
  if(document.readyState==='complete')mount();else window.addEventListener('load',mount,{once:true});
