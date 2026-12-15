@@ -941,8 +941,10 @@
       }
       if(!mapImage)throw Error('ยังบันทึกภาพแผนที่ไม่ได้');
       if(revision!==incidentRevision)return;
-      if(fireSources)context.mapImage=mapImage;
-      frame.contentWindow.dssSetCoverageMapImage(mapImage,context.id);
+      context.mapImage=mapImage;
+      const rendered=await frame.contentWindow.dssSetCoverageMapImage(mapImage,context.id);
+      if(revision!==incidentRevision||context!==window.ieatCoverageReport||context.status==='changed')return;
+      if(rendered===false)throw Error('รายงานไม่สามารถอ่านภาพแผนที่ของเหตุการณ์นี้ได้ กรุณาวิเคราะห์อีกครั้ง');
       context.status='ready';
       window.dispatchEvent(new Event('ieat-coverage-context-updated'));
       if(manual)$('dashboardDownloadImage')?.focus({preventScroll:true});
@@ -1788,7 +1790,9 @@
         const pixels=sampleContext.getImageData(0,0,24,24).data;let brightness=0,visible=0;
         for(let i=0;i<pixels.length;i+=4){const value=(pixels[i]*.299)+(pixels[i+1]*.587)+(pixels[i+2]*.114);brightness+=value;if(value>14)visible++;}
         const mean=brightness/(pixels.length/4);
-        return mean<7&&visible<12?null:result;
+        let variation=0;
+        for(let i=4;i<pixels.length;i+=4)if(i%96&&Math.abs(pixels[i]-pixels[i-4])+Math.abs(pixels[i+1]-pixels[i-3])+Math.abs(pixels[i+2]-pixels[i-1])>6)variation++;
+        return (mean<7&&visible<12)||variation<4?null:result;
       };
       let shot=await takeStableShot();
       if(!shot){
@@ -1796,7 +1800,7 @@
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         shot=await takeStableShot();
       }
-      if(!shot)throw Error('ภาพแผนที่จากหน้าแผนที่จริงยังเป็นสีดำ กรุณารอให้ชั้นข้อมูลโหลดครบแล้วลองอีกครั้ง');
+      if(!shot)throw Error('ภาพแผนที่ยังว่างหรือเป็นสีดำ กรุณารอให้ชั้นข้อมูลโหลดครบแล้วลองอีกครั้ง');
       if(!callout)return shot.dataUrl;
       // ArcGIS screenshots omit HTML overlays. Paint the same label and leader onto the exported map.
       const image=new Image();image.src=shot.dataUrl;await image.decode();
