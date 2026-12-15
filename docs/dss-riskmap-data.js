@@ -392,7 +392,10 @@
     if(fireAnalysis)externalLayer.visible=true;
     updateBufferVisibility();
     const limit=$('eaDistance')?visible.length:50;
-    if($('eaMatchCount'))$('eaMatchCount').textContent='แสดง '+number(visible.length)+' จาก '+number(bufferRecords.length)+' รายการ'+(maxDistance>0?' · เฉพาะจุดที่มีระยะทาง':'');
+    if($('eaMatchCount')){
+      const total=el('strong',number(visible.length),'eaTotal');
+      $('eaMatchCount').replaceChildren('แสดง ',total,' จาก '+number(bufferRecords.length)+' รายการ'+(maxDistance>0?' · เฉพาะจุดที่มีระยะทาง':''));
+    }
     for(const row of visible.slice(0,limit)){
       const button=el('button',null,'fire-result-row'), image=el('img');
       image.src=iconUrl(row.category);image.alt='';image.width=30;image.height=30;

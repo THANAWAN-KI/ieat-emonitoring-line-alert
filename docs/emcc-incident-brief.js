@@ -104,8 +104,10 @@ function init(){
   draw();if(!ready(window.ieatCoverageReport)||card.querySelector('button').disabled)return;
   const win=window.open('','_blank');if(!win)return;
   win.opener=null;win.document.title='EMCC · '+audience.selectedOptions[0].text;
-  win.document.body.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 sans-serif;margin:24px';
-  win.document.body.textContent=card.querySelector('article').textContent;win.print();
+  const fonts=document.querySelector('link[href*="Noto+Sans+Thai+Looped"]');
+  if(fonts)win.document.head.append(fonts.cloneNode(true));
+  win.document.body.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.35 "Noto Sans Thai Looped","Nunito Sans",Sarabun,sans-serif;color:#333;margin:24px';
+  win.document.body.textContent=card.querySelector('article').textContent;win.document.fonts.ready.then(()=>win.print());
  };
  draw();
 }
