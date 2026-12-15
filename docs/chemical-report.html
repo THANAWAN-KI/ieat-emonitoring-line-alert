@@ -396,8 +396,8 @@ document.querySelector('.emcc-gis-nav details').addEventListener('click', functi
   </div>
 </nav>
 <section id="riskCoverage" aria-labelledby="riskCoverageTitle">
-  <div class="riskmap-overview-heading">
-    <h1 id="riskCoverageTitle">แผนที่และรายงานสารเคมีรั่วไหล</h1>
+  <div class="riskmap-overview-heading" aria-hidden="true" hidden>
+    <h1 id="riskCoverageTitle">พื้นที่วิเคราะห์สารเคมี</h1>
   </div>
   <div id="riskmapEstateContent">
   <h2 id="coverageEstateHeading">ค้นหานิคมอุตสาหกรรม</h2>
@@ -5796,4 +5796,88 @@ html.chemical-report-view body #chemicalGeoHubHeader h1.page-heading{
  if(frame.contentDocument?.readyState==='complete')apply();
 })();
 </script>
+
+<style id="chemical-green-accent-final-20261215">
+/* Chemical workspace: replace legacy red UI accents with the requested green palette. */
+html.chemical-report-view body .riskmap-overview-heading{display:none!important}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+ #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+ .report-search-actions>button,button[type="submit"]
+),
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:not(#fireNavigation){
+ background:#537b35!important;background-image:none!important;border:1px solid #537b35!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+ #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+ .report-search-actions>button,button[type="submit"]
+):is(:hover,:focus-visible):enabled,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:not(#fireNavigation):is(:hover,:focus-visible):enabled{
+ background:#416329!important;border-color:#416329!important;color:#fff!important;-webkit-text-fill-color:#fff!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+ #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+ .report-search-actions>button,button[type="submit"]
+):active:enabled,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:active:enabled{
+ background:#416329!important;border-color:#416329!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button:not(#fireNavigation):is(
+ #coverageOpenReport,#coverageSearchPlace,#coverageSearchSupport,#fireApplyRadius,
+ .report-search-actions>button,button[type="submit"]
+):disabled,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .dss-auxiliary-search button:disabled{
+ background:#537b35!important;border-color:#537b35!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:.48!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireBufferCategories button[aria-pressed=true]{
+ outline:2px solid #537b35!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #fireExternalList button.fire-result-row:is(:hover,[aria-pressed=true]){
+ background:#f1f6ec!important;border-bottom-color:#8ec06c!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageIncidentStatus:not(:empty){
+ background:#f1f6ec!important;border-left:3px solid #537b35!important
+}
+html.chemical-report-view body #riskmapOverviewPanel :is(button,a,input,select,summary):focus-visible{
+ outline-color:#537b35!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-step span{
+ background:#eaf2e4!important;color:#537b35!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-selected-incident:not([hidden]){
+ background:#f1f6ec!important;border-left-color:#537b35!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage .fire-radius-presets button[aria-pressed="true"]{
+ background:#eaf2e4!important;border-color:#537b35!important;color:#416329!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button.fire-analyze-primary,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button#fireApplyRadius.fire-analyze-primary{
+ background:#537b35!important;border-color:#537b35!important;color:#fff!important;-webkit-text-fill-color:#fff!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button.fire-analyze-primary:hover:enabled,
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage button#fireApplyRadius.fire-analyze-primary:hover:enabled{
+ background:#416329!important;border-color:#416329!important
+}
+html.chemical-report-view body #riskmapOverviewPanel #riskCoverage #coverageIncidentStatus:not(:empty){
+ border-left-color:#537b35!important
+}
+html.chemical-report-view body #coverageMapView #coverageWind strong{
+ border-inline-start-color:#537b35!important;background:#f1f6ec!important;color:#416329!important
+}
+html.chemical-report-view body #riskmapReportPanel .fire-report-header,
+html.chemical-report-view body #riskmapReportPanel #emergencyReportPage,
+html.chemical-report-view body #chemicalLineTabPanel{
+ border-color:#d5e2cc!important
+}
+html.chemical-report-view body #chemicalLineTabPanel .fire-line-tab-intro{
+ border-left-color:#537b35!important;background:#f1f6ec!important
+}
+html.chemical-report-view body #chemicalLineTabPanel #riskMapLinePanel #riskMapLineCopy{
+ background:#537b35!important
+}
+html.chemical-report-view body #chemicalLineTabPanel #riskMapLinePanel #riskMapLineCopy:hover:enabled{
+ background:#416329!important
+}
+</style>
+
 </body></html>
