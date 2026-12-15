@@ -6,8 +6,8 @@ const $=id=>document.getElementById(id),el=(tag,text)=>{const n=document.createE
 const labels={red:'แดง',orange:'ส้ม',yellow:'เหลือง'},colors={red:'#c74444',orange:'#df8e28',yellow:'#d8b832'};
 let draft=[],filename='',applied=null,layer=null,revision=0,reportHookWindow=null,lastContextId=null,queryRevision=0;
 const panel=el('section');panel.id='chemicalAloha';panel.className='chemical-aloha';
-panel.innerHTML=`<header><div><h2>5. ผลการประเมินพื้นที่อันตราย (ALOHA)</h2><p>นำผลจำลองมาซ้อนบนแผนที่และจัดทำรายงานสนับสนุนการรับมือสารเคมีรั่วไหล</p></div><span id="alohaBadge">ยังไม่มีผลจำลอง</span></header>
-<p class="aloha-intro">ค้นหาโรงงานเพื่อทำรายงาน → จำลองเหตุในโปรแกรม ALOHA และ Export to KML → นำเข้าไฟล์ ตรวจข้อมูลและเกณฑ์ แล้วกดใช้ผลในรายงาน</p>
+panel.innerHTML=`<header><div><h2>5. ประเมินเขตอันตรายด้วย ALOHA (ขั้นตอนเพิ่มเติม)</h2><p>ทำหลังจากเลือกจุดเกิดเหตุและวิเคราะห์ข้อมูล GIS แล้ว หากมีผลจำลองจึงนำเข้ามาประกอบรายงาน</p></div><span id="alohaBadge">ยังไม่มีผลจำลอง</span></header>
+<p class="aloha-intro">หลังวิเคราะห์ข้อมูล GIS แล้ว ให้จำลองสถานการณ์ในโปรแกรม ALOHA ภายนอกระบบ → Export ขอบเขตเป็น KML/GeoJSON → กลับมานำเข้า ตรวจพิกัดและเกณฑ์ → ยืนยันเพื่อนำผลไปแสดงในแผนที่และรายงาน</p>
 <p class="aloha-note">เว็บนี้ไม่คำนวณการแพร่กระจายแทน ALOHA · รัศมีค้นหาทรัพยากรไม่ใช่เขตอันตราย · ผลจำลองไม่ใช่ค่าตรวจวัดหรือคำสั่งอพยพ</p>
 <form id="alohaScenarioForm">
 <details open><summary>ข้อมูลสารเคมีและสมมติฐานที่ใช้จำลอง</summary><fieldset><legend>สารเคมีและการรั่วไหล</legend><div class="aloha-grid">
@@ -65,10 +65,10 @@ const oldDetails=[...form.children].filter(n=>n.tagName==='DETAILS');
 const more=el('details');more.id='alohaMoreDetails';more.append(el('summary','ข้อมูลการจำลองเพิ่มเติม (ถ้ามี)'));
 const makeStep=(title)=>{const box=el('fieldset');box.className='aloha-simple-step';box.style.cssText='padding:14px;border:1px solid #b6c5b9;margin:12px 0;background:#fff';box.append(el('legend',title));return box;};
 const move=(name,host)=>{const label=field(name)?.closest('label');if(label)host.append(label);};
-const step1=makeStep('1. ระบุสารที่เกี่ยวข้อง');const basic=el('div');basic.className='aloha-grid';move('chemical',basic);move('cas',basic);step1.append(basic);
-const step2=makeStep('2. เลือกไฟล์ผล ALOHA');const fileGrid=el('div');fileGrid.className='aloha-grid';fileGrid.append($('alohaImport').closest('label'));move('hazard',fileGrid);step2.append(fileGrid,el('p','ใช้ไฟล์ KML หรือ GeoJSON ที่มีเขตอันตรายจากผลจำลอง ระบบไม่สร้างเขตอันตรายแทน ALOHA'));
-const skip=el('button','ยังไม่มีไฟล์ ALOHA → ไปดูรายงานข้อมูลสนับสนุน');skip.type='button';skip.onclick=()=>{setStatus('รายงานข้อมูลสนับสนุนยังใช้ได้ โดยระบุว่ายังไม่มีผล ALOHA');window.ieatShowRiskmapReport?.();};step2.append(skip);
-const step3=makeStep('3. ตรวจเกณฑ์และยืนยัน');step3.append($('alohaZoneRows'));const reviewerGrid=el('div');reviewerGrid.className='aloha-grid';move('reviewer',reviewerGrid);step3.append(reviewerGrid);const confirm=field('confirmed').closest('label');confirm.lastChild.textContent='ยืนยันสาร พิกัด และเกณฑ์ในไฟล์ตรงกับเหตุนี้ ข้อมูลการจำลองที่ยังไม่มีจะระบุว่า “ไม่ระบุ” ในรายงาน';step3.append(confirm);
+const step1=makeStep('5.1 ตรวจสอบสารเคมีที่ใช้ในผลจำลอง');const basic=el('div');basic.className='aloha-grid';move('chemical',basic);move('cas',basic);step1.append(basic);
+const step2=makeStep('5.2 นำเข้าไฟล์เขตอันตรายจาก ALOHA');const fileGrid=el('div');fileGrid.className='aloha-grid';fileGrid.append($('alohaImport').closest('label'));move('hazard',fileGrid);step2.append(fileGrid,el('p','ใช้ไฟล์ KML หรือ GeoJSON ที่มีเขตอันตรายจากผลจำลอง ระบบไม่สร้างเขตอันตรายแทน ALOHA'));
+const skip=el('button','ไม่มีผล ALOHA → ข้ามขั้นตอนนี้และไปตรวจรายงาน GIS');skip.type='button';skip.onclick=()=>{setStatus('รายงานข้อมูลสนับสนุนยังใช้ได้ โดยระบุว่ายังไม่มีผล ALOHA');window.ieatShowRiskmapReport?.();};step2.append(skip);
+const step3=makeStep('5.3 ตรวจสอบพิกัด เกณฑ์ และยืนยันผล');step3.append($('alohaZoneRows'));const reviewerGrid=el('div');reviewerGrid.className='aloha-grid';move('reviewer',reviewerGrid);step3.append(reviewerGrid);const confirm=field('confirmed').closest('label');confirm.lastChild.textContent='ยืนยันสาร พิกัด และเกณฑ์ในไฟล์ตรงกับเหตุนี้ ข้อมูลการจำลองที่ยังไม่มีจะระบุว่า “ไม่ระบุ” ในรายงาน';step3.append(confirm);
 for(const detail of oldDetails){detail.open=false;more.append(detail);}
 const advancedTools=el('div');advancedTools.id='alohaAdvancedTools';more.prepend(advancedTools);
 const actions=form.querySelector('.aloha-actions');form.insertBefore(step1,actions);form.insertBefore(step2,actions);form.insertBefore(step3,actions);form.insertBefore(more,actions);
