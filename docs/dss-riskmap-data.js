@@ -369,7 +369,8 @@
     selectBufferRecord(null);bufferButtons.clear();
     const list=$('fireExternalList'), fragment=document.createDocumentFragment();
     const term=$('fireBufferFilter').value.trim().toLocaleLowerCase('th');
-    const visible=bufferRecords.filter(row=>(!activeCategory||row.category.id===activeCategory)&&
+    const maxDistance=Number($('eaDistance')?.value);
+    const visible=bufferRecords.filter(row=>(!(maxDistance>0)||(!row.intersection&&row.distance<=maxDistance))&&(!activeCategory||row.category.id===activeCategory)&&
       [row.name,row.category.label,row.source].some(value=>value.toLocaleLowerCase('th').includes(term)));
     const position=row=>new Point({latitude:row.lat,longitude:row.lng});
     const popup=row=>{
@@ -390,7 +391,8 @@
     externalLayer.addMany([...graphicsByRow.values()]);
     if(fireAnalysis)externalLayer.visible=true;
     updateBufferVisibility();
-    const limit=50;
+    const limit=$('eaDistance')?visible.length:50;
+    if($('eaMatchCount'))$('eaMatchCount').textContent='แสดง '+number(visible.length)+' จาก '+number(bufferRecords.length)+' รายการ'+(maxDistance>0?' · เฉพาะจุดที่มีระยะทาง':'');
     for(const row of visible.slice(0,limit)){
       const button=el('button',null,'fire-result-row'), image=el('img');
       image.src=iconUrl(row.category);image.alt='';image.width=30;image.height=30;
@@ -403,7 +405,7 @@
     }
     if(!visible.length)fragment.append(el('p','ไม่มีผลตรงกับตัวกรอง'));
     if(visible.length>limit)fragment.append(el('p','รายการแสดง '+limit+' อันดับแรก จาก '+number(visible.length)+' จุด'));
-    list.replaceChildren(fragment);
+    list.replaceChildren(fragment);list.scrollTop=0;
   }
   function renderCategories(){
     const host=$('fireBufferCategories');
@@ -472,6 +474,7 @@
     const circle=draw(), point=origin, km=Number(radius.value);
     panel.hidden=false;
     bufferRecords=[];activeCategory='';
+    if($('eaDistance')){$('eaDistance').value='';$('fireBufferFilter').value='';$('eaMatchCount').textContent='';}
     if(fireAnalysis)externalLayer.visible=false;
     $('fireBufferCategories').replaceChildren();list.replaceChildren();
     status.textContent='กำลังค้นหาข้อมูล กนอ. และแหล่งภายนอก ในรัศมี '+km+' กม.…';
@@ -503,7 +506,10 @@
     status.textContent='รัศมี '+km+' กม. · พบ '+number(bufferRecords.length)+' รายการ';
     if(failures.length)status.append(el('small','โหลดไม่ได้: '+failures.join(', '),'fire-source-status'));
   }
-  if(fireSources)$('fireBufferFilter').addEventListener('input',()=>paintBuffer());
+  if(fireSources){
+ $('fireBufferFilter').addEventListener('input',()=>paintBuffer());
+ $('eaDistance')?.addEventListener('input',()=>paintBuffer());
+ }
   const compass=['เหนือ','ตะวันออกเฉียงเหนือ','ตะวันออก','ตะวันออกเฉียงใต้','ใต้','ตะวันตกเฉียงใต้','ตะวันตก','ตะวันตกเฉียงเหนือ'];
   const direction=deg=>compass[Math.round(deg/45)%8];
   const analysisWindArrow='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 82" aria-hidden="true"><path d="M21 5 37 50 21 39 5 50Z" fill="#000000" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
