@@ -5466,7 +5466,12 @@ html[data-chemical-infographic="true"] #dssFieldBrief>.fb-footer{display:none!im
  bottom.append(factsCard,supportCard);
  const note=document.createElement('div');note.className='chemical-infographic-footnote';note.id='chemicalInfographicFootnote';
  note.textContent='หมายเหตุ: ทิศทางลมแสดงแนวโน้มการพัดพา ไม่ใช่ขอบเขตพื้นที่อันตราย การระบุเขตอันตรายต้องอ้างอิงผลจำลอง ALOHA และ/หรือผลตรวจวัดภาคสนาม';
+ // Retain the original render targets that are omitted from the infographic.
+ const retained=document.createElement('div');retained.hidden=true;retained.setAttribute('data-export-exclude','');
+ const targets=Array.from(brief.querySelectorAll('[id]'));
  brief.replaceChildren(header,grid,bottom,note);
+ for(const target of targets)if(!target.isConnected)retained.append(target);
+ brief.after(retained);
  const summary=document.getElementById('chemicalReportSummary');
  function direction(degrees){
   const names=['เหนือ','ตะวันออกเฉียงเหนือ','ตะวันออก','ตะวันออกเฉียงใต้','ใต้','ตะวันตกเฉียงใต้','ตะวันตก','ตะวันตกเฉียงเหนือ'];
