@@ -6368,7 +6368,7 @@ organizeAnalysis();
   choose.replaceChildren(...items.map((button,index)=>new Option(button.getAttribute('aria-label')||button.title||button.textContent,String(index),false,button.getAttribute('aria-pressed')==='true')));
   if(!items.length)choose.add(new Option('ทุกประเภท',''));
   choose.disabled=places.hidden||!items.length;
-  $('fireBufferFilter').disabled=$('eaDistance').disabled=places.hidden;
+  query.querySelector('input').disabled=limit.querySelector('input').disabled=places.hidden;
  }
  choose.onchange=()=>categories.querySelectorAll('button')[choose.selectedIndex]?.click();
  const watch=new MutationObserver(refreshChoices);watch.observe(categories,{childList:true});watch.observe(places,{attributes:true,attributeFilter:['hidden']});refreshChoices();
