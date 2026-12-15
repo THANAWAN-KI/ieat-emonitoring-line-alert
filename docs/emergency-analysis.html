@@ -13,7 +13,7 @@ html[data-emergency] body,html[data-emergency] main.page,#riskmapOverviewPanel,.
 #chemicalGeoHubHeader .unified-back{margin-left:0!important}
 #riskCoverage,#chemicalMapColumn{border:0!important;border-radius:18px!important;background:#fff!important;box-shadow:0 3px 13px #1c332417!important;box-sizing:border-box!important;min-width:0!important}
 #riskCoverage{overflow-y:auto!important;overflow-x:hidden!important;padding:18px!important;scrollbar-width:thin;overscroll-behavior:contain}
-#riskCoverage :is(.report-workspace-controls,#coverageIncidentForm,.eaGroup,.fire-analysis-flow,#eaPath,.eaLinks){background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;width:100%!important;min-height:0!important;height:auto!important;display:block!important}
+#riskCoverage :is(#coverageIncidentForm,.eaGroup,.fire-analysis-flow,#eaPath){background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;width:100%!important;min-height:0!important;height:auto!important;display:block!important}
 #riskCoverage .eaGroup>*{margin-bottom:10px!important}
 #eaPath .eaLinks{display:flex!important;gap:0!important;position:relative;justify-content:space-between;padding:0 0 15px!important;border-bottom:1px solid #dfe4e8!important}
 #eaPath .eaLinks:before{content:"";position:absolute;top:15px;height:2px;left:16.66%;right:16.66%;background:#d5d9df}
@@ -47,7 +47,22 @@ html:not([data-ea-stage="0"]) #riskCoverage #eaSite,html:not([data-ea-stage="1"]
 #riskCoverage #eaNext{flex:1;background:#11862f!important;color:white!important;font-size:16px!important;font-weight:600!important;padding:12px!important;min-height:46px!important;border-radius:10px!important}
 #riskCoverage #eaNext:disabled{opacity:.55!important}
 #riskCoverage #eaBack{padding:10px!important;width:auto!important}
-#riskCoverage .report-workspace-controls{display:flex!important;flex-direction:column!important;min-height:100%!important}
+#riskCoverage .report-workspace-controls{display:flex!important;flex-direction:column!important;min-height:100%!important;gap:0!important;padding:0!important;margin:0!important;background:white!important}
+#riskCoverage #eaPath .eaLinks{display:flex!important;flex-direction:row!important;align-items:flex-start!important;background:none!important;box-shadow:none!important}
+#riskCoverage #eaPath .eaLinks button{flex:1 1 33.333%!important;min-width:0!important}
+#riskCoverage #eaFoot{margin-top:auto!important}
+#riskCoverage #eaRun .fire-step[hidden],#eaLive[hidden]{display:none!important}
+#riskCoverage #eaLive{padding:8px 0!important;color:#36483e!important}
+#riskCoverage #eaSite .fire-location-search-row input{flex:1 1 0!important;width:0!important;min-width:0!important}
+#riskCoverage #eaSite #coverageOpenReport{min-height:40px!important;border-radius:8px!important;color:#11862f!important}
+#riskCoverage #eaSite .fire-advanced-location{margin:12px 0!important}
+#riskCoverage #eaSite .fire-step{margin:16px 0 10px!important}
+#riskCoverage #eaSite #emergencyModes label svg{display:block!important}
+#eaMapTotals svg{width:21px;height:21px;display:block;fill:#11862f}
+#eaMapTotals span+span{padding-left:10px;border-left:1px solid #dae3df}
+#eaMapTotals span:nth-child(2) svg{fill:#91ad08}
+@media(max-height:760px){#riskCoverage #eaSite .fire-step{margin:6px 0!important}#riskCoverage #emergencyModes label{min-height:68px!important}#riskCoverage #emergencyModes label svg{height:28px!important}}
+
 #chemicalMapColumn{position:relative;overflow:hidden!important;display:flex!important;flex-direction:column!important}
 #coverageMap{position:relative!important;display:flex!important;flex-direction:column!important;flex:1;min-height:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
 #coverageMapView{flex:1!important;width:100%!important;height:auto!important;min-height:300px!important;max-height:none!important}
@@ -6268,8 +6283,9 @@ function organizeAnalysis(){
  modeSelect.onchange=()=>{mode.value=modeSelect.value;mode.dispatchEvent(new Event('change',{bubbles:true}))};
  mode.addEventListener('change',clock);clock();setInterval(clock,15000);
  const strip=document.createElement('div');strip.id='eaMapTotals';strip.setAttribute('data-html2canvas-ignore','true');$('coverageMap').append(strip);
+ const art=['M2 22V10l6 3V9l6 3V7h3V2h4v20zm3-6v3h3v-3zm6 0v3h3v-3zm6 0v3h2v-3z','M12 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6m16 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6M6 22v-5a6 6 0 0 1 12 0v5zm-6-1v-4q0-4 5-4l-1 8zm24 0h-4l-1-8q5 0 5 4z','M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22m-2 5h4v4h4v4h-4v4h-4v-4H6v-4h4z'];
  const chips=[['โรงงาน',/โรงงาน|ผู้ประกอบการ/,'▥'],['ชุมชน',/^ชุมชน/,'♟'],['รพ. / คลินิก',/โรงพยาบาล|คลินิก/,'✚']];
- strip.innerHTML=chips.map(([label,,icon])=>'<span><i aria-hidden="true">'+icon+'</i>'+label+' <b>—</b></span>').join('');
+ strip.innerHTML=chips.map(([label],i)=>'<span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="'+art[i]+'"/></svg></i>'+label+' <b>—</b></span>').join('');
  const wind=document.createElement('p');wind.id='eaWind';steps[2].before(wind);
  let stage=0,awaiting=false;
  function move(i){stage=i;update();$('riskCoverage').scrollTop=0;}
