@@ -1642,15 +1642,17 @@ async function downloadReportPng(){
   firstNode.querySelectorAll(':scope > :not(#dssFieldBrief),[data-export-exclude]').forEach(n=>n.remove());const brief=firstNode.querySelector('#dssFieldBrief');brief.style.setProperty('width',(firstPageWidth-64)+'px','important');brief.style.setProperty('max-width','none','important');brief.style.setProperty('transform','none','important');brief.querySelectorAll(':scope > .fb-section').forEach((n,i)=>{if(i===2)n.remove()});brief.querySelector('.fb-footer')?.remove();
   const slot=firstNode.querySelector('#fieldBriefMap');
   const weather=document.getElementById('fbWeather')?.cloneNode(true);
-  firstNode.querySelector('#fbWeather')?.remove();
+  if(!chemicalLandscape)firstNode.querySelector('#fbWeather')?.remove();
   const img=document.createElement('img');
   img.id='dashboardReportMapImage';
   img.src=mapImage;
-  img.alt='แผนที่ Dashboard ตามมุมมองที่เลือก';
+  img.alt='แผนที่วิเคราะห์ GIS จากหน้าวิเคราะห์เหตุสารเคมี';
   const windCard=slot.querySelector('.emergency-report-wind');
   slot.replaceChildren(img);
-  if(windCard)slot.append(windCard);
-  else if(weather)slot.append(weather);
+  if(!chemicalLandscape){
+   if(windCard)slot.append(windCard);
+   else if(weather)slot.append(weather);
+  }
   updateChemicalMapLegend(slot);
   await img.decode();
   slot.style.setProperty('--report-map-aspect',String(img.naturalWidth/img.naturalHeight));
@@ -5315,6 +5317,182 @@ html[data-chemical-infographic="true"] body #report.dss-field-export #dssFieldBr
  if(typeof render==='function'){const previous=render;render=function(){const result=previous.apply(this,arguments);paint();return result}}
  paint();
  window.addEventListener('dss:chemical-report-refresh',paint);
+})();
+</script>
+
+
+<style id="chemical-report-infographic-reference-layout">
+html[data-chemical-infographic="true"] body #report.dss-field-document{width:min(1485px,calc(100vw - 28px))!important;max-width:1485px!important;margin:14px auto!important;padding:22px!important;background:#fff!important;min-height:0!important}
+html[data-chemical-infographic="true"] #dssFieldBrief{width:100%!important;font-family:Sarabun,Tahoma,sans-serif!important;font-size:14px!important;font-weight:300!important;line-height:1.42!important;color:#172b38!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 16px;background:linear-gradient(100deg,#087da5,#07516d);border:2px solid #d6eef5;border-radius:15px;color:#fff;margin-bottom:10px}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-brand{display:flex;align-items:center;gap:12px;min-width:0}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-symbol{width:54px;height:54px;flex:none}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-header h1{margin:0!important;color:#fff!important;font-size:24px!important;line-height:1.25!important;font-weight:400!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-subtitle{font-size:14px;color:#e8f7fb;margin-top:3px}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-date{flex:none;min-width:205px;padding:9px 12px;background:#f5fbfd;border:2px solid #83c8df;border-radius:12px;color:#163446;text-align:center;font-size:13px;line-height:1.45}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-date strong{display:block;font-size:15px;font-weight:400}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-incident-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 10px}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-incident-chip{min-width:0;padding:7px 10px;background:#f4f8fa;border:1px solid #d9e5e9;border-radius:8px}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-incident-chip small{display:block;color:#586d78;font-size:10px;line-height:1.3}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-incident-chip strong{display:block;color:#183746;font-size:13px;font-weight:400;line-height:1.35;overflow-wrap:anywhere}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-grid{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(350px,.92fr);gap:12px;align-items:stretch}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-map-panel{min-width:0;position:relative}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-map-panel .chemical-infographic-panel-title,html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-side .chemical-infographic-panel-title{margin:0 0 6px;padding:7px 11px;background:#087da5;color:#fff;border-radius:9px;font-size:15px;font-weight:400}
+html[data-chemical-infographic="true"] #dssFieldBrief #fieldBriefMap{height:560px!important;min-height:560px!important;position:relative!important;border:1px solid #b9d0da!important;border-radius:10px!important;background:#eef4f6!important;overflow:hidden!important}
+html[data-chemical-infographic="true"] #dssFieldBrief #fieldBriefMap #dashboardReportMapImage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#eef4f6!important}
+html[data-chemical-infographic="true"] #dssFieldBrief #fbMapCaption{padding:5px 3px 0;font-size:10px!important;color:#526873!important;line-height:1.35}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-side{display:flex;flex-direction:column;gap:9px;min-width:0}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-card{border:1px solid #c8dbe2;border-radius:10px;background:#fff;overflow:hidden}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-card-heading{padding:7px 10px;background:#087da5;color:#fff;font-size:14px;font-weight:400}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-card-body{padding:9px 10px}
+html[data-chemical-infographic="true"] #dssFieldBrief #fbWeather{margin:0!important;padding:0!important;border:0!important;background:transparent!important;display:block!important}
+html[data-chemical-infographic="true"] #dssFieldBrief #fbWeather>strong{display:none!important}
+html[data-chemical-infographic="true"] #dssFieldBrief #fbWeather .report-weather-wind{display:none!important}
+html[data-chemical-infographic="true"] #dssFieldBrief #fbWeather .report-weather-metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 8px!important;margin:5px 0!important}
+html[data-chemical-infographic="true"] #dssFieldBrief #fbWeather .report-weather-metrics>div{min-width:0;padding:4px 6px;background:#f3f7f9;border-radius:5px}
+html[data-chemical-infographic="true"] #dssFieldBrief #fbWeather .report-weather-metrics dt{font-size:10px!important;color:#5c6e77!important}
+html[data-chemical-infographic="true"] #dssFieldBrief #fbWeather .report-weather-metrics dd{font-size:12px!important;margin:0!important;color:#173d50!important}
+html[data-chemical-infographic="true"] #dssFieldBrief #fbWeather .report-weather-updated,html[data-chemical-infographic="true"] #dssFieldBrief #fbWeather>.fb-muted{font-size:9px!important;color:#63747c!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-wind-panel{display:grid;grid-template-columns:124px minmax(0,1fr);gap:8px;align-items:center;padding:8px!important;border:0!important;background:#fff!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-wind-rose{width:124px!important;height:124px!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-wind-summary{font-size:12px!important;line-height:1.4!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-wind-summary strong{display:block;font-size:15px!important;font-weight:400!important;color:#087da5!important;margin:2px 0}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-wind-summary small{font-size:9px!important;color:#61737c!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-wind-caution{margin:0 8px 8px!important;padding:6px 8px!important;background:#fff6e6!important;border-left:3px solid #e39b22!important;color:#65470e!important;font-size:10px!important;line-height:1.4!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-legend{display:grid;gap:7px;font-size:11px;line-height:1.35}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-legend-row{display:flex;align-items:center;gap:9px}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-legend-dot{width:14px;height:14px;flex:none;border-radius:50%;background:#df3035}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-legend-factory{width:19px;height:14px;flex:none;border:1px solid #72828a;border-radius:3px;background:#e7eef1}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-legend-arrow{width:25px;height:0;flex:none;border-top:3px dashed #087da5;position:relative}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-legend-arrow:after{content:"";position:absolute;right:-1px;top:-5px;border-left:7px solid #087da5;border-top:4px solid transparent;border-bottom:4px solid transparent}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-legend-zone{width:20px;height:13px;flex:none;border-radius:4px;background:#f8d96c;opacity:.8}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-summary{display:grid;grid-template-columns:1fr;gap:0;font-size:11px;line-height:1.4}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-summary-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:7px;padding:5px 2px;border-bottom:1px solid #e6edf0}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-summary-row:last-child{border-bottom:0}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-summary-row span:first-child{color:#566c77}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-summary-row strong{font-weight:400;color:#183746;overflow-wrap:anywhere}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-bottom .fb-situation{margin:0!important;padding:8px 10px!important;background:#f5f8fa!important;border:1px solid #d9e5e9!important;font-size:11px!important;line-height:1.4!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-bottom .fb-support{font-size:10px!important;line-height:1.3!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-bottom .fb-support th,html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-bottom .fb-support td{padding:3px 5px!important;border:1px solid #e0e8eb!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-bottom .fb-support th{font-weight:400!important;background:#f3f7f9!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-bottom .fb-muted{font-size:9px!important}
+html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-footnote{margin-top:7px;padding-top:5px;border-top:1px solid #dce6ea;font-size:9px;color:#5c6f78;line-height:1.35}
+html[data-chemical-infographic="true"] body #report.dss-field-export{width:1485px!important;height:1050px!important;min-height:1050px!important;padding:22px!important;overflow:hidden!important}
+html[data-chemical-infographic="true"] body #report.dss-field-export #dssFieldBrief{width:1441px!important}
+html[data-chemical-infographic="true"] body #report.dss-field-export #dssFieldBrief #fieldBriefMap{height:560px!important;min-height:560px!important}
+html[data-chemical-infographic="true"] body #report.dss-field-export #dssFieldBrief .chemical-infographic-header h1{font-size:24px!important}
+html[data-chemical-infographic="true"] body #report.dss-field-export #dssFieldBrief .chemical-infographic-grid{grid-template-columns:minmax(0,1.78fr) minmax(350px,.92fr)!important}
+html[data-chemical-infographic="true"] body #report.dss-field-export #dssFieldBrief .chemical-infographic-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html[data-chemical-infographic="true"] #dssFieldBrief>.fb-section{display:none!important}
+html[data-chemical-infographic="true"] #dssFieldBrief>.fb-footer{display:none!important}
+@media(max-width:900px){
+ html[data-chemical-infographic="true"] body #report.dss-field-document{width:100%!important;margin:0!important;padding:12px!important}
+ html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-header{align-items:flex-start;flex-direction:column}
+ html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-date{width:100%}
+ html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-grid{grid-template-columns:1fr}
+ html[data-chemical-infographic="true"] #dssFieldBrief #fieldBriefMap{height:360px!important;min-height:360px!important}
+ html[data-chemical-infographic="true"] #dssFieldBrief .chemical-infographic-bottom{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ html[data-chemical-infographic="true"] #dssFieldBrief .chemical-incident-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-chemical-infographic="true"] #dssFieldBrief .chemical-wind-panel{grid-template-columns:104px minmax(0,1fr)}
+ html[data-chemical-infographic="true"] #dssFieldBrief .chemical-wind-rose{width:104px!important;height:104px!important}
+}
+</style>
+<script id="chemical-report-reference-layout-script-20261215">
+(()=>{
+ const params=new URLSearchParams(location.search);
+ if(params.get('hazard')!=='chemical'&&params.get('incidentType')!=='chemical')return;
+ const brief=document.getElementById('dssFieldBrief');if(!brief||brief.dataset.referenceLayout==='ready')return;
+ brief.dataset.referenceLayout='ready';
+ const header=brief.querySelector('.fb-header');
+ const sections=[...brief.querySelectorAll(':scope > .fb-section')];
+ const sectionOne=sections[0],sectionTwo=sections[1];
+ const strip=brief.querySelector('#chemicalIncidentStrip');
+ const facts=brief.querySelector('#fbFacts');
+ const situation=brief.querySelector('#fbSituation');
+ const map=brief.querySelector('#fieldBriefMap');
+ const mapCaption=brief.querySelector('#fbMapCaption');
+ const weather=document.getElementById('fbWeather');
+ const support=document.getElementById('fbSupport')?.closest('table');
+ if(!header||!sectionOne||!sectionTwo||!map||!weather)return;
+ const dateBox=document.createElement('div');dateBox.className='chemical-infographic-date';dateBox.id='chemicalReportDate';
+ const brand=document.createElement('div');brand.className='chemical-infographic-brand';
+ const symbol=document.createElement('svg');symbol.classList.add('chemical-infographic-symbol');symbol.setAttribute('viewBox','0 0 64 64');symbol.innerHTML='<circle cx="32" cy="32" r="30" fill="#ffffff" opacity=".16"/><path d="M11 32h12l8-12v24l-8-12H11m26-10a14 14 0 0 1 0 20m5-26a22 22 0 0 1 0 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+ const titleWrap=header.querySelector('div');
+ const subtitle=document.createElement('div');subtitle.className='chemical-infographic-subtitle';
+ subtitle.textContent='เหตุสารเคมีรั่วไหล · '+(state.company||state.address||'พื้นที่เกิดเหตุ');
+ const title=header.querySelector('h1');if(title)title.textContent='แนวโน้มทิศทางลมและพื้นที่เฝ้าระวัง';
+ if(titleWrap){titleWrap.append(subtitle);brand.append(symbol,titleWrap)}
+ dateBox.innerHTML='<strong id="chemicalReportDateValue">วันที่ —</strong><span id="chemicalReportTimeValue">เวลาอัปเดต —</span>';
+ header.className='chemical-infographic-header';
+ header.replaceChildren(brand,dateBox);
+ const grid=document.createElement('div');grid.className='chemical-infographic-grid';
+ const mapPanel=document.createElement('section');mapPanel.className='chemical-infographic-map-panel';
+ const mapTitle=document.createElement('h2');mapTitle.className='chemical-infographic-panel-title';mapTitle.textContent='แผนที่จุดเกิดเหตุและพื้นที่โดยรอบ';
+ mapPanel.append(mapTitle,map,mapCaption);
+ const side=document.createElement('aside');side.className='chemical-infographic-side';
+ const windCard=document.createElement('section');windCard.className='chemical-infographic-card';
+ const windHead=document.createElement('div');windHead.className='chemical-infographic-card-heading';windHead.textContent='ทิศทางลม (แผนภาพแนวโน้ม)';
+ const windBody=document.createElement('div');windBody.className='chemical-infographic-card-body';windBody.append(weather.querySelector('.chemical-wind-panel')||weather);
+ windCard.append(windHead,windBody);
+ const legendCard=document.createElement('section');legendCard.className='chemical-infographic-card';
+ legendCard.innerHTML='<div class="chemical-infographic-card-heading">คำอธิบายสัญลักษณ์</div><div class="chemical-infographic-card-body chemical-infographic-legend"><div class="chemical-infographic-legend-row"><i class="chemical-legend-dot"></i><span>จุดเกิดเหตุ / ตำแหน่งต้นทาง</span></div><div class="chemical-infographic-legend-row"><i class="chemical-legend-factory"></i><span>นิคมอุตสาหกรรม / โรงงานที่แสดงบนแผนที่</span></div><div class="chemical-infographic-legend-row"><i class="chemical-legend-arrow"></i><span>ทิศทางลมที่พัดไปตามข้อมูลอุตุนิยมวิทยา</span></div><div class="chemical-infographic-legend-row"><i class="chemical-legend-zone"></i><span>พื้นที่เฝ้าระวังหรือเขต ALOHA เฉพาะเมื่อมีผลจำลอง</span></div></div>';
+ const summaryCard=document.createElement('section');summaryCard.className='chemical-infographic-card';
+ summaryCard.innerHTML='<div class="chemical-infographic-card-heading">สรุปแนวโน้มและข้อมูลสำคัญ</div><div class="chemical-infographic-card-body"><div class="chemical-infographic-summary" id="chemicalReportSummary"></div></div>';
+ side.append(windCard,legendCard,summaryCard);
+ grid.append(mapPanel,side);
+ const bottom=document.createElement('div');bottom.className='chemical-infographic-bottom';
+ const factsCard=document.createElement('section');factsCard.className='chemical-infographic-card';
+ factsCard.innerHTML='<div class="chemical-infographic-card-heading">ข้อมูลเหตุและสารเคมี</div><div class="chemical-infographic-card-body"></div>';
+ const factsBody=factsCard.querySelector('.chemical-infographic-card-body');
+ if(strip)factsBody.append(strip);
+ if(facts)factsBody.append(facts);
+ if(situation)factsBody.append(situation);
+ const supportCard=document.createElement('section');supportCard.className='chemical-infographic-card';
+ supportCard.innerHTML='<div class="chemical-infographic-card-heading">หน่วยสนับสนุนใกล้จุดเกิดเหตุ</div><div class="chemical-infographic-card-body"></div>';
+ const supportBody=supportCard.querySelector('.chemical-infographic-card-body');
+ if(support)supportBody.append(support);
+ const supportNote=sectionTwo.querySelector('table + .fb-muted');if(supportNote)supportBody.append(supportNote);
+ bottom.append(factsCard,supportCard);
+ const note=document.createElement('div');note.className='chemical-infographic-footnote';note.id='chemicalInfographicFootnote';
+ note.textContent='หมายเหตุ: ทิศทางลมแสดงแนวโน้มการพัดพา ไม่ใช่ขอบเขตพื้นที่อันตราย การระบุเขตอันตรายต้องอ้างอิงผลจำลอง ALOHA และ/หรือผลตรวจวัดภาคสนาม';
+ brief.replaceChildren(header,grid,bottom,note);
+ const summary=document.getElementById('chemicalReportSummary');
+ function direction(degrees){
+  const names=['เหนือ','ตะวันออกเฉียงเหนือ','ตะวันออก','ตะวันออกเฉียงใต้','ใต้','ตะวันตกเฉียงใต้','ตะวันตก','ตะวันตกเฉียงเหนือ'];
+  return names[Math.round((((degrees%360)+360)%360)/45)%8];
+ }
+ function refresh(){
+  const now=new Date();const dateValue=state.date||now.toLocaleDateString('th-TH',{timeZone:'Asia/Bangkok'});
+  const timeValue=state.weatherFetchedTime||state.weatherTime||now.toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'})+' น.';
+  const dateNode=document.getElementById('chemicalReportDateValue'),timeNode=document.getElementById('chemicalReportTimeValue');
+  if(dateNode)dateNode.textContent='วันที่ '+String(dateValue).split(' ')[0];
+  if(timeNode)timeNode.textContent='เวลาอัปเดต: '+timeValue;
+  const speed=Number(state.windSpeed),degrees=Number(state.windDeg);
+  const valid=state.windSpeed!==''&&state.windSpeed!=='—'&&Number.isFinite(speed)&&speed>=0&&Number.isFinite(degrees);
+  const from=valid?direction(degrees):'ยังไม่มีข้อมูล';
+  const to=valid?direction(degrees+180):'ยังไม่มีข้อมูล';
+  const values=[
+   ['ทิศทางลมต้นทาง',valid?'จาก '+from:'ยังไม่มีข้อมูล'],
+   ['ทิศทางที่ลมพัดไป',valid?'ไปทาง '+to:'ยังไม่มีข้อมูล'],
+   ['ความเร็วลม',valid?speed.toFixed(1)+' กม./ชม.':'ยังไม่มีข้อมูล'],
+   ['สารเคมี',state.leakChemical||'ยังไม่ยืนยัน'],
+   ['ปริมาณสาร',state.leakQuantity||'ยังไม่ยืนยัน'],
+   ['สถานะเหตุ',state.incidentStatus||state.leakStatus||'อยู่ระหว่างติดตาม']
+  ];
+  if(summary)summary.replaceChildren(...values.map(([label,value])=>{const row=document.createElement('div');row.className='chemical-infographic-summary-row';const a=document.createElement('span');a.textContent=label;const b=document.createElement('strong');b.textContent=value;row.append(a,b);return row}));
+  const mapLines=(()=>{try{return parent.ieatChemicalAloha?.getMapLegendLines?.()||[]}catch{return []}})();
+  if(mapLines.length){
+   const zone=mapLines.join(' · ');
+   note.textContent='ผล ALOHA: '+zone+' · '+(state.weatherFetchedTime?'ข้อมูลอากาศ ณ '+state.weatherFetchedTime:'เวลาอ้างอิงสภาพอากาศไม่ระบุ')+' · '+(state.reportNo||'');
+  }else{
+   note.textContent='ยังไม่มีข้อมูลผลจำลอง ALOHA ที่ยืนยันได้ · ทิศทางลมเป็นเพียงแนวโน้มการพัดพา ไม่ใช่ขอบเขตพื้นที่อันตราย · '+(state.reportNo||'');
+  }
+ }
+ const previous=render;render=function(){const result=previous.apply(this,arguments);refresh();return result};
+ refresh();
 })();
 </script>
 
