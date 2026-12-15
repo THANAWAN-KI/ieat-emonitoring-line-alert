@@ -2,7 +2,40 @@
 <html lang="th">
 <head>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@300;700&amp;family=Nunito+Sans:wght@300;700&amp;family=Sarabun:wght@300;700&amp;display=swap">
-<style id="emergency-type">@layer emergencyHeader{
+<style id="emergency-type">@layer dimensionalUI{
+:root{--ea-lift:0 2px 5px rgba(24,46,35,.055),0 7px 20px rgba(24,46,35,.095);--ea-touch:0 1px 3px rgba(24,46,35,.12),0 3px 8px rgba(24,46,35,.075);--ea-current:inset 0 -3px #11862f,0 3px 10px rgba(22,58,36,.14)}
+html,body,body:before,body:after,#chemicalGeoHubHeader,#emccLocalSidebar,main.page,#riskmapOverviewPanel,#riskmapReportPanel,#chemicalLineTabPanel,.coverage-map-layout,#chemicalMapColumn{background:#fff!important}
+#chemicalGeoHubHeader .page-heading:before{background:none!important;box-shadow:inset 3px 0 #11862f!important}
+#chemicalGeoHubHeader .unified-back-icon,#chemicalMapColumn>p,#emccLocalSidebar :is(button,a,span),:is(#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel),:is(#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel) :where(*:not(svg,svg *,img,canvas,iframe,[type=checkbox],[type=radio],[role=progressbar],.aloha-swatch)){
+ background-color:transparent!important;background-image:none!important;color:#233029!important;border-color:transparent!important}
+#emccLocalSidebar{box-shadow:var(--ea-lift)!important;border:0!important}
+#emccLocalSidebar a[aria-selected=true]{box-shadow:inset 4px 0 #11862f,var(--ea-touch)!important;border-radius:12px!important}
+#emccLocalSidebar a[aria-selected=true] span{font-weight:700!important}
+#riskCoverage,#riskmapOverviewPanel,.report-workspace-controls,#coverageIncidentForm,.fire-analysis-flow,#eaPath,.eaLinks{overflow:visible!important;box-shadow:none!important}
+#riskCoverage .fire-analysis-flow{gap:20px!important}
+#riskCoverage :is(.eaGroup,#chemicalAloha),#eaNearby .dss-auxiliary-search,#emccReport,#riskMapLinePanel,#chemicalMapColumn>p{
+ background:#fff!important;box-shadow:var(--ea-lift)!important;border-radius:16px!important;border:0!important}
+#riskCoverage :is(#eaOutput,#chemicalAloha){margin-top:20px!important}
+#riskCoverage #chemicalAloha{padding:16px!important}
+#riskCoverage .eaGroup.eaActive{box-shadow:0 3px 6px rgba(24,46,35,.07),0 9px 24px rgba(24,46,35,.13)!important}
+#riskCoverage .fire-step>span:first-child{box-shadow:var(--ea-touch)!important;color:#11862f!important;border-radius:50%!important}
+#eaPath .eaLinks{gap:10px!important;padding:0!important}
+#eaPath p{margin:14px 2px!important}
+:is(#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel) :is(button,select,textarea,input:not([type=radio],[type=checkbox],[type=range],[type=hidden])){
+ background:#fff!important;box-shadow:var(--ea-touch)!important;border:0!important;border-radius:10px!important;color:#24342b!important}
+:is(#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel) :is(input,textarea,select):focus{outline:2px solid #11862f!important;outline-offset:2px!important}
+:is(#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel) :is(button[aria-pressed=true],button[aria-current=step],#fireApplyRadius:enabled,#coverageOpenReport:enabled,#riskMapLineCopy:enabled,#eaOpenNearby){box-shadow:var(--ea-current)!important;font-weight:700!important}
+:is(#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel) button:disabled{opacity:.6!important;cursor:not-allowed!important}
+:is(#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel) button:enabled:hover,#emccLocalSidebar a:hover{box-shadow:var(--ea-lift),inset 0 -2px #bfca02!important}
+#eaNearby #fireExternalList .fire-result-row{box-shadow:0 2px 5px rgba(25,48,35,.085)!important;margin:3px 0 8px!important}
+#eaNearby #fireExternalList .fire-result-row[aria-pressed=true]{box-shadow:inset 3px 0 #11862f,var(--ea-touch)!important}
+#eaNearby #fireBufferCategories{padding:5px!important}
+#coverageMap{box-shadow:var(--ea-lift)!important;border-radius:16px!important}
+#chemicalMapColumn>p{margin:0!important}
+#chemicalGeoHubHeader{box-shadow:0 2px 4px rgba(18,53,34,.09),0 7px 18px rgba(18,53,34,.13)!important}
+@media(max-width:760px){#emccLocalSidebar a[aria-selected=true]{box-shadow:var(--ea-current)!important}}
+}
+@layer emergencyHeader{
 body :where(*:not(svg,svg *,[class*="esri-icon"],[class*="material-icons"],[class*="leaflet-marker-icon"])),body{font-size:16px!important}
 #chemicalGeoHubHeader{background:#fff!important;border:0!important;box-shadow:0 2px 4px rgba(18,53,34,.09),0 7px 18px rgba(18,53,34,.13)!important;isolation:isolate}
 #chemicalGeoHubHeader .unified-brand-row{background:transparent!important;align-items:center!important;gap:16px!important}
