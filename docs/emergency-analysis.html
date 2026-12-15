@@ -2,7 +2,30 @@
 <html lang="th">
 <head>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@300;400;500;600;700&amp;family=Nunito+Sans:wght@300;400;500;600;700&amp;family=Sarabun:wght@300;400;500;600;700&amp;display=swap">
-<style id="emergency-type">@layer commandView{
+<style id="emergency-type">@layer trendLayout{
+html body #chemicalGeoHubHeader{--offset:0px;box-sizing:border-box!important;position:relative!important;left:auto!important;right:auto!important;top:0!important;margin:0 0 0 calc(-1 * var(--offset))!important;width:calc(100% + var(--offset))!important;max-width:none!important;padding:10px 20px!important;z-index:40}
+@media(min-width:761px){html.emcc-local-sidebar:not(.fire-map-expanded) body #chemicalGeoHubHeader{--offset:var(--emcc-side-space)}}
+#chemicalGeoHubHeader .unified-brand-row{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:42px;box-sizing:border-box}
+#eaNearby{background:white!important;border:1px solid #a6ada8!important;border-radius:0!important;box-shadow:none!important;padding:12px!important;gap:12px!important;container-type:inline-size}
+#eaNearby .section-head{display:flex;align-items:center;gap:8px;padding:0 0 10px!important;border-bottom:1px dashed #a6ada8!important;flex:none}
+#eaNearby .uc-title-icon{display:grid;place-items:center;width:28px;height:28px;border:1px solid #333!important;background:#e0eff0!important}
+#eaNearby #fireExternalTitle{padding:0!important;margin:0!important;font:700 14px/1.45 "Avenir Next","Noto Sans Thai Looped","Nunito Sans",Arial,sans-serif!important;color:#171717!important;background:none!important}
+#eaNearby .trend-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr);flex:none;align-items:end;gap:8px;border:1px solid #dadce2!important;background:#fff!important;border-radius:10px!important;padding:12px!important}
+#eaNearby .trend-controls label{display:flex!important;flex-direction:column;align-items:stretch!important;gap:5px!important;min-width:0;font-size:12px!important;font-weight:600!important;line-height:1.4!important;margin:0!important;white-space:normal!important}
+#eaNearby .trend-controls :is(input,select){display:block;width:100%!important;min-width:0!important;height:44px!important;box-sizing:border-box!important;padding:8px 10px!important;border:1px solid #dadce2!important;box-shadow:none!important;border-radius:0!important;background:#fff!important;color:#171717!important;font-size:12px!important;font-weight:600!important}
+#eaNearby #fireBufferCategories,#eaNearby #fireBufferCategories+small{display:none!important}
+#eaNearby #fireExternalStatus{margin:0!important;line-height:1.45!important;flex:none}
+#eaNearby #fireExternalList{padding:0!important;min-height:140px!important;overflow:auto!important}
+#eaNearby #fireExternalList .fire-result-row{border:0!important;border-bottom:1px solid #e1e5e3!important;box-shadow:none!important;border-radius:0!important;padding:11px 8px!important;margin:0!important;background:#fff!important}
+#eaNearby #fireExternalList .fire-result-row:is(:hover,[aria-pressed=true]){background:#f0f7f1!important;box-shadow:inset 3px 0 #11862f!important}
+#eaNearby #fireExternalList .fire-result-row strong{font-weight:600!important}
+#eaNearby .dss-auxiliary-search{border-radius:0!important;border-top:1px dashed #a6ada8!important;padding:10px 0 0!important;box-shadow:none!important}
+#eaNearby .dss-auxiliary-search summary{font-size:14px!important;font-weight:600!important}
+#eaNearby #eaMatchCount{flex:none}
+@container(max-width:520px){#eaNearby .trend-controls{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}#eaNearby .fire-buffer-filter{grid-column:1/-1}}
+@media(max-width:760px){html body #chemicalGeoHubHeader{padding:8px 12px!important}}
+}
+@layer commandView{
 html[data-emergency] body,html[data-emergency] main.page,#riskmapOverviewPanel,.coverage-map-layout{background:#f4f6f8!important}
 #chemicalGeoHubHeader .brand{color:#11862f!important;font-size:17px!important;font-weight:700!important}
 #chemicalGeoHubHeader .page-heading{font-size:19px!important}
@@ -6330,7 +6353,26 @@ organizeAnalysis();
   nearby.setAttribute('role','tabpanel');nearby.setAttribute('aria-labelledby','chemicalTabNearby');
   const places=$('fireExternalPlaces'),tools=host.querySelector('.dss-auxiliary-search');
 
-  nearby.append(places);
+  const heading=document.createElement('div');heading.className='section-head';
+ heading.innerHTML='<span class="uc-title-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.6"><ellipse cx="12" cy="19" rx="10" ry="3"/><path d="M12 19S5 12 5 8a7 7 0 1 1 14 0c0 4-7 11-7 11Z" fill="#fff"/><circle cx="12" cy="8" r="2.5"/></svg></span>';
+ heading.append($('fireExternalTitle'));
+ const filters=document.createElement('div');filters.className='trend-controls';
+ const category=document.createElement('label');category.textContent='ประเภทข้อมูล';
+ const choose=document.createElement('select');choose.id='eaCategory';category.append(choose);
+ const query=$('fireBufferFilter').closest('label'),limit=$('eaDistance').closest('label');
+ query.firstChild.textContent='ค้นหาสถานที่';$('fireBufferFilter').placeholder='ชื่อสถานที่หรือประเภท';
+ filters.append(query,category,limit);
+ const categories=$('fireBufferCategories');
+ function refreshChoices(){
+  const items=Array.from(categories.querySelectorAll('button'));
+  choose.replaceChildren(...items.map((button,index)=>new Option(button.getAttribute('aria-label')||button.title||button.textContent,String(index),false,button.getAttribute('aria-pressed')==='true')));
+  if(!items.length)choose.add(new Option('ทุกประเภท',''));
+  choose.disabled=places.hidden||!items.length;
+  $('fireBufferFilter').disabled=$('eaDistance').disabled=places.hidden;
+ }
+ choose.onchange=()=>categories.querySelectorAll('button')[choose.selectedIndex]?.click();
+ const watch=new MutationObserver(refreshChoices);watch.observe(categories,{childList:true});watch.observe(places,{attributes:true,attributeFilter:['hidden']});refreshChoices();
+ nearby.append(heading,filters,places);
   if(tools){tools.open=false;nearby.append(tools)}
   $('riskCoverage').after(nearby);
 
