@@ -4,10 +4,26 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@300;400;500;600;700&amp;family=Nunito+Sans:wght@300;400;500;600;700&amp;family=Sarabun:wght@300;400;500;600;700&amp;display=swap">
 <style id="incident-monitor-detail">
 @layer monitorDetail {
+#riskCoverage #eaOutput{background:white!important;border:none!important;padding:0!important;margin:0!important;gap:12px!important;justify-content:flex-start!important}
+#eaOutput #eaStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-column:1/-1}
+#eaStats>div{padding:10px 4px;text-align:center;background:#dceef6;border:1px solid #83979f;color:#222;font-size:14px}
+#eaStats>div:nth-child(2){background:#e6f3e0}
+#eaStats>div:last-child{background:#fff1ce}
+#eaStats strong{display:block;font-size:24px!important;font-weight:500!important}
+#eaOutput #eaBreakdown,#eaOutput #emccReview{box-sizing:border-box!important;width:100%!important;padding:12px!important;border:1px solid #a6ada8!important;border-radius:0!important;background:white!important;margin:0!important;box-shadow:none!important;grid-column:1/-1;flex:none}
+#eaBreakdown h3,#eaOutput #emccReview summary{font-size:16px!important;font-weight:500!important;color:#222!important;background:transparent!important;border:none!important;margin:0!important;padding:0 0 8px!important;border-bottom:1px dashed #a6ada8!important}
+#eaBreakdown .eaBar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;align-items:center;margin:10px 0;font-size:14px;color:#333;overflow-wrap:anywhere}
+.eaBar i{background:#edf1f3;height:10px}
+.eaBar i span{display:block;height:100%;background:#69b6d5}
+#eaBreakdown small{font-size:14px;color:#555}
+#eaOutput #eaOpenNearby{display:block!important;width:100%!important;background:#dceef6!important;color:#222!important;border:1px solid #8db9ca!important;border-radius:6px!important;box-shadow:none!important;padding:10px!important;font-size:14px!important;margin:10px 0 0!important;white-space:normal!important}
+#eaOutput #eaOpenNearby:hover{background:#bfe2f2!important}
+#eaOutput #emccReview textarea{border:1px solid #a6ada8!important;box-shadow:none!important;background:#fff!important;color:#222!important}
+
 #emccLocalSidebar {background:white!important;border:1px solid #d4dcd8!important;box-shadow:none!important;border-radius:14px!important}
 #emccLocalSidebar a[data-nav]{background:white!important;box-shadow:none!important;border:1px solid transparent!important;border-radius:10px!important;color:#252b2d!important}
 #emccLocalSidebar a[data-nav]:hover{background:#f0f5f6!important}
-#emccLocalSidebar a[data-nav][aria-selected=true]{background:#dceef6!important;border-color:#8db9ca!important;box-shadow:inset 4px 0 #39768c!important}
+#emccLocalSidebar a[data-nav][aria-selected=true]{background:#dceef6!important;border-color:#8db9ca!important;box-shadow:none!important}
 #emccLocalSidebar a[data-nav] span{font-size:14px!important;color:#252b2d!important;font-weight:400!important}
 .eaSectionHead>span,#eaNearby .uc-title-icon{background:#8db9ca!important;border:1px solid #333!important}
 .eaSectionHead :is(h2,h3),#eaNearby #fireExternalTitle{font-size:16px!important;font-weight:500!important;color:#222!important}
@@ -6384,6 +6400,32 @@ function organizeAnalysis(){
  if(action)action.hidden=true;
  const status=$('coverageIncidentStatus');
  const live=document.createElement('p');live.id='eaLive';live.setAttribute('role','status');intro.after(live);
+ const stats=document.createElement('section');
+ stats.id='eaStats';stats.setAttribute('aria-label','จำนวนที่พบในรัศมี');
+ const metrics=chips.map(([label])=>{
+  const card=document.createElement('div'),value=document.createElement('strong');
+  card.append(label,value);stats.append(card);return value;
+ });
+ const breakdown=document.createElement('section');breakdown.id='eaBreakdown';
+ const caption=document.createElement('h3'),bars=document.createElement('div'),info=document.createElement('small');
+ breakdown.append(caption,bars,info);
+ status.before(stats,breakdown);
+ function renderBreakdown(places){
+  const counts=new Map();
+  for(const place of places){
+   const category=place.category||'ไม่ระบุประเภท';
+   counts.set(category,(counts.get(category)||0)+1);
+  }
+  const top=Array.from(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  caption.textContent='ข้อมูลในรัศมีแยกตามประเภท · '+places.length.toLocaleString('th-TH')+' รายการ';
+  bars.replaceChildren();
+  for(const [name,count] of top){
+   const row=document.createElement('div'),track=document.createElement('i'),fill=document.createElement('span');
+   row.className='eaBar';fill.style.width=(100*count/top[0][1])+'%';
+   track.append(fill);row.append(name,track,count.toLocaleString('th-TH'));bars.append(row);
+  }
+  info.textContent=(counts.size>5?'แสดง 5 ประเภทที่พบมากที่สุด · ':'')+'— หมายถึงไม่พบรายการหรือยังไม่มีข้อมูล';
+ }
  const copyStatus=()=>{live.textContent=stage===2?'':status.textContent;live.hidden=!live.textContent};
  new MutationObserver(copyStatus).observe(status,{childList:true,subtree:true,characterData:true});
  function update(){
@@ -6407,6 +6449,14 @@ function organizeAnalysis(){
   const w=c?.windReading||c?.summary?.weather;
   wind.textContent=done&&w?.windSpeed!=null?'ลม '+w.windSpeed+' กม./ชม. · '+(w.time||''):'ข้อมูลลมจะแสดงเมื่อมีข้อมูล ณ จุดเกิดเหตุ';
   strip.querySelectorAll('b').forEach((b,i)=>{const n=done&&Array.isArray(c.analysisPlaces)?c.analysisPlaces.filter(a=>chips[i][1].test(a.category)).length:0;b.textContent=n?n.toLocaleString('th-TH'):'—'});
+  if(stage===2){
+   strip.querySelectorAll('b').forEach((b,i)=>metrics[i].textContent=b.textContent);
+   const available=done&&Array.isArray(c.analysisPlaces);
+   renderBreakdown(available?c.analysisPlaces:[]);
+   if(!available)caption.textContent='ข้อมูลในรัศมีแยกตามประเภท · ยังไม่มีข้อมูล';
+   const openNearby=$('eaOpenNearby');
+   if(openNearby&&openNearby.parentElement!==breakdown)breakdown.append(openNearby);
+  }
   strip.title='จำนวนรายการที่พบในรัศมี · — หมายถึงไม่มีรายการหรือยังไม่มีข้อมูล';
  }
  new MutationObserver(update).observe(go,{attributes:true,attributeFilter:['disabled']});
