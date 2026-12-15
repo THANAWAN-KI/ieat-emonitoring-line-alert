@@ -116,6 +116,45 @@
   else pageThree.before(preview);
   preview.prepend(pageThree);
  };
+ function incidentRows(summary){
+  if(parent===window||!document.documentElement.classList.contains('dss-embedded-report'))return [];
+  const c=parent.ieatCoverageReport;
+  if(!c?.id||c.id!==summary.id||c.status!=='ready')return [];
+  const p=summary.point,w=summary.weather||{};
+  const rows=[['สถานประกอบการ',summary.company],['เลขทะเบียนโรงงาน',summary.registration],['นิคมฯ / ที่อยู่',[summary.estate,summary.address].filter(Boolean).join(' · ')],['ประเภทเหตุ',summary.incidentType],['พิกัด (ละติจูด, ลองจิจูด)',p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)?p.lat.toFixed(6)+', '+p.lng.toFixed(6):''],['รัศมีคัดกรอง',summary.km+' กม. · ใช้ค้นหาข้อมูลรอบจุดเกิดเหตุ ไม่ใช่ขอบเขตความปลอดภัย']];
+  if(/สารเคมี/.test(summary.incidentType))rows.push(['สารที่ได้รับแจ้ง',[summary.chemical,summary.chemicalCAS&&'CAS '+summary.chemicalCAS,summary.chemicalUN&&'UN '+summary.chemicalUN].filter(Boolean).join(' · ')]);
+  const has=v=>v!=null&&String(v).trim()!=='';
+  rows.push(['สภาพอากาศ',[w.description,has(w.temperature)&&w.temperature+' °C',has(w.humidity)&&'ความชื้น '+w.humidity+'%',w.time].filter(Boolean).join(' · ')],
+   ['ลม',[has(w.windDegrees)&&'จาก '+w.windDegrees+'°',has(w.windSpeed)&&w.windSpeed+' กม./ชม.',w.time].filter(Boolean).join(' · ')]);
+  const review=parent.document.getElementById('emccReview');
+  for(const input of review?.querySelectorAll('label:not([hidden]) textarea')||[]){
+   const name=input.closest('label').firstChild.textContent.trim(),value=input.value.trim();
+   if(value||/เวลาเกิดเหตุ|สถานการณ์ล่าสุด|ผลตรวจจริง|ผู้บัญชาการ/.test(name))rows.push([name,value]);
+  }
+  for(const line of (review?.querySelector('article')?.textContent||'').split('\n')){
+   if(/^(โรงงาน|ชุมชน|สถานศึกษา|โรงพยาบาล|e-Monitoring) · /.test(line)){
+    const [name,...parts]=line.split(' · ');rows.push([name,parts.join(' · ')]);
+   }
+  }
+  return rows.map(([name,value])=>[name,has(value)?String(value):'รอยืนยันข้อมูล']);
+ }
+ function incidentTable(){
+  const t=node('table',undefined,'incident-detail-table');
+  const tr=t.createTHead().insertRow();
+  tr.append(node('th','รายการ'),node('th','ข้อมูลประกอบการรายงาน'));t.createTBody();return t;
+ }
+ function incidentRow([name,value]){
+  const tr=node('tr');tr.append(node('td',name),node('td',value));return tr;
+ }
+ window.dssReviewIncident=function(){
+  const summary=window.dssGetIncidentSummary?.()||{},rows=incidentRows(summary);
+  const wrap=document.querySelector('.report-wrap');
+  document.getElementById('incidentDetailPreview')?.remove();
+  if(!wrap||!rows.length)return;
+  const page=node('section');page.id='incidentDetailPreview';
+  const t=incidentTable();rows.forEach(r=>t.tBodies[0].append(incidentRow(r)));
+  page.append(node('h2','สรุปเหตุการณ์และข้อมูลจากพื้นที่'),t);wrap.append(page);
+ };
  window.dssBuildSupportAppendix=factoryData=>{
   const data=window.dssSupportReportData;
   const summary=window.dssGetIncidentSummary?.()||{};
@@ -157,8 +196,10 @@
     const notes=data.failures?.length?' · บางแหล่งข้อมูลเชื่อมต่อไม่สำเร็จ':'';
     return node('p',(data.company||'')+' · รัศมี '+data.radius+' กม. · '+rows.length+' รายการ'+notes,'support-appendix-meta');
    },emptyText(data),5);
+   const details=incidentRows(summary);
+   if(details.length)addPages('incident','สรุปเหตุการณ์และข้อมูลจากพื้นที่',details,incidentTable,incidentRow,()=>node('p',[summary.company,summary.generatedAt].filter(Boolean).join(' · '),'support-appendix-meta'),'',2);
    const total=3+pages.length;
-   const sourceLabels={factories:'กนอ. · ทะเบียนโรงงาน',support:'DSS · หน่วยงานสนับสนุน'};
+   const sourceLabels={incident:'EMCC · ข้อมูลรับแจ้งและ GIS',factories:'กนอ. · ทะเบียนโรงงาน',support:'DSS · หน่วยงานสนับสนุน'};
    pages.forEach((page,index)=>{
     const sourceLabel=sourceLabels[page.dataset.reportKind]||'DSS · GIS';
     page.querySelector('.dss-page-footer').textContent='แหล่งข้อมูล: '+sourceLabel+' | '+(summary.generatedAt||'')+' | หน้า '+(index+4)+' / '+total;
