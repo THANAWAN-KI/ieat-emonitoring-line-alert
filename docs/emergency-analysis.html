@@ -2,7 +2,41 @@
 <html lang="th">
 <head>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@300;700&amp;family=Nunito+Sans:wght@300;700&amp;family=Sarabun:wght@300;700&amp;display=swap">
-<style id="emergency-type">@layer emergencyDesign{
+<style id="emergency-type">@layer workflow{
+#eaPath{margin:0 0 12px;padding:0;grid-column:1/-1}
+#eaPath .eaLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#eef2ee;border-radius:12px;padding:4px}
+#eaPath .eaLinks button{display:flex!important;justify-content:center;align-items:center;gap:4px;padding:8px 2px!important;background:transparent!important;color:#303b32!important;min-width:0!important;min-height:38px!important;height:auto!important;border:0!important;border-radius:9px!important;cursor:pointer}
+#eaPath .eaLinks button[aria-current=step]{background:#11862f!important;color:#fff!important;font-weight:700!important}
+#eaPath .eaLinks button[data-done=true]::before{content:"✓";color:#11862f;font-weight:700}
+#eaPath p{margin:8px 2px 0!important;padding:0!important;color:#38443b!important;line-height:1.6!important}
+#riskCoverage .fire-analysis-flow{display:flex!important;flex-direction:column!important;gap:14px!important}
+#riskCoverage .eaGroup{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;margin:0!important;padding:16px!important;border-radius:16px!important;min-width:0!important;box-sizing:border-box!important;width:100%!important;background:#f4f6f4!important;scroll-margin-top:100px;outline:none!important}
+#riskCoverage #eaOutput{margin-top:14px!important;background:#f5f7e9!important}
+#riskCoverage .eaGroup.eaActive{background:#eaf6ed!important}
+#riskCoverage .eaGroup .fire-step{display:flex!important;align-items:center!important;gap:8px!important;margin:6px 0 0!important;padding:0!important;background:transparent!important;line-height:1.6!important}
+#riskCoverage .eaGroup .fire-step:first-child{margin-top:0!important}
+#riskCoverage .eaGroup .fire-step>span:first-child{display:inline-grid!important;place-items:center!important;background:#11862f!important;color:white!important;width:25px!important;height:25px!important;flex:0 0 25px!important;border-radius:50%!important}
+#riskCoverage .eaGroup.eaActive .fire-step>span:first-child{background:#bfca02!important;color:#192215!important}
+html[data-emergency=fire] #riskCoverage #eaRun .chemicalOnly,html[data-emergency=fire] #riskCoverage #eaRun #chemicalInitialInfo,#riskCoverage .report-search-actions.eaPending{display:none!important}
+#riskCoverage .eaGroup :is(.fire-location-primary,.fire-analysis-settings,.fire-radius-field,#chemicalInitialInfo,.fire-advanced-location,#emccReview,.fire-step,fieldset){background:transparent!important;min-width:0!important}
+#riskCoverage .eaGroup :is(input:not([type=radio],[type=checkbox]),select,textarea){background:white!important;color:#222!important;min-height:40px!important}
+#riskCoverage .eaGroup #emergencyModes{margin:0!important;padding:0!important;gap:4px 14px!important}
+#riskCoverage .eaGroup .fire-radius-presets button{background:white!important}
+#riskCoverage .eaGroup .fire-radius-presets button[aria-pressed=true]{background:#bfca02!important}
+#riskCoverage .eaGroup .fire-analysis-settings{display:block!important}
+#riskCoverage .eaGroup .fire-radius-field{display:grid!important;grid-template-columns:minmax(0,1fr) 96px!important;align-items:center;gap:8px!important}
+#riskCoverage .fire-radius-field .fire-radius-presets{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+#riskCoverage .eaGroup .fire-radius-field input{width:100%!important;min-width:0!important}
+#riskCoverage .eaGroup .fire-radius-field button{min-width:0!important;width:100%!important;padding:6px 1px!important}
+#riskCoverage #fireApplyRadius{width:100%!important;border-radius:10px!important}
+#riskCoverage .chemical-one-click-note{margin:0!important;padding:0!important;background:transparent!important}
+#riskCoverage #eaOutput :empty:is(p,article){display:none!important}
+#riskCoverage .eaGroup .fire-location-search-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important;gap:8px!important}
+#riskCoverage .eaGroup .fire-location-search-row>*{min-width:0!important}
+#riskCoverage .eaGroup .fire-location-search-row button{width:auto!important;height:auto!important;min-height:40px!important;padding:8px 12px!important}
+@media(max-width:600px){#riskCoverage .eaGroup{padding:12px!important}#riskCoverage .eaGroup .fire-location-search-row{grid-template-columns:1fr!important}}
+}
+@layer emergencyDesign{
 body,body :where(*:not(svg,svg *,[class*="esri-icon"],[class*="material-icons"],[class*="leaflet-marker-icon"])){font-family:"Noto Sans Thai Looped","Nunito Sans",Sarabun,sans-serif!important;font-size:14px!important;font-weight:300!important}
 body :is(h1,h2,h3,h4,h5,h6,legend,summary,th,[role=heading],.fire-step,.aloha-simple-step-title,.chemical-infographic-card-heading,#emccReport>header),body :is(h1,h2,h3,h4,h5,h6,legend,summary,th,[role=heading],.fire-step) :not(svg,svg *){font-weight:700!important}
 body h1.page-heading{font-family:"Nunito Sans","Noto Sans Thai Looped",Sarabun,sans-serif!important;color:#222!important}
@@ -6011,6 +6045,51 @@ body :is(button,input,textarea,select,[tabindex]):focus-visible{outline:2px soli
    warning.textContent='เบราว์เซอร์นี้ไม่รองรับ WebGL2 จึงเปิดแผนที่ GIS และค้นหาโรงงานไม่ได้ กรุณาเปิดการเร่งกราฟิกในเบราว์เซอร์หรือใช้อุปกรณ์ที่รองรับ WebGL2';
    $('coverageMap').before(warning);
   }
+function organizeAnalysis(){
+ const flow=form.querySelector('.fire-analysis-flow'),go=$('fireApplyRadius'),radius=$('coverageIncidentRadius');
+ const bar=document.createElement('div');bar.id='eaPath';
+ bar.innerHTML='<div class="eaLinks" role="group" aria-label="ไปยังส่วนวิเคราะห์"><button type="button">ข้อมูลเหตุ</button><button type="button">วิเคราะห์พื้นที่</button><button type="button">ผลวิเคราะห์</button></div><p role="status" aria-live="polite"></p>';
+ flow.before(bar);
+ const sections=['eaSite','eaRun'].map((id,i)=>{
+  const section=document.createElement('div');section.className='eaGroup';section.id=id;
+  const start=i?steps[1]:box,end=i?form.querySelector('.report-search-actions'):steps[1];
+  start.before(section);
+  while(section.nextElementSibling&&section.nextElementSibling!==end)section.append(section.nextElementSibling);
+  return section;
+ });
+ const results=document.createElement('div');results.id='eaOutput';results.className='eaGroup';
+ const title=$('eaResults');title.before(results);
+ while(results.nextElementSibling)results.append(results.nextElementSibling);
+ sections.push(results);
+ const note=form.querySelector('.chemical-one-click-note');
+ if(note)note.textContent='ระบบจะสรุปข้อมูลรอบจุดเกิดเหตุสำหรับรายงานและข้อความ LINE';
+ const extra=form.querySelector('.fire-advanced-location summary');
+ if(extra)extra.textContent='ค้นหาด้วยพิกัด ปักหมุด หรือค้นหาหน่วยสนับสนุน';
+ const custom=form.querySelector('.chemical-radius-advanced');
+ if(custom){const field=custom.querySelector('.fire-radius-field');if(field){custom.before(field);custom.remove()}}
+ const buttons=[...bar.querySelectorAll('button')];
+ buttons.forEach((btn,i)=>btn.onclick=()=>{
+  const target=sections[i];target.tabIndex=-1;
+  target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});
+ });
+ const message=bar.querySelector('p');
+ function update(){
+  const c=window.ieatCoverageReport;
+  const busy=window.ieatChemicalAnalysisBusy||['loading','rendering-map'].includes(c?.status);
+  const done=c?.status==='ready'&&c.incidentType===source.value&&c.id&&c.summary?.id===c.id;
+  const hasPoint=!go.disabled||busy||done;
+  const phase=done?2:hasPoint?1:0;
+  const validRadius=radius.value&&radius.validity.valid;
+  const hint=busy?'กำลังวิเคราะห์พื้นที่และเตรียมรายงาน':done?'ตรวจสอบผลด้านล่าง แล้วเลือกแท็บรายงานหรือคัดลอกข้อความส่ง LINE':!hasPoint?'ค้นหาโรงงานแล้วเลือกจากรายการ หรือระบุพิกัดจุดเกิดเหตุ':!validRadius?'ระบุรัศมีระหว่าง 0.1 ถึง 50 กม.':(root.dataset.emergency==='fire'?'ตรวจสอบรัศมี':'กรอกข้อมูลสารเท่าที่ทราบและตรวจสอบรัศมี')+' แล้วกดวิเคราะห์พื้นที่';
+  if(message.textContent!==hint)message.textContent=hint;
+  buttons.forEach((btn,i)=>{btn.setAttribute('aria-current',i===phase?'step':'false');btn.dataset.done=String(i<phase);sections[i].classList.toggle('eaActive',i===phase)});
+  const action=form.querySelector('.report-search-actions');if(action)action.classList.toggle('eaPending',!done);
+ }
+ new MutationObserver(update).observe(go,{attributes:true,attributeFilter:['disabled']});
+ for(const name of ['ieat-coverage-context-updated','emcc-mode-changed','ieat-chemical-analysis-finished'])window.addEventListener(name,update);
+ radius.addEventListener('input',update);update();
+}
+organizeAnalysis();
   const key=root.dataset.emergency;
   apply(key,false);
   box.onchange=e=>apply(e.target.value,true);
