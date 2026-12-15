@@ -4,6 +4,47 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@300;400;500;600;700&amp;family=Nunito+Sans:wght@300;400;500;600;700&amp;family=Sarabun:wght@300;400;500;600;700&amp;display=swap">
 <style id="incident-monitor-detail">
 @layer monitorDetail {
+/* Nearby dashboard – DSS search */
+#eaNearby .dss-auxiliary-search{
+ container-type:inline-size;flex:none!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;background:white!important;padding:0!important;border:0!important;box-shadow:none!important
+}
+#eaNearby .dss-auxiliary-search>details{
+ margin:8px 0 0!important;padding:0!important;min-width:0!important;border:1px solid #bdcdd4!important;border-radius:8px!important;background:#f4f8fa!important;overflow:clip;box-shadow:none!important
+}
+#eaNearby .dss-auxiliary-search summary{
+ display:flex!important;align-items:center!important;justify-content:space-between;gap:8px;padding:10px 12px!important;margin:0!important;list-style:none;cursor:pointer;font:400 14px/1.5 "Noto Sans Thai Looped",sans-serif!important;color:#222!important;border:none!important;background:white!important;box-shadow:none!important
+}
+#eaNearby .dss-auxiliary-search summary::-webkit-details-marker{display:none}
+#eaNearby .dss-auxiliary-search summary:before{content:none!important}
+#eaNearby .dss-auxiliary-search summary:after{content:""!important;width:7px;height:7px;flex:none;border-right:2px solid #39768c;border-bottom:2px solid #39768c;transform:rotate(45deg);margin-right:4px}
+#eaNearby .dss-auxiliary-search[open]>summary:after,#eaNearby .dss-auxiliary-search>details[open]>summary:after{transform:rotate(225deg)}
+#eaNearby .dss-auxiliary-search>summary{font-size:16px!important;padding:10px 4px!important;border-top:1px dashed #a6ada8!important}
+#eaNearby .dss-auxiliary-search>details[open]>summary,#eaNearby .dss-auxiliary-search>details>summary:hover{background:#dceef6!important}
+#eaNearby :is(#coverageChemicalSearch,#dssEquipmentNearby,#coverageAuxiliaryResults){
+ padding:12px!important;margin:0!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;background:transparent!important;border:none!important;box-shadow:none!important;overflow-wrap:anywhere
+}
+#eaNearby #dssEquipmentNearbyTitle{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden!important;padding:0!important;margin:0!important}
+#eaNearby :is(#coverageChemicalForm,#dssEquipmentNearbyForm){
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:end!important;gap:10px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important
+}
+#eaNearby .dss-auxiliary-search form label{min-width:0!important;margin:0!important;grid-column:auto!important;color:#333!important;font-size:14px!important;font-weight:400!important}
+#eaNearby .dss-auxiliary-search form label:first-child,#eaNearby #dssEquipmentNearbyForm button[type=submit]{grid-column:1/-1!important}
+#eaNearby .dss-auxiliary-search :is(input,select,button[type=submit],#coverageSearchSupport,#coverageChemicalDownload,#dssEquipmentNearbyDownload){
+ display:block;width:100%!important;min-width:0!important;box-sizing:border-box!important;min-height:44px!important;padding:8px 10px!important;margin:5px 0 0!important;border-radius:6px!important;box-shadow:none!important;border:1px solid #a6ada8!important;background:#fff!important;color:#222!important;font-size:14px!important;font-weight:400!important
+}
+#eaNearby .dss-auxiliary-search :is(input,select){height:44px!important}
+#eaNearby .dss-auxiliary-search :is(button[type=submit],#coverageSearchSupport){background:#11862f!important;color:white!important;-webkit-text-fill-color:white!important;border-color:#10752c!important;cursor:pointer}
+#eaNearby .dss-auxiliary-search button[type=submit]:enabled:hover{background:#096927!important}
+#eaNearby .dss-auxiliary-search :is(#coverageChemicalDownload,#dssEquipmentNearbyDownload){background:#dceef6!important;border-color:#8db9ca!important}
+#eaNearby .dss-auxiliary-search [hidden]{display:none!important}
+#eaNearby .dss-auxiliary-search :disabled{opacity:.65!important;cursor:not-allowed}
+#eaNearby .dss-auxiliary-search :focus-visible{outline:2px solid #39768c!important;outline-offset:-2px}
+#eaNearby :is(#coverageChemicalStatus,#dssEquipmentNearbyStatus){margin:10px 0 0!important;color:#49565b!important;font-size:14px!important;line-height:1.55!important}
+#eaNearby :is(#coverageChemicalOutput,#dssEquipmentNearbyOutput,#coverageAuxiliaryResults){max-width:100%;overflow-x:auto}
+@container(max-width:500px){
+ #eaNearby :is(#coverageChemicalForm,#dssEquipmentNearbyForm){grid-template-columns:minmax(0,1fr)!important}
+}
+
 #riskmapReportPanel .report-download-toolbar,
 #riskmapReportPanel .report-download-toolbar :is(#dashboardEditReportText,#dashboardDownloadImage){
  border:0!important;box-shadow:none!important;
@@ -928,7 +969,7 @@ document.querySelector('.emcc-gis-nav details').addEventListener('click', functi
 </section>
   <section id="coverageChemicalSearch">
     <form id="coverageChemicalForm">
-      <label>ชื่อสารเคมีหรือเลข CAS <input id="coverageChemicalQuery" name="query" type="search" required></label>
+      <label>ชื่อสารเคมีหรือเลข CAS <input id="coverageChemicalQuery" placeholder="พิมพ์ชื่อสารเคมีหรือเลข CAS" name="query" type="search" required></label>
       <label>ขอบเขต <select id="coverageChemicalScope" name="scope"><option value="radius">ใช้รัศมีจากการค้นหาโรงงาน</option><option value="estate">ในนิคมฯ ที่เลือก</option></select></label>
       <button type="submit">ค้นหาสารเคมี</button>
     </form>
