@@ -144,12 +144,13 @@
     const url = new URL('https://api.open-meteo.com/v1/forecast');
     url.search = new URLSearchParams({
       latitude: lat.toFixed(5), longitude: lng.toFixed(5),
-      current: 'wind_speed_10m,wind_direction_10m', wind_speed_unit: 'kmh', timezone: 'Asia/Bangkok'
+      current: 'wind_speed_10m,wind_direction_10m,wind_gusts_10m', wind_speed_unit: 'kmh', timezone: 'Asia/Bangkok'
     });
     const { current } = await getJSON(url, signal);
     if (!Number.isFinite(current?.wind_speed_10m)) throw Error('Missing current wind');
     return {
       windSpeed: current.wind_speed_10m,
+      gust:current.wind_gusts_10m??null,
       windDegrees: Number.isFinite(current.wind_direction_10m) ? current.wind_direction_10m % 360 : null,
       time: current.time?.replace('T', ' ') || '',
       source: 'Open-Meteo · แบบจำลองลมที่ระดับ 10 ม.'
