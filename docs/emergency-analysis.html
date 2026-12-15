@@ -6,7 +6,8 @@
 #eaNearby[hidden],#eaNearby [hidden],html[data-chemical-workspace-tab=nearby] #riskCoverage{display:none!important}
 #riskmapOverviewPanel{scroll-margin-top:76px}
 #eaNearby{display:flex!important;flex-direction:column;gap:10px;min-width:0;grid-row:1;grid-column:1;overflow:auto;overscroll-behavior:contain;padding:0 8px 8px;box-sizing:border-box}
-#eaNearby #fireExternalPlaces{display:flex!important;flex-direction:column;gap:8px;min-height:0;flex:1 1 auto;border:0!important;margin:0!important;padding:0!important;background:white!important}
+#eaNearby #fireExternalPlaces[hidden]{display:none!important}
+#eaNearby #fireExternalPlaces:not([hidden]){display:flex!important;flex-direction:column;gap:8px;min-height:0;flex:1 1 auto;border:0!important;margin:0!important;padding:0!important;background:white!important}
 #eaNearby :is(h2,p,small,summary){margin:0!important;line-height:1.5!important}
 #eaNearby #fireExternalTitle{padding:10px 12px!important;border-radius:10px;background:#eaf6ed;color:#202820!important}
 #eaNearby #fireExternalStatus{display:flex;flex-wrap:wrap;gap:6px}
@@ -17,8 +18,8 @@
 #eaNearby #fireBufferCategories :is(svg,img){width:19px!important;height:19px!important}
 #eaNearby :is(.fire-buffer-filter,.eaDistance){display:grid!important;grid-template-columns:124px minmax(0,1fr);align-items:center;gap:6px;margin:0!important}
 #eaNearby :is(input,select){background:#f1f5f1!important;border:0!important;border-radius:8px!important;padding:8px!important;width:100%;min-width:0;box-sizing:border-box}
-#eaNearby #fireExternalList{flex:1 1 auto;min-height:145px;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0!important}
-#eaNearby #fireExternalList .fire-result-row{width:100%!important;display:grid!important;grid-template-columns:30px minmax(0,1fr) auto!important;gap:10px!important;text-align:left!important;align-items:center;padding:9px!important;border:0!important;background:white!important;color:#222!important;height:auto!important}
+#eaNearby #fireExternalList{flex:1 1 0;min-height:145px;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0!important}
+#eaNearby #fireExternalList .fire-result-row{box-sizing:border-box!important;width:100%!important;display:grid!important;grid-template-columns:30px minmax(0,1fr) auto!important;gap:10px!important;text-align:left!important;align-items:center;padding:9px!important;border:0!important;background:white!important;color:#222!important;height:auto!important}
 #eaNearby #fireExternalList .fire-result-row:nth-child(even){background:#f6f8f6!important}
 #eaNearby #fireExternalList .fire-result-row:is(:hover,[aria-pressed=true]){background:#e4f3e7!important}
 #eaNearby .fire-result-row img{width:30px;height:30px;object-fit:contain}
@@ -5163,7 +5164,7 @@ html.chemical-report-view.chemical-tab-workspace body header#chemicalGeoHubHeade
  if(panel){
   panel.hidden=name!=='nearby';
   overview.setAttribute('aria-labelledby',name==='nearby'?'chemicalTabNearby':'chemicalTabAnalysis');
-  if(name==='nearby')overview.scrollIntoView({block:'start'});
+  if(name==='nearby'||get('eaNearby')?.dataset.visited==='yes')overview.scrollIntoView({block:'start'});panel.dataset.visited=name==='nearby'?'yes':'no';
  }
  requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));window.ieatCoverageOverviewMap?.view?.resize?.()});
  }
