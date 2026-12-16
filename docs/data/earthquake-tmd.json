@@ -3,13 +3,36 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-16T05:57:41.436587+00:00",
+    "fetchedAt": "2026-12-16T17:16:13.998373+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1797274065000,
-    "latestEvent": 1797367530000
+    "oldestEvent": 1797277349000,
+    "latestEvent": 1797417824000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17583",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.92,
+          19.432,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.9,
+        "place": "ต.หมอกจำแป่ อ.เมืองแม่ฮ่องสอน จ.แม่ฮ่องสอน",
+        "time": 1797417824000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17583",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17582",
@@ -210,29 +233,6 @@
         "place": "มณฑลยูนนาน, ประเทศจีน",
         "time": 1797277349000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17574",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17573",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          97.554,
-          18.315,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 1.8,
-        "place": "ประเทศเมียนมา",
-        "time": 1797274065000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17573",
         "source": "TMD",
         "types": "",
         "detail": null,
