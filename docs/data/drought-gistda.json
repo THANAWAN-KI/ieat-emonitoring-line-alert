@@ -13,7 +13,7 @@
         ]
       ],
       "observed": "7 วันล่าสุดตามบริการ (ไม่ระบุวันตรวจวัด)",
-      "fetched_at": "2026-12-15T20:21:35.118659+00:00",
+      "fetched_at": "2026-12-16T12:26:22.803318+00:00",
       "sha256": "dc5554a89ae9a4a8ddce10b13a76d83fbec9269bfebaf7b2facceef15463db15"
     },
     "smap": {
@@ -29,7 +29,7 @@
         ]
       ],
       "observed": "7 วันล่าสุดตามบริการ (ไม่ระบุวันตรวจวัด)",
-      "fetched_at": "2026-12-15T20:21:41.493504+00:00",
+      "fetched_at": "2026-12-16T12:26:28.523373+00:00",
       "sha256": "d39ad1826484a88d9f4d816a295eb356fe050299e63dcb36bfb28ee2ac303f07"
     },
     "ndwi": {
@@ -45,13 +45,13 @@
         ]
       ],
       "observed": "7 วันล่าสุดตามบริการ (ไม่ระบุวันตรวจวัด)",
-      "fetched_at": "2026-12-15T20:21:47.022163+00:00",
+      "fetched_at": "2026-12-16T12:26:34.240029+00:00",
       "sha256": "4b52991593db2d072aa5b94158fe04eb7149488778851b445feed172818bcca8"
     }
   },
   "source": "GISTDA Disaster Platform",
   "source_url": "https://opendata.gistda.or.th/dataset/disaster-platform-drought",
-  "checked_at": "2026-12-15T20:21:27.513115+00:00",
+  "checked_at": "2026-12-16T12:26:19.938072+00:00",
   "status": {
     "dri": "ok",
     "smap": "ok",
