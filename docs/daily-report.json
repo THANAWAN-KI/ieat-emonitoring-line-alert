@@ -1,7 +1,7 @@
 {
   "report_date": "2026-12-16",
-  "generated_at": "2026-12-16T02:45:31+07:00",
-  "generated_at_th": "16/12/2026 02:45 น.",
+  "generated_at": "2026-12-16T18:52:52+07:00",
+  "generated_at_th": "16/12/2026 18:52 น.",
   "station_summary": {
     "available": true,
     "total": 189,
@@ -56,8 +56,8 @@
     {
       "name": "การนิคมอุตสาหกรรมแห่งประเทศไทย",
       "url": "https://www.ieat.go.th/th/ieat-news",
-      "ok": true,
-      "http_status": 200
+      "ok": false,
+      "error": "HTTP Error 522: <none>"
     },
     {
       "name": "กรมโรงงานอุตสาหกรรม",
@@ -76,11 +76,11 @@
     {
       "source": "แผ่นดินไหว กรมอุตุนิยมวิทยา",
       "url": "https://earthquake.tmd.go.th/inside-info.html",
-      "title": "แผ่นดินไหว ประเทศเมียนมา (19.759,96.226) ขนาด 2.6 วันที่ 15 ธันวาคม 2569 เวลา 21:08 น. ตามเวลาประเทศไทย [TMD] #แผ่นดินไหว #กองเฝ้าระวังแผ่นดินไหว #earthquaketmd",
-      "summary": "2026-12-15 21:08:00 น. Lat. 19.759 , Long. 96.226 ขนาด 2.6",
+      "title": "แผ่นดินไหว ต.หมอกจำแป่ อ.เมืองแม่ฮ่องสอน จ.แม่ฮ่องสอน (19.432,97.920) ขนาด 1.9 วันที่ 16 ธันวาคม 2569 เวลา 17:43 น. ตามเวลาประเทศไทย [TMD] #แผ่นดินไหว #กองเฝ้าระวังแผ่นดินไหว #earthquaketmd",
+      "summary": "2026-12-16 17:43:44 น. Lat. 19.432 , Long. 97.920 ขนาด 1.9",
       "image": "",
       "category": "แผ่นดินไหวและภัยพิบัติ",
-      "published_date": "Tue, 15 Dec 2026 21:08:00 +0700",
+      "published_date": "Wed, 16 Dec 2026 17:43:44 +0700",
       "available": true
     },
     {
@@ -217,7 +217,7 @@
       "source": "กองเฝ้าระวังแผ่นดินไหว",
       "url": "https://earthquake.tmd.go.th/inside.html",
       "title": "แผ่นดินไหวในประเทศและใกล้เคียงทั้งหมด",
-      "summary": "\"font-size:9pt;\">Northern Sumatra, Indonesia แผ่นดินไหวในประเทศและใกล้เคียงทั้งหมด <font style=\"font-family: 'Kanit',",
+      "summary": "font> Laos แผ่นดินไหวในประเทศและใกล้เคียงทั้งหมด <font style=\"font-family: 'Kanit',",
       "image": "",
       "category": "แผ่นดินไหวและภัยพิบัติ",
       "published_date": "2026-12-16",
