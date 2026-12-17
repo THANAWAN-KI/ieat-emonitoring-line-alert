@@ -26,7 +26,7 @@ function init(){
  }
 
  const recipient=document.createElement('select');recipient.id='emccRecipient';recipient.setAttribute('aria-label','ผู้รับข้อความ LINE');recipient.innerHTML=options;
- const modes=$('emergencyModes');if(modes){($('coverageIncidentStatus')||modes).after(review);review.querySelector('label').remove()}else home.prepend(review);mode.before(recipient);
+ const modes=$('emergencyModes');if(modes){($('coverageIncidentStatus')||modes).after(review);review.querySelector('label').remove()}else home.prepend(review);if(!modes)mode.before(recipient);
  const type=modes?$('coverageIncidentType'):$('emccType');
  const showField=key=>!modes||!(document.documentElement.dataset.emergency==='fire'&&key==='toxic'||document.documentElement.dataset.emergency==='chemical'&&['smoke','heat'].includes(key));
  const base=window.ieatBuildRiskMapMessage;
@@ -66,7 +66,7 @@ function init(){
   if(role==='field')lines.push('ตรวจสอบข้อมูลลม ผลตรวจภาคสนาม และ SDS กับผู้บัญชาการเหตุการณ์ก่อนใช้ข้อมูล',(base?.(c,k)||'').split('ข้อมูลสารที่ได้รับแจ้ง:')[0]);
   return lines.join('\n');
  }
- window.ieatBuildRiskMapMessage=(c,k)=>build(c,k,recipient.value);
+ if(!modes)window.ieatBuildRiskMapMessage=(c,k)=>build(c,k,recipient.value);
  function draw(){
   const c=window.ieatCoverageReport;
   const position=c?.point||c?.summary?.point;
@@ -78,6 +78,8 @@ function init(){
   const wait='โปรดวิเคราะห์พื้นที่และรอข้อมูลพร้อมก่อนจัดทำรายงาน';
   review.querySelector('article').textContent=ready(c)?gis(c).join('\n'):wait;
 
+  // Unified emergency workspace retains the original Risk Map LINE formatter.
+  if(modes)return;
   const msg=build(c,mode.value,recipient.value);
   const reason=ready(c)?'กรอกข้อความที่อนุมัติและหน่วยงานพร้อมเวลาในหน้าวิเคราะห์ก่อน':' '+wait;
 
@@ -93,10 +95,10 @@ function init(){
 
 
  mode.addEventListener('change',draw);
- window.ieatUpdateRiskMapCase=draw;
+ if(!modes)window.ieatUpdateRiskMapCase=draw;
  window.addEventListener('ieat-coverage-context-updated',draw);
  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-fire-workspace-tab','data-chemical-workspace-tab']});
- $('riskMapLineCopy').onclick=async()=>{
+ if(!modes)$('riskMapLineCopy').onclick=async()=>{
   draw();const out=$('riskMapLineText');if(!out.value)return;
   try{await navigator.clipboard.writeText(out.value);$('riskMapLineStatus').textContent='คัดลอกแล้ว'}catch{out.focus();out.select();$('riskMapLineStatus').textContent='กด Ctrl+C เพื่อคัดลอก'}
  };
