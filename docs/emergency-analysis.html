@@ -67,7 +67,15 @@
 #riskCoverage #eaOutput #eaStats .eaMetricIcon{display:grid!important;place-items:center!important;width:29px;height:29px;color:#39768c}
 #riskCoverage #eaOutput #eaStats .eaMetricIcon svg{width:24px!important;height:24px!important;fill:currentColor}
 #riskCoverage #eaOutput #eaStats .eaMetricLabel{display:flex;align-items:center;justify-content:center;min-height:38px;text-align:center}
-#riskCoverage #eaOutput #eaBreakdown h3{margin:0 0 10px!important;font-size:16px!important;font-weight:400!important}
+#riskCoverage #eaOutput #eaBreakdown{padding:10px!important;border:0!important;background:transparent!important;container-type:inline-size}
+#riskCoverage #eaOutput #eaTotalSummary{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;padding:12px 14px!important;margin:0 0 10px!important;border:1px solid #343b40!important;border-radius:8px!important;background:#dceef6!important;min-width:0!important;box-sizing:border-box!important}
+#riskCoverage #eaOutput #eaTotalSummary h3{font-size:16px!important;font-weight:400!important;margin:0!important;border:0!important;padding:0!important;line-height:1.45!important;text-align:left!important}
+#riskCoverage #eaOutput #eaTotalSummary .eaTotalMeta{display:block!important;color:#444!important;font-size:14px!important;line-height:1.45!important;margin-top:4px!important}
+#riskCoverage #eaOutput #eaTotalSummary .eaTotalNumber{display:flex!important;align-items:baseline!important;gap:6px!important;white-space:nowrap!important;color:#222!important;font-size:14px!important;flex-shrink:0}
+#riskCoverage #eaOutput #eaTotalSummary strong{font-size:34px!important;line-height:1.1!important;font-weight:400!important;color:#222!important;font-variant-numeric:tabular-nums}
+#riskCoverage #eaOutput #eaStats>div{min-height:100px!important;padding:9px 4px!important;gap:3px!important}
+#riskCoverage #eaOutput #eaStats .eaMetricLabel{min-height:28px!important}
+@container(max-width:310px){#riskCoverage #eaOutput #eaStats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#riskCoverage #eaOutput #eaTotalSummary{flex-wrap:wrap!important}}
 #riskCoverage #eaOutput #eaBreakdown small{display:block;font-size:14px!important;margin:8px 0 0!important;color:#555!important;line-height:1.5}
 #riskCoverage #eaOutput #eaStats .eaMetricLabel{font-size:14px!important;font-weight:300!important;line-height:1.4!important;overflow-wrap:anywhere}
 #riskCoverage #eaOutput #eaStats strong{display:block!important;color:#222!important;font-size:30px!important;line-height:1.15!important;font-weight:400!important;font-variant-numeric:tabular-nums}
@@ -6464,7 +6472,14 @@ function organizeAnalysis(){
  stats.id='eaStats';stats.setAttribute('aria-label','จำนวนที่พบในรัศมี');
  const breakdown=document.createElement('section');breakdown.id='eaBreakdown';
  const caption=document.createElement('h3'),info=document.createElement('small');
- breakdown.append(caption,stats,info);
+ const totalBox=document.createElement('div');totalBox.id='eaTotalSummary';totalBox.setAttribute('aria-live','polite');
+ const totalLabel=document.createElement('div'),totalMeta=document.createElement('span');
+ totalMeta.className='eaTotalMeta';caption.textContent='จำนวนข้อมูลที่พบ';
+ totalLabel.append(caption,totalMeta);
+ const totalNumber=document.createElement('div'),totalValue=document.createElement('strong');
+ totalNumber.className='eaTotalNumber';totalNumber.append(totalValue,' รายการ');
+ totalBox.append(totalLabel,totalNumber);
+ breakdown.append(totalBox,stats,info);
  status.before(breakdown);
  const metricStyles=[
   [/โรงงาน|ผู้ประกอบการ/,art[0],'#eaf5ff','#39768c'],
@@ -6478,10 +6493,12 @@ function organizeAnalysis(){
   [/โรงเรียน|สถานศึกษา/,'M1 8l11-6 11 6-11 6zm4 4 7 4 7-4v5l-7 4-7-4z','#f0e9f7','#765791']
  ];
  const fallbackMetric=['M12 1a8 8 0 0 0-8 8c0 5 8 14 8 14s8-9 8-14a8 8 0 0 0-8-8zm0 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z','#f0f3f5','#586971'];
- function renderBreakdown(places){
+ function renderBreakdown(places,km){
   stats.replaceChildren();
+  const radiusKm=Number(km),radiusText=Number.isFinite(radiusKm)&&radiusKm>0?'รัศมี '+radiusKm.toLocaleString('th-TH',{maximumFractionDigits:2})+' กม.':'ในรัศมีที่วิเคราะห์';
+  totalMeta.textContent=radiusText;
   if(!Array.isArray(places)){
-   caption.textContent='ข้อมูลในรัศมีที่วิเคราะห์ · ยังไม่มีข้อมูล';
+   totalValue.textContent='—';totalMeta.textContent='ยังไม่มีข้อมูล';
    stats.hidden=true;info.textContent='รอผลวิเคราะห์พื้นที่';return;
   }
   const counts=new Map();
@@ -6490,7 +6507,8 @@ function organizeAnalysis(){
    counts.set(category,(counts.get(category)||0)+1);
   }
   const entries=Array.from(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'th'));
-  caption.textContent='ข้อมูลในรัศมีที่วิเคราะห์ · '+places.length.toLocaleString('th-TH')+' รายการ';
+  totalValue.textContent=places.length.toLocaleString('th-TH');
+  totalMeta.textContent=radiusText+' · '+entries.length.toLocaleString('th-TH')+' ประเภท';
   stats.hidden=!entries.length;
   for(const [name,count] of entries){
    const style=metricStyles.find(([pattern])=>pattern.test(name));
@@ -6503,7 +6521,7 @@ function organizeAnalysis(){
    value.textContent=count.toLocaleString('th-TH');
    card.append(icon,title,value);stats.append(card);
   }
-  info.textContent=entries.length?'พบ '+entries.length+' ประเภท · จำนวนรายการ GIS ในรัศมี ไม่ใช่จำนวนผู้ได้รับผลกระทบ':'ไม่พบรายการจากชุดข้อมูลที่ได้รับ';
+  info.textContent=entries.length?'จำนวนรายการจากข้อมูล GIS ไม่ใช่จำนวนผู้ได้รับผลกระทบ':'ไม่พบรายการจากชุดข้อมูลที่ได้รับ';
  }
  const copyStatus=()=>{live.textContent=stage===2?'':status.textContent;live.hidden=!live.textContent};
  new MutationObserver(copyStatus).observe(status,{childList:true,subtree:true,characterData:true});
@@ -6530,7 +6548,7 @@ function organizeAnalysis(){
   strip.querySelectorAll('b').forEach((b,i)=>{const n=done&&Array.isArray(c.analysisPlaces)?c.analysisPlaces.filter(a=>chips[i][1].test(a.category)).length:0;b.textContent=n?n.toLocaleString('th-TH'):'—'});
   if(stage===2){
    const available=done&&Array.isArray(c.analysisPlaces);
-   renderBreakdown(available?c.analysisPlaces:null);
+   renderBreakdown(available?c.analysisPlaces:null,available?c.km:null);
    const openNearby=$('eaOpenNearby');
    if(openNearby&&openNearby.parentElement!==breakdown)breakdown.append(openNearby);
   }
