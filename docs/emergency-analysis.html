@@ -60,20 +60,20 @@
 #riskCoverage #eaOutput{background:white!important;border:none!important;padding:0!important;margin:0!important;gap:12px!important;justify-content:flex-start!important}
 #riskCoverage #eaOutput #eaStats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;grid-column:1/-1;min-width:0;width:100%;box-sizing:border-box;margin:0 0 4px!important;padding:0!important}
 #riskCoverage #eaOutput #eaStats>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:0!important;min-height:116px!important;box-sizing:border-box!important;padding:10px 4px!important;text-align:center!important;background:#eaf5ff!important;border:1px solid #343b40!important;border-radius:8px!important;color:#222!important;font-size:14px!important;font-weight:300!important}
-#riskCoverage #eaOutput #eaStats>div:nth-child(2){background:#e6f3e0!important}
-#riskCoverage #eaOutput #eaStats>div:last-child{background:#fff1ce!important}
+#riskCoverage #eaOutput #eaStats>div{background:var(--ea-card-bg,#f2f5f7)!important}
+#riskCoverage #eaOutput #eaStats .eaMetricIcon{color:var(--ea-card-icon,#56636c)!important}
+#riskCoverage #eaOutput #eaStats[hidden]{display:none!important}
+@media(max-width:410px){#riskCoverage #eaOutput #eaStats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #riskCoverage #eaOutput #eaStats .eaMetricIcon{display:grid!important;place-items:center!important;width:29px;height:29px;color:#39768c}
 #riskCoverage #eaOutput #eaStats .eaMetricIcon svg{width:24px!important;height:24px!important;fill:currentColor}
-#riskCoverage #eaOutput #eaStats>div:nth-child(2) .eaMetricIcon{color:#397c4b}
-#riskCoverage #eaOutput #eaStats>div:last-child .eaMetricIcon{color:#94701a}
+#riskCoverage #eaOutput #eaStats .eaMetricLabel{display:flex;align-items:center;justify-content:center;min-height:38px;text-align:center}
+#riskCoverage #eaOutput #eaBreakdown h3{margin:0 0 10px!important;font-size:16px!important;font-weight:400!important}
+#riskCoverage #eaOutput #eaBreakdown small{display:block;font-size:14px!important;margin:8px 0 0!important;color:#555!important;line-height:1.5}
 #riskCoverage #eaOutput #eaStats .eaMetricLabel{font-size:14px!important;font-weight:300!important;line-height:1.4!important;overflow-wrap:anywhere}
 #riskCoverage #eaOutput #eaStats strong{display:block!important;color:#222!important;font-size:30px!important;line-height:1.15!important;font-weight:400!important;font-variant-numeric:tabular-nums}
 #eaOutput #eaBreakdown,#eaOutput #emccReview{box-sizing:border-box!important;width:100%!important;padding:12px!important;border:1px solid #a6ada8!important;border-radius:0!important;background:white!important;margin:0!important;box-shadow:none!important;grid-column:1/-1;flex:none}
 #eaBreakdown h3,#eaOutput #emccReview summary{font-size:16px!important;font-weight:500!important;color:#222!important;background:transparent!important;border:none!important;margin:0!important;padding:0 0 8px!important;border-bottom:1px dashed #a6ada8!important}
-#eaBreakdown .eaBar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;align-items:center;margin:10px 0;font-size:14px;color:#333;overflow-wrap:anywhere}
-.eaBar i{background:#edf1f3;height:10px}
-.eaBar i span{display:block;height:100%;background:#69b6d5}
-#eaBreakdown small{font-size:14px;color:#555}
+
 #eaOutput #eaOpenNearby{display:block!important;width:100%!important;background:#dceef6!important;color:#222!important;border:1px solid #8db9ca!important;border-radius:6px!important;box-shadow:none!important;padding:10px!important;font-size:14px!important;margin:10px 0 0!important;white-space:normal!important}
 #eaOutput #eaOpenNearby:hover{background:#bfe2f2!important}
 #eaOutput #emccReview textarea{border:1px solid #a6ada8!important;box-shadow:none!important;background:#fff!important;color:#222!important}
@@ -6462,33 +6462,48 @@ function organizeAnalysis(){
  const live=document.createElement('p');live.id='eaLive';live.setAttribute('role','status');intro.after(live);
  const stats=document.createElement('section');
  stats.id='eaStats';stats.setAttribute('aria-label','จำนวนที่พบในรัศมี');
- const metrics=chips.map(([label],i)=>{
-  const card=document.createElement('div'),value=document.createElement('strong');
-  const icon=document.createElement('span');icon.className='eaMetricIcon';icon.setAttribute('aria-hidden','true');
-  icon.innerHTML='<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="'+art[i]+'"/></svg>';
-  const title=document.createElement('span');title.className='eaMetricLabel';title.textContent=label;
-  value.textContent='—';
-  card.append(icon,title,value);stats.append(card);return value;
- });
  const breakdown=document.createElement('section');breakdown.id='eaBreakdown';
- const caption=document.createElement('h3'),bars=document.createElement('div'),info=document.createElement('small');
- breakdown.append(caption,bars,info);
- status.before(stats,breakdown);
+ const caption=document.createElement('h3'),info=document.createElement('small');
+ breakdown.append(caption,stats,info);
+ status.before(breakdown);
+ const metricStyles=[
+  [/โรงงาน|ผู้ประกอบการ/,art[0],'#eaf5ff','#39768c'],
+  [/ชุมชน/,art[1],'#e6f3e0','#397c4b'],
+  [/โรงพยาบาล|คลินิก/,art[2],'#fff1ce','#94701a'],
+  [/CCTV|กล้อง/i,'M2 5h13v10H2zM16 8l6-4v12l-6-4zM7 16h3v3h5v2H4v-2h3z','#e8eef8','#4c6892'],
+  [/หัวจ่ายน้ำ|แหล่งน้ำ/,'M12 2C9 7 5 12 5 15a7 7 0 0 0 14 0c0-3-4-8-7-13zm-4 13h2a3 3 0 0 0 3 3v2a5 5 0 0 1-5-5z','#dceef6','#367e9c'],
+  [/ดับเพลิง/,'M12 1c2 5-6 9-6 14a6 6 0 0 0 12 0c0-3-2-5-3-7l-2 4c0-5-1-8-1-11z','#fce1e1','#a33e40'],
+  [/ตำรวจ/,'M12 2l9 4v6c0 5-4 9-9 11-5-2-9-6-9-11V6zM12 6l-2 4-4 1 3 3v4l3-2 3 2v-4l3-3-4-1z','#e7eef8','#4f6c8c'],
+  [/ตรวจวัด|monitoring|AQM|WQM|CEM|WTMS/i,'M2 3h2v17h18v2H2zM6 16l4-7 4 4 6-9 2 1-7 11-5-4-3 5z','#e4f1eb','#38775b'],
+  [/โรงเรียน|สถานศึกษา/,'M1 8l11-6 11 6-11 6zm4 4 7 4 7-4v5l-7 4-7-4z','#f0e9f7','#765791']
+ ];
+ const fallbackMetric=['M12 1a8 8 0 0 0-8 8c0 5 8 14 8 14s8-9 8-14a8 8 0 0 0-8-8zm0 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z','#f0f3f5','#586971'];
  function renderBreakdown(places){
+  stats.replaceChildren();
+  if(!Array.isArray(places)){
+   caption.textContent='ข้อมูลในรัศมีที่วิเคราะห์ · ยังไม่มีข้อมูล';
+   stats.hidden=true;info.textContent='รอผลวิเคราะห์พื้นที่';return;
+  }
   const counts=new Map();
   for(const place of places){
-   const category=place.category||'ไม่ระบุประเภท';
+   const category=String(place?.category||'').trim()||'ไม่ระบุประเภท';
    counts.set(category,(counts.get(category)||0)+1);
   }
-  const top=Array.from(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  caption.textContent='ข้อมูลในรัศมีแยกตามประเภท · '+places.length.toLocaleString('th-TH')+' รายการ';
-  bars.replaceChildren();
-  for(const [name,count] of top){
-   const row=document.createElement('div'),track=document.createElement('i'),fill=document.createElement('span');
-   row.className='eaBar';fill.style.width=(100*count/top[0][1])+'%';
-   track.append(fill);row.append(name,track,count.toLocaleString('th-TH'));bars.append(row);
+  const entries=Array.from(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'th'));
+  caption.textContent='ข้อมูลในรัศมีที่วิเคราะห์ · '+places.length.toLocaleString('th-TH')+' รายการ';
+  stats.hidden=!entries.length;
+  for(const [name,count] of entries){
+   const style=metricStyles.find(([pattern])=>pattern.test(name));
+   const [path,bg,color]=style?style.slice(1):fallbackMetric;
+   const card=document.createElement('div'),value=document.createElement('strong');
+   card.style.setProperty('--ea-card-bg',bg);card.style.setProperty('--ea-card-icon',color);
+   const icon=document.createElement('span');icon.className='eaMetricIcon';icon.setAttribute('aria-hidden','true');
+   icon.innerHTML='<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="'+path+'"/></svg>';
+   const title=document.createElement('span');title.className='eaMetricLabel';title.textContent=name;
+   value.textContent=count.toLocaleString('th-TH');
+   card.append(icon,title,value);stats.append(card);
   }
-  info.textContent=(counts.size>5?'แสดง 5 ประเภทที่พบมากที่สุด · ':'')+'— หมายถึงไม่พบรายการหรือยังไม่มีข้อมูล';
+  info.textContent=entries.length?'พบ '+entries.length+' ประเภท · จำนวนรายการ GIS ในรัศมี ไม่ใช่จำนวนผู้ได้รับผลกระทบ':'ไม่พบรายการจากชุดข้อมูลที่ได้รับ';
  }
  const copyStatus=()=>{live.textContent=stage===2?'':status.textContent;live.hidden=!live.textContent};
  new MutationObserver(copyStatus).observe(status,{childList:true,subtree:true,characterData:true});
@@ -6514,10 +6529,8 @@ function organizeAnalysis(){
   wind.textContent=done&&w?.windSpeed!=null?'ลม '+w.windSpeed+' กม./ชม. · '+(w.time||''):'ข้อมูลลมจะแสดงเมื่อมีข้อมูล ณ จุดเกิดเหตุ';
   strip.querySelectorAll('b').forEach((b,i)=>{const n=done&&Array.isArray(c.analysisPlaces)?c.analysisPlaces.filter(a=>chips[i][1].test(a.category)).length:0;b.textContent=n?n.toLocaleString('th-TH'):'—'});
   if(stage===2){
-   strip.querySelectorAll('b').forEach((b,i)=>metrics[i].textContent=b.textContent);
    const available=done&&Array.isArray(c.analysisPlaces);
-   renderBreakdown(available?c.analysisPlaces:[]);
-   if(!available)caption.textContent='ข้อมูลในรัศมีแยกตามประเภท · ยังไม่มีข้อมูล';
+   renderBreakdown(available?c.analysisPlaces:null);
    const openNearby=$('eaOpenNearby');
    if(openNearby&&openNearby.parentElement!==breakdown)breakdown.append(openNearby);
   }
