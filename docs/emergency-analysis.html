@@ -122,6 +122,56 @@
 #riskMapLineText{width:100%!important;min-height:clamp(280px,43vh,580px)!important;padding:14px!important;line-height:1.7!important;resize:vertical!important}
 @media(max-width:620px){#eaLineControls{grid-template-columns:1fr!important}#riskMapLineCopy{width:100%!important}}
 @media(max-width:420px){#eaSite .coverage-place-actions{grid-template-columns:1fr!important}}
+
+/* Same GeoHub card and panel system as the PM2.5 monitoring view.
+   Keep the emergency workflows, map rendering, report content and data bindings intact. */
+#riskCoverage,#eaNearby,#riskmapReportPanel,#chemicalLineTabPanel{
+ --ea-gh-line:#A6ADA8;--ea-gh-ink:#333333;--ea-gh-gap:12px;--ea-gh-paper:#fff;
+}
+#riskCoverage :is(#eaSite,#eaRun,#eaOutput),#eaNearby .trend-controls,#riskmapReportPanel #fireReportStatus,#chemicalLineTabPanel #eaLineControls{
+ background:#fff!important;border:1px solid #A6ADA8!important;border-radius:0!important;padding:12px!important;box-shadow:none!important;gap:12px!important;
+}
+#riskCoverage #eaOutput{background:#fff!important;border:0!important;padding:0!important;gap:12px!important}
+#riskCoverage #eaOutput #eaBreakdown{background:#fff!important;border:1px solid #A6ADA8!important;border-radius:0!important;padding:12px!important;margin:0!important}
+#riskCoverage #eaOutput #eaTotalSummary{background:#EAF5FF!important;border:1px solid #A6ADA8!important;border-radius:0!important;margin:0 0 12px!important;padding:12px!important}
+#riskCoverage #eaOutput #eaTotalSummary h3{font-size:16px!important;font-weight:400!important;color:#333!important}
+#riskCoverage #eaOutput #eaTotalSummary strong{font-size:30px!important;font-weight:400!important;color:#333!important}
+#riskCoverage #eaOutput #eaStats{gap:12px!important;margin:0!important}
+#riskCoverage #eaOutput #eaStats>div{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 34px!important;grid-template-rows:minmax(38px,auto) auto!important;
+ align-items:start!important;align-content:start!important;justify-items:start!important;column-gap:6px!important;row-gap:5px!important;
+ min-height:92px!important;height:auto!important;padding:10px!important;border:1px solid #A6ADA8!important;border-radius:0!important;
+ background:var(--ea-card-bg,#f2f5f7)!important;text-align:left!important;box-shadow:none!important;color:#333!important;
+}
+#riskCoverage #eaOutput #eaStats .eaMetricIcon{grid-column:2!important;grid-row:1!important;justify-self:end!important;align-self:start!important;width:34px!important;height:34px!important}
+#riskCoverage #eaOutput #eaStats .eaMetricIcon svg{width:32px!important;height:32px!important}
+#riskCoverage #eaOutput #eaStats .eaMetricLabel{grid-column:1!important;grid-row:1!important;min-height:0!important;display:block!important;align-self:start!important;text-align:left!important;font-size:14px!important;font-weight:300!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+#riskCoverage #eaOutput #eaStats strong{grid-column:1/-1!important;grid-row:2!important;font-size:28px!important;line-height:1.2!important;font-weight:400!important;color:#333!important}
+#riskCoverage #eaOutput #emccReview{border:1px solid #A6ADA8!important;border-radius:0!important;padding:12px!important;background:#fff!important}
+#riskCoverage #eaOutput #emccReview summary{border-bottom:1px dashed #A6ADA8!important;font-weight:400!important;color:#333!important}
+#riskCoverage #eaOutput #eaOpenNearby,#riskCoverage #eaBack,#riskCoverage #eaNext,#chemicalLineTabPanel #riskMapLineCopy{
+ border-radius:0!important;box-shadow:none!important;font-weight:400!important
+}
+#riskCoverage #eaOutput #eaOpenNearby{border:1px solid #A6ADA8!important;background:#EAF5FF!important;color:#333!important}
+#riskCoverage #eaSite #emergencyModes{gap:12px!important}
+#riskCoverage #eaSite #emergencyModes label{border:1px solid #A6ADA8!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+#riskCoverage #eaSite #emergencyModes label:has(:checked){border-color:#278D62!important;background:#E9EDE7!important}
+#riskCoverage #eaSite label,#riskCoverage #eaRun label,#eaNearby .trend-controls label,#chemicalLineTabPanel #riskMapLinePanel label{font-size:14px!important;font-weight:400!important;color:#333!important}
+#riskCoverage :is(#eaSite,#eaRun) :is(input:not([type=radio],[type=checkbox],[type=range]),select,textarea),#eaNearby .trend-controls :is(input,select),#chemicalLineTabPanel :is(#riskMapCase,#riskMapLineText){
+ border:1px solid #A6ADA8!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;color:#333!important;
+}
+#riskCoverage .eaSectionHead,#riskmapReportPanel .eaSectionHead,#chemicalLineTabPanel .eaSectionHead,#eaNearby .section-head{border-bottom:1px dashed #A6ADA8!important;padding-bottom:8px!important;margin-bottom:8px!important;background:#fff!important}
+#riskCoverage .eaSectionHead :is(h2,h3),#riskmapReportPanel .eaSectionHead :is(h2,h3),#chemicalLineTabPanel .eaSectionHead :is(h2,h3),#eaNearby #fireExternalTitle{font-size:16px!important;font-weight:400!important;color:#333!important}
+#eaNearby #fireExternalList .fire-result-row{border:1px solid #A6ADA8!important;border-radius:0!important;background:#fff!important;margin:0 0 8px!important;box-shadow:none!important}
+#eaNearby #fireExternalList .fire-result-row:is(:hover,:focus-visible,[aria-pressed=true]){background:#EAF5FF!important}
+#eaNearby .dss-auxiliary-search>details{border:1px solid #A6ADA8!important;border-radius:0!important;background:#fff!important}
+#eaNearby .dss-auxiliary-search :is(summary,input,select,button){border-radius:0!important;box-shadow:none!important}
+#emccLocalSidebar a[data-nav][aria-selected=true]{background:#E9EDE7!important;border-color:transparent!important;color:#424A45!important}
+#emccLocalSidebar a[data-nav]:hover{background:#F3F5F2!important}
+#emccLocalSidebar a[data-nav] span{color:#424A45!important}
+@container(max-width:420px){#riskCoverage #eaOutput #eaStats>div{grid-template-columns:minmax(0,1fr) 28px!important;padding:8px!important}#riskCoverage #eaOutput #eaStats .eaMetricIcon{width:28px!important;height:28px!important}#riskCoverage #eaOutput #eaStats .eaMetricIcon svg{width:26px!important;height:26px!important}#riskCoverage #eaOutput #eaStats .eaMetricLabel{font-size:13px!important}}
+@container(max-width:310px){#riskCoverage #eaOutput #eaStats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}}
+@media(max-width:760px){#riskCoverage #eaOutput #eaStats,#riskCoverage #eaSite #emergencyModes{gap:8px!important}}
 }
 </style>
 
