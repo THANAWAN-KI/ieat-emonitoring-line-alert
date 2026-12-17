@@ -297,6 +297,9 @@ html.pm-warroom body[data-view="overview"] #pmWarTools{display:flex!important;al
 .pm-war-scope{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.pm-war-scope strong{font-size:clamp(16px,1.25vw,24px)!important;font-weight:600!important;color:#172c24}.pm-war-scope small{font-size:clamp(12px,.89vw,18px)!important;color:#43544b;line-height:1.5}
 .pm-war-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pm-war-actions button{font-size:clamp(13px,.9vw,18px)!important;padding:8px 12px!important;min-height:36px;border:1px solid #a6b8af!important;border-radius:6px!important;background:#fff!important;color:#193e30!important;white-space:nowrap}
 html.pm-warroom body[data-view="overview"] main :is(.pm-favorites,#intelligence,#pmDecision78,#pmProvince78,.command-heading,#pmMatrix,#pmNetworks,#pmGauge,#pmHealth,.platform-footer,#sourceDetails){display:none!important}
+html.pm-warroom body[data-view="overview"] main .pm-bento-board.workspace>section:is(#pmMatrix,#pmNetworks,#pmGauge,#pmHealth){display:none!important}
+html.pm-warroom body[data-view="overview"] #viewDiv .pm-marker.pm-last-known .pm-data{background:#d4dce3!important;color:#334155!important;border:2px dashed #64748b!important;box-shadow:none!important}
+html.pm-warroom body[data-view="overview"] main #source{text-align:left!important;font-weight:600!important}
 html.pm-warroom:not(.pm-war-filters-open) body[data-view="overview"] main .shared-filters{display:none!important}
 html.pm-warroom.pm-war-filters-open body[data-view="overview"] main .shared-filters{display:flex!important}
 html.pm-warroom body[data-view="overview"] main .pm-bento-board.workspace{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:auto auto auto!important;gap:10px!important;align-items:stretch!important}
@@ -335,7 +338,7 @@ html.pm-warroom body[data-view="overview"] main #pmPriorityContent .command-rank
 (()=>{
 const root=document.documentElement, q=id=>document.getElementById(id), media=matchMedia('(min-width:1280px) and (min-height:720px)');
 let mode=new URLSearchParams(location.search).get('mode');
-function sync(){const enabled=mode==='warroom'||(mode!=='standard'&&media.matches);root.classList.toggle('pm-warroom',enabled);q('pmWarToggle').setAttribute('aria-pressed',String(enabled));q('pmWarToggle').textContent=enabled?'มุมมองปกติ':'War Room';if(!enabled){root.classList.remove('pm-war-filters-open');q('pmWarFilters').setAttribute('aria-expanded','false');q('pmWarFilters').textContent='ตัวกรอง';}else if(document.body.dataset.view==='overview')q('pmHistoryNow').click();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
+function sync(){const enabled=mode==='warroom'||(mode!=='standard'&&media.matches);root.classList.toggle('pm-warroom',enabled);q('pmWarToggle').setAttribute('aria-pressed',String(enabled));q('pmWarToggle').textContent=enabled?'มุมมองปกติ':'War Room';q('overview').textContent=enabled&&(!location.hash||location.hash==='#overview')?'PM2.5 War Room':'PM2.5 Monitoring';if(!enabled){root.classList.remove('pm-war-filters-open');q('pmWarFilters').setAttribute('aria-expanded','false');q('pmWarFilters').textContent='ตัวกรอง';}else if(document.body.dataset.view==='overview')q('pmHistoryNow').click();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
 q('pmWarToggle').addEventListener('click',()=>{const enabled=root.classList.contains('pm-warroom');mode=enabled?'standard':'warroom';const u=new URL(location.href);u.searchParams.set('mode',mode);if(!enabled)u.hash='overview';history.replaceState(null,'',u);if(!enabled)window.dispatchEvent(new Event('hashchange'));sync();});
 q('pmWarFilters').addEventListener('click',()=>{const open=root.classList.toggle('pm-war-filters-open');q('pmWarFilters').setAttribute('aria-expanded',String(open));q('pmWarFilters').textContent=open?'ซ่อนตัวกรอง':'ตัวกรอง';requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));});
 q('pmWarRefresh').addEventListener('click',()=>{q('pmRefreshAll').click();});
@@ -343,7 +346,7 @@ const refresh=q('pmRefreshAll'),refreshLabel=q('pmWarRefresh');new MutationObser
 const refreshNote=q('pmRefreshNote');new MutationObserver(()=>{refreshLabel.title=refreshNote.textContent;}).observe(refreshNote,{childList:true,subtree:true,characterData:true});
 q('pmWarFull').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen();}catch{q('pmWarFull').textContent='ใช้ F11 เพื่อเต็มจอ';}});
 document.addEventListener('fullscreenchange',()=>{q('pmWarFull').textContent=document.fullscreenElement?'ออกเต็มจอ':'เต็มจอ';requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));});
-window.addEventListener('hashchange',()=>{if(root.classList.contains('pm-warroom')&&(!location.hash||location.hash==='#overview'))q('pmHistoryNow').click();});media.addEventListener('change',sync);sync();
+window.addEventListener('hashchange',()=>{q('overview').textContent=root.classList.contains('pm-warroom')&&(!location.hash||location.hash==='#overview')?'PM2.5 War Room':'PM2.5 Monitoring';if(root.classList.contains('pm-warroom')&&(!location.hash||location.hash==='#overview'))q('pmHistoryNow').click();});media.addEventListener('change',sync);sync();
 })();
 </script>
 
