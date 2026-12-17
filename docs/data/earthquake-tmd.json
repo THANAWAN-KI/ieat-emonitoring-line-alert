@@ -3,13 +3,36 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-16T17:16:13.998373+00:00",
+    "fetchedAt": "2026-12-17T00:06:39.518973+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1797277349000,
-    "latestEvent": 1797417824000
+    "oldestEvent": 1797285615000,
+    "latestEvent": 1797460008000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17584",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.996,
+          19.588,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.6,
+        "place": "ต.เมืองนะ อ.เชียงดาว จ.เชียงใหม่",
+        "time": 1797460008000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17584",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17583",
@@ -210,29 +233,6 @@
         "place": "ประเทศเมียนมา",
         "time": 1797285615000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17575",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17574",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.479,
-          24.14,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 3.8,
-        "place": "มณฑลยูนนาน, ประเทศจีน",
-        "time": 1797277349000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17574",
         "source": "TMD",
         "types": "",
         "detail": null,
