@@ -58,11 +58,16 @@
 #riskmapReportPanel .report-download-toolbar button:focus-visible{outline:2px solid #39768c!important;outline-offset:2px!important}
 
 #riskCoverage #eaOutput{background:white!important;border:none!important;padding:0!important;margin:0!important;gap:12px!important;justify-content:flex-start!important}
-#eaOutput #eaStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-column:1/-1}
-#eaStats>div{padding:10px 4px;text-align:center;background:#dceef6;border:1px solid #83979f;color:#222;font-size:14px}
-#eaStats>div:nth-child(2){background:#e6f3e0}
-#eaStats>div:last-child{background:#fff1ce}
-#eaStats strong{display:block;font-size:24px!important;font-weight:500!important}
+#riskCoverage #eaOutput #eaStats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;grid-column:1/-1;min-width:0;width:100%;box-sizing:border-box;margin:0 0 4px!important;padding:0!important}
+#riskCoverage #eaOutput #eaStats>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:0!important;min-height:116px!important;box-sizing:border-box!important;padding:10px 4px!important;text-align:center!important;background:#eaf5ff!important;border:1px solid #343b40!important;border-radius:8px!important;color:#222!important;font-size:14px!important;font-weight:300!important}
+#riskCoverage #eaOutput #eaStats>div:nth-child(2){background:#e6f3e0!important}
+#riskCoverage #eaOutput #eaStats>div:last-child{background:#fff1ce!important}
+#riskCoverage #eaOutput #eaStats .eaMetricIcon{display:grid!important;place-items:center!important;width:29px;height:29px;color:#39768c}
+#riskCoverage #eaOutput #eaStats .eaMetricIcon svg{width:24px!important;height:24px!important;fill:currentColor}
+#riskCoverage #eaOutput #eaStats>div:nth-child(2) .eaMetricIcon{color:#397c4b}
+#riskCoverage #eaOutput #eaStats>div:last-child .eaMetricIcon{color:#94701a}
+#riskCoverage #eaOutput #eaStats .eaMetricLabel{font-size:14px!important;font-weight:300!important;line-height:1.4!important;overflow-wrap:anywhere}
+#riskCoverage #eaOutput #eaStats strong{display:block!important;color:#222!important;font-size:30px!important;line-height:1.15!important;font-weight:400!important;font-variant-numeric:tabular-nums}
 #eaOutput #eaBreakdown,#eaOutput #emccReview{box-sizing:border-box!important;width:100%!important;padding:12px!important;border:1px solid #a6ada8!important;border-radius:0!important;background:white!important;margin:0!important;box-shadow:none!important;grid-column:1/-1;flex:none}
 #eaBreakdown h3,#eaOutput #emccReview summary{font-size:16px!important;font-weight:500!important;color:#222!important;background:transparent!important;border:none!important;margin:0!important;padding:0 0 8px!important;border-bottom:1px dashed #a6ada8!important}
 #eaBreakdown .eaBar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;align-items:center;margin:10px 0;font-size:14px;color:#333;overflow-wrap:anywhere}
@@ -1873,7 +1878,7 @@ html body #riskDashboard .incident-search-popover .chemical-detail-filters>label
  const dashboard=document.getElementById('riskDashboard'),filters=dashboard.querySelector('.chemical-detail-filters'),results=document.getElementById('unifiedCompanyResults');
  const duplicate=filters.querySelector('label[for="chemicalEstate"]');if(duplicate)duplicate.hidden=true;
  const download=document.createElement('button');download.type='button';download.id='dashboardDownloadImage';download.className='dashboard-download-image';download.title='ดาวน์โหลดรายงาน PNG 3 หน้า + ภาคผนวก';
- download.textContent='ดาวน์โหลดรายงาน PNG (3 หน้า + ภาคผนวก)';
+ download.textContent='ดาวน์โหลดรายงานฉบับเต็มและภาคผนวก (PNG)';
  download.addEventListener('click',async()=>{
  if(window.ieatCoverageReport?.status!=='ready')return;
  window.ieatUpdateRiskMapCase?.();
@@ -1895,7 +1900,7 @@ html body #riskDashboard .incident-search-popover .chemical-detail-filters>label
  feedback.replaceChildren();const note=document.createElement('p');note.textContent='สร้างรายงานสำเร็จ หากไฟล์ไม่เริ่มดาวน์โหลด ให้กดดาวน์โหลดแต่ละหน้าด้านล่าง';feedback.append(note);
  files.forEach((file,index)=>{const link=document.createElement('a');link.href=file.url;link.download=file.name;link.textContent='ดาวน์โหลดหน้า '+(index+1)+' (PNG)';feedback.append(link)});
  }catch(error){feedback.replaceChildren();feedback.textContent=error.message==='กรุณาเลือกโรงงานก่อนดาวน์โหลด'?'กรุณาค้นหาและเลือกโรงงานที่เกิดเหตุก่อนดาวน์โหลดรายงาน':error.message;feedback.classList.add('export-error');feedback.setAttribute('role','alert')}
- finally{if(doc){if(preview)doc.body.classList.add('dss-dashboard-preview');if(two)doc.body.classList.add('dss-dashboard-preview-two')}delete dashboard.dataset.exporting;download.disabled=window.ieatCoverageReport?.status!=='ready';download.textContent='ดาวน์โหลดรายงาน PNG (3 หน้า + ภาคผนวก)';window.dispatchEvent(new CustomEvent('ieat-dashboard-fit-refresh'))}
+ finally{if(doc){if(preview)doc.body.classList.add('dss-dashboard-preview');if(two)doc.body.classList.add('dss-dashboard-preview-two')}delete dashboard.dataset.exporting;download.disabled=window.ieatCoverageReport?.status!=='ready';download.textContent='ดาวน์โหลดรายงานฉบับเต็มและภาคผนวก (PNG)';window.dispatchEvent(new CustomEvent('ieat-dashboard-fit-refresh'))}
  });
  const querybar=document.createElement('div');querybar.className='dashboard-querybar';querybar.setAttribute('aria-label','ค้นหาและดาวน์โหลดข้อมูล');querybar.classList.add('direct-querybar');querybar.append(filters,download);if(results){results.classList.add('direct-query-results');querybar.append(results)}dashboard.querySelector('.workspace-data').prepend(querybar);
 })();
@@ -6457,9 +6462,13 @@ function organizeAnalysis(){
  const live=document.createElement('p');live.id='eaLive';live.setAttribute('role','status');intro.after(live);
  const stats=document.createElement('section');
  stats.id='eaStats';stats.setAttribute('aria-label','จำนวนที่พบในรัศมี');
- const metrics=chips.map(([label])=>{
+ const metrics=chips.map(([label],i)=>{
   const card=document.createElement('div'),value=document.createElement('strong');
-  card.append(label,value);stats.append(card);return value;
+  const icon=document.createElement('span');icon.className='eaMetricIcon';icon.setAttribute('aria-hidden','true');
+  icon.innerHTML='<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="'+art[i]+'"/></svg>';
+  const title=document.createElement('span');title.className='eaMetricLabel';title.textContent=label;
+  value.textContent='—';
+  card.append(icon,title,value);stats.append(card);return value;
  });
  const breakdown=document.createElement('section');breakdown.id='eaBreakdown';
  const caption=document.createElement('h3'),bars=document.createElement('div'),info=document.createElement('small');
@@ -6592,7 +6601,7 @@ html[data-emergency] body #riskmapOverviewPanel #coverageIncidentForm .fire-radi
 @media(max-width:999px){html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
 html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>.eaForm{order:-1!important;grid-column:1!important;grid-row:auto!important}
 html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapOverviewPanel .coverage-map-layout>.eaMap{order:0!important;grid-column:1!important;grid-row:auto!important}}
-</style><script defer src="./emcc-incident-brief.js?v=compact07"></script><script>(()=>{
+</style><script defer src="./emcc-incident-brief.js?v=20261217-original-line"></script><script>(()=>{
  const get=id=>document.getElementById(id);
  function heading(title,path){
   const head=document.createElement('div');head.className='eaSectionHead';
@@ -6600,11 +6609,11 @@ html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapO
   head.append(title);return head;
  }
  function mount(){
-  const title=get('eaStageTitle'),panel=get('riskmapReportPanel'),line=get('chemicalLineTabPanel'),recipient=get('emccRecipient');
+  const title=get('eaStageTitle'),panel=get('riskmapReportPanel'),line=get('chemicalLineTabPanel');
   if(!title||!panel||!line||title.closest('.eaSectionHead'))return;
   const form=get('coverageIncidentForm');
   form.prepend(heading(title,'M3 20V4m0 16h18M6 15l5-6 4 3 6-8M16 4h5v5'));
-  const reportTitle=document.createElement('h2');reportTitle.textContent='รายงานเหตุฉุกเฉิน';
+  const reportTitle=document.createElement('h2');reportTitle.textContent='รายงานเหตุฉุกเฉิน · ฉบับเต็มและภาคผนวก';
   panel.prepend(heading(reportTitle,'M5 2h10l4 4v16H5zM14 2v5h5M8 11h8M8 15h8M8 19h5'));
   const reportStatus=get('fireReportStatus');reportStatus.setAttribute('role','status');
   const headingLine=get('riskMapLineTitle');headingLine.textContent='ข้อความสำหรับส่งทาง LINE';
@@ -6625,30 +6634,14 @@ html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapO
    new MutationObserver(formatMatches).observe(matches,{childList:true,subtree:true});
    formatMatches();
   }
-  function arrangeLine(recipient){
-   if(get('eaLineControls'))return;
-   const kind=get('riskMapCase'),controls=document.createElement('div');
-   controls.id='eaLineControls';
-   const recLabel=document.createElement('label');recLabel.htmlFor=recipient.id;recLabel.textContent='ผู้รับข้อความ';
-   const kindLabel=document.querySelector('label[for="riskMapCase"]');
-   const textLabel=document.querySelector('label[for="riskMapLineText"]');
-   if(!kindLabel||!textLabel)return;
-   textLabel.textContent='ตัวอย่างข้อความ';
-   kindLabel.before(controls);
-   for(const [label,input] of [[recLabel,recipient],[kindLabel,kind]]){
-    const field=document.createElement('div');field.append(label,input);controls.append(field);
-   }
-  }
-  if(recipient)arrangeLine(recipient);
-  else {
-   const observer=new MutationObserver(()=>{
-    const field=get('emccRecipient');
-    if(field){observer.disconnect();arrangeLine(field)}
-   });
-   observer.observe(get('riskMapCase').parentNode,{childList:true});
+  const kind=get('riskMapCase'),kindLabel=document.querySelector('label[for="riskMapCase"]'),textLabel=document.querySelector('label[for="riskMapLineText"]');
+  if(kind&&kindLabel&&textLabel&&!get('eaLineControls')){
+   const controls=document.createElement('div');controls.id='eaLineControls';
+   controls.style.setProperty('grid-template-columns','minmax(0,1fr)','important');
+   const field=document.createElement('div');
+   kindLabel.before(controls);field.append(kindLabel,kind);controls.append(field);
+   textLabel.textContent='ข้อความแจ้ง Risk Map';
   }
  }
  if(document.readyState==='complete')mount();else window.addEventListener('load',mount,{once:true});
-})();</script><script>
-window.addEventListener('load',()=>{const pack=document.createElement('script');pack.src='./emcc-brief-pack.js?v=5370e4a';document.head.append(pack)},{once:true});
-</script></body></html>
+})();</script></body></html>
