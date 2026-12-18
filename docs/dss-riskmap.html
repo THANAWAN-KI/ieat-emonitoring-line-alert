@@ -1393,21 +1393,9 @@ function createContourOverlay(){
  function cancel(){clearTimeout(timer);serial++;controller?.abort();controller=null;}
  function checkCurrent(run){return run===serial&&map.hasLayer(layer);}
  async function resolve(signal){
-  if(info)return info;
-  const root=await json(service+'?f=json',signal);
-  const candidates=Array.isArray(root.layers)?root.layers:[];
-  for(const item of candidates){
-   if(item.geometryType&&item.geometryType!=='esriGeometryPolyline')continue;
-   if(!Number.isInteger(item.id))continue;
-   const url=service+'/'+item.id;
-   const meta=await json(url+'?f=json',signal);
-   if(meta.geometryType!=='esriGeometryPolyline')continue;
-   const fields=new Map((meta.fields||[]).map(f=>[String(f.name).toUpperCase(),f.name]));
-   if(!fields.has('HEIGHT_M')||!fields.has('PROVINCE'))continue;
-   const wanted=['HEIGHT_M','PROVINCE','PROV_ID'].filter(k=>fields.has(k)).map(k=>fields.get(k));
-   info={url,fields:[...wanted,...(meta.objectIdField?[meta.objectIdField]:[])].join(','),page:Math.min(250,Math.max(1,Number(meta.maxRecordCount)||250))};return info;
-  }
-  throw Error('ไม่พบชั้นข้อมูลเส้นที่มี HEIGHT_M และ PROVINCE');
+  if(signal?.aborted)throw new DOMException('Aborted','AbortError');
+  // Layer 0 and its GeoJSON/field schema were verified against the public service.
+  return info??=( {url:service+'/0',fields:'HEIGHT_M,PROVINCE,PROV_ID,OBJECTID',page:80} );
  }
  async function load(run){
   if(!checkCurrent(run))return;
