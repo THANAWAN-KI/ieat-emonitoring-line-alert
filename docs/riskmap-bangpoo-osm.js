@@ -89,10 +89,12 @@
     if(loading)return;loading=true;qs('emccOsmReload').disabled=true;
     qs('emccOsmState').textContent='กำลังโหลดข้อมูล OSM ที่บันทึกไว้...';
     try{
-      const r=await fetch(new URL('./data/bangpoo-osm-places.geojson',location.href),{cache:'no-cache'});
-      if(!r.ok)throw Error('HTTP '+r.status);
-      const d=await r.json();
-      if(d.type!=='FeatureCollection'||!Array.isArray(d.features)||!d.features.length||!d.metadata?.osm_base||d.metadata.radius_m!==5000)throw Error('invalid snapshot');
+      // Read main directly so scheduled Actions commits do not depend on a Pages rebuild.
+      let d=null;
+      for(const url of ['https://raw.githubusercontent.com/thanawan-ki/ieat-emonitoring-line-alert/main/docs/data/bangpoo-osm-places.geojson',new URL('./data/bangpoo-osm-places.geojson',location.href)]){
+        try{const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(12000)});if(!r.ok)continue;const candidate=await r.json();if(candidate.type==='FeatureCollection'&&Array.isArray(candidate.features)&&candidate.features.length&&candidate.metadata?.osm_base&&candidate.metadata.radius_m===5000){d=candidate;break;}}catch(e){}
+      }
+      if(!d)throw Error('No valid snapshot');
       snapshot=d;failed=false;updateMeta();schedule();
     }catch(e){failed=true;if(snapshot)qs('emccOsmState').textContent='โหลดใหม่ไม่สำเร็จ · แสดงข้อมูลชุดเดิม';else qs('emccOsmState').textContent='ยังไม่มีชุดข้อมูลที่ดึงสำเร็จ หรือระบบโหลดไม่ได้ · กรุณาลองใหม่หลัง GitHub Actions ทำงาน';}
     finally{loading=false;qs('emccOsmReload').disabled=false;}
