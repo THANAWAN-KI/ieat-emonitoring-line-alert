@@ -2,6 +2,8 @@
  'use strict';
  const firePointScales={estate:600000,hospital:180000,fire:180000,police:100000,community:65000,school:65000,business:6500,aqm:14000,wqm:14000,cem:8500,environment:35000,waterWatch:35000,wastewater:35000,airWatch:35000,waste:35000,hydrant:8500,cctv:7500};
  const firePointScale=id=>firePointScales[id]??35000;
+ const persistentEmergencyKinds=new Set(['hospital','fire','police','community','communityRisk','school','hydrant','cctv','waterWatch','estate','aqm','wqm','cem','environment','airWatch']);
+ const persistentEmergencyMap=()=>document.documentElement.hasAttribute('data-emergency');
  const fireLabelScales={estate:90000,hospital:38000,fire:38000,police:28000,community:15000,school:15000,
    business:3200,hydrant:4200,cctv:4000};
  const fireLabelScale=id=>fireLabelScales[id]??9500;
@@ -328,7 +330,11 @@
       graphic.visible=selected;
       const kind=row.category.id;
       const count=categoryCounts.get(kind)||0;
-      if(!selected){
+      const persistent=persistentEmergencyMap()&&persistentEmergencyKinds.has(kind);
+      const originalLayer=persistent&&row.sourceLayerId&&sources.find(({layer})=>layer.id===row.sourceLayerId)?.layer;
+      const originalRendered=originalLayer?.loaded&&originalLayer.geometryType==='point'&&originalLayer.visible&&originalLayer.parent?.visible!==false&&(!originalLayer.minScale||scale<=originalLayer.minScale);
+      if(!selected&&originalRendered)continue;
+      if(!selected&&!persistent){
         if(kind==='estate'&&estateDisplayed&&row.source==='กนอ.')continue;
         if(showOverview&&kind==='hydrant'&&sources.some(({kind,layer})=>kind==='hydrant'&&layer.loaded&&layer.visible&&layer.parent?.visible&&scale<=layer.minScale))continue;
         if(markers.length>=density.total||(showOverview&&count>=density.perKind))continue;
@@ -337,7 +343,7 @@
       }
       const screen=view.toScreen(graphic.geometry);
       if(!screen||screen.x<0||screen.y<0||screen.x>view.width||screen.y>view.height)continue;
-      if(!selected&&((incidentScreen&&Math.abs(screen.x-incidentScreen.x)<88&&Math.abs(screen.y-incidentScreen.y)<64)||
+      if(!selected&&!persistent&&((incidentScreen&&Math.abs(screen.x-incidentScreen.x)<88&&Math.abs(screen.y-incidentScreen.y)<64)||
         markers.some(({screen:point})=>Math.abs(point.x-screen.x)<density.gap&&Math.abs(point.y-screen.y)<density.gap)||
         blocked.some(box=>overlaps(box,markerBounds(screen)))))continue;
       graphic.visible=true;
@@ -373,6 +379,7 @@
     const estateLayer=sources.find(({kind})=>kind==='estate')?.layer;
     estateLayer?.watch('visible',updateBufferVisibility);
     estateLayer?.parent?.watch('visible',updateBufferVisibility);
+    if(persistentEmergencyMap())for(const {layer,kind} of sources){if(!persistentEmergencyKinds.has(kind)||layer===estateLayer)continue;layer.watch('visible',updateBufferVisibility);layer.parent?.watch('visible',updateBufferVisibility);}
   }
   const connectionLayer=fireAnalysis&&new GraphicsLayer({title:'ระยะเส้นตรงจากจุดเกิดเหตุ',listMode:'hide'});
   if(connectionLayer)map.add(connectionLayer,Math.max(0,map.layers.indexOf(externalLayer)));
@@ -424,8 +431,11 @@
       return box;
     };
     const graphicsByRow=new Map();
-    for(const row of visible){
-      const graphic=new Graphic({geometry:position(row),symbol:markerSymbol(row.category,row.category.id==='business'?18:fireDssStyle?24:32),popupTemplate:{title:row.category.label,content:()=>popup(row)}});
+    const mapRows=persistentEmergencyMap()?[...new Set([...visible,...bufferRecords.filter(row=>persistentEmergencyKinds.has(row.category.id))])]:visible;
+    for(const row of mapRows){
+      const compact=persistentEmergencyMap()&&['hydrant','cctv'].includes(row.category.id)&&officialEmergencyIcons;
+      const symbol=compact?officialEmergencyIcons.marker(row.category.id,22):markerSymbol(row.category,row.category.id==='business'?18:fireDssStyle?24:32);
+      const graphic=new Graphic({geometry:position(row),symbol,popupTemplate:{title:row.category.label,content:()=>popup(row)}});
       graphicsByRow.set(row,graphic);
     }
     recordByGraphic=new Map(Array.from(graphicsByRow,([row,graphic])=>[graphic,row]));
@@ -504,7 +514,7 @@
         const intersection=geometry.type!=='point'&&distance>km;
         if(geometry.type==='point'&&distance>km)continue;
         rows.push({category,name:names.map(field=>feature.attributes[field]).find(value=>String(value??'').trim())?.toString()||layer.title+' '+feature.attributes[layer.objectIdField],
-          distance,intersection,source:source.source||'กนอ.',lat:anchor.latitude,lng:anchor.longitude});
+          distance,intersection,source:source.source||'กนอ.',sourceLayerId:layer.id,lat:anchor.latitude,lng:anchor.longitude});
       }
     }
     return rows;
@@ -1477,13 +1487,13 @@
     function applyFirePointLabels(item,kind,expression){
       const category=fireMapIcons?.categories.find(value=>value.id===kind);
       if(!category)return;
-      item.minScale=firePointScale(kind);
+      item.minScale=persistentEmergencyMap()&&persistentEmergencyKinds.has(kind)?0:firePointScale(kind);
       item.labelsVisible=true;
       item.labelingInfo=[{minScale:fireLabelScale(kind),labelPlacement:'below-center',
         labelExpressionInfo:{expression},symbol:{...fireLabel('#000'),yoffset:kind==='estate'?-6:-9}}];
     }
     const support=datasets.filter(d=>!['estate','business'].includes(d.id)).concat(extraSupport).map(d=>layer(d.path,d.label,{
-      visible:dedicatedFireAnalysis?d.id==='hydrant':['fire','hospital','hydrant','police','community','cctv'].includes(d.id),minScale:1000000,symbol:firePointSymbol(d.id==='communityRisk'?'community':d.id)||supportSymbols[d.id],
+      visible:dedicatedFireAnalysis?(persistentEmergencyMap()?persistentEmergencyKinds.has(d.id):d.id==='hydrant'):['fire','hospital','hydrant','police','community','cctv'].includes(d.id),minScale:persistentEmergencyMap()?0:1000000,symbol:firePointSymbol(d.id==='communityRisk'?'community':d.id)||supportSymbols[d.id],
       fields:[...new Set([...d.names.slice(0,1),...d.estates.slice(0,1)])]
     }));
     const supportColors={fire:'#cc5257',hospital:'#cc5257',hydrant:'#24845a',police:'#24845a',community:'#24845a',communityRisk:'#24845a',waterWatch:'#b88b20',school:'#b88b20',cctv:'#24845a'};
@@ -1503,8 +1513,10 @@
         }};
       }
 
-      if(def.id==='hydrant'||def.id==='cctv')item.minScale=18000;
-      if(def.id==='community'||def.id==='communityRisk')item.minScale=30000;
+      if(!persistentEmergencyMap()){
+        if(def.id==='hydrant'||def.id==='cctv')item.minScale=18000;
+        if(def.id==='community'||def.id==='communityRisk')item.minScale=30000;
+      }
       item.labelsVisible=!['hydrant','cctv'].includes(def.id);
       item.labelingInfo=[{
         minScale:4500,labelPlacement:'above-center',
@@ -1523,9 +1535,9 @@
             if(item.labelingInfo?.[0])item.labelingInfo[0].minScale=7500;
           }
         }
-        if(fireMapIcons)return;
+        if(fireMapIcons&&!persistentEmergencyMap())return;
         item.featureReduction={
-          type:'cluster',clusterRadius:(def.id==='hydrant'?'65px':'55px'),clusterMinSize:'18px',clusterMaxSize:'25px',maxScale:fireMapIcons?4500:fireView?500: ['hydrant','cctv'].includes(def.id)?600:2000,
+          type:'cluster',clusterRadius:(def.id==='hydrant'?'65px':'55px'),clusterMinSize:'18px',clusterMaxSize:'25px',maxScale:persistentEmergencyMap()?35000:fireMapIcons?4500:fireView?500: ['hydrant','cctv'].includes(def.id)?600:2000,
           symbol:{type:'simple-marker',style:'circle',color,outline:{color:'#fff',width:fireView?2.5:1.5}},
           labelingInfo:[{
             deconflictionStrategy:'none',labelPlacement:'center-center',
@@ -1621,7 +1633,7 @@
       title:'สถานี e-Monitoring',
       copyright:'การนิคมอุตสาหกรรมแห่งประเทศไทย',
       visible:true,
-      minScale:fireMapIcons?firePointScale('aqm'):0,
+      minScale:persistentEmergencyMap()?0:fireMapIcons?firePointScale('aqm'):0,
       renderer:fireMapIcons?{
         type:'unique-value',
         valueExpression:"Decode(Upper($feature.Type), 'AIR QUALITY', 'aqm', 'AQMS', 'aqm', 'WQMS', 'wqm', 'CEMS', 'cem', '')",
@@ -1633,7 +1645,7 @@
       labelingInfo:[{minScale:fireMapIcons?6500:150000,labelPlacement:fireMapIcons?'below-center':'above-center',
         labelExpressionInfo:{expression:fireMapIcons?"DefaultValue($feature.StationTH, $feature.Type)":"Decode(Upper($feature.Type), 'AIR QUALITY', 'AQMs', 'WQMS', 'WQMs', 'CEMS', 'CEMs', 'สถานี e-Monitoring')"},
         symbol:fireMapIcons?{...fireLabel('#000',10),yoffset:3}:fireLabel('#153a38')}],
-      featureReduction:fireMapIcons?null:{type:'cluster',clusterRadius:'38px',clusterMinSize:'18px',clusterMaxSize:'28px',maxScale:30000,
+      featureReduction:fireMapIcons&&!persistentEmergencyMap()?null:{type:'cluster',clusterRadius:'38px',clusterMinSize:'18px',clusterMaxSize:'28px',maxScale:35000,
         labelingInfo:[{labelPlacement:'center-center',labelExpressionInfo:{expression:'Text($feature.cluster_count)'},symbol:{type:'text',color:'#153a38',font:{size:9,weight:'bold'}}}]},
       popupTemplate:{title:'{StationTH}',expressionInfos:[{name:'stationCategory',title:'ประเภทสถานี',expression:"Decode(Upper($feature.Type), 'AIR QUALITY', 'AQMs', 'WQMS', 'WQMs', 'CEMS', 'CEMs', DefaultValue($feature.Type, 'ไม่ระบุ'))"}],content:[{type:'fields',fieldInfos:[
         {fieldName:'IndustryZone',label:'นิคมอุตสาหกรรม'},
@@ -1770,6 +1782,12 @@
       support.forEach((item,index)=>{
         if(item.renderer?.symbol?.type!=='picture-marker')return;
         const def=supportDefinitions[index],size=fireView?baseSize:Math.max(9,baseSize-(['hydrant','cctv'].includes(def.id)?7:3));
+        if(persistentEmergencyMap()&&officialEmergencyIcons){
+          const height=['hydrant','cctv'].includes(def.id)?Math.max(17,baseSize-10):Math.max(24,baseSize-3);
+          const symbol=officialEmergencyIcons.marker(def.id,height);
+          if(Math.abs(Number(item.renderer.symbol.height)-height)<.01&&Math.abs(Number(item.renderer.symbol.width)-symbol.width)<.01&&Math.abs(Number(item.renderer.symbol.yoffset)-symbol.yoffset)<.01)return;
+          const renderer=item.renderer.clone();renderer.symbol=symbol;item.renderer=renderer;return;
+        }
         if(Number(item.renderer.symbol.width)===size)return;
         const renderer=item.renderer.clone();renderer.symbol.width=size;renderer.symbol.height=size;if(fireMapIcons)renderer.symbol.yoffset=0;item.renderer=renderer;
       });
@@ -2041,7 +2059,7 @@
         if(revision!==coverageFilterRevision)return;
         const ids=def.rows.filter(row=>!estate||normalize(row.estate)===estate).map(row=>Number(row.id)).filter(Number.isFinite);
         const original=supportBaseFilters.get(item);
-        const filter=estate?item.objectIdField+' IN ('+(ids.length?ids.join(','):'-1')+')':'';
+        const filter=estate&&!persistentEmergencyMap()?item.objectIdField+' IN ('+(ids.length?ids.join(','):'-1')+')':'';
         item.definitionExpression=[original,filter].filter(Boolean).map(clause=>'('+clause+')').join(' AND ')||null;
       }));
     };
@@ -2053,9 +2071,11 @@
       try{
         await view.when();await updateCoverageFilters();
         item.visible=true;
-        const result=await item.queryExtent();
+        const q=item.createQuery();
+        if(persistentEmergencyMap()&&$('coverageEstate').value){const def=supportDefinitions[index],estate=$('coverageEstate').value;const ids=def.rows.filter(row=>normalize(row.estate)===estate).map(row=>Number(row.id)).filter(Number.isFinite);if(ids.length)q.objectIds=ids;else q.where='1=0';}
+        const result=await item.queryExtent(q);
         if(result.extent)await view.goTo(result.extent.expand(1.3));
-        status.textContent=item.title+' · แสดงตามนิคมฯ ที่เลือก';
+        status.textContent=item.title+(persistentEmergencyMap()?' · แสดงตำแหน่งตามพื้นที่บนแผนที่':' · แสดงตามนิคมฯ ที่เลือก');
       }catch(error){if(error.name!=='AbortError')status.textContent='เปิดตำแหน่งข้อมูลสนับสนุนไม่ได้ กรุณาลองอีกครั้ง';}
     });
     let request=0;
