@@ -3,13 +3,36 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-18T12:48:58.925246+00:00",
+    "fetchedAt": "2026-12-18T18:56:43.876033+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1797332816000,
-    "latestEvent": 1797552778000
+    "oldestEvent": 1797335553000,
+    "latestEvent": 1797603088000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17588",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.898,
+          20.324,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 2.5,
+        "place": "ประเทศเมียนมา",
+        "time": 1797603088000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17588",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17587",
@@ -210,29 +233,6 @@
         "place": "ประเทศเมียนมา",
         "time": 1797335553000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17579",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17578",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.262,
-          17.476,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.0,
-        "place": "ต.แม่วะ อ.เถิน จ.ลำปาง",
-        "time": 1797332816000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17578",
         "source": "TMD",
         "types": "",
         "detail": null,
