@@ -36,6 +36,10 @@
   };
   const pale=color=>'#'+color.slice(1).match(/../g).map(hex=>Math.round(parseInt(hex,16)*.14+255*.86).toString(16).padStart(2,'0')).join('');
   const svg=id=>{
+   // Fire incident is a solid red location pin, distinct from the light-centred fire station symbol.
+   if(id==='incident'&&document.documentElement.dataset.emergency==='fire'){
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="56" viewBox="0 0 48 56"><path d="M24 2C11.6 2 2 11.5 2 24c0 12.5 10.7 21.5 22 30 11.3-8.5 22-17.5 22-30C46 11.5 36.4 2 24 2Z" fill="#CE1141" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="24" cy="22.5" r="16.3" fill="none" stroke="#fff" stroke-width="1.5"/><path fill="#fff" fill-rule="evenodd" d="M24 8c1 6-3 9 1 13 1.5-2 3.5-4.2 3.8-7.6 4.5 4.8 7 9.7 6.1 14.6-1 5.4-5.8 9.1-11.1 9.1-6.4 0-11.3-4.8-11.3-11.2 0-5.1 3.2-9.6 6.8-12.4-.8 4.4.5 6.8 2.4 8.3C19.7 16.3 23.2 12.8 24 8Zm-.1 15.8c-.7 3-4.2 4.8-4.2 8.1a4.4 4.4 0 0 0 8.8 0c0-2.9-2.6-5.6-4.6-8.1Z"/></svg>';
+   }
    const [color,glyph]=id==='incident'?['#CE1141','M16 8v12m0 5v.3']:(defs[id==='communityRisk'?'community':id]||defs.environment);
    const weight=id==='incident'?3.2:2.1;
    return '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="56" viewBox="0 0 48 56"><path d="M24 2C11.6 2 2 11.5 2 24c0 12.5 10.7 21.5 22 30 11.3-8.5 22-17.5 22-30C46 11.5 36.4 2 24 2Z" fill="'+color+'" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="24" cy="22.5" r="16.3" fill="'+pale(color)+'" stroke="#fff" stroke-width=".8"/><g transform="translate(10.4 8.9) scale(.85)" fill="none" stroke="'+color+'" stroke-width="'+weight+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph+'"/></g></svg>';
@@ -273,6 +277,10 @@
   const chemicalWorkspace=document.documentElement.classList.contains('chemical-report-view');
   if(fireAnalysis&&!type.value)type.value=chemicalWorkspace?'สารเคมีรั่วไหล':'เหตุไฟไหม้';
   const incidentMarkerSize=officialEmergencyIcons?40:fireAnalysis?44:40;
+  if(officialEmergencyIcons)window.addEventListener('emcc-mode-changed',()=>{
+    if(pin)pin.symbol=officialEmergencyIcons.marker('incident',incidentMarkerSize);
+    document.querySelectorAll('#coverageMap img.fire-key-incident-icon').forEach(img=>{img.src=officialEmergencyIcons.url('incident');});
+  });
   const externalLayer=fireSources&&new GraphicsLayer({title:'จุดข้อมูลในรัศมี',visible:!fireAnalysis});
   const windLayer=fireSources&&new GraphicsLayer({title:'ลูกศรทิศทางลม',listMode:'hide'});
   if(fireSources){map.add(externalLayer);map.add(windLayer);map.reorder(pinLayer,map.layers.length-1);}
@@ -1475,7 +1483,7 @@
         const li=el('li'),img=el('img');img.src=officialEmergencyIcons?officialEmergencyIcons.url({'นิคมฯ':'estate','ดับเพลิง':'fire','โรงพยาบาล':'hospital','หัวจ่ายน้ำ':'hydrant','ตำรวจ':'police','ชุมชน':'community','CCTV':'cctv','โรงเรียน':'school','เฝ้าระวังน้ำ':'waterWatch','สถานี e-Monitoring · AQMs / WQMs / CEMs':'environment'}[title]):symbol.url;img.alt='';li.append(img,el('span',title));return li;
       }));
       const incident=el('li','จุดเกิดเหตุ');incident.style.setProperty('--key','#c64032');const dot=el('span','●');dot.style.color='#c64032';incident.prepend(dot);
-      const radius=el('li','รัศมีค้นหา','radius');if(fireView){const img=el('img');img.src=officialEmergencyIcons?officialEmergencyIcons.url('incident'):fireIncidentIcon;img.alt='';dot.replaceWith(img);legend.prepend(incident);}else legend.prepend(incident,radius);
+      const radius=el('li','รัศมีค้นหา','radius');if(fireView){const img=el('img');img.src=officialEmergencyIcons?officialEmergencyIcons.url('incident'):fireIncidentIcon;img.className='fire-key-incident-icon';img.alt='';dot.replaceWith(img);legend.prepend(incident);}else legend.prepend(incident,radius);
       for(const risk of riskFields){
         const key=el('li',risk.label,'riskmap-risk-key');
         key.style.setProperty('--key',risk.color);legend.append(key);
