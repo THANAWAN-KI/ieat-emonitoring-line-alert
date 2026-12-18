@@ -1802,183 +1802,9 @@
       }
     };
 
-    // Report cartography is independent of the interactive map: same incident,
-    // radius and analysis records, a fixed north-up, full-radius map frame.
-    const formalReportMapCache=new WeakMap();
-    async function renderFormalFireReportMap(context){
-      const {point,km}=context;
-      const lat=Number(point.lat),lng=Number(point.lng),radius=Number(km);
-      if(!Number.isFinite(lat)||!Number.isFinite(lng)||!Number.isFinite(radius)||radius<=0||Math.abs(lat)>=85)throw Error('พิกัดหรือรัศมีรายงานไม่ถูกต้อง');
-      const W=1400,H=600,MW=W,PI=Math.PI,R=6378137;
-      const merc=(y,x)=>[R*x*PI/180,R*Math.log(Math.tan(PI/4+y*PI/360))];
-      const dest=(bearing,distance)=>{
-        const a=bearing*PI/180,d=distance/6371,p=lat*PI/180,l=lng*PI/180;
-        const y=Math.asin(Math.sin(p)*Math.cos(d)+Math.cos(p)*Math.sin(d)*Math.cos(a));
-        return [y*180/PI,(l+Math.atan2(Math.sin(a)*Math.sin(d)*Math.cos(p),Math.cos(d)-Math.sin(p)*Math.sin(y)))*180/PI];
-      };
-      const [cx,cy]=merc(lat,lng), edge=merc(...dest(0,radius));
-      const mpp=(edge[1]-cy)/(H*.425);
-      const xmin=cx-MW/2*mpp,xmax=cx+MW/2*mpp,ymin=cy-H/2*mpp,ymax=cy+H/2*mpp;
-      const project=(x,y)=>[(x-xmin)/mpp,(ymax-y)/mpp];
-      const xy=(y,x)=>project(...merc(y,x)), center=xy(lat,lng);
-      const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
-      let c=canvas.getContext('2d');
-      const ink='#25313b',red='#CE1141',wind='#004B8D';
-      const font=(size=23,weight=400)=>{c.font=weight+' '+size+'px Sarabun, sans-serif';c.textBaseline='middle';c.textAlign='left';};
-      const label=(value,x,y,size=23,color=ink,weight=400)=>{font(size,weight);c.fillStyle=color;c.fillText(value,x,y);};
-      const line=(points,color,width=2,dash=[])=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([]);};
-      const rect=(x,y,w,h,fill,stroke)=>{c.fillStyle=fill;c.fillRect(x,y,w,h);if(stroke){c.strokeStyle=stroke;c.lineWidth=1.5;c.strokeRect(x+.75,y+.75,w-1.5,h-1.5);}};
-      const loadImage=(url,timeout=7000)=>new Promise((resolve,reject)=>{
-        const im=new Image();let timer=setTimeout(()=>{im.src='';reject(Error('map image timeout'));},timeout);
-        im.crossOrigin='anonymous';im.onload=()=>{clearTimeout(timer);resolve(im)};im.onerror=()=>{clearTimeout(timer);reject(Error('map image unavailable'))};im.src=url;
-      });
-      const service='https://server.arcgisonline.com/ArcGIS/rest/services/';
-      const exportUrl=name=>service+name+'/MapServer/export?'+new URLSearchParams({bbox:[xmin,ymin,xmax,ymax].join(','),bboxSR:'3857',imageSR:'3857',size:MW+','+H,dpi:'144',format:'png32',transparent:'true',f:'image'});
-      const extent={type:'extent',xmin,ymin,xmax,ymax,spatialReference:{wkid:3857}};
-      const boundaryRequest=async()=>{
-        await zones.load();
-        const q=zones.createQuery();q.geometry=extent;q.spatialRelationship='intersects';q.returnGeometry=true;q.outFields=[zones.objectIdField];q.outSpatialReference={wkid:3857};
-        const result=await zones.queryFeatures(q);
-        if(result.exceededTransferLimit)throw Error('boundary incomplete');
-        return result.features.map(f=>f.geometry?.rings).filter(Boolean);
-      };
-      const [street,base,reference,boundary]=await Promise.allSettled([
-        loadImage(exportUrl('World_Street_Map')),
-        loadImage(exportUrl('Canvas/World_Light_Gray_Base')),
-        loadImage(exportUrl('Canvas/World_Light_Gray_Reference')),
-        Promise.race([boundaryRequest(),new Promise((_,reject)=>setTimeout(()=>reject(Error('boundary timeout')),6500))])
-      ]);
-      await document.fonts?.ready;
-      rect(0,0,W,H,'#fff');rect(0,0,MW,H,'#f1f3f4');
-      if(street.status==='fulfilled'){
-        // Maintain the real streets and place names, mute only the basemap colors.
-        c.save();c.filter='grayscale(75%) contrast(108%)';c.drawImage(street.value,0,0,MW,H);c.restore();
-        rect(0,0,MW,H,'rgba(255,255,255,.12)');
-      }else if(base.status==='fulfilled'){
-        c.drawImage(base.value,0,0,MW,H);
-        if(reference.status==='fulfilled')c.drawImage(reference.value,0,0,MW,H);
-      }
-      c.save();c.beginPath();c.rect(0,0,MW,H);c.clip();
-      let boundaryDrawn=false;
-      if(boundary.status==='fulfilled'){
-        for(const rings of boundary.value){
-          c.beginPath();for(const ring of rings){ring.forEach(([x,y],i)=>{const p=project(x,y);i?c.lineTo(...p):c.moveTo(...p)});c.closePath();}
-          c.fillStyle='rgba(0,75,141,.025)';c.fill('evenodd');c.strokeStyle='rgba(0,75,141,.49)';c.lineWidth=1.5;c.stroke();boundaryDrawn=true;
-        }
-      }
-      const ring=Array.from({length:181},(_,i)=>xy(...dest(i*2,radius)));
-      c.beginPath();ring.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle='rgba(206,17,65,.025)';c.fill();
-      line(ring,'#fff',7);line(ring,red,4.4);
-      // Draw only the measured wind vector. It is not a smoke dispersion contour.
-      const reading=context.windReading||context.summary?.weather;
-      const speed=Number(reading?.windSpeed),from=Number(reading?.windDegrees);
-      const moving=reading?.windSpeed!=null&&reading.windSpeed!==''&&speed>0&&reading.windDegrees!=null&&reading.windDegrees!==''&&Number.isFinite(from);
-      const direction=((from+180)%360+360)%360;
-      if(moving){
-        const tip=xy(...dest(direction,radius*.87)),a=Math.atan2(tip[1]-center[1],tip[0]-center[0]);
-        line([center,tip],'#fff',10);line([center,tip],wind,5);
-        const head=[tip,[tip[0]-26*Math.cos(a-.48),tip[1]-26*Math.sin(a-.48)],[tip[0]-26*Math.cos(a+.48),tip[1]-26*Math.sin(a+.48)]];
-        c.beginPath();head.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=wind;c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
-      }
-      const cats=window.ieatFireAnalysisSources?.categories||[];
-      const known=new Map(cats.map(cat=>[cat.label,cat.id]));
-      const shortNames={hospital:'รพ. / คลินิก',fire:'สถานีดับเพลิง',police:'สถานีตำรวจ',community:'ชุมชน',school:'สถานศึกษา',hydrant:'หัวจ่ายน้ำ',cctv:'กล้อง CCTV',estate:'สำนักงานนิคมฯ',business:'โรงงาน',aqm:'AQMs',wqm:'WQMs',cem:'CEMs',environment:'จุดตรวจสิ่งแวดล้อม',waterWatch:'เฝ้าระวังระดับน้ำ',wastewater:'ระบบบำบัดน้ำเสีย',airWatch:'สถานีตรวจอากาศ',waste:'จุดจัดการขยะ'};
-      const priority=['fire','hydrant','hospital','police','community','school','estate','aqm','wqm','cem','environment','airWatch','waterWatch','wastewater','cctv','waste','business'];
-      const rows=(context.analysisPlaces||[]).filter(r=>typeof r.lat==='number'&&typeof r.lng==='number'&&Number.isFinite(r.lat)&&Number.isFinite(r.lng)&&!r.intersection&&Number.isFinite(r.distance)&&r.distance<=radius).map(r=>({...r,kind:known.get(r.category)||'environment',screen:xy(r.lat,r.lng)}));
-      const order=(a,b)=>a.distance-b.distance;
-      const selected=[], counts=new Map(), seen=new Set();
-      const company=String(context.company||'').trim();
-      const callout={x:center[0]+55,y:center[1]-91,w:Math.min(445,W-center[0]-84),h:company?75:48};
-      const markerClear=p=>p[0]<callout.x-30||p[0]>callout.x+callout.w+30||p[1]<callout.y-10||p[1]>callout.y+callout.h+50;
-      const clearOf=(p,q,gap)=>Math.hypot(p[0]-q[0],p[1]-q[1])>=gap;
-      const candidates=priority.flatMap(kind=>rows.filter(r=>r.kind===kind).sort(order).slice(0,1)).concat([...rows].sort(order));
-      for(const row of candidates){
-        if(seen.has(row)||selected.length>=22||(counts.get(row.kind)||0)>=(row.kind==='business'?3:5))continue;
-        seen.add(row);
-        const [x,y]=row.screen;
-        const offsets=[[0,0],[55,15],[-55,15],[48,-35],[-48,-35],[0,60],[0,-65],[75,42],[-75,42]];
-        const marker=offsets.map(([dx,dy])=>[x+dx,y+dy]).find(p=>p[0]>24&&p[0]<MW-24&&p[1]>55&&p[1]<H-38&&clearOf(p,center,65)&&markerClear(p)&&selected.every(r=>clearOf(p,r.marker,52)));
-        if(!marker)continue;
-        selected.push({...row,marker,original:row});counts.set(row.kind,(counts.get(row.kind)||0)+1);
-      }
-      const icons=new Map();
-      for(const kind of ['incident',...counts.keys()]){
-        const img=new Image();img.src=officialEmergencyIcons.url(kind);await img.decode();icons.set(kind,img);
-      }
-      const pin=(kind,[x,y],h)=>{const w=h*48/56;c.drawImage(icons.get(kind),x-w/2,y-h*54/56,w,h);};
-      const featured=new Set(selected.map(row=>row.original));
-      const otherPoints=rows.filter(row=>!featured.has(row));
-      // Plot every remaining in-radius coordinate without adding overlapping text or large icons.
-      for(const row of otherPoints){c.beginPath();c.arc(...row.screen,3.8,0,2*PI);c.fillStyle='#65727b';c.fill();c.strokeStyle='#fff';c.lineWidth=1.4;c.stroke();}
-      for(const row of selected){
-        if(Math.hypot(row.marker[0]-row.screen[0],row.marker[1]-row.screen[1])>1){
-          line([row.screen,row.marker],'#526576',1.7);c.beginPath();c.arc(...row.screen,3.5,0,2*PI);c.fillStyle='#526576';c.fill();
-        }
-        pin(row.kind,row.marker,48);
-      }
-      pin('incident',center,68);
-      line([[center[0]+20,center[1]-36],[callout.x,callout.y+callout.h/2]],'#56616a',2.2);
-      rect(callout.x,callout.y,callout.w,callout.h,'#fff','#76818a');rect(callout.x,callout.y,5,callout.h,red);
-      label('จุดเกิดเหตุ',callout.x+17,callout.y+24,29,red,500);
-      if(company){font(24);let name=company;while(c.measureText(name).width>callout.w-33&&name.length>2)name=name.slice(0,-2)+'…';label(name,callout.x+17,callout.y+54,24,ink);}
-      const rlabel=xy(...dest(145,radius));const rt='รัศมี '+radius+' กม.';font(25);const rw=c.measureText(rt).width+26;rect(rlabel[0]+10,rlabel[1]-16,rw,38,'#fff',red);label(rt,rlabel[0]+23,rlabel[1]+3,25,red,500);
-      // Geographic north and distance scale: no decoration, both tied to the projection.
-      rect(18,18,92,102,'#fff','#aab4bd');label('N',55,40,28,ink,500);
-      c.beginPath();c.moveTo(64,55);c.lineTo(49,98);c.lineTo(64,91);c.lineTo(79,98);c.closePath();c.fillStyle=ink;c.fill();
-      const approx=radius/2, magnitude=10**Math.floor(Math.log10(approx)), scale=[5,2,1].map(n=>n*magnitude).find(n=>n<=approx)||magnitude;
-      const scalePx=Math.abs(xy(...dest(90,scale))[0]-center[0]);
-      rect(18,H-98,Math.max(190,scalePx+42),65,'#fff','#aab4bd');
-      const sx=35,sy=H-72;rect(sx,sy,scalePx/2,10,ink);rect(sx+scalePx/2,sy,scalePx/2,10,'#fff',ink);
-      label('0',sx,H-48,23);font(23);c.textAlign='right';c.fillStyle=ink;c.fillText(scale>=1?scale+' กม.':Math.round(scale*1000)+' ม.',sx+scalePx,H-47);
-      rect(0,H-29,MW,29,'#fffffff2');label(street.status==='fulfilled'?'แผนที่พื้นฐาน: Esri World Street Map':base.status==='fulfilled'?'แผนที่พื้นฐาน: Esri Light Gray Canvas':'แผนที่พื้นฐานไม่พร้อม · แสดงเฉพาะข้อมูลพิกัด',12,H-14,20);
-      c.restore();
-      // The map uses the full page width; the key sits below it in compact rows.
-      const list=[...counts.keys()].sort((a,b)=>priority.indexOf(a)-priority.indexOf(b));
-      const entries=[
-        {kind:'incident',name:'จุดเกิดเหตุ'},
-        {kind:'radius',name:'รัศมีคัดกรอง '+radius+' กม.'},
-        {kind:'wind',name:moving?'ทิศทางลม '+speed+' กม./ชม.':speed===0&&reading?.windSpeed!=null&&reading.windSpeed!==''?'ลมสงบ':'ไม่พบข้อมูลทิศทางลม'}
-      ];
-      if(boundaryDrawn)entries.push({kind:'boundary',name:'เขตประกอบการ กนอ.'});
-      if(boundary.status==='rejected')entries.push({kind:'missingBoundary',name:'ขอบเขต กนอ. ไม่พร้อม'});
-      entries.push(...list.map(kind=>({kind,name:shortNames[kind]||kind})));
-      if(otherPoints.length)entries.push({kind:'other',name:'จุดอื่นในรัศมี'});
-      const cols=4,rowH=49,legendH=42+Math.ceil(entries.length/cols)*rowH+40;
-      const out=document.createElement('canvas');out.width=W;out.height=H+legendH;c=out.getContext('2d');rect(0,0,W,out.height,'#fff');c.drawImage(canvas,0,0);
-      line([[0,H],[W,H]],'#687480',2);
-      label('คำอธิบายสัญลักษณ์',24,H+22,27,ink,500);
-      entries.forEach((item,i)=>{
-        const x=24+(i%cols)*(W-48)/cols,y=H+53+Math.floor(i/cols)*rowH;
-        if(item.kind==='radius')line([[x+2,y],[x+40,y]],red,4.5);
-        else if(item.kind==='boundary')line([[x+2,y],[x+40,y]],'#507c9e',2.5);
-        else if(item.kind==='wind'){
-          line([[x+2,y],[x+36,y]],wind,4);
-          if(moving){c.beginPath();c.moveTo(x+40,y);c.lineTo(x+28,y-8);c.lineTo(x+28,y+8);c.closePath();c.fillStyle=wind;c.fill();}
-        }else if(item.kind==='missingBoundary')line([[x+2,y],[x+40,y]],'#939ba3',2,[5,4]);
-        else if(item.kind==='other'){c.beginPath();c.arc(x+21,y,6,0,2*PI);c.fillStyle='#65727b';c.fill();c.strokeStyle='#fff';c.lineWidth=1.4;c.stroke();}
-        else pin(item.kind,[x+21,y+20],40);
-        font(24);let name=item.name;while(c.measureText(name).width>(W-48)/cols-55&&name.length>2)name=name.slice(0,-2)+'…';
-        label(name,x+49,y,24,ink);
-      });
-      line([[24,out.height-37],[W-24,out.height-37]],'#c7ccd0',1);
-      label('ในรัศมี '+rows.length+' จุด · หมุด '+selected.length+' จุด · ดูรายละเอียดในตาราง',24,out.height-18,21,'#48545d');
-      if(moving){font(20);c.textAlign='right';c.fillStyle='#48545d';c.fillText('แนวลูกศรลม ไม่ใช่ขอบเขตการกระจายควัน',W-24,out.height-18);}
-      c.strokeStyle='#69757e';c.lineWidth=2;c.strokeRect(1,1,W-2,out.height-2);
-      return out.toDataURL('image/png');
-    }
-
     let previewTimer,previewSequence=0,previewBusy=false,previewAgain=false;
     window.ieatCaptureCoverageMap=async({transfer=false}={})=>{
       const context=window.ieatCoverageReport;
-      if(officialEmergencyIcons&&document.documentElement.dataset.emergency==='fire'&&context?.id&&Array.isArray(context.analysisPlaces)){
-        if(!formalReportMapCache.has(context))formalReportMapCache.set(context,renderFormalFireReportMap(context).catch(error=>{formalReportMapCache.delete(context);throw error;}));
-        const reportDoc=$('emergencyReportFrame')?.contentDocument;
-        if(reportDoc&&!reportDoc.getElementById('formal-fixed-report-map-style')){
-          const style=reportDoc.createElement('style');style.id='formal-fixed-report-map-style';
-          style.textContent='@layer formalFireReport { html[data-formal-fire-report] #report #fieldBriefMap .report-map-zoom-controls{display:none!important} html[data-formal-fire-report] #report #fieldBriefMap #dashboardReportMapImage{cursor:default!important;pointer-events:none!important} }';reportDoc.head.append(style);
-        }
-        return formalReportMapCache.get(context);
-      }
       const transferred=useTransferredFireMap&&transferredFireMap(context);
       if(transferred)return transferred;
       if(!view.ready||(!context&&!transfer)||!view.width||!view.height)return null;
@@ -2046,6 +1872,7 @@
       ctx.restore();return transfer?canvas.toDataURL('image/jpeg',.9):canvas.toDataURL('image/png');
     };
     window.ieatSyncCoverageMapPreview=async()=>{
+      if(window.ieatReportMapCaptureBusy)return;
       const context=window.ieatCoverageReport;
       if(!context?.id||context.status!=='ready')return;
       if(dedicatedFireAnalysis&&(document.documentElement.dataset.fireWorkspaceTab||document.documentElement.dataset.chemicalWorkspaceTab)!=='analysis')return;
@@ -2054,7 +1881,7 @@
       const id=previewSequence;
       try{
         const image=await window.ieatCaptureCoverageMap({transfer:dedicatedFireAnalysis});
-        if(!image||id!==previewSequence||window.ieatCoverageReport?.id!==context.id)return;
+        if(!image||window.ieatReportMapCaptureBusy||id!==previewSequence||window.ieatCoverageReport?.id!==context.id||context.status!=='ready')return;
         const frame=$('emergencyReportFrame');
         if(dedicatedFireAnalysis)context.mapImage=image;
         frame?.contentWindow?.dssSetCoverageMapImage?.(image,context.id);
