@@ -32,13 +32,16 @@
    office:['#526576','M7 27V5h18v22M12 10h2m4 0h2m-8 5h2m4 0h2m-6 12v-6h4v6'],
    parcel:['#566B75','M5 8l7-4 8 4 7-4v21l-7 4-8-4-7 4V8Zm7-4v21m8-17v21']
   };
+  const pale=color=>'#'+color.slice(1).match(/../g).map(hex=>Math.round(parseInt(hex,16)*.14+255*.86).toString(16).padStart(2,'0')).join('');
   const svg=id=>{
-   if(id==='incident')return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M32 2C18 2 8 12 8 26c0 15 12 27 24 36 12-9 24-21 24-36C56 12 46 2 32 2Z" fill="#CE1141" stroke="#fff" stroke-width="2"/><circle cx="32" cy="25" r="12" fill="#fff"/><path d="M32 18v9m0 5v.5" stroke="#CE1141" stroke-width="4" stroke-linecap="round"/></svg>';
-   const [color,glyph]=defs[id==='communityRisk'?'community':id]||defs.environment;
-   return '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="'+color+'" stroke="#fff" stroke-width="2.5"/><circle cx="24" cy="24" r="21" fill="none" stroke="#17212b" stroke-opacity=".35" stroke-width=".7"/><g transform="translate(8 8)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph+'"/></g></svg>';
+   const [color,glyph]=id==='incident'?['#CE1141','M16 8v12m0 5v.3']:(defs[id==='communityRisk'?'community':id]||defs.environment);
+   const weight=id==='incident'?3.2:2.1;
+   return '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="56" viewBox="0 0 48 56"><path d="M24 2C11.6 2 2 11.5 2 24c0 12.5 10.7 21.5 22 30 11.3-8.5 22-17.5 22-30C46 11.5 36.4 2 24 2Z" fill="'+color+'" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="24" cy="22.5" r="16.3" fill="'+pale(color)+'" stroke="#fff" stroke-width=".8"/><g transform="translate(10.4 8.9) scale(.85)" fill="none" stroke="'+color+'" stroke-width="'+weight+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph+'"/></g></svg>';
   };
   const url=id=>'data:image/svg+xml,'+encodeURIComponent(svg(id));
-  return Object.freeze({svg,url});
+  // ArcGIS picture markers are centered unless yoffset is set. The pin tip is (24,54).
+  const marker=(id,height=32)=>({type:'picture-marker',url:url(id),width:height*48/56,height,yoffset:height*(54-28)/56});
+  return Object.freeze({svg,url,marker});
  })();
  if(officialEmergencyIcons)window.ieatEmergencyMapIcons=officialEmergencyIcons;
  const fireIncidentPinUrl=officialEmergencyIcons?officialEmergencyIcons.url('incident'):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent("<svg version=\"1.0\" id=\"Layer_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 64 64\" enable-background=\"new 0 0 64 64\" xml:space=\"preserve\"><g><g><path fill=\"#394240\" d=\"M32 0C18.745 0 8 10.745 8 24c0 5.678 2.502 10.671 5.271 15l17.097 24.156C30.743 63.686 31.352 64 32 64s1.257-.314 1.632-.844L50.729 39C53.375 35.438 56 29.678 56 24 56 10.745 45.255 0 32 0ZM48.087 39h-.01L32 61 15.923 39h-.01C13.469 35.469 10 29.799 10 24 10 11.85 19.85 2 32 2s22 9.85 22 22c0 5.799-3.719 11.781-5.913 15Z\"/><path fill=\"#394240\" d=\"M32 14c-5.523 0-10 4.478-10 10s4.477 10 10 10 10-4.478 10-10-4.477-10-10-10Zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8Z\"/><path fill=\"#394240\" d=\"M32 10c-7.732 0-14 6.268-14 14s6.268 14 14 14 14-6.268 14-14-6.268-14-14-14Zm0 26c-6.627 0-12-5.373-12-12s5.373-12 12-12 12 5.373 12 12-5.373 12-12 12Z\"/></g><g><path fill=\"#FE5000\" d=\"M32 12c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12Zm0 22c-5.522 0-10-4.477-10-10s4.478-10 10-10 10 4.477 10 10-4.478 10-10 10Z\"/><path fill=\"#FE5000\" d=\"M32 2C19.85 2 10 11.85 10 24c0 5.799 3.469 11.469 5.913 15h.01L32 61l16.077-22h.01C50.281 35.781 54 29.799 54 24 54 11.85 44.15 2 32 2Zm0 36c-7.732 0-14-6.268-14-14s6.268-14 14-14 14 6.268 14 14-6.268 14-14 14Z\"/></g><path opacity=\".2\" fill=\"#231F20\" d=\"M32 12c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12Zm0 22c-5.522 0-10-4.477-10-10s4.478-10 10-10 10 4.477 10 10-4.478 10-10 10Z\"/></g></svg>");
@@ -289,7 +292,7 @@
   const categoryById=id=>fireSources.categories.find(category=>category.id===id);
   const fireDssStyle=document.documentElement.matches('.fire-analysis-page,.chemical-report-view');
   const iconUrl=category=>officialEmergencyIcons?officialEmergencyIcons.url(category.id):'data:image/svg+xml,'+encodeURIComponent(fireDssStyle&&category.id!=='incident'?fireDssBadge(category):fireSources.badge(category));
-  const markerSymbol=(category,size=29)=>({type:'picture-marker',url:iconUrl(category),width:officialEmergencyIcons?28:fireDssStyle?34:size,height:officialEmergencyIcons?28:fireDssStyle?34:size,yoffset:category.id==='incident'?size*4/9:fireDssStyle?0:category.id==='business'?size*.42:size/9});
+  const markerSymbol=(category,size=29)=>officialEmergencyIcons?officialEmergencyIcons.marker(category.id,category.id==='incident'?40:32):({type:'picture-marker',url:iconUrl(category),width:fireDssStyle?34:size,height:fireDssStyle?34:size,yoffset:category.id==='incident'?size*4/9:fireDssStyle?0:category.id==='business'?size*.42:size/9});
   let bufferRecords=[], activeCategory='';
   const bufferLabels=fireAnalysis&&new GraphicsLayer({title:'ชื่อจุดข้อมูลในรัศมี',listMode:'hide'});
   if(bufferLabels)map.add(bufferLabels,map.layers.indexOf(windLayer));
@@ -319,6 +322,7 @@
       if(box.width&&box.height)blocked.push({left:box.left-host.left-5,right:box.right-host.left+5,top:box.top-host.top-5,bottom:box.bottom-host.top+5});
     }
     const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+    const markerBounds=screen=>officialEmergencyIcons?{left:screen.x-21,right:screen.x+21,top:screen.y-45,bottom:screen.y+4}:{left:screen.x-17,right:screen.x+17,top:screen.y-22,bottom:screen.y+14};
     for(const [graphic,row] of rows){
       const selected=row===selectedBufferRow;
       graphic.visible=selected;
@@ -335,12 +339,12 @@
       if(!screen||screen.x<0||screen.y<0||screen.x>view.width||screen.y>view.height)continue;
       if(!selected&&((incidentScreen&&Math.abs(screen.x-incidentScreen.x)<88&&Math.abs(screen.y-incidentScreen.y)<64)||
         markers.some(({screen:point})=>Math.abs(point.x-screen.x)<density.gap&&Math.abs(point.y-screen.y)<density.gap)||
-        blocked.some(box=>overlaps(box,{left:screen.x-16,right:screen.x+16,top:screen.y-21,bottom:screen.y+13}))))continue;
+        blocked.some(box=>overlaps(box,markerBounds(screen)))))continue;
       graphic.visible=true;
       markers.push({screen,graphic,row});
       categoryCounts.set(kind,count+1);
     }
-    for(const {screen} of markers)blocked.push({left:screen.x-17,right:screen.x+17,top:screen.y-22,bottom:screen.y+14});
+    for(const {screen} of markers)blocked.push(markerBounds(screen));
     if(incidentScreen)blocked.push({left:incidentScreen.x-33,right:incidentScreen.x+33,top:incidentScreen.y-65,bottom:incidentScreen.y+8});
     const measure=document.createElement('canvas').getContext('2d');
     if(!measure)return;
@@ -349,7 +353,8 @@
       if(row.category.id==='estate'&&estateDisplayed&&row.source==='กนอ.'&&estateLayer.labelsVisible&&scale<=fireLabelScale('estate'))continue;
       const text=row.name.length>26?row.name.slice(0,25)+'…':row.name;
       const width=Math.ceil(measure.measureText(text).width)+12;
-      const offsets=[[0,27],[0,-35],[25+width/2,0],[-25-width/2,0],[22,28],[-22,28],[22,-35],[-22,-35]];
+      const above=officialEmergencyIcons?-57:-35;
+      const offsets=[[0,27],[0,above],[25+width/2,0],[-25-width/2,0],[22,28],[-22,28],[22,above],[-22,above]];
       for(const [dx,dy] of offsets){
         const x=screen.x+dx,y=screen.y+dy;
         const box={left:x-width/2,right:x+width/2,top:y-10,bottom:y+10};
@@ -829,7 +834,7 @@
       $('fireApplyRadius').disabled=false;
     }
     pinLayer.removeAll();
-    pin=new Graphic({geometry:point,symbol:fireAnalysis?{type:'picture-marker',url:fireIncidentPinUrl,width:incidentMarkerSize,height:incidentMarkerSize,yoffset:incidentMarkerSize/2}:fireSources?markerSymbol(fireSources.incident,incidentMarkerSize):fireView?{type:'picture-marker',url:fireIncidentIcon,width:34,height:34}:{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 40"><defs><linearGradient id="pin" x2="1" y2="1"><stop stop-color="#ff9770"/><stop offset=".47" stop-color="#d44938"/><stop offset="1" stop-color="#7b202a"/></linearGradient></defs><path fill="url(#pin)" stroke="#fff" stroke-width="2" d="M16 1C8 1 2 7 2 15c0 10 14 24 14 24s14-14 14-24C30 7 24 1 16 1Z"/><circle cx="16" cy="15" r="8" fill="#fff"/><path stroke="#c64032" stroke-width="2.5" stroke-linecap="round" d="M16 10v6m0 4v.2"/></svg>'),width:27.2,height:34,yoffset:17}});
+    pin=new Graphic({geometry:point,symbol:officialEmergencyIcons?officialEmergencyIcons.marker('incident',incidentMarkerSize):fireAnalysis?{type:'picture-marker',url:fireIncidentPinUrl,width:incidentMarkerSize,height:incidentMarkerSize,yoffset:incidentMarkerSize/2}:fireSources?markerSymbol(fireSources.incident,incidentMarkerSize):fireView?{type:'picture-marker',url:fireIncidentIcon,width:34,height:34}:{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 40"><defs><linearGradient id="pin" x2="1" y2="1"><stop stop-color="#ff9770"/><stop offset=".47" stop-color="#d44938"/><stop offset="1" stop-color="#7b202a"/></linearGradient></defs><path fill="url(#pin)" stroke="#fff" stroke-width="2" d="M16 1C8 1 2 7 2 15c0 10 14 24 14 24s14-14 14-24C30 7 24 1 16 1Z"/><circle cx="16" cy="15" r="8" fill="#fff"/><path stroke="#c64032" stroke-width="2.5" stroke-linecap="round" d="M16 10v6m0 4v.2"/></svg>'),width:27.2,height:34,yoffset:17}});
     pinLayer.add(pin);
     view.closePopup();draw();if(!independent&&!fireSources)updateNearby();queueReport();
     if(!fireSources)view.goTo({target:point,zoom:Math.max(view.zoom,17)},{animate:false}).catch(()=>{});
@@ -849,7 +854,7 @@
         if(!pin||picking||event.button>0)return;
         const screen=view.toScreen(pin.geometry),start=event.origin||event;
         const halfWidth=fireAnalysis?incidentMarkerSize/2+4:17;
-        const markerHeight=fireAnalysis?incidentMarkerSize:35;
+        const markerHeight=officialEmergencyIcons?incidentMarkerSize*4/3:fireAnalysis?incidentMarkerSize:35;
         if(!screen||Math.abs(start.x-screen.x)>halfWidth||start.y<screen.y-markerHeight||start.y>screen.y+6)return;
         drag={pin,offsetX:screen.x-start.x,offsetY:screen.y-start.y};
         incidentRevision++;nearbyId++;auxiliaryId++;clearTimeout(syncTimer);
@@ -1467,7 +1472,7 @@
     const supplementalKinds=['waterWatch','wastewater','airWatch','waste'];
     function firePointSymbol(kind,size=26){
       const category=fireMapIcons?.categories.find(item=>item.id===kind);
-      return category?{type:'picture-marker',url:officialEmergencyIcons?officialEmergencyIcons.url(category.id):'data:image/svg+xml,'+encodeURIComponent(dedicatedFireAnalysis?fireDssBadge(category):fireMapIcons.badge(category)),width:officialEmergencyIcons?28:dedicatedFireAnalysis?34:size,height:officialEmergencyIcons?28:dedicatedFireAnalysis?34:size,yoffset:dedicatedFireAnalysis?0:kind==='business'?size*.42:['aqm','wqm','cem'].includes(kind)?0:size/9}:null;
+      return category?(officialEmergencyIcons?officialEmergencyIcons.marker(category.id,32):{type:'picture-marker',url:'data:image/svg+xml,'+encodeURIComponent(dedicatedFireAnalysis?fireDssBadge(category):fireMapIcons.badge(category)),width:dedicatedFireAnalysis?34:size,height:dedicatedFireAnalysis?34:size,yoffset:dedicatedFireAnalysis?0:kind==='business'?size*.42:['aqm','wqm','cem'].includes(kind)?0:size/9}):null;
     }
     function applyFirePointLabels(item,kind,expression){
       const category=fireMapIcons?.categories.find(value=>value.id===kind);
