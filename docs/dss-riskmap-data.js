@@ -1801,9 +1801,162 @@
         }
       }
     };
+
+    // Report cartography is independent of the interactive map: same incident,
+    // radius and analysis records, a fixed north-up, full-radius map frame.
+    const formalReportMapCache=new WeakMap();
+    async function renderFormalFireReportMap(context){
+      const {point,km}=context;
+      const lat=Number(point.lat),lng=Number(point.lng),radius=Number(km);
+      if(!Number.isFinite(lat)||!Number.isFinite(lng)||!Number.isFinite(radius)||radius<=0||Math.abs(lat)>=85)throw Error('พิกัดหรือรัศมีรายงานไม่ถูกต้อง');
+      const W=1600,H=760,MW=1100,PI=Math.PI,R=6378137;
+      const merc=(y,x)=>[R*x*PI/180,R*Math.log(Math.tan(PI/4+y*PI/360))];
+      const dest=(bearing,distance)=>{
+        const a=bearing*PI/180,d=distance/6371,p=lat*PI/180,l=lng*PI/180;
+        const y=Math.asin(Math.sin(p)*Math.cos(d)+Math.cos(p)*Math.sin(d)*Math.cos(a));
+        return [y*180/PI,(l+Math.atan2(Math.sin(a)*Math.sin(d)*Math.cos(p),Math.cos(d)-Math.sin(p)*Math.sin(y)))*180/PI];
+      };
+      const [cx,cy]=merc(lat,lng), edge=merc(...dest(0,radius));
+      const mpp=(edge[1]-cy)/(H*.365);
+      const xmin=cx-MW/2*mpp,xmax=cx+MW/2*mpp,ymin=cy-H/2*mpp,ymax=cy+H/2*mpp;
+      const project=(x,y)=>[(x-xmin)/mpp,(ymax-y)/mpp];
+      const xy=(y,x)=>project(...merc(y,x)), center=xy(lat,lng);
+      const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+      const c=canvas.getContext('2d');
+      const ink='#25313b',red='#CE1141',wind='#004B8D';
+      const font=(size=23,weight=400)=>{c.font=weight+' '+size+'px Sarabun, sans-serif';c.textBaseline='middle';c.textAlign='left';};
+      const label=(value,x,y,size=23,color=ink,weight=400)=>{font(size,weight);c.fillStyle=color;c.fillText(value,x,y);};
+      const line=(points,color,width=2,dash=[])=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([]);};
+      const rect=(x,y,w,h,fill,stroke)=>{c.fillStyle=fill;c.fillRect(x,y,w,h);if(stroke){c.strokeStyle=stroke;c.lineWidth=1.5;c.strokeRect(x+.75,y+.75,w-1.5,h-1.5);}};
+      const loadImage=(url,timeout=7000)=>new Promise((resolve,reject)=>{
+        const im=new Image();let timer=setTimeout(()=>{im.src='';reject(Error('map image timeout'));},timeout);
+        im.crossOrigin='anonymous';im.onload=()=>{clearTimeout(timer);resolve(im)};im.onerror=()=>{clearTimeout(timer);reject(Error('map image unavailable'))};im.src=url;
+      });
+      const service='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+      const exportUrl=name=>service+name+'/MapServer/export?'+new URLSearchParams({bbox:[xmin,ymin,xmax,ymax].join(','),bboxSR:'3857',imageSR:'3857',size:MW+','+H,format:'png32',transparent:'true',f:'image'});
+      const extent={type:'extent',xmin,ymin,xmax,ymax,spatialReference:{wkid:3857}};
+      const boundaryRequest=async()=>{
+        await zones.load();
+        const q=zones.createQuery();q.geometry=extent;q.spatialRelationship='intersects';q.returnGeometry=true;q.outFields=[zones.objectIdField];q.outSpatialReference={wkid:3857};
+        const result=await zones.queryFeatures(q);
+        if(result.exceededTransferLimit)throw Error('boundary incomplete');
+        return result.features.map(f=>f.geometry?.rings).filter(Boolean);
+      };
+      const [base,reference,boundary]=await Promise.allSettled([
+        loadImage(exportUrl('World_Light_Gray_Base')),
+        loadImage(exportUrl('World_Light_Gray_Reference')),
+        Promise.race([boundaryRequest(),new Promise((_,reject)=>setTimeout(()=>reject(Error('boundary timeout')),6500))])
+      ]);
+      await document.fonts?.ready;
+      rect(0,0,W,H,'#fff');rect(0,0,MW,H,'#f1f3f4');
+      if(base.status==='fulfilled')c.drawImage(base.value,0,0,MW,H);
+      if(base.status==='fulfilled'&&reference.status==='fulfilled'){c.globalAlpha=.65;c.drawImage(reference.value,0,0,MW,H);c.globalAlpha=1;}
+      c.save();c.beginPath();c.rect(0,0,MW,H);c.clip();
+      let boundaryDrawn=false;
+      if(boundary.status==='fulfilled'){
+        for(const rings of boundary.value){
+          c.beginPath();for(const ring of rings){ring.forEach(([x,y],i)=>{const p=project(x,y);i?c.lineTo(...p):c.moveTo(...p)});c.closePath();}
+          c.fillStyle='rgba(0,75,141,.035)';c.fill('evenodd');c.strokeStyle='#667d8d';c.lineWidth=2;c.stroke();boundaryDrawn=true;
+        }
+      }
+      const ring=Array.from({length:181},(_,i)=>xy(...dest(i*2,radius)));
+      c.beginPath();ring.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle='rgba(206,17,65,.045)';c.fill();
+      line(ring,'#fff',7);line(ring,red,3.5);
+      // Draw only the measured wind vector. It is not a smoke dispersion contour.
+      const reading=context.windReading||context.summary?.weather;
+      const speed=Number(reading?.windSpeed),from=Number(reading?.windDegrees);
+      const moving=reading?.windSpeed!=null&&reading.windSpeed!==''&&speed>0&&reading.windDegrees!=null&&reading.windDegrees!==''&&Number.isFinite(from);
+      const direction=((from+180)%360+360)%360;
+      if(moving){
+        const tip=xy(...dest(direction,radius*.87)),a=Math.atan2(tip[1]-center[1],tip[0]-center[0]);
+        line([center,tip],'#fff',10);line([center,tip],wind,5);
+        const head=[tip,[tip[0]-26*Math.cos(a-.48),tip[1]-26*Math.sin(a-.48)],[tip[0]-26*Math.cos(a+.48),tip[1]-26*Math.sin(a+.48)]];
+        c.beginPath();head.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=wind;c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
+      }
+      const cats=window.ieatFireAnalysisSources?.categories||[];
+      const known=new Map(cats.map(cat=>[cat.label,cat.id]));
+      const shortNames={hospital:'รพ. / คลินิก',fire:'สถานีดับเพลิง',police:'สถานีตำรวจ',community:'ชุมชน',school:'สถานศึกษา',hydrant:'หัวจ่ายน้ำ',cctv:'กล้อง CCTV',estate:'สำนักงานนิคมฯ',business:'โรงงาน',aqm:'AQMs',wqm:'WQMs',cem:'CEMs',environment:'จุดตรวจสิ่งแวดล้อม',waterWatch:'เฝ้าระวังระดับน้ำ',wastewater:'ระบบบำบัดน้ำเสีย',airWatch:'สถานีตรวจอากาศ',waste:'จุดจัดการขยะ'};
+      const priority=['fire','hydrant','hospital','police','community','school','estate','aqm','wqm','cem','environment','airWatch','waterWatch','wastewater','cctv','waste','business'];
+      const rows=(context.analysisPlaces||[]).filter(r=>typeof r.lat==='number'&&typeof r.lng==='number'&&Number.isFinite(r.lat)&&Number.isFinite(r.lng)&&!r.intersection&&Number.isFinite(r.distance)&&r.distance<=radius).map(r=>({...r,kind:known.get(r.category)||'environment',screen:xy(r.lat,r.lng)}));
+      const order=(a,b)=>a.distance-b.distance;
+      const selected=[], counts=new Map(), seen=new Set();
+      const clearOf=(p,q,gap)=>Math.hypot(p[0]-q[0],p[1]-q[1])>=gap;
+      const candidates=priority.flatMap(kind=>rows.filter(r=>r.kind===kind).sort(order).slice(0,1)).concat([...rows].sort(order));
+      for(const row of candidates){
+        if(seen.has(row)||selected.length>=18||(counts.get(row.kind)||0)>=4)continue;
+        seen.add(row);
+        const [x,y]=row.screen;
+        const offsets=[[0,0],[45,15],[-45,15],[40,-27],[-40,-27],[0,52],[0,-55]];
+        const marker=offsets.map(([dx,dy])=>[x+dx,y+dy]).find(p=>p[0]>24&&p[0]<MW-24&&p[1]>55&&p[1]<H-38&&clearOf(p,center,62)&&selected.every(r=>clearOf(p,r.marker,47)));
+        if(!marker)continue;
+        selected.push({...row,marker});counts.set(row.kind,(counts.get(row.kind)||0)+1);
+      }
+      const icons=new Map();
+      for(const kind of ['incident',...counts.keys()]){
+        const img=new Image();img.src=officialEmergencyIcons.url(kind);await img.decode();icons.set(kind,img);
+      }
+      const pin=(kind,[x,y],h)=>{const w=h*48/56;c.drawImage(icons.get(kind),x-w/2,y-h*54/56,w,h);};
+      for(const row of selected){
+        if(Math.hypot(row.marker[0]-row.screen[0],row.marker[1]-row.screen[1])>1){
+          line([row.screen,row.marker],'#526576',1.7);c.beginPath();c.arc(...row.screen,3.5,0,2*PI);c.fillStyle='#526576';c.fill();
+        }
+        pin(row.kind,row.marker,40);
+      }
+      pin('incident',center,57);
+      // Geographic north and distance scale: no decoration, both tied to the projection.
+      rect(18,18,92,112,'#fff','#bdc5cb');label('N',55,40,25,ink,500);
+      c.beginPath();c.moveTo(64,55);c.lineTo(49,98);c.lineTo(64,91);c.lineTo(79,98);c.closePath();c.fillStyle=ink;c.fill();
+      const approx=radius/2, magnitude=10**Math.floor(Math.log10(approx)), scale=[5,2,1].map(n=>n*magnitude).find(n=>n<=approx)||magnitude;
+      const scalePx=Math.abs(xy(...dest(90,scale))[0]-center[0]);
+      rect(18,H-92,Math.max(180,scalePx+42),54,'#fff','#bdc5cb');
+      const sx=35,sy=H-66;rect(sx,sy,scalePx/2,10,ink);rect(sx+scalePx/2,sy,scalePx/2,10,'#fff',ink);
+      label('0',sx,H-47,17);font(17);c.textAlign='right';c.fillStyle=ink;c.fillText(scale>=1?scale+' กม.':Math.round(scale*1000)+' ม.',sx+scalePx,H-47);
+      rect(0,H-28,MW,28,'#fffffff2');label(base.status==='fulfilled'?'แผนที่พื้นฐาน: Esri Light Gray Canvas':'แผนที่พื้นฐานไม่พร้อม · แสดงเฉพาะข้อมูลพิกัด',12,H-14,18);
+      c.restore();
+      rect(MW,0,W-MW,H,'#fff');line([[MW,0],[MW,H]],'#818b93',2);
+      const lx=MW+24;
+      label('คำอธิบายสัญลักษณ์',lx,35,30,ink,500);line([[lx,59],[W-22,59]],'#b3bac0',1.5);
+      pin('incident',[lx+17,108],37);label('จุดเกิดเหตุ',lx+45,90,25);
+      line([[lx,131],[lx+36,131]],red,4);label('รัศมีคัดกรอง '+radius+' กม.',lx+45,131,25);
+      let y=172;
+      if(moving){
+        line([[lx,y],[lx+31,y]],wind,4);c.beginPath();c.moveTo(lx+37,y);c.lineTo(lx+25,y-7);c.lineTo(lx+25,y+7);c.closePath();c.fillStyle=wind;c.fill();
+        label('ทิศทางลม · '+speed+' กม./ชม.',lx+45,y,23);y+=36;
+        label('ไม่ใช่แนวการกระจายกลุ่มควัน',lx+45,y,20,'#53606a');y+=32;
+      }else{label('ทิศทางลม: '+(speed===0&&reading?.windSpeed!==''&&reading?.windSpeed!=null?'ลมสงบ':'ไม่มีข้อมูล'),lx,y,23);y+=40;}
+      if(boundaryDrawn){line([[lx,y],[lx+36,y]],'#667d8d',3);label('เขตประกอบการ กนอ.',lx+45,y,23);y+=38;}
+      else if(boundary.status==='rejected'){label('ไม่สามารถโหลดขอบเขต กนอ.',lx,y,20,'#53606a');y+=32;}
+      line([[lx,y],[W-22,y]],'#d0d4d8',1);y+=24;
+      label('จุดสนับสนุนที่แสดงบนแผนที่',lx,y,24,ink,500);y+=27;
+      const list=[...counts.keys()].sort((a,b)=>priority.indexOf(a)-priority.indexOf(b));
+      const colWidth=228,rowHeight=36;
+      list.forEach((kind,i)=>{
+        const x=lx+(i%2)*colWidth,yy=y+Math.floor(i/2)*rowHeight+11;
+        pin(kind,[x+13,yy+15],29);
+        const name=shortNames[kind]||kind;
+        font(20);let shown=name;while(c.measureText(shown).width>193&&shown.length>2)shown=shown.slice(0,-2)+'…';
+        label(shown,x+28,yy,20);
+      });
+      // Keep map contents readable: selection does not change the complete report data.
+      rect(MW+15,H-88,W-MW-30,74,'#f3f5f6','#d5d9dd');
+      label('แสดง '+selected.length+' จุดจาก '+rows.length+' จุดพิกัดในรัศมี',lx,H-64,21);
+      label('เส้นชี้ตำแหน่งจริง · ดูรายการในตาราง',lx,H-36,20,'#53606a');
+      c.strokeStyle='#8a949a';c.lineWidth=2;c.strokeRect(1,1,W-2,H-2);
+      return canvas.toDataURL('image/png');
+    }
+
     let previewTimer,previewSequence=0,previewBusy=false,previewAgain=false;
     window.ieatCaptureCoverageMap=async({transfer=false}={})=>{
       const context=window.ieatCoverageReport;
+      if(officialEmergencyIcons&&document.documentElement.dataset.emergency==='fire'&&context?.id&&Array.isArray(context.analysisPlaces)){
+        if(!formalReportMapCache.has(context))formalReportMapCache.set(context,renderFormalFireReportMap(context).catch(error=>{formalReportMapCache.delete(context);throw error;}));
+        const reportDoc=$('emergencyReportFrame')?.contentDocument;
+        if(reportDoc&&!reportDoc.getElementById('formal-fixed-report-map-style')){
+          const style=reportDoc.createElement('style');style.id='formal-fixed-report-map-style';
+          style.textContent='@layer formalFireReport { html[data-formal-fire-report] #report #fieldBriefMap .report-map-zoom-controls{display:none!important} html[data-formal-fire-report] #report #fieldBriefMap #dashboardReportMapImage{cursor:default!important;pointer-events:none!important} }';reportDoc.head.append(style);
+        }
+        return formalReportMapCache.get(context);
+      }
       const transferred=useTransferredFireMap&&transferredFireMap(context);
       if(transferred)return transferred;
       if(!view.ready||(!context&&!transfer)||!view.width||!view.height)return null;
