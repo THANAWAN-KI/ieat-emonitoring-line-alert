@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>แผนที่เส้นชั้นความสูง | EMCC</title>
+<link rel="stylesheet" href="./assets/vendor/leaflet-1.9.4.css"><style>
+*{box-sizing:border-box}html,body,#map{width:100%;height:100%;margin:0}body{font:14px Tahoma,"Noto Sans Thai",sans-serif;color:#333}#map{background:#e8e9e7}.leaflet-container{font:14px Tahoma,"Noto Sans Thai",sans-serif}.leaflet-popup-content p{margin:6px 0}.leaflet-popup-content strong{font-weight:400}.map-select,.map-legend{background:white;padding:8px 10px;border:1px solid #bbb;border-radius:5px;box-shadow:0 1px 4px #0002;max-width:calc(100vw - 90px)}.map-select select{font:14px Tahoma,sans-serif;max-width:100%;width:240px;padding:6px;border:1px solid #aaa;border-radius:4px;background:#fff;color:#333}.map-legend{line-height:1.7;font-size:12px}.map-legend i{display:inline-block;width:20px;border-top:2px solid #967654;margin-right:6px;vertical-align:middle}.map-legend i.boundary{border-color:#CE1141}.leaflet-control-layers{font-size:13px}.emcc-contour-notice{line-height:1.5}@media(max-width:550px){.map-select select{width:190px}.map-legend{max-width:210px}.leaflet-control-attribution{font-size:9px}}
+</style></head><body><div id="map" aria-label="แผนที่เส้นชั้นความสูงรอบนิคมอุตสาหกรรม"></div><script src="./assets/vendor/leaflet-1.9.4.js"></script><script>
+'use strict';
+const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+const base='https://services5.arcgis.com/XbJa06Lil6auloCa/arcgis/rest/services/';
+async function json(url,signal){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);if(signal){if(signal.aborted)c.abort();else signal.addEventListener('abort',()=>c.abort(),{once:true});}try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(d.error)throw Error(d.error.message);return d;}finally{clearTimeout(t);}}
+function query(path,params={},signal){return json(base+path+'/query?'+new URLSearchParams({f:'geojson',where:'1=1',outFields:'*',returnGeometry:'true',outSR:'4326',resultRecordCount:'1000',...params}),signal);}
+const map=L.map('map',{zoomControl:true,maxZoom:19}).setView([12.73,101.15],14);
+const gray=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:19,attribution:'Tiles © Esri'}).addTo(map);
+const imagery=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'});
+const streets=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
+function createContourOverlay(){
+ const service='https://services5.arcgis.com/XbJa06Lil6auloCa/arcgis/rest/services/EMCC_Contour_15km/FeatureServer';
+ const minZoom=13.5,maxLines=2500;
+ map.createPane('emccContourPane');
+ map.getPane('emccContourPane').style.zIndex=375;
+ const paneRenderer=L.canvas({pane:'emccContourPane',padding:0.15});
+ const contours=L.geoJSON(null,{pane:'emccContourPane',renderer:paneRenderer,filter:f=>['LineString','MultiLineString'].includes(f.geometry?.type),style:f=>{
+  const entry=Object.entries(f.properties||{}).find(([k])=>k.toUpperCase()==='HEIGHT_M');
+  const n=entry&&entry[1]!==null&&entry[1]!==''?Number(entry[1]):NaN;
+  return {color:'#967654',weight:Number.isFinite(n)&&n%50===0?1.65:.9,opacity:.8,smoothFactor:1};
+ },onEachFeature:(feature,line)=>{
+  const a=feature.properties||{},get=k=>Object.entries(a).find(([key])=>key.toUpperCase()===k)?.[1];
+  const raw=get('HEIGHT_M'),h=raw!==null&&raw!==undefined&&raw!==''&&Number.isFinite(Number(raw))?Number(raw).toLocaleString('th-TH',{maximumFractionDigits:2})+' เมตร':'ไม่ระบุ';
+  const el=document.createElement('div');el.style.fontSize='14px';el.style.fontWeight='300';
+  el.append(node('strong','เส้นชั้นความสูง'),node('p','ระดับความสูงตามเส้น: '+h),node('p','จังหวัด: '+(get('PROVINCE')||'ไม่ระบุ')),node('p','ช่วงเส้นชั้นความสูง 10 เมตร · ข้อมูลรอบนิคมฯ 15 กม.'));
+  line.bindPopup(el);line.bindTooltip(h,{sticky:true,direction:'top'});
+ }});
+ const layer=L.layerGroup([contours]);let timer,controller,serial=0,info=null,statusEl=null,notice=null;
+ function setMessage(message){if(statusEl)statusEl.textContent=message;}
+ function addNotice(){
+  notice=L.control({position:'bottomleft'});notice.onAdd=()=>{
+   statusEl=L.DomUtil.create('div','emcc-contour-notice');Object.assign(statusEl.style,{background:'#fff',color:'#444',border:'1px solid #bbb',borderRadius:'5px',padding:'6px 9px',fontSize:'12px',maxWidth:'230px',boxShadow:'0 1px 4px #0002'});statusEl.setAttribute('role','status');L.DomEvent.disableClickPropagation(statusEl);return statusEl;
+  };notice.addTo(map);
+ }
+ function cancel(){clearTimeout(timer);serial++;controller?.abort();controller=null;}
+ function checkCurrent(run){return run===serial&&map.hasLayer(layer);}
+ async function resolve(signal){
+  if(info)return info;
+  const root=await json(service+'?f=json',signal);
+  const candidates=Array.isArray(root.layers)?root.layers:[];
+  for(const item of candidates){
+   if(item.geometryType&&item.geometryType!=='esriGeometryPolyline')continue;
+   if(!Number.isInteger(item.id))continue;
+   const url=service+'/'+item.id;
+   const meta=await json(url+'?f=json',signal);
+   if(meta.geometryType!=='esriGeometryPolyline')continue;
+   const fields=new Map((meta.fields||[]).map(f=>[String(f.name).toUpperCase(),f.name]));
+   if(!fields.has('HEIGHT_M')||!fields.has('PROVINCE'))continue;
+   const wanted=['HEIGHT_M','PROVINCE','PROV_ID'].filter(k=>fields.has(k)).map(k=>fields.get(k));
+   info={url,fields:[...wanted,...(meta.objectIdField?[meta.objectIdField]:[])].join(','),page:Math.min(250,Math.max(1,Number(meta.maxRecordCount)||250))};return info;
+  }
+  throw Error('ไม่พบชั้นข้อมูลเส้นที่มี HEIGHT_M และ PROVINCE');
+ }
+ async function load(run){
+  if(!checkCurrent(run))return;
+  const c=new AbortController();controller=c;
+  try{
+   const def=await resolve(c.signal);if(!checkCurrent(run))return;
+   const b=map.getBounds(),geometry=JSON.stringify({xmin:b.getWest(),ymin:b.getSouth(),xmax:b.getEast(),ymax:b.getNorth(),spatialReference:{wkid:4326}});
+   const params={f:'json',where:'1=1',geometry,geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',returnIdsOnly:'true',returnGeometry:'false'};
+   const idsResult=await json(def.url+'/query?'+new URLSearchParams(params),c.signal);
+   if(!checkCurrent(run))return;
+   const ids=Array.isArray(idsResult.objectIds)?idsResult.objectIds:[];
+   if(idsResult.exceededTransferLimit||ids.length>maxLines){setMessage('เส้นชั้นความสูงหนาแน่น · ซูมเข้าเพื่อดูรายละเอียด');return;}
+   if(!ids.length){setMessage('ไม่พบเส้นชั้นความสูงในขอบเขตหน้าจอนี้');return;}
+   let features=[];
+   for(let i=0;i<ids.length;i+=def.page){
+    if(!checkCurrent(run))return;
+    const d=await json(def.url+'/query?'+new URLSearchParams({f:'geojson',objectIds:ids.slice(i,i+def.page).join(','),outFields:def.fields,returnGeometry:'true',outSR:'4326',returnZ:'false',returnM:'false'}),c.signal);
+    if(!checkCurrent(run))return;
+    if(!Array.isArray(d.features)||d.exceededTransferLimit)throw Error('ข้อมูลไม่ครบ · กรุณาซูมเข้าแล้วลองใหม่');
+    features.push(...d.features);
+   }
+   if(!checkCurrent(run))return;
+   contours.addData({type:'FeatureCollection',features});
+   setMessage('เส้นชั้นความสูง 10 ม. · '+contours.getLayers().length.toLocaleString('th-TH')+' เส้นในหน้าจอ');
+  }catch(e){if(checkCurrent(run)&&e.name!=='AbortError'){info=null;setMessage('ไม่สามารถโหลดเส้นชั้นความสูง · ตรวจสอบสิทธิ์ ArcGIS Online หรือซูมเข้าแล้วลองใหม่');console.warn('EMCC contour:',e.message);}}
+  finally{if(controller===c)controller=null;}
+ }
+ function scheduleContour(){
+  if(!map.hasLayer(layer))return;
+  cancel();contours.clearLayers();
+  if(map.getZoom()<minZoom){setMessage('ซูมเข้าเพื่อแสดงเส้นชั้นความสูง (ประมาณ 1:50,000)');return;}
+  setMessage('กำลังโหลดเส้นชั้นความสูง…');const run=serial;timer=setTimeout(()=>load(run),280);
+ }
+ layer.on('add',()=>{addNotice();scheduleContour();});layer.on('remove',()=>{cancel();contours.clearLayers();if(notice)notice.remove();notice=null;statusEl=null;});
+ map.on('moveend zoomend',scheduleContour);
+ return layer;
+}
+
+
+const contour=createContourOverlay().addTo(map);
+map.createPane('estateOutline');map.getPane('estateOutline').style.zIndex=410;
+const boundaries=L.geoJSON(null,{pane:'estateOutline',style:{color:'#CE1141',weight:1.5,fillOpacity:.035},filter:f=>['Polygon','MultiPolygon'].includes(f.geometry?.type),onEachFeature:(f,l)=>{const a=f.properties||{},v=a['นิคมอุตสาหกรรม']||a['สำนักงานนิคมฯ']||a['นิค']||a['IEAT']||a['ชื_1']||a['เขต'];l.bindPopup(node('div',v?String(v):'ขอบเขตเขตประกอบการภายในนิคมฯ'));}}).addTo(map);
+let controller,timer,request=0;
+function loadBoundaries(){clearTimeout(timer);controller?.abort();const seq=++request;if(!map.hasLayer(boundaries))return;boundaries.clearLayers();if(map.getZoom()<10)return;timer=setTimeout(async()=>{controller=new AbortController();try{const b=map.getBounds(),geometry=JSON.stringify({xmin:b.getWest(),ymin:b.getSouth(),xmax:b.getEast(),ymax:b.getNorth(),spatialReference:{wkid:4326}});const d=await query('Map/FeatureServer/10',{geometry,geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects'},controller.signal);if(seq===request&&map.hasLayer(boundaries)){boundaries.addData(d);}}catch(e){if(e.name!=='AbortError')console.warn('Estate boundaries:',e.message);}},350);}
+map.on('moveend',loadBoundaries);map.on('overlayadd overlayremove',e=>{if(e.layer===boundaries)loadBoundaries();});loadBoundaries();
+L.control.layers({'แผนที่สีเทา':gray,'ภาพถ่ายดาวเทียม':imagery,'แผนที่ถนน':streets},{'เส้นชั้นความสูง 10 ม.':contour,'ขอบเขตนิคมฯ':boundaries},{position:'topright'}).addTo(map);
+L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
+const legend=L.control({position:'bottomright'});legend.onAdd=()=>{const el=L.DomUtil.create('div','map-legend');el.innerHTML='<div><i></i>เส้นชั้นความสูง 10 ม.</div><div><i class="boundary"></i>ขอบเขตนิคมฯ</div><div>ข้อมูลบริเวณรอบนิคมฯ 15 กม.</div>';return el;};legend.addTo(map);
+const search=L.control({position:'topleft'});let select;search.onAdd=()=>{const box=L.DomUtil.create('div','map-select');select=node('select','');select.setAttribute('aria-label','เลือกนิคมอุตสาหกรรม');select.append(new Option('กำลังโหลดรายชื่อนิคมฯ',''));select.disabled=true;box.append(select);L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);return box;};search.addTo(map);
+(async()=>{try{const data=await query('e_PP_2025/FeatureServer/1');const grouped=new Map();for(const f of data.features||[]){const name=f.properties?.['สำนักงานนิคมฯ'];if(!name||!f.geometry)continue;if(!grouped.has(name))grouped.set(name,[]);grouped.get(name).push(f);}if(!grouped.size)throw Error('ไม่พบรายชื่อนิคมฯ');select.replaceChildren(new Option('เลือกนิคมอุตสาหกรรม',''));for(const name of [...grouped.keys()].sort((a,b)=>a.localeCompare(b,'th')))select.append(new Option(name,name));select.disabled=false;select.addEventListener('change',()=>{if(!select.value)return;const bounds=L.geoJSON(grouped.get(select.value)).getBounds();if(bounds.isValid())map.setView(bounds.getCenter(),14);});}catch(e){select.replaceChildren(new Option('ค้นหานิคมฯ ไม่พร้อมใช้งาน',''));console.warn(e.message);}})();
+</script></body></html>
