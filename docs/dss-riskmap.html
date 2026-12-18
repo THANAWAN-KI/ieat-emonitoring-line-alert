@@ -2148,4 +2148,15 @@ host.querySelectorAll('[data-overview-group]').forEach(b=>b.addEventListener('cl
 const mo=new MutationObserver(update);[all,total,rate,...Object.values(vals)].forEach(e=>e&&mo.observe(e,{childList:true,characterData:true,subtree:true}));document.querySelectorAll('#riskGlassSummary [data-risk-group]').forEach(e=>mo.observe(e,{attributes:true,attributeFilter:['aria-pressed']}));update();
 })();
 </script>
+<style id="risk-overview-original-colors">
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(1){--overview-kpi-ink:#199051;--overview-kpi-tint:#E7F4D8}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(2){--overview-kpi-ink:#0082CA;--overview-kpi-tint:#DCEEF6}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(3){--overview-kpi-ink:#199051;--overview-kpi-tint:#E7F4D8}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(n) .executive-kpi-icon{color:var(--overview-kpi-ink)!important;background:var(--overview-kpi-tint)!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(n) strong{color:var(--overview-kpi-ink)!important}
+.risk-overview-donut{background:conic-gradient(#CE1141 0 var(--risk-donut-value),#EDEAF0 var(--risk-donut-value) 100%)}
+.risk-overview-donut strong{color:#CE1141}
+.risk-donut-key span:first-child i{background:#CE1141}
+.risk-overview-bar[data-overview-group="psm"]{--risk-bar-color:#FFDD00!important}
+</style>
 </body></html>
