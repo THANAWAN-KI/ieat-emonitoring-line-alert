@@ -33,7 +33,9 @@ def fetch(url, params, timeout=65, post=False):
     data=urlencode(params).encode()
     req=Request(url if post else url+"?"+data.decode(), data=data if post else None, headers=HEADERS)
     with urlopen(req, timeout=timeout) as response:
-        result=json.load(response)
+        raw=response.read()
+        try: result=json.loads(raw)
+        except ValueError as exc: raise ValueError(f'Non-JSON response {response.status}: {raw[:250]!r}') from exc
     if result.get("error") or result.get("remark"):
         raise ValueError(str(result.get("error") or result["remark"])[:350])
     return result
@@ -85,9 +87,9 @@ def query_osm(bounds):
       nwr["tourism"~"^(attraction|museum|theme_park|zoo)$"]["name"]({bbox});
     );out meta center;"""
     errors=[]
-    for url in ("https://overpass.private.coffee/api/interpreter","https://overpass-api.de/api/interpreter"):
+    for url in ("https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass.openstreetmap.ru/api/interpreter"):
         try:
-            d=fetch(url,{"data":query},timeout=100,post=True)
+            d=fetch(url,{"data":query},timeout=90,post=False)
             if not isinstance(d.get("elements"),list) or not d["elements"] or not d.get("osm3s",{}).get("timestamp_osm_base"):
                 raise ValueError("Empty or invalid OSM response")
             return d,url
