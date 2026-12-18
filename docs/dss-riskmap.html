@@ -1934,4 +1934,41 @@ html:not(.emcc-contour-maponly) body>header.top.unified-header .risk-header-home
 @media(max-width:760px){html:not(.emcc-contour-maponly) body>header.top.unified-header>.unified-brand-row{min-height:56px!important;padding:8px 12px!important;gap:8px!important}html:not(.emcc-contour-maponly) body>header.top.unified-header>.unified-brand-row>a.unified-brand{font-size:12px!important;white-space:normal!important}html:not(.emcc-contour-maponly) body>header.top.unified-header>.unified-brand-row>h1.page-heading{font-size:14px!important;padding-left:8px!important}html:not(.emcc-contour-maponly) body>header.top.unified-header>.unified-brand-row>a.unified-back.unified-back-icon{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex-basis:36px!important}}
 @media print{html body>header.top.unified-header{box-shadow:none!important}}
 </style>
+
+<style id="risk-overview-split">
+/* Overview-only workspace: original data and original Leaflet instance, no duplicated controls. */
+@media screen and (min-width:1101px){
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"]:not(.risk-map-fullpage)>main{display:grid!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;grid-template-rows:repeat(5,auto)!important;gap:12px!important;align-items:start!important;align-content:start!important;width:100%!important;max-width:none!important;margin:0!important;padding:12px 16px 24px!important;overflow:visible!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main>:is(.safety-dashboard){display:contents!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main>.safety-dashboard>.safety-grid{display:contents!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main>:is(#filters,.risk-base-kpis,.risk-kpi-row,.risk-analytics),html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-grid>.safety-side{grid-column:1!important;min-width:0!important;width:100%!important;margin:0!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main>#filters{grid-row:1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:12px!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main>#filters .field{min-width:0!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main>#filters .field :is(input,select){min-width:0!important;width:100%!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main>#filters #reset{grid-column:1/-1!important;justify-self:end!important;width:auto!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main>.risk-base-kpis{grid-row:2!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main>.risk-kpi-row{grid-row:3!important;display:block!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main #riskGlassSummary .risk-glass-grid{grid-template-columns:repeat(auto-fit,minmax(134px,1fr))!important;gap:8px!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-grid>.safety-side{grid-row:4!important;gap:12px!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main>.risk-analytics{grid-row:5!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-grid>.safety-map-panel{grid-column:2!important;grid-row:1/6!important;align-self:start!important;position:sticky!important;top:10px!important;min-height:0!important;min-width:0!important;width:100%!important;margin:0!important;padding:0!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-grid>.safety-map-panel #coverageMap{min-width:0!important;padding:0!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-grid>.safety-map-panel #coverageMap .map-wrap{height:clamp(420px,calc(100dvh - 240px),940px)!important;min-height:420px!important;max-height:none!important;flex:none!important;margin:0!important;position:relative!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main #coverageMap .risk-map-header{flex-wrap:wrap!important;justify-content:flex-start!important;gap:5px!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main #coverageMap .risk-map-header .safety-map-heading{flex:1 0 100%!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main #coverageMap .risk-map-header button{max-width:100%!important;white-space:normal!important;font-size:12px!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-side #supportGlassSummary .support-glass-grid{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))!important;gap:8px!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(n),html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .risk-combined-cards.risk-kpi-row #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group]{padding:12px!important;min-height:112px!important;align-content:start!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;gap:4px!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 .executive-kpi-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .risk-combined-cards.risk-kpi-row #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group] :is(.risk-glass-label,strong,.risk-glass-unit){grid-column:1!important;grid-row:auto!important;text-align:left!important;overflow-wrap:anywhere!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(n) :is(strong,small){text-align:left!important}
+}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-side .safety-counts{display:block!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-grid .safety-chart-layout{grid-template-columns:minmax(0,1fr)!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-grid .safety-bar{grid-template-rows:auto 104px auto!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main :is(.safety-map-panel,.safety-panel,.risk-detail-box){border-radius:12px!important;border-color:#E8E9ED!important;box-shadow:0 2px 8px #2420360D!important;overflow:hidden}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(n),html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .risk-combined-cards.risk-kpi-row #riskGlassSummary .risk-glass-grid button.risk-glass-card[data-risk-group],html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-side .risk-combined-cards #supportGlassSummary .support-glass-grid button.risk-glass-card{border-radius:10px!important;box-shadow:0 2px 6px #2420360D!important}
+@media screen and (max-width:1100px){html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-grid{grid-template-columns:minmax(0,1fr)!important}html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-grid>.safety-map-panel{min-height:0!important;grid-column:1!important}html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .safety-grid>.safety-side{grid-column:1!important}}
+@media screen and (max-width:760px){html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main #filters{grid-template-columns:repeat(2,minmax(0,1fr))!important}html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main .risk-analytics{grid-template-columns:minmax(0,1fr)!important}}
+</style>
 </body></html>
