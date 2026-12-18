@@ -357,6 +357,7 @@
     if(!measure)return;
     measure.font='700 12px Sarabun, sans-serif';
     for(const {screen,graphic,row} of markers){
+      if(persistentEmergencyMap()&&['hydrant','cctv'].includes(row.category.id)&&row!==selectedBufferRow&&scale>4500)continue;
       if(row.category.id==='estate'&&estateDisplayed&&row.source==='กนอ.'&&estateLayer.labelsVisible&&scale<=fireLabelScale('estate'))continue;
       const text=row.name.length>26?row.name.slice(0,25)+'…':row.name;
       const width=Math.ceil(measure.measureText(text).width)+12;
@@ -435,7 +436,7 @@
     const mapRows=persistentEmergencyMap()?[...new Set([...visible,...bufferRecords.filter(row=>persistentEmergencyKinds.has(row.category.id))])]:visible;
     for(const row of mapRows){
       const compact=persistentEmergencyMap()&&['hydrant','cctv'].includes(row.category.id)&&officialEmergencyIcons;
-      const symbol=compact?officialEmergencyIcons.marker(row.category.id,22):markerSymbol(row.category,row.category.id==='business'?18:fireDssStyle?24:32);
+      const symbol=compact?officialEmergencyIcons.marker(row.category.id,16):markerSymbol(row.category,row.category.id==='business'?18:fireDssStyle?24:32);
       const graphic=new Graphic({geometry:position(row),symbol,popupTemplate:{title:row.category.label,content:()=>popup(row)}});
       graphicsByRow.set(row,graphic);
     }
@@ -1593,9 +1594,13 @@
           }
         }
         if(fireMapIcons&&!persistentEmergencyMap())return;
+        const denseSupport=persistentEmergencyMap()&&['hydrant','cctv'].includes(def.id);
+        const clusterColor=denseSupport?(def.id==='hydrant'?'#B55318':'#384C68'):color;
         item.featureReduction={
-          type:'cluster',clusterRadius:(def.id==='hydrant'?'65px':'55px'),clusterMinSize:'18px',clusterMaxSize:'25px',maxScale:persistentEmergencyMap()?35000:fireMapIcons?4500:fireView?500: ['hydrant','cctv'].includes(def.id)?600:2000,
-          symbol:{type:'simple-marker',style:'circle',color,outline:{color:'#fff',width:fireView?2.5:1.5}},
+          type:'cluster',clusterRadius:denseSupport?(def.id==='hydrant'?'76px':'66px'):(def.id==='hydrant'?'65px':'55px'),
+          clusterMinSize:denseSupport?'20px':'18px',clusterMaxSize:denseSupport?'30px':'25px',
+          maxScale:persistentEmergencyMap()?(denseSupport?4500:35000):fireMapIcons?4500:fireView?500: ['hydrant','cctv'].includes(def.id)?600:2000,
+          symbol:{type:'simple-marker',style:'circle',color:clusterColor,outline:{color:'#fff',width:fireView?2.5:1.5}},
           labelingInfo:[{
             deconflictionStrategy:'none',labelPlacement:'center-center',
             labelExpressionInfo:{expression:"Text($feature.cluster_count, '#,###')"},
@@ -1840,7 +1845,7 @@
         if(item.renderer?.symbol?.type!=='picture-marker')return;
         const def=supportDefinitions[index],size=fireView?baseSize:Math.max(9,baseSize-(['hydrant','cctv'].includes(def.id)?7:3));
         if(persistentEmergencyMap()&&officialEmergencyIcons){
-          const height=['hydrant','cctv'].includes(def.id)?Math.max(17,baseSize-10):Math.max(24,baseSize-3);
+          const height=['hydrant','cctv'].includes(def.id)?(view.scale>4500?16:22):Math.max(24,baseSize-3);
           const symbol=officialEmergencyIcons.marker(def.id,height);
           if(Math.abs(Number(item.renderer.symbol.height)-height)<.01&&Math.abs(Number(item.renderer.symbol.width)-symbol.width)<.01&&Math.abs(Number(item.renderer.symbol.yoffset)-symbol.yoffset)<.01)return;
           const renderer=item.renderer.clone();renderer.symbol=symbol;item.renderer=renderer;return;
