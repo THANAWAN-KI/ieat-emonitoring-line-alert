@@ -2067,4 +2067,10 @@ function arrange(){if(document.body.dataset.riskView==='overview'){if(res.parent
 new MutationObserver(arrange).observe(document.body,{attributes:true,attributeFilter:['data-risk-view']});arrange();
 })();
 </script>
+<style id="risk-overview-search-simplified">
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main #filters .field:has(>select:is(#riskProvince,#group,#basemap)){display:none!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main #filters .risk-radius-field{grid-column:1!important;grid-row:3!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main #filters #reset{grid-column:2!important;grid-row:3!important;align-self:center!important;justify-self:end!important;width:auto!important}
+@media(max-width:600px){html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main #filters .risk-radius-field{grid-row:auto!important;grid-column:1/-1!important}html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main #filters #reset{grid-row:auto!important;grid-column:1/-1!important}}
+</style>
 </body></html>
