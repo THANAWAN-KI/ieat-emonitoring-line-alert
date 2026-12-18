@@ -174,6 +174,7 @@
   if(!form)return;
   const message=$('coverageIncidentStatus'), radius=$('coverageIncidentRadius'), type=$('coverageIncidentType'), keyword=$('coverageSupportQuery');
   const graphics=new GraphicsLayer({title:'จุดเกิดเหตุและรัศมีค้นหา',listMode:'hide'});
+  let radiusLabelEntries=[];
   const pinLayer=new GraphicsLayer({title:'หมุดจุดเกิดเหตุ',listMode:'hide'});
   map.addMany([graphics,pinLayer]);
   const sketch=new SketchViewModel({view,layer:pinLayer,updateOnGraphicClick:!fireView,defaultUpdateOptions:{tool:'move',enableRotation:false,enableScaling:false}});
@@ -374,7 +375,7 @@
     }
   }
   if(bufferLabels){
-    view.watch('stationary',stationary=>{if(stationary)updateBufferVisibility();});
+    view.watch('stationary',stationary=>{if(stationary){updateBufferVisibility();positionRadiusLabels();}});
     externalLayer.watch('visible',updateBufferVisibility);
     const estateLayer=sources.find(({kind})=>kind==='estate')?.layer;
     estateLayer?.watch('visible',updateBufferVisibility);
@@ -441,7 +442,7 @@
     recordByGraphic=new Map(Array.from(graphicsByRow,([row,graphic])=>[graphic,row]));
     externalLayer.addMany([...graphicsByRow.values()]);
     if(fireAnalysis)externalLayer.visible=true;
-    updateBufferVisibility();
+    updateBufferVisibility();positionRadiusLabels();
     const limit=$('eaDistance')?visible.length:50;
     if($('eaMatchCount')){
       const total=el('strong',number(visible.length),'eaTotal');
@@ -715,10 +716,63 @@
     box.append(table);return box;
   }
 
+
+  // Reposition the screening-radius label along the real ring. Prefer its lower
+  // side and avoid known support symbols, their text, and the map's HTML callouts.
+  function positionRadiusLabels(){
+    if(!persistentEmergencyMap()||!origin||!radiusLabelEntries.length||!view.ready||!view.width||!view.height)return;
+    const center=view.toScreen(origin);if(!center)return;
+    const blocked=[];
+    const box=(x,y,w,h)=>({left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2});
+    blocked.push(box(center.x,center.y-15,78,90));
+    const host=$('coverageMapView'),hostRect=host?.getBoundingClientRect();
+    if(hostRect)for(const node of [host.querySelector('.fire-incident-name'),$('coverageWind'),host.querySelector('.fire-map-summary')]){
+      if(!node||node.closest('[hidden]'))continue;
+      const r=node.getBoundingClientRect();if(r.width&&r.height)blocked.push({left:r.left-hostRect.left-5,right:r.right-hostRect.left+5,top:r.top-hostRect.top-5,bottom:r.bottom-hostRect.top+5});
+    }
+    for(const row of bufferRecords){
+      if(!persistentEmergencyKinds.has(row.category.id)||!Number.isFinite(row.lat)||!Number.isFinite(row.lng))continue;
+      const p=view.toScreen(new Point({latitude:row.lat,longitude:row.lng}));
+      if(!p)continue;
+      const labelWidth=Math.max(54,Math.min(230,String(row.name||'').length*7+12));
+      // The important pins extend above the real coordinate; their names can be below it.
+      blocked.push(box(p.x,p.y-3,labelWidth,82));
+    }
+    const overlap=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+    const angles=[45,135,90,0,180,20,160,65,115,315,225,270];
+    for(const entry of radiusLabelEntries){
+      const {graphic,ringGeometry}=entry;
+      const vertices=ringGeometry.rings[0].map(([x,y])=>{
+        const point=new Point({x,y,spatialReference:ringGeometry.spatialReference}),screen=view.toScreen(point);
+        if(!screen)return null;
+        const dx=screen.x-center.x,dy=screen.y-center.y,d=Math.hypot(dx,dy);
+        return d>0?{point,screen,dx,dy,d}:null;
+      }).filter(Boolean);
+      const labelWidth=Math.max(64,graphic.symbol.text.length*9+20);
+      const choices=angles.flatMap((degrees,index)=>{
+        const a=degrees*Math.PI/180,cx=Math.cos(a),cy=Math.sin(a);
+        const p=vertices.reduce((best,next)=>!best||(next.dx*cx+next.dy*cy)/next.d>(best.dx*cx+best.dy*cy)/best.d?next:best,null);
+        if(!p)return [];
+        const dx=-p.dx/p.d*18,dy=-p.dy/p.d*18;
+        const bounds=box(p.screen.x+dx,p.screen.y+dy,labelWidth,25);
+        if(bounds.left<8||bounds.right>view.width-8||bounds.top<8||bounds.bottom>view.height-8)return [];
+        return [{...p,dx,dy,bounds,score:blocked.filter(b=>overlap(b,bounds)).length*100+index}];
+      }).sort((a,b)=>a.score-b.score);
+      const chosen=choices[0];
+      if(!chosen)continue;
+      blocked.push(chosen.bounds);
+      const xoffset=chosen.dx*.75,yoffset=-chosen.dy*.75;
+      if(graphic.geometry.x!==chosen.point.x||graphic.geometry.y!==chosen.point.y)graphic.geometry=chosen.point;
+      if(Math.abs(Number(graphic.symbol.xoffset||0)-xoffset)>.25||Math.abs(Number(graphic.symbol.yoffset||0)-yoffset)>.25){
+        const symbol=graphic.symbol.clone();symbol.xoffset=xoffset;symbol.yoffset=yoffset;graphic.symbol=symbol;
+      }
+    }
+  }
+
   function draw(){
     if(!origin)return;
     if(pin)pin.popupTemplate={title:'จุดเกิดเหตุ',content:incidentDetails};
-    graphics.removeAll();
+    graphics.removeAll();radiusLabelEntries=[];
     if(fireAnalysis)showWind(windWeather);
     const selectedRadius=Number(radius.value);
     const circle=new Circle({center:origin,radius:selectedRadius,radiusUnit:'kilometers',geodesic:true});
@@ -730,12 +784,14 @@
       activeRings.forEach(ring=>{
         const ringGeometry=new Circle({center:origin,radius:ring.km,radiusUnit:'kilometers',geodesic:true});
         graphics.add(new Graphic({geometry:ringGeometry,symbol:{type:'simple-fill',style:'none',
-          outline:{color:fireMapMode?ring.color:'#000000',width:ring.selected?3.6:ring.width,style:ring.selected?'solid':'short-dash'}}}));
-        const edge=ringGeometry.rings[0].reduce((top,vertex)=>vertex[1]>top[1]?vertex:top);
-        graphics.add(new Graphic({
+          outline:{color:fireMapMode?ring.color:'#000000',width:persistentEmergencyMap()?(ring.selected?1.45:1.1):(ring.selected?3.6:ring.width),style:ring.selected?'solid':'short-dash'}}}));
+        const edge=ringGeometry.rings[0].reduce((best,vertex)=>persistentEmergencyMap()?(vertex[0]-vertex[1]>best[0]-best[1]?vertex:best):(vertex[1]>best[1]?vertex:best));
+        const labelText=new Intl.NumberFormat('th',{maximumFractionDigits:1}).format(ring.km)+' กม.';
+        const labelGraphic=new Graphic({
           geometry:new Point({x:edge[0],y:edge[1],spatialReference:ringGeometry.spatialReference}),
-          symbol:{...fireLabel(fireMapMode?ring.color:'#000',11),text:new Intl.NumberFormat('th',{maximumFractionDigits:1}).format(ring.km)+' กม.',backgroundColor:'#fff',borderLineColor:ring.color,borderLineSize:1,yoffset:7,font:{family:'Sarabun',size:11,weight:'bold'}}
-        }));
+          symbol:persistentEmergencyMap()?{type:'text',text:labelText,color:ring.color,haloColor:'#fff',haloSize:2,font:{family:'Sarabun',size:11,weight:'normal'},horizontalAlignment:'center',verticalAlignment:'middle',xoffset:-10,yoffset:10}:{...fireLabel(fireMapMode?ring.color:'#000',11),text:labelText,backgroundColor:'#fff',borderLineColor:ring.color,borderLineSize:1,yoffset:7,font:{family:'Sarabun',size:11,weight:'bold'}}
+        });
+        graphics.add(labelGraphic);if(persistentEmergencyMap())radiusLabelEntries.push({graphic:labelGraphic,ringGeometry});
       });
     }else{
       graphics.add(new Graphic({geometry:circle,symbol:{type:'simple-fill',color:fireView?[37,79,194,.10]:[184,46,52,.025],
@@ -747,6 +803,7 @@
     const label = {type:'text',text:name||'จุดเกิดเหตุ',color:'#292824',backgroundColor:fireView?'#fffdf6':'#fff',
       borderLineColor:fireView?'#928b7f':'#d8c8df',borderLineSize:1,
       horizontalAlignment:'center',verticalAlignment:'bottom',yoffset:44,font:{family:'Sarabun',size:11,weight:'bold'}};
+    positionRadiusLabels();
     if(fireAnalysis)updateDetailMap?.(origin,pin?.symbol,name);
     if(fireView)updateIncidentCallout();
     else graphics.addMany([cue,leader,label].map(symbol=>new Graphic({geometry:origin,symbol})));
