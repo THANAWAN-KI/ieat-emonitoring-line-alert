@@ -2149,14 +2149,20 @@ const mo=new MutationObserver(update);[all,total,rate,...Object.values(vals)].fo
 })();
 </script>
 <style id="risk-overview-original-colors">
-html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(1){--overview-kpi-ink:#199051;--overview-kpi-tint:#E7F4D8}
-html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(2){--overview-kpi-ink:#0082CA;--overview-kpi-tint:#DCEEF6}
-html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(3){--overview-kpi-ink:#199051;--overview-kpi-tint:#E7F4D8}
-html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(n) .executive-kpi-icon{color:var(--overview-kpi-ink)!important;background:var(--overview-kpi-tint)!important}
-html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(n) strong{color:var(--overview-kpi-ink)!important}
-.risk-overview-donut{background:conic-gradient(#CE1141 0 var(--risk-donut-value),#EDEAF0 var(--risk-donut-value) 100%)}
-.risk-overview-donut strong{color:#CE1141}
-.risk-donut-key span:first-child i{background:#CE1141}
-.risk-overview-bar[data-overview-group="psm"]{--risk-bar-color:#FFDD00!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(1){--overview-kpi-bg:#A0D65B}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(2){--overview-kpi-bg:#DCEEF6}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(3){--overview-kpi-bg:#A0D65B}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(n){background:var(--overview-kpi-bg)!important;border:1px solid #A6ADA8!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(n) .executive-kpi-icon{color:#343A36!important;background:#FFFFFF55!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(n) strong{color:#202421!important}
+html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.risk-base-kpis.executive-kpi-v2 article:nth-child(n) :is(.executive-kpi-label,small){color:#333333!important}
+.risk-overview-bar[data-overview-group="twelve"]{--risk-bar-color:#DCEEF6!important}
+.risk-overview-bar[data-overview-group="psm"]{--risk-bar-color:#F5CF49!important}
+.risk-overview-bar[data-overview-group="fire"]{--risk-bar-color:#F56B70!important}
+.risk-overview-track i{box-sizing:border-box}
+.risk-overview-bar[data-overview-group="twelve"] .risk-overview-track i{box-shadow:inset 0 0 0 1px #B4D1DF}
+.risk-overview-donut{background:conic-gradient(#F56B70 0 var(--risk-donut-value),#EDEAF0 var(--risk-donut-value) 100%)}
+.risk-overview-donut strong{color:#B83E45}
+.risk-donut-key span:first-child i{background:#F56B70}
 </style>
 </body></html>
