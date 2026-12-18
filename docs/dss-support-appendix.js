@@ -1,6 +1,8 @@
 /* Complete support records for interactive review and paginated A4 appendix exports. */
 (() => {
  'use strict';
+ // Fire report already carries incident details on the main page; do not duplicate them in an appendix.
+ const omitIncidentPage=()=>{const p=new URLSearchParams(location.search);return (p.get('incidentType')||p.get('hazard'))==='fire';};
  const labels={fire:'ดับเพลิง',hospital:'โรงพยาบาล',hydrant:'หัวจ่ายน้ำ',police:'ตำรวจ',community:'ชุมชน',cctv:'CCTV'};
  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n;};
  const phone=value=>{const text=String(value||'').trim();return !text||/^[-—]|ไม่มีข้อมูล|ไม่พบข้อมูล|^null$|^undefined$/i.test(text)?'ไม่พบข้อมูล':text;};
@@ -147,9 +149,10 @@
   const tr=node('tr');tr.append(node('td',name),node('td',value));return tr;
  }
  window.dssReviewIncident=function(){
+  document.getElementById('incidentDetailPreview')?.remove();
+  if(omitIncidentPage())return;
   const summary=window.dssGetIncidentSummary?.()||{},rows=incidentRows(summary);
   const wrap=document.querySelector('.report-wrap');
-  document.getElementById('incidentDetailPreview')?.remove();
   if(!wrap||!rows.length)return;
   const page=node('section');page.id='incidentDetailPreview';
   const t=incidentTable();rows.forEach(r=>t.tBodies[0].append(incidentRow(r)));
@@ -196,7 +199,7 @@
     const notes=data.failures?.length?' · บางแหล่งข้อมูลเชื่อมต่อไม่สำเร็จ':'';
     return node('p',(data.company||'')+' · รัศมี '+data.radius+' กม. · '+rows.length+' รายการ'+notes,'support-appendix-meta');
    },emptyText(data),5);
-   const details=incidentRows(summary);
+   const details=omitIncidentPage()?[]:incidentRows(summary);
    if(details.length)addPages('incident','สรุปเหตุการณ์และข้อมูลจากพื้นที่',details,incidentTable,incidentRow,()=>node('p',[summary.company,summary.generatedAt].filter(Boolean).join(' · '),'support-appendix-meta'),'',2);
    const total=3+pages.length;
    const sourceLabels={incident:'EMCC · ข้อมูลรับแจ้งและ GIS',factories:'กนอ. · ทะเบียนโรงงาน',support:'DSS · หน่วยงานสนับสนุน'};
