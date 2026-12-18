@@ -50,7 +50,7 @@ def arcgis(url, bounds):
     return features
 
 def norm(v):
-    return re.sub(r"[\s\W_]+","",unicodedata.normalize("NFC",str(v or "")).lower())
+    return "".join(c for c in unicodedata.normalize("NFC",str(v or "")).lower() if unicodedata.category(c)[0] in "LMN")
 
 def boundary():
     fs=arcgis(BOUNDARY,(100.57,13.46,100.77,13.65))
@@ -58,9 +58,9 @@ def boundary():
     for f in fs:
         p=f.get("properties") or {}
         labels=[str(p.get(k) or "") for k in ("นิค","ชื_1","เขต","ชื่อ","นิคมอุตสาหกรรม","Name","สำนักงานนิคมฯ")]
-        if not any("บางปู" in norm(x) or "bangpoo" in norm(x) or "bangpu" in norm(x) for x in labels):
+        if not any(norm("บางปู") in norm(x) or "bangpoo" in norm(x) or "bangpu" in norm(x) for x in labels):
             continue
-        if any("บางปูเหนือ" in norm(x) or "บางปูใหม่เหนือ" in norm(x) or "bangpoonorth" in norm(x) or "bangpunorth" in norm(x) for x in labels):
+        if any(norm("บางปูเหนือ") in norm(x) or norm("บางปูใหม่เหนือ") in norm(x) or "bangpoonorth" in norm(x) or "bangpunorth" in norm(x) for x in labels):
             continue
         g=shape(f["geometry"])
         if g.geom_type in ("Polygon","MultiPolygon"):
