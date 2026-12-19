@@ -3,13 +3,59 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-18T23:43:14.183616+00:00",
+    "fetchedAt": "2026-12-19T05:15:17.249799+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1797343680000,
-    "latestEvent": 1797628920000
+    "oldestEvent": 1797367530000,
+    "latestEvent": 1797652836000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17591",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.851,
+          16.793,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 4.8,
+        "place": "ใกล้ชายฝั่งตะวันตกทางตอนใต้ของประเทศเมียนมา",
+        "time": 1797652836000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17591",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17590",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.123,
+          21.821,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 3.1,
+        "place": "ประเทศเมียนมา",
+        "time": 1797648277000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17590",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17589",
@@ -187,52 +233,6 @@
         "place": "ต.สบป่อง อ.ปางมะผ้า จ.แม่ฮ่องสอน",
         "time": 1797367530000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17582",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17581",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          96.492,
-          14.626,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.6,
-        "place": "หมู่เกาะอันดามัน ประเทศอินเดีย",
-        "time": 1797365316000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17581",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17580",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          96.226,
-          19.759,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.6,
-        "place": "ประเทศเมียนมา",
-        "time": 1797343680000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17580",
         "source": "TMD",
         "types": "",
         "detail": null,
