@@ -3,13 +3,174 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-19T12:12:11.771936+00:00",
+    "fetchedAt": "2026-12-19T21:20:35.153861+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1797367530000,
-    "latestEvent": 1797652836000
+    "oldestEvent": 1797628920000,
+    "latestEvent": 1797713349000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17598",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.195,
+          17.151,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 2.7,
+        "place": "ประเทศเมียนมา",
+        "time": 1797713349000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17598",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17597",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.418,
+          18.771,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 2.3,
+        "place": "ประเทศเมียนมา",
+        "time": 1797705332000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17597",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17596",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.845,
+          15.199,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 2.7,
+        "place": "ใกล้ชายฝั่งทางตอนใต้ของประเทศเมียนมา",
+        "time": 1797697857000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17596",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17595",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.773,
+          17.863,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 2.1,
+        "place": "ต.แม่สามแลบ อ.สบเมย จ.แม่ฮ่องสอน",
+        "time": 1797691963000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17595",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17594",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.809,
+          21.151,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 2.3,
+        "place": "ประเทศเมียนมา",
+        "time": 1797685296000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17594",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17593",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.009,
+          21.208,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 2.5,
+        "place": "ประเทศเมียนมา",
+        "time": 1797684724000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17593",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17592",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.081,
+          20.991,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 3.0,
+        "place": "ประเทศเมียนมา",
+        "time": 1797684652000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17592",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17591",
@@ -72,167 +233,6 @@
         "place": "ประเทศเวียดนาม",
         "time": 1797628920000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17589",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17588",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          97.898,
-          20.324,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.5,
-        "place": "ประเทศเมียนมา",
-        "time": 1797603088000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17588",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17587",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          95.651,
-          19.656,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.6,
-        "place": "ประเทศเมียนมา",
-        "time": 1797552778000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17587",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17586",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.819,
-          21.186,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.5,
-        "place": "ประเทศเมียนมา",
-        "time": 1797542904000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17586",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17585",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          97.825,
-          20.153,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.0,
-        "place": "ประเทศเมียนมา",
-        "time": 1797537770000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17585",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17584",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.996,
-          19.588,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 1.6,
-        "place": "ต.เมืองนะ อ.เชียงดาว จ.เชียงใหม่",
-        "time": 1797460008000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17584",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17583",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          97.92,
-          19.432,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 1.9,
-        "place": "ต.หมอกจำแป่ อ.เมืองแม่ฮ่องสอน จ.แม่ฮ่องสอน",
-        "time": 1797417824000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17583",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17582",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.293,
-          19.419,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 1.3,
-        "place": "ต.สบป่อง อ.ปางมะผ้า จ.แม่ฮ่องสอน",
-        "time": 1797367530000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17582",
         "source": "TMD",
         "types": "",
         "detail": null,
