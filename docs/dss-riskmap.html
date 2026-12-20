@@ -3531,4 +3531,16 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSu
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[aria-pressed=true]{border:1px solid #000000!important;outline:2px solid #000000!important;outline-offset:-2px!important;background:#F0F7F5!important}
 @container(max-width:510px){html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
+<style id="riskmap-support-card-text-palette">
+/* Reuse the established support-category palette, and add a fine contrast edge on white. */
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-glass-label,
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-support-metric :is(strong,.risk-glass-unit){
+ color:var(--reference-accent,#02B18A)!important;
+ -webkit-text-stroke:0.65px #404040;
+ paint-order:stroke fill;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-support-metric strong{
+ -webkit-text-stroke:0.9px #404040;
+}
+</style>
 </body></html>
