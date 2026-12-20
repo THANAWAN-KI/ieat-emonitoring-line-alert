@@ -2647,7 +2647,7 @@ html body.risk-workspace #riskWorkspace #riskWorkspaceMap{grid-column:2!importan
  if(!main||!mapPanel||!filters||!oldGrid)return;
  const sidebar=document.createElement('aside');sidebar.id='riskWorkspaceSidebar';sidebar.setAttribute('aria-label','ข้อมูลและเครื่องมือวิเคราะห์');
  const mapHost=document.createElement('section');mapHost.id='riskWorkspaceMap';mapHost.setAttribute('aria-label','แผนที่ GIS');
- const bar=document.createElement('div');bar.id='riskWorkspaceBar';bar.innerHTML='<button id="riskWorkspaceToggle" type="button" aria-controls="riskWorkspaceSidebar" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg><span>ปิดแถบข้อมูล</span></button><span class="rws-title">แผนที่ความเสี่ยง</span><button id="riskWorkspaceReport" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h6"/></svg>รายงาน</button>';
+ const bar=document.createElement('div');bar.id='riskWorkspaceBar';bar.innerHTML='<button id="riskWorkspaceToggle" type="button" aria-controls="riskWorkspaceSidebar" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg><span>ปิดแถบข้อมูล</span></button><span class="rws-title">แผนที่ความเสี่ยง</span>';
  const sections={};
  function group(id,title,open,...nodes){const section=document.createElement('details');section.className='rws-section';section.id=id;section.open=open;const summary=document.createElement('summary');summary.textContent=title;const content=document.createElement('div');content.className='rws-content';for(const n of nodes)if(n)content.append(n);section.append(summary,content);sidebar.append(section);sections[id]=section;return content;}
  const search=group('rwsSearch','ค้นหาและวิเคราะห์พื้นที่',true,filters,q('.risk-buffer-tools'));
@@ -2665,7 +2665,7 @@ html body.risk-workspace #riskWorkspace #riskWorkspaceMap{grid-column:2!importan
  // Existing node IDs, event listeners and the Leaflet map instance stay intact.
  oldGrid.hidden=true;oldGrid.style.setProperty('display','none','important');
  const oldPair=q('.risk-detail-pair');if(oldPair){oldPair.hidden=true;oldPair.style.setProperty('display','none','important');}
- if(nav){nav.hidden=false;nav.classList.add('risk-workspace-rail');nav.setAttribute('data-html2canvas-ignore','true');nav.querySelector('[data-nav="gis"] span').textContent='วิเคราะห์';}
+ if(nav){nav.hidden=false;nav.querySelector('[data-nav="reports"]')?.remove();nav.classList.add('risk-workspace-rail');nav.setAttribute('data-html2canvas-ignore','true');nav.querySelector('[data-nav="gis"] span').textContent='วิเคราะห์';}
  const left=document.createElement('section');left.id='riskWorkspaceLeft';left.setAttribute('aria-label','เมนูและแผงข้อมูล');const panelToggle=bar.querySelector('#riskWorkspaceToggle');panelToggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>ปิดแถบข้อมูล</span>';nav.prepend(panelToggle);sidebar.prepend(bar);left.append(nav,sidebar);main.id='riskWorkspace';main.prepend(left,mapHost);document.body.classList.add('risk-workspace');document.body.dataset.riskView='overview';
  const toggle=q('#riskWorkspaceToggle');let panelOpen=true;
  const resize=()=>requestAnimationFrame(()=>{const map=window.emccRiskPlacesMap?.();if(map){map.invalidateSize({pan:false,debounceMoveend:true});}window.dispatchEvent(new Event('resize'));});
@@ -2675,20 +2675,18 @@ html body.risk-workspace #riskWorkspace #riskWorkspaceMap{grid-column:2!importan
   overview:{title:'ภาพรวมความเสี่ยง',groups:['rwsOverview','rwsAnalytics']},
   gis:{title:'วิเคราะห์พื้นที่',groups:['rwsSearch','rwsResults','rwsOverview','rwsSupport','rwsMapOptions']},
   risk:{title:'ข้อมูลความเสี่ยง',groups:['rwsResults','rwsOverview','rwsFactory','rwsAnalytics']},
-  support:{title:'ข้อมูลสนับสนุน',groups:['rwsResults','rwsSupport','rwsContacts','rwsResources']},
-  reports:{title:'รายงานข้อมูลความเสี่ยง',groups:['rwsReport']}
+  support:{title:'ข้อมูลสนับสนุน',groups:['rwsResults','rwsSupport','rwsContacts','rwsResources']}
  };
  let activeMode='gis';
- function setMode(mode,writeHash=false){if(!modes[mode])mode='gis';activeMode=mode;const m=modes[mode];main.dataset.workspaceMode=mode;for(const [id,s] of Object.entries(sections))s.hidden=!m.groups.includes(id);nav.querySelectorAll('a[data-nav]').forEach(a=>{const selected=a.dataset.nav===mode;if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');a.title=a.textContent.trim();a.setAttribute('aria-label',a.title);});q('#riskWorkspaceBar .rws-title').textContent=m.title;if(mode==='reports')sections.rwsReport.open=true;if(mode==='risk')sections.rwsFactory.open=true;if(mode==='support'){sections.rwsSupport.open=true;sections.rwsContacts.open=true;}if(mode==='overview')sections.rwsAnalytics.open=true;setPanel(true);sidebar.scrollTop=0;if(writeHash&&location.hash!=='#'+mode){history.replaceState(null,'','#'+mode);}}
+ function setMode(mode,writeHash=false){if(!modes[mode])mode='gis';activeMode=mode;const m=modes[mode];main.dataset.workspaceMode=mode;for(const [id,s] of Object.entries(sections))s.hidden=!m.groups.includes(id);nav.querySelectorAll('a[data-nav]').forEach(a=>{const selected=a.dataset.nav===mode;if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');a.title=a.textContent.trim();a.setAttribute('aria-label',a.title);});q('#riskWorkspaceBar .rws-title').textContent=m.title;if(mode==='risk')sections.rwsFactory.open=true;if(mode==='support'){sections.rwsSupport.open=true;sections.rwsContacts.open=true;}if(mode==='overview')sections.rwsAnalytics.open=true;setPanel(true);sidebar.scrollTop=0;if(writeHash&&location.hash!=='#'+mode){history.replaceState(null,'','#'+mode);}}
  function reveal(id){const mode=Object.keys(modes).find(k=>modes[k].groups.includes(id));setMode(mode||'gis',true);const s=sections[id];if(s){s.open=true;requestAnimationFrame(()=>s.scrollIntoView({block:'start',behavior:'smooth'}));}}
  toggle.addEventListener('click',()=>setPanel(!panelOpen));
  nav.addEventListener('click',e=>{const a=e.target.closest('[data-nav]');if(!a)return;e.preventDefault();if(a.dataset.nav===activeMode&&!panelOpen){setPanel(true);return;}setMode(a.dataset.nav,true);});
- q('#riskWorkspaceReport').addEventListener('click',()=>setMode('reports',true));
  function fromHash(){const h=location.hash.slice(1);setMode(modes[h]?h:'gis');}
  window.addEventListener('hashchange',fromHash);fromHash();
  function updateResultVisibility(){sections.rwsResults.dataset.empty=String(!result?.textContent.trim());}
  if(result){new MutationObserver(updateResultVisibility).observe(result,{childList:true,subtree:true,characterData:true});updateResultVisibility();}
- document.addEventListener('click',e=>{if(e.target.closest('#emccLocalSidebar'))return;const a=e.target.closest('a[href="#support"],a[href="#risk"],a[href="#reports"]');if(!a)return;const target={'#support':'rwsSupport','#risk':'rwsFactory','#reports':'rwsReport'}[a.getAttribute('href')];if(target){e.preventDefault();setMode(a.getAttribute('href').slice(1),true);sections[target].open=true;}});
+ document.addEventListener('click',e=>{if(e.target.closest('#emccLocalSidebar'))return;const a=e.target.closest('a[href="#support"],a[href="#risk"]');if(!a)return;const target={'#support':'rwsSupport','#risk':'rwsFactory'}[a.getAttribute('href')];if(target){e.preventDefault();setMode(a.getAttribute('href').slice(1),true);sections[target].open=true;}});
  // On a narrow display, zoom-to-feature actions uncover the map without resetting data.
  sidebar.addEventListener('click',e=>{if(!matchMedia('(max-width:760px)').matches)return;if(e.target.closest('[data-support],[data-extra-support],.risk-radius-row,.risk-location-result,#riskPickIncident[aria-pressed="true"]'))setPanel(false);});
  // Print only the current report, even when the panel is collapsed.
