@@ -2029,7 +2029,7 @@ async function loadFactoriesInBuffer(geometry,origin,radius){
 
 function setRadiusFactoryMessage(message){const host=$('riskRadiusFactoriesHost'),heading=document.querySelector('#rwsRadiusFactories>.rws-section-heading');if(heading)heading.textContent='รายชื่อโรงงานในรัศมี';if(host){const p=node('p',message);p.className='rws-empty-result';p.setAttribute('role','status');host.replaceChildren(p)}}
 function clearBuffer(){const hadRadius=!!radiusDashboard;radiusVisualScope=null;radiusPreviewReady=false;radiusPreviewKeys.clear();radiusPreviewFocus=null;radiusDashboard=null;scheduleOverviewClusters();if(hadRadius){resetSupportDetail();contactCategory='';contactPage=0;}overviewFactoryFocusSerial++;if(overviewFactoryHighlight&&map){map.removeLayer(overviewFactoryHighlight);overviewFactoryHighlight=null;}renderOverviewFactoryDirectory(true);restoreBufferDisplay();bufferSerial++;bufferResults=[];bufferFactories=null;window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:null}));if(detailPlans)renderPlanDetails();if($('riskNearest'))$('riskNearest').filterRadiusGroup=null;if($('riskNearest'))$('riskNearest').replaceChildren();if(bufferLayer&&map)map.removeLayer(bufferLayer);bufferLayer=null;radiusPreviewLayers.clear();$('riskBufferResult').textContent='';if(hadRadius)refreshRadiusDashboard()}
-function startRadiusAnalysis(){runBuffer().catch(error=>{console.warn('Radius analysis failed',error);const message='ไม่สามารถวิเคราะห์รัศมีได้ กรุณาลองใหม่';$('riskBufferResult').textContent=message;setRadiusFactoryMessage(message);$('riskLocationStatus').textContent=message;});}
+function startRadiusAnalysis(){runBuffer().catch(error=>{console.warn('Radius analysis failed',error);const message='ไม่สามารถวิเคราะห์รัศมีได้ กรุณาลองใหม่'+(error instanceof ReferenceError||error instanceof TypeError?' ('+String(error.message).slice(0,140)+')':'');$('riskBufferResult').textContent=message;setRadiusFactoryMessage(message);$('riskLocationStatus').textContent=message;});}
 async function runBuffer(){
  clearBuffer();
  const estateFeature=estateData.find(item=>normalize(item.properties?.['สำนักงานนิคมฯ'])===normalize(selectedEstate));
@@ -2098,6 +2098,7 @@ async function focusOverviewFactory(a,name,button,badge){
  }catch(e){badge.textContent='ลองอีกครั้ง';console.warn('Factory location',e)}finally{button.disabled=false;}
 }
 function renderOverviewFactoryDirectory(force=false){
+ const groupLabels={twelve:'ความเสี่ยงสูง 12 ประเภท',psm:'โรงงาน PSM',fire:'ความเสี่ยงอัคคีภัยสูง'};
  const host=$('riskRadiusFactoriesHost');if(!host||radiusDashboard||mapOnly)return;
  const heading=document.querySelector('#rwsRadiusFactories > .rws-section-heading');if(heading)heading.textContent='รายชื่อโรงงานในทะเบียน e-PP';
  if(!fullRegistry){const p=node('p',registryStatus);p.className='rws-empty-result';p.setAttribute('role','status');host.replaceChildren(p);return;}
