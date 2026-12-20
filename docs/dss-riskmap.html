@@ -3143,9 +3143,12 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
 
 
  const searchInput=q('#riskLocationQuery');searchInput.setAttribute('list','estateOptions');searchInput.placeholder='ค้นหานิคมฯ / โรงงาน / สถานที่ / พิกัด';q('#riskPickIncident').textContent='เลือกจุดบนแผนที่';q('#reset').textContent='ทั่วประเทศ';
+ const toolbar=document.createElement('div');toolbar.id='riskSearchToolbar';
  const actionRow=document.createElement('div');actionRow.id='riskActionRow';actionRow.setAttribute('role','group');actionRow.setAttribute('aria-label','เครื่องมือค้นหาและวิเคราะห์พื้นที่');
- for(const id of ['riskLocationFind','riskSearchAnalyze','riskPickIncident','reset']){const button=q('#'+id);if(button)actionRow.append(button);}
- filters.append(actionRow);
+ for(const id of ['riskPickIncident','reset']){const button=q('#'+id);if(button)actionRow.append(button);}
+ toolbar.append(filters.querySelector('.risk-location-field'),filters.querySelector('.risk-radius-field'),actionRow);
+ filters.append(toolbar);
+ for(const id of ['riskLocationStatus','riskLocationResults']){const node=q('#'+id);if(node)filters.append(node);}
  const visibleGroups=['rwsSearch','rwsSupport','rwsResults','rwsOverview','rwsContacts','rwsFactory','rwsResources','rwsAnalytics','rwsMapOptions'];
  for(const id of visibleGroups){if(sections[id])sidebar.append(sections[id]);}
  main.dataset.workspaceMode='gis';
@@ -3452,24 +3455,45 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSe
 </style>
 
 <style id="riskmap-search-four-buttons-one-row">
-html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskActionRow{
- display:flex!important;flex:1 1 100%!important;flex-wrap:nowrap!important;
- align-items:center!important;justify-content:flex-start!important;gap:6px!important;
- width:100%!important;min-width:0!important;max-width:100%!important;
- overflow-x:auto!important;padding:1px 0 3px!important;box-sizing:border-box!important;
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar{
+ display:grid!important;grid-template-columns:minmax(180px,1fr) minmax(130px,165px) max-content!important;
+ flex:1 1 100%!important;align-items:end!important;gap:6px!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:auto!important;
+ padding:1px 0 3px!important;box-sizing:border-box!important;
 }
-html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskActionRow>button{
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar>.field{
+ min-width:0!important;width:100%!important;grid-column:auto!important;grid-row:auto!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar .search-row{
+ min-width:0!important;flex-wrap:nowrap!important;align-items:center!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar .search-row input{
+ height:38px!important;min-height:38px!important;min-width:0!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar #riskActionRow{
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;
+ min-width:max-content!important;width:auto!important;align-self:end!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#riskPickIncident,#reset){
  flex:0 0 auto!important;width:auto!important;min-width:0!important;height:38px!important;min-height:38px!important;
- padding:5px 12px!important;margin:0!important;white-space:nowrap!important;
- align-self:center!important;border:1px solid #000000!important;color:#1D1918!important;
- border-radius:7px!important;box-shadow:none!important;font-size:13px!important;
+ padding:5px 9px!important;margin:0!important;white-space:nowrap!important;align-self:center!important;
+ border:1px solid #000000!important;color:#1D1918!important;border-radius:7px!important;box-shadow:none!important;font-size:13px!important;
 }
-html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskActionRow>:is(#riskPickIncident,#reset){
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze){
+ background:#FFF6C4!important;background:color-mix(in srgb,#FFE457 35%,white)!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze):hover{
+ background:#FFF2AB!important;background:color-mix(in srgb,#FFE457 50%,white)!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar :is(#riskPickIncident,#reset){
  background:#C7EEE5!important;background:color-mix(in srgb,#02B18A 22%,white)!important;
 }
-html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskActionRow>:is(#riskPickIncident,#reset):hover,
-html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskActionRow>#riskPickIncident[aria-pressed="true"]{
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar :is(#riskPickIncident,#reset):hover,
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar #riskPickIncident[aria-pressed="true"]{
  background:#9AE0D0!important;background:color-mix(in srgb,#02B18A 40%,white)!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters>:is(#riskLocationStatus,#riskLocationResults){
+ flex:1 1 100%!important;min-width:0!important;width:100%!important;
 }
 </style>
 </body></html>
