@@ -76,8 +76,8 @@
     widget.innerHTML='<gmp-place-details-place-request></gmp-place-details-place-request><gmp-place-name></gmp-place-name><gmp-place-address></gmp-place-address><gmp-place-phone-number></gmp-place-phone-number><gmp-place-website></gmp-place-website>';
     widget.querySelector('gmp-place-details-place-request').place=place;
     $('emccPlacesDetailWidget').replaceChildren(widget);
-    if(selectedMarker)selectedMarker.setStyle({radius:7,weight:2});
-    if(marker){marker.setStyle({radius:10,weight:3});selectedMarker=marker;}
+    if(selectedMarker){selectedMarker.setStyle?.({radius:7,weight:2});selectedMarker.setZIndexOffset?.(0);selectedMarker.getElement?.()?.classList.remove('emcc-google-selected');}
+    if(marker){marker.setStyle?.({radius:10,weight:3});marker.setZIndexOffset?.(1000);marker.getElement?.()?.classList.add('emcc-google-selected');selectedMarker=marker;}
     if(xy&&activeMap)activeMap.panTo(xy);
     box.scrollIntoView({block:'nearest'});
   }
@@ -102,7 +102,7 @@
         activeMap=m;layer=L.layerGroup().addTo(m);m.attributionControl?.addAttribution(attribution);
         const bounds=L.latLngBounds([center.lat,center.lng],[center.lat,center.lng]);
         const area=L.circle([center.lat,center.lng],{radius:5000,color:'#0082CA',weight:1,dashArray:'5 5',fillOpacity:0,interactive:false}).addTo(layer);bounds.extend(area.getBounds());
-        for(const place of places){const xy=coords(place);if(!xy)continue;const marker=L.circleMarker(xy,{radius:7,color:'#fff',fillColor:'#004B8D',weight:2,fillOpacity:1}).addTo(layer);marker.bindTooltip('Google Maps · คลิกเพื่อดูรายละเอียด');marker.on('click',()=>showDetail(place,marker));markers.set(place.id,marker);}
+        for(const place of places){const xy=coords(place);if(!xy)continue;const key=({hospital:'hospital',school:'school',buddhist_temple:'worship',police:'police',fire_station:'fire',store:'retail',tourist_attraction:'landmark'})[chosen]||'landmark';const icon=window.emccRiskOsmHooks?.icon?.(key,'#004B8D');const marker=(icon?L.marker(xy,{icon,title:'Google Maps'}):L.circleMarker(xy,{radius:7,color:'#fff',fillColor:'#004B8D',weight:2,fillOpacity:1})).addTo(layer);marker.bindTooltip('Google Maps · คลิกเพื่อดูรายละเอียด');marker.on('click',()=>showDetail(place,marker));markers.set(place.id,marker);}
         m.fitBounds(bounds,{padding:[24,24],maxZoom:14});
       }
       status('พบ '+places.length+' รายการ'+(markers.size?' · หมุด Google Maps '+markers.size+' จุด':'')+(places.length===20?' · Google จำกัดผลลัพธ์ต่อครั้ง':'')+(m?'':' · แผนที่เดิมยังไม่พร้อม'));
