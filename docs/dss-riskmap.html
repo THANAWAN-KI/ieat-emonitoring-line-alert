@@ -3159,4 +3159,85 @@ html body.risk-workspace #map .leaflet-control-zoom a{position:relative!importan
 html body.risk-workspace #map .leaflet-control-zoom-in::after,html body.risk-workspace #map .leaflet-control-zoom-out::after{position:absolute!important;right:2px!important;bottom:0!important;font-size:13px!important;font-weight:700!important;line-height:14px!important;background:#fff!important;border-radius:3px!important;color:#323232!important}
 html body.risk-workspace #map .leaflet-control-zoom-in::after{content:'+'!important}
 html body.risk-workspace #map .leaflet-control-zoom-out::after{content:'−'!important}
-</style></body></html>
+</style>
+<style id="riskmap-palette-20261220">
+:root{
+ --emcc-pink:#FFC8CB;--emcc-teal:#02B18A;--emcc-blue:#A4DAF6;
+ --emcc-yellow:#FFE457;--emcc-ink:#1D1918;--emcc-white:#FFFFFF;
+ --rws-primary:var(--emcc-teal);--rws-secondary:var(--emcc-blue);
+ --rws-alert:var(--emcc-pink);--rws-highlight:var(--emcc-yellow);
+ --rws-text:var(--emcc-ink);--rws-surface:var(--emcc-white);
+}
+html body,html body.risk-workspace{background:var(--emcc-white)!important;color:var(--emcc-ink)!important}
+html body :is(h1,h2,h3,h4,p,label,small,strong,span,li,dt,dd,th,td,a),
+html body.risk-workspace :is(h1,h2,h3,h4,p,label,small,strong,span,li,dt,dd,th,td,a){color:inherit}
+html body :is(button,input,select,textarea),html body.risk-workspace :is(button,input,select,textarea){
+ color:var(--emcc-ink)!important;border-color:#DCE7E8!important;background:var(--emcc-white)!important
+}
+html body :is(button,.button,.btn,[role=button]):is(:hover,:focus-visible),
+html body.risk-workspace :is(button,.button,.btn,[role=button]):is(:hover,:focus-visible){
+ border-color:var(--emcc-teal)!important;outline-color:var(--emcc-teal)!important
+}
+html body :is(.global-nav,.brand,.title,.filters,.summary,.map-wrap,.map-panel),
+html body.risk-workspace :is(.global-nav,.brand,.title,.filters,.summary,.map-wrap,.map-panel){background:var(--emcc-white)!important;color:var(--emcc-ink)!important}
+html body :is(.global-nav,.global-nav>a,.global-nav summary),
+html body.risk-workspace :is(.global-nav,.global-nav>a,.global-nav summary){background:var(--emcc-ink)!important;color:var(--emcc-white)!important}
+html body :is(.global-nav a:hover,.global-nav summary:hover),
+html body.risk-workspace :is(.global-nav a:hover,.global-nav summary:hover){background:var(--emcc-teal)!important;color:var(--emcc-white)!important}
+html body :is(.summary,.rws-content,.rws-section,.risk-glass-summary,.risk-glass-card,.support-glass-summary),
+html body.risk-workspace :is(.summary,.rws-content,.rws-section,.risk-glass-summary,.risk-glass-card,.support-glass-summary){
+ background:var(--emcc-white)!important;color:var(--emcc-ink)!important;border-color:#E7EEEE!important
+}
+html body :is(.risk-glass-card,.kpi-card-head,.risk-base-kpis article),
+html body.risk-workspace :is(.risk-glass-card,.kpi-card-head,.risk-base-kpis article){
+ border-top-color:var(--emcc-teal)!important
+}
+html body :is(.risk-glass-card[aria-pressed=true],.risk-overview-bar[aria-pressed=true]),
+html body.risk-workspace :is(.risk-glass-card[aria-pressed=true],.risk-overview-bar[aria-pressed=true]){
+ background:#EAF8F4!important;border-color:var(--emcc-teal)!important
+}
+html body :is(.risk-glass-card strong,.risk-overview-donut strong,.risk-overview-bar strong),
+html body.risk-workspace :is(.risk-glass-card strong,.risk-overview-donut strong,.risk-overview-bar strong){color:var(--emcc-ink)!important}
+html body :is(.risk-card-arrow,.risk-glass-action span,.risk-glass-action),
+html body.risk-workspace :is(.risk-card-arrow,.risk-glass-action span,.risk-glass-action){color:var(--emcc-teal)!important}
+html body :is(.risk-kpi-progress,.risk-overview-track),
+html body.risk-workspace :is(.risk-kpi-progress,.risk-overview-track){background:#EAF2F3!important}
+html body :is(.risk-kpi-progress>span,.risk-overview-track>span),
+html body.risk-workspace :is(.risk-kpi-progress>span,.risk-overview-track>span){background:var(--emcc-teal)!important}
+html body :is(.risk-layer-legend,.map-context-note,.risk-map-quick-panel,.rws-map-summary-legend),
+html body.risk-workspace :is(.risk-layer-legend,.map-context-note,.risk-map-quick-panel,.rws-map-summary-legend){
+ background:var(--emcc-white)!important;color:var(--emcc-ink)!important;border-color:#E7EEEE!important
+}
+html body :is(.leaflet-popup-content-wrapper,.leaflet-popup-tip),
+html body.risk-workspace :is(.leaflet-popup-content-wrapper,.leaflet-popup-tip){background:var(--emcc-white)!important;color:var(--emcc-ink)!important}
+html body :is(.leaflet-bar a,.leaflet-control-layers,.leaflet-control button),
+html body.risk-workspace :is(.leaflet-bar a,.leaflet-control-layers,.leaflet-control button){
+ background:var(--emcc-white)!important;color:var(--emcc-ink)!important;border-color:#DCE7E8!important
+}
+html body :is(.leaflet-bar a:hover,.leaflet-control button:hover),
+html body.risk-workspace :is(.leaflet-bar a:hover,.leaflet-control button:hover){background:var(--emcc-blue)!important;color:var(--emcc-ink)!important}
+html body :is(.risk-buffer-tools button,.search-row button,#riskWorkspaceToggle,#riskOverviewPng),
+html body.risk-workspace :is(.risk-buffer-tools button,.search-row button,#riskWorkspaceToggle,#riskOverviewPng){
+ background:var(--emcc-teal)!important;color:var(--emcc-white)!important;border-color:var(--emcc-teal)!important
+}
+html body :is(.risk-alert,.risk-danger,.high-risk,.risk-level-high),
+html body.risk-workspace :is(.risk-alert,.risk-danger,.high-risk,.risk-level-high){background:var(--emcc-pink)!important;color:var(--emcc-ink)!important}
+html body :is(.risk-warning,.risk-level-medium,.highlight,.risk-highlight),
+html body.risk-workspace :is(.risk-warning,.risk-level-medium,.highlight,.risk-highlight){background:var(--emcc-yellow)!important;color:var(--emcc-ink)!important}
+html body :is(.risk-info,.risk-level-low,.risk-secondary),
+html body.risk-workspace :is(.risk-info,.risk-level-low,.risk-secondary){background:var(--emcc-blue)!important;color:var(--emcc-ink)!important}
+html body :is(.risk-success,.risk-safe,.risk-level-safe),
+html body.risk-workspace :is(.risk-success,.risk-safe,.risk-level-safe){background:var(--emcc-teal)!important;color:var(--emcc-white)!important}
+html body :is(.rws-map-risk-tabs button[aria-pressed=true]),
+html body.risk-workspace :is(.rws-map-risk-tabs button[aria-pressed=true]){background:var(--emcc-teal)!important;color:var(--emcc-white)!important}
+html body :is(.rws-section>summary,.rws-section summary),
+html body.risk-workspace :is(.rws-section>summary,.rws-section summary){color:var(--emcc-ink)!important}
+html body :is(.rws-section>summary:hover,.rws-section summary:hover),
+html body.risk-workspace :is(.rws-section>summary:hover,.rws-section summary:hover){background:#EAF8F4!important}
+html body :is(.risk-memberships span),
+html body.risk-workspace :is(.risk-memberships span){background:#FFF9D9!important;border-left-color:var(--emcc-yellow)!important;color:var(--emcc-ink)!important}
+html body :is(.risk-radius-category,.radius-local-factories,.risk-radius-row),
+html body.risk-workspace :is(.risk-radius-category,.radius-local-factories,.risk-radius-row){background:var(--emcc-white)!important;border-color:#E7EEEE!important;color:var(--emcc-ink)!important}
+html body :focus-visible,html body.risk-workspace :focus-visible{outline-color:var(--emcc-teal)!important}
+</style>
+\n</body></html>
