@@ -1623,8 +1623,8 @@ let selectedSupport=null,previousSupportLayers=[],supportFocusSeq=0;
 let supportDetailState=null,supportDetailUI=null;
 function initSupportDetailPanel(){
  if(mapOnly||supportDetailUI)return;
- const host=$('supportGlassSummary');if(!host)return;
- const panel=node('section','');panel.id='riskSupportDetails';panel.setAttribute('aria-label','รายละเอียดข้อมูลสนับสนุน');
+ const host=document.querySelector('#rwsContacts > .rws-content')||$('supportGlassSummary');if(!host)return;
+ const panel=node('section','');panel.id='riskSupportDetails';panel.hidden=true;panel.setAttribute('aria-label','รายละเอียดข้อมูลสนับสนุน');
  const header=node('div','');header.className='support-detail-header';
  const heading=node('h3','รายละเอียดข้อมูลสนับสนุน');const close=node('button','ปิดรายละเอียด');close.type='button';close.hidden=true;close.onclick=()=>resetSupportDetail();header.append(heading,close);
  const status=node('p','เลือกการ์ดด้านบนเพื่อดูรายชื่อและตำแหน่ง');status.className='support-detail-status';status.setAttribute('role','status');
@@ -1640,12 +1640,12 @@ function initSupportDetailPanel(){
 }
 function resetSupportDetail(){
  supportDetailState=null;if(!supportDetailUI)return;
- const u=supportDetailUI;u.heading.textContent='รายละเอียดข้อมูลสนับสนุน';u.close.hidden=true;u.status.textContent='เลือกการ์ดด้านบนเพื่อดูรายชื่อและตำแหน่ง';u.search.value='';u.search.hidden=true;u.list.replaceChildren();u.pages.hidden=true;
+ const u=supportDetailUI;u.panel.hidden=true;u.heading.textContent='รายละเอียดข้อมูลสนับสนุน';u.close.hidden=true;u.status.textContent='เลือกการ์ดด้านบนเพื่อดูรายชื่อและตำแหน่ง';u.search.value='';u.search.hidden=true;u.list.replaceChildren();u.pages.hidden=true;
 }
 function beginSupportDetail(key,label){
  if(mapOnly)return null;initSupportDetailPanel();if(!supportDetailUI)return null;
  const state={key,label,scope:scopeLabel(),page:0,rows:null,notice:'',loading:true};supportDetailState=state;
- supportDetailUI.search.value='';renderSupportDetailPanel();return state;
+ supportDetailUI.panel.hidden=false;const contactGroup=supportDetailUI.panel.closest('#rwsContacts');if(contactGroup)contactGroup.open=true;supportDetailUI.search.value='';renderSupportDetailPanel();return state;
 }
 function supportDetailFromFeatures(state,features,names,complete=true){
  if(!state||supportDetailState!==state)return;
@@ -3189,7 +3189,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  group('rwsMapOptions','ชั้นข้อมูลแผนที่และภูมิภาค',false,q('.risk-map-mode'),q('#estateMapContext'),q('.estate-map-key'),q('.map-context-note'),q('.risk-region-column'),layerCards);
  const analytics=q('.risk-analytics');group('rwsAnalytics','การจัดอันดับรวมและความครอบคลุม DSS',false,analytics);
  const fNote=document.createElement('p');fNote.className='rws-scope-note';fNote.textContent='ใช้จังหวัดและนิคมฯ ที่เลือกจากการค้นหาด้านบน ไม่ใช่รายชื่อเฉพาะในรัศมี';group('rwsFactory','รายชื่อโรงงานเข้าข่ายตามทะเบียน',false,fNote,q('#riskFactoryPanel'));
- const contactNote=document.createElement('p');contactNote.className='rws-scope-note';contactNote.textContent='ทะเบียนหน่วยงานตามตัวกรองพื้นที่ ไม่ใช่การยืนยันความพร้อมปัจจุบัน';group('rwsContacts','รายชื่อและเบอร์ติดต่อหน่วยงาน',false,contactNote,q('#riskContactPanel'));
+ const contactNote=document.createElement('p');contactNote.className='rws-scope-note';contactNote.textContent='ทะเบียนหน่วยงานตามตัวกรองพื้นที่ ไม่ใช่รายชื่อเฉพาะในรัศมีวิเคราะห์หรือการยืนยันความพร้อมปัจจุบัน';group('rwsContacts','รายชื่อและเบอร์ติดต่อหน่วยงาน',true,contactNote,q('#riskContactPanel'),q('#riskSupportDetails'));
  group('rwsResources','บัญชีทรัพยากรตามแผน DSS',false,q('#riskResourcePanel'));
  group('rwsReport','รายงานข้อมูลความเสี่ยง',false,q('#riskReportPanel'));
  mapHost.append(mapPanel);
@@ -3222,7 +3222,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  toolbar.append(filters.querySelector('.risk-location-field'),filters.querySelector('.risk-radius-field'),actionRow);
  filters.append(toolbar);
  for(const id of ['riskLocationStatus','riskLocationResults']){const node=q('#'+id);if(node)filters.append(node);}
- const visibleGroups=['rwsSearch','rwsSupport','rwsResults','rwsOverview','rwsContacts','rwsFactory','rwsResources','rwsAnalytics','rwsMapOptions'];
+ const visibleGroups=['rwsSearch','rwsSupport','rwsContacts','rwsResults','rwsOverview','rwsFactory','rwsResources','rwsAnalytics','rwsMapOptions'];
  for(const id of visibleGroups){if(sections[id])sidebar.append(sections[id]);}
  main.dataset.workspaceMode='gis';
  for(const [id,s] of Object.entries(sections))s.hidden=!visibleGroups.includes(id);
@@ -3405,7 +3405,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsResults #riskNearest .risk-ra
 html body.risk-workspace #riskWorkspaceSidebar #rwsResults #riskNearest .risk-radius-category{background:white!important;border:0!important;box-shadow:0 2px 15px #26334312!important;border-radius:12px!important;min-height:88px!important;display:flex!important;align-items:center!important}
 html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid button.risk-glass-card{border-top:0!important;border:0!important;box-shadow:0 3px 15px #26334312!important;text-align:left!important;min-height:91px!important}
 html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid button.risk-glass-card .kpi-card-head{justify-content:flex-start!important}
-html body.risk-workspace.risk-radius-active #riskWorkspaceSidebar :is(#rwsFactory,#rwsContacts){display:none!important}
+html body.risk-workspace.risk-radius-active #riskWorkspaceSidebar #rwsFactory{display:none!important}
 html body.risk-workspace #riskWorkspaceSidebar #rwsResults .radius-local-factories{margin-top:16px;background:#fff;border-radius:12px;padding:10px;box-shadow:0 2px 15px #26334312}
 html body.risk-workspace #riskWorkspaceSidebar #rwsResults .radius-local-factories[hidden]{display:none!important}
 html body.risk-workspace #riskWorkspaceSidebar #rwsResults .risk-radius-row{white-space:normal!important}
@@ -3605,11 +3605,11 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSu
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:hover:not([aria-pressed=true]){background:#F7FAFD!important;filter:none!important;box-shadow:0 3px 11px rgba(23,40,61,.13)!important}
 </style>
 <style id="risk-support-details-style">
-html:not(.emcc-contour-maponly) body.risk-workspace #rwsSupport #riskSupportDetails{margin-top:12px;padding:12px;background:#FFFFFF;border-radius:10px;box-shadow:0 2px 9px #17283D15;min-width:0;color:#202124;font-size:13px}
+html:not(.emcc-contour-maponly) body.risk-workspace :is(#rwsSupport,#rwsContacts) #riskSupportDetails{margin-top:12px;padding:12px;background:#FFFFFF;border-radius:10px;box-shadow:0 2px 9px #17283D15;min-width:0;color:#202124;font-size:13px}
 #riskSupportDetails .support-detail-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #riskSupportDetails h3{font-size:15px;line-height:1.35;font-weight:600;margin:0;color:#202124}
 #riskSupportDetails .support-detail-status{font-size:12px;color:#626262;margin:7px 0;line-height:1.5}
-#riskSupportDetails [hidden]{display:none!important}
+#riskSupportDetails[hidden],#riskSupportDetails [hidden]{display:none!important}
 #riskSupportDetails input{width:100%;height:35px;box-sizing:border-box;border:1px solid #D6DCE3;border-radius:7px;padding:0 9px;margin:0 0 7px;background:white;color:#202124}
 #riskSupportDetails .support-detail-list{display:grid;gap:0}
 #riskSupportDetails .support-detail-list>p{color:#626262;margin:7px 0}
