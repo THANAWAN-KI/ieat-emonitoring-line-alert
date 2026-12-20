@@ -4263,6 +4263,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSupport #supportGlassSum
     --rm-ink-purple:#59408A;
     --rm-ink-neutral:#1D1918;
     --rm-ink-light:#FFFFFF;
+    --rm-ink-red-deep:#591010;--rm-ink-yellow-deep:#4D3909;--rm-ink-green-deep:#24410F;--rm-ink-blue-deep:#0B354D;--rm-ink-purple-deep:#352356;
   }
   /* Also provide the matching colors before the first rendering pass. */
   #rwsSupport .risk-glass-card,
@@ -4281,6 +4282,11 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSupport #supportGlassSum
   [data-risk-tone="purple"] { --risk-tone-ink:var(--rm-ink-purple); }
   [data-risk-tone="neutral"] { --risk-tone-ink:var(--rm-ink-neutral); }
   [data-risk-tone="light"] { --risk-tone-ink:var(--rm-ink-light); }
+  [data-risk-tone="red-deep"] { --risk-tone-ink:var(--rm-ink-red-deep); }
+  [data-risk-tone="yellow-deep"] { --risk-tone-ink:var(--rm-ink-yellow-deep); }
+  [data-risk-tone="green-deep"] { --risk-tone-ink:var(--rm-ink-green-deep); }
+  [data-risk-tone="blue-deep"] { --risk-tone-ink:var(--rm-ink-blue-deep); }
+  [data-risk-tone="purple-deep"] { --risk-tone-ink:var(--rm-ink-purple-deep); }
   :is(#rwsSupport .risk-glass-card,.risk-base-kpis article,.risk-overview-bar,[data-risk-tone]) {
     color:var(--risk-tone-ink, #1D1918)!important;
   }
@@ -4300,7 +4306,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSupport #supportGlassSum
 <script id="riskmap-matching-surface-ink-script">
 (function(){
   'use strict';
-  const ink = {red:[146,38,38],yellow:[121,96,24],green:[54,94,25],blue:[23,86,120],purple:[89,64,138],neutral:[29,25,24],light:[255,255,255]};
+  const ink = {red:[146,38,38],yellow:[121,96,24],green:[54,94,25],blue:[23,86,120],purple:[89,64,138],neutral:[29,25,24],light:[255,255,255],'red-deep':[89,16,16],'yellow-deep':[77,57,9],'green-deep':[36,65,15],'blue-deep':[11,53,77],'purple-deep':[53,35,86]};
   const candidates = 'button,[role="button"],a.risk-header-action,.directory-phone a,.directory-actions a,.leaflet-bar a,.leaflet-control-layers-toggle,.leaflet-popup-close-button,.risk-base-kpis article,.risk-overview-bar,.risk-glass-card,.risk-radius-category,.risk-overview-chart,.contact-directory-card,.radius-factory-item,.risk-radius-dist,.support-list-badge,.rws-rank-count,.risk-kpi-share,.risk-header-action,.support-detail-row';
   const exclude = '.leaflet-marker-icon,.leaflet-marker-pane,.leaflet-overlay-pane,.leaflet-shadow-pane,.leaflet-tile-pane';
   function matches(el){return el instanceof Element && el.matches(candidates) && !el.closest(exclude);}
@@ -4328,6 +4334,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSupport #supportGlassSum
       kind=h<20||h>=330?'red':h<68?'yellow':h<165?'green':h<260?'blue':'purple';
     }
     if(contrast(c,ink[kind])>=4.5)return kind;
+    if(ink[kind+'-deep']&&contrast(c,ink[kind+'-deep'])>=4.5)return kind+'-deep';
     return contrast(c,ink.neutral)>=4.5?'neutral':'light';
   }
   function apply(el){
