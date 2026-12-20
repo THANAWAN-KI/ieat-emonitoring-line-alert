@@ -1488,7 +1488,7 @@ html.emcc-contour-maponly body #coverageMap #map{
 <section class="risk-analytics"><article class="risk-detail-box"><h2>10 อันดับนิคมฯ ตามทะเบียนความเสี่ยง</h2><label class="risk-inline">เรียงตาม <select id="riskRankMode"><option value="count">จำนวนโรงงาน</option><option value="rate">สัดส่วน (%)</option></select></label><div id="riskTopEstates"></div></article><article class="risk-detail-box"><h2>ความครอบคลุมบัญชีทรัพยากร DSS</h2><div id="riskDssMatrix"></div><small>เฉพาะบัญชีทรัพยากรตามแผน ไม่ใช่ความครบถ้วน DSS ทุกหมวด</small></article></section><div hidden style="display:none!important" aria-hidden="true"><div id="riskDecision"></div><small id="riskDataStamp"></small></div><div class="risk-detail-pair"><section class="risk-detail-box" id="riskFactoryPanel"><h2>รายละเอียดโรงงานที่เข้าข่ายความเสี่ยง</h2><form id="scopeForm"><label>นิคมอุตสาหกรรม <input id="detailEstate" list="estateOptions" placeholder="ทุกนิคมฯ"></label> <button>แสดงข้อมูล</button></form><label class="risk-detail-search" for="factoryDetailSearch">ค้นหาโรงงาน <input id="factoryDetailSearch" type="search" placeholder="ชื่อโรงงาน / เลขทะเบียน"></label><label class="risk-inline"><input type="checkbox" id="riskMultiGroup"> เฉพาะโรงงานเข้าข่ายหลายกลุ่ม</label><p id="factoryDetailStatus" role="status"></p><div id="riskFactoryPage"></div><div id="factoryDetails" class="risk-detail-scroll" tabindex="0" aria-label="ตารางข้อมูล"></div></section>
 
 
-<section class="risk-detail-box" id="riskContactPanel"><h2>เบอร์ติดต่อหน่วยงานสนับสนุน</h2><label class="risk-detail-search" for="contactDetailSearch">ค้นหาหน่วยงาน <input id="contactDetailSearch" type="search" placeholder="ชื่อหน่วยงาน / นิคมฯ / เบอร์โทร"></label><div id="contactCategories" class="directory-filters"></div><p id="contactDetailStatus" role="status"></p><div id="contactDetailsRows" class="risk-detail-scroll" tabindex="0" aria-label="ตารางข้อมูล"></div></section></div><section class="risk-detail-box" id="riskResourcePanel"><h2>ความพร้อมของทรัพยากร</h2><p>ข้อมูลตามเอกสารแผนรับมือเหตุ · โปรดยืนยันความพร้อมปัจจุบันกับผู้ดูแล</p><div class="risk-resource-layout"><div id="planMetrics" class="risk-detail-metrics"></div><div class="risk-resource-table"><h3>บัญชีทรัพยากรตามแผน</h3><label class="risk-detail-search">ค้นหาทรัพยากร <input id="planSearch" type="search" placeholder="ชื่ออุปกรณ์ / หมวด / นิคมฯ"></label><div id="planCategories" class="directory-filters"></div><p id="planDetailStatus" role="status"></p><div id="planDetails" class="risk-detail-scroll" tabindex="0" aria-label="ตารางข้อมูล"></div></div></div></section><section id="riskReportPanel" class="risk-detail-box"><h2>รายงานข้อมูลความเสี่ยง</h2><p>พิมพ์หรือบันทึก PDF จากข้อมูลและตัวกรองปัจจุบัน โดยใช้เมนูพิมพ์ของเบราว์เซอร์</p><label class="risk-inline">รูปแบบรายงาน <select id="riskReportMode"><option value="executive">สรุปผู้บริหาร</option><option value="estate">รายนิคมฯ</option><option value="emergency">รอบจุดวิเคราะห์</option><option value="dss">ความครอบคลุม DSS</option></select></label> <button type="button" id="riskCsv">ดาวน์โหลด CSV</button> <button type="button" id="riskPrint">พิมพ์ / บันทึก PDF</button> <button type="button" id="riskPng">ดาวน์โหลด PNG</button><p id="riskPngStatus" role="status"></p><div id="riskReportCapture" class="risk-report-capture"><header><img src="assets/TH-Vertical.png" alt="การนิคมอุตสาหกรรมแห่งประเทศไทย"><div><b>EMCC Industry GeoHub</b><small>ศูนย์เฝ้าระวังสิ่งแวดล้อมและความปลอดภัย</small></div></header><div class="risk-report-title"><h2>รายงานข้อมูลความเสี่ยงนิคมอุตสาหกรรม</h2><p>ข้อมูลทะเบียนโรงงานและข้อมูลสนับสนุนการรับมือเหตุฉุกเฉิน</p></div><div id="riskReportData"></div></div><a class="risk-tool-link" href="riskmap-standalone.html">เปิดเครื่องมือวิเคราะห์ Risk Map</a></section></main><footer>ศูนย์เฝ้าระวังสิ่งแวดล้อมและความปลอดภัย กนอ. · EMCC GIS</footer>
+<section class="risk-detail-box" id="riskContactPanel"><h2>เบอร์ติดต่อหน่วยงานสนับสนุน</h2><label class="risk-detail-search" for="contactDetailSearch">ค้นหารายชื่อและเบอร์ติดต่อหน่วยงาน <input id="contactDetailSearch" type="search" placeholder="ชื่อหน่วยงาน / นิคมฯ / เบอร์โทร"></label><div id="contactCategories" class="directory-filters"></div><p id="contactDetailStatus" role="status"></p><div id="contactDetailsRows" class="risk-detail-scroll" tabindex="0" aria-label="ตารางข้อมูล"></div></section></div><section class="risk-detail-box" id="riskResourcePanel"><h2>ความพร้อมของทรัพยากร</h2><p>ข้อมูลตามเอกสารแผนรับมือเหตุ · โปรดยืนยันความพร้อมปัจจุบันกับผู้ดูแล</p><div class="risk-resource-layout"><div id="planMetrics" class="risk-detail-metrics"></div><div class="risk-resource-table"><h3>บัญชีทรัพยากรตามแผน</h3><label class="risk-detail-search">ค้นหาทรัพยากร <input id="planSearch" type="search" placeholder="ชื่ออุปกรณ์ / หมวด / นิคมฯ"></label><div id="planCategories" class="directory-filters"></div><p id="planDetailStatus" role="status"></p><div id="planDetails" class="risk-detail-scroll" tabindex="0" aria-label="ตารางข้อมูล"></div></div></div></section><section id="riskReportPanel" class="risk-detail-box"><h2>รายงานข้อมูลความเสี่ยง</h2><p>พิมพ์หรือบันทึก PDF จากข้อมูลและตัวกรองปัจจุบัน โดยใช้เมนูพิมพ์ของเบราว์เซอร์</p><label class="risk-inline">รูปแบบรายงาน <select id="riskReportMode"><option value="executive">สรุปผู้บริหาร</option><option value="estate">รายนิคมฯ</option><option value="emergency">รอบจุดวิเคราะห์</option><option value="dss">ความครอบคลุม DSS</option></select></label> <button type="button" id="riskCsv">ดาวน์โหลด CSV</button> <button type="button" id="riskPrint">พิมพ์ / บันทึก PDF</button> <button type="button" id="riskPng">ดาวน์โหลด PNG</button><p id="riskPngStatus" role="status"></p><div id="riskReportCapture" class="risk-report-capture"><header><img src="assets/TH-Vertical.png" alt="การนิคมอุตสาหกรรมแห่งประเทศไทย"><div><b>EMCC Industry GeoHub</b><small>ศูนย์เฝ้าระวังสิ่งแวดล้อมและความปลอดภัย</small></div></header><div class="risk-report-title"><h2>รายงานข้อมูลความเสี่ยงนิคมอุตสาหกรรม</h2><p>ข้อมูลทะเบียนโรงงานและข้อมูลสนับสนุนการรับมือเหตุฉุกเฉิน</p></div><div id="riskReportData"></div></div><a class="risk-tool-link" href="riskmap-standalone.html">เปิดเครื่องมือวิเคราะห์ Risk Map</a></section></main><footer>ศูนย์เฝ้าระวังสิ่งแวดล้อมและความปลอดภัย กนอ. · EMCC GIS</footer>
 <script src="vendor/html2canvas-1.4.1.min.js"></script><script src="./assets/vendor/leaflet-1.9.4.js"></script>
 <script src="https://unpkg.com/esri-leaflet@3.0.19/dist/esri-leaflet.js"></script>
 <script src="https://unpkg.com/esri-leaflet-vector@4.3.2/dist/esri-leaflet-vector.js"></script><script>
@@ -1626,7 +1626,7 @@ function initSupportDetailPanel(){
  const host=document.querySelector('#rwsContacts > .rws-content')||$('supportGlassSummary');if(!host)return;
  const panel=node('section','');panel.id='riskSupportDetails';panel.hidden=true;panel.setAttribute('aria-label','รายละเอียดข้อมูลสนับสนุน');
  const header=node('div','');header.className='support-detail-header';
- const heading=node('h3','รายละเอียดข้อมูลสนับสนุน');const close=node('button','ปิดรายละเอียด');close.type='button';close.hidden=true;close.onclick=()=>resetSupportDetail();header.append(heading,close);
+ const heading=node('h3','รายละเอียดข้อมูลสนับสนุน');const close=node('button','ดูรายชื่อหน่วยงานทั้งหมด');close.type='button';close.hidden=true;close.onclick=()=>{if(selectedSupport)restoreSupportSelection();else resetSupportDetail();};header.append(heading,close);
  const status=node('p','เลือกการ์ดด้านบนเพื่อดูรายชื่อและตำแหน่ง');status.className='support-detail-status';status.setAttribute('role','status');
  const search=node('input','');search.type='search';search.placeholder='ค้นหาชื่อสถานที่ / นิคมฯ / ที่อยู่';search.setAttribute('aria-label','ค้นหารายละเอียดข้อมูลสนับสนุน');search.hidden=true;
  const list=node('div','');list.className='support-detail-list';
@@ -1640,12 +1640,12 @@ function initSupportDetailPanel(){
 }
 function resetSupportDetail(){
  supportDetailState=null;if(!supportDetailUI)return;
- const u=supportDetailUI;u.panel.hidden=true;u.heading.textContent='รายละเอียดข้อมูลสนับสนุน';u.close.hidden=true;u.status.textContent='เลือกการ์ดด้านบนเพื่อดูรายชื่อและตำแหน่ง';u.search.value='';u.search.hidden=true;u.list.replaceChildren();u.pages.hidden=true;
+ const u=supportDetailUI;u.panel.hidden=true;const group=u.panel.closest('#rwsContacts');if(group){group.dataset.supportDetailActive='false';group.querySelector('summary').textContent='รายละเอียดข้อมูลสนับสนุน';}u.heading.textContent='รายละเอียดข้อมูลสนับสนุน';u.close.hidden=true;u.status.textContent='เลือกการ์ดด้านบนเพื่อดูรายชื่อและตำแหน่ง';u.search.value='';u.search.hidden=true;u.list.replaceChildren();u.pages.hidden=true;
 }
 function beginSupportDetail(key,label){
  if(mapOnly)return null;initSupportDetailPanel();if(!supportDetailUI)return null;
  const state={key,label,scope:scopeLabel(),page:0,rows:null,notice:'',loading:true};supportDetailState=state;
- supportDetailUI.panel.hidden=false;const contactGroup=supportDetailUI.panel.closest('#rwsContacts');if(contactGroup)contactGroup.open=true;supportDetailUI.search.value='';renderSupportDetailPanel();return state;
+ supportDetailUI.panel.hidden=false;const contactGroup=supportDetailUI.panel.closest('#rwsContacts');if(contactGroup){contactGroup.open=true;contactGroup.dataset.supportDetailActive='true';contactGroup.querySelector('summary').textContent='รายละเอียดข้อมูลสนับสนุน · '+label;}supportDetailUI.search.value='';renderSupportDetailPanel();return state;
 }
 function supportDetailFromFeatures(state,features,names,complete=true){
  if(!state||supportDetailState!==state)return;
@@ -1653,7 +1653,7 @@ function supportDetailFromFeatures(state,features,names,complete=true){
  state.rows=(features||[]).map((f,i)=>{
   const a=f.properties||{},p=representative(f),name=names.map(k=>a[k]).find(v=>v!=null&&String(v).trim())||'ไม่ระบุชื่อ';
   const area=['นิคมอุตสาหกรรม','IEAT','สำนักงานนิคมฯ','IndustryZone','จังหวัด','Province','ตำบล','Address','ที่อยู่','address'].map(k=>a[k]).filter(v=>v!=null&&String(v).trim()).map(String);
-  const info=['hospital','fire','police'].includes(key)?contactDetails(String(name),key,a):null,phone=info?.phones?.map(x=>x[1]).filter(Boolean).join(' / ')||'';
+  const info=contactDetails(String(name),key,a),phone=[...new Set(info.phones.map(x=>x[1]).filter(Boolean))].join(' / ');
   return {name:String(name),area:[...new Set(area)].slice(0,3).join(' · '),phone,verified:info?.verified,p:p&&p.every(Number.isFinite)?p:null,stationStatus:a.Status||'',updated:a['LastUpdate-TH']||a.LastUpdate||'',index:i};
  });
  renderSupportDetailPanel();
@@ -1675,7 +1675,7 @@ function renderSupportDetailPanel(){
   const copy=node('span','');copy.className='support-detail-copy';copy.append(node('strong',x.name));
   if(x.area)copy.append(node('small',x.area));
   else if(x.p)copy.append(node('small',x.p.map(n=>Number(n).toFixed(5)).join(', ')));
-  if(x.phone)copy.append(node('small','โทร '+x.phone+(x.verified?' · ตรวจยืนยันตามทะเบียน':' · จากทะเบียน ยังไม่ยืนยัน')));
+  if(x.phone)copy.append(node('small','โทร '+x.phone+(x.verified?' · ตรวจจากเว็บไซต์ทางการ':' · จากทะเบียน ยังไม่ยืนยัน')));else copy.append(node('small','ไม่พบเบอร์ติดต่อในทะเบียน'));
   if(x.stationStatus||x.updated)copy.append(node('small',[x.stationStatus,x.updated].filter(Boolean).join(' · ')));
   row.append(copy,node('span',x.p?'ดูแผนที่ ›':'ไม่มีพิกัด'));
   row.onclick=()=>{if(!x.p)return;const body=node('div','');body.append(node('strong',x.name),node('p',s.label));if(x.area)body.append(node('p',x.area));if(x.phone)body.append(node('p','โทร '+x.phone+(x.verified?'':' · ยังไม่ยืนยัน')));map.stop();map.invalidateSize({pan:false});map.setView(x.p,Math.max(16,map.getZoom()),{animate:false});L.popup().setLatLng(x.p).setContent(body).openOn(map);if(matchMedia('(max-width:760px)').matches)$('coverageMap').scrollIntoView({block:'start',behavior:'smooth'})};
@@ -3189,7 +3189,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  group('rwsMapOptions','ชั้นข้อมูลแผนที่และภูมิภาค',false,q('.risk-map-mode'),q('#estateMapContext'),q('.estate-map-key'),q('.map-context-note'),q('.risk-region-column'),layerCards);
  const analytics=q('.risk-analytics');group('rwsAnalytics','การจัดอันดับรวมและความครอบคลุม DSS',false,analytics);
  const fNote=document.createElement('p');fNote.className='rws-scope-note';fNote.textContent='ใช้จังหวัดและนิคมฯ ที่เลือกจากการค้นหาด้านบน ไม่ใช่รายชื่อเฉพาะในรัศมี';group('rwsFactory','รายชื่อโรงงานเข้าข่ายตามทะเบียน',false,fNote,q('#riskFactoryPanel'));
- const contactNote=document.createElement('p');contactNote.className='rws-scope-note';contactNote.textContent='ทะเบียนหน่วยงานตามตัวกรองพื้นที่ ไม่ใช่รายชื่อเฉพาะในรัศมีวิเคราะห์หรือการยืนยันความพร้อมปัจจุบัน';group('rwsContacts','รายชื่อและเบอร์ติดต่อหน่วยงาน',true,contactNote,q('#riskContactPanel'),q('#riskSupportDetails'));
+ const contactNote=document.createElement('p');contactNote.className='rws-scope-note';contactNote.textContent='ทะเบียนหน่วยงานตามตัวกรองพื้นที่ ไม่ใช่รายชื่อเฉพาะในรัศมีวิเคราะห์หรือการยืนยันความพร้อมปัจจุบัน';group('rwsContacts','รายละเอียดข้อมูลสนับสนุน',true,contactNote,q('#riskSupportDetails'),q('#riskContactPanel'));
  group('rwsResources','บัญชีทรัพยากรตามแผน DSS',false,q('#riskResourcePanel'));
  group('rwsReport','รายงานข้อมูลความเสี่ยง',false,q('#riskReportPanel'));
  mapHost.append(mapPanel);
@@ -3237,7 +3237,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  if(result){new MutationObserver(updateResultVisibility).observe(result,{childList:true,subtree:true,characterData:true});updateResultVisibility();}
  document.addEventListener('click',e=>{if(e.target.closest('#emccLocalSidebar'))return;const a=e.target.closest('a[href="#support"],a[href="#risk"]');if(!a)return;e.preventDefault();reveal(a.getAttribute('href')==='#risk'?'rwsFactory':'rwsContacts');});
  // On a narrow display, zoom-to-feature actions uncover the map without resetting data.
- sidebar.addEventListener('click',e=>{if(!matchMedia('(max-width:760px)').matches)return;if(e.target.closest('[data-support],[data-extra-support],.risk-radius-row,.risk-location-result,#riskPickIncident[aria-pressed="true"]'))setPanel(false);});
+ sidebar.addEventListener('click',e=>{if(!matchMedia('(max-width:760px)').matches)return;if(e.target.closest('#rwsMapOptions [data-extra-support],.risk-radius-row,.risk-location-result,#riskPickIncident[aria-pressed="true"]'))setPanel(false);});
  // Print only the current report, even when the panel is collapsed.
  let printWasHidden=false,printReportWasOpen=false,printReportWasHidden=false;
  window.addEventListener('beforeprint',()=>{printWasHidden=sidebar.hidden;printReportWasOpen=sections.rwsReport.open;printReportWasHidden=sections.rwsReport.hidden;sidebar.hidden=false;sections.rwsReport.hidden=false;sections.rwsReport.open=true;});
@@ -3606,7 +3606,11 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSu
 </style>
 <style id="risk-support-details-style">
 html:not(.emcc-contour-maponly) body.risk-workspace :is(#rwsSupport,#rwsContacts) #riskSupportDetails{margin-top:12px;padding:12px;background:#FFFFFF;border-radius:10px;box-shadow:0 2px 9px #17283D15;min-width:0;color:#202124;font-size:13px}
+html body.risk-workspace #riskWorkspaceSidebar #rwsContacts[data-support-detail-active=true] #riskContactPanel{display:none!important}
+html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #riskSupportDetails{margin:0;padding:0;border-radius:0;box-shadow:none}
+html body.risk-workspace #rwsContacts #riskSupportDetails h3{display:none!important}
 #riskSupportDetails .support-detail-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html body.risk-workspace #rwsContacts #riskSupportDetails .support-detail-header{justify-content:flex-end}
 #riskSupportDetails h3{font-size:15px;line-height:1.35;font-weight:600;margin:0;color:#202124}
 #riskSupportDetails .support-detail-status{font-size:12px;color:#626262;margin:7px 0;line-height:1.5}
 #riskSupportDetails[hidden],#riskSupportDetails [hidden]{display:none!important}
