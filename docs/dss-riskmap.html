@@ -1788,10 +1788,10 @@ function renderNearest(supportResults,origin,km){
  prevFactory.onclick=()=>{if(factoryPageInRadius>0){factoryPageInRadius--;drawFactories();}};nextFactory.onclick=()=>{factoryPageInRadius++;drawFactories();};
  function drawFactories(){
   fl.replaceChildren();pagination.hidden=true;
-  if(!localCounts){factoryStatus.textContent='ไม่สามารถยืนยันข้อมูลโรงงานในรัศมีได้';return;}
   const riskGroup=selected.startsWith('risk-')?selected.slice(5):null;
   const rows=localFactories.filter(x=>!riskGroup||flagged(x.attributes?.[flags[riskGroup]])).sort((a,b)=>a.distance-b.distance);
-  fh.textContent='รายชื่อโรงงานในรัศมี '+km+' กม.'+(riskGroup?' · '+groupLabels[riskGroup]:'');
+  fh.textContent='รายชื่อโรงงานในรัศมี '+km+' กม.'+(riskGroup?' · '+groupLabels[riskGroup]:'');const sectionHeading=document.querySelector('#rwsRadiusFactories > .rws-section-heading');if(sectionHeading)sectionHeading.textContent=fh.textContent;
+  if(!localCounts){factoryStatus.textContent='ไม่สามารถยืนยันข้อมูลโรงงานในรัศมีได้';return;}
   factoryStatus.textContent=fmt(rows.length)+' โรงงาน · เรียงจากใกล้ที่สุด · ระยะถึงขอบเขตแปลง';
   if(!rows.length){fl.append(node('p','ไม่พบโรงงานในชุดข้อมูลที่ค้นหาได้'));return;}
   const pages=Math.max(1,Math.ceil(rows.length/factoryPageSize));factoryPageInRadius=Math.min(factoryPageInRadius,pages-1);
@@ -1805,7 +1805,7 @@ function renderNearest(supportResults,origin,km){
   }
   pagination.hidden=pages<=1;factoryPageLabel.textContent=(factoryPageInRadius+1)+' / '+pages;prevFactory.disabled=factoryPageInRadius===0;nextFactory.disabled=factoryPageInRadius>=pages-1;
  }
- summary.append(factoryList,categories,listHead,list);el.append(summary);el.filterRadiusGroup=group=>{selected=selected==='risk-'+group?'all':'risk-'+group;renderList();if(document.body.dataset.riskView==='overview')factoryList.scrollIntoView({block:'nearest',behavior:'smooth'});};renderList();window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:{metrics:localCounts,km}}));
+ const factoryHost=$('riskRadiusFactoriesHost');if(factoryHost){factoryHost.replaceChildren(factoryList);fh.hidden=true;}else summary.append(factoryList);summary.append(categories,listHead,list);el.append(summary);el.filterRadiusGroup=group=>{selected=selected==='risk-'+group?'all':'risk-'+group;renderList();if(document.body.dataset.riskView==='overview')factoryList.scrollIntoView({block:'nearest',behavior:'smooth'});};renderList();window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:{metrics:localCounts,km}}));
  const important=['hospital','fire','police','hydrant','community','communityRisk','school','waterWatch','aqm','wqm','cem','office'];for(const key of important){for(const x of bufferResults.filter(r=>r.key===key).slice(0,3)){const marker=L.marker(x.p,{icon:mapIcon(key,'#1D1918'),keyboard:true,title:x.name}).addTo(bufferLayer);marker.bindTooltip(x.name+' · '+(x.distance/1000).toFixed(2)+' กม.');marker.on('click',()=>focus(x));}}
 }
 function setRiskIncidentPoint(lat,lng){
@@ -1960,7 +1960,8 @@ async function loadFactoriesInBuffer(geometry,origin,radius){
    .sort((a,b)=>a.distance-b.distance||String(a.name).localeCompare(String(b.name),'th'));
 }
 
-function clearBuffer(){restoreBufferDisplay();bufferSerial++;bufferResults=[];bufferFactories=null;window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:null}));if(detailPlans)renderPlanDetails();if($('riskNearest'))$('riskNearest').filterRadiusGroup=null;if($('riskNearest'))$('riskNearest').replaceChildren();if(bufferLayer&&map)map.removeLayer(bufferLayer);bufferLayer=null;$('riskBufferResult').textContent=''}
+function setRadiusFactoryMessage(message){const host=$('riskRadiusFactoriesHost'),heading=document.querySelector('#rwsRadiusFactories>.rws-section-heading');if(heading)heading.textContent='รายชื่อโรงงานในรัศมี';if(host){const p=node('p',message);p.className='rws-empty-result';p.setAttribute('role','status');host.replaceChildren(p)}}
+function clearBuffer(){setRadiusFactoryMessage('กำหนดจุดและรัศมี แล้วกดวิเคราะห์เพื่อแสดงรายชื่อโรงงาน');restoreBufferDisplay();bufferSerial++;bufferResults=[];bufferFactories=null;window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:null}));if(detailPlans)renderPlanDetails();if($('riskNearest'))$('riskNearest').filterRadiusGroup=null;if($('riskNearest'))$('riskNearest').replaceChildren();if(bufferLayer&&map)map.removeLayer(bufferLayer);bufferLayer=null;$('riskBufferResult').textContent=''}
 async function runBuffer(){
  clearBuffer();
  const estateFeature=estateData.find(item=>normalize(item.properties?.['สำนักงานนิคมฯ'])===normalize(selectedEstate));
@@ -1971,7 +1972,7 @@ async function runBuffer(){
  simplifyBufferDisplay();bufferLayer=L.layerGroup().addTo(map);
  const circle=L.circle(origin,{radius,color:'#FFC8CB',fillOpacity:0}).addTo(bufferLayer);
  map.fitBounds(circle.getBounds(),{padding:[20,20]});
- $('riskBufferResult').textContent='กำลังค้นหาโรงงานและข้อมูลสนับสนุนภายในรัศมี…';
+ $('riskBufferResult').textContent='กำลังค้นหาโรงงานและข้อมูลสนับสนุนภายในรัศมี…';setRadiusFactoryMessage('กำลังค้นหาโรงงานในรัศมี '+km+' กม. …');
  const bounds=circle.getBounds();
  const geometry=JSON.stringify({xmin:bounds.getWest(),ymin:bounds.getSouth(),xmax:bounds.getEast(),ymax:bounds.getNorth(),spatialReference:{wkid:4326}});
  const supportTask=Promise.all(overlays.filter(def=>['hospital','fire','police','hydrant','cctv','community','communityRisk','school','waterWatch'].includes(def.supportKey)).map(async def=>{
@@ -3199,6 +3200,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  function group(id,title,open,...nodes){const section=document.createElement('section');section.className='rws-section';section.id=id;const summary=document.createElement('h2');summary.className='rws-section-heading'+(id==='rwsContacts'?' rws-contact-heading':'');summary.textContent=title;const content=document.createElement('div');content.className='rws-content';for(const n of nodes)if(n)content.append(n);section.append(summary,content);sidebar.append(section);sections[id]=section;return content;}
  const stamp=q('#riskDataStamp');if(stamp)stamp.classList.add('rws-data-stamp');group('rwsOverview','ภาพรวมพื้นที่และกลุ่มความเสี่ยง',true,q('.risk-base-kpis'),q('.risk-kpi-row'),stamp);
  const bufferTools=q('.risk-buffer-tools'),reset=q('#reset');const search=group('rwsSearch','ค้นหาและวิเคราะห์พื้นที่',true,filters,bufferTools);if(reset&&bufferTools)bufferTools.append(reset);
+ const factoryHost=document.createElement('div');factoryHost.id='riskRadiusFactoriesHost';const factoryEmpty=document.createElement('p');factoryEmpty.className='rws-empty-result';factoryEmpty.textContent='กำหนดจุดและรัศมี แล้วกดวิเคราะห์เพื่อแสดงรายชื่อโรงงาน';factoryHost.append(factoryEmpty);group('rwsRadiusFactories','รายชื่อโรงงานในรัศมี',true,factoryHost);
  const result=filters.querySelector('#riskOverviewBufferOutput'),resultPlaceholder=document.createElement('p');resultPlaceholder.className='rws-empty-result';resultPlaceholder.textContent='ยังไม่ได้วิเคราะห์พื้นที่';group('rwsResults','ผลการวิเคราะห์เบื้องต้นในรัศมี',true,resultPlaceholder,result);
  const support=q('.risk-support-row'),office=q('[data-extra-support="office"]'),parcel=q('[data-extra-support="parcel"]');group('rwsSupport','ข้อมูลสนับสนุนตามพื้นที่ที่เลือก',true,support);
 // Compact the 12 support cards without changing their existing IDs or click handlers.
@@ -3247,7 +3249,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  toolbar.append(filters.querySelector('.risk-location-field'),filters.querySelector('.risk-radius-field'),actionRow);
  filters.append(toolbar);
  for(const id of ['riskLocationStatus','riskLocationResults']){const node=q('#'+id);if(node)filters.append(node);}
- const visibleGroups=['rwsSearch','rwsSupport','rwsContacts','rwsResults','rwsOverview'];
+ const visibleGroups=['rwsSearch','rwsRadiusFactories','rwsSupport','rwsContacts','rwsResults','rwsOverview'];
  for(const id of visibleGroups){if(sections[id])sidebar.append(sections[id]);}
  main.dataset.workspaceMode='gis';
  for(const [id,s] of Object.entries(sections))s.hidden=!visibleGroups.includes(id);
@@ -3712,16 +3714,20 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar :is(#r
 </style>
 
 <style id="risk-radius-factory-list-20261220">
-html body.risk-workspace #riskWorkspaceSidebar #rwsResults .radius-local-factories{margin:0 0 12px!important;padding:10px!important;box-shadow:none!important;background:#fff!important}
-#rwsResults .radius-local-factories .radius-section-heading{margin:0 0 5px!important;font-size:15px!important;font-weight:600!important}
-#rwsResults .radius-factory-status{font-size:12px;color:#666;margin:0 0 8px}
-html body.risk-workspace #rwsResults .radius-factory-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
-#rwsResults .radius-factory-grid>p{grid-column:1/-1}
-html body.risk-workspace #rwsResults .radius-factory-grid button.radius-factory-item{display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:stretch!important;gap:6px!important;min-width:0;min-height:93px!important;padding:9px!important;border:0!important;border-radius:8px!important;background:#F5F5F5!important;text-align:left!important;overflow-wrap:anywhere}
-#rwsResults .radius-factory-item .risk-radius-dist{align-self:flex-end;background:#A4DAF6!important;color:#172D3B!important;border-radius:8px;padding:4px 7px;font-size:12px}
-#rwsResults .radius-factory-pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:9px;font-size:12px}
-#rwsResults .radius-factory-pagination[hidden],#rwsResults .risk-radius-list[hidden],#rwsResults .risk-radius-listhead[hidden]{display:none!important}
-#rwsResults .radius-factory-pagination button{border:1px solid #D6DCE3;background:white;border-radius:6px;padding:5px 8px;color:#004B8D;font-size:12px}
-@container(max-width:510px){html body.risk-workspace #rwsResults .radius-factory-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html body.risk-workspace #riskWorkspaceSidebar :is(#rwsResults,#rwsRadiusFactories) .radius-local-factories{margin:0 0 12px!important;padding:10px!important;box-shadow:none!important;background:#fff!important}
+:is(#rwsResults,#rwsRadiusFactories) .radius-local-factories .radius-section-heading{margin:0 0 5px!important;font-size:15px!important;font-weight:600!important}
+:is(#rwsResults,#rwsRadiusFactories) .radius-factory-status{font-size:12px;color:#666;margin:0 0 8px}
+html body.risk-workspace :is(#rwsResults,#rwsRadiusFactories) .radius-factory-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+:is(#rwsResults,#rwsRadiusFactories) .radius-factory-grid>p{grid-column:1/-1}
+html body.risk-workspace :is(#rwsResults,#rwsRadiusFactories) .radius-factory-grid button.radius-factory-item{display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:stretch!important;gap:6px!important;min-width:0;min-height:93px!important;padding:9px!important;border:0!important;border-radius:8px!important;background:#F5F5F5!important;text-align:left!important;overflow-wrap:anywhere}
+:is(#rwsResults,#rwsRadiusFactories) .radius-factory-item .risk-radius-dist{align-self:flex-end;background:#A4DAF6!important;color:#172D3B!important;border-radius:8px;padding:4px 7px;font-size:12px}
+:is(#rwsResults,#rwsRadiusFactories) .radius-factory-pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:9px;font-size:12px}
+:is(#rwsResults,#rwsRadiusFactories) .radius-factory-pagination[hidden],:is(#rwsResults,#rwsRadiusFactories) .risk-radius-list[hidden],:is(#rwsResults,#rwsRadiusFactories) .risk-radius-listhead[hidden]{display:none!important}
+:is(#rwsResults,#rwsRadiusFactories) .radius-factory-pagination button{border:1px solid #D6DCE3;background:white;border-radius:6px;padding:5px 8px;color:#004B8D;font-size:12px}
+@container(max-width:510px){html body.risk-workspace :is(#rwsResults,#rwsRadiusFactories) .radius-factory-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+#rwsRadiusFactories .radius-local-factories .radius-section-heading[hidden]{display:none!important}
+#rwsRadiusFactories #riskRadiusFactoriesHost{min-width:0}
+html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-local-factories{margin:0!important;padding:0!important}
 </style>
 </body></html>
