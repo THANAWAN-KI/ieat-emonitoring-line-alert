@@ -3532,15 +3532,17 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSu
 @container(max-width:510px){html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 <style id="riskmap-support-card-text-palette">
-/* Reuse the established support-category palette, and add a fine contrast edge on white. */
+/* Dark, readable forms of the four existing palette colors. */
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card{--support-text-ink:#007D62}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support="hospital"],[data-support="cctv"],[data-support="waterWatch"]){--support-text-ink:#176F9A}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support="fire"],[data-extra-support="cem"]){--support-text-ink:#B43B62}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support="school"]{--support-text-ink:#8B6900}
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-glass-label,
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-support-metric :is(strong,.risk-glass-unit){
- color:var(--reference-accent,#02B18A)!important;
- -webkit-text-stroke:0.65px #404040;
- paint-order:stroke fill;
-}
-html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-support-metric strong{
- -webkit-text-stroke:0.9px #404040;
+ color:var(--support-text-ink)!important;
+ -webkit-text-stroke:0!important;
+ text-shadow:none!important;
+ paint-order:normal!important;
 }
 </style>
 </body></html>
