@@ -3222,7 +3222,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  toolbar.append(filters.querySelector('.risk-location-field'),filters.querySelector('.risk-radius-field'),actionRow);
  filters.append(toolbar);
  for(const id of ['riskLocationStatus','riskLocationResults']){const node=q('#'+id);if(node)filters.append(node);}
- const visibleGroups=['rwsSearch','rwsSupport','rwsContacts','rwsResults','rwsOverview','rwsFactory','rwsResources','rwsAnalytics','rwsMapOptions'];
+ const visibleGroups=['rwsSearch','rwsSupport','rwsContacts','rwsResults','rwsOverview'];
  for(const id of visibleGroups){if(sections[id])sidebar.append(sections[id]);}
  main.dataset.workspaceMode='gis';
  for(const [id,s] of Object.entries(sections))s.hidden=!visibleGroups.includes(id);
@@ -3231,11 +3231,11 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  function reveal(id){setPanel(true);const s=sections[id];if(s){if(s.tagName==='DETAILS')s.open=true;requestAnimationFrame(()=>s.scrollIntoView({block:'start',behavior:'smooth'}));}}
  toggle.addEventListener('click',()=>setPanel(!panelOpen));
  nav.addEventListener('click',e=>{const a=e.target.closest('[data-nav]');if(!a)return;e.preventDefault();setPanel(true);sidebar.scrollTop=0;});
- function fromHash(){const h=location.hash.slice(1);if(h==='risk')reveal('rwsFactory');else if(h==='support')reveal('rwsContacts');}
+ function fromHash(){const h=location.hash.slice(1);if(h==='risk')reveal('rwsOverview');else if(h==='support')reveal('rwsContacts');}
  setPanel(true);fromHash();window.addEventListener('hashchange',fromHash);
  function updateResultVisibility(){const active=!!q('#riskBufferResult')?.textContent.trim()||!!q('#riskNearest')?.textContent.trim();sections.rwsResults.dataset.empty=String(!active);resultPlaceholder.hidden=active;}
  if(result){new MutationObserver(updateResultVisibility).observe(result,{childList:true,subtree:true,characterData:true});updateResultVisibility();}
- document.addEventListener('click',e=>{if(e.target.closest('#emccLocalSidebar'))return;const a=e.target.closest('a[href="#support"],a[href="#risk"]');if(!a)return;e.preventDefault();reveal(a.getAttribute('href')==='#risk'?'rwsFactory':'rwsContacts');});
+ document.addEventListener('click',e=>{if(e.target.closest('#emccLocalSidebar'))return;const a=e.target.closest('a[href="#support"],a[href="#risk"]');if(!a)return;e.preventDefault();reveal(a.getAttribute('href')==='#risk'?'rwsOverview':'rwsContacts');});
  // On a narrow display, zoom-to-feature actions uncover the map without resetting data.
  sidebar.addEventListener('click',e=>{if(!matchMedia('(max-width:760px)').matches)return;if(e.target.closest('#rwsMapOptions [data-extra-support],.risk-radius-row,.risk-location-result,#riskPickIncident[aria-pressed="true"]'))setPanel(false);});
  // Print only the current report, even when the panel is collapsed.
@@ -3682,4 +3682,7 @@ html body.risk-workspace #riskWorkspaceSidebar .rws-section>.rws-content{display
 html body.risk-workspace #riskWorkspaceSidebar .rws-empty-result{margin:0;padding:8px 10px;color:#6F6F6F;font-size:12px}
 html body.risk-workspace #riskWorkspaceSidebar .rws-empty-result[hidden]{display:none!important}
 @media print{html body.risk-workspace #riskWorkspaceSidebar #rwsReport>.rws-section-heading{display:none!important}}
-</style></body></html>
+</style><style id="risk-workspace-remove-extra-panels">
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar :is(#rwsFactory,#rwsResources,#rwsAnalytics,#rwsMapOptions){display:none!important}
+</style>
+</body></html>
