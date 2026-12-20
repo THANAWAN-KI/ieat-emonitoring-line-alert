@@ -2578,6 +2578,33 @@ html body.risk-workspace #riskWorkspaceSidebar #riskReportCapture{max-width:100%
 @media(max-width:760px){html body.risk-workspace #riskWorkspace{grid-template-columns:0 minmax(0,1fr)!important}html body.risk-workspace #riskWorkspace #riskWorkspaceSidebar{position:absolute;z-index:1002;top:42px;bottom:0;left:0;width:min(94%,440px);height:auto;box-shadow:8px 0 22px #241a3630}#riskWorkspaceBar{padding:3px 8px}#riskWorkspaceBar .rws-title{font-size:12px}html body.risk-workspace #riskWorkspaceBar button{font-size:12px!important;padding:3px 7px!important}}
 @media print{html body.risk-workspace{height:auto!important;overflow:visible!important;display:block!important}html body.risk-workspace #riskWorkspace{display:block!important;overflow:visible!important;height:auto!important}html body.risk-workspace #riskWorkspaceSidebar{display:block!important;position:static!important;height:auto!important;width:100%!important;overflow:visible!important;padding:0!important;border:0!important}html body.risk-workspace #riskWorkspaceSidebar>.rws-section:not(#rwsReport),html body.risk-workspace #riskWorkspaceMap,html body.risk-workspace #riskWorkspaceBar,html body.risk-workspace #rwsReport>summary{display:none!important}html body.risk-workspace #rwsReport>.rws-content{display:block!important;padding:0!important}html body.risk-workspace #riskReportPanel{display:block!important;overflow:visible!important}html body.risk-workspace #riskReportCapture{overflow:visible!important}}
 </style>
+
+<style id="risk-workspace-navigation-rail">
+html body.risk-workspace #riskWorkspace{grid-template-columns:76px minmax(0,42fr) minmax(0,58fr)!important;grid-template-rows:42px minmax(0,1fr)!important}
+html body.risk-workspace #riskWorkspace[data-panel="closed"]{grid-template-columns:76px 0 minmax(0,1fr)!important}
+html body.risk-workspace #riskWorkspace #emccLocalSidebar{display:flex!important;position:relative!important;inset:auto!important;grid-column:1!important;grid-row:2!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:76px!important;min-width:0!important;max-width:none!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;padding:10px 5px!important;border:0!important;border-right:1px solid #E5E1EB!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;overflow:auto!important;z-index:1004!important}
+html body.risk-workspace #riskWorkspace #emccLocalSidebar>a[data-nav]{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:64px!important;min-width:0!important;max-width:64px!important;min-height:65px!important;height:auto!important;padding:7px 3px!important;margin:0!important;border:0!important;border-radius:9px!important;color:#68636F!important;background:transparent!important;text-decoration:none!important;font-size:10px!important;font-weight:400!important;text-align:center!important;line-height:1.2!important;white-space:normal!important;box-shadow:none!important}
+html body.risk-workspace #riskWorkspace #emccLocalSidebar>a[data-nav] .nav-icon{width:23px!important;height:23px!important;min-width:23px!important;flex:none!important;fill:none!important;stroke:currentColor!important;display:block!important}
+html body.risk-workspace #riskWorkspace #emccLocalSidebar>a[data-nav] span{display:block!important;white-space:normal!important;line-height:1.25!important;color:inherit!important}
+html body.risk-workspace #riskWorkspace #emccLocalSidebar>a[data-nav]:hover{background:#F0EBF8!important;color:#7655B5!important}
+html body.risk-workspace #riskWorkspace #emccLocalSidebar>a[data-nav][aria-current="page"]{background:#7655B5!important;color:#fff!important}
+html body.risk-workspace #riskWorkspace #emccLocalSidebar>a[data-nav]:focus-visible{outline:2px solid #7655B5!important;outline-offset:1px!important}
+html body.risk-workspace #riskWorkspace #riskWorkspaceSidebar{grid-column:2!important}
+html body.risk-workspace #riskWorkspaceMap{grid-column:3!important}
+html body.risk-workspace #riskWorkspaceSidebar>.rws-section[hidden]{display:none!important}
+html body.risk-workspace #riskWorkspaceSidebar #rwsResults:has(#riskOverviewBufferOutput:has(#riskBufferResult:empty):has(#riskNearest:empty)){display:none!important}
+html body.risk-workspace #riskWorkspaceSidebar #rwsResults:has(#riskOverviewBufferOutput:empty){display:none!important}
+html body.risk-workspace #riskWorkspaceSidebar #filters .field:has(>select:is(#riskProvince,#group)){display:flex!important}
+html body.risk-workspace #riskWorkspaceSidebar .risk-base-kpis article:nth-child(n){background:#fff!important;border:1px solid #EAE7EF!important;color:#333!important;box-shadow:0 2px 6px #24203609!important}
+html body.risk-workspace #riskWorkspaceSidebar .risk-base-kpis article:nth-child(n) strong{color:var(--kpi-accent,#333)!important}
+html body.risk-workspace #riskWorkspaceSidebar .risk-base-kpis article:nth-child(n) .executive-kpi-icon{background:#F4F1F8!important;color:var(--kpi-accent,#7655B5)!important}
+html body.risk-workspace #riskWorkspaceSidebar #filters .search-row button{background:#7655B5!important;color:#fff!important;border-color:#7655B5!important}
+html body.risk-workspace #riskWorkspaceSidebar #filters #reset{background:#fff!important;color:#65508D!important;border:1px solid #DDD6E8!important}
+html body.risk-workspace #riskWorkspaceSidebar .risk-buffer-tools button{border-radius:6px!important;background:#fff!important;border:1px solid #E0DCE7!important;color:#51485F!important;font-size:12px!important;min-height:32px!important}
+html body.risk-workspace #riskWorkspaceSidebar .risk-buffer-tools button[aria-pressed="true"]{background:#7655B5!important;color:#fff!important}
+@media(max-width:760px){html body.risk-workspace #riskWorkspace,html body.risk-workspace #riskWorkspace[data-panel="closed"]{grid-template-columns:58px 0 minmax(0,1fr)!important}html body.risk-workspace #riskWorkspace #emccLocalSidebar{width:58px!important;padding:6px 2px!important;gap:4px!important}html body.risk-workspace #riskWorkspace #emccLocalSidebar>a[data-nav]{width:52px!important;min-height:61px!important;font-size:9px!important}html body.risk-workspace #riskWorkspace #riskWorkspaceSidebar{left:58px!important;width:min(calc(100% - 58px),440px)!important;z-index:1003!important}}
+@media print{html body.risk-workspace #riskWorkspace #emccLocalSidebar{display:none!important}html body.risk-workspace #riskWorkspaceSidebar #rwsReport{display:block!important}}
+</style>
 <script id="risk-workspace-single-page-controller">
 (()=>{
  if(document.documentElement.classList.contains('emcc-contour-maponly')||new URLSearchParams(location.search).get('maponly')==='contour'||new URLSearchParams(location.search).get('hazard')==='fire')return;
@@ -2590,7 +2617,7 @@ html body.risk-workspace #riskWorkspaceSidebar #riskReportCapture{max-width:100%
  function group(id,title,open,...nodes){const section=document.createElement('details');section.className='rws-section';section.id=id;section.open=open;const summary=document.createElement('summary');summary.textContent=title;const content=document.createElement('div');content.className='rws-content';for(const n of nodes)if(n)content.append(n);section.append(summary,content);sidebar.append(section);sections[id]=section;return content;}
  const search=group('rwsSearch','ค้นหาและวิเคราะห์พื้นที่',true,filters,q('.risk-buffer-tools'));
  // Keep the existing radius and point controls; move results above the national overview.
- const result=q('#riskOverviewBufferOutput');if(result)search.append(result);
+ const result=q('#riskOverviewBufferOutput');group('rwsResults','ผลการวิเคราะห์พื้นที่',true,result);
  group('rwsOverview','ภาพรวมความเสี่ยง',true,q('.risk-base-kpis'),q('.risk-kpi-row'));
  const support=q('.risk-support-row');group('rwsSupport','ข้อมูลสนับสนุนการรับมือเหตุฉุกเฉิน',true,support);
  group('rwsMapOptions','ข้อมูลแผนที่และภูมิภาค',false,q('.risk-map-mode'),q('#estateMapContext'),q('.estate-map-key'),q('.map-context-note'),q('.risk-region-column'));
@@ -2603,23 +2630,34 @@ html body.risk-workspace #riskWorkspaceSidebar #riskReportCapture{max-width:100%
  // Existing node IDs, event listeners and the Leaflet map instance stay intact.
  oldGrid.hidden=true;oldGrid.style.setProperty('display','none','important');
  const oldPair=q('.risk-detail-pair');if(oldPair){oldPair.hidden=true;oldPair.style.setProperty('display','none','important');}
- if(nav)nav.hidden=true;
- main.id='riskWorkspace';main.prepend(bar,sidebar,mapHost);document.body.classList.add('risk-workspace');document.body.dataset.riskView='overview';
+ if(nav){nav.hidden=false;nav.classList.add('risk-workspace-rail');nav.setAttribute('data-html2canvas-ignore','true');nav.querySelector('[data-nav="gis"] span').textContent='วิเคราะห์';}
+ main.id='riskWorkspace';main.prepend(bar,nav,sidebar,mapHost);document.body.classList.add('risk-workspace');document.body.dataset.riskView='overview';
  const toggle=q('#riskWorkspaceToggle');let panelOpen=true;
  const resize=()=>requestAnimationFrame(()=>{const map=window.emccRiskPlacesMap?.();if(map){map.invalidateSize({pan:false,debounceMoveend:true});}window.dispatchEvent(new Event('resize'));});
  function setPanel(open){panelOpen=open;sidebar.hidden=!open;main.dataset.panel=open?'open':'closed';toggle.setAttribute('aria-expanded',String(open));toggle.querySelector('span').textContent=open?'ปิดแถบข้อมูล':'เปิดแถบข้อมูล';toggle.querySelector('path').setAttribute('d',open?'M9 4v16M15 9l-3 3 3 3':'M9 4v16M12 9l3 3-3 3');resize();}
- function reveal(id){setPanel(true);const s=sections[id];if(s){s.open=true;requestAnimationFrame(()=>s.scrollIntoView({block:'start',behavior:'smooth'}));}}
+
+ const modes={
+  overview:{title:'ภาพรวมความเสี่ยง',groups:['rwsOverview','rwsAnalytics']},
+  gis:{title:'วิเคราะห์พื้นที่',groups:['rwsSearch','rwsResults','rwsOverview','rwsSupport','rwsMapOptions']},
+  risk:{title:'ข้อมูลความเสี่ยง',groups:['rwsResults','rwsOverview','rwsFactory','rwsAnalytics']},
+  support:{title:'ข้อมูลสนับสนุน',groups:['rwsResults','rwsSupport','rwsContacts','rwsResources']},
+  reports:{title:'รายงานข้อมูลความเสี่ยง',groups:['rwsReport']}
+ };
+ let activeMode='gis';
+ function setMode(mode,writeHash=false){if(!modes[mode])mode='gis';activeMode=mode;const m=modes[mode];main.dataset.workspaceMode=mode;for(const [id,s] of Object.entries(sections))s.hidden=!m.groups.includes(id);nav.querySelectorAll('a[data-nav]').forEach(a=>{const selected=a.dataset.nav===mode;if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');a.title=a.textContent.trim();a.setAttribute('aria-label',a.title);});q('#riskWorkspaceBar .rws-title').textContent=m.title;if(mode==='reports')sections.rwsReport.open=true;if(mode==='risk')sections.rwsFactory.open=true;if(mode==='support'){sections.rwsSupport.open=true;sections.rwsContacts.open=true;}if(mode==='overview')sections.rwsAnalytics.open=true;setPanel(true);sidebar.scrollTop=0;if(writeHash&&location.hash!=='#'+mode){history.replaceState(null,'','#'+mode);}}
+ function reveal(id){const mode=Object.keys(modes).find(k=>modes[k].groups.includes(id));setMode(mode||'gis',true);const s=sections[id];if(s){s.open=true;requestAnimationFrame(()=>s.scrollIntoView({block:'start',behavior:'smooth'}));}}
  toggle.addEventListener('click',()=>setPanel(!panelOpen));
- q('#riskWorkspaceReport').addEventListener('click',()=>reveal('rwsReport'));
- function fromHash(){const h=location.hash.slice(1);const targets={risk:'rwsFactory',support:'rwsSupport',reports:'rwsReport'};if(targets[h])reveal(targets[h]);}
- window.addEventListener('hashchange',fromHash);setPanel(true);fromHash();
- document.addEventListener('click',e=>{const a=e.target.closest('a[href="#support"],a[href="#risk"],a[href="#reports"]');if(!a)return;const target={'#support':'rwsSupport','#risk':'rwsFactory','#reports':'rwsReport'}[a.getAttribute('href')];if(target){e.preventDefault();reveal(target);}});
+ nav.addEventListener('click',e=>{const a=e.target.closest('[data-nav]');if(!a)return;e.preventDefault();if(a.dataset.nav===activeMode&&!panelOpen){setPanel(true);return;}setMode(a.dataset.nav,true);});
+ q('#riskWorkspaceReport').addEventListener('click',()=>setMode('reports',true));
+ function fromHash(){const h=location.hash.slice(1);setMode(modes[h]?h:'gis');}
+ window.addEventListener('hashchange',fromHash);fromHash();
+ document.addEventListener('click',e=>{if(e.target.closest('#emccLocalSidebar'))return;const a=e.target.closest('a[href="#support"],a[href="#risk"],a[href="#reports"]');if(!a)return;const target={'#support':'rwsSupport','#risk':'rwsFactory','#reports':'rwsReport'}[a.getAttribute('href')];if(target){e.preventDefault();setMode(a.getAttribute('href').slice(1),true);sections[target].open=true;}});
  // On a narrow display, zoom-to-feature actions uncover the map without resetting data.
  sidebar.addEventListener('click',e=>{if(!matchMedia('(max-width:760px)').matches)return;if(e.target.closest('[data-support],[data-extra-support],.risk-radius-row,.risk-location-result,#riskPickIncident[aria-pressed="true"]'))setPanel(false);});
  // Print only the current report, even when the panel is collapsed.
- let printWasHidden=false,printReportWasOpen=false;
- window.addEventListener('beforeprint',()=>{printWasHidden=sidebar.hidden;printReportWasOpen=sections.rwsReport.open;sidebar.hidden=false;sections.rwsReport.open=true;});
- window.addEventListener('afterprint',()=>{sidebar.hidden=printWasHidden;sections.rwsReport.open=printReportWasOpen;resize();});
+ let printWasHidden=false,printReportWasOpen=false,printReportWasHidden=false;
+ window.addEventListener('beforeprint',()=>{printWasHidden=sidebar.hidden;printReportWasOpen=sections.rwsReport.open;printReportWasHidden=sections.rwsReport.hidden;sidebar.hidden=false;sections.rwsReport.hidden=false;sections.rwsReport.open=true;});
+ window.addEventListener('afterprint',()=>{sidebar.hidden=printWasHidden;sections.rwsReport.open=printReportWasOpen;sections.rwsReport.hidden=printReportWasHidden;resize();});
  resize();
 })();
 </script>
