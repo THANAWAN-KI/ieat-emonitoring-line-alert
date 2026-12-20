@@ -2678,7 +2678,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsCharts #riskOverviewCharts{gr
  function group(id,title,open,...nodes){const section=document.createElement('details');section.className='rws-section';section.id=id;section.open=open;const summary=document.createElement('summary');summary.textContent=title;const content=document.createElement('div');content.className='rws-content';for(const n of nodes)if(n)content.append(n);section.append(summary,content);sidebar.append(section);sections[id]=section;return content;}
  group('rwsOverview','ภาพรวมพื้นที่',true,q('.risk-base-kpis'));
  const bufferTools=q('.risk-buffer-tools'),reset=q('#reset');const search=group('rwsSearch','ค้นหาและวิเคราะห์พื้นที่',true,filters,bufferTools);if(reset&&bufferTools)bufferTools.append(reset);
- const result=q('#riskOverviewBufferOutput');group('rwsResults','ผลการวิเคราะห์เบื้องต้นในรัศมี',true,result);
+ const result=filters.querySelector('#riskOverviewBufferOutput');group('rwsResults','ผลการวิเคราะห์เบื้องต้นในรัศมี',true,result);
  const support=q('.risk-support-row');group('rwsSupport','ข้อมูลสนับสนุนการรับมือเหตุฉุกเฉิน',true,support);
  group('rwsCharts','สถิติกลุ่มโรงงานความเสี่ยง',false,q('.risk-kpi-row'));
  group('rwsMapOptions','ข้อมูลแผนที่และภูมิภาค',false,q('.risk-map-mode'),q('#estateMapContext'),q('.estate-map-key'),q('.map-context-note'),q('.risk-region-column'));
