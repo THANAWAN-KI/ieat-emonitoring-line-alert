@@ -3775,7 +3775,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace{
  --rm-ink:#1D1918;--rm-green-dark:#356A08;--rm-red-dark:#A00808;
 }
 /* Buttons retain their existing sizes, rounding and actions. */
-html:not(.emcc-contour-maponly) body.risk-workspace :is(button,[role="button"],.leaflet-control-zoom a,#rwsContacts .directory-phone a){border:1px solid #000!important;box-sizing:border-box!important}
+html:not(.emcc-contour-maponly) body.risk-workspace :is(button,[role="button"],.leaflet-control-zoom a,#rwsContacts .directory-phone a):not(.leaflet-marker-icon,.leaflet-interactive){border:1px solid #000!important;box-sizing:border-box!important}
 html:not(.emcc-contour-maponly) body.risk-workspace :is(button,[role="button"]):focus-visible{outline:2px solid #000!important;outline-offset:2px!important}
 html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis .executive-kpi-icon{display:none!important}
 html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis article{justify-content:center!important}
@@ -3803,6 +3803,28 @@ html:not(.emcc-contour-maponly) body.risk-workspace :is(#rwsContacts .directory-
 html:not(.emcc-contour-maponly) body.risk-workspace #rwsContacts #riskSupportDetails .support-detail-row:disabled .support-list-badge{background:var(--rm-gray)!important;color:#666!important}
 html:not(.emcc-contour-maponly) body.risk-workspace :is(.support-detail-pages,.directory-pagination,.radius-factory-pagination) button{color:var(--rm-ink)!important;background:white!important}
 html:not(.emcc-contour-maponly) body.risk-workspace #map :is(.rws-map-risk-tabs button,.risk-map-quick-btn)[aria-pressed="true"],html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-map-quick-btn[aria-expanded="true"]{background:var(--rm-yellow)!important;color:var(--rm-ink)!important}
+}
+</style>
+
+<style id="riskmap-compact-navigation-and-kpi-cards">
+@layer riskReferencePalette{
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsContacts :is(.directory-pagination,.support-detail-pages),
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .radius-factory-pagination{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;margin:8px 0 0!important;padding:0!important;flex-wrap:wrap}
+html:not(.emcc-contour-maponly) body.risk-workspace :is(.directory-pagination,.support-detail-pages,.radius-factory-pagination)[hidden]{display:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace :is(.directory-pagination,.support-detail-pages,.radius-factory-pagination) button{min-width:0!important;width:auto!important;min-height:26px!important;height:26px!important;border:1px solid #000!important;border-radius:8px!important;padding:3px 8px!important;font-size:11px!important;font-weight:500!important;line-height:1.2!important;box-shadow:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace :is(.directory-pagination,.support-detail-pages,.radius-factory-pagination) span{color:#454545!important;font-size:11px!important;white-space:nowrap}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis{gap:10px!important;align-items:stretch!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis article:nth-child(n){min-height:92px!important;border:1px solid #000!important;border-radius:10px!important;box-shadow:none!important;justify-content:center!important;padding:10px!important;text-align:left!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis article:nth-child(1){background:color-mix(in srgb,var(--rm-green) 16%,white)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis article:nth-child(2){background:color-mix(in srgb,var(--rm-yellow) 26%,white)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis article:nth-child(3){background:color-mix(in srgb,var(--rm-pink) 35%,white)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis .executive-kpi-copy{gap:4px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis .executive-kpi-label{order:-1!important;font-size:12px!important;font-weight:400!important;line-height:1.35!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis .executive-kpi-copy strong:not([hidden]){order:0!important;font-size:25px!important;font-weight:600!important;line-height:1.1!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis small{order:1!important;font-size:11px!important;line-height:1.25!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-overview-track{height:8px!important;box-sizing:border-box!important;border:1px solid #000!important;border-radius:5px!important;overflow:hidden!important;background:var(--rm-gray)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-overview-track i{height:100%!important;border-radius:3px!important}
+@container(max-width:460px){html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis .executive-kpi-copy strong:not([hidden]){font-size:20px!important}}
 }
 </style>
 </body></html>
