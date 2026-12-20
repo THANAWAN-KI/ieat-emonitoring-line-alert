@@ -6,14 +6,14 @@
   const map=hooks.map, coverage=document.getElementById('coverageMap'), header=coverage?.querySelector('.risk-map-header');
   if(!header)return;
   const categories={
-    hospital:{label:'โรงพยาบาลและสถานพยาบาล',key:'hospital',color:'#CE1141'},
-    school:{label:'สถานศึกษา',key:'school',color:'#FFDD00'},
-    worship:{label:'วัดและศาสนสถาน',key:'worship',color:'#E76829',path:'M3 21h18M5 21v-8l7-5 7 5v8M8 11V7l4-5 4 5v4M10 21v-5h4v5'},
-    police:{label:'สถานีตำรวจ',key:'police',color:'#004B8D'},
-    fire:{label:'สถานีดับเพลิง',key:'fire',color:'#E76829'},
-    community:{label:'ชุมชน',key:'community',color:'#199051'},
-    retail:{label:'ร้านค้าและตลาด',key:'retail',color:'#0082CA',path:'M3 10h18L19 4H5zM5 10v10h14V10M8 20v-7h8v7'},
-    landmark:{label:'สถานที่สำคัญ',key:'landmark',color:'#004B8D',path:'M12 2c-4 0-7 3-7 7 0 5 7 12 7 12s7-7 7-12c0-4-3-7-7-7zM12 7v4m-2-2h4'}
+    hospital:{label:'โรงพยาบาลและสถานพยาบาล',key:'hospital',color:'#E3433B'},
+    school:{label:'สถานศึกษา',key:'school',color:'#F5D526'},
+    worship:{label:'วัดและศาสนสถาน',key:'worship',color:'#F47A2A',path:'M3 21h18M5 21v-8l7-5 7 5v8M8 11V7l4-5 4 5v4M10 21v-5h4v5'},
+    police:{label:'สถานีตำรวจ',key:'police',color:'#292929'},
+    fire:{label:'สถานีดับเพลิง',key:'fire',color:'#F47A2A'},
+    community:{label:'ชุมชน',key:'community',color:'#21BE70'},
+    retail:{label:'ร้านค้าและตลาด',key:'retail',color:'#A992F2',path:'M3 10h18L19 4H5zM5 10v10h14V10M8 20v-7h8v7'},
+    landmark:{label:'สถานที่สำคัญ',key:'landmark',color:'#292929',path:'M12 2c-4 0-7 3-7 7 0 5 7 12 7 12s7-7 7-12c0-4-3-7-7-7zM12 7v4m-2-2h4'}
   };
   const selected=new Set(Object.keys(categories));
   let snapshot=null, loading=false, failed=false, frame=0;
@@ -21,7 +21,7 @@
   const attr='© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (POI)';
   const qs=id=>document.getElementById(id);
   const style=document.createElement('style');
-  style.textContent='#emccOsmPlacesBtn{border:1px solid #004B8D!important;background:#fff!important;color:#004B8D!important;border-radius:5px!important;min-height:34px!important;padding:5px 9px!important;font-size:13px!important;white-space:nowrap}#emccOsmPanel[hidden]{display:none!important}#emccOsmPanel{position:fixed;left:74px;top:90px;width:min(330px,calc(100vw - 90px));max-height:calc(100dvh - 110px);overflow:auto;background:#fff;border:1px solid #b5c1c7;border-radius:7px;padding:13px;z-index:30006;color:#333;font:400 14px/1.5 Sarabun,Tahoma,sans-serif;box-shadow:0 4px 12px #263c5022}#emccOsmPanel .osm-row{display:flex;align-items:center;gap:8px;margin:5px 0}#emccOsmPanel .osm-row input{width:16px;height:16px;accent-color:#004B8D}#emccOsmPanel .osm-count{margin-left:auto}#emccOsmPanel .osm-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}#emccOsmPanel button{min-height:32px!important;border:1px solid #004B8D!important;border-radius:4px!important;background:#fff!important;color:#004B8D!important;padding:4px 9px!important;font-size:13px!important}#emccOsmPanel .osm-note{font-size:12px;color:#59666f;margin:7px 0}#emccOsmPanel .osm-divider{border-top:1px solid #dce2e6;margin:8px 0}#emccOsmPanel a{color:#004B8D;text-decoration:underline} .emcc-osm-custom,.emcc-osm-cluster{background:none!important;border:0!important} .emcc-osm-cluster span{display:grid;place-items:center;width:28px;height:28px;border:2px solid #fff;background:#004B8D;color:white;border-radius:50%;font-size:12px;box-shadow:0 1px 3px #0005} @media(max-width:760px){#emccOsmPanel{left:8px;top:auto;bottom:8px;width:calc(100vw - 16px);max-height:60dvh}#emccOsmPlacesBtn{font-size:11px!important;padding:4px!important}}';
+  style.textContent='#emccOsmPlacesBtn{border:1px solid #292929!important;background:#FFFFFF!important;color:#292929!important;border-radius:5px!important;min-height:34px!important;padding:5px 9px!important;font-size:13px!important;white-space:nowrap}#emccOsmPanel[hidden]{display:none!important}#emccOsmPanel{position:fixed;left:74px;top:90px;width:min(330px,calc(100vw - 90px));max-height:calc(100dvh - 110px);overflow:auto;background:#FFFFFF;border:1px solid #BEBEBE;border-radius:7px;padding:13px;z-index:30006;color:#171717;font:400 14px/1.5 Sarabun,Tahoma,sans-serif;box-shadow:0 4px 12px #2A273322}#emccOsmPanel .osm-row{display:flex;align-items:center;gap:8px;margin:5px 0}#emccOsmPanel .osm-row input{width:16px;height:16px;accent-color:#292929}#emccOsmPanel .osm-count{margin-left:auto}#emccOsmPanel .osm-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}#emccOsmPanel button{min-height:32px!important;border:1px solid #292929!important;border-radius:4px!important;background:#FFFFFF!important;color:#292929!important;padding:4px 9px!important;font-size:13px!important}#emccOsmPanel .osm-note{font-size:12px;color:#646464;margin:7px 0}#emccOsmPanel .osm-divider{border-top:1px solid #E1E1E1;margin:8px 0}#emccOsmPanel a{color:#292929;text-decoration:underline} .emcc-osm-custom,.emcc-osm-cluster{background:none!important;border:0!important} .emcc-osm-cluster span{display:grid;place-items:center;width:28px;height:28px;border:2px solid #FFFFFF;background:#292929;color:white;border-radius:50%;font-size:12px;box-shadow:0 1px 3px #0005} @media(max-width:760px){#emccOsmPanel{left:8px;top:auto;bottom:8px;width:calc(100vw - 16px);max-height:60dvh}#emccOsmPlacesBtn{font-size:11px!important;padding:4px!important}}';
   document.head.append(style);
   const open=document.createElement('button');open.type='button';open.id='emccOsmPlacesBtn';open.textContent='สถานที่สำคัญบางปู';open.setAttribute('aria-expanded','false');
   const full=qs('riskFullMap');header.insertBefore(open,full?.parentElement===header?full:null);
@@ -73,7 +73,7 @@
         m.on('click',()=>{if(map.getZoom()<17){map.setView(b.getCenter(),Math.min(18,map.getZoom()+2));return;}
           const node=document.createElement('div');node.append(text('strong','สถานที่ใกล้เคียง '+fs.length+' แห่ง'));
           node.style.maxHeight='230px';node.style.overflow='auto';
-          for(const f of fs){const btn=text('button',getName(f));btn.type='button';btn.style.cssText='display:block;margin:4px 0;text-align:left;background:white;border:1px solid #ddd;font-size:13px';btn.addEventListener('click',()=>m.setPopupContent(popup(f)));node.append(btn);}
+          for(const f of fs){const btn=text('button',getName(f));btn.type='button';btn.style.cssText='display:block;margin:4px 0;text-align:left;background:white;border:1px solid #DDDDDD;font-size:13px';btn.addEventListener('click',()=>m.setPopupContent(popup(f)));node.append(btn);}
           m.bindPopup(node).openPopup();});m.addTo(points);
       }
     }
