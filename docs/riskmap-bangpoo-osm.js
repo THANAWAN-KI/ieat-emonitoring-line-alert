@@ -8,12 +8,12 @@
   const categories={
     hospital:{label:'โรงพยาบาลและสถานพยาบาล',key:'hospital',color:'#CE1141'},
     school:{label:'สถานศึกษา',key:'school',color:'#FFDD00'},
-    worship:{label:'วัดและศาสนสถาน',color:'#E76829',path:'M3 21h18M5 21v-8l7-5 7 5v8M8 11V7l4-5 4 5v4M10 21v-5h4v5'},
+    worship:{label:'วัดและศาสนสถาน',key:'worship',color:'#E76829',path:'M3 21h18M5 21v-8l7-5 7 5v8M8 11V7l4-5 4 5v4M10 21v-5h4v5'},
     police:{label:'สถานีตำรวจ',key:'police',color:'#004B8D'},
     fire:{label:'สถานีดับเพลิง',key:'fire',color:'#E76829'},
     community:{label:'ชุมชน',key:'community',color:'#199051'},
-    retail:{label:'ร้านค้าและตลาด',color:'#0082CA',path:'M3 10h18L19 4H5zM5 10v10h14V10M8 20v-7h8v7'},
-    landmark:{label:'สถานที่สำคัญ',color:'#004B8D',path:'M12 2c-4 0-7 3-7 7 0 5 7 12 7 12s7-7 7-12c0-4-3-7-7-7zM12 7v4m-2-2h4'}
+    retail:{label:'ร้านค้าและตลาด',key:'retail',color:'#0082CA',path:'M3 10h18L19 4H5zM5 10v10h14V10M8 20v-7h8v7'},
+    landmark:{label:'สถานที่สำคัญ',key:'landmark',color:'#004B8D',path:'M12 2c-4 0-7 3-7 7 0 5 7 12 7 12s7-7 7-12c0-4-3-7-7-7zM12 7v4m-2-2h4'}
   };
   const selected=new Set(Object.keys(categories));
   let snapshot=null, loading=false, failed=false, frame=0;
