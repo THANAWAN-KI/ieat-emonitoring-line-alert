@@ -3767,4 +3767,42 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailStatus
 html body.risk-workspace #riskWorkspaceSidebar #rwsContacts .contact-directory-card{min-height:82px!important;justify-content:flex-start!important;gap:7px!important}
 html body.risk-workspace #riskWorkspaceSidebar #rwsContacts .directory-phone{justify-content:flex-start!important}
 </style>
+
+<style id="riskmap-reference-color-palette-20261220">
+@layer riskReferencePalette{
+html:not(.emcc-contour-maponly) body.risk-workspace{
+ --rm-red:#C50909;--rm-pink:#E9A2A2;--rm-yellow:#F9E382;--rm-green:#58A90D;--rm-gray:#F1F1F1;
+ --rm-ink:#1D1918;--rm-green-dark:#356A08;--rm-red-dark:#A00808;
+}
+/* Buttons retain their existing sizes, rounding and actions. */
+html:not(.emcc-contour-maponly) body.risk-workspace :is(button,[role="button"],.leaflet-control-zoom a,#rwsContacts .directory-phone a){border:1px solid #000!important;box-sizing:border-box!important}
+html:not(.emcc-contour-maponly) body.risk-workspace :is(button,[role="button"]):focus-visible{outline:2px solid #000!important;outline-offset:2px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis .executive-kpi-icon{display:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-base-kpis article{justify-content:center!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[data-risk-tile="twelve"]{--rws-rank-color:var(--rm-green)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[data-risk-tile="psm"]{--rws-rank-color:var(--rm-yellow)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[data-risk-tile="fire"]{--rws-rank-color:var(--rm-red)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-overview-bar[data-overview-group="twelve"]{--risk-bar-color:var(--rm-green)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-overview-bar[data-overview-group="psm"]{--risk-bar-color:var(--rm-yellow)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-overview-bar[data-overview-group="fire"]{--risk-bar-color:var(--rm-red)!important;background:color-mix(in srgb,var(--rm-pink) 35%,white)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-overview-track{background:var(--rm-gray)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-overview-track i{background:var(--risk-bar-color)!important;box-shadow:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-overview-donut{background:conic-gradient(var(--rm-red) 0 var(--risk-donut-value),var(--rm-green) var(--risk-donut-value) 100%)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-donut-key span:first-child i{background:var(--rm-red)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .risk-donut-key span:last-child i{background:var(--rm-green)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-rank-count{background:color-mix(in srgb,var(--rws-rank-color) 55%,white)!important;color:var(--rm-ink)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsSearch :is(#riskLocationFind,#riskSearchAnalyze){background:var(--rm-yellow)!important;color:var(--rm-ink)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsSearch :is(#reset,#riskPickIncident){background:color-mix(in srgb,var(--rm-green) 32%,white)!important;color:var(--rm-ink)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskOverviewPng{background:var(--rm-pink)!important;color:var(--rm-ink)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsSupport .risk-support-metric strong{color:var(--rm-green-dark)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsSupport :is([data-support="fire"],[data-support="hospital"],[data-support="cem"],[data-extra-support="cem"]) .risk-support-metric strong{color:var(--rm-red-dark)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsSupport .risk-glass-card[aria-pressed="true"]{background:color-mix(in srgb,var(--rm-yellow) 35%,white)!important;outline:2px solid #000!important;outline-offset:-2px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsSupport .risk-glass-card:hover:not([aria-pressed="true"]){background:#F7F7F7!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsContacts #contactCategories button[aria-pressed="true"]{background:var(--rm-yellow)!important;color:var(--rm-ink)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace :is(#rwsContacts .directory-phone a,#rwsContacts .directory-actions button,#rwsContacts .support-list-badge,#rwsRadiusFactories .risk-radius-dist,#rwsResults .risk-radius-dist){background:color-mix(in srgb,var(--rm-green) 30%,white)!important;color:var(--rm-ink)!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsContacts #riskSupportDetails .support-detail-row:disabled .support-list-badge{background:var(--rm-gray)!important;color:#666!important}
+html:not(.emcc-contour-maponly) body.risk-workspace :is(.support-detail-pages,.directory-pagination,.radius-factory-pagination) button{color:var(--rm-ink)!important;background:white!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map :is(.rws-map-risk-tabs button,.risk-map-quick-btn)[aria-pressed="true"],html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-map-quick-btn[aria-expanded="true"]{background:var(--rm-yellow)!important;color:var(--rm-ink)!important}
+}
+</style>
 </body></html>
