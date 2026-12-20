@@ -3416,4 +3416,35 @@ html body.risk-workspace #map .leaflet-control-zoom-out::after{content:'−'!imp
  var observer=new MutationObserver(function(){removeUnwantedRail();});
  if(document.documentElement)observer.observe(document.documentElement,{childList:true,subtree:true});
 })();
-</script></body></html>
+</script>
+<style id="riskmap-search-four-buttons-soft-palette">
+/* Only the four visible search / analysis controls. */
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters :is(#riskLocationFind,#riskSearchAnalyze),
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch :is(#riskPickIncident,#reset){
+  box-sizing:border-box!important;
+  border:1px solid #000000!important;
+  color:#1D1918!important;
+  box-shadow:none!important;
+  background-image:none!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters :is(#riskLocationFind,#riskSearchAnalyze){
+  background-color:#FFF6C4!important;
+  background-color:color-mix(in srgb,#FFE457 35%,white)!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch :is(#riskPickIncident,#reset){
+  background-color:#C7EEE5!important;
+  background-color:color-mix(in srgb,#02B18A 22%,white)!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters :is(#riskLocationFind,#riskSearchAnalyze):hover{
+  background-color:#FFF2AB!important;
+  background-color:color-mix(in srgb,#FFE457 50%,white)!important;
+  border-color:#000000!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch :is(#riskPickIncident,#reset):hover,
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskPickIncident[aria-pressed="true"]{
+  background-color:#9AE0D0!important;
+  background-color:color-mix(in srgb,#02B18A 40%,white)!important;
+  border-color:#000000!important;
+}
+</style>
+</body></html>
