@@ -3111,6 +3111,14 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  const bufferTools=q('.risk-buffer-tools'),reset=q('#reset');const search=group('rwsSearch','ค้นหาและวิเคราะห์พื้นที่',true,filters,bufferTools);if(reset&&bufferTools)bufferTools.append(reset);
  const result=filters.querySelector('#riskOverviewBufferOutput');group('rwsResults','ผลการวิเคราะห์เบื้องต้นในรัศมี',true,result);
  const support=q('.risk-support-row'),office=q('[data-extra-support="office"]'),parcel=q('[data-extra-support="parcel"]');group('rwsSupport','ข้อมูลสนับสนุนตามพื้นที่ที่เลือก',true,support);
+// Compact the 12 support cards without changing their existing IDs or click handlers.
+ const supportUnits={hospital:'แห่ง',fire:'สถานี',police:'สถานี',community:'พื้นที่',hydrant:'ตำแหน่ง',cctv:'ตำแหน่ง',waterWatch:'จุด',school:'แห่ง',communityRisk:'พื้นที่',aqm:'สถานี',wqm:'สถานี',cem:'จุดตรวจวัด'};
+ for(const card of support.querySelectorAll('#supportGlassSummary .support-glass-grid > button.risk-glass-card')){
+  const key=card.dataset.support||card.dataset.extraSupport; if(!Object.prototype.hasOwnProperty.call(supportUnits,key))continue;
+  const count=card.querySelector('strong'),unit=card.querySelector('.risk-glass-unit');if(!count||!unit)continue;
+  unit.textContent=supportUnits[key];const metric=document.createElement('span');metric.className='risk-support-metric';
+  card.insertBefore(metric,count);metric.append(count,unit);
+ }
  
  const layerCards=document.createElement('div');layerCards.className='rws-layer-cards';if(office){office.querySelector('.risk-glass-label').textContent='จุดตัวแทนนิคมฯ';layerCards.append(office);}if(parcel)layerCards.append(parcel);
  group('rwsMapOptions','ชั้นข้อมูลแผนที่และภูมิภาค',false,q('.risk-map-mode'),q('#estateMapContext'),q('.estate-map-key'),q('.map-context-note'),q('.risk-region-column'),layerCards);
@@ -3500,5 +3508,27 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSe
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskPickIncident{
  display:none!important;
 }
+</style>
+<style id="riskmap-support-cards-four-columns">
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card{
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:stretch!important;
+ min-width:0!important;width:100%!important;min-height:78px!important;height:auto!important;padding:10px!important;gap:6px!important;
+ border:1px solid #000000!important;border-radius:9px!important;box-shadow:none!important;background:#FFFFFF!important;text-align:left!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .kpi-card-head{
+ display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;min-height:0!important;height:auto!important;
+ padding:0!important;margin:0!important;gap:0!important;width:100%!important;background:transparent!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card :is(.support-card-symbol,svg,.risk-glass-action,.risk-support-description){display:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-glass-label{display:block!important;min-height:0!important;font-size:13px!important;line-height:1.25!important;font-weight:400!important;padding:0!important;margin:0!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#1D1918!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-support-metric{
+ display:flex!important;align-items:baseline!important;justify-content:center!important;gap:6px!important;flex-wrap:nowrap!important;
+ width:100%!important;min-width:0!important;margin:0!important;padding:0!important;white-space:nowrap!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-support-metric strong{display:inline!important;margin:0!important;padding:0!important;font-size:25px!important;line-height:1.1!important;font-weight:600!important;color:#1D1918!important;white-space:nowrap!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-support-metric .risk-glass-unit{display:inline!important;margin:0!important;padding:0!important;font-size:12px!important;line-height:1.2!important;font-weight:400!important;white-space:nowrap!important;color:#1D1918!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[aria-pressed=true]{border:1px solid #000000!important;outline:2px solid #000000!important;outline-offset:-2px!important;background:#F0F7F5!important}
+@container(max-width:510px){html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </body></html>
