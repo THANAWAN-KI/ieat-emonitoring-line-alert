@@ -1957,7 +1957,7 @@ async function loadFactoriesInBuffer(geometry,origin,radius){
 }
 
 function setRadiusFactoryMessage(message){const host=$('riskRadiusFactoriesHost'),heading=document.querySelector('#rwsRadiusFactories>.rws-section-heading');if(heading)heading.textContent='รายชื่อโรงงานในรัศมี';if(host){const p=node('p',message);p.className='rws-empty-result';p.setAttribute('role','status');host.replaceChildren(p)}}
-function clearBuffer(){const hadRadius=!!radiusDashboard;radiusDashboard=null;if(hadRadius){resetSupportDetail();contactCategory='';contactPage=0;}setRadiusFactoryMessage('กำหนดจุดและรัศมี แล้วกดวิเคราะห์เพื่อแสดงรายชื่อโรงงาน');restoreBufferDisplay();bufferSerial++;bufferResults=[];bufferFactories=null;window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:null}));if(detailPlans)renderPlanDetails();if($('riskNearest'))$('riskNearest').filterRadiusGroup=null;if($('riskNearest'))$('riskNearest').replaceChildren();if(bufferLayer&&map)map.removeLayer(bufferLayer);bufferLayer=null;$('riskBufferResult').textContent='';if(hadRadius)refreshRadiusDashboard()}
+function clearBuffer(){const hadRadius=!!radiusDashboard;radiusDashboard=null;if(hadRadius){resetSupportDetail();contactCategory='';contactPage=0;}overviewFactoryFocusSerial++;if(overviewFactoryHighlight&&map){map.removeLayer(overviewFactoryHighlight);overviewFactoryHighlight=null;}renderOverviewFactoryDirectory(true);restoreBufferDisplay();bufferSerial++;bufferResults=[];bufferFactories=null;window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:null}));if(detailPlans)renderPlanDetails();if($('riskNearest'))$('riskNearest').filterRadiusGroup=null;if($('riskNearest'))$('riskNearest').replaceChildren();if(bufferLayer&&map)map.removeLayer(bufferLayer);bufferLayer=null;$('riskBufferResult').textContent='';if(hadRadius)refreshRadiusDashboard()}
 async function runBuffer(){
  clearBuffer();
  const estateFeature=estateData.find(item=>normalize(item.properties?.['สำนักงานนิคมฯ'])===normalize(selectedEstate));
@@ -2003,7 +2003,64 @@ async function runBuffer(){
  renderPlanDetails();renderRiskReport();
 }
 function bindRiskEnhancements(){bindV7();$('riskProvince').onchange=()=>{resetSupportDetail();selectedProvince=$('riskProvince').value;selectedRegion='';selectedEstate='';$('estate').value='';$('riskRegionSelect').value='';clearBuffer();count();focusEstate();loadExtraCounts();refresh()};$('riskRegionSelect').onchange=()=>{resetSupportDetail();const k=$('riskRegionSelect').value;if(!k){$('reset').click();return}document.querySelector('[data-risk-region="'+k+'"]')?.click()};$('riskBufferRun').onclick=runBuffer;$('riskBufferClear').onclick=clearBuffer;document.querySelectorAll('[data-extra-support]').forEach(b=>b.onclick=async()=>{const k=b.dataset.extraSupport;if(['aqm','wqm','cem'].includes(k)&&selectRadiusSupport(k,b.querySelector('.risk-glass-label')?.textContent||k.toUpperCase()))return;if(document.body.dataset.riskView==='support')location.hash='gis';let layer;if(['aqm','wqm','cem'].includes(k)){contactCategory=k;contactPage=0;renderContactDetails();if(!monitorFeatures)await loadExtraCounts();if(!monitorFeatures){$('status').textContent='ทะเบียน e-Monitoring ยังไม่พร้อม';return}layer=monitorLayers[k]??=L.layerGroup();drawMonitoring(k);}else if(k==='office'){layer=officeCenterLayer||overlays.find(d=>d.title==='นิคมอุตสาหกรรม')?.layer}else if(k==='parcel'){if(parcelLayer&&map.hasLayer(parcelLayer)){map.removeLayer(parcelLayer);b.setAttribute('aria-pressed','false');return}if(!selectedEstate||!parcelField){$('status').textContent='เลือกนิคมฯ และตรวจสอบฟิลด์เชื่อมโยงก่อนเปิดแปลง';return}try{const d=await query('EPP_2026_V1/FeatureServer/0',{where:parcelField+" = '"+selectedEstate.replace(/'/g,"''")+"'",resultRecordCount:'1000'});if(d.exceededTransferLimit||d.features?.length>=1000)throw Error('partial');if(parcelLayer)map.removeLayer(parcelLayer);parcelLayer=L.geoJSON(d,{style:{color:'#A05423',weight:1,fillOpacity:.12}});layer=parcelLayer}catch{$('status').textContent='แปลงประกอบการไม่พร้อมหรือมีข้อมูลเกินขีดจำกัด';return}}if(layer){if(map.hasLayer(layer)&&b.getAttribute('aria-pressed')==='true'){map.removeLayer(layer);b.setAttribute('aria-pressed','false');focusEstate();return}if(!map.hasLayer(layer))layer.addTo(map);b.setAttribute('aria-pressed','true');const points=[];layer.eachLayer?.(l=>{if(l.getLatLng)points.push(l.getLatLng());else if(l.getBounds&&l.getBounds().isValid())points.push(l.getBounds().getSouthWest(),l.getBounds().getNorthEast())});if(points.length){map.invalidateSize({pan:false});map.fitBounds(L.latLngBounds(points),{padding:[35,35],maxZoom:15})}}});$('riskPng').onclick=async()=>{const b=$('riskPng'),status=$('riskPngStatus');b.disabled=true;try{if(!window.html2canvas)throw Error('renderer');if(document.fonts?.ready)await document.fonts.ready;const paper=$('riskReportCapture');if(paper.scrollHeight>8000)throw Error('report too long');const width=paper.getBoundingClientRect().width;if(!width)throw Error('hidden report');const scale=Math.min(1600/width,16000/paper.scrollHeight,Math.sqrt(24000000/(width*paper.scrollHeight)));const canvas=await html2canvas(paper,{scale,backgroundColor:'#FFFFFF',useCORS:true});if(!canvas.width||!canvas.height)throw Error('empty');const blob=await new Promise((resolve,reject)=>canvas.toBlob(x=>x?resolve(x):reject(Error('blob')),'image/png'));const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='EMCC-Risk-Map-'+new Date().toISOString().slice(0,10)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='สร้างไฟล์รายงาน PNG แล้ว'}catch{status.textContent='สร้าง PNG ไม่สำเร็จ กรุณาใช้พิมพ์ / PDF'}finally{b.disabled=false}};loadExtraCounts()}
-function renderRegistryKpis(){const a=fullRegistry?.filter(r=>riskScope(r['นิคมอุตสาหกรรม'])),b=registry?.filter(r=>riskScope(r['นิคมอุตสาหกรรม'])),total=a?uniqueRows(a):null,affected=b?uniqueRows(b):null;const label=total===null?(registryStatus.includes('ไม่สำเร็จ')?'โหลดไม่ได้':'กำลังโหลด…'):fmt(total);$('riskFactoryTotal').textContent=label;$('riskFactoryRate').textContent=total===null?label:total>0&&affected!==null?(100*affected/total).toFixed(1)+'%':'—';for(const id of ['riskFactoryTotal','riskFactoryRate'])$(id).title=registryFetched?'ข้อมูลทะเบียน ณ '+registryFetched.toLocaleString('th-TH'):registryStatus;}
+
+let overviewFactoryPage=0,overviewFactoryScope='',overviewFactoryData=null,overviewFactoryHost=null,overviewFactoryHighlight=null,overviewFactoryFocusSerial=0;
+function overviewFactoryName(a){
+ const isNamed=v=>{const n=String(v??'').trim();return n&&!/^(?:ไม่ระบุ(?:ชื่อ(?:โรงงาน|บริษัท)?)?|ไม่ทราบ(?:ชื่อ)?|ไม่มีชื่อ|[-–—.]+|N\/?A|NULL|UNKNOWN|undefined)$/i.test(n)};
+ return [a['ชื่อบริษัทภาษาไทย'],a['ชื่อบริษัทภาษาอังกฤษ']].map(v=>String(v??'').trim()).find(isNamed)||'';
+}
+async function focusOverviewFactory(a,name,button,badge){
+ if(!map||!Number.isFinite(Number(a.__id)))return;
+ const serial=++overviewFactoryFocusSerial;button.disabled=true;badge.textContent='กำลังค้นหา';
+ try{
+  const data=await query(riskPath,{objectIds:String(a.__id),outFields:'*',resultRecordCount:'1'});
+  if(serial!==overviewFactoryFocusSerial||radiusDashboard)return;
+  const f=data.features?.[0],p=f&&representative(f);
+  if(!p||!p.every(Number.isFinite)){badge.textContent='ไม่มีพิกัด';return;}
+  if(overviewFactoryHighlight)map.removeLayer(overviewFactoryHighlight);
+  const popup=node('div','');popup.append(node('strong',name),node('p',a['นิคมอุตสาหกรรม']||''),node('small',String(a['เลขทะเบียนใหม่']||a['เลขทะเบียนเดิม']||'')));
+  overviewFactoryHighlight=L.circleMarker(p,{radius:10,color:'#55A900',weight:3,fillColor:'#FFFFFF',fillOpacity:.8}).addTo(map).bindPopup(popup);
+  map.stop();map.invalidateSize({pan:false});map.setView(p,Math.max(16,map.getZoom()),{animate:false});overviewFactoryHighlight.openPopup();
+  if(matchMedia('(max-width:1100px)').matches)$('coverageMap').scrollIntoView({block:'start',behavior:'smooth'});
+  badge.textContent='ดูแผนที่';
+ }catch(e){badge.textContent='ลองอีกครั้ง';console.warn('Factory location',e)}finally{button.disabled=false;}
+}
+function renderOverviewFactoryDirectory(force=false){
+ const host=$('riskRadiusFactoriesHost');if(!host||radiusDashboard||mapOnly)return;
+ const heading=document.querySelector('#rwsRadiusFactories > .rws-section-heading');if(heading)heading.textContent='รายชื่อโรงงานในทะเบียน e-PP';
+ if(!fullRegistry){const p=node('p',registryStatus);p.className='rws-empty-result';p.setAttribute('role','status');host.replaceChildren(p);return;}
+ const scope=scopeLabel();if(scope!==overviewFactoryScope){overviewFactoryScope=scope;overviewFactoryPage=0;}
+ const records=new Map();
+ for(const a of fullRegistry){if(!riskScope(a['นิคมอุตสาหกรรม']))continue;const key=registryKey(a),name=overviewFactoryName(a),old=records.get(key);
+  if(!old)records.set(key,{a,name,labels:new Set(Object.keys(flags).filter(k=>flagged(a[flags[k]])))});
+  else{if(!old.name&&name){old.a=a;old.name=name;}for(const k of Object.keys(flags))if(flagged(a[flags[k]]))old.labels.add(k);}
+ }
+ const rows=[...records.values()].filter(x=>x.name).sort((a,b)=>a.name.localeCompare(b.name,'th',{numeric:true})||String(a.a['นิคมอุตสาหกรรม']||'').localeCompare(String(b.a['นิคมอุตสาหกรรม']||''),'th'));
+ const scopeKey=scope+'|'+records.size+'|'+rows.length;
+ if(!force&&overviewFactoryData===fullRegistry&&overviewFactoryHost===host&&host.dataset.overviewFactoryKey===scopeKey&&host.querySelector('.overview-epp-directory'))return;
+ overviewFactoryData=fullRegistry;overviewFactoryHost=host;host.dataset.overviewFactoryKey=scopeKey;
+ const list=node('section','');list.className='radius-local-factories overview-epp-directory';
+ const status=node('p',scope+' · '+fmt(rows.length)+' โรงงานที่ระบุชื่อ จาก '+fmt(records.size)+' ทะเบียน'+(records.size>rows.length?' · ซ่อน '+fmt(records.size-rows.length)+' รายการไม่ระบุชื่อ':''));status.className='radius-factory-status';status.setAttribute('role','status');
+ const grid=node('div','');grid.className='radius-location-entries radius-factory-grid';
+ const pagination=node('div','');pagination.className='radius-factory-pagination';const prev=node('button','ก่อนหน้า'),next=node('button','ถัดไป'),page=node('span','');prev.type=next.type='button';pagination.append(prev,page,next);
+ const pageSize=12,pages=Math.max(1,Math.ceil(rows.length/pageSize));overviewFactoryPage=Math.min(overviewFactoryPage,pages-1);
+ function draw(){
+  grid.replaceChildren();grid.scrollTop=0;
+  if(!rows.length)grid.append(node('p','ไม่พบโรงงานที่ระบุชื่อในขอบเขตนี้'));
+  for(const [i,x] of rows.slice(overviewFactoryPage*pageSize,(overviewFactoryPage+1)*pageSize).entries()){
+   const a=x.a,b=node('button','');b.type='button';b.className='risk-radius-row radius-factory-item';b.disabled=a.__id==null||!Number.isFinite(Number(a.__id));
+   const cp=node('span','');cp.className='risk-radius-row-copy';cp.append(node('strong',(overviewFactoryPage*pageSize+i+1)+'. '+x.name),node('small',[a['นิคมอุตสาหกรรม'],a['เลขทะเบียนใหม่']||a['เลขทะเบียนเดิม']].filter(Boolean).join(' · ')));
+   if(x.labels.size)cp.append(node('small',[...x.labels].map(k=>groupLabels[k]).filter(Boolean).join(' · ')));
+   const badge=node('span',b.disabled?'ไม่มีรหัส':'ดูแผนที่');badge.className='risk-radius-dist';b.append(cp,badge);b.onclick=()=>focusOverviewFactory(a,x.name,b,badge);grid.append(b);
+  }
+  pagination.hidden=pages<=1;page.textContent=(overviewFactoryPage+1)+' / '+pages;prev.disabled=overviewFactoryPage===0;next.disabled=overviewFactoryPage>=pages-1;
+ }
+ prev.onclick=()=>{if(overviewFactoryPage>0){overviewFactoryPage--;draw();}};next.onclick=()=>{if(overviewFactoryPage<pages-1){overviewFactoryPage++;draw();}};
+ list.append(status,grid,pagination);host.replaceChildren(list);draw();
+}
+window.addEventListener('risk-overview-factory-ready',()=>renderOverviewFactoryDirectory());
+
+function renderRegistryKpis(){const a=fullRegistry?.filter(r=>riskScope(r['นิคมอุตสาหกรรม'])),b=registry?.filter(r=>riskScope(r['นิคมอุตสาหกรรม'])),total=a?uniqueRows(a):null,affected=b?uniqueRows(b):null;const label=total===null?(registryStatus.includes('ไม่สำเร็จ')?'โหลดไม่ได้':'กำลังโหลด…'):fmt(total);$('riskFactoryTotal').textContent=label;$('riskFactoryRate').textContent=total===null?label:total>0&&affected!==null?(100*affected/total).toFixed(1)+'%':'—';for(const id of ['riskFactoryTotal','riskFactoryRate'])$(id).title=registryFetched?'ข้อมูลทะเบียน ณ '+registryFetched.toLocaleString('th-TH'):registryStatus;if(!radiusDashboard)renderOverviewFactoryDirectory();}
 function count(){drawOfficeCenters();renderRegistryKpis();updateProvinceRisk();updateGlassCards();updateSupportCards();renderExpandedDetails();renderRiskAnalytics();renderEstateContext();}
 let registryStatus='กำลังโหลดทะเบียนโรงงาน…';
 let registryLoading=false;
@@ -3260,7 +3317,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  function group(id,title,open,...nodes){const section=document.createElement('section');section.className='rws-section';section.id=id;const summary=document.createElement('h2');summary.className='rws-section-heading'+(id==='rwsContacts'?' rws-contact-heading':'');summary.textContent=title;const content=document.createElement('div');content.className='rws-content';for(const n of nodes)if(n)content.append(n);section.append(summary,content);sidebar.append(section);sections[id]=section;return content;}
  const stamp=q('#riskDataStamp');if(stamp)stamp.classList.add('rws-data-stamp');group('rwsOverview','ภาพรวมพื้นที่และกลุ่มความเสี่ยง',true,q('.risk-base-kpis'),q('.risk-kpi-row'),stamp);
  const bufferTools=q('.risk-buffer-tools'),reset=q('#reset');const search=group('rwsSearch','ค้นหาและวิเคราะห์พื้นที่',true,filters,bufferTools);if(reset&&bufferTools)bufferTools.append(reset);
- const factoryHost=document.createElement('div');factoryHost.id='riskRadiusFactoriesHost';const factoryEmpty=document.createElement('p');factoryEmpty.className='rws-empty-result';factoryEmpty.textContent='กำหนดจุดและรัศมี แล้วกดวิเคราะห์เพื่อแสดงรายชื่อโรงงาน';factoryHost.append(factoryEmpty);group('rwsRadiusFactories','รายชื่อโรงงานในรัศมี',true,factoryHost);
+ const factoryHost=document.createElement('div');factoryHost.id='riskRadiusFactoriesHost';const factoryEmpty=document.createElement('p');factoryEmpty.className='rws-empty-result';factoryEmpty.textContent='กำลังโหลดทะเบียนโรงงาน e-PP…';factoryHost.append(factoryEmpty);group('rwsRadiusFactories','รายชื่อโรงงานในทะเบียน e-PP',true,factoryHost);
  const result=filters.querySelector('#riskOverviewBufferOutput'),resultPlaceholder=document.createElement('p');resultPlaceholder.className='rws-empty-result';resultPlaceholder.textContent='ยังไม่ได้วิเคราะห์พื้นที่';group('rwsResults','ผลการวิเคราะห์เบื้องต้นในรัศมี',true,resultPlaceholder,result);
  const support=q('.risk-support-row'),office=q('[data-extra-support="office"]'),parcel=q('[data-extra-support="parcel"]');group('rwsSupport','ข้อมูลสนับสนุนตามพื้นที่ที่เลือก',true,support);
 // Compact the 12 support cards without changing their existing IDs or click handlers.
@@ -3313,7 +3370,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  for(const id of visibleGroups){if(sections[id])sidebar.append(sections[id]);}
  main.dataset.workspaceMode='gis';
  for(const [id,s] of Object.entries(sections))s.hidden=id!=='rwsRadiusFactories'&&!visibleGroups.includes(id);
- const charts=q('#riskOverviewCharts'),donutChart=charts?.querySelector('.risk-overview-donut-chart');if(charts&&donutChart&&sections.rwsRadiusFactories){const rightColumn=document.createElement('div');rightColumn.id='rwsOverviewRight';rightColumn.append(sections.rwsRadiusFactories,donutChart);charts.append(rightColumn);}
+ const charts=q('#riskOverviewCharts'),donutChart=charts?.querySelector('.risk-overview-donut-chart');if(charts&&donutChart&&sections.rwsRadiusFactories){const rightColumn=document.createElement('div');rightColumn.id='rwsOverviewRight';rightColumn.append(sections.rwsRadiusFactories,donutChart);charts.append(rightColumn);window.dispatchEvent(new Event('risk-overview-factory-ready'));}
  const homeLink=nav.querySelector('[data-nav="gis"]');homeLink.setAttribute('aria-current','page');homeLink.title='หน้าหลัก';homeLink.setAttribute('aria-label','หน้าหลัก');
  q('#riskWorkspaceBar .rws-title').textContent='RiskMap · ภาพรวมและวิเคราะห์พื้นที่';
  function reveal(id){setPanel(true);const s=sections[id];if(s){if(s.tagName==='DETAILS')s.open=true;requestAnimationFrame(()=>s.scrollIntoView({block:'start',behavior:'smooth'}));}}
