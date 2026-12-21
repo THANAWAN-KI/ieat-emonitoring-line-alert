@@ -1475,7 +1475,7 @@ html.emcc-contour-maponly body #coverageMap #map{
   <a href="./dss-riskmap.html?view=data" aria-current="page"><svg class="emcc-risk-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-svg-repo="544314"><use href="#risk-svg-544314" width="24" height="24"/></g></svg>Risk map</a>
 </nav></div>
 <main aria-label="แผนที่ความเสี่ยงนิคมอุตสาหกรรม">
-<form class="filters" id="filters"><div class="risk-search-title">ค้นหาพื้นที่และวิเคราะห์ความเสี่ยง</div><div class="field"><label for="riskProvince">จังหวัด</label><select id="riskProvince"><option value="">ทุกจังหวัด</option></select></div><div class="field"><label for="estate">นิคมอุตสาหกรรม</label><div class="search-row"><input id="estate" list="estateOptions" placeholder="ค้นหาชื่อนิคมอุตสาหกรรม" autocomplete="off"><datalist id="estateOptions"></datalist><button type="submit">ค้นหา</button></div></div><div class="field risk-location-field"><label for="riskLocationQuery">ค้นหาสถานที่หรือพิกัด (ในและนอกนิคมฯ)</label><div class="search-row"><input id="riskLocationQuery" type="search" placeholder="ชื่อโรงงาน / สถานที่ / 13.7580, 101.5200" autocomplete="off" spellcheck="false"><button type="button" id="riskLocationFind">ค้นหา</button></div><div id="riskLocationStatus" role="status" aria-live="polite"></div><div id="riskLocationResults" hidden aria-label="ผลการค้นหาสถานที่"></div></div><div class="field"><label for="group">กลุ่มโรงงานที่แสดง</label><select id="group"><option value="all">ทุกกลุ่มความเสี่ยง</option><option value="twelve">ความเสี่ยงสูง 12 ประเภท</option><option value="psm">โรงงาน PSM</option><option value="fire">ความเสี่ยงอัคคีภัยสูง</option></select></div><div class="field"><label for="basemap">แผนที่พื้นฐาน</label><select id="basemap"><option value="riskcalm" selected>Risk Map · แผนที่โทนเรียบ (Esri)</option><option value="riskclean">แผนที่โทนเรียบ · เวกเตอร์ (Esri)</option><option value="risknature">ภูมิประเทศโทนอ่อน (Esri)</option><option value="gray">Light Gray Canvas (Esri)</option><option value="risksoft">ถนนโทนอ่อน (Esri)</option><option value="navigation">World Navigation Map (Esri)</option><option value="esristreet">World Street Map (Esri)</option><option value="plain">พื้นขาว</option><option value="streets">ถนน</option><option value="satellite">ภาพถ่ายดาวเทียม</option></select></div><div class="field risk-radius-field"><label for="riskSearchRadius">รัศมีวิเคราะห์ (กม.)</label><div class="search-row"><input id="riskSearchRadius" type="number" required min="0.1" max="50" step="any" value="5" inputmode="decimal" aria-label="รัศมีวิเคราะห์กิโลเมตร"><button type="button" id="riskSearchAnalyze">วิเคราะห์</button></div></div><button type="button" id="reset">แสดงทั่วประเทศ</button><div id="riskOverviewBufferOutput" aria-label="ผลการวิเคราะห์พื้นที่"></div></form>
+<form class="filters" id="filters"><div class="risk-search-title">ค้นหาพื้นที่และวิเคราะห์ความเสี่ยง</div><div class="field"><label for="riskProvince">จังหวัด</label><select id="riskProvince"><option value="">ทุกจังหวัด</option></select></div><div class="field"><label for="estate">นิคมอุตสาหกรรม</label><div class="search-row"><input id="estate" list="estateOptions" placeholder="ค้นหาชื่อนิคมอุตสาหกรรม" autocomplete="off"><datalist id="estateOptions"></datalist><button type="submit">ค้นหา</button></div></div><div class="field risk-location-field"><label for="riskLocationQuery">ค้นหาสถานที่หรือพิกัด (ในและนอกนิคมฯ)</label><div class="search-row"><input id="riskLocationQuery" type="search" placeholder="ชื่อโรงงาน / สถานที่ / 13.7580, 101.5200" autocomplete="off" spellcheck="false"><button type="button" id="riskLocationFind">ค้นหา</button></div><div id="riskLocationStatus" role="status" aria-live="polite"></div><div id="riskLocationResults" hidden aria-label="ผลการค้นหาสถานที่"></div></div><div class="field"><label for="group">กลุ่มโรงงานที่แสดง</label><select id="group"><option value="all">ทุกกลุ่มความเสี่ยง</option><option value="twelve">ความเสี่ยงสูง 12 ประเภท</option><option value="psm">โรงงาน PSM</option><option value="fire">ความเสี่ยงอัคคีภัยสูง</option></select></div><div class="field"><label for="basemap">แผนที่พื้นฐาน</label><select id="basemap"><option value="osmsoft" selected>Risk Map · OpenStreetMap โทนอ่อน</option><option value="riskcalm">แผนที่โทนเรียบ (Esri)</option><option value="riskclean">แผนที่โทนเรียบ · เวกเตอร์ (Esri)</option><option value="risknature">ภูมิประเทศโทนอ่อน (Esri)</option><option value="gray">Light Gray Canvas (Esri)</option><option value="risksoft">ถนนโทนอ่อน (Esri)</option><option value="navigation">World Navigation Map (Esri)</option><option value="esristreet">World Street Map (Esri)</option><option value="plain">พื้นขาว</option><option value="streets">ถนน</option><option value="satellite">ภาพถ่ายดาวเทียม</option></select></div><div class="field risk-radius-field"><label for="riskSearchRadius">รัศมีวิเคราะห์ (กม.)</label><div class="search-row"><input id="riskSearchRadius" type="number" required min="0.1" max="50" step="any" value="5" inputmode="decimal" aria-label="รัศมีวิเคราะห์กิโลเมตร"><button type="button" id="riskSearchAnalyze">วิเคราะห์</button></div></div><button type="button" id="reset">แสดงทั่วประเทศ</button><div id="riskOverviewBufferOutput" aria-label="ผลการวิเคราะห์พื้นที่"></div></form>
 
 
 
@@ -2304,12 +2304,99 @@ function calmTerrainTiles(url,options){
  });
  return new SoftTerrain(url,options);
 }
+// Esri's public OpenStreetMap v2 Daylight tiles; draw only the cartographic context used by Risk Map.
+const osmSoftService='https://basemaps.arcgis.com/arcgis/rest/services/OpenStreetMap_v2/VectorTileServer';
+const osmSoftAttribution='Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Microsoft, Facebook, Google and Esri Community Maps contributors · Tiles by Esri';
+let osmSoftReaders=null;
+function loadOsmSoftReaders(){
+ return osmSoftReaders||(osmSoftReaders=Promise.all([import('https://cdn.jsdelivr.net/npm/@mapbox/vector-tile@2.0.4/+esm'),import('https://cdn.jsdelivr.net/npm/pbf@4.0.1/+esm')]).then(([v,p])=>({Tile:v.VectorTile,Pbf:p.default})).catch(e=>{osmSoftReaders=null;throw e;}));
+}
+const osmSoftTileCache=new Map();
+function getOsmSoftTile(z,x,y,readers){
+ const key=z+'/'+y+'/'+x;if(osmSoftTileCache.has(key))return osmSoftTileCache.get(key);
+ const request=(async()=>{const c=new AbortController(),timer=setTimeout(()=>c.abort(),8500);try{
+  const response=await fetch(osmSoftService+'/tile/'+key+'.pbf',{signal:c.signal});
+  if(response.status===404||response.status===204)return null;
+  if(!response.ok)throw Error('OSM tile '+response.status);
+  const bytes=new Uint8Array(await response.arrayBuffer());return bytes.length?new readers.Tile(new readers.Pbf(bytes)):null;
+ }finally{clearTimeout(timer);}})().catch(e=>{osmSoftTileCache.delete(key);throw e;});
+ osmSoftTileCache.set(key,request);if(osmSoftTileCache.size>140)osmSoftTileCache.delete(osmSoftTileCache.keys().next().value);return request;
+}
+function drawOsmSoftTile(c,w,h,tile,coords,parent){
+ const z=coords.z,m=2**(z-parent.z),ox=(coords.x-parent.x*m)*w,oy=(coords.y-parent.y*m)*h;
+ const green=new Set([4,36,38,40,44,47,48,49,50,51,57,58,59]),urban=new Set([20,21,22,23,26,29]);
+ const frame=(x,y,fw,fh)=>({l:x-fw/2,r:x+fw/2,t:y-fh/2,b:y+fh/2});
+ const fits=b=>b.l>=2&&b.t>=2&&b.r<=w-2&&b.b<=h-2;
+ const labels=[],occupied=[];
+ c.fillStyle='#F5F6F3';c.fillRect(0,0,w,h);c.lineJoin='round';c.lineCap='round';
+ function features(names,fn){for(const n of names){const layer=tile.layers[n];if(!layer)continue;for(let i=0;i<layer.length;i++){const f=layer.feature(i);fn(f,n,Number(f.properties._symbol));}}}
+ function geom(f){
+  const ratio=w*m/f.extent,ratioY=h*m/f.extent;
+  return f.loadGeometry().map(part=>part.map(p=>[p.x*ratio-ox,p.y*ratioY-oy]));
+ }
+ function path(f){c.beginPath();for(const part of geom(f)){if(!part.length)continue;c.moveTo(...part[0]);for(let i=1;i<part.length;i++)c.lineTo(...part[i]);if(f.type===3)c.closePath();}}
+ function fill(f,color){if(f.type!==3)return;path(f);c.fillStyle=color;c.fill('evenodd');}
+ function line(f,color,width){if(f.type!==2)return;path(f);c.strokeStyle=color;c.lineWidth=width;c.stroke();}
+ features(['landcover'],(f,n,k)=>{if(green.has(k))fill(f,'#DCE9D2');else if(urban.has(k))fill(f,'#ECEEEB');});
+ features(['wetland'],f=>fill(f,'#E1EBE0'));
+ features(['ocean (small scale)','ocean (large scale)','water area','waterway'],f=>fill(f,'#CAE3EF'));
+ features(['water line (perennial)'],(f,n,k)=>{const main=k===3||k===4||k===7||k===0;if(z>=(main?10:13))line(f,'#A9CEDF',main?(z>=14?1.9:1.3):.8);});
+ features(['country boundary (small scale)','administrative boundary'],(f,n,k)=>{if(n!=='administrative boundary'||k===0)line(f,'#C3CBC8',.85);});
+ const roads=[];
+ features(['road','road (bridge)','road (tunnel)','Daylight road','road link','road link (bridge)','service road','service road (bridge)'],(f,n,k)=>{
+  if(f.type!==2||!Number.isFinite(k))return;
+  const rank=n==='Daylight road'?(k<=3?0:k<=7?1:k<=9?2:3):n.startsWith('service road')?3:k<=1?0:k<=3?1:k===4?2:3;
+  if(z>=[6,8,11,13][rank])roads.push([f,rank]);
+ });
+ for(let i=3;i>=0;i--){c.beginPath();for(const [f,rank] of roads){if(rank!==i)continue;for(const part of geom(f)){if(!part.length)continue;c.moveTo(...part[0]);for(let j=1;j<part.length;j++)c.lineTo(...part[j]);}}
+  const lw=Math.max(.65,[1.75,1.3,.95,.75][i]+Math.max(0,z-12)*(i<=1?.52:.25));
+  c.strokeStyle=i<=1?'#BDC4C2':'#D3D9D5';c.lineWidth=lw+(z>=13?.8:.25);c.stroke();
+  if(z>=13&&i<=1){c.strokeStyle='#FBFCFA';c.lineWidth=Math.max(.6,lw-.65);c.stroke();}
+ }
+ function label(f,priority,kind){
+  const p=f.properties;const name=String(p['name:th']||p._name_th||p._name||p._name1||p.name||'').trim();
+  if(!name||name.length>65)return;const g=geom(f);const part=g.reduce((a,b)=>a.length>=b.length?a:b,[]);if(!part.length)return;
+  const [x,y]=part[Math.floor(part.length/2)];if(x<0||x>=w||y<0||y>=h)return;
+  labels.push({name,x,y,priority,kind});
+ }
+ features(['capital','place (high importance)','place (medium importance)'],(f,n)=>{if(z>=5)label(f,n==='capital'?0:n==='place (high importance)'?1:2,'place');});
+ if(z>=12)features(['place (low importance)','place (small)'],f=>label(f,3,'place'));
+ if(z>=13)features(['water line (perennial)/label'],f=>label(f,5,'water'));
+ if(z>=13)features(['road/label'],f=>{const k=Number(f.properties._label_class);if(k<=9||z>=15&&k===11)label(f,5,'road');});
+ labels.sort((a,b)=>a.priority-b.priority);const seen=new Set();
+ for(const l of labels){if(seen.size>=(z<11?4:z<14?7:10))break;
+  if(seen.has(l.name))continue;const fs=l.priority<=1?12:l.kind==='place'?11:10;
+  c.font=(l.priority<=1?600:400)+' '+fs+'px Sarabun, system-ui, sans-serif';const b=frame(l.x,l.y,c.measureText(l.name).width+9,fs+6);
+  if(!fits(b)||occupied.some(o=>b.l<o.r&&b.r>o.l&&b.t<o.b&&b.b>o.t))continue;
+  occupied.push(b);seen.add(l.name);c.textAlign='center';c.textBaseline='middle';c.strokeStyle='#F7FAF7';c.lineWidth=2.5;c.strokeText(l.name,l.x,l.y);c.fillStyle=l.kind==='water'?'#52839A':l.kind==='road'?'#64736E':'#4F625C';c.fillText(l.name,l.x,l.y);
+ }
+}
+function makeOsmSoftLayer(readers){
+ const OSM=L.GridLayer.extend({
+  createTile(coords,done){
+   const canvas=document.createElement('canvas'),size=this.getTileSize(),ratio=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=size.x*ratio;canvas.height=size.y*ratio;canvas.className='rm-osmsoft-tile';canvas.setAttribute('aria-hidden','true');
+   const finish=err=>{canvas.dataset.finished='1';done(err,canvas);};
+   (async()=>{
+    for(let d=0;d<=Math.min(coords.z,3);d++){
+     const scale=2**d,parent={z:coords.z-d,x:Math.floor(coords.x/scale),y:Math.floor(coords.y/scale)};
+     const tile=await getOsmSoftTile(parent.z,parent.x,parent.y,readers);if(!tile)continue;
+     const c=canvas.getContext('2d');if(!c)throw Error('canvas unavailable');c.scale(ratio,ratio);drawOsmSoftTile(c,size.x,size.y,tile,coords,parent);return;
+    }
+    throw Error('No OSM coverage tile');
+   })().then(()=>finish(null)).catch(finish);
+   return canvas;
+  }
+ });
+ return new OSM({attribution:osmSoftAttribution,maxZoom:19,maxNativeZoom:16,keepBuffer:1});
+}
 let baseRenderRevision=0;
 function changeBase(){
  if(!map)return;const revision=++baseRenderRevision;if(baseLayer){try{map.removeLayer(baseLayer);}catch(e){console.warn('Basemap cleanup:',e);}}baseLayer=null;baseLoaded=false;const kind=$('basemap').value;
  map.getContainer().classList.toggle('rm-navigation',kind==='navigation'||kind==='esristreet');
  map.getContainer().classList.toggle('rm-softstreet',kind==='risksoft');
  map.getContainer().classList.toggle('rm-risknature',kind==='risknature');
+ map.getContainer().classList.toggle('rm-osmsoft',kind==='osmsoft');
  map.getContainer().classList.toggle('rm-riskclean',kind==='riskclean'||kind==='riskcalm');
  map.getContainer().classList.toggle('rm-satellite',kind==='satellite');
  map.getContainer().classList.toggle('rm-graycanvas',kind==='gray');map.fire('emccbasemapchange');
@@ -2317,6 +2404,10 @@ function changeBase(){
  const ready=()=>{if(current()){baseLoaded=true;$('mapLoading').hidden=true;}};
  const failed=()=>{if(current()&&!baseLoaded)useBackup();};
  if(kind==='plain'){ready();return;}
+ if(kind==='osmsoft'){
+  loadOsmSoftReaders().then(readers=>{if(!current())return;let failures=0;const layer=makeOsmSoftLayer(readers);layer.on('tileload',ready).on('tileerror',()=>{if(++failures>=3&&!baseLoaded)failed();});baseLayer=layer;layer.addTo(map);}).catch(failed);
+  setTimeout(failed,12500);return;
+ }
  if(kind==='navigation'||kind==='riskclean'){
    if(!L.esri?.Vector?.vectorTileLayer){failed();return;}
    try{const probe=document.createElement('canvas').getContext('webgl2');if(!probe){failed();return;}probe.getExtension('WEBGL_lose_context')?.loseContext();}catch(e){failed();return;}
@@ -2332,7 +2423,7 @@ function changeBase(){
  const configs={risknature:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}','Tiles © Esri, HERE, Garmin, Intermap, increment P Corp., GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), OpenStreetMap contributors and the GIS User Community',19],risksoft:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}','Tiles © Esri and contributors',19],esristreet:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}','Tiles © Esri',19],gray:['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}','Tiles © Esri, HERE, Garmin, OpenStreetMap contributors',16],streets:['https://tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap contributors',19],satellite:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','Tiles © Esri',19]};
  const config=configs[kind==='riskcalm'?'risknature':kind]||configs.gray;const opt={attribution:config[1],maxZoom:19,maxNativeZoom:config[2],crossOrigin:true,opacity:kind==='risknature'?.87:1,className:kind==='risksoft'?'risk-soft-basemap-tile':''};const raster=kind==='riskcalm'?calmTerrainTiles(config[0],opt):L.tileLayer(config[0],opt);let failures=0;raster.on('tileload',ready).on('tileerror',()=>{if(++failures>=3)failed();});if(kind==='gray'){const labels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:16,crossOrigin:true,zIndex:2,opacity:.85,attribution:'Labels © Esri, HERE, Garmin, OpenStreetMap contributors'});baseLayer=L.layerGroup([raster,labels]);}else baseLayer=raster;baseLayer.addTo(map);setTimeout(failed,10000);
 }
-function useBackup(){if(baseLoaded)return;const current=$('basemap').value;if(current==='riskclean'){$('basemap').value='riskcalm';baseFallback=false;changeBase();$('status').textContent='เวกเตอร์ไม่พร้อมใช้งาน · ใช้แผนที่โทนเรียบแบบภาพ';return;}if(current==='risknature'||current==='riskcalm'){$('basemap').value='gray';baseFallback=false;changeBase();$('status').textContent='แผนที่ภูมิประเทศไม่พร้อมใช้งาน · ใช้แผนที่สีเทาอ่อนสำรอง';return;}if(current==='navigation'||current==='gray'){$('basemap').value='risksoft';baseFallback=false;changeBase();$('status').textContent='แผนที่พื้นฐานที่เลือกไม่พร้อมใช้งาน · ใช้แผนที่ถนนโทนอ่อนสำรอง';return;}if(baseFallback||current==='streets'){$('mapLoading').hidden=true;$('status').textContent='แผนที่พื้นฐานยังเชื่อมต่อไม่ได้ · ชั้นข้อมูล GIS ยังใช้งานได้';return;}baseFallback=true;$('basemap').value='streets';changeBase();$('status').textContent='กำลังใช้แผนที่ถนนสำรอง เนื่องจากแผนที่พื้นฐานเดิมโหลดไม่ได้';}
+function useBackup(){if(baseLoaded)return;const current=$('basemap').value;if(current==='osmsoft'){$('basemap').value='riskcalm';baseFallback=false;changeBase();$('status').textContent='OpenStreetMap ยังไม่พร้อม · ใช้แผนที่โทนเรียบสำรอง';return;}if(current==='riskclean'){$('basemap').value='riskcalm';baseFallback=false;changeBase();$('status').textContent='เวกเตอร์ไม่พร้อมใช้งาน · ใช้แผนที่โทนเรียบแบบภาพ';return;}if(current==='risknature'||current==='riskcalm'){$('basemap').value='gray';baseFallback=false;changeBase();$('status').textContent='แผนที่ภูมิประเทศไม่พร้อมใช้งาน · ใช้แผนที่สีเทาอ่อนสำรอง';return;}if(current==='navigation'||current==='gray'){$('basemap').value='risksoft';baseFallback=false;changeBase();$('status').textContent='แผนที่พื้นฐานที่เลือกไม่พร้อมใช้งาน · ใช้แผนที่ถนนโทนอ่อนสำรอง';return;}if(baseFallback||current==='streets'){$('mapLoading').hidden=true;$('status').textContent='แผนที่พื้นฐานยังเชื่อมต่อไม่ได้ · ชั้นข้อมูล GIS ยังใช้งานได้';return;}baseFallback=true;$('basemap').value='streets';changeBase();$('status').textContent='กำลังใช้แผนที่ถนนสำรอง เนื่องจากแผนที่พื้นฐานเดิมโหลดไม่ได้';}
 
 const verifiedContacts=[
   {kind:'fire',names:['สถานีดับเพลิงและกู้ภัยบางชัน','สถานีดับเพลิงบางชัน'],phones:[['สำนักงาน','02-517-2919'],['สำนักงาน','02-517-2920']],source:'https://webportal.bangkok.go.th/minburi/page/sub/3072/สถานีดับเพลิงในพื้นที่เขตมีนบุรี'},
@@ -2638,7 +2729,7 @@ function addMapOnlyTools(controls){
  const fill=(source,target,placeholder)=>{const old=target.value;target.replaceChildren(new Option(placeholder,''),...Array.from(source.options).filter(o=>o.value).map(o=>new Option(o.textContent||o.value,o.value)));target.value=old;};
  const estates=()=>fill($('estateOptions'),estate,'เลือกนิคมอุตสาหกรรม'),provinces=()=>fill($('riskProvince'),province,'เลือกจังหวัด');estates();provinces();observe($('estateOptions'),estates);observe($('riskProvince'),provinces);
  estate.onchange=()=>{if(!estate.value)return;province.value='';$('estate').value=estate.value;$('estate').setCustomValidity('');$('filters').dispatchEvent(new Event('submit',{cancelable:true}));};province.onchange=()=>{if(!province.value)return;estate.value='';$('riskProvince').value=province.value;$('riskProvince').dispatchEvent(new Event('change'));};
- for(const [v,t] of [['riskcalm','Risk Map · แผนที่โทนเรียบ (Esri)'],['riskclean','แผนที่โทนเรียบ · เวกเตอร์ (Esri)'],['risknature','ภูมิประเทศโทนอ่อน (Esri)'],['gray','Light Gray Canvas (Esri)'],['risksoft','ถนนโทนอ่อน (Esri)'],['navigation','World Navigation Map (Esri)'],['esristreet','World Street Map (Esri · สำรอง)'],['satellite','ภาพถ่ายดาวเทียม'],['streets','ถนน']])baseSelect.append(new Option(t,v));baseSelect.value=$('basemap').value;observe($('status'),()=>{baseSelect.value=$('basemap').value;});baseSelect.onchange=()=>{$('basemap').value=baseSelect.value;$('basemap').dispatchEvent(new Event('change'));};
+ for(const [v,t] of [['osmsoft','Risk Map · OpenStreetMap โทนอ่อน'],['riskcalm','แผนที่โทนเรียบ (Esri)'],['riskclean','แผนที่โทนเรียบ · เวกเตอร์ (Esri)'],['risknature','ภูมิประเทศโทนอ่อน (Esri)'],['gray','Light Gray Canvas (Esri)'],['risksoft','ถนนโทนอ่อน (Esri)'],['navigation','World Navigation Map (Esri)'],['esristreet','World Street Map (Esri · สำรอง)'],['satellite','ภาพถ่ายดาวเทียม'],['streets','ถนน']])baseSelect.append(new Option(t,v));baseSelect.value=$('basemap').value;observe($('status'),()=>{baseSelect.value=$('basemap').value;});baseSelect.onchange=()=>{$('basemap').value=baseSelect.value;$('basemap').dispatchEvent(new Event('change'));};
  const areaCard=node('div','');areaCard.className='rm-card';area.append(areaCard);field(areaCard,'นิคมฯ',estate);field(areaCard,'จังหวัด',province);field(areaCard,'แผนที่พื้นฐาน',baseSelect);
  buttons(areaCard,btn('ทั่วประเทศ',()=>{estate.value='';province.value='';$('reset').click();}),btn('มุมมองเริ่มต้น',()=>{estate.value='';province.value='';selectedEstate='';selectedProvince='';selectedRegion='';$('estate').value='';$('riskProvince').value='';$('riskRegionSelect').value='';clearBuffer();count();map.setView([12.73,101.15],14.5);refresh();}),btn('โหลดใหม่',()=>$('retry').click()));
  const layerTabs=node('div','');layerTabs.className='rm-tabs';const groupEls=[];const filterGroups=(type)=>{for(const [n,el] of groupEls.entries())el.hidden=type==='risk'?n>1:type==='support'?n<2:false;for(const b of layerTabs.children)b.setAttribute('aria-pressed',String(b.dataset.mode===type));};for(const [mode,label] of [['all','ทั้งหมด'],['risk','ความเสี่ยง'],['support','สนับสนุน']]){const b=btn(label,()=>filterGroups(mode));b.dataset.mode=mode;b.setAttribute('aria-pressed',String(mode==='all'));layerTabs.append(b);}layers.append(layerTabs);
@@ -2717,10 +2808,11 @@ function takeData(){
 async function captureMap(){
  const el=q('#map');if(!el||!map||!el.clientWidth)throw Error('ไม่พบแผนที่');
  if(!baseLoaded&&q('#basemap')?.value!=='plain')throw Error('กรุณารอแผนที่พื้นฐานโหลดเสร็จ');
- const original=el.style.cssText,center=map.getCenter(),zoom=map.getZoom(),bounds=map.getBounds();
+ const original=el.style.cssText,center=map.getCenter(),zoom=map.getZoom(),bounds=map.getBounds(),baseSelect=q('#basemap'),reportNeedsOriginal=baseSelect?.value==='osmsoft';
  const set=(k,v)=>el.style.setProperty(k,v,'important');
  try{
   map.stop();map.closePopup();
+  if(reportNeedsOriginal){baseSelect.value='riskcalm';changeBase();}
   for(const [k,v] of Object.entries({position:'fixed',top:'0',left:'0',right:'auto',bottom:'auto',width:MAPW+'px',height:MAPH+'px','min-height':MAPH+'px','max-height':MAPH+'px','min-width':MAPW+'px','max-width':MAPW+'px','z-index':'2147483646','pointer-events':'none','border-radius':'0','margin':'0'}))set(k,v);
   await paint();map.invalidateSize({pan:false,animate:false});
   if(radiusVisualScope?.bounds)map.fitBounds(radiusVisualScope.bounds,{paddingTopLeft:[34,20],paddingBottomRight:[34,24],animate:false});else map.fitBounds(bounds,{padding:[8,8],animate:false,maxZoom:zoom});
@@ -2728,6 +2820,7 @@ async function captureMap(){
   const deadline=Date.now()+9000;
   while(Date.now()<deadline&&(activeRequests.size||qa('img.leaflet-tile',el).some(im=>!im.complete)||qa('canvas.leaflet-tile:not(.leaflet-tile-loaded)',el).some(c=>!c.dataset.finished)))await wait(350);
   await paint();
+  if(!baseLoaded&&baseSelect?.value!=='plain')throw Error('แผนที่รายงานยังโหลดไม่เสร็จ กรุณาลองใหม่');
   const fadedBase=source=>{
    const w=source.naturalWidth||source.width,h=source.naturalHeight||source.height;if(!w||!h)return null;
    const out=document.createElement('canvas');out.width=w;out.height=h;const cx=out.getContext('2d');
@@ -2753,7 +2846,7 @@ async function captureMap(){
   if(radiusVisualScope)legend.push({label:'ขอบเขตรัศมีวิเคราะห์',type:'radius',threshold:0});
   return {canvas,legend,zoom:map.getZoom(),status:q('#status')?.textContent.trim()||''};
  }finally{
-  el.style.cssText=original;await paint();map.invalidateSize({pan:false,animate:false});map.setView(center,zoom,{animate:false});await paint();
+  el.style.cssText=original;await paint();map.invalidateSize({pan:false,animate:false});map.setView(center,zoom,{animate:false});if(reportNeedsOriginal){baseSelect.value='osmsoft';changeBase();}await paint();
  }
 }
 const font=(c,size=20,weight=400)=>c.font=weight+' '+size+'px Sarabun,system-ui,sans-serif';
@@ -5195,7 +5288,7 @@ html body :is(button,input,select,textarea,table,option,.leaflet-container,.leaf
 #map :is(.risk-estate-label-text,.rm-radius-label-text,.leaflet-tooltip,.leaflet-popup-content,.leaflet-control-layers){font-family:Sarabun,system-ui,sans-serif!important}
 #riskPngPreview{font-family:Sarabun,system-ui,sans-serif!important}
 </style>
-<style id="riskmap-natural-basemap">#map.rm-riskclean.leaflet-container{background:#F5F6F3!important}#map.rm-riskclean .leaflet-tile-pane{filter:none!important}#map.rm-risknature.leaflet-container{background:#f7f8f9!important}#map.rm-risknature .leaflet-tile-pane{filter:none!important}</style>
+<style id="riskmap-natural-basemap">#map.rm-osmsoft.leaflet-container{background:#F5F6F3!important}#map.rm-osmsoft .leaflet-tile-pane{filter:none!important}#map.rm-riskclean.leaflet-container{background:#F5F6F3!important}#map.rm-riskclean .leaflet-tile-pane{filter:none!important}#map.rm-risknature.leaflet-container{background:#f7f8f9!important}#map.rm-risknature .leaflet-tile-pane{filter:none!important}</style>
 <style id="riskmap-light-gray-default">#map.rm-graycanvas.leaflet-container{background:#f2f3f4!important}#map.rm-graycanvas .leaflet-tile-pane{filter:none!important}</style>
 <style id="riskmap-radius-workspace-order">
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar :is(#rwsRadiusContext,#rwsResources)[hidden]{display:none!important}
