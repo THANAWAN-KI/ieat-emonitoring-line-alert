@@ -2419,6 +2419,7 @@ function drawOsmSoftTile(c,w,h,tile,coords,parent){
 }
 function makeOsmSoftLayer(readers){
  const OSM=L.GridLayer.extend({
+  _clampZoom(z){return L.GridLayer.prototype._clampZoom.call(this,Math.round(z));},
   createTile(coords,done){
    const canvas=document.createElement('canvas'),size=this.getTileSize(),ratio=reportTileRatio||Math.min(window.devicePixelRatio||1,2);
    const pixelWidth=Math.round(size.x*ratio),pixelHeight=Math.round(size.y*ratio),edge=Math.ceil(ratio);
@@ -2449,7 +2450,9 @@ const osmReliefCredit='แผนที่ © <a href="https://www.openstreetmap.
 const osmHillCredit='World Hillshade © Esri, Vantor, Airbus DS, USGS, NGA, NASA, CGIAR, N Robinson, NCEAS, NLS, OS, NMA, Geodatastyrelsen, Rijkswaterstaat, GSA, Geoland, FEMA, Intermap และชุมชนผู้ใช้ GIS';
 const osmReliefService='https://basemaps.arcgis.com/arcgis/rest/services/OpenBasemap_v2/VectorTileServer';
 let reliefStyleTask=null;
-function getReliefStyle(){return reliefStyleTask??=json('https://www.arcgis.com/sharing/rest/content/items/'+osmReliefStyleItem+'/resources/styles/root.json').then(s=>{if(!s.layers?.length)throw Error('Relief style unavailable');return s.layers.filter(l=>l['source-layer']!=='boundary');}).catch(e=>{reliefStyleTask=null;throw e;});}
+// Official Relief national borders, without province or district outlines.
+const keepReliefGeography=l=>l['source-layer']!=='boundary'||['boundary/country','boundary/disputed country'].includes(l.id);
+function getReliefStyle(){return reliefStyleTask??=json('https://www.arcgis.com/sharing/rest/content/items/'+osmReliefStyleItem+'/resources/styles/root.json').then(s=>{if(!s.layers?.length)throw Error('Relief style unavailable');return s.layers.filter(keepReliefGeography);}).catch(e=>{reliefStyleTask=null;throw e;});}
 function reliefRule(rule,f){
  if(!rule)return true;
  const [op,key,...v]=rule;if(op==='all')return rule.slice(1).every(x=>reliefRule(x,f));
@@ -2508,7 +2511,7 @@ function drawReliefCanvas(ctx,w,coords,tile,parent,style){
  }
 }
 function reliefCanvasLayer(readers,style){
- const Grid=L.GridLayer.extend({createTile(coords,done){
+ const Grid=L.GridLayer.extend({_clampZoom(z){return L.GridLayer.prototype._clampZoom.call(this,Math.round(z));},createTile(coords,done){
   const c=document.createElement('canvas'),w=this.getTileSize().x;
   c.width=c.height=Math.round(w*(reportTileRatio||Math.min(2,window.devicePixelRatio||1)));c.className='rm-relief-vector-tile';c.setAttribute('aria-hidden','true');
   (async()=>{
@@ -2551,7 +2554,7 @@ function addOsmRelief(current,ready,failed){
   vector=L.esri.Vector.vectorTileLayer(osmReliefStyleItem,{
    pane:'tilePane',attribution:osmReliefCredit,preserveDrawingBuffer:true,
    // Preserve the uncluttered Risk Map: optional GIS boundaries remain in Layers.
-   style:style=>({...style,layers:style.layers.filter(layer=>layer['source-layer']!=='boundary')})
+   style:style=>({...style,layers:style.layers.filter(keepReliefGeography)})
   });
   vector.on('load-error',beginCanvas);
   const add=()=>{
