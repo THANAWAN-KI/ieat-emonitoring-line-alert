@@ -1868,10 +1868,12 @@ function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false)
  const directionW=Math.ceil(Math.max(70,...mainRows.map(v=>c.measureText(v).width)))+20;
  useFont(10,500);
  const desiredW=Math.min(270,Math.max(directionW,...metaRows.map(v=>Math.ceil(c.measureText(v).width)+20)));
- const leftRoom=x-16-margin,rightRoom=width-x-16-margin;
+ const rightEdge=width-(exporting?165:width>=238?58:40);
+ const leftRoom=x-16-margin,rightRoom=rightEdge-x-16;
  const left=hasDirection&&Math.abs(Math.sin(angle))>.15?(Math.sin(angle)>0?leftRoom>=directionW||leftRoom>rightRoom:rightRoom<directionW&&leftRoom>rightRoom):rightRoom<150&&leftRoom>rightRoom;
  const side=left?leftRoom:rightRoom,stack=showWind&&side<directionW;
- const maxW=Math.min(width-2*margin,stack?width-2*margin:Math.max(74,side),exporting?246:270);
+ const usableW=rightEdge-margin;
+ const maxW=Math.min(usableW,stack?usableW:Math.max(74,side),exporting?246:270);
  useFont(13,700);
  const name=fitText(selection.name,maxW-20);
  const nameW=Math.min(maxW,Math.max(74,desiredW,Math.ceil(c.measureText(name).width)+20));
@@ -1879,7 +1881,7 @@ function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false)
  useFont(10,500);
  const metadata=metaRows.flatMap(v=>c.measureText(v).width>contentW?v.split(' · '):[v]);
  const nameH=mainRows.length?47+mainRows.length*15+metadata.length*13:42;
- const nameX=clamp(stack?x-nameW/2:left?x-16-nameW:x+16,margin,width-margin-nameW);
+ const nameX=clamp(stack?x-nameW/2:left?x-16-nameW:x+16,margin,rightEdge-nameW);
  const nameY=clamp(stack?(Math.cos(angle)>0?y+17:y-nameH-34):y-(mainRows.length?50:40),margin,height-margin-nameH);
  box(nameX,nameY,nameW,nameH,'#C9DFE6');useFont(10,600);text('จุดที่เลือก',nameX+10,nameY+12,pin);useFont(13,700);text(name,nameX+10,nameY+28,ink);
  if(mainRows.length){
