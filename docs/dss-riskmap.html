@@ -2420,7 +2420,7 @@ function drawOsmSoftTile(c,w,h,tile,coords,parent){
 function makeOsmSoftLayer(readers){
  const OSM=L.GridLayer.extend({
   createTile(coords,done){
-   const canvas=document.createElement('canvas'),size=this.getTileSize(),ratio=Math.min(window.devicePixelRatio||1,2);
+   const canvas=document.createElement('canvas'),size=this.getTileSize(),ratio=reportTileRatio||Math.min(window.devicePixelRatio||1,2);
    const pixelWidth=Math.round(size.x*ratio),pixelHeight=Math.round(size.y*ratio),edge=Math.ceil(ratio);
    canvas.width=pixelWidth+edge;canvas.height=pixelHeight+edge;canvas.className='rm-osmsoft-tile';
    canvas.style.setProperty('--rm-tile-w',size.x+'px');canvas.style.setProperty('--rm-tile-h',size.y+'px');canvas.setAttribute('aria-hidden','true');
@@ -2510,7 +2510,7 @@ function drawReliefCanvas(ctx,w,coords,tile,parent,style){
 function reliefCanvasLayer(readers,style){
  const Grid=L.GridLayer.extend({createTile(coords,done){
   const c=document.createElement('canvas'),w=this.getTileSize().x;
-  c.width=c.height=Math.round(w*Math.min(2,window.devicePixelRatio||1));c.className='rm-relief-vector-tile';c.setAttribute('aria-hidden','true');
+  c.width=c.height=Math.round(w*(reportTileRatio||Math.min(2,window.devicePixelRatio||1)));c.className='rm-relief-vector-tile';c.setAttribute('aria-hidden','true');
   (async()=>{
    const z=coords.z-1;
    for(let d=0;d<=Math.min(4,z);d++){
@@ -2523,7 +2523,7 @@ function reliefCanvasLayer(readers,style){
  }});
  return new Grid({pane:'tilePane',tileSize:512,minZoom:1,maxZoom:19,keepBuffer:1,attribution:osmReliefCredit});
 }
-let baseRenderRevision=0,baseReliefVector=null;
+let baseRenderRevision=0,baseReliefVector=null,baseVectorCanvasLayer=null,reportTileRatio=0;
 function addOsmRelief(current,ready,failed){
  let beginCanvas=failed;
  try{
@@ -2538,7 +2538,7 @@ function addOsmRelief(current,ready,failed){
    try{if(vector&&group.hasLayer(vector))group.removeLayer(vector);}catch(e){console.warn('Relief cleanup',e);}
    Promise.all([loadOsmSoftReaders(),getReliefStyle()]).then(([readers,style])=>{
     if(!current())return;
-    const layer=reliefCanvasLayer(readers,style);layer.on('tileload',ready);group.addLayer(layer);
+    const layer=reliefCanvasLayer(readers,style);baseVectorCanvasLayer=layer;layer.on('tileload',ready);group.addLayer(layer);
     setTimeout(failed,20000);
    }).catch(failed);
   };
@@ -2565,7 +2565,7 @@ function addOsmRelief(current,ready,failed){
  }catch(error){console.warn('OpenStreetMap Relief',error);beginCanvas();}
 }
 function changeBase(){
- if(!map)return;const revision=++baseRenderRevision;baseReliefVector=null;if(baseLayer){try{map.removeLayer(baseLayer);}catch(e){console.warn('Basemap cleanup:',e);}}baseLayer=null;baseLoaded=false;const kind=$('basemap').value;
+ if(!map)return;const revision=++baseRenderRevision;baseReliefVector=null;baseVectorCanvasLayer=null;if(baseLayer){try{map.removeLayer(baseLayer);}catch(e){console.warn('Basemap cleanup:',e);}}baseLayer=null;baseLoaded=false;const kind=$('basemap').value;
  map.getContainer().classList.toggle('rm-navigation',kind==='navigation'||kind==='esristreet');
  map.getContainer().classList.toggle('rm-softstreet',kind==='risksoft');
  map.getContainer().classList.toggle('rm-risknature',kind==='risknature');
@@ -2580,7 +2580,7 @@ function changeBase(){
  if(kind==='plain'){ready();return;}
  if(kind==='osmrelief'){addOsmRelief(current,ready,failed);return;}
  if(kind==='osmsoft'){
-  loadOsmSoftReaders().then(readers=>{if(!current())return;const layer=makeOsmSoftLayer(readers);layer.on('tileload',ready);baseLayer=layer;layer.addTo(map);}).catch(failed);
+  loadOsmSoftReaders().then(readers=>{if(!current())return;const layer=makeOsmSoftLayer(readers);baseVectorCanvasLayer=layer;layer.on('tileload',ready);baseLayer=layer;layer.addTo(map);}).catch(failed);
   setTimeout(failed,18000);return;
  }
  if(kind==='navigation'||kind==='riskclean'){
@@ -2969,7 +2969,7 @@ if(!window.L){$('mapLoading').textContent='เครื่องมือแผ�
 const q=(s,p=document)=>p.querySelector(s),qa=(s,p=document)=>[...p.querySelectorAll(s)],txt=(s,p=document)=>q(s,p)?.textContent.trim()||'—';
 const num=v=>/^\d[\d,]*(?:\.\d+)?%?$/.test(String(v).trim())?Number(String(v).replace(/[,%]/g,'')):null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),paint=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-const W=864,H=1152,M=28,G=14,CONTENT=W-M*2,MAPW=CONTENT,MAPH=374,OUTPUT_SCALE=3;
+const W=864,H=1152,M=28,G=14,CONTENT=W-M*2,MAPW=CONTENT,MAPH=374,OUTPUT_SCALE=4;
 const ink='#242B31',muted='#657078',line='#E8ECEE',green='#477C18',yellow='#8D6A06',red='#B50909',blue='#365D88';
 const colors={twelve:['#58A90D',green,'#F3F8EE'],psm:['#E5BF36',yellow,'#FFFAEA'],fire:['#C50909',red,'#FCF0F0']};
 function takeData(){
@@ -2992,16 +2992,25 @@ async function captureMap(){
  riskCaptureStill=true;stopRiskCamera(true);riskRingMotion?.cancel();
  const original=el.style.cssText,center=map.getCenter(),zoom=map.getZoom(),bounds=map.getBounds(),captureBasemap=q('#basemap')?.value;
  const set=(k,v)=>el.style.setProperty(k,v,'important');
+ const scopeAtCapture=radiusVisualScope,baseAtCapture=baseRenderRevision,gl=baseReliefVector,cpu=baseVectorCanvasLayer,normalGLRatio=gl?.getPixelRatio?.(),normalRetina=L.Browser.retina;
+ const highResOK=()=>!cpu||qa('canvas.leaflet-tile-loaded',el).some(tile=>tile.width>=parseFloat(tile.style.width)*OUTPUT_SCALE&&(tile.classList.contains('rm-relief-vector-tile')||tile.classList.contains('rm-osmsoft-tile')));
  try{
   map.stop();map.closePopup();
+  // Paint vector features and labels at export density before copying pixels.
+  reportTileRatio=OUTPUT_SCALE;L.Browser.retina=true;
+  if(gl?.setPixelRatio){try{gl.setPixelRatio(OUTPUT_SCALE);}catch(e){console.warn('Report vector pixel ratio',e);}}
   for(const [k,v] of Object.entries({position:'fixed',top:'0',left:'0',right:'auto',bottom:'auto',width:MAPW+'px',height:MAPH+'px','min-height':MAPH+'px','max-height':MAPH+'px','min-width':MAPW+'px','max-width':MAPW+'px','z-index':'2147483646','pointer-events':'none','border-radius':'0','margin':'0'}))set(k,v);
   await paint();map.invalidateSize({pan:false,animate:false});
   if(radiusVisualScope?.bounds)map.fitBounds(radiusVisualScope.bounds,{paddingTopLeft:[34,20],paddingBottomRight:[34,24],animate:false});else map.fitBounds(bounds,{padding:[8,8],animate:false,maxZoom:zoom});
-  await paint();await wait(1000);
-  const deadline=Date.now()+9000;
-  while(Date.now()<deadline&&(activeRequests.size||(captureBasemap==='osmrelief'&&baseReliefVector&&!baseReliefVector.areTilesLoaded())||qa('img.leaflet-tile',el).some(im=>!im.complete)||qa('canvas.leaflet-tile:not(.leaflet-tile-loaded)',el).some(c=>!c.dataset.finished)))await wait(350);
+  if(cpu&&map.hasLayer(cpu))cpu.redraw();
+  gl?.triggerRepaint?.();
+  await paint();await wait(900);
+  const deadline=Date.now()+14000;
+  while(Date.now()<deadline&&(!highResOK()||activeRequests.size||(captureBasemap==='osmrelief'&&baseReliefVector&&!baseReliefVector.areTilesLoaded())||qa('img.leaflet-tile',el).some(im=>!im.complete)||qa('canvas.leaflet-tile:not(.leaflet-tile-loaded)',el).some(c=>!c.dataset.finished)))await wait(350);
   await paint();
-  if(q('#basemap')?.value!==captureBasemap)throw Error('แผนที่พื้นฐานเปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
+  if(radiusVisualScope!==scopeAtCapture)throw Error('พื้นที่วิเคราะห์เปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
+  if(q('#basemap')?.value!==captureBasemap||baseRenderRevision!==baseAtCapture)throw Error('แผนที่พื้นฐานเปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
+  if(!highResOK())throw Error('ภาพแผนที่ความละเอียดสูงยังโหลดไม่ครบ กรุณาลองใหม่');
   if(!baseLoaded&&captureBasemap!=='plain')throw Error('แผนที่รายงานยังโหลดไม่เสร็จ กรุณาลองใหม่');
   if(captureBasemap==='osmrelief'&&baseReliefVector&&!baseReliefVector.areTilesLoaded())throw Error('แผนที่ Relief ในรายงานยังโหลดไม่ครบ กรุณาลองใหม่');
   const images=qa('canvas',el).map(c=>{try{return c.width&&c.height?c.toDataURL('image/png'):null}catch(e){throw Error('ไม่สามารถอ่านชั้นภาพแผนที่ได้ กรุณาเปลี่ยนแผนที่พื้นฐานแล้วลองใหม่')}});
@@ -3012,6 +3021,7 @@ async function captureMap(){
    qa('.leaflet-popup,.leaflet-tooltip,.rws-map-risk-tabs,.rws-map-summary-legend,.leaflet-googlePlacesResults-pane,.emcc-google-attribution',target).forEach(c=>c.style.setProperty('display','none','important'));
    qa('canvas',target).forEach((c,i)=>{if(!images[i])return;const im=doc.createElement('img');im.src=images[i];im.className=c.className;im.style.cssText=c.style.cssText;im.style.width=c.style.width||c.getBoundingClientRect().width+'px';im.style.height=c.style.height||c.getBoundingClientRect().height+'px';c.replaceWith(im);});
   }});
+  if(radiusVisualScope!==scopeAtCapture||baseRenderRevision!==baseAtCapture)throw Error('พื้นที่หรือแผนที่เปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
   if(!canvas.width||!canvas.height)throw Error('แผนที่ไม่มีภาพ');
   const ctx=canvas.getContext('2d'),samples=new Set();let dark=0,n=0;for(let y=1;y<12;y++)for(let x=1;x<20;x++){const p=ctx.getImageData(Math.floor(canvas.width*x/20),Math.floor(canvas.height*y/12),1,1).data;samples.add([p[0],p[1],p[2]].join(','));if(p[0]+p[1]+p[2]<40)dark++;n++;}
   if(samples.size<5||dark/n>.93)throw Error('ภาพแผนที่ไม่สมบูรณ์ กรุณารอโหลดหรือเปลี่ยนแผนที่พื้นฐาน');
@@ -3022,7 +3032,14 @@ async function captureMap(){
   if(radiusVisualScope)legend.push({label:'ขอบเขตรัศมีวิเคราะห์',type:'radius',threshold:0});
   return {canvas,legend,zoom:map.getZoom(),status:q('#status')?.textContent.trim()||''};
  }finally{
-  try{el.style.cssText=original;await paint();map.invalidateSize({pan:false,animate:false});map.setView(center,zoom,{animate:false});await paint();}finally{riskCaptureStill=false;}
+  try{
+   reportTileRatio=0;L.Browser.retina=normalRetina;
+   if(gl&&gl===baseReliefVector&&Number.isFinite(normalGLRatio)){try{gl.setPixelRatio?.(normalGLRatio);}catch(e){console.warn('Restore map pixel ratio',e);}}
+   el.style.cssText=original;await paint();map.invalidateSize({pan:false,animate:false});
+   if(radiusVisualScope===scopeAtCapture)map.setView(center,zoom,{animate:false});
+   if(cpu&&cpu===baseVectorCanvasLayer&&map.hasLayer(cpu))cpu.redraw();
+   await paint();
+  }finally{riskCaptureStill=false;}
  }
 }
 const font=(c,size=20,weight=400)=>c.font=weight+' '+size+'px Noto Sans Thai Looped,system-ui,sans-serif';
@@ -3152,7 +3169,7 @@ function makeReport(data,captured){
  // Place the already rendered map under the tables, with rounded clipping and its own legend.
  const mapY=727;
  c.save();c.beginPath();c.roundRect(M,mapY,MAPW,MAPH,12);c.clip();
- c.drawImage(captured.canvas,M,mapY,MAPW,MAPH);c.restore();
+ c.imageSmoothingQuality='high';c.drawImage(captured.canvas,M,mapY,MAPW,MAPH);c.restore();
  rect(c,M,mapY,MAPW,MAPH,12,null,edge);
  const nx=W-M-24,ny=mapY+16;
  text(c,'N',nx,ny,11,reportInk,700,'center');
