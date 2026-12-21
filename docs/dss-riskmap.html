@@ -1935,7 +1935,7 @@ function bindLocationSearch(){
   setRiskIncidentPoint(lat,lng);input.value=label==='พิกัดที่ระบุ'?lat.toFixed(6)+', '+lng.toFixed(6):label;results.hidden=true;
   say(label+' · '+lat.toFixed(6)+', '+lng.toFixed(6));$('riskSearchAnalyze').click();
   if(!['overview','gis'].includes(document.body.dataset.riskView))location.hash='gis';
-  requestAnimationFrame(()=>{map.invalidateSize({pan:false});if(!radiusVisualScope){map.stop();map.setView([lat,lng],15,{animate:false});}else{const c=L.circle(radiusVisualScope.origin,{radius:radiusVisualScope.km*1000});map.fitBounds(c.getBounds(),{padding:[38,38],animate:false});}if(window.matchMedia('(max-width:1100px)').matches)$('coverageMap').scrollIntoView({block:'start',behavior:'smooth'});});
+  requestAnimationFrame(()=>{map.invalidateSize({pan:false});if(!radiusVisualScope){map.stop();map.setView([lat,lng],15,{animate:false});}else if(radiusVisualScope.bounds){map.fitBounds(radiusVisualScope.bounds,{padding:[38,38],animate:false});}if(window.matchMedia('(max-width:1100px)').matches)$('coverageMap').scrollIntoView({block:'start',behavior:'smooth'});});
  }
  function parseCoords(value){
   const m=value.trim().match(/^([-+]?\d+(?:\.\d+)?)\s*(?:[,;]|\s+)\s*([-+]?\d+(?:\.\d+)?)$/);
@@ -2099,7 +2099,7 @@ async function runBuffer(){
  const paneName='riskRadiusOutline';if(!map.getPane(paneName)){map.createPane(paneName);map.getPane(paneName).style.zIndex=460;map.getPane(paneName).style.pointerEvents='none';}
  L.circle(origin,{radius,pane:paneName,color:'#FFFFFF',weight:4.5,opacity:.94,fill:false,interactive:false}).addTo(bufferLayer);
  const circle=L.circle(origin,{radius,pane:paneName,color:'#4B5546',weight:1.8,opacity:.95,dashArray:'6 5',fillColor:'#E9F2E2',fillOpacity:.055,interactive:false,className:'risk-analysis-ring'}).addTo(bufferLayer);
- const labelPoint=[circle.getBounds().getNorth(),origin[1]];radiusVisualScope.labelPoint=labelPoint;
+ const labelPoint=[circle.getBounds().getNorth(),origin[1]];radiusVisualScope.labelPoint=labelPoint;radiusVisualScope.bounds=circle.getBounds();
  const label=node('span','รัศมี '+km+' กม.');label.className='rm-radius-label-text';
  L.marker(labelPoint,{pane:'riskEstateLabels',interactive:false,keyboard:false,icon:L.divIcon({className:'rm-radius-label',html:label,iconSize:[112,26],iconAnchor:[56,13]})}).addTo(bufferLayer);
  if(!incidentPoint){L.circleMarker(origin,{pane:paneName,radius:6,color:'#FFFFFF',weight:2.5,fillColor:'#4B5546',fillOpacity:1,interactive:false}).addTo(bufferLayer);}
