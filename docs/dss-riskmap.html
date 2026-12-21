@@ -1875,8 +1875,7 @@ function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false,
   font(12,700);const oneLine=c.measureText(both).width<=Math.min(300,edge-28);
   const rows=oneLine?[both]:[a,b];
   label(rows,[at(reach*.47,-31),at(reach*.47,31),at(reach*.65,-39),at(reach*.65,39),at(reach*.31,-49),at(reach*.31,49),at(reach*.79,-51),at(reach*.79,51),at(reach*.25,-72),at(reach*.25,72)],rows.map(()=>[12,700,wind]));
-  const time=weather.source.split(' · ').at(-1);
-  label([weather.speed,'ลมจำลอง '+time+' · ไม่ใช่เขตอันตราย'],[at(tip+18,18),at(tip+18,-18),at(tip,36),at(tip,-36),at(tip,53),at(tip,-53),at(tip+30,0),at(tip+20,67),at(tip+20,-67)],[[13,800,wind],[9,600,'#59404A']]);
+  label([weather.speed],[at(tip+18,18),at(tip+18,-18),at(tip,36),at(tip,-36),at(tip,53),at(tip,-53),at(tip+30,0),at(tip+20,67),at(tip+20,-67)],[[13,800,wind]]);
  }
  font(12,700);
  const name=clipLabel(selection.name,Math.min(220,edge-22)),nw=c.measureText(name).width/2;
@@ -1894,7 +1893,7 @@ function queueRiskPointPaint(){
   const el=riskPointCanvas,selection=riskPointSelection;
   el.hidden=!selection;
   const weather=riskWindPresentation(selection);
-  const info=selection?[selection.name,weather.head,weather.speed,weather.source].filter(Boolean).join(' · '):'';
+  const info=selection?[selection.name,weather.head,weather.speed,weather.source,weather.speed?'สัญลักษณ์ทิศทางลม ไม่ใช่เขตอันตราย':''].filter(Boolean).join(' · '):'';
   if(riskPointInfo.textContent!==info)riskPointInfo.textContent=info;
   if(!selection||riskCaptureStill)return;
   const {x:w,y:h}=map.getSize(),ratio=Math.min(window.devicePixelRatio||1,2);
@@ -3359,7 +3358,7 @@ function makeReport(data,captured){
   });
  }
  reportLine(c,M,1119,CONTENT,edge);
- const source='แหล่งข้อมูล GIS กนอ. / e-PP · ระยะทางตรง'+(data.unknown.length||data.factoryUnavailable?' · — = โหลดข้อมูลไม่ได้หรือยังไม่พร้อม':'');
+ const source='แหล่งข้อมูล GIS กนอ. / e-PP · ระยะทางตรง'+(data.unknown.length||data.factoryUnavailable?' · — = โหลดข้อมูลไม่ได้หรือยังไม่พร้อม':'')+(captured.selection?.wind?' · ลมจำลอง Open-Meteo ไม่ใช่เขตอันตราย':'');
  text(c,fit(c,source,CONTENT-56,11.5),M,1136,11.5,sub);
  text(c,'1/1',W-M,1136,12,reportInk,500,'right');
  return out;
