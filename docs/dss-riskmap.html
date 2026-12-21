@@ -1845,12 +1845,14 @@ function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false)
   }
   c.globalAlpha=1;c.lineCap='round';c.lineJoin='round';
   const dx=Math.cos(angle),dy=Math.sin(angle);
-  // Two small chevrons embedded in the fan, following the direction the wind travels.
-  for(const at of [.48,.73]){
-   const bx=x+reach*at*dx,by=y+reach*at*dy,back=9,wing=6;
-   c.beginPath();c.moveTo(bx-back*dx-wing*dy,by-back*dy+wing*dx);c.lineTo(bx,by);c.lineTo(bx-back*dx+wing*dy,by-back*dy-wing*dx);
-   c.strokeStyle='#FFFFFF';c.lineWidth=6;c.stroke();c.strokeStyle='#07556C';c.lineWidth=3;c.stroke();
-  }
+  // Match the map's other framed point symbols. Only the inner arrow rotates.
+  const bx=clamp(x+reach*.72*dx,margin+17,width-margin-17),by=clamp(y+reach*.72*dy,margin+17,height-margin-17);
+  c.save();c.translate(bx,by);
+  c.beginPath();c.roundRect(-16,-16,32,32,7);c.fillStyle='#EAF7F8';c.fill();
+  c.lineWidth=3.5;c.strokeStyle='#FFFFFF';c.stroke();
+  c.lineWidth=1.55;c.strokeStyle='#202329';c.stroke();
+  c.rotate(angle);c.beginPath();c.moveTo(10,0);c.lineTo(1,-8);c.lineTo(1,-3.6);c.lineTo(-10,-3.6);
+  c.lineTo(-10,3.6);c.lineTo(1,3.6);c.lineTo(1,8);c.closePath();c.fillStyle='#123E4D';c.fill();c.restore();
   c.restore();
  }
  // A teal search pin, not an incident or fire icon; the tip is the exact selected point.
@@ -1859,35 +1861,32 @@ function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false)
  c.beginPath();c.arc(x,y-18,3.5,0,Math.PI*2);c.fillStyle='#FFFFFF';c.fill();
  const hasDirection=showWind&&weather.to!==null,angle=hasDirection?weather.to*Math.PI/180:0;
  const fromLine=hasDirection?'ลมจากทิศ'+weather.fromName:'',toLine=hasDirection?'พัดไปทิศ'+weather.toName:'';
- useFont(12,700);const directionW=hasDirection?Math.ceil(Math.max(c.measureText(fromLine).width,c.measureText(toLine).width))+20:90;
+ const speedLine=showWind&&weather.speed?'ความเร็วลม '+weather.speed:'';
+ const mainRows=showWind?(hasDirection?[fromLine,toLine,speedLine]:[weather.head,speedLine]).filter(Boolean):[];
+ const metaRows=showWind&&weather.speed?[weather.source,...(hasDirection?['สัญลักษณ์บอกทิศลม ไม่ใช่เขตอันตราย']:[])]:[];
+ useFont(12,700);
+ const directionW=Math.ceil(Math.max(70,...mainRows.map(v=>c.measureText(v).width)))+20;
+ useFont(10,500);
+ const desiredW=Math.min(270,Math.max(directionW,...metaRows.map(v=>Math.ceil(c.measureText(v).width)+20)));
  const leftRoom=x-16-margin,rightRoom=width-x-16-margin;
  const left=hasDirection&&Math.abs(Math.sin(angle))>.15?(Math.sin(angle)>0?leftRoom>=directionW||leftRoom>rightRoom:rightRoom<directionW&&leftRoom>rightRoom):rightRoom<150&&leftRoom>rightRoom;
- const side=left?leftRoom:rightRoom,stack=hasDirection&&side<directionW;
- const nameLimit=Math.min(exporting?221:246,stack?width-2*margin-20:Math.max(54,side-20));
- useFont(13,700);const name=fitText(selection.name,nameLimit);
- const nameW=Math.min(width-2*margin,Math.max(74,directionW,Math.ceil(c.measureText(name).width)+20)),nameH=hasDirection?80:42;
+ const side=left?leftRoom:rightRoom,stack=showWind&&side<directionW;
+ const maxW=Math.min(width-2*margin,stack?width-2*margin:Math.max(74,side),exporting?246:270);
+ useFont(13,700);
+ const name=fitText(selection.name,maxW-20);
+ const nameW=Math.min(maxW,Math.max(74,desiredW,Math.ceil(c.measureText(name).width)+20));
+ const contentW=nameW-20;
+ useFont(10,500);
+ const metadata=metaRows.flatMap(v=>c.measureText(v).width>contentW?v.split(' · '):[v]);
+ const nameH=mainRows.length?47+mainRows.length*15+metadata.length*13:42;
  const nameX=clamp(stack?x-nameW/2:left?x-16-nameW:x+16,margin,width-margin-nameW);
- const nameY=clamp(stack?(Math.cos(angle)>0?y+17:y-nameH-34):y-(hasDirection?46:40),margin,height-margin-nameH);
+ const nameY=clamp(stack?(Math.cos(angle)>0?y+17:y-nameH-34):y-(mainRows.length?50:40),margin,height-margin-nameH);
  box(nameX,nameY,nameW,nameH,'#C9DFE6');useFont(10,600);text('จุดที่เลือก',nameX+10,nameY+12,pin);useFont(13,700);text(name,nameX+10,nameY+28,ink);
- if(hasDirection){
+ if(mainRows.length){
   c.fillStyle='#DCECEF';c.fillRect(nameX+10,nameY+39,nameW-20,1);
-  useFont(12,600);text(fitText(fromLine,nameW-20),nameX+10,nameY+52,dark);
-  useFont(12,700);text(fitText(toLine,nameW-20),nameX+10,nameY+68,windInk);
- }
- if(showWind){
-  useFont(11,600);
-  const max=Math.min(width-38,exporting?385:342);
-  const heads=[hasDirection?'ความเร็วลม '+weather.speed:weather.head].map(v=>fitText(v,max));
-  let longest=Math.max(...heads.map(v=>c.measureText(v).width));
-  useFont(10,500);
-  const sourceRows=weather.source.split(' · '),meta=c.measureText(weather.source).width>max?sourceRows:[weather.source];
-  const rows=[...(hasDirection?[]:[weather.speed]),...meta,hasDirection?'แสดงทิศทางลมเท่านั้น ไม่ใช่เขตอันตราย':''].filter(Boolean).map(v=>fitText(v,max));
-  longest=Math.max(longest,...rows.map(v=>c.measureText(v).width));
-  const w=Math.ceil(longest)+18,h=11+14*(heads.length+rows.length);
-  const panelY=height-h-(exporting?28:32);
-  box(margin,panelY,w,h);let next=panelY+11;
-  useFont(11,600);for(const head of heads){text(head,margin+9,next,weather.to===null?dark:windInk);next+=14;}
-  useFont(10,500);for(const row of rows){text(row,margin+9,next,dark);next+=14;}
+  let rowY=nameY+51;
+  for(const v of mainRows){useFont(12,v===toLine||v===speedLine?700:600);text(fitText(v,contentW),nameX+10,rowY,v===toLine||v===speedLine?windInk:dark);rowY+=15;}
+  useFont(10,500);for(const v of metadata){text(fitText(v,contentW),nameX+10,rowY,v.startsWith('แบบจำลอง')?dark:'#526474');rowY+=13;}
  }
  c.restore();
 }
