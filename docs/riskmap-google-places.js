@@ -6,15 +6,67 @@
   const header = coverage?.querySelector('.risk-map-header');
   if (!header || document.getElementById('emccGooglePlacesBtn')) return;
   const style = document.createElement('style');
-  style.textContent = '#emccGooglePlacesBtn{background:#FFFFFF!important;color:#292929!important;border:1px solid #292929!important;border-radius:5px!important;min-height:34px!important;padding:5px 10px!important;font-size:13px!important;white-space:nowrap}#emccPlacesPanel[hidden],#emccPlacesPanel [hidden]{display:none!important}#emccPlacesPanel{position:fixed;right:14px;top:90px;z-index:30005;width:min(385px,calc(100vw - 28px));max-height:calc(100dvh - 110px);overflow:auto;background:white;border:1px solid #BEBEBE;border-radius:8px;box-shadow:0 5px 18px #2A273329;padding:14px;color:#171717;font:400 14px/1.55 Sarabun,Tahoma,sans-serif;box-sizing:border-box}#emccPlacesPanel *{box-sizing:border-box}#emccPlacesPanel .gp-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}#emccPlacesPanel .gp-title strong{font-size:16px;font-weight:500}#emccPlacesPanel label{display:block;margin:8px 0 3px}#emccPlacesPanel input,#emccPlacesPanel select{width:100%;height:38px;border:1px solid #B4A0F4;border-radius:5px;padding:6px 8px;background:#FFFFFF}#emccPlacesPanel button{border:1px solid #292929;background:#292929;color:#FFFFFF;border-radius:5px;min-height:36px;padding:6px 10px;margin:7px 0;font-weight:400}#emccPlacesPanel button:disabled{opacity:.55;cursor:not-allowed}#emccPlacesPanel .gp-title button{background:#FFFFFF;color:#171717;border-color:#D6D6D6;margin:0}#emccPlacesPanel .gp-muted{font-size:12px;color:#5F5F5F}#emccPlacesStatus{margin:8px 0;white-space:normal}#emccPlacesPanel gmp-place-search,#emccPlacesPanel gmp-place-details{display:block;width:100%;color-scheme:light}#emccPlaceDetail{border-top:1px solid #DEDEDE;padding-top:10px;margin-top:10px}#emccPlacesPanel a{color:#292929;text-decoration:underline}@media(max-width:760px){#emccGooglePlacesBtn{font-size:11px!important;padding:4px!important}#emccPlacesPanel{top:auto;bottom:8px;right:8px;width:calc(100vw - 16px);max-height:60dvh}}';
-  style.textContent += '#map .emcc-google-pin{display:grid;place-items:center;width:25px;height:25px;border:2px solid #fff;border-radius:50%;background:#563487;color:#fff;box-shadow:0 1px 5px #0006;font:700 14px/1 Arial,sans-serif}#map .emcc-google-selected .emcc-google-pin{outline:2px solid #563487;outline-offset:2px}#map .emcc-google-attribution{display:block;font-weight:600}#emccPlacesPanel .gp-source-key{color:#563487;font-weight:600}@media(min-width:761px){#emccPlacesPanel{left:14px;right:auto}}';
+  style.textContent = `
+#emccGooglePlacesBtn{background:#fff;color:#292929;border:1px solid #292929;border-radius:8px;min-height:34px;padding:5px 10px;white-space:nowrap}
+#emccPlacesPanel[hidden],#emccPlacesPanel [hidden]{display:none!important}
+#emccPlacesPanel{--gp-ink:#242322;--gp-muted:#5e6269;--gp-line:#e6e5e9;--gp-purple:#563487;--gp-accent:#ffe786;position:fixed;left:16px;top:82px;z-index:30005;width:min(396px,calc(100vw - 32px));max-height:calc(100dvh - 100px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--gp-line);border-radius:16px;box-shadow:0 8px 36px #27233826;color:var(--gp-ink);font:400 14px/1.45 Sarabun,Tahoma,sans-serif;box-sizing:border-box}
+#emccPlacesPanel *{box-sizing:border-box}
+#emccPlacesPanel .gp-head{padding:14px 16px 11px;border-bottom:1px solid var(--gp-line)}
+#emccPlacesPanel .gp-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 9px}
+#emccPlacesPanel .gp-title strong{font-size:18px;font-weight:700}
+#emccPlacesPanel .gp-scope{display:inline-block;padding:4px 9px;background:#f5f5f6;border-radius:7px;color:#303237;font-size:13px;font-weight:600}
+#emccPlacesPanel .gp-body{padding:11px 16px 14px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#emccPlacesPanel .gp-form-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:7px}
+#emccPlacesPanel label{display:block;margin:0 0 4px;font-size:13px;font-weight:600}
+#emccPlacesPanel :is(input,select){width:100%;min-width:0;min-height:40px;border:1px solid #cecdd2;border-radius:8px;padding:6px 9px;color:var(--gp-ink);background:#fff;font:inherit}
+#emccPlacesPanel button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #292929;background:var(--gp-accent);color:#302909;border-radius:8px;min-height:40px;padding:6px 10px;font:600 13px/1.2 Sarabun,Tahoma,sans-serif}
+#emccPlacesPanel button:hover:not(:disabled){background:#ffdf62}
+#emccPlacesPanel button:disabled{opacity:.55;cursor:not-allowed}
+#emccPlacesPanel :is(button,input,select):focus-visible{outline:2px solid var(--gp-purple);outline-offset:2px}
+#emccPlacesPanel #emccPlacesClose{width:34px;min-height:34px;flex:0 0 34px;padding:0;background:#fff;border-color:#ddd;color:#292929}
+#emccPlacesPanel #emccPlacesClose:hover,#emccPlacesPanel #emccPlacesBack:hover{background:#f1edf8}
+#emccPlacesPanel #emccPlacesBack{background:#fff;border-color:#ddd;color:var(--gp-purple);margin-bottom:7px;min-height:32px}
+#emccPlacesPanel .gp-muted{font-size:12px;color:var(--gp-muted)}
+#emccPlacesPanel .gp-hint{margin-top:7px}
+#emccPlacesPanel .gp-source-key{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--gp-purple);font-weight:600}
+#emccPlacesPanel .gp-source-dot{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gp-purple);color:#fff;font:700 10px/1 Arial,sans-serif}
+#emccPlacesStatus:empty{display:none}
+#emccPlacesStatus{margin:9px 0 6px;font-size:13px;font-weight:600;color:#34383c}
+#emccPlacesPanel :is(gmp-place-search,gmp-place-details){display:block;width:100%;color-scheme:light;--gmp-mat-font-family:Sarabun,Tahoma,sans-serif;--gmp-mat-color-surface:#ffffff;--gmp-mat-color-on-surface:#242322;--gmp-mat-color-on-surface-variant:#525863;--gmp-mat-color-primary:#563487;--gmp-mat-color-secondary-container:#f1ebfa;--gmp-mat-color-on-secondary-container:#463069;--gmp-mat-color-outline-decorative:#e4e2e8}
+#emccPlacesPanel a{color:var(--gp-purple)}
+#emccPlacesPanel .gp-foot{padding:9px 16px;border-top:1px solid var(--gp-line);background:#fafafa;color:var(--gp-muted);font-size:11px}
+#emccPlacesCoords{margin:7px 0 0}
+#map .emcc-google-pin{display:grid;place-items:center;width:25px;height:25px;border:2px solid #fff;border-radius:50%;background:#563487;color:#fff;box-shadow:0 1px 5px #0006;font:700 14px/1 Arial,sans-serif}
+#map .emcc-google-selected .emcc-google-pin{outline:2px solid #563487;outline-offset:2px}
+#map .emcc-google-attribution{display:block;font-weight:600}
+@media(max-width:760px){#emccPlacesPanel{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:52dvh;border-radius:14px}#emccPlacesPanel .gp-head,#emccPlacesPanel .gp-body,#emccPlacesPanel .gp-foot{padding-left:12px;padding-right:12px}#emccPlacesPanel .gp-title strong{font-size:16px}}
+@media(max-width:359px){#emccPlacesPanel .gp-form-row{grid-template-columns:minmax(0,1fr)}}
+`;
   document.head.append(style);
   const button = document.createElement('button');
   button.id='emccGooglePlacesBtn'; button.type='button'; button.textContent='Google Places'; button.setAttribute('aria-expanded','false'); button.setAttribute('aria-controls','emccPlacesPanel');
   header.insertBefore(button, document.getElementById('riskFullMap'));
   const panel=document.createElement('section');
   panel.id='emccPlacesPanel'; panel.hidden=true; panel.setAttribute('aria-label','ค้นหาสถานที่จาก Google Maps');
-  panel.innerHTML = '<div class="gp-title"><strong>สถานที่จาก Google Maps</strong><button type="button" id="emccPlacesClose" aria-label="ปิด">ปิด</button></div><div id="emccPlacesScope" role="status"></div><div class="gp-muted gp-source-key">หมุดสีม่วง G คือผลค้นหาจาก Google Maps</div><div id="emccPlacesAuth"><label for="emccPlacesKey">คีย์ Google Maps (ทดลองหรือของหน่วยงาน)</label><input id="emccPlacesKey" type="password" autocomplete="off" spellcheck="false" placeholder="วางคีย์ Google Maps ที่นี่"><button type="button" id="emccPlacesConnect">เชื่อมต่อ Google</button><div class="gp-muted">คีย์ใช้เฉพาะในหน้านี้ ไม่บันทึกใน GitHub หรือพื้นที่จัดเก็บของเบราว์เซอร์</div><a href="https://developers.google.com/maps/demo-key" target="_blank" rel="noopener noreferrer">ขอ Demo Key</a></div><div id="emccPlacesControls" hidden><label for="emccPlacesType">ประเภทสถานที่</label><select id="emccPlacesType"><option value="hospital">โรงพยาบาล</option><option value="school">โรงเรียน</option><option value="buddhist_temple">วัด</option><option value="police">สถานีตำรวจ</option><option value="fire_station">สถานีดับเพลิง</option><option value="store">ร้านค้า</option><option value="tourist_attraction">สถานที่สำคัญ / จุดท่องเที่ยว</option></select><button type="button" id="emccPlacesSearchBtn">ค้นหาในรัศมีที่เลือก</button><div class="gp-muted">สูงสุด 20 ผลลัพธ์ต่อครั้ง ไม่ใช่ข้อมูลทั้งหมดในพื้นที่</div></div><div id="emccPlacesStatus" role="status" aria-live="polite"></div><div id="emccPlacesList"></div><div id="emccPlaceDetail" hidden><div id="emccPlacesCoords" class="gp-muted"></div><div id="emccPlacesDetailWidget"></div></div><div class="gp-muted">ไม่รวมในยอด กนอ. หรือรายงาน PNG · ตรวจสอบกับหน่วยงานก่อนใช้ในเหตุฉุกเฉิน</div>';
+  panel.innerHTML = `
+<header class="gp-head">
+  <div class="gp-title"><strong>สถานที่ใกล้เคียง</strong><button type="button" id="emccPlacesClose" aria-label="ปิด Google Places"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div id="emccPlacesScope" class="gp-scope" role="status"></div>
+</header>
+<div class="gp-body">
+  <div id="emccPlacesAuth">
+    <div class="gp-form-row"><div><label for="emccPlacesKey">คีย์ Google Maps</label><input id="emccPlacesKey" type="password" autocomplete="off" spellcheck="false" placeholder="วางคีย์ที่นี่"></div><button type="button" id="emccPlacesConnect">เชื่อมต่อ</button></div>
+    <div class="gp-muted gp-hint">ใช้เฉพาะหน้านี้ ไม่บันทึกคีย์ · <a href="https://developers.google.com/maps/demo-key" target="_blank" rel="noopener noreferrer">ขอคีย์ทดลองจาก Google</a></div>
+  </div>
+  <div id="emccPlacesControls" hidden>
+    <div class="gp-form-row"><div><label for="emccPlacesType">ประเภทสถานที่</label><select id="emccPlacesType"><option value="hospital">โรงพยาบาล</option><option value="school">โรงเรียน</option><option value="buddhist_temple">วัด</option><option value="police">สถานีตำรวจ</option><option value="fire_station">สถานีดับเพลิง</option><option value="store">ร้านค้า</option><option value="tourist_attraction">สถานที่สำคัญ / จุดท่องเที่ยว</option></select></div><button type="button" id="emccPlacesSearchBtn">ค้นหา</button></div>
+    <div class="gp-source-key"><span class="gp-source-dot" aria-hidden="true">G</span> หมุดจาก Google Maps</div>
+  </div>
+  <div id="emccPlacesStatus" role="status" aria-live="polite"></div>
+  <div id="emccPlacesList"></div>
+  <div id="emccPlaceDetail" hidden><button type="button" id="emccPlacesBack">‹ กลับไปรายการ</button><div id="emccPlacesDetailWidget"></div><div id="emccPlacesCoords" class="gp-muted"></div></div>
+</div>
+<footer class="gp-foot">ค้นหาได้สูงสุด 20 รายการต่อครั้ง · ไม่นับรวมกับข้อมูล กนอ. หรือ PNG</footer>`;
   coverage.append(panel);
   const $=id=>panel.querySelector('#'+id);
   const status=t=>{$('emccPlacesStatus').textContent=t;};
@@ -28,7 +80,7 @@
     const s=scope(),key=scopeKey(s);
     if(key!==visibleScope){visibleScope=key;clearResults();if(ready)status(s?'เลือกประเภทแล้วกดค้นหา':'');}
     $('emccPlacesScope').textContent=s?s.label+' · รัศมี '+s.km+' กม.':'เลือกนิคมฯ หรือกำหนดจุดวิเคราะห์บนแผนที่ก่อน';
-    $('emccPlacesSearchBtn').textContent=s?'ค้นหาในรัศมี '+s.km+' กม.':'ค้นหาในรัศมีที่เลือก';
+    $('emccPlacesSearchBtn').setAttribute('aria-label',s?'ค้นหาในรัศมี '+s.km+' กม.':'ค้นหาในรัศมีที่เลือก');
     if(!s)$('emccPlacesSearchBtn').disabled=true;
     return s;
   }
@@ -42,7 +94,7 @@
   }
   function clearResults(){
     ++run;clearTimeout(timer);timer=null;clearLayer();
-    $('emccPlacesList').replaceChildren();$('emccPlacesDetailWidget').replaceChildren();$('emccPlaceDetail').hidden=true;
+    $('emccPlacesList').replaceChildren();$('emccPlacesList').hidden=false;$('emccPlacesDetailWidget').replaceChildren();$('emccPlaceDetail').hidden=true;
     $('emccPlacesSearchBtn').disabled=!scope();
   }
   function toggle(open){
@@ -83,19 +135,28 @@
   }
   $('emccPlacesConnect').addEventListener('click',connect);
   $('emccPlacesKey').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();connect();}});
+  function highlight(marker){
+    selectedMarker?.setZIndexOffset(0);
+    selectedMarker?.getElement()?.classList.remove('emcc-google-selected');
+    selectedMarker=marker||null;
+    selectedMarker?.setZIndexOffset(1000);
+    selectedMarker?.getElement()?.classList.add('emcc-google-selected');
+  }
+  $('emccPlacesBack').addEventListener('click',()=>{
+    $('emccPlaceDetail').hidden=true;$('emccPlacesDetailWidget').replaceChildren();$('emccPlacesList').hidden=false;highlight(null);$('emccPlacesSearchBtn').focus();
+  });
   function showDetail(place, marker){
     if(panel.hidden||!place)return;
     const xy=coords(place);
-    const box=$('emccPlaceDetail');box.hidden=false;
+    const box=$('emccPlaceDetail');box.hidden=false;$('emccPlacesList').hidden=true;
     $('emccPlacesCoords').textContent=xy?'พิกัด Google Maps: '+xy.map(x=>x.toFixed(6)).join(', '):'ไม่พบพิกัด';
     const widget=document.createElement('gmp-place-details');
     widget.innerHTML='<gmp-place-details-place-request></gmp-place-details-place-request><gmp-place-name></gmp-place-name><gmp-place-address></gmp-place-address><gmp-place-phone-number></gmp-place-phone-number><gmp-place-website></gmp-place-website>';
     widget.querySelector('gmp-place-details-place-request').place=place;
     $('emccPlacesDetailWidget').replaceChildren(widget);
-    if(selectedMarker){selectedMarker.setStyle?.({radius:7,weight:2});selectedMarker.setZIndexOffset?.(0);selectedMarker.getElement?.()?.classList.remove('emcc-google-selected');}
-    if(marker){marker.setStyle?.({radius:10,weight:3});marker.setZIndexOffset?.(1000);marker.getElement?.()?.classList.add('emcc-google-selected');selectedMarker=marker;}
+    highlight(marker);
     if(xy&&activeMap)activeMap.panTo(xy);
-    box.scrollIntoView({block:'nearest'});
+    $('emccPlacesBack').focus({preventScroll:true});$('emccPlacesBack').scrollIntoView({block:'nearest'});
   }
   function search(){
     if(!ready||panel.hidden)return;
@@ -103,7 +164,7 @@
     clearResults();const token=run,requestedScope=scopeKey(s);
     const chosen=$('emccPlacesType').value;
     const searchWidget=document.createElement('gmp-place-search');searchWidget.setAttribute('selectable','');
-    searchWidget.innerHTML='<gmp-place-all-content></gmp-place-all-content><gmp-place-nearby-search-request max-result-count="20"></gmp-place-nearby-search-request>';
+    searchWidget.innerHTML='<gmp-place-nearby-search-request max-result-count="20"></gmp-place-nearby-search-request><template slot="details-item"><gmp-place-name></gmp-place-name><gmp-place-address></gmp-place-address></template><gmp-place-attribution light-scheme-color="black" dark-scheme-color="white"></gmp-place-attribution>';
     const request=searchWidget.querySelector('gmp-place-nearby-search-request');
     request.locationRestriction={center:s.center,radius:s.km*1000};request.includedTypes=[chosen];
     const markers=new Map();
