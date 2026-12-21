@@ -6638,6 +6638,7 @@ html.risk-phone-map-first body.risk-workspace:not(.risk-map-fullpage) #map .leaf
  const buttons=new Map();
  for(const [label,icon,id] of entries){const b=button(label,icon,()=>selected===id?close(true):open(id,b,id==='rwsSearch'));b.setAttribute('aria-controls','riskWorkspaceSidebar');const mark=document.createElement('span');mark.className='risk-dock-mark';const markSvg=b.firstElementChild;if(window.emccRiskNavLayers)markSvg.innerHTML=window.emccRiskNavLayers(glyph[icon],id);markSvg.before(mark);mark.append(markSvg);buttons.set(id,b);dock.append(b);}
  const supportButton=buttons.get('rwsSupport');
+ const supportLabel=supportButton.lastElementChild;supportLabel.id='riskPhoneSupportLabel';supportButton.setAttribute('aria-labelledby',supportLabel.id);
  const readyBadge=document.createElement('span');readyBadge.id='riskPhoneReadyBadge';readyBadge.className='risk-phone-ready-badge';readyBadge.textContent='ผลพร้อม';readyBadge.hidden=true;
  supportButton.querySelector('.risk-dock-mark').append(readyBadge);
  const announcement=document.createElement('span');announcement.className='risk-phone-analysis-announcement';announcement.setAttribute('role','status');announcement.setAttribute('aria-atomic','true');
