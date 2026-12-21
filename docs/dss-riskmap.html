@@ -1889,7 +1889,7 @@ function renderNearest(supportResults,origin,km){
  const pagination=node('div','');pagination.className='radius-factory-pagination';
  const prevFactory=node('button','ก่อนหน้า'),nextFactory=node('button','ถัดไป'),factoryPageLabel=node('span','');prevFactory.type=nextFactory.type='button';
  pagination.append(prevFactory,factoryPageLabel,nextFactory);factoryList.append(fh,factoryStatus,fl,pagination);
- let factoryPageInRadius=0,factoryEstateFilter=null;const factoryPageSize=12;
+ let factoryPageInRadius=0,factoryEstateFilter=null;const factoryPageSize=3;
  prevFactory.onclick=()=>{if(factoryPageInRadius>0){factoryPageInRadius--;drawFactories();}};nextFactory.onclick=()=>{factoryPageInRadius++;drawFactories();};
  function drawFactories(){
   fl.replaceChildren();fl.scrollTop=0;pagination.hidden=true;
@@ -2192,7 +2192,7 @@ function renderOverviewFactoryDirectory(force=false){
  const status=node('p',scope+' · '+fmt(rows.length)+' โรงงานที่ระบุชื่อ จาก '+fmt(records.size)+' ทะเบียน'+(records.size>rows.length?' · ซ่อน '+fmt(records.size-rows.length)+' รายการไม่ระบุชื่อ':''));status.className='radius-factory-status';status.setAttribute('role','status');
  const grid=node('div','');grid.className='radius-location-entries radius-factory-grid';
  const pagination=node('div','');pagination.className='radius-factory-pagination';const prev=node('button','ก่อนหน้า'),next=node('button','ถัดไป'),page=node('span','');prev.type=next.type='button';pagination.append(prev,page,next);
- const pageSize=12,pages=Math.max(1,Math.ceil(rows.length/pageSize));overviewFactoryPage=Math.min(overviewFactoryPage,pages-1);
+ const pageSize=3,pages=Math.max(1,Math.ceil(rows.length/pageSize));overviewFactoryPage=Math.min(overviewFactoryPage,pages-1);
  function draw(){
   grid.replaceChildren();grid.scrollTop=0;
   if(!rows.length)grid.append(node('p','ไม่พบโรงงานที่ระบุชื่อในขอบเขตนี้'));
@@ -2316,16 +2316,27 @@ function supportDirectoryGroups(){
   return {key,label,def,count,rows};
  });
 }
-async function focusDirectoryEntry(e,button){
- let point=e.point;
- if(!point&&e.def){
-  const idField=e.def.supportObjectIdField||'OBJECTID',id=e.attrs[idField];
-  try{
+let directoryFocusSerial=0,directoryFocusMarker=null;
+async function focusDirectoryEntry(e,status,card){
+ const serial=++directoryFocusSerial;status.textContent='กำลังค้นหาตำแหน่ง…';card.setAttribute('aria-busy','true');
+ try{
+  let point=e.point;
+  if(!point&&e.def){
+   const idField=e.def.supportObjectIdField||'OBJECTID',id=e.attrs[idField];
    if(id!=null){const result=await query(e.def.path,{where:idField+' = '+(Number.isFinite(Number(id))?String(Number(id)):"'"+String(id).replace(/'/g,"''")+"'"),resultRecordCount:'1'});if(result.features?.length)point=representative(result.features[0]);}
-  }catch{}
- }
- if(!point||!point.every(Number.isFinite)){button.textContent='ไม่พบพิกัด';return;}
- requestAnimationFrame(()=>{map.invalidateSize();map.setView(point,15);const marker=L.marker(point,{icon:mapIcon(e.key,e.def?.color||markerColors[e.key]||'#1D1918')}).addTo(map);const body=node('div','');body.append(node('strong',e.name),node('p',e.label));if(e.estate)body.append(node('p',e.estate));if(Number.isFinite(e.distance))body.append(node('p','ระยะ '+(e.distance/1000).toFixed(2)+' กม.'));for(const [label,number] of e.info.phones)body.append(node('p',label+' '+number));marker.bindPopup(body).openPopup();marker.once('popupclose',()=>map.removeLayer(marker));});
+  }
+  if(serial!==directoryFocusSerial)return;
+  if(!point||!point.every(Number.isFinite)||!map){status.textContent='ไม่พบพิกัดในทะเบียน';return;}
+  $('contactDetailsRows')?.querySelectorAll('.directory-card-active').forEach(el=>el.classList.remove('directory-card-active'));card.classList.add('directory-card-active');
+  if(directoryFocusMarker){map.removeLayer(directoryFocusMarker);directoryFocusMarker=null;}
+  map.stop();map.invalidateSize({pan:false,animate:false});map.setView(point,Math.max(15,map.getZoom()),{animate:false});
+  const marker=L.marker(point,{icon:mapIcon(e.key,e.def?.color||markerColors[e.key]||'#1D1918'),zIndexOffset:1800}).addTo(map);directoryFocusMarker=marker;
+  const body=node('div','');body.append(node('strong',e.name),node('p',e.label));if(e.estate)body.append(node('p',e.estate));if(Number.isFinite(e.distance))body.append(node('p','ระยะ '+(e.distance/1000).toFixed(2)+' กม.'));for(const [label,number] of e.info.phones)body.append(node('p',label+' '+number));
+  marker.bindPopup(body).openPopup();marker.once('popupclose',()=>{if(map.hasLayer(marker))map.removeLayer(marker);if(directoryFocusMarker===marker)directoryFocusMarker=null;card.classList.remove('directory-card-active');});
+  if(matchMedia('(max-width:900px)').matches)$('coverageMap')?.scrollIntoView({block:'start',behavior:'smooth'});
+  status.textContent='';
+ }catch(err){if(serial===directoryFocusSerial)status.textContent='โหลดตำแหน่งไม่สำเร็จ · คลิกอีกครั้ง';console.warn('Support directory location',err);}
+ finally{card.removeAttribute('aria-busy');}
 }
 function renderContactDetails(){
  const groups=supportDirectoryGroups(),unknown=groups.filter(g=>g.count===null),all=groups.flatMap(g=>g.rows);
@@ -2342,12 +2353,16 @@ function renderContactDetails(){
  const host=$('contactDetailsRows'),grid=node('div','');grid.className='contact-directory-grid';
  for(const [i,e] of shown.slice(contactPage*12,contactPage*12+12).entries()){
   const card=node('article','');card.className='contact-directory-card';const head=node('div','');head.className='directory-card-head';const label=node('div','');
-  label.append(node('strong',(contactPage*12+i+1)+'. '+e.name),node('small',[e.label,e.estate].filter(Boolean).join(' · ')));head.append(label);card.append(head);
+  const title=node('button',(contactPage*12+i+1)+'. '+e.name);title.type='button';title.className='directory-card-name';title.title='คลิกเพื่อซูมไปยังตำแหน่งบนแผนที่';
+  const status=node('small','');status.className='directory-location-status';status.setAttribute('role','status');
+  const activate=()=>{if(card.getAttribute('aria-busy')!=='true')focusDirectoryEntry(e,status,card);};
+  title.onclick=activate;card.classList.add('directory-card-clickable');card.addEventListener('click',event=>{if(!event.target.closest('a,button'))activate();});
+  label.append(title,node('small',[e.label,e.estate].filter(Boolean).join(' · ')));head.append(label);card.append(head);
   if(Number.isFinite(e.distance)){const distance=node('small','ระยะ '+(e.distance/1000).toFixed(2)+' กม.');distance.className='directory-distance';card.append(distance);}
   if(e.key==='community'&&e.point){const coordinates=node('small',e.point.map(n=>Number(n).toFixed(5)).join(', '));coordinates.className='directory-coordinate';card.append(coordinates);}
   for(const [label,number] of e.info.phones){const line=node('div','');line.className='directory-phone';const link=node('a',label+' '+number);link.href='tel:'+String(number).replace(/[^+\\d]/g,'');link.title=e.info.verified?'ตรวจจากเว็บไซต์ทางการ · '+e.info.checked:e.info.note;line.append(link);card.append(line);}
   if(contactKinds.has(e.key)&&!e.info.phones.length)card.append(node('small','ไม่พบเบอร์ติดต่อในทะเบียน'));
-  grid.append(card);
+  card.append(status);grid.append(card);
  }
  host.replaceChildren(grid);
  if(!shown.length)host.append(node('p',radiusDashboard?.loading?'กำลังค้นหาในรัศมี…':partial?'ข้อมูลยังไม่พร้อม กรุณาตรวจสอบการเชื่อมต่อ':group?'ไม่พบ'+group.label+'ในทะเบียน GIS ภายในขอบเขตที่เลือก':'ไม่พบรายการในทะเบียน GIS ภายในขอบเขตที่เลือก'));
@@ -4851,6 +4866,26 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsOv
  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts .directory-phone a{min-height:34px!important;font-size:12px!important;padding:5px 7px!important}
  html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .risk-factory-table{min-width:540px!important}
 }
+}
+</style>
+<style id="riskmap-directory-click-three-factories">
+@layer riskBalancedLayout {
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-card-clickable{cursor:pointer;outline:1px solid transparent;outline-offset:-1px;transition:background-color .15s,outline-color .15s}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-card-clickable:is(:hover,:focus-within,.directory-card-active){background:#edf4e6!important;outline-color:#365e19!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts .directory-card-name{display:inline!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;font:600 12px/1.4 Sarabun,Tahoma,sans-serif!important;color:#1D1918!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:left!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;cursor:pointer}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts .directory-card-name:is(:hover,:focus-visible){color:#365e19!important;text-decoration:underline!important;text-underline-offset:2px}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsContacts .directory-location-status:empty{display:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsContacts .directory-location-status{font-size:11px!important;color:#796018!important;line-height:1.35!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .risk-factory-table th{background:#e4eddc!important;color:#294420!important;letter-spacing:0!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .risk-factory-table :is(th,td){padding:8px 9px!important;vertical-align:middle!important;border-right:1px solid #e1e5dd!important;font-size:12px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .risk-factory-table :is(th,td):last-child{border-right:0!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .risk-factory-table .factory-name-link{font-weight:600!important;color:#242d20!important;text-decoration:none!important;font-size:12px!important;line-height:1.45!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .risk-factory-table .factory-name-link:is(:hover,:focus-visible){text-decoration:underline!important;color:#365e19!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .factory-risk-neutral{display:inline-block!important;background:#eeeeeb!important;color:#575d55!important;padding:3px 7px!important;border-radius:5px!important;font-size:11px!important;line-height:1.3!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .factory-risk-tag{font-size:11px!important;padding:3px 7px!important;line-height:1.3!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .risk-factory-table tbody tr:nth-child(even){background:#f8f9f7!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .risk-factory-table tbody tr.factory-row-clickable:hover{background:#edf4e6!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #rwsRadiusFactories .risk-factory-table td:nth-child(2) small{margin-top:2px!important}
 }
 </style>
 </body></html>
