@@ -1826,33 +1826,29 @@ function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false)
  c.save();c.textAlign='left';c.textBaseline='middle';
  const weather=riskWindPresentation(selection,exporting);
  if(showWind&&weather.to!==null){
-  // Screen-sized direction symbol only. Neither the angle nor the length represents dispersion.
+  // Screen-space wind glyph only: never a plume, dispersion radius or predicted hazard zone.
   const angle=(weather.to-90)*Math.PI/180;
-  const reach=Math.max(68,Math.min(122,Math.min(width,height)*.25));
-  const sector=(half)=>{
-   c.beginPath();c.moveTo(x,y);c.arc(x,y,reach,angle-half,angle+half);c.closePath();
-  };
-  c.save();
-  const shade=c.createRadialGradient(x,y,1,x,y,reach);
-  shade.addColorStop(0,'rgba(0,102,130,0.54)');
-  shade.addColorStop(.37,'rgba(13,125,151,0.46)');
-  shade.addColorStop(.72,'rgba(39,158,182,0.29)');
-  shade.addColorStop(1,'rgba(69,176,197,0)');
-  c.fillStyle=shade;
-  // Feather the sides with transparent overlaps, without a border or tip.
-  for(const [half,alpha] of [[.47,.35],[.42,.34],[.35,.26]]){
-   c.globalAlpha=alpha;sector(half);c.fill();
+  const reach=Math.max(54,Math.min(118,Math.min(width,height)*.23));
+  c.save();c.translate(x,y);c.rotate(angle);c.lineCap='round';c.lineJoin='round';
+  // Narrow, faint fan of wind streamlines anchored at the selected point.
+  // The length and spread are purely graphical and independent of wind speed.
+  const shade=c.createLinearGradient(0,0,reach,0);
+  shade.addColorStop(0,'rgba(18,100,123,0.11)');
+  shade.addColorStop(.45,'rgba(18,100,123,0.15)');
+  shade.addColorStop(1,'rgba(18,100,123,0)');
+  c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(reach*.48,-reach*.10,reach,-reach*.24);
+  c.lineTo(reach,reach*.24);c.quadraticCurveTo(reach*.48,reach*.10,0,0);c.closePath();c.fillStyle=shade;c.fill();
+  // Two subtle side streamlines give a sense of airflow without covering map data.
+  for(const side of [-1,1]){
+   c.beginPath();c.moveTo(12,side*4);c.quadraticCurveTo(reach*.50,side*5,reach*.76,side*reach*.16);
+   c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=3.5;c.stroke();
+   c.strokeStyle='#43879A';c.lineWidth=1.5;c.stroke();
   }
-  c.globalAlpha=1;c.lineCap='round';c.lineJoin='round';
-  const dx=Math.cos(angle),dy=Math.sin(angle);
-  // Match the map's other framed point symbols. Only the inner arrow rotates.
-  const bx=clamp(x+reach*.72*dx,margin+17,width-margin-17),by=clamp(y+reach*.72*dy,margin+17,height-margin-17);
-  c.save();c.translate(bx,by);
-  c.beginPath();c.roundRect(-16,-16,32,32,7);c.fillStyle='#EAF7F8';c.fill();
-  c.lineWidth=3.5;c.strokeStyle='#FFFFFF';c.stroke();
-  c.lineWidth=1.55;c.strokeStyle='#202329';c.stroke();
-  c.rotate(angle);c.beginPath();c.moveTo(10,0);c.lineTo(1,-8);c.lineTo(1,-3.6);c.lineTo(-10,-3.6);
-  c.lineTo(-10,3.6);c.lineTo(1,3.6);c.lineTo(1,8);c.closePath();c.fillStyle='#123E4D';c.fill();c.restore();
+  // A single continuous downwind arrow with a white halo, no detached marker box.
+  const tip=reach*.92,head=Math.max(10,Math.min(17,reach*.16));
+  c.beginPath();c.moveTo(5,0);c.lineTo(tip,0);c.moveTo(tip-head,-head*.57);c.lineTo(tip,0);c.lineTo(tip-head,head*.57);
+  c.strokeStyle='#FFFFFF';c.lineWidth=7;c.stroke();
+  c.strokeStyle='#103F50';c.lineWidth=3.3;c.stroke();
   c.restore();
  }
  // A teal search pin, not an incident or fire icon; the tip is the exact selected point.
@@ -1860,7 +1856,7 @@ function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false)
  c.fillStyle=pin;c.fill();c.strokeStyle='#FFFFFF';c.lineWidth=2.5;c.stroke();
  c.beginPath();c.arc(x,y-18,3.5,0,Math.PI*2);c.fillStyle='#FFFFFF';c.fill();
  const hasDirection=showWind&&weather.to!==null,angle=hasDirection?weather.to*Math.PI/180:0;
- const fromLine=hasDirection?'ลมจากทิศ'+weather.fromName:'',toLine=hasDirection?'พัดไปทิศ'+weather.toName:'';
+ const fromLine=hasDirection?'ลมจากทิศ'+weather.fromName:'',toLine=hasDirection?'→ พัดไปทิศ'+weather.toName:'';
  const speedLine=showWind&&weather.speed?'ความเร็วลม '+weather.speed:'';
  const mainRows=showWind?(hasDirection?[fromLine,toLine,speedLine]:[weather.head,speedLine]).filter(Boolean):[];
  const metaRows=showWind&&weather.speed?[weather.source,...(hasDirection?['สัญลักษณ์บอกทิศลม ไม่ใช่เขตอันตราย']:[])]:[];
@@ -1882,7 +1878,7 @@ function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false)
  const metadata=metaRows.flatMap(v=>c.measureText(v).width>contentW?v.split(' · '):[v]);
  const nameH=mainRows.length?47+mainRows.length*15+metadata.length*13:42;
  const nameX=clamp(stack?x-nameW/2:left?x-16-nameW:x+16,margin,rightEdge-nameW);
- const nameY=clamp(stack?(Math.cos(angle)>0?y+17:y-nameH-34):y-(mainRows.length?50:40),margin,height-margin-nameH);
+ const nameY=clamp(stack?(Math.cos(angle)>0?y-nameH-34:y+17):y-(mainRows.length?50:40),margin,height-margin-nameH);
  box(nameX,nameY,nameW,nameH,'#C9DFE6');useFont(10,600);text('จุดที่เลือก',nameX+10,nameY+12,pin);useFont(13,700);text(name,nameX+10,nameY+28,ink);
  if(mainRows.length){
   c.fillStyle='#DCECEF';c.fillRect(nameX+10,nameY+39,nameW-20,1);
