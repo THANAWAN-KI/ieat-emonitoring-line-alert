@@ -4500,7 +4500,13 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  const analytics=q('.risk-analytics');group('rwsAnalytics','การจัดอันดับรวมและความครอบคลุม DSS',false,analytics);
  const fNote=document.createElement('p');fNote.className='rws-scope-note';fNote.textContent='ใช้จังหวัดและนิคมฯ ที่เลือกจากการค้นหาด้านบน ไม่ใช่รายชื่อเฉพาะในรัศมี';group('rwsFactory','รายชื่อโรงงานเข้าข่ายตามทะเบียน',false,fNote,q('#riskFactoryPanel'));
  group('rwsContacts','รายละเอียดข้อมูลสนับสนุน',true,q('#riskSupportDetails'),q('#riskContactPanel'));
- const radiusIntro=document.createElement('p');radiusIntro.id='rwsRadiusContext';radiusIntro.className='rws-radius-place';radiusIntro.setAttribute('role','status');radiusIntro.setAttribute('aria-atomic','true');sections.rwsContacts.querySelector('.rws-content').prepend(radiusIntro);
+ const radiusIntro=document.createElement('p');radiusIntro.id='rwsRadiusContext';radiusIntro.className='rws-radius-place';radiusIntro.setAttribute('role','status');radiusIntro.setAttribute('aria-atomic','true');radiusIntro.hidden=true;
+ const radiusLead=document.createElement('small');radiusLead.className='rws-radius-lead';
+ const radiusTitle=document.createElement('span');radiusTitle.className='rws-radius-title';
+ const radiusName=document.createElement('strong');radiusName.className='rws-radius-name';
+ const radiusDistance=document.createElement('span');radiusDistance.className='rws-radius-distance';
+ radiusTitle.append(radiusName,document.createTextNode(' · '),radiusDistance);
+ radiusIntro.append(radiusLead,radiusTitle);sections.rwsSearch.before(radiusIntro);
  const dssNote=document.createElement('p');dssNote.className='rws-scope-note';dssNote.textContent='อ้างอิงเอกสารแผนของนิคมฯ ที่เกี่ยวข้อง ไม่ใช่ตำแหน่งจริงหรือการยืนยันความพร้อมในรัศมี โปรดตรวจสอบกับผู้ดูแลก่อนใช้งาน';
  group('rwsResources','บัญชีทรัพยากรตามแผน DSS',false,dssNote,q('#riskResourcePanel'));
  group('rwsReport','รายงานข้อมูลความเสี่ยง',false,q('#riskReportPanel'));
@@ -4548,7 +4554,9 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
   main.dataset.analysisState=!detail?'idle':detail.loading?'loading':detail.error?'error':'ready';
   main.dataset.resultScope=active?'radius':'overview';
   radiusIntro.hidden=!active;sections.rwsResources.hidden=!active;collapseRepeatedLocation();
-  radiusIntro.textContent=active?(detail.area||'จุดที่เลือก')+' · รัศมี '+detail.km+' กม.'+(detail.loading?' · กำลังวิเคราะห์…':detail.error?' · วิเคราะห์ไม่สำเร็จ':''):'';
+  radiusLead.textContent=!active?'':detail.loading?'กำลังวิเคราะห์พื้นที่…':detail.error?'วิเคราะห์ไม่สำเร็จ':'พื้นที่วิเคราะห์';
+  radiusName.textContent=active?(detail.area||'จุดที่เลือก'):'';
+  radiusDistance.textContent=active?'รัศมี '+detail.km+' กม.':'';
   if(detail?.loading)revealMotion(radiusIntro,0,4);
   if(wasLoading&&!detail?.loading){for(const id of ['rwsContacts','rwsSupport','rwsRadiusFactories','rwsOverview'])transitions.get(sections[id])?.cancel();if(detail&&!detail.error)for(const [i,id] of ['rwsContacts','rwsSupport','rwsRadiusFactories','rwsOverview'].entries())revealMotion(sections[id],i*36);}
   contactHeading.textContent=active?'หน่วยสนับสนุนใกล้ที่สุด':'รายละเอียดข้อมูลสนับสนุน';
@@ -6813,11 +6821,12 @@ body.risk-workspace.emcc-studio #riskWorkspace[data-desktop-feed] #rwsSearch #ri
  let moved=[];
  function adapt(){
   if(media.matches&&!main.hasAttribute('data-desktop-feed')){
-   const nodes=[...side.children].filter(el=>el===heading||el===scope||(el.classList.contains('rws-section')&&el!==search));
+   const nodes=[...side.children].filter(el=>el===heading||el===scope||el.id==='rwsRadiusContext'||(el.classList.contains('rws-section')&&el!==search));
    const first=nodes.find(el=>el.classList.contains('rws-section')&&!el.hidden&&el.id!=='rwsResults');first?.classList.add('rm-feed-first');
    heading.before(feed);
    moved=nodes.map(node=>{const placeholder=document.createComment('desktop feed item');node.before(placeholder);feed.append(node);return [node,placeholder];});
    const result=get('rwsResults');if(result?.parentNode===feed)scope.after(result);
+   const radiusContext=get('rwsRadiusContext');if(radiusContext?.parentNode===feed)scope.before(radiusContext);
    side.append(search);toolbar.append(options);options.append(fields,actions);
    find.setAttribute('aria-label','ค้นหาพื้นที่');find.title='ค้นหาพื้นที่';
    find.innerHTML='<svg id="rmDesktopSearchGlyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>';
@@ -7028,6 +7037,40 @@ html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.em
 html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #map .leaflet-control-layers.leaflet-control-layers-expanded{
  border-color:#C9BDDE!important;box-shadow:inset 0 3px 0 #E5DDF4,0 4px 16px #00000014!important;
 }
+}
+}
+</style>
+<style id="emcc-analysis-reading-order">
+@layer emccUnifiedUI{
+@media screen{
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar{--rws-reading-gap:8px;--rws-reading-inset:13px}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rwsRadiusContext:not([hidden]){
+ box-sizing:border-box;flex:none;align-self:stretch;min-width:0;
+ margin:0!important;padding:8px var(--rws-reading-inset) 12px!important;
+ border:0!important;border-bottom:1px solid #E4E4E7!important;background:transparent!important;
+ text-align:left;color:#242329;line-height:1.42;overflow-wrap:anywhere;
+}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-analysis-state="loading"] #riskWorkspaceSidebar #rwsRadiusContext::before{display:none}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar .rws-radius-lead{display:block;color:#56545C;font-size:11px;font-weight:650;margin-bottom:3px}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar .rws-radius-title{display:block;font-size:clamp(16px,1.45vw,21px);font-weight:650}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar .rws-radius-name{font-weight:750}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar .rws-radius-distance{display:inline-block;white-space:nowrap;font-size:.82em;font-variant-numeric:tabular-nums}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar .risk-factory-table :is(th,td):first-child,
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar .factory-table-radius :is(th,td):last-child{font-variant-numeric:tabular-nums;text-align:right!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rwsSupport .risk-support-metric{font-variant-numeric:tabular-nums;justify-content:flex-end!important;text-align:right}
+}
+@media screen and (min-width:901px){
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-result-scope="radius"][data-desktop-feed] #riskWorkspaceSidebar #rmDesktopFeed>.studio-scope{display:none!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-desktop-feed] #riskWorkspaceSidebar #rmDesktopFeed>.rws-section:is(#rwsOverview,#rwsHeadline,#rwsSupport,#rwsRadiusFactories,#rwsContacts,#rwsResources):not([hidden]){padding-inline:var(--rws-reading-inset)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-desktop-feed] #riskWorkspaceSidebar #rmDesktopFeed>.rws-section:is(#rwsOverview,#rwsHeadline,#rwsSupport,#rwsRadiusFactories,#rwsContacts,#rwsResources)>.rws-section-heading{padding-inline:0!important;margin-bottom:var(--rws-reading-gap)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-desktop-feed] #riskWorkspaceSidebar #rmDesktopFeed #rwsSupport #supportGlassSummary .support-glass-grid,
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-desktop-feed] #riskWorkspaceSidebar #rmDesktopFeed #rwsContacts #contactDetailsRows .contact-directory-grid{gap:var(--rws-reading-gap)!important}
+}
+@media screen and (max-width:900px){
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-phone-sheet="open"] #riskWorkspaceSidebar{--rws-reading-inset:11px}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-phone-sheet="open"] #riskWorkspaceSidebar #rwsRadiusContext:not([hidden]){padding-top:var(--rws-reading-gap)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-phone-sheet="open"] #riskWorkspaceSidebar>.rws-section:is(#rwsOverview,#rwsHeadline,#rwsSupport,#rwsRadiusFactories,#rwsContacts,#rwsResources):not([hidden]){padding-inline:var(--rws-reading-inset)!important;margin-top:var(--rws-reading-gap)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-phone-sheet="open"] #riskWorkspaceSidebar>.rws-section:is(#rwsOverview,#rwsHeadline,#rwsSupport,#rwsRadiusFactories,#rwsContacts,#rwsResources)>.rws-section-heading{padding-inline:0!important;margin-bottom:var(--rws-reading-gap)!important}
 }
 }
 </style>
