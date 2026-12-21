@@ -2512,13 +2512,17 @@ function reliefCanvasLayer(readers,style){
   const c=document.createElement('canvas'),w=this.getTileSize().x;
   c.width=c.height=Math.round(w*(reportTileRatio||Math.min(2,window.devicePixelRatio||1)));c.className='rm-relief-vector-tile';c.setAttribute('aria-hidden','true');
   (async()=>{
-   const z=coords.z-1;
+   const z=coords.z-1;let lastError;
+   const ctx=c.getContext('2d');if(!ctx)throw Error('Canvas context unavailable');
    for(let d=0;d<=Math.min(4,z);d++){
     const k=2**d,p={z:z-d,x:Math.floor(coords.x/k),y:Math.floor(coords.y/k)};
-    const tile=await getOsmSoftTile(p.z,p.x,p.y,readers,osmReliefService);if(!tile)continue;
-    const ctx=c.getContext('2d');ctx.scale(c.width/w,c.width/w);drawReliefCanvas(ctx,w,coords,tile,p,style);return;
-   }throw Error('OpenStreetMap Relief tile unavailable');
-  })().then(()=>{c.dataset.finished='1';done(null,c);},e=>{c.dataset.finished='1';done(e,c);});
+    try{
+     const tile=await getOsmSoftTile(p.z,p.x,p.y,readers,osmReliefService);if(!tile)continue;
+     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);ctx.scale(c.width/w,c.width/w);
+     drawReliefCanvas(ctx,w,coords,tile,p,style);c.dataset.rendered='1';return;
+    }catch(e){lastError=e;}
+   }throw lastError||Error('OpenStreetMap Relief tile unavailable');
+  })().then(()=>{c.dataset.finished='1';done(null,c);},e=>{c.dataset.finished='1';if(reportTileRatio)console.warn('Report Relief tile',coords.z,coords.x,coords.y,e);done(e,c);});
   return c;
  }});
  return new Grid({pane:'tilePane',tileSize:512,minZoom:1,maxZoom:19,keepBuffer:1,attribution:osmReliefCredit});
@@ -2993,7 +2997,7 @@ async function captureMap(){
  const original=el.style.cssText,center=map.getCenter(),zoom=map.getZoom(),bounds=map.getBounds(),captureBasemap=q('#basemap')?.value;
  const set=(k,v)=>el.style.setProperty(k,v,'important');
  const scopeAtCapture=radiusVisualScope,baseAtCapture=baseRenderRevision,gl=baseReliefVector,cpu=baseVectorCanvasLayer,normalGLRatio=gl?.getPixelRatio?.(),normalRetina=L.Browser.retina;
- const highResOK=()=>!cpu||qa('canvas.leaflet-tile-loaded',el).some(tile=>tile.width>=parseFloat(tile.style.width)*OUTPUT_SCALE&&(tile.classList.contains('rm-relief-vector-tile')||tile.classList.contains('rm-osmsoft-tile')));
+ const highResOK=()=>!cpu||qa('canvas.leaflet-tile-loaded,canvas[data-rendered="1"]',el).some(tile=>tile.width>=parseFloat(tile.style.width)*OUTPUT_SCALE&&(tile.classList.contains('rm-relief-vector-tile')||tile.classList.contains('rm-osmsoft-tile')));
  try{
   map.stop();map.closePopup();
   // Paint vector features and labels at export density before copying pixels.
