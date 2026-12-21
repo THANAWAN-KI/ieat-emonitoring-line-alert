@@ -6413,33 +6413,33 @@ html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace #e
 <style id="emcc-map-studio">
 @layer emccMapStudio{
 @media screen and (min-width:901px){
-body.risk-workspace.emcc-studio:not(.risk-map-fullpage){--studio-paper:#f7f8fa;--studio-ink:#242630;--studio-rule:#e3e5ec;--studio-nav:clamp(132px,12.1vw,206px);background:#fff!important;padding:0!important;margin:0!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+body.risk-workspace.emcc-studio:not(.risk-map-fullpage){--studio-paper:#f6f6f7;--studio-ink:#202124;--studio-rule:#e8e8eb;--studio-nav:clamp(128px,12vw,240px);background:#fff!important;padding:0!important;margin:0!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
 body.risk-workspace.emcc-studio:not(.risk-map-fullpage)>header.top.unified-header{display:none!important}
 body.emcc-studio:not(.risk-map-fullpage) #riskWorkspace{flex:1 1 0!important;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;box-shadow:none!important;background:#fff!important}
 body.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-panel="open"]{grid-template-columns:minmax(0,46fr) minmax(0,54fr)!important}
 body.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-panel="closed"]{grid-template-columns:var(--studio-nav) minmax(0,1fr)!important}
 body.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceLeft{height:100%!important;min-width:0!important;background:var(--studio-paper)!important}
-body.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #emccSpatialNav{flex:0 0 var(--studio-nav)!important;width:var(--studio-nav)!important;padding:23px 13px 15px!important;gap:3px!important;background:#fff!important;border-right:1px solid var(--studio-rule)!important}
+body.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #emccSpatialNav{flex:0 0 var(--studio-nav)!important;width:var(--studio-nav)!important;padding:34px clamp(10px,1.45vw,24px) 15px!important;gap:3px!important;background:#fff!important;border-right:1px solid var(--studio-rule)!important}
 body.emcc-studio #emccSpatialNav .studio-brand{display:flex;gap:9px;align-items:center;padding:0 6px 23px;color:#27283c;text-decoration:none}
-body.emcc-studio #emccSpatialNav .studio-brand-symbol{display:grid;place-items:center;flex:0 0 33px;height:33px;background:#e2e3f6;color:#414477;border-radius:10px}
+body.emcc-studio #emccSpatialNav .studio-brand-symbol{display:grid;place-items:center;flex:0 0 33px;height:33px;background:#f1eff8;color:#41396c;border-radius:10px}
 body.emcc-studio #emccSpatialNav .studio-brand-symbol svg{width:23px;height:23px}
 body.emcc-studio #emccSpatialNav .studio-brand strong{display:block;font-size:17px;font-weight:800;letter-spacing:.02em;line-height:1.1}
 body.emcc-studio #emccSpatialNav .studio-brand small{display:block;font-size:10px;line-height:1.4;color:#606477;margin-top:3px}
 body.emcc-studio #emccSpatialNav button[data-spatial-target],body.emcc-studio #emccSpatialNav .studio-rail-action{display:flex!important;align-items:center!important;gap:9px!important;min-height:40px!important;padding:9px 10px!important;background:transparent!important;border:0!important;border-radius:8px!important;color:#323541!important;font-size:12px!important;font-weight:550!important;text-align:left!important;text-decoration:none!important;box-shadow:none!important;white-space:normal!important}
 body.emcc-studio #emccSpatialNav button[data-spatial-target]:before{display:none!important}
 body.emcc-studio #emccSpatialNav button[data-spatial-target] svg,body.emcc-studio #emccSpatialNav .studio-rail-action svg{width:17px!important;height:17px!important;flex:0 0 17px!important;stroke:currentColor;fill:none}
-body.emcc-studio #emccSpatialNav button[data-spatial-target="rwsSearch"]{background:#30334d!important;color:white!important;margin-bottom:9px!important;min-height:43px!important}
+body.emcc-studio #emccSpatialNav button[data-spatial-target="rwsSearch"]{background:#151518!important;color:white!important;margin-bottom:8px!important;min-height:40px!important}
 body.emcc-studio #emccSpatialNav button[data-spatial-target]:not([data-spatial-target="rwsSearch"]).is-current,body.emcc-studio #emccSpatialNav button[data-spatial-target]:not([data-spatial-target="rwsSearch"]):hover,body.emcc-studio #emccSpatialNav .studio-rail-action:hover{background:#ececf8!important;color:#343761!important}
 body.emcc-studio #emccSpatialNav .emcc-spatial-area{margin-top:20px!important;padding:12px 9px!important;background:#f1f2f8!important;border:0!important;border-radius:10px!important;color:#47495c!important;font-size:12px!important}
 body.emcc-studio #emccSpatialNav .studio-rail-footer{margin-top:auto;display:grid;gap:3px;padding-top:14px;border-top:1px solid var(--studio-rule)}
 body.emcc-studio #emccSpatialNav #emccSpatialCollapse{margin-top:0!important;border:0!important;padding:9px!important;color:#55596b!important}
-body.emcc-studio #riskWorkspace #riskWorkspaceSidebar{display:flex!important;flex-direction:column!important;position:relative!important;min-width:0!important;max-width:none!important;height:100%!important;padding:23px clamp(13px,1.35vw,24px) 22px!important;gap:0!important;overflow:auto!important;background:var(--studio-paper)!important;color:var(--studio-ink)!important;scrollbar-width:thin!important;scrollbar-color:#c8cbd7 transparent!important;border-right:1px solid var(--studio-rule)!important}
+body.emcc-studio #riskWorkspace #riskWorkspaceSidebar{display:flex!important;flex-direction:column!important;position:relative!important;min-width:0!important;max-width:none!important;height:100%!important;padding:37px clamp(12px,1.45vw,24px) 22px!important;gap:0!important;overflow:auto!important;background:var(--studio-paper)!important;color:var(--studio-ink)!important;scrollbar-width:thin!important;scrollbar-color:#c8cbd7 transparent!important;border-right:1px solid var(--studio-rule)!important}
 body.emcc-studio #riskWorkspace #riskWorkspaceSidebar[hidden]{display:none!important}
-body.emcc-studio #riskWorkspaceSidebar>.studio-heading{margin:0 0 14px;display:flex;flex-direction:column;gap:3px}
-body.emcc-studio #riskWorkspaceSidebar>.studio-heading h1{font-size:clamp(19px,1.65vw,27px);line-height:1.25;font-weight:750;letter-spacing:-.03em;margin:0;color:#292b40}
+body.emcc-studio #riskWorkspaceSidebar>.studio-heading{margin:0 0 15px;display:flex;flex-direction:row;align-items:center;gap:11px;padding:11px 13px;background:#fff;border-radius:16px}
+body.emcc-studio #riskWorkspaceSidebar>.studio-heading h1{font-size:clamp(15px,1.22vw,21px);line-height:1.3;font-weight:730;letter-spacing:-.02em;margin:0;color:#18191d}
 body.emcc-studio #riskWorkspaceSidebar>.studio-heading p{margin:0;color:#717587;font-size:12px;line-height:1.4}
 body.emcc-studio #riskWorkspaceSidebar>.rws-section:not([hidden]){background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:15px 16px!important;min-height:0!important;flex:0 0 auto!important;scroll-margin-top:12px}
-body.emcc-studio #riskWorkspaceSidebar>#rwsSearch:not([hidden]){border-radius:14px!important;margin-bottom:13px!important;padding:15px 16px!important}
+body.emcc-studio #riskWorkspaceSidebar>#rwsSearch:not([hidden]){border-radius:16px!important;margin-bottom:12px!important;padding:14px 15px!important}
 body.emcc-studio #riskWorkspaceSidebar>#rwsHeadline:not([hidden]){border-radius:14px 14px 0 0!important}
 body.emcc-studio #riskWorkspaceSidebar>#rwsResources:not([hidden]){border-radius:0 0 14px 14px!important}
 body.emcc-studio #riskWorkspaceSidebar>.rws-section:not(#rwsSearch):not(#rwsHeadline):not([hidden]){border-top:1px solid #e9ebf0!important}
@@ -6473,11 +6473,11 @@ body.emcc-studio #riskWorkspace #riskWorkspaceMap{height:100%!important;max-heig
 body.emcc-studio #riskWorkspace #coverageMap:not(.risk-map-expanded),body.emcc-studio #riskWorkspace #coverageMap:not(.risk-map-expanded) .map-wrap,body.emcc-studio #riskWorkspace #coverageMap:not(.risk-map-expanded) #map{height:100%!important;min-height:0!important;max-height:none!important;border-radius:0!important}
 body.emcc-studio:not(.risk-map-fullpage) #map #emccSpatialSearch{top:15px!important;left:50%!important;transform:translateX(-50%);padding:10px 20px!important;display:flex!important;align-items:center;gap:8px;white-space:nowrap}
 body.emcc-studio #map #emccSpatialSearch svg{width:17px;height:17px}
-body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-risk-tabs{top:auto!important;right:auto!important;bottom:30px!important;left:14px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:190px!important;max-width:calc(50% - 18px)!important;gap:4px!important;padding:10px!important;border:0!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 13px #2126381a!important}
+body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-risk-tabs{top:auto!important;right:auto!important;bottom:clamp(35px,6vh,60px)!important;left:clamp(14px,3.8vw,64px)!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:195px!important;max-width:37%!important;gap:4px!important;padding:10px!important;border:0!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 13px #2126381a!important}
 body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-risk-tabs:before{content:'ชั้นข้อมูลความเสี่ยง';grid-column:1/-1;color:#606474;font-size:11px;font-weight:650;padding:2px 3px 5px}
 body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-risk-tabs button{font-size:11px!important;min-height:28px!important;height:auto!important;line-height:1.25!important;padding:6px 4px!important;border-radius:6px!important;white-space:normal!important}
 body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-risk-tabs button:last-child{grid-column:1/-1}
-body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-summary-legend{right:60px!important;bottom:30px!important;max-width:calc(50% - 66px)!important;width:180px!important;border:0!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 13px #2126381a!important;padding:12px!important}
+body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-summary-legend{right:clamp(49px,6.3vw,120px)!important;bottom:clamp(72px,25vh,210px)!important;display:block!important;max-width:38%!important;width:163px!important;border:0!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 13px #2126381a!important;padding:12px!important}
 body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-summary-legend>summary{font-size:12px!important;line-height:1.3!important}
 body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-summary-legend>div{font-size:11px!important;line-height:1.4!important}
 body.emcc-studio:not(.risk-map-fullpage) #map .leaflet-top.leaflet-right{top:8px!important;right:7px!important}
@@ -6493,10 +6493,34 @@ body.emcc-studio:not(.risk-map-fullpage) #map .leaflet-control-attribution{font-
 </style>
 <style id="emcc-full-bleed-map">
 @layer emccMapStudio{
-@media screen{html body.emcc-studio #riskWorkspace #map .rws-map-risk-tabs,html body.emcc-studio #riskWorkspace #map .rws-map-summary-legend,html body.emcc-studio.risk-map-fullpage #map .rws-map-risk-tabs,html body.emcc-studio.risk-map-fullpage #map .rws-map-summary-legend{display:none!important}}
+@media screen{@media screen and (max-width:900px){html body.emcc-studio #riskWorkspace #map :is(.rws-map-risk-tabs,.rws-map-summary-legend){display:none!important}}
+@media screen{html body.emcc-studio.risk-map-fullpage #map :is(.rws-map-risk-tabs,.rws-map-summary-legend){display:none!important}}}
 }
 
 @media screen{body.emcc-studio #map.rm-osm-streets .leaflet-tile-pane{filter:none!important}body.emcc-studio #map.rm-osm-streets .leaflet-tile-pane .leaflet-tile{filter:none!important}body.emcc-studio #map .rm-studio-point{background:none!important;border:0!important;box-shadow:none!important}body.emcc-studio #map .rm-studio-dot{display:grid;place-items:center;width:100%;height:100%;background:var(--dot);border:1.5px solid #fff;border-radius:50%;box-shadow:0 1px 3px #0002;color:#fff;font:700 10px/1 system-ui,sans-serif;box-sizing:border-box}body.emcc-studio #map .rm-studio-dot>span{line-height:1}}
+</style>
+<style id="emcc-reference-workspace">
+@layer emccMapStudio{
+#studioPanelDock{display:none}
+@media screen and (min-width:901px){
+body.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar{scroll-padding-top:12px}
+body.emcc-studio #emccSpatialNav .studio-divider{margin:13px 2px 4px;padding:12px 6px 2px;border-top:1px solid #e8e8ee;color:#666575;font-size:11px;font-weight:700;letter-spacing:.015em}
+body.emcc-studio #emccSpatialNav .emcc-spatial-area{background:#f0edf7!important;color:#4b4164!important;margin-top:14px!important}
+body.emcc-studio #emccSpatialNav .studio-brand strong{color:#18181b}
+body.emcc-studio #riskWorkspaceSidebar .studio-avatar{flex:0 0 29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#151518;color:#fff}
+body.emcc-studio #riskWorkspaceSidebar .studio-avatar svg{width:17px;height:17px}
+body.emcc-studio #riskWorkspaceSidebar>.studio-scope{align-self:flex-end;max-width:100%;margin:0 0 12px;padding:9px 13px;border-radius:14px 14px 3px 14px;background:#eae7ef;color:#36333e;font-size:12px;font-weight:600;overflow-wrap:anywhere}
+body.emcc-studio #riskWorkspaceSidebar #rwsSearch :is(#riskLocationFind,#riskSearchAnalyze){background:#161619!important;color:#fff!important;border-color:#161619!important}
+body.emcc-studio:not(.risk-map-fullpage) #map #studioPanelDock{position:absolute!important;z-index:870;top:68px!important;left:6px!important;display:grid!important;place-items:center!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important;border:0!important;border-radius:50%!important;background:white!important;color:#161619!important;box-shadow:0 2px 10px #17191c25!important;cursor:pointer}
+body.emcc-studio:not(.risk-map-fullpage) #map #studioPanelDock svg{width:17px;height:17px}
+body.emcc-studio:not(.risk-map-fullpage) #map #studioPanelDock[aria-expanded="false"] svg{transform:rotate(180deg)}
+body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-summary-legend>summary{font-weight:700!important;cursor:pointer!important}
+body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-summary-legend:not([open]){width:auto!important}
+body.emcc-studio:not(.risk-map-fullpage) #map .rws-map-risk-tabs:before{content:'ตั้งค่าชั้นข้อมูล'}
+}
+@media screen and (max-width:900px){.studio-divider,.studio-scope{display:none!important}}
+@media print{.studio-divider,.studio-scope,#studioPanelDock{display:none!important}}
+}
 </style>
 <script id="emcc-map-studio-controller">
 (()=>{
@@ -6506,11 +6530,21 @@ const svg=(inner)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const icons={rwsSearch:'<path d="M12 5v14M5 12h14"/>',rwsHeadline:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',rwsSupport:'<path d="M12 3 3 7v6c0 4 5 7 9 8 4-1 9-4 9-8V7z"/><path d="M12 8v8M8 12h8"/>',rwsContacts:'<circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/>',rwsRadiusFactories:'<path d="M3 21V10l6 3V8l6 3V3h5v18zM7 17h2m3 0h2m3 0h1"/>',rwsOverview:'<path d="M3 20h18M6 16v-5m6 5V5m6 11V8"/>'};
 const brand=document.createElement('a');brand.className='studio-brand';brand.href=document.querySelector('a.unified-brand')?.href||'geohub.html';brand.innerHTML='<span class="studio-brand-symbol">'+svg('<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c4 4 4 12 0 16M12 4c-4 4-4 12 0 16"/><path d="m17 17 3 3"/>')+'</span><span><strong>EMCC</strong><small>Industry GeoHub</small></span>';nav.prepend(brand);
 for(const btn of nav.querySelectorAll('button[data-spatial-target]')){const label=btn.textContent;btn.innerHTML=svg(icons[btn.dataset.spatialTarget]||'<circle cx="12" cy="12" r="8"/>')+'<span></span>';btn.lastElementChild.textContent=label;}
+const divider=document.createElement('p');divider.className='studio-divider';divider.textContent='ข้อมูลแผนที่';nav.querySelector('[data-spatial-target="rwsSupport"]')?.before(divider);
+const navButtons=[...nav.querySelectorAll('[data-spatial-target]')];
+const updateNav=btn=>navButtons.forEach(b=>b.setAttribute('aria-current',b===btn?'true':'false'));
+if(navButtons.length)updateNav(navButtons[0]);navButtons.forEach(btn=>btn.addEventListener('click',()=>updateNav(btn)));
 const footer=document.createElement('div');footer.className='studio-rail-footer';
 const exportButton=document.createElement('button');exportButton.type='button';exportButton.className='studio-rail-action';exportButton.innerHTML=svg('<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>')+'<span>ส่งออก PNG</span>';exportButton.addEventListener('click',()=>document.getElementById('riskOverviewPng')?.click());
 const home=document.createElement('a');home.className='studio-rail-action';home.href=document.querySelector('.risk-header-home')?.href||'geohub.html';home.innerHTML=svg('<path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/>')+'<span>หน้าหลัก</span>';
 const collapse=document.getElementById('emccSpatialCollapse');footer.append(exportButton,home);if(collapse)footer.append(collapse);nav.append(footer);
-const heading=document.createElement('div');heading.className='studio-heading';heading.innerHTML='<h1>Risk Map Dashboard</h1><p>ข้อมูลความเสี่ยงและทรัพยากรสนับสนุน</p>';side.prepend(heading);
+const heading=document.createElement('div');heading.className='studio-heading';heading.innerHTML='<span class="studio-avatar">'+svg('<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15m6-12v15"/>')+'</span><div><h1>Risk Map Dashboard</h1><p>ข้อมูลความเสี่ยงและทรัพยากรสนับสนุน</p></div>';side.prepend(heading);
+const scope=document.createElement('p');scope.className='studio-scope';scope.textContent='ขอบเขต: ทั่วประเทศ';heading.after(scope);
+window.addEventListener('risk-radius-scope',e=>{const d=e.detail;scope.textContent=d?(d.area||'จุดที่เลือก')+' · รัศมี '+d.km+' กม.':'ขอบเขต: ทั่วประเทศ';});
+const dock=document.createElement('button');dock.type='button';dock.id='studioPanelDock';dock.setAttribute('aria-controls','riskWorkspaceSidebar');dock.setAttribute('data-html2canvas-ignore','true');dock.innerHTML=svg('<path d="m15 5-7 7 7 7"/>');map.append(dock);
+const syncDock=()=>{dock.setAttribute('aria-expanded',String(!side.hidden));dock.setAttribute('aria-label',side.hidden?'เปิดแผงวิเคราะห์':'ซ่อนแผงวิเคราะห์');dock.title=side.hidden?'เปิดแผงวิเคราะห์':'ซ่อนแผงวิเคราะห์';};
+dock.addEventListener('click',()=>collapse?.click());new MutationObserver(syncDock).observe(side,{attributes:true,attributeFilter:['hidden']});syncDock();
+if(window.L?.DomEvent){L.DomEvent.disableClickPropagation(dock);L.DomEvent.disableScrollPropagation(dock);}
 const search=document.getElementById('emccSpatialSearch');if(search)search.innerHTML=svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>')+'<span>ค้นหาพื้นที่</span>';
 body.classList.add('emcc-studio');
 requestAnimationFrame(()=>{window.emccRiskPlacesMap?.()?.invalidateSize({pan:false,debounceMoveend:true});window.dispatchEvent(new Event('resize'));});
