@@ -4421,7 +4421,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  
  // Separate monitoring cards from emergency resources while retaining every original card and listener.
  const supportGrid=support.querySelector('#supportGlassSummary .support-glass-grid');
- if(supportGrid){const monitoring=[...supportGrid.querySelectorAll('button[data-extra-support]')];if(monitoring.length){supportGrid.classList.add('rws-emergency-grid');const monitorTitle=node('h3','สถานีเฝ้าระวังสิ่งแวดล้อม');monitorTitle.className='rws-monitor-heading';const monitorGrid=node('div','');monitorGrid.className='risk-glass-grid support-glass-grid rws-monitor-grid';monitoring.forEach(card=>monitorGrid.append(card));supportGrid.after(monitorTitle,monitorGrid);}}
+ if(supportGrid){const monitoring=[...supportGrid.querySelectorAll('button[data-extra-support]')];if(monitoring.length){supportGrid.classList.add('rws-emergency-grid');const monitorTitle=document.createElement('h3');monitorTitle.textContent='สถานีเฝ้าระวังสิ่งแวดล้อม';monitorTitle.className='rws-monitor-heading';const monitorGrid=document.createElement('div');monitorGrid.className='risk-glass-grid support-glass-grid rws-monitor-grid';monitoring.forEach(card=>monitorGrid.append(card));supportGrid.after(monitorTitle,monitorGrid);}}
  const layerCards=document.createElement('div');layerCards.className='rws-layer-cards';
  group('rwsMapOptions','ชั้นข้อมูลแผนที่และภูมิภาค',false,q('.risk-map-mode'),q('#estateMapContext'),q('.estate-map-key'),q('.map-context-note'),q('.risk-region-column'),layerCards);
  const analytics=q('.risk-analytics');group('rwsAnalytics','การจัดอันดับรวมและความครอบคลุม DSS',false,analytics);
