@@ -2984,7 +2984,7 @@ function renderContactDetails(){
   label.append(title,node('small',[e.label,e.estate].filter(Boolean).join(' · ')));head.append(label);card.append(head);
   if(Number.isFinite(e.distance)){const distance=node('small','ระยะ '+(e.distance/1000).toFixed(2)+' กม.');distance.className='directory-distance';card.append(distance);}
   if(e.key==='community'&&e.point){const coordinates=node('small',e.point.map(n=>Number(n).toFixed(5)).join(', '));coordinates.className='directory-coordinate';card.append(coordinates);}
-  for(const [label,number] of e.info.phones){const line=node('div','');line.className='directory-phone';const link=node('a',label+' '+number);link.href='tel:'+String(number).replace(/[^+\\d]/g,'');link.title=e.info.verified?'ตรวจจากเว็บไซต์ทางการ · '+e.info.checked:e.info.note;line.append(link);card.append(line);}
+  for(const [label,number] of e.info.phones){const line=node('div','');line.className='directory-phone';const dial=String(number).trim().replace(/[^+0-9]/g,'');const valid=/^\+?[0-9]{3,15}$/.test(dial);const link=node(valid?'a':'span',label+' '+number);if(valid)link.href='tel:'+dial;link.title=e.info.verified?'ตรวจจากเว็บไซต์ทางการ · '+e.info.checked:e.info.note;line.append(link);card.append(line);}
   if(contactKinds.has(e.key)&&!e.info.phones.length)card.append(node('small','ไม่พบเบอร์ติดต่อในทะเบียน'));
   card.append(status);grid.append(card);
  }
@@ -6905,6 +6905,72 @@ html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.em
 html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-desktop-feed] #riskWorkspaceSidebar #rmDesktopFeed>.rm-feed-first:not([hidden]){border-top:1px solid var(--read-line)!important;border-radius:16px 16px 0 0!important}
 html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-desktop-feed] #riskWorkspaceSidebar #rmDesktopFeed>.rws-section:not([hidden]):not(:has(~.rws-section:not([hidden]))){border-radius:0 0 16px 16px!important}
 html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-desktop-feed] #riskWorkspaceSidebar #rmDesktopFeed>#rwsResults:not([data-empty="true"]):not([hidden]){border-top:1px solid var(--read-line)!important;border-radius:16px 16px 0 0!important}
+}
+}
+</style>
+<style id="emcc-risk-glass-finish">
+@layer emccUnifiedUI {
+@media screen {
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace{
+ --glass-ink:#172530;--glass-muted:#4B5D6B;--glass-accent:#183E4A;--glass-focus:#13727D;
+ --glass-line:#D7E2E8;--glass-base:#F2F6F8;--glass-solid:#F9FCFD;
+ --glass-soft:#EDF4F6;--glass-pick:#DEEFF0;--glass-radius:16px;
+ --glass-shadow:0 1px 2px #152C3910,0 8px 24px #1E44500C;
+}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace :is(#riskWorkspaceSidebar,#emccSpatialNav,.risk-phone-chrome) :is(button,input,select,textarea,table,summary,h1,h2,h3){
+ font-family:"Noto Sans Thai Looped",system-ui,sans-serif!important;
+}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace :is(#riskWorkspaceSidebar,#emccSpatialNav,.risk-phone-chrome) :is(button,a,input,summary):focus-visible{outline:2px solid var(--glass-focus)!important;outline-offset:2px!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar :is(.rws-section-heading,.risk-phone-sheet-head){color:var(--glass-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar :is(.executive-kpi-copy strong,.risk-support-metric strong,.directory-pagination,.radius-factory-pagination){font-variant-numeric:tabular-nums lining-nums}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar :is(.rws-scope-note,.executive-kpi-copy small,.risk-glass-unit){color:var(--glass-muted)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze):not(:disabled){background:var(--glass-accent)!important;color:#fff!important;border-color:var(--glass-accent)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze):not(:disabled):hover{background:#245363!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #map :is(.risk-map-quick-btn,.leaflet-control-zoom-in,.leaflet-control-zoom-out,.leaflet-control-layers-toggle,#studioPanelDock){color:var(--glass-ink)!important;background:#fff!important;border-color:var(--glass-line)!important;box-shadow:0 3px 11px #16354220!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #map :is(.risk-map-quick-btn,.leaflet-control-zoom-in,.leaflet-control-zoom-out,.leaflet-control-layers-toggle,#studioPanelDock):focus-visible{outline:2px solid #13727D!important;outline-offset:1px}
+@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #map :is(.risk-map-quick-btn,.leaflet-control-zoom-in,.leaflet-control-zoom-out,.leaflet-control-layers-toggle,#studioPanelDock){background:#FFFFFFEB!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+}
+}
+@media screen and (min-width:901px){
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #emccSpatialNav{background:linear-gradient(165deg,#fff 10%,#F8FBFC 100%)!important;border-color:var(--glass-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #emccSpatialNav .studio-brand-symbol{background:linear-gradient(150deg,#2D5966,#152D39)!important;color:#fff!important;box-shadow:0 3px 10px #183E4A2E}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #emccSpatialNav button[data-spatial-target="rwsSearch"]{background:linear-gradient(145deg,#204958,#192F3B)!important;color:#fff!important;box-shadow:0 4px 10px #183E4A22!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #emccSpatialNav .emcc-spatial-area{background:linear-gradient(145deg,#244753,#152D38)!important;color:#fff!important;box-shadow:0 5px 15px #183E4A22!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #emccSpatialNav button[data-spatial-target]:not([data-spatial-target="rwsSearch"]):is(.is-current,:hover),html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #emccSpatialNav .studio-rail-action:hover{background:var(--glass-pick)!important;color:var(--glass-accent)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar:not([hidden]){background:linear-gradient(145deg,#EFF6F8 0%,#F5F8FA 53%,#EAF2F5 100%)!important;border-color:var(--glass-line)!important;color:var(--glass-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed{padding-top:25px!important;scrollbar-color:#9DAEB7 transparent!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed>.studio-heading{background:#FFFFFFE5!important;border:1px solid #FFFFFF!important;border-radius:var(--glass-radius)!important;box-shadow:var(--glass-shadow)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed>.studio-heading h1{color:var(--glass-ink)!important;letter-spacing:-.022em;font-weight:750!important;font-size:clamp(17px,1.42vw,22px)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed>.studio-heading p{color:var(--glass-muted)!important;font-weight:500!important;font-size:12px!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed .studio-avatar{background:linear-gradient(150deg,#396471,#1B3E4A)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed>.studio-scope{background:#DCEBEC!important;color:#214650!important;border:1px solid #D1E2E6}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed>.rws-section:not([hidden]){background:#FFFFFFE8!important;border-color:var(--glass-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed>.rws-section>.rws-section-heading{font-size:14px!important;font-weight:720!important;letter-spacing:.01em;border-color:var(--glass-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed>.rws-section>.rws-section-heading::before{color:var(--glass-accent)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed #rwsHeadline .executive-kpi-copy strong:not([hidden]){color:var(--glass-ink)!important;font-size:22px!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card{background:linear-gradient(150deg,#FFFFFF,#F3F7F8)!important;border-color:var(--glass-line)!important;border-radius:11px!important;box-shadow:0 1px 2px #1B3A4410!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is(:hover,[aria-pressed="true"]){background:var(--glass-pick)!important;border-color:#82A9AF!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed #rwsContacts #contactDetailsRows .contact-directory-card{background:var(--glass-solid)!important;border-color:var(--glass-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed .risk-factory-table{border-color:var(--glass-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed .risk-factory-table th{background:#E8F1F3!important;color:var(--glass-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rmDesktopFeed .risk-factory-table tbody tr:hover td{background:#E8F3F4!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar>#rwsSearch:not([hidden]){background:#F9FCFDEB!important;border:1px solid #FFFFFF!important;border-radius:var(--glass-radius)!important;box-shadow:0 -3px 20px #16354210,0 4px 10px #12334210!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar input{background:#F0F5F7!important;border-color:var(--glass-line)!important;color:var(--glass-ink)!important}
+}
+@media screen and (max-width:900px){
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace :is(.risk-phone-toolbar,.risk-phone-dock){background:#F9FCFD!important;border:1px solid #FFFFFF;box-shadow:0 5px 20px #1F415238!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace .risk-phone-dock button[aria-pressed="true"]{background:var(--glass-accent)!important;color:#fff!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace .risk-phone-toolbar .risk-phone-brand{color:var(--glass-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace .risk-phone-toolbar :is(button,a){background:var(--glass-soft)!important;color:var(--glass-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar:not([hidden]){background:#F2F7FA!important;border-color:var(--glass-line)!important;box-shadow:0 8px 30px #17374537!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar>.risk-phone-sheet-head{background:#F2F7FA!important;border-color:var(--glass-line)!important;color:var(--glass-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar .risk-phone-close{background:var(--glass-soft)!important;color:var(--glass-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar>.rws-section:not([hidden]){background:#FFFFFFF5!important;border-color:var(--glass-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #map .risk-elevation-panel{bottom:calc(76px + env(safe-area-inset-bottom))!important;max-height:min(48%,310px)!important}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace :is(.risk-phone-toolbar,.risk-phone-dock){background:#FAFCFDEB!important;backdrop-filter:blur(12px) saturate(125%);-webkit-backdrop-filter:blur(12px) saturate(125%)}
+}
 }
 }
 </style>
