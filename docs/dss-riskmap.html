@@ -2099,11 +2099,11 @@ async function runBuffer(){
  radiusVisualScope={origin,km};simplifyBufferDisplay();bufferLayer=L.layerGroup().addTo(map);
  const paneName='riskRadiusOutline';if(!map.getPane(paneName)){map.createPane(paneName);map.getPane(paneName).style.zIndex=460;map.getPane(paneName).style.pointerEvents='none';}
  L.circle(origin,{radius,pane:paneName,color:'#FFFFFF',weight:4.5,opacity:.94,fill:false,interactive:false}).addTo(bufferLayer);
- const circle=L.circle(origin,{radius,pane:paneName,color:'#B50909',weight:1.8,opacity:.95,dashArray:'6 5',fillColor:'#E9F2E2',fillOpacity:.055,interactive:false,className:'risk-analysis-ring'}).addTo(bufferLayer);
+ const circle=L.circle(origin,{radius,pane:paneName,color:'#4B5546',weight:1.8,opacity:.95,dashArray:'6 5',fillColor:'#E9F2E2',fillOpacity:.055,interactive:false,className:'risk-analysis-ring'}).addTo(bufferLayer);
  const labelPoint=[circle.getBounds().getNorth(),origin[1]];radiusVisualScope.labelPoint=labelPoint;radiusVisualScope.bounds=circle.getBounds();
  const label=node('span','รัศมี '+km+' กม.');label.className='rm-radius-label-text';
  L.marker(labelPoint,{pane:'riskEstateLabels',interactive:false,keyboard:false,icon:L.divIcon({className:'rm-radius-label',html:label,iconSize:[112,26],iconAnchor:[56,13]})}).addTo(bufferLayer);
- if(!incidentPoint){L.circleMarker(origin,{pane:paneName,radius:6,color:'#FFFFFF',weight:2.5,fillColor:'#B50909',fillOpacity:1,interactive:false}).addTo(bufferLayer);}
+ if(!incidentPoint){L.circleMarker(origin,{pane:paneName,radius:6,color:'#FFFFFF',weight:2.5,fillColor:'#4B5546',fillOpacity:1,interactive:false}).addTo(bufferLayer);}
  map.stop();map.fitBounds(circle.getBounds(),{padding:[38,38],animate:false});
  $('riskBufferResult').textContent='กำลังค้นหาโรงงานและข้อมูลสนับสนุนภายในรัศมี…';setRadiusFactoryMessage('กำลังค้นหาโรงงานในรัศมี '+km+' กม. …');
  const bounds=circle.getBounds();
@@ -3259,7 +3259,7 @@ html body #map .risk-map-quick-btn.emcc-map-control[aria-expanded=true],html bod
 #map .risk-tool-legend-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;color:#26242D;flex:0 0 25px;border:1px solid #FFFFFF;box-shadow:0 1px 3px #0002}
 #map .risk-tool-legend-icon svg{width:16px;height:16px}
 #map .risk-tool-legend-swatch{width:22px;height:15px;border:1px solid #1D1918;background:#EDEDED;flex:0 0 22px}
-#map .risk-tool-legend-swatch.radius{border:2px dashed #B50909;border-radius:50%;background:white}
+#map .risk-tool-legend-swatch.radius{border:2px dashed #4B5546;border-radius:50%;background:white}
 #map .risk-tool-legend-line{width:22px;border-top:1px solid #FFC8CB;flex:0 0 22px}
 #coverageMap.risk-has-quick-tools #riskFullMap,#coverageMap.risk-has-quick-tools #emccGooglePlacesBtn{display:none!important}
 @media(max-height:670px){#map .risk-map-tool-stack{gap:4px}html body #map .risk-map-quick-btn.emcc-map-control:not([hidden]){width:33px!important;height:33px!important;min-width:33px!important;max-width:33px!important;min-height:33px!important}#map .risk-map-quick-panel{left:42px}#map .risk-map-quick-btn svg{width:19px!important;height:19px!important}}
@@ -4591,7 +4591,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSupport #supportGlassSum
 </style>
 <style id="risk-radius-cartography">
 #map .rm-radius-label{background:transparent!important;border:0!important;display:flex;align-items:center;justify-content:center;pointer-events:none!important}
-#map .rm-radius-label-text{white-space:nowrap;background:#fff;color:#8E0909;border:1px solid #B50909;border-radius:6px;padding:4px 9px;font:600 12px/1.15 Sarabun,Tahoma,sans-serif;box-shadow:0 1px 4px #0002}
+#map .rm-radius-label-text{white-space:nowrap;background:#fff;color:#354338;border:1px solid #4B5546;border-radius:6px;padding:4px 9px;font:600 12px/1.15 Sarabun,Tahoma,sans-serif;box-shadow:0 1px 4px #0002}
 #map .rm-radius-priority{background:transparent!important;border:0!important}
 #map .rm-radius-priority svg{width:100%;height:100%;display:block}
 #map .rm-radius-count{position:absolute;right:-9px;top:-6px;min-width:18px;box-sizing:border-box;border:1px solid #3c453b;border-radius:9px;padding:1px 4px;background:#fff;color:#263326;font:700 10px/14px Sarabun,Tahoma,sans-serif;text-align:center;box-shadow:0 1px 2px #0002}
