@@ -7014,4 +7014,21 @@ html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.em
 }
 }
 </style>
+<style id="emcc-map-tool-selected">
+@layer emccUnifiedUI{
+@media screen{
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #map .risk-map-tool-stack > .risk-map-quick-btn[data-quick-tool]:not(:is([data-quick-tool="home"],[data-quick-tool="places"])):is([aria-expanded="true"],[aria-pressed="true"]){
+ background:#F0ECFA!important;color:#32264C!important;--map-ink:#32264C!important;
+ border-color:#C9BDDE!important;border-radius:999px!important;
+ box-shadow:inset 0 0 0 1px #C9BDDE,0 2px 7px #24243C1A!important;
+}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #map .risk-map-tool-stack > .risk-map-quick-btn[data-quick-tool]:not(:is([data-quick-tool="home"],[data-quick-tool="places"])):is([aria-expanded="true"],[aria-pressed="true"]):not(:focus-visible){outline:0!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #map .risk-map-tool-stack > .risk-map-quick-btn[data-quick-tool]:not(:is([data-quick-tool="home"],[data-quick-tool="places"])):is([aria-expanded="true"],[aria-pressed="true"]) svg g[stroke="currentColor"]{stroke-width:2.35!important}
+/* Leaflet replaces its layer button with the open panel. Mark the panel, not the checkboxes. */
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #map .leaflet-control-layers.leaflet-control-layers-expanded{
+ border-color:#C9BDDE!important;box-shadow:inset 0 3px 0 #E5DDF4,0 4px 16px #00000014!important;
+}
+}
+}
+</style>
 </body></html>
