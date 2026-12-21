@@ -6492,6 +6492,10 @@ body.emcc-studio:not(.risk-map-fullpage) #map .leaflet-control-attribution{font-
 }
 </style>
 <style id="emcc-full-bleed-map">
+@layer emccMapStudio{
+@media screen{body.emcc-studio #map .rws-map-risk-tabs,body.emcc-studio #map .rws-map-summary-legend{display:none!important}}
+}
+
 @media screen{body.emcc-studio #map.rm-osm-streets .leaflet-tile-pane{filter:none!important}body.emcc-studio #map.rm-osm-streets .leaflet-tile-pane .leaflet-tile{filter:none!important}body.emcc-studio #map .rm-studio-point{background:none!important;border:0!important;box-shadow:none!important}body.emcc-studio #map .rm-studio-dot{display:grid;place-items:center;width:100%;height:100%;background:var(--dot);border:1.5px solid #fff;border-radius:50%;box-shadow:0 1px 3px #0002;color:#fff;font:700 10px/1 system-ui,sans-serif;box-sizing:border-box}body.emcc-studio #map .rm-studio-dot>span{line-height:1}}
 </style>
 <script id="emcc-map-studio-controller">
