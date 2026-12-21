@@ -2336,8 +2336,6 @@ function renderContactDetails(){
   if(e.key==='community'&&e.point){const coordinates=node('small',e.point.map(n=>Number(n).toFixed(5)).join(', '));coordinates.className='directory-coordinate';card.append(coordinates);}
   for(const [label,number] of e.info.phones){const line=node('div','');line.className='directory-phone';const link=node('a',label+' '+number);link.href='tel:'+String(number).replace(/[^+\\d]/g,'');link.title=e.info.verified?'ตรวจจากเว็บไซต์ทางการ · '+e.info.checked:e.info.note;line.append(link);card.append(line);}
   if(contactKinds.has(e.key)&&!e.info.phones.length)card.append(node('small','ไม่พบเบอร์ติดต่อในทะเบียน'));
-  const id=e.def&&e.attrs[e.def.supportObjectIdField||'OBJECTID'];
-  if(e.point||id!=null){const actions=node('div','');actions.className='directory-actions';const button=node('button','ดูแผนที่');button.type='button';button.onclick=async()=>{button.disabled=true;try{await focusDirectoryEntry(e,button);}finally{button.disabled=false;}};actions.append(button);card.append(actions);}
   grid.append(card);
  }
  host.replaceChildren(grid);
