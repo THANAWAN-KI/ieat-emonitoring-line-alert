@@ -4906,9 +4906,9 @@ body.risk-workspace :is(#riskWorkspaceSidebar button,.risk-header-action,#riskMo
 }
 body.risk-workspace :is(#riskWorkspaceSidebar button,.risk-header-action,#riskMobileJump button):not(.directory-card-name,.factory-name-link,.risk-glass-card,.risk-overview-bar):hover,#map :is(.leaflet-bar a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control,.rws-map-risk-tabs button,.risk-map-quick-panel button):hover{background:var(--lav-hover)!important;border-color:#A4A6E1!important;color:var(--lav-primary)!important}
 body.risk-workspace :is(#riskWorkspaceSidebar button,#riskMobileJump button):not(.risk-glass-card,.risk-overview-bar):is([aria-pressed="true"],[aria-selected="true"]),#map :is(.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control,.rws-map-risk-tabs button,.leaflet-control-layers-toggle):is([aria-pressed="true"],[aria-expanded="true"]){background:var(--lav-selected)!important;color:var(--lav-primary)!important;border-color:var(--lav-primary)!important;outline:1px solid var(--lav-primary)!important;outline-offset:-2px!important;--map-ink:var(--lav-primary)!important}
-body.risk-workspace #riskSearchAnalyze{background:var(--lav-primary)!important;color:#fff!important;border-color:var(--lav-primary)!important;--risk-tone-ink:#fff!important}
-body.risk-workspace #riskSearchAnalyze:hover{background:#454981!important;color:white!important}
-body.risk-workspace #riskOverviewPng{color:var(--lav-primary)!important;background:var(--lav-selected)!important;border-color:#A4A6E1!important}
+body.risk-workspace #riskWorkspaceSidebar #riskSearchAnalyze{background:var(--lav-primary)!important;color:#fff!important;border-color:var(--lav-primary)!important;--risk-tone-ink:#fff!important}
+body.risk-workspace #riskWorkspaceSidebar #riskSearchAnalyze:hover{background:#454981!important;color:white!important}
+body.risk-workspace header.top #riskOverviewPng{color:var(--lav-primary)!important;background:var(--lav-selected)!important;border-color:#A4A6E1!important}
 body.risk-workspace :is(button,a,input,select):focus-visible{outline-color:var(--lav-primary)!important}
 body.risk-workspace #riskWorkspaceSidebar :is(input,select){background:#fff!important;border-color:var(--lav-line)!important;color:var(--lav-ink)!important}
 body.risk-workspace #riskEstateSuggest{background:white!important;border-color:var(--lav-line)!important}
@@ -4940,6 +4940,7 @@ body.risk-workspace #rwsOverview .risk-overview-donut{background:conic-gradient(
 #map .rm-radius-label-text{color:#222!important;border-color:#222!important}
 #map.rm-softstreet .leaflet-tile-pane{filter:saturate(.22) brightness(1.045) contrast(.97)!important}
 #map .risk-layer-scale-hint{color:var(--lav-muted)!important}
+#map#map :is(.leaflet-control-zoom-in,.leaflet-control-zoom-out,.leaflet-control-layers-toggle){border-color:var(--lav-line)!important;background:#fff!important;color:var(--lav-primary)!important}
 #map .risk-map-tool-title button svg{color:var(--lav-muted)!important}
 #map .risk-tool-legend-row .risk-tool-legend-icon{background:transparent!important;border:0!important}
 }
