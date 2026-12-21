@@ -36,6 +36,16 @@
 #emccPlacesPanel a{color:var(--gp-purple)}
 #emccPlacesPanel .gp-foot{padding:9px 16px;border-top:1px solid var(--gp-line);background:#fafafa;color:var(--gp-muted);font-size:11px}
 #emccPlacesCoords{margin:7px 0 0}
+#emccPlacesPanel .gp-contact-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:0 0 9px;padding:9px 10px;border:1px solid #e7dfef;border-radius:10px;background:#fbf8fe}
+#emccPlacesPanel .gp-contact-title{display:block;font-size:14px;font-weight:700;color:var(--gp-purple);line-height:1.3}
+#emccPlacesPanel .gp-directions{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:38px;padding:6px 9px;border:1px solid #544745;border-radius:8px;background:var(--gp-accent);color:#302909;text-decoration:none;white-space:nowrap;font-weight:700}
+#emccPlacesPanel .gp-directions:hover{background:#ffdf62}
+#emccPlacesPanel .gp-directions:focus-visible{outline:2px solid var(--gp-purple);outline-offset:2px}
+#emccPlacesPanel gmp-place-details{--gmp-mat-font-body-medium:600 14px/1.5 Sarabun,Tahoma,sans-serif}
+#emccPlacesDetailStatus:empty{display:none}
+#emccPlacesDetailStatus{margin:6px 0}
+#emccPlacesPanel .gp-detail-note{margin:8px 0 0}
+@media(max-width:359px){#emccPlacesPanel .gp-contact-bar{grid-template-columns:minmax(0,1fr)}#emccPlacesPanel .gp-directions{justify-self:start}}
 #map .emcc-google-pin{display:grid;place-items:center;width:25px;height:25px;border:2px solid #fff;border-radius:50%;background:#563487;color:#fff;box-shadow:0 1px 5px #0006;font:700 14px/1 Arial,sans-serif}
 #map .emcc-google-selected .emcc-google-pin{outline:2px solid #563487;outline-offset:2px}
 #map .emcc-google-attribution{display:block;font-weight:600}
@@ -64,7 +74,13 @@
   </div>
   <div id="emccPlacesStatus" role="status" aria-live="polite"></div>
   <div id="emccPlacesList"></div>
-  <div id="emccPlaceDetail" hidden><button type="button" id="emccPlacesBack">‹ กลับไปรายการ</button><div id="emccPlacesDetailWidget"></div><div id="emccPlacesCoords" class="gp-muted"></div></div>
+  <div id="emccPlaceDetail" hidden>
+    <button type="button" id="emccPlacesBack">‹ กลับไปรายการ</button>
+    <div class="gp-contact-bar"><div><strong class="gp-contact-title">ติดต่อและเดินทาง</strong><span class="gp-muted">แตะเบอร์ในรายละเอียดเพื่อโทร</span></div><a class="gp-directions" id="emccPlacesDirections" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-7.6 18-2.6-7.8L3 10.6 21 3Z"/></svg>นำทาง</a></div>
+    <div id="emccPlacesDetailStatus" class="gp-muted" role="status"></div><div id="emccPlacesDetailWidget"></div>
+    <p class="gp-muted gp-detail-note">ถ้าไม่มีเบอร์แสดง ให้ตรวจสอบกับหน่วยงานโดยตรง เวลาทำการไม่ใช่การยืนยันว่าพร้อมรับเหตุฉุกเฉิน</p>
+    <div id="emccPlacesCoords" class="gp-muted"></div>
+  </div>
 </div>
 <footer class="gp-foot">ค้นหาได้สูงสุด 20 รายการต่อครั้ง · ไม่นับรวมกับข้อมูล กนอ. หรือ PNG</footer>`;
   coverage.append(panel);
@@ -145,13 +161,25 @@
   $('emccPlacesBack').addEventListener('click',()=>{
     $('emccPlaceDetail').hidden=true;$('emccPlacesDetailWidget').replaceChildren();$('emccPlacesList').hidden=false;highlight(null);$('emccPlacesSearchBtn').focus();
   });
+  function directionsUrl(place, point){
+    if(!point||point.length!==2)return '';
+    const params=new URLSearchParams({api:'1',destination:point.join(',')});
+    if(typeof place?.id==='string'&&place.id.trim())params.set('destination_place_id',place.id.trim());
+    return 'https://www.google.com/maps/dir/?'+params.toString();
+  }
   function showDetail(place, marker){
     if(panel.hidden||!place)return;
     const xy=coords(place);
     const box=$('emccPlaceDetail');box.hidden=false;$('emccPlacesList').hidden=true;
     $('emccPlacesCoords').textContent=xy?'พิกัด Google Maps: '+xy.map(x=>x.toFixed(6)).join(', '):'ไม่พบพิกัด';
-    const widget=document.createElement('gmp-place-details');
-    widget.innerHTML='<gmp-place-details-place-request></gmp-place-details-place-request><gmp-place-name></gmp-place-name><gmp-place-address></gmp-place-address><gmp-place-phone-number></gmp-place-phone-number><gmp-place-website></gmp-place-website>';
+    const directions=$('emccPlacesDirections'),url=directionsUrl(place,xy);
+    directions.hidden=!url;if(url)directions.href=url;else directions.removeAttribute('href');
+    const widget=document.createElement('gmp-place-details'),detailStatus=$('emccPlacesDetailStatus');
+    detailStatus.textContent='กำลังโหลดเบอร์และรายละเอียด…';
+    const sameDetail=()=>!box.hidden&&$('emccPlacesDetailWidget').firstElementChild===widget;
+    widget.addEventListener('gmp-load',()=>{if(sameDetail())detailStatus.textContent='';});
+    widget.addEventListener('gmp-error',()=>{if(sameDetail())detailStatus.textContent='โหลดรายละเอียดจาก Google Maps ไม่สำเร็จ';});
+    widget.innerHTML='<gmp-place-details-place-request></gmp-place-details-place-request><gmp-place-name></gmp-place-name><gmp-place-phone-number></gmp-place-phone-number><gmp-place-address></gmp-place-address><gmp-place-opening-hours></gmp-place-opening-hours><gmp-place-attribution light-scheme-color="black" dark-scheme-color="white"></gmp-place-attribution>';
     widget.querySelector('gmp-place-details-place-request').place=place;
     $('emccPlacesDetailWidget').replaceChildren(widget);
     highlight(marker);
