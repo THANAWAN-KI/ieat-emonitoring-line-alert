@@ -6637,11 +6637,22 @@ html.risk-phone-map-first body.risk-workspace:not(.risk-map-fullpage) #map .leaf
  const entries=[['ค้นหาและวิเคราะห์','search','rwsSearch'],['ข้อมูลสนับสนุน','info','rwsSupport'],['โรงงาน','factory','rwsRadiusFactories']];
  const buttons=new Map();
  for(const [label,icon,id] of entries){const b=button(label,icon,()=>selected===id?close(true):open(id,b,id==='rwsSearch'));b.setAttribute('aria-controls','riskWorkspaceSidebar');const mark=document.createElement('span');mark.className='risk-dock-mark';const markSvg=b.firstElementChild;if(window.emccRiskNavLayers)markSvg.innerHTML=window.emccRiskNavLayers(glyph[icon],id);markSvg.before(mark);mark.append(markSvg);buttons.set(id,b);dock.append(b);}
- const head=document.createElement('div');head.className='risk-phone-sheet-head';
+ const supportButton=buttons.get('rwsSupport');
+ const readyBadge=document.createElement('span');readyBadge.id='riskPhoneReadyBadge';readyBadge.className='risk-phone-ready-badge';readyBadge.textContent='ผลพร้อม';readyBadge.hidden=true;
+ supportButton.querySelector('.risk-dock-mark').append(readyBadge);
+ const announcement=document.createElement('span');announcement.className='risk-phone-analysis-announcement';announcement.setAttribute('role','status');announcement.setAttribute('aria-atomic','true');
+  const head=document.createElement('div');head.className='risk-phone-sheet-head';
  const heading=document.createElement('strong');heading.id='riskPhoneSheetTitle';heading.textContent='วิเคราะห์พื้นที่';
  const exit=document.createElement('button');exit.className='risk-phone-close';exit.type='button';exit.textContent='×';exit.setAttribute('aria-label','ปิดแผงข้อมูล');exit.onclick=()=>close(true);head.append(heading,exit);side.prepend(head);
- main.append(toolbar,dock);
- let selected='',returnFocus=null,wasPhone=false,desktopHidden=false;
+ main.append(toolbar,dock,announcement);
+ let selected='',returnFocus=null,wasPhone=false,desktopHidden=false,resultPublished=false;
+ function setResultReady(value){
+  if(readyBadge.hidden===!value)return;
+  readyBadge.hidden=!value;
+  supportButton.toggleAttribute('data-result-ready',value);
+  if(value)supportButton.setAttribute('aria-describedby',readyBadge.id);
+  else supportButton.removeAttribute('aria-describedby');
+ }
  const update=()=>{for(const [id,b] of buttons){b.setAttribute('aria-pressed',String(id===selected));b.setAttribute('aria-expanded',String(id===selected));}};
  function close(focus=false){
   if(!root.classList.contains('risk-phone-map-first'))return;
@@ -6652,19 +6663,34 @@ html.risk-phone-map-first body.risk-workspace:not(.risk-map-fullpage) #map .leaf
   if(!root.classList.contains('risk-phone-map-first'))return;
   const target=get(id);if(!target)return;
   if(side.hidden)get('riskWorkspaceToggle')?.click();
+  if(id==='rwsSupport'){setResultReady(false);announcement.textContent='';}
   selected=id;returnFocus=trigger;side.inert=false;main.dataset.phoneSheet='open';main.dataset.phoneSection=id;heading.textContent=entries.find(row=>row[2]===id)?.[0]||'';update();
   if(focusQuery)get('riskLocationQuery')?.focus({preventScroll:true});else exit.focus({preventScroll:true});
   requestAnimationFrame(()=>{if(selected===id)side.scrollTop=0;});
  }
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&side.contains(document.activeElement)){e.preventDefault();close(true);}});
  side.addEventListener('click',e=>{if(!mq.matches)return;if(e.target.closest('#riskPickIncident[aria-pressed="true"], .risk-radius-row, .factory-name-link, #reset'))close(false);});
- window.addEventListener('risk-radius-scope',e=>{const d=e.detail;if(selected==='rwsSearch'&&d&&!d.loading&&!d.error)close(false);});
+ window.addEventListener('risk-radius-scope',e=>{
+  const d=e.detail;
+  if(!d||d.loading||d.error){resultPublished=false;setResultReady(false);announcement.textContent='';return;}
+  if(resultPublished)return;
+  resultPublished=true;
+  if(!mq.matches||body.classList.contains('risk-map-fullpage')||selected==='rwsSupport')return;
+  setResultReady(true);
+  announcement.textContent='ผลวิเคราะห์พร้อมแล้ว เปิดดูที่เมนูข้อมูลสนับสนุน';
+  if(selected==='rwsSearch'){
+   const restoreFocus=side.contains(document.activeElement);
+   close(false);
+   if(restoreFocus)supportButton.focus({preventScroll:true});
+  }
+ });
  function adapt(){
   if(mq.matches){
    if(!wasPhone)desktopHidden=side.hidden;
    if(side.hidden)get('riskWorkspaceToggle')?.click();
    root.classList.add('risk-phone-map-first');close();
   }else{
+   setResultReady(false);announcement.textContent='';
    root.classList.remove('risk-phone-map-first');side.inert=false;delete main.dataset.phoneSheet;delete main.dataset.phoneSection;selected='';
    if(wasPhone&&desktopHidden&&!side.hidden)get('riskWorkspaceToggle')?.click();
   }
@@ -7079,6 +7105,21 @@ html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.em
 html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-phone-sheet="open"] #riskWorkspaceSidebar #rwsRadiusContext:not([hidden]){padding-top:var(--rws-reading-gap)!important}
 html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-phone-sheet="open"] #riskWorkspaceSidebar>.rws-section:is(#rwsOverview,#rwsHeadline,#rwsSupport,#rwsRadiusFactories,#rwsContacts,#rwsResources):not([hidden]){padding-inline:var(--rws-reading-inset)!important;margin-top:var(--rws-reading-gap)!important}
 html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-phone-sheet="open"] #riskWorkspaceSidebar>.rws-section:is(#rwsOverview,#rwsHeadline,#rwsSupport,#rwsRadiusFactories,#rwsContacts,#rwsResources)>.rws-section-heading{padding-inline:0!important;margin-bottom:var(--rws-reading-gap)!important}
+}
+}
+</style>
+<style id="emcc-mobile-analysis-ready">
+.risk-phone-analysis-announcement{position:absolute!important;inline-size:1px!important;block-size:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;white-space:nowrap!important;clip-path:inset(50%)!important;pointer-events:none!important}
+@layer emccUnifiedUI{
+html.risk-phone-map-first body.risk-workspace.emcc-studio #riskWorkspace .risk-phone-dock .risk-phone-ready-badge[hidden]{display:none!important}
+@media screen and (max-width:900px){
+html.risk-phone-map-first body.risk-workspace.emcc-studio #riskWorkspace .risk-phone-dock button[data-result-ready] .risk-dock-mark{
+ width:auto;max-width:100%;padding:0 5px;gap:3px;background:#F0ECFA;color:#32264C;
+}
+html.risk-phone-map-first body.risk-workspace.emcc-studio #riskWorkspace .risk-phone-dock button[data-result-ready] .risk-dock-mark svg{width:17px!important;height:17px!important;flex:0 0 17px!important}
+html.risk-phone-map-first body.risk-workspace.emcc-studio #riskWorkspace .risk-phone-dock .risk-phone-ready-badge:not([hidden]){
+ display:block;white-space:nowrap;font-size:10px!important;font-weight:750!important;line-height:1.2!important;color:#32264C!important;
+}
 }
 }
 </style>
