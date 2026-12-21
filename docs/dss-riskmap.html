@@ -1585,7 +1585,7 @@ function renderEstateLabels(){
  let shown=0;
  for(const c of [...choices.values()].sort((a,b)=>Number(b.selected)-Number(a.selected)||Number(b.important)-Number(a.important)||b.score-a.score||a.name.localeCompare(b.name,'th'))){if(shown>=limit)break;
   const short=c.name.replace(/^นิคมอุตสาหกรรม\s*/,'').trim(),title=/^นิคมฯ/.test(short)?short:'นิคมฯ '+short,w=Math.max(44,Math.min(size.x-16,Math.ceil(ctx?.measureText(title).width||title.length*7)+14)),h=24;let pick=null;
-  for(const [dx,dy] of (mapOnly?(c.important?[[0,-26],[0,24],[-w/2-18,0],[w/2+18,0],[0,-49],[0,46],[-w/2-20,-28],[w/2+20,-28],[-w/2-20,28],[w/2+20,28]]:[[0,-26]]):c.important?[[0,-46],[0,28],[-w/2-25,0],[w/2+25,0],[0,-62],[0,46],[-w/2-25,-28],[w/2+25,-28],[-w/2-25,28],[w/2+25,28]]:[[0,-46],[0,28]])){const b={l:c.xy.x+dx-w/2-3,r:c.xy.x+dx+w/2+3,t:c.xy.y+dy-h/2-2,b:c.xy.y+dy+h/2+2};if(b.l<3||b.r>size.x-3||b.t<3||b.b>size.y-3||occupied.some(a=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t))continue;pick={dx,dy,b};break;}
+  for(const [dx,dy] of (mapOnly?(c.important?[[0,-26],[0,24],[-w/2-18,0],[w/2+18,0],[0,-49],[0,46],[-w/2-20,-28],[w/2+20,-28],[-w/2-20,28],[w/2+20,28]]:[[0,-26]]):c.important?[[0,-46],[0,28],[-w/2-25,0],[w/2+25,0],[0,-62],[0,46],[-w/2-25,-28],[w/2+25,-28],[-w/2-25,28],[w/2+25,28]]:[[0,-38],[0,28],[-w/2-22,0],[w/2+22,0],[-w/2-24,-28],[w/2+24,-28],[-w/2-24,28],[w/2+24,28]])){const b={l:c.xy.x+dx-w/2-3,r:c.xy.x+dx+w/2+3,t:c.xy.y+dy-h/2-2,b:c.xy.y+dy+h/2+2};if(b.l<3||b.r>size.x-3||b.t<3||b.b>size.y-3||occupied.some(a=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t))continue;pick={dx,dy,b};break;}
   if(!pick)continue;shown++;occupied.push(pick.b);const el=node('span',title);el.className='risk-estate-label-text'+(c.important?' is-priority':'');
   L.marker(c.p,{pane:'riskEstateLabels',interactive:false,keyboard:false,opacity:radiusVisualScope&&!c.important?.4:1,icon:L.divIcon({className:'risk-estate-label',html:el,iconSize:[w,h],iconAnchor:[w/2-pick.dx,h/2-pick.dy]})}).addTo(estateLabelLayer);
  }
@@ -2376,6 +2376,25 @@ function renderContactDetails(){
  const group=groups.find(g=>g.key===contactCategory),shown=group?group.rows.slice():all;
  if(radiusDashboard)shown.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity)||a.name.localeCompare(b.name,'th'));
  const tabs=$('contactCategories');tabs.replaceChildren();
+ const panel=$('riskContactPanel');let quick=$('riskPriorityCalls');
+ if(!quick&&panel){quick=node('section','');quick.id='riskPriorityCalls';quick.setAttribute('aria-label','ช่องทางติดต่อหน่วยสนับสนุนใกล้ที่สุด');tabs.before(quick);}
+ if(quick){
+  quick.replaceChildren();quick.hidden=!radiusDashboard;
+  if(radiusDashboard){
+   quick.append(node('h3','โทรประสานงานใกล้สุด'));
+   const list=node('div','');list.className='rws-priority-list';
+   const picks=groups.filter(g=>['hospital','fire','police'].includes(g.key)).map(g=>g.rows.filter(e=>e.info.phones.length&&Number.isFinite(e.distance)).sort((a,b)=>a.distance-b.distance)[0]).filter(Boolean).sort((a,b)=>a.distance-b.distance);
+   for(const e of picks){
+    const row=node('div','');row.className='rws-priority-contact';
+    const details=node('div','');details.append(node('strong',e.name),node('small',e.label+' · '+(e.distance/1000).toFixed(2)+' กม.'));
+    const [label,number]=e.info.phones.find(([label])=>/ฉุกเฉิน|กู้ชีพ|เวร/i.test(label))||e.info.phones[0];
+    const phone=node('a','โทร '+number);phone.href='tel:'+String(number).replace(/[^+\d]/g,'');phone.title=e.info.verified?'ตรวจจากเว็บไซต์ทางการ · '+e.info.checked:(e.info.note||'เบอร์จากทะเบียน');
+    details.append(node('small',e.info.verified?'เบอร์จากเว็บไซต์ทางการ':'เบอร์จากทะเบียน'));row.append(details,phone);list.append(row);
+   }
+   if(!picks.length)list.append(node('p',radiusDashboard.loading?'กำลังค้นหาเบอร์ติดต่อในทะเบียน…':'ยังไม่มีเบอร์ติดต่อที่แสดงได้จากผลค้นหานี้'));
+   quick.append(list);
+  }
+ }
  for(const g of [{key:'',label:'ทั้งหมด',count:all.length},...groups]){
   const count=g.key?(g.state==='ready'?fmt(g.count):supportStateText[g.state]):(unknown.length&&all.length?fmt(all.length)+'+':unknown.length?(unknown.every(d=>d.state==='loading')?'กำลังโหลด':'ข้อมูลไม่ครบ'):all.length?fmt(all.length):'ไม่พบ');
   const button=node('button',g.label+' · '+count);button.type='button';button.style.setProperty('--filter-bg','#FFFFFF');button.setAttribute('aria-pressed',String(contactCategory===g.key));button.onclick=()=>{contactCategory=g.key;contactPage=0;renderContactDetails()};tabs.append(button);
@@ -5062,6 +5081,13 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-result-s
 #riskWorkspaceSidebar #rwsRadiusContext{padding:9px 12px;border:1px solid #DADADA;border-left:3px solid #356A08;border-radius:8px;background:#fff}
 #riskWorkspaceSidebar #rwsRadiusContext>.rws-section-heading{font-size:12px;padding:0 0 2px}
 #riskWorkspaceSidebar .rws-radius-place{font-size:16px;line-height:1.4;font-weight:600;margin:0}
+#riskPriorityCalls{margin:0 0 9px;padding:8px 10px;border:1px solid #DADADA;border-radius:8px;background:#fff}
+#riskPriorityCalls[hidden]{display:none!important}
+#riskPriorityCalls h3{margin:0 0 3px;font-size:13px;font-weight:600}
+#riskPriorityCalls .rws-priority-contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 8px;border-top:1px solid #E6E6E6;padding:5px 0;font-size:12px}
+#riskPriorityCalls .rws-priority-contact small{display:block;color:#5b5b5b}
+#riskPriorityCalls .rws-priority-contact a{display:inline-block;padding:3px 6px;border-radius:4px;font-weight:600;color:#356A08;background:#E6F0DA;white-space:nowrap}
+#riskPriorityCalls p{margin:0;color:#5b5b5b;font-size:12px}
 </style>
 <style id="riskmap-explicit-support-states">
 @layer riskLavenderTheme{
