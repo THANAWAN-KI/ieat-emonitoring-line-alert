@@ -2017,7 +2017,8 @@ function bindLocationSearch(){
  });
  input.addEventListener('input',()=>{clearResults();showSuggestions();});
  $('filters').addEventListener('submit',()=>{clearResults();input.value='';$('riskClearIncident').click();});
- $('reset').addEventListener('click',()=>{clearResults();input.value='';$('riskClearIncident').click();});
+ // Clear the search and incident before the reset handler starts its national camera transition.
+ $('reset').addEventListener('click',()=>{clearResults();input.value='';$('riskClearIncident').click();},{capture:true});
  $('riskProvince').addEventListener('change',()=>{clearResults();input.value='';$('riskClearIncident').click();});
  radius.addEventListener('input',()=>canonical.value=radius.value);
  canonical.addEventListener('input',()=>radius.value=canonical.value);
