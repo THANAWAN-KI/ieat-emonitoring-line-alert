@@ -6615,4 +6615,56 @@ html.risk-phone-map-first body.risk-workspace:not(.risk-map-fullpage) #map .leaf
  window.addEventListener('load',()=>requestAnimationFrame(()=>window.emccRiskPlacesMap?.()?.invalidateSize({pan:false,debounceMoveend:true})),{once:true});
 })();
 </script>
+<style id="riskmap-reference-neutral-palette">
+@layer emccMapStudio{
+@media screen{
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio{
+ --ref-ui-canvas:#F5F5F5;--ref-ui-paper:#FFFFFF;--ref-ui-soft:#EEEEEE;
+ --ref-ui-line:#DEDEDE;--ref-ui-ink:#181818;--ref-ui-muted:#5D5D5D;--ref-ui-primary:#171717;
+ --studio-paper:var(--ref-ui-canvas);--studio-ink:var(--ref-ui-ink);--studio-rule:var(--ref-ui-line);
+ --rm-bg:var(--ref-ui-canvas);--rm-surface:var(--ref-ui-paper);--rm-text:var(--ref-ui-ink);--rm-line:var(--ref-ui-line);
+}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace :is(#riskWorkspaceLeft,#riskWorkspaceSidebar,#riskWorkspaceBar){background-color:var(--ref-ui-canvas)!important;color:var(--ref-ui-ink)!important;border-color:var(--ref-ui-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #emccSpatialNav{background-color:var(--ref-ui-paper)!important;border-color:var(--ref-ui-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #emccSpatialNav :is(.studio-brand,.studio-brand strong){color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #emccSpatialNav .studio-brand-symbol{background:var(--ref-ui-primary)!important;color:var(--ref-ui-paper)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #emccSpatialNav :is(.studio-brand small,.studio-divider){color:var(--ref-ui-muted)!important;border-color:var(--ref-ui-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #emccSpatialNav :is(.emcc-spatial-area,.studio-rail-footer){border-color:var(--ref-ui-line)!important;color:var(--ref-ui-muted)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #emccSpatialNav .emcc-spatial-area,html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspaceSidebar>.studio-scope{background-color:var(--ref-ui-soft)!important;color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #emccSpatialNav button[data-spatial-target="rwsSearch"]{background-color:var(--ref-ui-primary)!important;color:var(--ref-ui-paper)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #emccSpatialNav :is(button[data-spatial-target]:not([data-spatial-target="rwsSearch"]):hover,button[data-spatial-target]:not([data-spatial-target="rwsSearch"]).is-current,.studio-rail-action:hover){background-color:var(--ref-ui-soft)!important;color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar>.studio-heading{background-color:var(--ref-ui-paper)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar :is(.studio-heading h1,.rws-section-heading,.risk-phone-sheet-head){color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar :is(.studio-heading p,.rws-scope-note,#riskSearchToolbar .field label){color:var(--ref-ui-muted)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar>.rws-section:not([hidden]){background-color:var(--ref-ui-paper)!important;border-color:var(--ref-ui-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(input,select){background-color:var(--ref-ui-canvas)!important;color:var(--ref-ui-ink)!important;border-color:var(--ref-ui-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze){background-color:var(--ref-ui-primary)!important;color:var(--ref-ui-paper)!important;border-color:var(--ref-ui-primary)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze):hover{background-color:#303030!important;color:var(--ref-ui-paper)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze):disabled{background-color:var(--ref-ui-soft)!important;color:var(--ref-ui-muted)!important;border-color:var(--ref-ui-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#reset,#riskPickIncident){background-color:var(--ref-ui-soft)!important;color:var(--ref-ui-ink)!important;border-color:var(--ref-ui-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskPickIncident[aria-pressed="true"]{background-color:var(--ref-ui-primary)!important;color:var(--ref-ui-paper)!important;border-color:var(--ref-ui-primary)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #rwsHeadline .risk-base-kpis article{background-color:transparent!important;border-color:var(--ref-ui-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #rwsHeadline .risk-base-kpis :is(.executive-kpi-label,strong){color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card{background-color:var(--ref-ui-canvas)!important;border-color:var(--ref-ui-line)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:hover{background-color:var(--ref-ui-soft)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[aria-pressed="true"]{background-color:var(--ref-ui-soft)!important;outline:1px solid var(--ref-ui-primary);outline-offset:-1px}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #map :is(.rws-map-risk-tabs,.rws-map-summary-legend){background-color:var(--ref-ui-paper)!important;border-color:var(--ref-ui-line)!important;color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #map .rws-map-risk-tabs button[aria-pressed="true"]{background-color:var(--ref-ui-primary)!important;color:var(--ref-ui-paper)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #map .rws-map-summary-legend .rws-legend-more{background-color:var(--ref-ui-soft)!important;color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #map .risk-map-quick-btn[aria-expanded="true"]{background-color:var(--ref-ui-soft)!important;color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #map :is(.risk-map-quick-btn,.leaflet-control-zoom-in,.leaflet-control-zoom-out,.leaflet-control-layers-toggle)>svg[data-emcc-glyph]{stroke:var(--ref-ui-ink)!important;color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace :is(#emccSpatialNav button,#riskSearchToolbar button,#riskSearchToolbar input,.risk-phone-chrome button,.risk-phone-chrome a,.risk-phone-close):focus-visible{outline:2px solid #4D4D4D!important;outline-offset:2px!important}
+}
+@media screen and (min-width:901px){
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:not(:hover):not([aria-pressed="true"]){background-color:transparent!important}
+}
+@media screen and (max-width:900px){
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace :is(.risk-phone-toolbar,.risk-phone-dock){background-color:var(--ref-ui-paper)!important;color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace .risk-phone-toolbar :is(button,a){background-color:var(--ref-ui-soft)!important;color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace .risk-phone-dock button[aria-pressed="true"]{background-color:var(--ref-ui-primary)!important;color:var(--ref-ui-paper)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar>.risk-phone-sheet-head{background-color:var(--ref-ui-canvas)!important;border-color:var(--ref-ui-line)!important;color:var(--ref-ui-ink)!important}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar .risk-phone-close{background-color:var(--ref-ui-soft)!important;color:var(--ref-ui-ink)!important}
+}
+}
+</style>
 </body></html>
