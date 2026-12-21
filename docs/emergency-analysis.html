@@ -7125,7 +7125,7 @@ html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapO
    outer.dataset.eaMapChoice=choice;column.dataset.eaMapChoice=choice;frame.hidden=!risk;
    refBtn.setAttribute('aria-pressed',String(risk));workBtn.setAttribute('aria-pressed',String(!risk));
    if(risk&&!loaded){
-    loaded=true;frame.src='./dss-riskmap.html?view=data&embed=fire-analysis&v=ea-embed-1';
+    loaded=true;frame.src='./dss-riskmap.html?view=data&embed=fire-analysis&v=ea-embed-2';
     status.textContent='กำลังเปิด Risk Map…';timer=setTimeout(()=>{if(!ready)status.textContent='Risk Map ยังไม่พร้อม · สลับไปแผนที่วิเคราะห์ได้';},18000);
    }else if(risk){status.textContent=ready?'แผนที่จาก Risk Map Dashboard':'กำลังเปิด Risk Map…';send();}
    else status.textContent='ใช้ปักจุดและจัดทำรายงาน';
