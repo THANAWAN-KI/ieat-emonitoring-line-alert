@@ -286,7 +286,8 @@ main>.workspace{grid-template-columns:minmax(170px,20%) minmax(0,1fr);gap:14px}
 .safety-map-heading{background-color:#02B18A}
 .safety-alert h2{background-color:#02B18A}
 
-.safety-map-panel .map-wrap{border:1px solid var(--ink)}
+/* The map canvas keeps rounded clipping without an inner frame, including while tiles are loading. */
+.safety-map-panel .map-wrap{border:0;box-shadow:none}
 .safety-map-panel #riskGlassSummary button.risk-glass-card[data-risk-group]{
  background-image:var(--pencil)!important;border:1px solid #1D1918!important
 }
