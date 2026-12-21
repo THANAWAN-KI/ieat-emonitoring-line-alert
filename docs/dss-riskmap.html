@@ -4503,18 +4503,6 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  group('rwsResources','บัญชีทรัพยากรตามแผน DSS',false,dssNote,q('#riskResourcePanel'));
  group('rwsReport','รายงานข้อมูลความเสี่ยง',false,q('#riskReportPanel'));
  mapHost.append(mapPanel);
- const mapEl=mapHost.querySelector('#map'),scopeSelect=sidebar.querySelector('#group');
- if(mapEl&&scopeSelect){
-  const tabs=document.createElement('div');tabs.className='rws-map-risk-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','เลือกกลุ่มโรงงานบนแผนที่');
-  const groups=[['all','ทั้งหมด'],['twelve','12 ประเภท'],['psm','PSM'],['fire','อัคคีภัยสูง']];
-  for(const [key,label] of groups){const b=document.createElement('button');b.type='button';b.dataset.mapRiskGroup=key;b.textContent=label;b.title=key==='twelve'?'โรงงานเข้าข่ายความเสี่ยงสูง 12 ประเภท':label;b.onclick=()=>{if(document.body.classList.contains('risk-radius-active')){q('#riskNearest')?.filterRadiusGroup?.(key);for(const x of tabs.querySelectorAll('[data-map-risk-group]'))x.setAttribute('aria-pressed',String(x===b));return;}scopeSelect.value=key;scopeSelect.dispatchEvent(new Event('change',{bubbles:true}));syncTabs();};tabs.append(b);}
-  const syncTabs=()=>{for(const b of tabs.querySelectorAll('[data-map-risk-group]'))b.setAttribute('aria-pressed',String(b.dataset.mapRiskGroup===scopeSelect.value));};
-  scopeSelect.addEventListener('change',syncTabs);const ob=new MutationObserver(syncTabs);for(const card of sidebar.querySelectorAll('#riskGlassSummary [data-risk-group]'))ob.observe(card,{attributes:true,attributeFilter:['aria-pressed']});syncTabs();const contour=document.createElement('button');contour.type='button';contour.id='rwsContourToggle';contour.textContent='เส้นชั้นความสูง';contour.setAttribute('aria-pressed','false');contour.title='เส้นชั้นความสูง 10 เมตร · แสดงเมื่อ Zoom 14 ขึ้นไป';contour.onclick=()=>{const c=window.emccRiskContour;if(!c)return;const on=c.map.hasLayer(c.layer);if(on)c.map.removeLayer(c.layer);else c.map.addLayer(c.layer);contour.setAttribute('aria-pressed',String(!on));};tabs.append(contour);mapEl.append(tabs);
-  const legend=document.createElement('details');legend.className='rws-map-summary-legend';legend.open=true;const heading=document.createElement('summary');heading.textContent='สัญลักษณ์กลุ่มโรงงาน';legend.append(heading);
-  const values=[['#58A90D','ความเสี่ยงสูง 12 ประเภท'],['#F9E382','โรงงาน PSM'],['#C50909','ความเสี่ยงอัคคีภัยสูง']];for(const [color,label] of values){const row=document.createElement('div'),dot=document.createElement('i'),name=document.createElement('span');dot.style.backgroundColor=color;name.textContent=label;row.append(dot,name);legend.append(row);}
-  const detail=document.createElement('button');detail.type='button';detail.className='rws-legend-more';detail.textContent='สัญลักษณ์ทั้งหมด';detail.onclick=()=>mapEl.querySelector('[data-quick-tool="legend"]')?.click();legend.append(detail);mapEl.append(legend);
-  if(window.L){for(const el of [tabs,legend]){L.DomEvent.disableClickPropagation(el);L.DomEvent.disableScrollPropagation(el);}}
- }
  // Existing node IDs, event listeners and the Leaflet map instance stay intact.
  oldGrid.hidden=true;oldGrid.style.setProperty('display','none','important');
  const oldPair=q('.risk-detail-pair');if(oldPair){oldPair.hidden=true;oldPair.style.setProperty('display','none','important');}
