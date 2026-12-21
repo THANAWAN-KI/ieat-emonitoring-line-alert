@@ -6571,12 +6571,12 @@ html.risk-phone-map-first body.risk-workspace:not(.risk-map-fullpage) #map .leaf
  function button(name,icon,fn){const b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyph[icon]+'</svg>';const t=document.createElement('span');t.textContent=name;b.append(t);b.addEventListener('click',fn);return b;}
  const toolbar=document.createElement('div');toolbar.className='risk-phone-chrome risk-phone-toolbar';
  const brand=document.createElement('span');brand.className='risk-phone-brand';brand.textContent='Risk Map';
- const find=button('ค้นหาพื้นที่','search',()=>open('rwsSearch',find,true));find.className='risk-phone-search';
+ const find=button('ค้นหาและวิเคราะห์','search',()=>open('rwsSearch',find,true));find.className='risk-phone-search';
  const png=button('PNG','export',()=>get('riskOverviewPng')?.click());png.setAttribute('aria-label','ส่งออก PNG');
  const home=document.createElement('a');home.href=document.querySelector('.risk-header-home')?.href||'./geohub.html';home.textContent='HOME';home.setAttribute('aria-label','กลับหน้าหลัก');
  toolbar.append(brand,find,png,home);
  const dock=document.createElement('nav');dock.className='risk-phone-chrome risk-phone-dock';dock.setAttribute('aria-label','เมนู Risk Map บนมือถือ');
- const entries=[['แผนที่','map',''],['วิเคราะห์','search','rwsSearch'],['ข้อมูลสนับสนุน','info','rwsSupport'],['โรงงาน','factory','rwsRadiusFactories']];
+ const entries=[['แผนที่','map',''],['ข้อมูลสนับสนุน','info','rwsSupport'],['โรงงาน','factory','rwsRadiusFactories']];
  const buttons=new Map();
  for(const [label,icon,id] of entries){const b=button(label,icon,()=>id?open(id,b):close(true));if(id)b.setAttribute('aria-controls','riskWorkspaceSidebar');buttons.set(id,b);dock.append(b);}
  const head=document.createElement('div');head.className='risk-phone-sheet-head';
