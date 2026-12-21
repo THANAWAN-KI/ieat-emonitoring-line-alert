@@ -1,6 +1,28 @@
 <!doctype html>
 <html lang="th">
-<head><style id="emcc-riskmap-visual-parity">
+<head><style id="ea-riskmap-native-embed">
+@layer eaRiskEmbed {
+ #eaRiskMapSwitcher{display:none}
+ html[data-emergency="fire"]:not(.fire-map-expanded) body #coverageMap #eaRiskMapSwitcher{
+  display:flex!important;flex:0 0 auto!important;align-items:center;flex-wrap:nowrap;gap:6px;padding:5px 8px;
+  min-height:42px;box-sizing:border-box;border-bottom:1px solid #dedede;background:#fff;z-index:9;
+ }
+ #eaRiskMapSwitcher button{
+  border:1px solid #292929!important;border-radius:8px!important;background:#fff!important;color:#1d1918!important;
+  padding:4px 8px!important;min-height:29px!important;white-space:nowrap!important;cursor:pointer;font-weight:600!important;
+ }
+ #eaRiskMapSwitcher button[aria-pressed=true]{background:#F9E382!important;color:#4D3909!important}
+ #eaRiskMapSwitcher small{margin-inline-start:auto;text-align:right;color:#526070}
+ #eaRiskMapFrame{display:none!important}
+ html[data-emergency="fire"]:not(.fire-map-expanded) #coverageMap[data-ea-map-choice="risk"] #eaRiskMapFrame:not([hidden]){
+  display:block!important;position:absolute!important;inset:42px 0 0!important;width:100%!important;height:calc(100% - 42px)!important;
+  border:0!important;background:#edf1f3;z-index:8;
+ }
+ html[data-emergency="fire"] #chemicalMapColumn[data-ea-map-choice="risk"]>#eaArcGisWarning{display:none!important}
+ @media(max-width:550px){#eaRiskMapSwitcher small{display:none!important}#eaRiskMapSwitcher button{flex:1!important}}
+ @media print{#eaRiskMapSwitcher,#eaRiskMapFrame{display:none!important}}
+}
+</style><style id="emcc-riskmap-visual-parity">
 
 @layer emccRiskMapVisualParity{
  :root{--ea-rm-ink:#1D1918;--ea-rm-page:#F8F8F8;--ea-rm-line:#DADADA;--ea-rm-action:#F9E382;--ea-rm-hover:#FFF9E2;--ea-rm-outline:#262626}
@@ -6771,7 +6793,7 @@ body :is(button,input,textarea,select,[tabindex]):focus-visible{outline:2px soli
   $('coverageIncidentStatus').before(result);
   const radius=form.querySelector('.chemical-radius-advanced');if(radius)radius.open=true;
   if(!document.createElement('canvas').getContext('webgl2')){
-   const warning=document.createElement('p');warning.setAttribute('role','status');
+   const warning=document.createElement('p');warning.setAttribute('role','status');warning.id='eaArcGisWarning';
    warning.style.cssText='grid-column:1/-1;padding:10px;background:#fff5db;color:#333;font-size:14px';
    warning.textContent='เบราว์เซอร์นี้ไม่รองรับ WebGL2 จึงเปิดแผนที่ GIS และค้นหาโรงงานไม่ได้ กรุณาเปิดการเร่งกราฟิกในเบราว์เซอร์หรือใช้อุปกรณ์ที่รองรับ WebGL2';
    $('coverageMap').before(warning);
@@ -7079,5 +7101,55 @@ html.chemical-report-view[data-emergency]:not(.fire-map-expanded) body #riskmapO
  function update(){const now=new Date();day.textContent=dateFmt.format(now);time.textContent=timeFmt.format(now)+' น.';time.dateTime=now.toISOString();}
  let tick;function reset(){clearInterval(tick);if(!document.hidden){update();tick=setInterval(update,1000);}}
  reset();document.addEventListener('visibilitychange',reset);
+})();
+</script><script id="ea-riskmap-native-bridge">
+(() => {
+ function mount(){
+  const outer=document.getElementById('coverageMap'),host=document.getElementById('coverageMapView'),column=document.getElementById('chemicalMapColumn');
+  if(!outer||!host||!column||document.getElementById('eaRiskMapFrame'))return;
+  const root=document.documentElement,fire=()=>root.dataset.emergency==='fire';
+  const group=document.createElement('div'),refBtn=document.createElement('button'),workBtn=document.createElement('button'),status=document.createElement('small'),frame=document.createElement('iframe');
+  group.id='eaRiskMapSwitcher';group.setAttribute('role','group');group.setAttribute('aria-label','แผนที่สำหรับเหตุไฟไหม้');
+  for(const [b,t] of [[refBtn,'Risk Map'],[workBtn,'แผนที่วิเคราะห์']]){b.type='button';b.textContent=t;group.append(b);}
+  status.setAttribute('role','status');group.append(status);host.before(group);
+  frame.id='eaRiskMapFrame';frame.title='แผนที่ Risk Map Dashboard';frame.hidden=true;frame.setAttribute('data-html2canvas-ignore','true');host.after(frame);
+  let choice,ready=false,point=null,selectedPoint=null,timer,loaded=false;
+  const radius=()=>Number(document.getElementById('coverageIncidentRadius')?.value);
+  function send(){if(ready&&loaded)frame.contentWindow?.postMessage({type:'emcc-risk-embed-scope',version:1,point},location.origin);}
+  function setPoint(q,name,km=radius()){
+   if(!q||!Number.isFinite(q.lat)||!Number.isFinite(q.lng))return;
+   point={lat:q.lat,lng:q.lng,name:typeof name==='string'?name:'จุดเกิดเหตุ',km:Number.isFinite(km)?km:null};send();
+  }
+  function setChoice(next){
+   choice=fire()?next:'work';const risk=choice==='risk';
+   outer.dataset.eaMapChoice=choice;column.dataset.eaMapChoice=choice;frame.hidden=!risk;
+   refBtn.setAttribute('aria-pressed',String(risk));workBtn.setAttribute('aria-pressed',String(!risk));
+   if(risk&&!loaded){
+    loaded=true;frame.src='./dss-riskmap.html?view=data&embed=fire-analysis&v=ea-embed-1';
+    status.textContent='กำลังเปิด Risk Map…';timer=setTimeout(()=>{if(!ready)status.textContent='Risk Map ยังไม่พร้อม · สลับไปแผนที่วิเคราะห์ได้';},18000);
+   }else if(risk){status.textContent=ready?'แผนที่จาก Risk Map Dashboard':'กำลังเปิด Risk Map…';send();}
+   else status.textContent='ใช้ปักจุดและจัดทำรายงาน';
+   requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+  }
+  window.addEventListener('message',event=>{
+   if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=='emcc-risk-embed-ready'||event.data?.version!==1)return;
+   ready=true;clearTimeout(timer);if(choice==='risk')status.textContent='แผนที่จาก Risk Map Dashboard';send();
+  });
+  refBtn.onclick=()=>setChoice('risk');workBtn.onclick=()=>setChoice('work');
+  document.addEventListener('click',e=>{if(fire()&&e.target?.closest?.('#coveragePickIncident'))setChoice('work');},true);
+  window.addEventListener('ieat-chemical-incident-selected',e=>{
+   const p=e.detail;if(!p?.point)return;
+   selectedPoint={point:p.point,company:p.company};if(fire())setPoint(p.point,p.company);
+  });
+  document.getElementById('coverageIncidentRadius')?.addEventListener('input',()=>{if(fire()&&selectedPoint)setPoint(selectedPoint.point,selectedPoint.company);});
+  window.addEventListener('ieat-coverage-context-updated',()=>{
+   if(!fire())return;const c=window.ieatCoverageReport;
+   if(c?.point&&['ready','loading','rendering-map'].includes(c.status))setPoint(c.point,c.company,Number(c.km));
+  });
+  window.addEventListener('ieat-clear-incident-selection',()=>{point=null;selectedPoint=null;send();});
+  window.addEventListener('emcc-mode-changed',()=>{point=null;selectedPoint=null;send();setChoice(fire()?'risk':'work');});
+  setChoice(fire()?'risk':'work');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
 </script></body></html>
