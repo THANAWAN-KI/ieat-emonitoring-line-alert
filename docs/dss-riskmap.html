@@ -2349,10 +2349,10 @@ function loadOsmSoftReaders(){
  return osmSoftReaders||(osmSoftReaders=Promise.all([import('https://cdn.jsdelivr.net/npm/@mapbox/vector-tile@2.0.4/+esm'),import('https://cdn.jsdelivr.net/npm/pbf@4.0.1/+esm')]).then(([v,p])=>({Tile:v.VectorTile,Pbf:p.default})).catch(e=>{osmSoftReaders=null;throw e;}));
 }
 const osmSoftTileCache=new Map();
-function getOsmSoftTile(z,x,y,readers){
- const key=z+'/'+y+'/'+x;if(osmSoftTileCache.has(key))return osmSoftTileCache.get(key);
+function getOsmSoftTile(z,x,y,readers,service=osmSoftService){
+ const path=z+'/'+y+'/'+x,key=service+'|'+path;if(osmSoftTileCache.has(key))return osmSoftTileCache.get(key);
  const request=(async()=>{const c=new AbortController(),timer=setTimeout(()=>c.abort(),8500);try{
-  const response=await fetch(osmSoftService+'/tile/'+key+'.pbf',{signal:c.signal});
+  const response=await fetch(service+'/tile/'+path+'.pbf',{signal:c.signal});
   if(response.status===404||response.status===204)return null;
   if(!response.ok)throw Error('OSM tile '+response.status);
   let bytes=new Uint8Array(await response.arrayBuffer());
@@ -2440,33 +2440,122 @@ const osmReliefStyleItem='2475bfbe9b13460a8095c905db799cf7';
 const osmReliefHill='https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}';
 const osmReliefCredit='แผนที่ © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Microsoft, Esri Community Maps contributors · Esri';
 const osmHillCredit='World Hillshade © Esri, Vantor, Airbus DS, USGS, NGA, NASA, CGIAR, N Robinson, NCEAS, NLS, OS, NMA, Geodatastyrelsen, Rijkswaterstaat, GSA, Geoland, FEMA, Intermap และชุมชนผู้ใช้ GIS';
+const osmReliefService='https://basemaps.arcgis.com/arcgis/rest/services/OpenBasemap_v2/VectorTileServer';
+let reliefStyleTask=null;
+function getReliefStyle(){return reliefStyleTask??=json('https://www.arcgis.com/sharing/rest/content/items/'+osmReliefStyleItem+'/resources/styles/root.json').then(s=>{if(!s.layers?.length)throw Error('Relief style unavailable');return s.layers.filter(l=>l['source-layer']!=='boundary');}).catch(e=>{reliefStyleTask=null;throw e;});}
+function reliefRule(rule,f){
+ if(!rule)return true;
+ const [op,key,...v]=rule;if(op==='all')return rule.slice(1).every(x=>reliefRule(x,f));
+ const attr=key==='$type'?['','Point','LineString','Polygon'][f.type]:f.properties[key];
+ return op==='=='?attr===v[0]:op==='in'?v.includes(attr):op==='!in'&&!v.includes(attr);
+}
+function reliefValue(v,z,fallback){
+ if(!v?.stops)return v??fallback;if(v.property)return v.default??fallback;
+ const s=v.stops;for(let i=1;i<s.length;i++)if(z<s[i][0]){
+  const [lo,a]=s[i-1],[hi,b]=s[i];return z<=lo||typeof a!=='number'||typeof b!=='number'?a:a+(b-a)*(z-lo)/(hi-lo);
+ }return s.at(-1)[1];
+}
+function drawReliefCanvas(ctx,w,coords,tile,parent,style){
+ const z=coords.z-1,scale=2**(z-parent.z),ox=(coords.x-parent.x*scale)*w,oy=(coords.y-parent.y*scale)*w;
+ const cache=new Map(),labels=[];
+ function inputs(n){
+  if(!cache.has(n)){const layer=tile.layers[n],items=[];for(let i=0;i<layer.length;i++)items.push({f:layer.feature(i)});cache.set(n,items);}
+  return cache.get(n);
+ }
+ function geom(g){const k=w*scale/g.f.extent;return g.geom??=g.f.loadGeometry().map(part=>part.map(p=>[p.x*k-ox,p.y*k-oy]));}
+ function path(g){
+  if(g.path)return g.path;const p=new Path2D();for(const a of geom(g)){if(!a.length)continue;p.moveTo(...a[0]);for(let i=1;i<a.length;i++)p.lineTo(...a[i]);if(g.f.type===3)p.closePath();}return g.path=p;
+ }
+ for(const item of style){
+  const type=item.type,n=item['source-layer'],paint=item.paint||{},layout=item.layout||{};
+  if(!tile.layers[n]||z<(item.minzoom??0)||z>=(item.maxzoom??30)||layout.visibility==='none')continue;
+  if(type==='symbol'){
+   const field=layout['text-field'];if(typeof field!=='string'||!field.includes('{'))continue;
+   for(const g of inputs(n)){
+    if(!reliefRule(item.filter,g.f))continue;
+    const title=field.replace(/\{([^{}]+)\}/g,(_,k)=>g.f.properties[k]??'').trim();
+    const a=geom(g).reduce((b,p)=>b.length>=p.length?b:p,[]);if(!a.length||!title||title.length>64)continue;
+    let point=a[a.length>>1],angle=0;
+    if(layout['symbol-placement']==='line'&&a.length>1){
+     let longest=0;for(let i=1;i<a.length;i++){const p=a[i-1],q=a[i],d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d>longest){longest=d;point=[(p[0]+q[0])/2,(p[1]+q[1])/2];angle=Math.atan2(q[1]-p[1],q[0]-p[0]);}}
+     if(angle>Math.PI/2)angle-=Math.PI;else if(angle<-Math.PI/2)angle+=Math.PI;
+    }
+    labels.push({title,point,angle,size:Math.max(9,Math.min(21,reliefValue(layout['text-size'],z,11))),p:/city|village|town|country/.test(n)?0:angle?1:2,color:reliefValue(paint['text-color'],z,'#363636')});
+   }
+   continue;
+  }
+  if(type!=='line'&&type!=='fill')continue;
+  const color=reliefValue(paint[type+'-color'],z,null)||((type==='fill'&&paint['fill-pattern']&&/water|wetland/.test(n))?'#AAD3DF':null);if(!color)continue;
+  ctx.globalAlpha=reliefValue(paint[type+'-opacity'],z,1);
+  if(type==='line'){const lw=reliefValue(paint['line-width'],z,1);if(lw<=0||paint['line-pattern'])continue;ctx.lineWidth=lw;ctx.strokeStyle=color;ctx.lineJoin='round';ctx.lineCap='round';const dash=reliefValue(paint['line-dasharray'],z,[]);ctx.setLineDash(Array.isArray(dash)?dash.map(x=>x*lw):[]);}
+  else ctx.fillStyle=color;
+  for(const g of inputs(n)){if(!reliefRule(item.filter,g.f))continue;if(type==='fill'&&g.f.type===3)ctx.fill(path(g),'evenodd');if(type==='line'&&g.f.type!==1)ctx.stroke(path(g));}
+ }
+ ctx.globalAlpha=1;ctx.setLineDash([]);ctx.textAlign='center';ctx.textBaseline='middle';const seen=new Set(),boxes=[];
+ for(const l of labels.sort((a,b)=>a.p-b.p||b.size-a.size)){
+  if(seen.has(l.title)||boxes.length>=40)continue;const [x,y]=l.point;
+  ctx.font=(l.p===0?'600 ':'400 ')+l.size+'px Sarabun, sans-serif';
+  const w2=(ctx.measureText(l.title).width+7)/2,h2=(l.size+6)/2,dx=w2*Math.abs(Math.cos(l.angle))+h2*Math.abs(Math.sin(l.angle)),dy=w2*Math.abs(Math.sin(l.angle))+h2*Math.abs(Math.cos(l.angle));
+  if(x-dx<1||y-dy<1||x+dx>w-1||y+dy>w-1||boxes.some(b=>Math.abs(b.x-x)<b.dx+dx&&Math.abs(b.y-y)<b.dy+dy))continue;
+  boxes.push({x,y,dx,dy});seen.add(l.title);ctx.save();ctx.translate(x,y);ctx.rotate(l.angle);ctx.strokeStyle='#ffffffed';ctx.lineWidth=2.25;ctx.lineJoin='round';ctx.strokeText(l.title,0,0);ctx.fillStyle=l.color;ctx.fillText(l.title,0,0);ctx.restore();
+ }
+}
+function reliefCanvasLayer(readers,style){
+ const Grid=L.GridLayer.extend({createTile(coords,done){
+  const c=document.createElement('canvas'),w=this.getTileSize().x;
+  c.width=c.height=Math.round(w*Math.min(2,window.devicePixelRatio||1));c.className='rm-relief-vector-tile';c.setAttribute('aria-hidden','true');
+  (async()=>{
+   const z=coords.z-1;
+   for(let d=0;d<=Math.min(4,z);d++){
+    const k=2**d,p={z:z-d,x:Math.floor(coords.x/k),y:Math.floor(coords.y/k)};
+    const tile=await getOsmSoftTile(p.z,p.x,p.y,readers,osmReliefService);if(!tile)continue;
+    const ctx=c.getContext('2d');ctx.scale(c.width/w,c.width/w);drawReliefCanvas(ctx,w,coords,tile,p,style);return;
+   }throw Error('OpenStreetMap Relief tile unavailable');
+  })().then(()=>{c.dataset.finished='1';done(null,c);},e=>{c.dataset.finished='1';done(e,c);});
+  return c;
+ }});
+ return new Grid({pane:'tilePane',tileSize:512,minZoom:1,maxZoom:19,keepBuffer:1,attribution:osmReliefCredit});
+}
 let baseRenderRevision=0,baseReliefVector=null;
 function addOsmRelief(current,ready,failed){
- if(!L.esri?.Vector?.vectorTileLayer){failed();return;}
+ let beginCanvas=failed;
  try{
   const terrainPane=map.getPane('riskReliefTerrain')||map.createPane('riskReliefTerrain');
   terrainPane.style.zIndex='190';terrainPane.style.pointerEvents='none';
   const hill=L.tileLayer(osmReliefHill,{pane:'riskReliefTerrain',crossOrigin:true,maxZoom:19,maxNativeZoom:17,attribution:osmHillCredit,keepBuffer:2});
   const group=L.layerGroup([hill]);baseLayer=group;group.addTo(map);
-  const vector=L.esri.Vector.vectorTileLayer(osmReliefStyleItem,{
+  let vector=null,usingCanvas=false;
+  beginCanvas=()=>{
+   if(!current()||usingCanvas)return;
+   usingCanvas=true;baseReliefVector=null;
+   try{if(vector&&group.hasLayer(vector))group.removeLayer(vector);}catch(e){console.warn('Relief cleanup',e);}
+   Promise.all([loadOsmSoftReaders(),getReliefStyle()]).then(([readers,style])=>{
+    if(!current())return;
+    const layer=reliefCanvasLayer(readers,style);layer.on('tileload',ready);group.addLayer(layer);
+    setTimeout(failed,20000);
+   }).catch(failed);
+  };
+  if(!L.esri?.Vector?.vectorTileLayer||!window.WebGL2RenderingContext){beginCanvas();return;}
+  try{const probe=document.createElement('canvas').getContext('webgl2');if(!probe){beginCanvas();return;}probe.getExtension('WEBGL_lose_context')?.loseContext();}catch{beginCanvas();return;}
+  vector=L.esri.Vector.vectorTileLayer(osmReliefStyleItem,{
    pane:'tilePane',attribution:osmReliefCredit,preserveDrawingBuffer:true,
    // Preserve the uncluttered Risk Map: optional GIS boundaries remain in Layers.
    style:style=>({...style,layers:style.layers.filter(layer=>layer['source-layer']!=='boundary')})
   });
-  vector.on('load-error',failed);
+  vector.on('load-error',beginCanvas);
   const add=()=>{
-   if(!current())return;
+   if(!current()||usingCanvas)return;
    try{
     group.addLayer(vector);
-    const gl=vector._maplibreGL?.getMaplibreMap?.();if(!gl){failed();return;}
+    const gl=vector._maplibreGL?.getMaplibreMap?.();if(!gl){beginCanvas();return;}
     baseReliefVector=gl;
-    gl.once('idle',()=>{if(gl.getCanvas()?.width&&gl.isStyleLoaded())ready();});
-    gl.once('webglcontextlost',()=>{if(current()){baseLoaded=false;failed();}});
-   }catch(error){console.warn('OpenStreetMap Relief',error);failed();}
+    gl.once('idle',()=>{if(!usingCanvas&&gl.getCanvas()?.width&&gl.isStyleLoaded())ready();});
+    gl.once('webglcontextlost',()=>{if(current()){baseLoaded=false;beginCanvas();}});
+   }catch(error){console.warn('OpenStreetMap Relief Canvas fallback',error);beginCanvas();}
   };
   if(vector._ready)add();else vector.once('ready',add);
-  setTimeout(failed,22000);
- }catch(error){console.warn('OpenStreetMap Relief',error);failed();}
+  setTimeout(()=>{if(!baseLoaded)beginCanvas();},18000);
+ }catch(error){console.warn('OpenStreetMap Relief',error);beginCanvas();}
 }
 function changeBase(){
  if(!map)return;const revision=++baseRenderRevision;baseReliefVector=null;if(baseLayer){try{map.removeLayer(baseLayer);}catch(e){console.warn('Basemap cleanup:',e);}}baseLayer=null;baseLoaded=false;const kind=$('basemap').value;
@@ -2903,11 +2992,11 @@ async function captureMap(){
   if(radiusVisualScope?.bounds)map.fitBounds(radiusVisualScope.bounds,{paddingTopLeft:[34,20],paddingBottomRight:[34,24],animate:false});else map.fitBounds(bounds,{padding:[8,8],animate:false,maxZoom:zoom});
   await paint();await wait(1000);
   const deadline=Date.now()+9000;
-  while(Date.now()<deadline&&(activeRequests.size||(captureBasemap==='osmrelief'&&!baseReliefVector?.areTilesLoaded?.())||qa('img.leaflet-tile',el).some(im=>!im.complete)||qa('canvas.leaflet-tile:not(.leaflet-tile-loaded)',el).some(c=>!c.dataset.finished)))await wait(350);
+  while(Date.now()<deadline&&(activeRequests.size||(captureBasemap==='osmrelief'&&baseReliefVector&&!baseReliefVector.areTilesLoaded())||qa('img.leaflet-tile',el).some(im=>!im.complete)||qa('canvas.leaflet-tile:not(.leaflet-tile-loaded)',el).some(c=>!c.dataset.finished)))await wait(350);
   await paint();
   if(q('#basemap')?.value!==captureBasemap)throw Error('แผนที่พื้นฐานเปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
   if(!baseLoaded&&captureBasemap!=='plain')throw Error('แผนที่รายงานยังโหลดไม่เสร็จ กรุณาลองใหม่');
-  if(captureBasemap==='osmrelief'&&!baseReliefVector?.areTilesLoaded?.())throw Error('แผนที่ Relief ในรายงานยังโหลดไม่ครบ กรุณาลองใหม่');
+  if(captureBasemap==='osmrelief'&&baseReliefVector&&!baseReliefVector.areTilesLoaded())throw Error('แผนที่ Relief ในรายงานยังโหลดไม่ครบ กรุณาลองใหม่');
   const images=qa('canvas',el).map(c=>{try{return c.width&&c.height?c.toDataURL('image/png'):null}catch(e){throw Error('ไม่สามารถอ่านชั้นภาพแผนที่ได้ กรุณาเปลี่ยนแผนที่พื้นฐานแล้วลองใหม่')}});
   const actualW=el.clientWidth,actualH=el.clientHeight;
   const canvas=await html2canvas(el,{scale:OUTPUT_SCALE,width:actualW,height:actualH,backgroundColor:'#E9EEF0',useCORS:true,allowTaint:false,logging:false,windowWidth:Math.max(innerWidth,MAPW+20),windowHeight:Math.max(innerHeight,MAPH+20),scrollX:0,scrollY:0,imageTimeout:15000,onclone:doc=>{
