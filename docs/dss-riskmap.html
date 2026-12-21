@@ -1813,78 +1813,77 @@ function setRiskSearchPoint(origin,label){
  .catch(()=>{})
  .finally(()=>{clearTimeout(timeout);if(riskPointSelection===selection){selection.pending=false;queueRiskPointPaint();}});
 }
-function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false){
- if(!point||!selection||width<80||height<100)return;
- const {x,y}=point;
- if(x<0||x>width||y<0||y>height)return;
- const margin=10,ink='#16344B',pin='#12647B',windInk='#12647B',dark='#334B5D';
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- const useFont=(size,weight)=>{c.font=weight+' '+size+'px "Noto Sans Thai Looped", system-ui, sans-serif';};
- const fitText=(s,max)=>{if(c.measureText(s).width<=max)return s;const chars=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(s)].map(x=>x.segment):Array.from(s);while(chars.length>1&&c.measureText(chars.join('')+'…').width>max)chars.pop();return chars.join('')+'…';};
- function box(x,y,w,h,border='#E2E8EC'){c.beginPath();c.roundRect(x,y,w,h,8);c.fillStyle='#FFFFFF';c.fill();c.strokeStyle=border;c.lineWidth=1;c.stroke();}
- function text(s,x,y,color){c.fillStyle=color;c.fillText(s,x,y);}
- c.save();c.textAlign='left';c.textBaseline='middle';
- const weather=riskWindPresentation(selection,exporting);
- if(showWind&&weather.to!==null){
-  // Screen-space wind glyph only: never a plume, dispersion radius or predicted hazard zone.
-  const angle=(weather.to-90)*Math.PI/180;
-  const reach=Math.max(54,Math.min(118,Math.min(width,height)*.23));
-  c.save();c.translate(x,y);c.rotate(angle);c.lineCap='round';c.lineJoin='round';
-  // Narrow, faint fan of wind streamlines anchored at the selected point.
-  // The length and spread are purely graphical and independent of wind speed.
-  const shade=c.createLinearGradient(0,0,reach,0);
-  shade.addColorStop(0,'rgba(18,100,123,0.11)');
-  shade.addColorStop(.45,'rgba(18,100,123,0.15)');
-  shade.addColorStop(1,'rgba(18,100,123,0)');
-  c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(reach*.48,-reach*.10,reach,-reach*.24);
-  c.lineTo(reach,reach*.24);c.quadraticCurveTo(reach*.48,reach*.10,0,0);c.closePath();c.fillStyle=shade;c.fill();
-  // Two subtle side streamlines give a sense of airflow without covering map data.
-  for(const side of [-1,1]){
-   c.beginPath();c.moveTo(12,side*4);c.quadraticCurveTo(reach*.50,side*5,reach*.76,side*reach*.16);
-   c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=3.5;c.stroke();
-   c.strokeStyle='#43879A';c.lineWidth=1.5;c.stroke();
-  }
-  // A single continuous downwind arrow with a white halo, no detached marker box.
-  const tip=reach*.92,head=Math.max(10,Math.min(17,reach*.16));
-  c.beginPath();c.moveTo(5,0);c.lineTo(tip,0);c.moveTo(tip-head,-head*.57);c.lineTo(tip,0);c.lineTo(tip-head,head*.57);
-  c.strokeStyle='#FFFFFF';c.lineWidth=7;c.stroke();
-  c.strokeStyle='#103F50';c.lineWidth=3.3;c.stroke();
-  c.restore();
+function windMapObstacles(el){
+ const root=el.getBoundingClientRect(),out=[];
+ for(const n of [...el.querySelectorAll('.leaflet-marker-icon,.leaflet-tooltip,.rm-radius-label')].slice(0,180)){
+  const r=n.getBoundingClientRect();
+  if(r.width&&r.height&&r.right>root.left&&r.left<root.right&&r.bottom>root.top&&r.top<root.bottom)out.push({l:r.left-root.left-2,r:r.right-root.left+2,t:r.top-root.top-1,b:r.bottom-root.top+1});
  }
- // A teal search pin, not an incident or fire icon; the tip is the exact selected point.
+ return out;
+}
+function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false,obstacles=[]){
+ if(!point||!selection||width<120||height<130)return;
+ const {x,y}=point;if(x<0||x>width||y<0||y>height)return;
+ const weather=riskWindPresentation(selection,exporting),hasDirection=showWind&&weather.to!==null;
+ const ink='#16344B',pin='#12647B',wind='#B52349',edge=width-(exporting?166:width>=238?57:40);
+ const angle=(weather.to-90)*Math.PI/180,dx=hasDirection?Math.cos(angle):1,dy=hasDirection?Math.sin(angle):0,nx=-dy,ny=dx;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const reach=Math.round(Math.max(66,Math.min(exporting?144:160,Math.min(width,height)*.34)));
+ const half=reach*.38,tip=reach*.9,head=16;
+ const at=(along,across)=>({x:x+along*dx+across*nx,y:y+along*dy+across*ny});
+ c.save();c.textBaseline='middle';c.textAlign='left';
+ if(hasDirection){
+  // A compass-direction glyph at a fixed screen scale, not a modeled dispersion boundary.
+  c.save();c.translate(x,y);c.rotate(angle);c.lineCap='round';c.lineJoin='round';
+  const fill=c.createLinearGradient(0,0,reach,0);fill.addColorStop(0,'#B5234917');fill.addColorStop(.60,'#B5234921');fill.addColorStop(1,'#B5234905');
+  c.beginPath();c.moveTo(0,0);c.lineTo(reach,-half);c.lineTo(reach,half);c.closePath();c.fillStyle=fill;c.fill();
+  c.beginPath();c.moveTo(6,-2);c.lineTo(reach,-half);c.moveTo(6,2);c.lineTo(reach,half);
+  c.setLineDash([6,4]);c.strokeStyle='#FFFFFF';c.lineWidth=3.5;c.stroke();c.strokeStyle='#B52349';c.lineWidth=1.55;c.stroke();c.setLineDash([]);
+  c.beginPath();c.moveTo(8,0);c.lineTo(tip-10,0);c.strokeStyle='#FFFFFF';c.lineWidth=6.1;c.stroke();c.strokeStyle=wind;c.lineWidth=3.1;c.stroke();
+  c.beginPath();c.moveTo(tip,0);c.lineTo(tip-head,-7.4);c.lineTo(tip-head+3.8,0);c.lineTo(tip-head,7.4);c.closePath();
+  c.strokeStyle='#FFFFFF';c.lineWidth=2.5;c.stroke();c.fillStyle=wind;c.fill();c.restore();
+ }
  c.beginPath();c.moveTo(x,y+1);c.bezierCurveTo(x-3,y-3,x-12,y-10,x-12,y-18);c.arc(x,y-18,12,Math.PI,0);c.bezierCurveTo(x+12,y-10,x+3,y-3,x,y+1);c.closePath();
  c.fillStyle=pin;c.fill();c.strokeStyle='#FFFFFF';c.lineWidth=2.5;c.stroke();
  c.beginPath();c.arc(x,y-18,3.5,0,Math.PI*2);c.fillStyle='#FFFFFF';c.fill();
- const hasDirection=showWind&&weather.to!==null,angle=hasDirection?weather.to*Math.PI/180:0;
- const fromLine=hasDirection?'ลมจากทิศ'+weather.fromName:'',toLine=hasDirection?'→ พัดไปทิศ'+weather.toName:'';
- const speedLine=showWind&&weather.speed?'ความเร็วลม '+weather.speed:'';
- const mainRows=showWind?(hasDirection?[fromLine,toLine,speedLine]:[weather.head,speedLine]).filter(Boolean):[];
- const metaRows=showWind&&weather.speed?[weather.source,...(hasDirection?['สัญลักษณ์บอกทิศลม ไม่ใช่เขตอันตราย']:[])]:[];
- useFont(12,700);
- const directionW=Math.ceil(Math.max(70,...mainRows.map(v=>c.measureText(v).width)))+20;
- useFont(10,500);
- const desiredW=Math.min(270,Math.max(directionW,...metaRows.map(v=>Math.ceil(c.measureText(v).width)+20)));
- const rightEdge=width-(exporting?165:width>=238?58:40);
- const leftRoom=x-16-margin,rightRoom=rightEdge-x-16;
- const left=hasDirection&&Math.abs(Math.sin(angle))>.15?(Math.sin(angle)>0?leftRoom>=directionW||leftRoom>rightRoom:rightRoom<directionW&&leftRoom>rightRoom):rightRoom<150&&leftRoom>rightRoom;
- const side=left?leftRoom:rightRoom,stack=showWind&&side<directionW;
- const usableW=rightEdge-margin;
- const maxW=Math.min(usableW,stack?usableW:Math.max(74,side),exporting?246:270);
- useFont(13,700);
- const name=fitText(selection.name,maxW-20);
- const nameW=Math.min(maxW,Math.max(74,desiredW,Math.ceil(c.measureText(name).width)+20));
- const contentW=nameW-20;
- useFont(10,500);
- const metadata=metaRows.flatMap(v=>c.measureText(v).width>contentW?v.split(' · '):[v]);
- const nameH=mainRows.length?47+mainRows.length*15+metadata.length*13:42;
- const nameX=clamp(stack?x-nameW/2:left?x-16-nameW:x+16,margin,rightEdge-nameW);
- const nameY=clamp(stack?(Math.cos(angle)>0?y-nameH-34:y+17):y-(mainRows.length?50:40),margin,height-margin-nameH);
- box(nameX,nameY,nameW,nameH,'#C9DFE6');useFont(10,600);text('จุดที่เลือก',nameX+10,nameY+12,pin);useFont(13,700);text(name,nameX+10,nameY+28,ink);
- if(mainRows.length){
-  c.fillStyle='#DCECEF';c.fillRect(nameX+10,nameY+39,nameW-20,1);
-  let rowY=nameY+51;
-  for(const v of mainRows){useFont(12,v===toLine||v===speedLine?700:600);text(fitText(v,contentW),nameX+10,rowY,v===toLine||v===speedLine?windInk:dark);rowY+=15;}
-  useFont(10,500);for(const v of metadata){text(fitText(v,contentW),nameX+10,rowY,v.startsWith('แบบจำลอง')?dark:'#526474');rowY+=13;}
+ const font=(size,weight)=>{c.font=weight+' '+size+'px "Noto Sans Thai Looped", system-ui, sans-serif';};
+ const clipLabel=(name,max)=>{const a=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(name)].map(g=>g.segment):Array.from(name);if(c.measureText(name).width<=max)return name;while(a.length>1&&c.measureText(a.join('')+'…').width>max)a.pop();return a.join('')+'…';};
+ const used=[...obstacles,{l:x-14,r:x+14,t:y-35,b:y+3}];
+ if(hasDirection){
+  // Prefer empty space beside the arrow over laying text across the shaft or a map marker.
+  for(const step of [.24,.43,.62,.80,.91]){const p=at(reach*step,0);used.push({l:p.x-9,r:p.x+9,t:p.y-9,b:p.y+9});}
+ }
+ function label(rows,candidates,spec){
+  rows=rows.map((r,i)=>{font(spec[i][0],spec[i][1]);return clipLabel(r,edge-20);});
+  const w=Math.max(...rows.map((r,i)=>{font(spec[i][0],spec[i][1]);return c.measureText(r).width;}))+6;
+  const h=rows.length*15+4;
+  const option=candidates.map((p,i)=>{
+   const l=clamp(p.x-w/2,8,Math.max(8,edge-5-w)),t=clamp(p.y-h/2,44,height-31-h);
+   const r=l+w,b=t+h;
+   const collision=used.reduce((sum,o)=>sum+Math.max(0,Math.min(r,o.r)-Math.max(l,o.l))*Math.max(0,Math.min(b,o.b)-Math.max(t,o.t)),0);
+   return {l,r,t,b,score:collision*3+i*16+Math.hypot(l+w/2-p.x,t+h/2-p.y)*6};
+  }).sort((a,b)=>a.score-b.score)[0];
+  used.push(option);
+  for(const [i,row] of rows.entries()){
+   font(spec[i][0],spec[i][1]);const rx=option.l+3,ry=option.t+9+i*15;
+   c.lineJoin='round';c.lineWidth=3.6;c.strokeStyle='#FFFFFF';c.strokeText(row,rx,ry);
+   c.fillStyle=spec[i][2];c.fillText(row,rx,ry);
+  }
+ }
+ if(hasDirection){
+  const a='จากทิศ'+weather.fromName, b='→ ไปทิศ'+weather.toName, both=a+' '+b;
+  font(12,700);const oneLine=c.measureText(both).width<=Math.min(300,edge-28);
+  const rows=oneLine?[both]:[a,b];
+  label(rows,[at(reach*.47,-31),at(reach*.47,31),at(reach*.65,-39),at(reach*.65,39),at(reach*.31,-49),at(reach*.31,49),at(reach*.79,-51),at(reach*.79,51),at(reach*.25,-72),at(reach*.25,72)],rows.map(()=>[12,700,wind]));
+  const time=weather.source.split(' · ').at(-1);
+  label([weather.speed,'ลมจำลอง '+time+' · ไม่ใช่เขตอันตราย'],[at(tip+18,18),at(tip+18,-18),at(tip,36),at(tip,-36),at(tip,53),at(tip,-53),at(tip+30,0),at(tip+20,67),at(tip+20,-67)],[[13,800,wind],[9,600,'#59404A']]);
+ }
+ font(12,700);
+ const name=clipLabel(selection.name,Math.min(220,edge-22)),nw=c.measureText(name).width/2;
+ label([name],[{x:x+nw+25,y:y-18},{x:x-nw-25,y:y-18},{x,y:y-44},{x:x+nw+25,y:y-42},{x:x-nw-25,y:y-42}],[[12,700,ink]]);
+ if(showWind&&!hasDirection){
+  const stat=weather.speed?weather.head+' · '+weather.speed:weather.head;
+  label([stat],[{x:x+63,y:y+19},{x:x-64,y:y+18},{x,y:y+39}],[[10,600,'#526474']]);
  }
  c.restore();
 }
@@ -1902,7 +1901,7 @@ function queueRiskPointPaint(){
   if(w<1||h<1)return;
   if(el.width!==Math.round(w*ratio)||el.height!==Math.round(h*ratio)){el.width=Math.round(w*ratio);el.height=Math.round(h*ratio);}
   const c=el.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);
-  paintRiskPoint(c,w,h,map.latLngToContainerPoint(selection.origin),selection,map.getZoom()>=11);
+  paintRiskPoint(c,w,h,map.latLngToContainerPoint(selection.origin),selection,map.getZoom()>=11,false,windMapObstacles(map.getContainer()));
  });
 }
 function initRiskSearchPoint(){
@@ -3203,7 +3202,7 @@ async function captureMap(){
   const origin=scopeAtCapture.origin,chosen=riskPointSelection;
   const point=map.latLngToContainerPoint(origin);
   const selection=chosen?.key===origin.map(n=>n.toFixed(6)).join(',')?{name:chosen.name,wind:chosen.wind}:{name:radiusWorkspaceArea(origin),wind:null};
-  return {canvas,legend,zoom:map.getZoom(),point,selection,status:q('#status')?.textContent.trim()||''};
+  return {canvas,legend,zoom:map.getZoom(),point,selection,windObstacles:windMapObstacles(el),status:q('#status')?.textContent.trim()||''};
  }finally{
   try{
    reportTileRatio=0;L.Browser.retina=normalRetina;
@@ -3342,7 +3341,7 @@ function makeReport(data,captured){
  // Place the already rendered map under the tables, with rounded clipping and its own legend.
  const mapY=727;
  c.save();c.beginPath();c.roundRect(M,mapY,MAPW,MAPH,12);c.clip();
- c.imageSmoothingQuality='high';c.drawImage(captured.canvas,M,mapY,MAPW,MAPH);c.translate(M,mapY);paintRiskPoint(c,MAPW,MAPH,captured.point,captured.selection,true,true);c.restore();
+ c.imageSmoothingQuality='high';c.drawImage(captured.canvas,M,mapY,MAPW,MAPH);c.translate(M,mapY);paintRiskPoint(c,MAPW,MAPH,captured.point,captured.selection,true,true,captured.windObstacles);c.restore();
  rect(c,M,mapY,MAPW,MAPH,12,null,edge);
  const nx=W-M-24,ny=mapY+16;
  text(c,'N',nx,ny,11,reportInk,700,'center');
