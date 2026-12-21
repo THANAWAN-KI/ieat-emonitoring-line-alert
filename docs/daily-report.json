@@ -1,7 +1,7 @@
 {
-  "report_date": "2026-12-20",
-  "generated_at": "2026-12-20T12:30:02+07:00",
-  "generated_at_th": "20/12/2026 12:30 น.",
+  "report_date": "2026-12-21",
+  "generated_at": "2026-12-21T13:03:18+07:00",
+  "generated_at_th": "21/12/2026 13:03 น.",
   "station_summary": {
     "available": true,
     "total": 189,
@@ -32,8 +32,8 @@
     {
       "name": "GISTDA Disaster Platform",
       "url": "https://disaster.gistda.or.th/landing/news",
-      "ok": false,
-      "error": "<urlopen error timed out>"
+      "ok": true,
+      "http_status": 200
     },
     {
       "name": "กรมป้องกันและบรรเทาสาธารณภัย",
@@ -76,11 +76,11 @@
     {
       "source": "แผ่นดินไหว กรมอุตุนิยมวิทยา",
       "url": "https://earthquake.tmd.go.th/inside-info.html",
-      "title": "แผ่นดินไหว ประเทศเมียนมา (22.183,98.375) ขนาด 4.3 วันที่ 20 ธันวาคม 2569 เวลา 11:08 น. ตามเวลาประเทศไทย [TMD] #แผ่นดินไหว #กองเฝ้าระวังแผ่นดินไหว #earthquaketmd",
-      "summary": "2026-12-20 11:08:12 น. Lat. 22.183 , Long. 98.375 ขนาด 4.3",
+      "title": "แผ่นดินไหว ประเทศเมียนมา (18.842,96.516) ขนาด 2.9 วันที่ 21 ธันวาคม 2569 เวลา 06:36 น. ตามเวลาประเทศไทย [TMD] #แผ่นดินไหว #กองเฝ้าระวังแผ่นดินไหว #earthquaketmd",
+      "summary": "2026-12-21 06:36:03 น. Lat. 18.842 , Long. 96.516 ขนาด 2.9",
       "image": "",
       "category": "แผ่นดินไหวและภัยพิบัติ",
-      "published_date": "Sun, 20 Dec 2026 11:08:12 +0700",
+      "published_date": "Mon, 21 Dec 2026 06:36:03 +0700",
       "available": true
     },
     {
@@ -90,7 +90,7 @@
       "summary": "กรณ์อากาศราย 3 เดือน คาดหมายอากาศรายฤดู เตือนภัยและแผ่&",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -100,7 +100,7 @@
       "summary": "ายอากาศรายฤดู เตือนภัยและแผ่นดินไหว ประกาศเตือนภัย",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -110,7 +110,7 @@
       "summary": "#xE31;ยและแผ่นดินไหว ประกาศเตือนภัย แผนที่สภาพอากาศ <li class=\"list-group-item linkA",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -120,7 +120,7 @@
       "summary": "d-events/warning-storm\">ประกาศเตือนภัย แผนที่สภาพอากาศ เส้นทางเดินพายุ <li class=\"list-group-item linkA",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -130,7 +130,7 @@
       "summary": "a href=\"/storms\">เส้นทางเดินพายุ รายงานแผ่นดินไหว สภาพอากาศ <li cla",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -140,7 +140,7 @@
       "summary": "#xE15;ุนิยมวิทยาอุทก การคาดการณ์พื้นที่เสี่ยงภัยน้ำท่วมฉับพลัน ข้&",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -150,7 +150,7 @@
       "summary": "=\"/climate/hightemperaturemap\">สถิติอุณหภูมิ แผนภูมิข้อมูลภูมิอากาศ สถิติพายุหมุนเขตร",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -160,7 +160,7 @@
       "summary": "39;มิข้อมูลภูมิอากาศ สถิติพายุหมุนเขตร้อน อื่น ๆ <li class=\"list-group-item linkA borde",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -170,7 +170,7 @@
       "summary": "พยากรณ์อากาศ เตือนภัยและแผ่นดินไหว",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -180,7 +180,7 @@
       "summary": "f=\"/forecast/forecastWarning\">เตือนภัยและแผ่นดินไหว ประกาศเตือนภัย ประกาศเตือนภ",
       "image": "",
       "category": "แผ่นดินไหวและภัยพิบัติ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -190,7 +190,7 @@
       "summary": "#xE15;ุนิยมวิทยาอุทก การคาดการณ์พื้นที่เสี่ยงภัยน้ำท่วมฉับพลัน ข้&",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -200,7 +200,7 @@
       "summary": "4C;อากาศประจำวัน พยากรณ์อากาศ 7 วัน PM 2.5",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -210,17 +210,17 @@
       "summary": "d.go.th/wi.htm\"> PM 2.5 พื้นที่เสี่ยงฝนตกหนัก เตือนภัย</di",
       "image": "",
       "category": "น้ำและสภาพอากาศ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
       "source": "กองเฝ้าระวังแผ่นดินไหว",
       "url": "https://earthquake.tmd.go.th/inside.html",
       "title": "แผ่นดินไหวในประเทศและใกล้เคียงทั้งหมด",
-      "summary": "ont-size:9pt;\">Andaman Islands, India Region แผ่นดินไหวในประเทศและใกล้เคียงทั้งหมด <font style=\"font-family: 'Kanit',",
+      "summary": "Champae, Amphoe MueangMaeHongSon, MaeHongSon แผ่นดินไหวในประเทศและใกล้เคียงทั้งหมด <font style=\"font-family: 'Kanit',",
       "image": "",
       "category": "แผ่นดินไหวและภัยพิบัติ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -230,7 +230,17 @@
       "summary": "go.th\" target=\"_blank\">https://earthquake.tmd.go.th Website: https://eq.tmd.go.th สายด่วน แผ่นดินไหว 1182 กด 3",
       "image": "",
       "category": "แผ่นดินไหวและภัยพิบัติ",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
+      "available": true
+    },
+    {
+      "source": "GISTDA Disaster Platform",
+      "url": "https://disaster.gistda.or.th/landing/news",
+      "title": "Disaster Platform | Gistda",
+      "summary": "ระบบสนับสนุนการตัดสินใจเพื่อบริหารจัดการภัยพิบัติ",
+      "image": "https://disaster.gistda.or.th/metadata/landing.png",
+      "category": "แผ่นดินไหวและภัยพิบัติ",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -240,7 +250,7 @@
       "summary": "parentNode.insertBefore(s, x); })(); การนิคมอุตสาหกรรมแห่งประเทศไทย (กนอ.) Industrial Estate Authority of Thailand <div class=\"item\"",
       "image": "",
       "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -250,7 +260,7 @@
       "summary": "การจัดตั้งนิคมอุตสาหกรรม",
       "image": "",
       "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -260,7 +270,7 @@
       "summary": "พระราชบัญญัติการนิคมอุตสาหกรรมแห่งประเทศไทย",
       "image": "",
       "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -270,7 +280,7 @@
       "summary": "การจัดตั้ง/พัฒนานิคมอุตสาหกรรม",
       "image": "",
       "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -280,7 +290,7 @@
       "summary": "การประกอบกิจการในนิคมอุตสาหกรรม",
       "image": "",
       "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -290,7 +300,7 @@
       "summary": "สิทธิประโยชน์ในนิคมอุตสาหกรรม",
       "image": "",
       "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -300,7 +310,7 @@
       "summary": "กระบวนการจัดตั้งนิคมอุตสาหกรรม <a data-mid=\"8207\" href=\"https://www.ieat.go.th/th/getting-approval-i",
       "image": "",
       "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -310,7 +320,7 @@
       "summary": "นการจัดตั้งนิคมอุตสาหกรรม การขออนุมัติในหลักการ <a data-mid=\"8206\" href=\"https://www.ieat.go.th/th/manual-of-applicat",
       "image": "",
       "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -320,7 +330,7 @@
       "summary": "้านบริการ การขอประกอบกิจการในนิคมอุตสาหกรรม <a data-mid=\"8194\" href=\"https://www.ieat.go.th/th/se",
       "image": "",
       "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -330,7 +340,7 @@
       "summary": "ISO 14001 โครงการนิคมอุตสาหกรรมที่ได้รับความเห็นชอบรายงาน EIA/EHIA <a data-mid=\"8394\" href=\"https://ehia.ieat.go.th/th\"",
       "image": "",
       "category": "นิคมฯ และโรงงาน",
-      "published_date": "2026-12-20",
+      "published_date": "2026-12-21",
       "available": true
     },
     {
@@ -349,16 +359,6 @@
       "title": "ดูประกาศทั้งหมด",
       "summary": "าศ ณ วันที่ 18 ธันวาคม 2569 เวลา 20.11 น. กองเฝ้าระวังแผ่นดินไหว ดูประกาศทั้งหมด </",
       "image": "",
-      "category": "แผ่นดินไหวและภัยพิบัติ",
-      "published_date": "2026-12-19",
-      "available": true
-    },
-    {
-      "source": "GISTDA Disaster Platform",
-      "url": "https://disaster.gistda.or.th/landing/news",
-      "title": "Disaster Platform | Gistda",
-      "summary": "ระบบสนับสนุนการตัดสินใจเพื่อบริหารจัดการภัยพิบัติ",
-      "image": "https://disaster.gistda.or.th/metadata/landing.png",
       "category": "แผ่นดินไหวและภัยพิบัติ",
       "published_date": "2026-12-19",
       "available": true
@@ -657,7 +657,7 @@
     }
   ],
   "news_total": 55,
-  "new_today": 25,
+  "new_today": 26,
   "categories": {
     "แผ่นดินไหวและภัยพิบัติ": 31,
     "น้ำและสภาพอากาศ": 12,
