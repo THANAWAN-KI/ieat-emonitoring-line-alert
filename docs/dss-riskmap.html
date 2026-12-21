@@ -2318,7 +2318,10 @@ function getOsmSoftTile(z,x,y,readers){
   const response=await fetch(osmSoftService+'/tile/'+key+'.pbf',{signal:c.signal});
   if(response.status===404||response.status===204)return null;
   if(!response.ok)throw Error('OSM tile '+response.status);
-  const bytes=new Uint8Array(await response.arrayBuffer());return bytes.length?new readers.Tile(new readers.Pbf(bytes)):null;
+  let bytes=new Uint8Array(await response.arrayBuffer());
+  // A normal Fetch response is already decoded; some caches deliver the compressed PBF verbatim.
+  if(bytes[0]===31&&bytes[1]===139){const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));bytes=new Uint8Array(await new Response(stream).arrayBuffer());}
+  return bytes.length?new readers.Tile(new readers.Pbf(bytes)):null;
  }finally{clearTimeout(timer);}})().catch(e=>{osmSoftTileCache.delete(key);throw e;});
  osmSoftTileCache.set(key,request);if(osmSoftTileCache.size>140)osmSoftTileCache.delete(osmSoftTileCache.keys().next().value);return request;
 }
