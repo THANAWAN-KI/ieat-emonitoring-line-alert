@@ -3,13 +3,82 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-21T05:42:54.465046+00:00",
+    "fetchedAt": "2026-12-21T15:26:57.084154+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1797684724000,
-    "latestEvent": 1797809763000
+    "oldestEvent": 1797697857000,
+    "latestEvent": 1797866341000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17605",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.237,
+          17.051,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 4.1,
+        "place": "ประเทศเมียนมา",
+        "time": 1797866341000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17605",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17604",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.373,
+          19.477,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.8,
+        "place": "ต.แม่นาเติง อ.ปาย จ.แม่ฮ่องสอน",
+        "time": 1797857246000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17604",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17603",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.741,
+          19.933,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.7,
+        "place": "ประเทศเมียนมา",
+        "time": 1797850304000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17603",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17602",
@@ -164,75 +233,6 @@
         "place": "ใกล้ชายฝั่งทางตอนใต้ของประเทศเมียนมา",
         "time": 1797697857000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17596",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17595",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          97.773,
-          17.863,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.1,
-        "place": "ต.แม่สามแลบ อ.สบเมย จ.แม่ฮ่องสอน",
-        "time": 1797691963000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17595",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17594",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.809,
-          21.151,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.3,
-        "place": "ประเทศเมียนมา",
-        "time": 1797685296000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17594",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17593",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          100.009,
-          21.208,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.5,
-        "place": "ประเทศเมียนมา",
-        "time": 1797684724000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17593",
         "source": "TMD",
         "types": "",
         "detail": null,
