@@ -4074,8 +4074,31 @@ html:not(.emcc-contour-maponly) body[data-risk-view="overview"] main section.ris
 (()=>{const host=document.getElementById('riskOverviewCharts');if(!host)return;const byId=id=>document.getElementById(id),all=byId('glassCountAll'),total=byId('riskFactoryTotal'),rate=byId('riskFactoryRate'),estate=byId('riskEstateTotal'),vals={twelve:byId('glassCountTwelve'),psm:byId('glassCountPsm'),fire:byId('glassCountFire')};const number=e=>{const t=e?.textContent.trim().replace(/,/g,'').replace(/%$/,'');return t&&/^\d+(?:\.\d+)?$/.test(t)?Number(t):null;};
 let radiusScope=null,activeGroup=null;const display=n=>n===null||n===undefined?'—':n.toLocaleString('th-TH');
 const cards=[...document.querySelectorAll('.risk-base-kpis.executive-kpi-v2 .executive-kpi-copy')],original=cards.map(x=>({label:x.querySelector('.executive-kpi-label')?.textContent,unit:x.querySelector('small')?.textContent}));
+const columns=document.createElement('div');columns.className='rm-reference-columns';columns.setAttribute('role','group');columns.setAttribute('aria-label','เปรียบเทียบจำนวนโรงงานตามกลุ่มความเสี่ยง');
+const spec=[['twelve','12 ประเภท','ความเสี่ยงสูง 12 ประเภท'],['psm','PSM','โรงงาน PSM'],['fire','อัคคีภัยสูง','ความเสี่ยงอัคคีภัยสูง']];
+const columnItems=spec.map(([key,label,full])=>{
+ const button=document.createElement('button');button.type='button';button.className='rm-reference-column';button.dataset.group=key;
+ const track=document.createElement('span');track.className='rm-ref-plot';track.setAttribute('aria-hidden','true');
+ const fill=document.createElement('i');const value=document.createElement('strong');value.setAttribute('aria-hidden','true');track.append(fill,value);
+ const title=document.createElement('span');title.textContent=label;title.setAttribute('aria-hidden','true');button.append(track,title);columns.append(button);
+ button.onclick=()=>host.querySelector('[data-overview-group="'+key+'"]')?.click();
+ return {key,full,button,value};
+});
+host.querySelector('.risk-overview-group-chart')?.querySelector('.risk-overview-bars')?.before(columns);
+function paintReferenceColumns(active,local,note){
+ const counts=columnItems.map(({key})=>active?(local?.groups[key]??null):number(vals[key]));
+ const max=Math.max(0,...counts.filter(Number.isFinite));
+ columnItems.forEach(({full,button,value},i)=>{
+  const n=counts[i],known=Number.isFinite(n);
+  button.disabled=!known;const originalState=document.querySelector('#riskGlassSummary [data-risk-group="'+columnItems[i].key+'"]')?.getAttribute('aria-pressed');button.setAttribute('aria-pressed',active?String(activeGroup===columnItems[i].key):(originalState||'false'));
+  button.style.setProperty('--rm-col-height',known&&max>0?68*n/max+'px':'0px');
+  value.textContent=known?display(n):'—';button.setAttribute('aria-label',full+' · '+(known?display(n)+' โรงงาน':note||'ข้อมูลยังไม่พร้อม'));
+ });
+}
+
 function update(){const local=radiusScope?.metrics,active=!!radiusScope;document.body.classList.toggle('risk-radius-active',active);const n=active?(local?.affected??null):number(all),t=active?(local?.total??null):number(total),p=active?(n!==null&&t>0?100*n/t:null):number(rate);
 const radiusDataStatus=radiusScope?.loading?'กำลังโหลด':radiusScope?.error?'วิเคราะห์ไม่สำเร็จ':!local?'โหลดข้อมูลไม่ได้':'';
+paintReferenceColumns(active,local,active?radiusDataStatus:'ข้อมูลทะเบียนยังไม่พร้อม');
 byId('riskOverviewEstateDisplay').textContent=active?display(local?.estates):estate.textContent;byId('riskOverviewFactoryDisplay').textContent=active?display(t):total.textContent;byId('riskOverviewAffected').textContent=active?display(n):all.textContent;byId('riskOverviewRateDisplay').textContent=active?(p===null?'—':p.toFixed(1)+'%'):rate.textContent;
 cards.forEach((card,i)=>{const label=card.querySelector('.executive-kpi-label'),unit=card.querySelector('small'),metric=card.querySelector('strong');card.toggleAttribute('data-kpi-status',/[ก-ฮA-Za-z]/.test(metric?.textContent||''));if(label)label.textContent=active?['นิคมฯ ที่พบโรงงานในรัศมี','โรงงานทั้งหมดในรัศมี','โรงงานเข้าข่ายในรัศมี'][i]:original[i].label;if(unit)unit.textContent=active?(radiusDataStatus||['ชื่อที่ระบุในทะเบียนโรงงาน','นับรวมตามเลขทะเบียนที่มี','นับไม่ซ้ำตามเลขทะเบียนที่มี'][i]):original[i].unit;});
 byId('riskOverviewDonut').style.setProperty('--risk-donut-value',(p===null?0:Math.max(0,Math.min(100,p)))+'%');byId('riskOverviewRatioDetail').textContent=(n!==null&&t!==null)?display(n)+' จาก '+display(t)+' โรงงาน':active?radiusDataStatus:'กำลังโหลดทะเบียนโรงงาน';byId('rwsDonutRisk').textContent=display(n);byId('rwsDonutOther').textContent=n!==null&&t!==null&&t>=n?display(t-n):'—';
@@ -7466,6 +7489,51 @@ html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.em
 @media screen and (min-width:901px) and (max-width:1150px){
 html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-desktop-feed] #riskWorkspaceSidebar>#rmDesktopFeed{grid-template-columns:repeat(2,minmax(0,1fr))}
 html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-desktop-feed] #riskWorkspaceSidebar>#rmDesktopFeed>#rwsRadiusFactories{grid-column:1/-1}
+}
+}
+</style>
+<style id="emcc-reference-list-and-columns">
+.rm-reference-columns{display:none}
+@layer emccUnifiedUI{
+@media screen{
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar .rm-reference-columns{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+ background:#fff;border:1px solid #E1E7F0;border-radius:14px;padding:8px 8px 6px;margin:2px 0 10px;
+}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar .rm-reference-column{
+ --rm-column-ink:#176F9D;display:grid;grid-template-rows:94px auto;align-items:center;justify-items:center;
+ gap:5px;min-width:0;width:100%;border:1px solid transparent;border-radius:10px;padding:3px 1px 6px;
+ background:#fff;color:#354257;font-size:11px;text-align:center;line-height:1.32;
+}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar .rm-reference-column:not(:disabled){cursor:pointer}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar .rm-reference-column:is(:hover,:focus-visible,[aria-pressed="true"]):not(:disabled){background:#F0F6FD;border-color:#D4E5F8}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar .rm-reference-column[data-group="psm"]{--rm-column-ink:#A0711D}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar .rm-reference-column[data-group="fire"]{--rm-column-ink:#A94355}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar .rm-reference-column .rm-ref-plot{display:block;position:relative;width:100%;height:94px;border-bottom:1px solid #E1E7F0}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar .rm-ref-plot i{display:block;position:absolute;left:50%;bottom:-1px;translate:-50% 0;height:var(--rm-col-height);width:clamp(15px,4vw,37px);border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--rm-column-ink),color-mix(in srgb,var(--rm-column-ink) 23%,white));transition:height .24s ease-out}
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar .rm-ref-plot strong{position:absolute;bottom:calc(var(--rm-col-height) + 4px);left:50%;translate:-50% 0;color:#172334;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+}
+@media screen and (prefers-reduced-motion:reduce){html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar .rm-ref-plot i{transition:none}}
+@media screen and (max-width:900px){
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table{display:block!important;border:0!important;background:transparent!important;overflow:visible!important}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table colgroup{display:none!important}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table thead{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden!important}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table tbody{display:grid!important;gap:8px!important}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table tbody tr{
+ display:grid!important;grid-template-columns:23px minmax(0,1fr) auto!important;gap:5px 7px!important;padding:9px!important;
+ border:1px solid #DCE4EF!important;border-radius:13px!important;background:#fff!important;box-shadow:0 2px 5px #20395009!important;
+}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table :is(tbody tr:nth-child(n) td,tbody tr:hover td){
+ min-width:0!important;width:auto!important;border:0!important;padding:0!important;background:transparent!important;
+}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table tbody tr td:nth-child(1){grid-area:1/1!important;align-self:start;justify-self:center;background:#EDF3F9!important;color:#5B697A!important;border-radius:6px!important;padding:2px 3px!important;font-size:10px!important;text-align:center!important}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table tbody tr td:nth-child(2){grid-area:1/2/2/4!important;font-size:13px!important;font-weight:700!important}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table tbody tr td:nth-child(3){grid-area:2/2/3/4!important;color:#556174!important}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table tbody tr td:nth-child(4){grid-area:3/2!important;color:#556174!important}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .factory-table-radius tbody tr td:nth-child(5){grid-area:3/3!important;font-size:12px!important;font-weight:750!important;color:#066F9F!important;text-align:right!important;font-variant-numeric:tabular-nums}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .factory-table-radius tbody tr td:nth-child(5)::before{display:inline!important;margin-right:3px;font-size:9px!important}
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table tbody tr td:nth-child(3)::before,
+html.risk-phone-map-first:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table tbody tr td:nth-child(4)::before{display:none!important}
 }
 }
 </style>
