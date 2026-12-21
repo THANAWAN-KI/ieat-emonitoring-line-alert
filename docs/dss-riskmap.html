@@ -2452,7 +2452,13 @@ const osmReliefService='https://basemaps.arcgis.com/arcgis/rest/services/OpenBas
 let reliefStyleTask=null;
 // Official Relief national borders, without province or district outlines.
 const keepReliefGeography=l=>l['source-layer']!=='boundary'||['boundary/country','boundary/disputed country'].includes(l.id);
-function getReliefStyle(){return reliefStyleTask??=json('https://www.arcgis.com/sharing/rest/content/items/'+osmReliefStyleItem+'/resources/styles/root.json').then(s=>{if(!s.layers?.length)throw Error('Relief style unavailable');return s.layers.filter(keepReliefGeography);}).catch(e=>{reliefStyleTask=null;throw e;});}
+function riskReliefOverview(layers){
+ return layers.filter(keepReliefGeography).map(layer=>{
+  const source=layer['source-layer']||'';
+  return /^(road|rail)(?:$|[ /])/.test(source)&&((layer.minzoom??0)<7)?{...layer,minzoom:7}:layer;
+ });
+}
+function getReliefStyle(){return reliefStyleTask??=json('https://www.arcgis.com/sharing/rest/content/items/'+osmReliefStyleItem+'/resources/styles/root.json').then(s=>{if(!s.layers?.length)throw Error('Relief style unavailable');return riskReliefOverview(s.layers);}).catch(e=>{reliefStyleTask=null;throw e;});}
 function reliefRule(rule,f){
  if(!rule)return true;
  const [op,key,...v]=rule;if(op==='all')return rule.slice(1).every(x=>reliefRule(x,f));
@@ -2554,7 +2560,7 @@ function addOsmRelief(current,ready,failed){
   vector=L.esri.Vector.vectorTileLayer(osmReliefStyleItem,{
    pane:'tilePane',attribution:osmReliefCredit,preserveDrawingBuffer:true,
    // Preserve the uncluttered Risk Map: optional GIS boundaries remain in Layers.
-   style:style=>({...style,layers:style.layers.filter(keepReliefGeography)})
+   style:style=>({...style,layers:riskReliefOverview(style.layers)})
   });
   vector.on('load-error',beginCanvas);
   const add=()=>{
