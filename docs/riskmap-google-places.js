@@ -9,7 +9,7 @@
   style.textContent = `
 #emccGooglePlacesBtn{background:#fff;color:#292929;border:1px solid #292929;border-radius:8px;min-height:34px;padding:5px 10px;white-space:nowrap}
 #emccPlacesPanel[hidden],#emccPlacesPanel [hidden]{display:none!important}
-#emccPlacesPanel{--gp-ink:#242322;--gp-muted:#5e6269;--gp-line:#e6e5e9;--gp-purple:#563487;--gp-accent:#ffe786;position:fixed;left:16px;top:82px;z-index:30005;width:min(396px,calc(100vw - 32px));max-height:calc(100dvh - 100px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--gp-line);border-radius:16px;box-shadow:0 8px 36px #27233826;color:var(--gp-ink);font:400 14px/1.45 Sarabun,Tahoma,sans-serif;box-sizing:border-box}
+#emccPlacesPanel{--gp-ink:#242322;--gp-muted:#5e6269;--gp-line:#e6e5e9;--gp-purple:#563487;--gp-accent:#ffe786;position:fixed;left:16px;top:82px;z-index:30005;width:min(396px,calc(100vw - 32px));max-height:calc(100dvh - 100px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--gp-line);border-radius:16px;box-shadow:0 8px 36px #27233826;color:var(--gp-ink);font:400 14px/1.45 Noto Sans Thai Looped,Tahoma,sans-serif;box-sizing:border-box}
 #emccPlacesPanel *{box-sizing:border-box}
 #emccPlacesPanel .gp-head{padding:14px 16px 11px;border-bottom:1px solid var(--gp-line)}
 #emccPlacesPanel .gp-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 9px}
@@ -19,7 +19,7 @@
 #emccPlacesPanel .gp-form-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:7px}
 #emccPlacesPanel label{display:block;margin:0 0 4px;font-size:13px;font-weight:600}
 #emccPlacesPanel :is(input,select){width:100%;min-width:0;min-height:40px;border:1px solid #cecdd2;border-radius:8px;padding:6px 9px;color:var(--gp-ink);background:#fff;font:inherit}
-#emccPlacesPanel button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #292929;background:var(--gp-accent);color:#302909;border-radius:8px;min-height:40px;padding:6px 10px;font:600 13px/1.2 Sarabun,Tahoma,sans-serif}
+#emccPlacesPanel button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #292929;background:var(--gp-accent);color:#302909;border-radius:8px;min-height:40px;padding:6px 10px;font:600 13px/1.2 Noto Sans Thai Looped,Tahoma,sans-serif}
 #emccPlacesPanel button:hover:not(:disabled){background:#ffdf62}
 #emccPlacesPanel button:disabled{opacity:.55;cursor:not-allowed}
 #emccPlacesPanel :is(button,input,select):focus-visible{outline:2px solid var(--gp-purple);outline-offset:2px}
@@ -32,7 +32,7 @@
 #emccPlacesPanel .gp-source-dot{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gp-purple);color:#fff;font:700 10px/1 Arial,sans-serif}
 #emccPlacesStatus:empty{display:none}
 #emccPlacesStatus{margin:9px 0 6px;font-size:13px;font-weight:600;color:#34383c}
-#emccPlacesPanel :is(gmp-place-search,gmp-place-details){display:block;width:100%;color-scheme:light;--gmp-mat-font-family:Sarabun,Tahoma,sans-serif;--gmp-mat-color-surface:#ffffff;--gmp-mat-color-on-surface:#242322;--gmp-mat-color-on-surface-variant:#525863;--gmp-mat-color-primary:#563487;--gmp-mat-color-secondary-container:#f1ebfa;--gmp-mat-color-on-secondary-container:#463069;--gmp-mat-color-outline-decorative:#e4e2e8}
+#emccPlacesPanel :is(gmp-place-search,gmp-place-details){display:block;width:100%;color-scheme:light;--gmp-mat-font-family:Noto Sans Thai Looped,Tahoma,sans-serif;--gmp-mat-color-surface:#ffffff;--gmp-mat-color-on-surface:#242322;--gmp-mat-color-on-surface-variant:#525863;--gmp-mat-color-primary:#563487;--gmp-mat-color-secondary-container:#f1ebfa;--gmp-mat-color-on-secondary-container:#463069;--gmp-mat-color-outline-decorative:#e4e2e8}
 #emccPlacesPanel a{color:var(--gp-purple)}
 #emccPlacesPanel .gp-foot{padding:9px 16px;border-top:1px solid var(--gp-line);background:#fafafa;color:var(--gp-muted);font-size:11px}
 #emccPlacesCoords{margin:7px 0 0}
@@ -41,7 +41,7 @@
 #emccPlacesPanel .gp-directions{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:38px;padding:6px 9px;border:1px solid #544745;border-radius:8px;background:var(--gp-accent);color:#302909;text-decoration:none;white-space:nowrap;font-weight:700}
 #emccPlacesPanel .gp-directions:hover{background:#ffdf62}
 #emccPlacesPanel .gp-directions:focus-visible{outline:2px solid var(--gp-purple);outline-offset:2px}
-#emccPlacesPanel gmp-place-details{--gmp-mat-font-body-medium:600 14px/1.5 Sarabun,Tahoma,sans-serif}
+#emccPlacesPanel gmp-place-details{--gmp-mat-font-body-medium:600 14px/1.5 Noto Sans Thai Looped,Tahoma,sans-serif}
 #emccPlacesDetailStatus:empty{display:none}
 #emccPlacesDetailStatus{margin:6px 0}
 #emccPlacesPanel .gp-detail-note{margin:8px 0 0}
