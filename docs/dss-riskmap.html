@@ -2391,8 +2391,14 @@ async function runBuffer(){
  const label=node('span','รัศมี '+km+' กม.');label.className='rm-radius-label-text';
  L.marker(labelPoint,{pane:'riskEstateLabels',interactive:false,keyboard:false,icon:L.divIcon({className:'rm-radius-label',html:label,iconSize:[112,26],iconAnchor:[56,13]})}).addTo(bufferLayer);
  if(mapOnly&&!incidentPoint){L.circleMarker(origin,{pane:paneName,radius:6,color:'#FFFFFF',weight:2.5,fillColor:'#222222',fillOpacity:1,interactive:false}).addTo(bufferLayer);}
- riskBounds(circle.getBounds(),{padding:[38,38]},.68);
- if(riskMotionAllowed())riskRingMotion=map.getPane(paneName).animate?.([{opacity:.28},{opacity:1}],{duration:550,delay:65,fill:'backwards',easing:'ease-out'});
+ const framingSeconds=.68;
+ riskBounds(circle.getBounds(),{padding:[38,38]},framingSeconds);
+ if(riskMotionAllowed()){
+  // Keep the radius legible throughout. Bring it to full contrast as the camera settles.
+  const travelling=!!riskFlight,duration=travelling?Math.round(framingSeconds*1000)+150:240;
+  const frames=travelling?[{opacity:.56},{opacity:.66,offset:.56},{opacity:1}]:[{opacity:.76},{opacity:1}];
+  riskRingMotion=map.getPane(paneName).animate?.(frames,{duration,easing:'cubic-bezier(.22,.61,.36,1)'});
+ }
  $('riskBufferResult').textContent='กำลังค้นหาโรงงานและข้อมูลสนับสนุนภายในรัศมี…';setRadiusFactoryMessage('กำลังค้นหาโรงงานในรัศมี '+km+' กม. …');
  const bounds=circle.getBounds();
  const geometry=JSON.stringify({xmin:bounds.getWest(),ymin:bounds.getSouth(),xmax:bounds.getEast(),ymax:bounds.getNorth(),spatialReference:{wkid:4326}});
@@ -3501,9 +3507,10 @@ function makeReport(data,captured){
  text(c,'EMCC Industry GeoHub | Risk Map',M,39,14,reportInk,500);
  text(c,'แผนที่และข้อมูลสนับสนุนในรัศมีวิเคราะห์',M,68,25,reportInk,700);
  const origin=fit(c,data.origin,405,13,600);font(c,13,600);
- rect(c,M,94,Math.min(426,c.measureText(origin).width+20),23,11,'#F3F6F7');
- text(c,origin,M+9,105,13,reportInk,600);
- text(c,fit(c,'พิกัด '+data.coords+' · '+data.stamp,350,12),W-M,105,12,sub,400,'right');
+ rect(c,M,94,Math.min(426,c.measureText(origin).width+20),23,11,'#F0ECFA');
+ text(c,origin,M+9,105,13,'#32264C',600);
+ text(c,'พิกัด '+data.coords,W-M,99,12,sub,500,'right');
+ text(c,'บันทึก '+data.stamp+' น.',W-M,116,11.5,sub,400,'right');
  reportLine(c,M,135,CONTENT,edge);
 
  const top=[
@@ -3515,8 +3522,9 @@ function makeReport(data,captured){
   const x=M+i*(kW+G),y=153,[tone,tint]=accent(a.key);
   box(x,y,kW,131);rect(c,x+15,y+16,34,34,8,tint);icon(a.key,x+22,y+23,20,tone);
   text(c,fit(c,a.label,kW-30,14,500),x+15,y+72,14,reportInk,500);
-  text(c,a.value,x+15,y+102,25,tone,700);font(c,25,700);
-  text(c,unitVisible(a),x+23+c.measureText(a.value).width,y+105,13,tone);
+  if(a.value==='—')text(c,'โหลดข้อมูลไม่ได้',x+15,y+104,14,sub,650);
+  else{ text(c,a.value,x+15,y+102,25,tone,700);font(c,25,700);
+   text(c,unitVisible(a),x+23+c.measureText(a.value).width,y+105,13,tone); }
  });
 
  const half=(CONTENT-G)/2,py=298,ph=240,rx=M+half+G;
@@ -3532,7 +3540,8 @@ function makeReport(data,captured){
  small.forEach((a,i)=>{
   const x=M+15+(i%2)*(half-30)/2,y=py+53+Math.floor(i/2)*46,[tone]=accent(a.key);
   icon(a.key,x,y-4,17,tone);text(c,fit(c,a.label,(half-30)/2-29,12),x+26,y+1,12,sub);
-  text(c,a.value,x+26,y+20,15,reportInk,700);font(c,15,700);text(c,unitVisible(a),x+31+c.measureText(a.value).width,y+20,12,sub);
+  if(a.value==='—')text(c,'โหลดข้อมูลไม่ได้',x+26,y+20,12,sub,600);
+  else{ text(c,a.value,x+26,y+20,15,reportInk,700);font(c,15,700);text(c,unitVisible(a),x+31+c.measureText(a.value).width,y+20,12,sub); }
  });
  const chosen=nearestSupport(data.supportRows.filter(a=>Number.isFinite(a.distance)),6);
  if(!chosen.length)text(c,data.unknown.length?'ข้อมูลไม่ครบ ยังสรุปไม่ได้':'ไม่พบตำแหน่งสนับสนุนในรัศมี',rx+15,py+59,13,sub);
@@ -3578,7 +3587,7 @@ function makeReport(data,captured){
   });
  }
  reportLine(c,M,1119,CONTENT,edge);
- const source='แหล่งข้อมูล GIS กนอ. / e-PP · ระยะทางตรง'+(data.unknown.length||data.factoryUnavailable?' · — = โหลดข้อมูลไม่ได้หรือยังไม่พร้อม':'')+(captured.selection?.wind?' · ลมจำลอง Open-Meteo ไม่ใช่เขตอันตราย':'');
+ const source='แหล่งข้อมูล GIS กนอ. / e-PP · ระยะทางตรง'+(data.unknown.length||data.factoryUnavailable?' · แสดงเท่าที่แหล่งข้อมูลตอบกลับ':'')+(captured.selection?.wind?' · ลมจำลอง Open-Meteo ไม่ใช่เขตอันตราย':'');
  text(c,fit(c,source,CONTENT-56,11.5),M,1136,11.5,sub);
  text(c,'1/1',W-M,1136,12,reportInk,500,'right');
  return out;
@@ -4566,7 +4575,11 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
   radiusName.textContent=active?(detail.area||'จุดที่เลือก'):'';
   radiusDistance.textContent=active?'รัศมี '+detail.km+' กม.':'';
   if(detail?.loading)revealMotion(radiusIntro,0,4);
-  if(wasLoading&&!detail?.loading){for(const id of ['rwsContacts','rwsSupport','rwsRadiusFactories','rwsOverview'])transitions.get(sections[id])?.cancel();if(detail&&!detail.error)for(const [i,id] of ['rwsContacts','rwsSupport','rwsRadiusFactories','rwsOverview'].entries())revealMotion(sections[id],i*36);}
+  if(wasLoading&&!detail?.loading){
+   const beats=[radiusIntro,sections.rwsHeadline,sections.rwsSupport];
+   for(const node of beats)transitions.get(node)?.cancel();
+   if(detail&&!detail.error)beats.forEach((node,i)=>revealMotion(node,i*52,i===0?3:5));
+  }
   contactHeading.textContent=active?'หน่วยสนับสนุนใกล้ที่สุด':'รายละเอียดข้อมูลสนับสนุน';
   overviewHeading.textContent=active?'กลุ่มความเสี่ยงในรัศมี':'สถิติโรงงานตามกลุ่มความเสี่ยง';
   sections.rwsHeadline.querySelector('h2').textContent=active?'ภาพรวมพื้นที่ในรัศมี':'ภาพรวมพื้นที่';
@@ -6625,7 +6638,8 @@ html.risk-phone-map-first body.risk-workspace:not(.risk-map-fullpage) #map .leaf
  const root=document.documentElement, body=document.body, get=id=>document.getElementById(id);
  const main=get('riskWorkspace'),side=get('riskWorkspaceSidebar'),mapHost=get('riskWorkspaceMap');
  if(!main||!side||!mapHost||root.classList.contains('emcc-contour-maponly')||root.classList.contains('emcc-fire-map-embed'))return;
- const mq=matchMedia('(max-width: 900px)');
+ const mq=matchMedia('(max-width: 900px)'), reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ let resultReveal=null;
  const glyph={"search":"<circle cx=\"10.5\" cy=\"10.5\" r=\"5.5\"/><path d=\"m15 15 4.5 4.5\"/>","map":"<path d=\"m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15\"/>","info":"<path d=\"M12 3 20 6v6c0 4.4-3.3 7.7-8 9-4.7-1.3-8-4.6-8-9V6z\"/><path d=\"M12 8.5v7m-3.5-3.5h7\"/>","factory":"<path d=\"M3 21V11l6 3v-4l6 4V4h5v17H3zM7 17h2m2 0h2m3 0h2\"/>","export":"<path d=\"M12 4v10m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3\"/>"};
  function button(name,icon,fn){const b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyph[icon]+'</svg>';const t=document.createElement('span');t.textContent=name;b.append(t);b.addEventListener('click',fn);return b;}
  const toolbar=document.createElement('div');toolbar.className='risk-phone-chrome risk-phone-toolbar';
@@ -6657,6 +6671,7 @@ html.risk-phone-map-first body.risk-workspace:not(.risk-map-fullpage) #map .leaf
  const update=()=>{for(const [id,b] of buttons){b.setAttribute('aria-pressed',String(id===selected));b.setAttribute('aria-expanded',String(id===selected));}};
  function close(focus=false){
   if(!root.classList.contains('risk-phone-map-first'))return;
+  resultReveal?.cancel();resultReveal=null;
   selected='';main.dataset.phoneSheet='closed';delete main.dataset.phoneSection;main.removeAttribute('data-phone-keyboard');side.inert=true;if(side.contains(document.activeElement))document.activeElement.blur();update();
   if(focus)(returnFocus||buttons.get('rwsSearch'))?.focus({preventScroll:true});
  }
@@ -6664,10 +6679,19 @@ html.risk-phone-map-first body.risk-workspace:not(.risk-map-fullpage) #map .leaf
   if(!root.classList.contains('risk-phone-map-first'))return;
   const target=get(id);if(!target)return;
   if(side.hidden)get('riskWorkspaceToggle')?.click();
+  const revealResults=id==='rwsSupport'&&!readyBadge.hidden;
+  resultReveal?.cancel();resultReveal=null;
   if(id==='rwsSupport'){setResultReady(false);announcement.textContent='';}
   selected=id;returnFocus=trigger;side.inert=false;main.dataset.phoneSheet='open';main.dataset.phoneSection=id;heading.textContent=entries.find(row=>row[2]===id)?.[0]||'';update();
   if(focusQuery)get('riskLocationQuery')?.focus({preventScroll:true});else exit.focus({preventScroll:true});
-  requestAnimationFrame(()=>{if(selected===id)side.scrollTop=0;});
+  requestAnimationFrame(()=>{
+   if(selected!==id)return;
+   side.scrollTop=0;
+   if(revealResults&&!reducedMotion.matches&&!document.hidden){
+    const content=get('rwsRadiusContext');
+    if(content&&!content.hidden)resultReveal=content.animate?.([{opacity:.83,translate:'0 4px'},{opacity:1,translate:'none'}],{duration:240,easing:'cubic-bezier(.22,.61,.36,1)'})||null;
+   }
+  });
  }
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&side.contains(document.activeElement)){e.preventDefault();close(true);}});
  side.addEventListener('click',e=>{if(!mq.matches)return;if(e.target.closest('#riskPickIncident[aria-pressed="true"], .risk-radius-row, .factory-name-link, #reset'))close(false);});
@@ -6708,6 +6732,7 @@ html.risk-phone-map-first body.risk-workspace:not(.risk-map-fullpage) #map .leaf
  window.visualViewport?.addEventListener('resize',fitKeyboard);
  window.visualViewport?.addEventListener('scroll',fitKeyboard);
  document.addEventListener('focusin',fitKeyboard);document.addEventListener('focusout',()=>requestAnimationFrame(fitKeyboard));
+ reducedMotion.addEventListener?.('change',e=>{if(e.matches){resultReveal?.cancel();resultReveal=null;}});
  mq.addEventListener('change',adapt);adapt();
  window.addEventListener('load',()=>requestAnimationFrame(()=>window.emccRiskPlacesMap?.()?.invalidateSize({pan:false,debounceMoveend:true})),{once:true});
 })();
