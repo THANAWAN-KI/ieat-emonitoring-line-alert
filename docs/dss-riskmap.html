@@ -8,7 +8,8 @@
  html.emcc-fire-map-embed body #coverageMap .map-wrap,html.emcc-fire-map-embed body #coverageMap #map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}
  html.emcc-fire-map-embed body #map :is([aria-label="แผนที่เต็มหน้า"],[aria-label="Google Places"]){display:none!important}
 }
-</style><style>@layer riskModernLayout, riskPhoneLayout, riskLavenderTheme, riskBalancedLayout, riskToneInk, riskSupportCardTheme, riskMobileResponsive;</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Risk Map Dashboard | EMCC Industry GeoHub</title><link rel="icon" type="image/svg+xml" sizes="any" href="./assets/riskmap-planet-favicon.svg">
+</style><style>@layer riskModernLayout, riskPhoneLayout, riskLavenderTheme, riskBalancedLayout, riskToneInk, riskSupportCardTheme, riskMobileResponsive;</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>if(new URLSearchParams(location.search).get('workspace')==='emergency-fire')document.documentElement.classList.add('emcc-emergency-risk-workspace');</script>
+<title>Risk Map Dashboard | EMCC Industry GeoHub</title><link rel="icon" type="image/svg+xml" sizes="any" href="./assets/riskmap-planet-favicon.svg">
 <script>if(new URLSearchParams(location.search).get('hazard')==='fire'){const u=new URL('./fire-report.html',location.href);u.search=location.search;u.hash=location.hash;location.replace(u.href);}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@300..800&amp;display=swap"><link rel="stylesheet" href="./assets/vendor/leaflet-1.9.4.css"><style>
 *{box-sizing:border-box}body{margin:0;background:#FFFFFF;color:#1D1918;font-family:Noto Sans Thai Looped,system-ui,sans-serif;font-size:14px;line-height:1.6}button,input,select{font:inherit;color:inherit}a{color:inherit}.brand{display:flex;align-items:center;gap:22px;padding:12px 24px}.brand a{text-decoration:none;font-size:30px;letter-spacing:2px;color:#1D1918}.brand span{font-size:15px}.global-nav{background:#1D1918;color:#FFFFFF;display:flex;align-items:center;gap:0;padding-left:24px;min-height:54px}.global-nav>span{margin-right:auto}.global-nav>a,.global-nav summary{padding:16px 20px;display:block;text-decoration:none;cursor:pointer}.global-nav>a:hover,.global-nav summary:hover{background:#1D1918}.global-nav details{position:relative}.global-nav details>div{position:absolute;right:0;top:100%;min-width:230px;background:#FFFFFF;color:#1D1918;box-shadow:0 5px 15px #1D191822;border:1px solid #FFFFFF;z-index:1500}.global-nav details a{display:block;padding:10px 16px;text-decoration:none}.global-nav details a:hover{background:#FFFFFF}main{max-width:1800px;margin:auto;padding:24px 4% 12px}.title{padding-bottom:17px;border-bottom:1px solid #FFFFFF;margin-bottom:18px}.title small{display:block;color:#1D1918;font-size:10px;letter-spacing:.16em}.title h1{font-size:28px;line-height:1.5;font-weight:600;color:#1D1918;margin:6px 0 0}.filters{display:grid;grid-template-columns:minmax(280px,1.8fr) minmax(210px,1fr) minmax(210px,1fr) auto;gap:18px;align-items:end;margin:0 0 18px;padding-bottom:18px;border-bottom:1px solid #FFFFFF}.field{min-width:0}.field label{display:block;margin-bottom:5px;font-size:13px}.field :is(input,select){width:100%;min-width:0;height:42px;padding:8px 10px;border:1px solid #FFFFFF;background:#FFFFFF;border-radius:0}.search-row{display:flex;gap:7px}button{border:1px solid #FFFFFF;background:#FFFFFF;padding:9px 12px;border-radius:0;cursor:pointer;min-height:42px;white-space:nowrap}button:hover{background:#FFFFFF}:is(a,button,input,select,summary):focus-visible{outline:2px solid #02B18A;outline-offset:3px}.workspace{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px;align-items:start}.summary{border:1px solid #FFFFFF;border-top:4px solid #1D1918;padding:19px 17px;background:#FFFFFF}.summary h2{font-size:15px;font-weight:500;color:#1D1918;margin:0 0 7px}.summary .scope{font-size:13px;border-bottom:1px solid #FFFFFF;padding-bottom:13px;margin:0 0 17px}.summary .number{display:block;font-size:48px;line-height:1.2;letter-spacing:-.03em;color:#1D1918;font-weight:650;font-variant-numeric:tabular-nums}.summary .label{font-size:15px;font-weight:500;margin:8px 0 12px}.summary .note{font-size:12px;color:#1D1918;line-height:1.8}.summary .state{font-size:12px;color:#1D1918;padding-bottom:15px;border-bottom:1px solid #FFFFFF}.summary .hint{margin:17px 0;padding:12px;background:#FFFFFF;border:1px solid #FFFFFF;font-size:12px;line-height:1.8;color:#1D1918}.summary small{font-size:11px;color:#1D1918}.map-panel{min-width:0}.levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:9px}.levels span{height:64px;display:flex;align-items:center;justify-content:center;font-size:14px;background:var(--c);color:var(--ink,#FFFFFF)}.map-title{font-size:15px;font-weight:500;text-align:center;margin:0 0 8px}.map-wrap{position:relative;border:1px solid #FFFFFF;background:#FFFFFF}#map{height:clamp(380px,calc(100vh - 420px),850px);min-height:380px;width:100%;z-index:0}.map-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;background:#FFFFFFAA;z-index:500;color:#1D1918;font-size:14px}.map-loading[hidden]{display:none}.map-status{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-top:7px;font-size:12px;color:#1D1918}.map-status button{min-height:0;padding:4px 10px;font-size:12px}.scale-note{font-size:11px;color:#1D1918;margin:6px 0;line-height:1.7}footer{padding:12px 20px;text-align:center;font-size:11px;color:#1D1918}.leaflet-container{font-family:Noto Sans Thai Looped,system-ui,sans-serif}.leaflet-control-layers-toggle{background-image:none!important;display:flex!important;align-items:center;justify-content:center}.leaflet-control-layers-toggle:after{content:'☷';font-size:29px;color:#1D1918}.leaflet-popup-content{font-size:13px;line-height:1.7}.leaflet-popup-content p{margin:5px 0}.error{color:#1D1918!important}@media(max-width:1100px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:190px minmax(0,1fr);gap:12px}.summary{padding:14px 12px}.summary .number{font-size:40px}}@media(max-width:650px){.brand span,.global-nav>span{display:none}.global-nav{justify-content:flex-end}.brand{padding:8px 15px}.global-nav>a,.global-nav summary{padding:12px 14px}.title h1{font-size:22px}main{padding:18px 12px}.filters{grid-template-columns:1fr;gap:10px}.workspace{grid-template-columns:1fr}.summary{display:grid;grid-template-columns:auto 1fr;gap:3px 14px}.summary h2,.summary .scope{grid-column:1/-1}.summary .scope{margin-bottom:3px}.summary .number{grid-column:1;grid-row:3/5;font-size:36px}.summary .label{grid-column:2;margin:0;font-size:13px}.summary .state{grid-column:2;margin:0;padding:0;border:0}.summary .note,.summary .hint,.summary small{display:none}.levels{grid-template-columns:repeat(3,1fr);gap:6px}.levels span{height:42px;font-size:12px}#map{height:450px}}
@@ -1772,6 +1773,9 @@ function decorateRiskReport(host,mode){
 }
 let incidentPoint=null,incidentMarker=null,picking=false,bufferResults=[],bufferFactories=null,factoryPage=0;
 let radiusDashboard=null;
+const emergencyRisk=document.documentElement.classList.contains('emcc-emergency-risk-workspace');
+let emergencyAttributes=null;
+function emergencyEvent(name,detail){if(emergencyRisk)window.dispatchEvent(new CustomEvent('emcc-emergency-risk-'+name,{detail}));}
 
 // Search point and model wind are independent of the analysis radius and risk symbols.
 const riskWindFreshMs=45*60*1000;
@@ -2107,12 +2111,14 @@ function renderNearest(supportResults,origin,km){
  const factoryHost=$('riskRadiusFactoriesHost');if(factoryHost){factoryHost.replaceChildren(factoryList);fh.hidden=true;}else summary.append(factoryList);summary.append(categories,listHead,list);el.append(summary);el.filterRadiusGroup=group=>{factoryEstateFilter=null;selected=group==='all'||selected==='risk-'+group?'all':'risk-'+group;renderList();if(document.body.dataset.riskView==='overview')factoryList.scrollIntoView({block:'nearest',behavior:'smooth'});};el.filterRadiusEstate=(group,estate)=>{factoryEstateFilter=estate;selected='risk-'+group;renderList();factoryList.scrollIntoView({block:'nearest',behavior:'smooth'});};renderList();window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:{metrics:localCounts,km,loading:false,area:radiusWorkspaceArea(origin)}}));
  radiusPreviewFocus=focus;renderRadiusPreviews();
 }
-function setRiskIncidentPoint(lat,lng,label){
+function setRiskIncidentPoint(lat,lng,label,attrs=null){
+ emergencyAttributes=attrs;
  picking=false;clearBuffer();incidentPoint=[lat,lng];if(incidentMarker)map.removeLayer(incidentMarker);
  if(mapOnly)incidentMarker=L.marker(incidentPoint,{icon:mapIcon('incident','#FFC8CB')}).addTo(map).bindTooltip('จุดวิเคราะห์');
  else setRiskSearchPoint(incidentPoint,label);
  $('riskPickIncident').setAttribute('aria-pressed','false');$('map').style.cursor='';
  $('riskIncidentCoords').textContent=incidentPoint.map(x=>x.toFixed(5)).join(', ');
+ emergencyEvent('selection',{label:label||'พิกัด '+incidentPoint.map(n=>n.toFixed(6)).join(', '),origin:[...incidentPoint]});
 }
 function bindLocationSearch(){
  const input=$('riskLocationQuery'),find=$('riskLocationFind'),status=$('riskLocationStatus'),results=$('riskLocationResults'),radius=$('riskSearchRadius'),canonical=$('riskBufferRadius');
@@ -2138,13 +2144,13 @@ function bindLocationSearch(){
 
  const say=t=>status.textContent=t;
  function clearResults(){closeSuggestions();sequence++;controller?.abort();controller=null;results.replaceChildren();results.hidden=true;find.disabled=false;delete status.dataset.radiusCenter;delete status.dataset.radiusName;say('');}
- function choose(lat,lng,label){
+ function choose(lat,lng,label,attrs=null){
   if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>85.0511||Math.abs(lng)>180){say('พิกัดอยู่นอกขอบเขตที่แผนที่รองรับ');return;}
   // Remove estate/province scope without changing the selected risk group.
   $('estate').value='';$('estate').setCustomValidity('');$('filters').onsubmit(new Event('submit',{cancelable:true}),false); 
-  setRiskIncidentPoint(lat,lng,label==='พิกัดที่ระบุ'?null:label);input.value=label==='พิกัดที่ระบุ'?lat.toFixed(6)+', '+lng.toFixed(6):label;results.hidden=true;
+  setRiskIncidentPoint(lat,lng,label==='พิกัดที่ระบุ'?null:label,attrs);input.value=label==='พิกัดที่ระบุ'?lat.toFixed(6)+', '+lng.toFixed(6):label;results.hidden=true;
   status.dataset.radiusCenter=lat.toFixed(6)+', '+lng.toFixed(6);status.dataset.radiusName=label==='พิกัดที่ระบุ'?'พิกัด '+status.dataset.radiusCenter:label;
-  say(label+' · '+status.dataset.radiusCenter);$('riskSearchAnalyze').click();
+  say(label+' · '+status.dataset.radiusCenter);if(!emergencyRisk)$('riskSearchAnalyze').click();
   if(!['overview','gis'].includes(document.body.dataset.riskView))location.hash='gis';
   requestAnimationFrame(()=>{if(window.matchMedia('(max-width:1100px)').matches)$('coverageMap').scrollIntoView({block:'start',behavior:riskMotionAllowed()?'smooth':'instant'});});
  }
@@ -2156,7 +2162,7 @@ function bindLocationSearch(){
  }
  async function searchLocation(){
   clearResults();const q=input.value.trim();if(!q){say('กรอกชื่อสถานที่หรือพิกัดก่อนค้นหา');input.focus();return;}
-  const exact=estateData.map(f=>f.properties?.['สำนักงานนิคมฯ']).filter(Boolean).find(n=>normalize(n)===normalize(q));if(exact){$('riskClearIncident').click();$('estate').value=exact;$('filters').onsubmit(new Event('submit',{cancelable:true}),false);say(exact);$('riskSearchAnalyze').click();return;}
+  const exact=estateData.map(f=>f.properties?.['สำนักงานนิคมฯ']).filter(Boolean).find(n=>normalize(n)===normalize(q));if(exact){$('riskClearIncident').click();$('estate').value=exact;$('filters').onsubmit(new Event('submit',{cancelable:true}),false);say(exact);if(emergencyRisk)emergencyEvent('selection',{label:exact});else $('riskSearchAnalyze').click();return;}
   const xy=parseCoords(q);if(xy){choose(xy[0],xy[1],'พิกัดที่ระบุ');return;}
   if(/^[-+\d.,;\s]+$/.test(q)){say('กรอกพิกัดแบบ ละติจูด, ลองจิจูด เช่น 13.7580, 101.5200');return;}
   if(q.length<3){say('กรอกชื่อสถานที่อย่างน้อย 3 ตัวอักษร');return;}
@@ -2169,7 +2175,7 @@ function bindLocationSearch(){
    const factories=reg.status==='fulfilled'?(reg.value.features||[]).map(f=>({f,p:representative(f)})).filter(x=>x.p):[];
    const rows=geo.status==='fulfilled'?(geo.value.candidates||[]).filter(x=>Number.isFinite(x.location?.y)&&Number.isFinite(x.location?.x)&&x.score>=65):[];
    if(!rows.length&&!factories.length){say(reg.status==='rejected'&&geo.status==='rejected'?'บริการค้นหายังไม่พร้อม กรุณาใช้พิกัด':'ไม่พบผลค้นหา ลองระบุชื่อโรงงาน เลขทะเบียน จังหวัด หรือพิกัด');return;}
-   if(factories.length){results.append(node('small','โรงงานในทะเบียน e-PP'));for(const {f,p} of factories){const a=f.properties||{},name=a['ชื่อบริษัทภาษาไทย']||a['ชื่อบริษัทภาษาอังกฤษ']||'โรงงาน';const b=node('button','');b.type='button';b.className='risk-location-result';b.append(node('strong',name),node('small',[a['นิคมอุตสาหกรรม'],a['เลขทะเบียนใหม่']||a['เลขทะเบียนเดิม']].filter(Boolean).join(' · ')));b.onclick=()=>choose(p[0],p[1],name);results.append(b);}}
+   if(factories.length){results.append(node('small','โรงงานในทะเบียน e-PP'));for(const {f,p} of factories){const a=f.properties||{},name=a['ชื่อบริษัทภาษาไทย']||a['ชื่อบริษัทภาษาอังกฤษ']||'โรงงาน';const b=node('button','');b.type='button';b.className='risk-location-result';b.append(node('strong',name),node('small',[a['นิคมอุตสาหกรรม'],a['เลขทะเบียนใหม่']||a['เลขทะเบียนเดิม']].filter(Boolean).join(' · ')));b.onclick=()=>choose(p[0],p[1],name,a);results.append(b);}}
    if(rows.length){results.append(node('small','สถานที่จาก Esri · ตรวจสอบตำแหน่งก่อนวิเคราะห์'));for(const row of rows){const b=node('button','');b.type='button';b.className='risk-location-result';b.append(node('strong',row.address||'สถานที่'),node('small',row.location.y.toFixed(6)+', '+row.location.x.toFixed(6)));b.onclick=()=>choose(row.location.y,row.location.x,row.address||'สถานที่');results.append(b);}}
    results.hidden=false;say('พบ '+(rows.length+factories.length)+' ผลลัพธ์ กรุณาเลือกตำแหน่ง'+(reg.status==='rejected'?' · ทะเบียนโรงงานค้นหาไม่สำเร็จ':'')+(geo.status==='rejected'?' · บริการค้นหาสถานที่ไม่พร้อม':''));
 
@@ -2195,8 +2201,8 @@ function bindLocationSearch(){
 function bindV7(){
  $('riskRankMode').onchange=renderRiskAnalytics;$('riskReportMode').onchange=renderRiskReport;
  $('riskPickIncident').onclick=()=>{picking=!picking;$('riskPickIncident').setAttribute('aria-pressed',String(picking));$('map').style.cursor=picking?'crosshair':'';if(picking)$('riskIncidentCoords').textContent='คลิกตำแหน่งบนแผนที่'};
- map.on('click',e=>{if(picking){setRiskIncidentPoint(e.latlng.lat,e.latlng.lng);$('riskLocationQuery').value=e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6);$('riskSearchAnalyze').click();}});
- $('riskClearIncident').onclick=()=>{picking=false;incidentPoint=null;setRiskSearchPoint(null);clearBuffer();if(incidentMarker)map.removeLayer(incidentMarker);incidentMarker=null;$('riskPickIncident').setAttribute('aria-pressed','false');$('map').style.cursor='';$('riskIncidentCoords').textContent='ใช้จุดตัวแทนนิคมฯ'};
+ map.on('click',e=>{if(picking){if(emergencyRisk){delete $('riskLocationStatus').dataset.radiusCenter;delete $('riskLocationStatus').dataset.radiusName;}setRiskIncidentPoint(e.latlng.lat,e.latlng.lng);$('riskLocationQuery').value=e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6);if(!emergencyRisk)$('riskSearchAnalyze').click();}});
+ $('riskClearIncident').onclick=()=>{picking=false;incidentPoint=null;emergencyAttributes=null;emergencyEvent('selection',null);setRiskSearchPoint(null);clearBuffer();if(incidentMarker)map.removeLayer(incidentMarker);incidentMarker=null;$('riskPickIncident').setAttribute('aria-pressed','false');$('map').style.cursor='';$('riskIncidentCoords').textContent='ใช้จุดตัวแทนนิคมฯ'};
  $('riskHomeView').onclick=()=>{restoreSupportSelection();if(selectedEstate||selectedRegion||selectedProvince){focusEstate()}else{map.invalidateSize({pan:false});map.setView([13.48,101.05],9,{animate:true})}};
  const fullButton=$('riskFullMap'),fullPanel=$('coverageMap');let fullAnchor=null,fullScroll=0;
  function setRiskFullPage(open){
@@ -2297,8 +2303,8 @@ async function loadFactoriesInBuffer(geometry,origin,radius){
 }
 
 function setRadiusFactoryMessage(message){const host=$('riskRadiusFactoriesHost'),heading=document.querySelector('#rwsRadiusFactories>.rws-section-heading');if(heading)heading.textContent='รายชื่อโรงงานในรัศมี';if(host){const p=node('p',message);p.className='rws-empty-result';p.setAttribute('role','status');host.replaceChildren(p)}}
-function clearBuffer(){if(riskFlight)stopRiskCamera();riskRingMotion?.cancel();const hadRadius=!!radiusDashboard;radiusVisualScope=null;radiusMarkerBoxes=[];radiusPreviewReady=false;radiusPreviewKeys.clear();radiusPreviewFocus=null;radiusDashboard=null;scheduleOverviewClusters();if(hadRadius){resetSupportDetail();contactCategory='';contactPage=0;}overviewFactoryFocusSerial++;if(overviewFactoryHighlight&&map){map.removeLayer(overviewFactoryHighlight);overviewFactoryHighlight=null;}renderOverviewFactoryDirectory(true);restoreBufferDisplay();bufferSerial++;bufferResults=[];bufferFactories=null;window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:null}));if(detailPlans)renderPlanDetails();if($('riskNearest'))$('riskNearest').filterRadiusGroup=null;if($('riskNearest'))$('riskNearest').replaceChildren();if(bufferLayer&&map)map.removeLayer(bufferLayer);bufferLayer=null;radiusPreviewLayers.clear();$('riskBufferResult').textContent='';if(hadRadius)refreshRadiusDashboard()}
-function startRadiusAnalysis(){runBuffer().catch(error=>{console.warn('Radius analysis failed',error);if(radiusDashboard?.loading){radiusDashboard.loading=false;refreshRadiusDashboard();window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:{metrics:null,km:radiusDashboard.km,loading:false,error:true,area:radiusWorkspaceArea(radiusDashboard.origin)}}));}const message='ไม่สามารถวิเคราะห์รัศมีได้ กรุณาลองใหม่'+(error instanceof ReferenceError||error instanceof TypeError?' ('+String(error.message).slice(0,140)+')':'');$('riskBufferResult').textContent=message;setRadiusFactoryMessage(message);$('riskLocationStatus').textContent=message;});}
+function clearBuffer(){emergencyEvent('state',null);if(riskFlight)stopRiskCamera();riskRingMotion?.cancel();const hadRadius=!!radiusDashboard;radiusVisualScope=null;radiusMarkerBoxes=[];radiusPreviewReady=false;radiusPreviewKeys.clear();radiusPreviewFocus=null;radiusDashboard=null;scheduleOverviewClusters();if(hadRadius){resetSupportDetail();contactCategory='';contactPage=0;}overviewFactoryFocusSerial++;if(overviewFactoryHighlight&&map){map.removeLayer(overviewFactoryHighlight);overviewFactoryHighlight=null;}renderOverviewFactoryDirectory(true);restoreBufferDisplay();bufferSerial++;bufferResults=[];bufferFactories=null;window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:null}));if(detailPlans)renderPlanDetails();if($('riskNearest'))$('riskNearest').filterRadiusGroup=null;if($('riskNearest'))$('riskNearest').replaceChildren();if(bufferLayer&&map)map.removeLayer(bufferLayer);bufferLayer=null;radiusPreviewLayers.clear();$('riskBufferResult').textContent='';if(hadRadius)refreshRadiusDashboard()}
+function startRadiusAnalysis(){runBuffer().catch(error=>{console.warn('Radius analysis failed',error);emergencyEvent('state',{status:'error'});if(radiusDashboard?.loading){radiusDashboard.loading=false;refreshRadiusDashboard();window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:{metrics:null,km:radiusDashboard.km,loading:false,error:true,area:radiusWorkspaceArea(radiusDashboard.origin)}}));}const message='ไม่สามารถวิเคราะห์รัศมีได้ กรุณาลองใหม่'+(error instanceof ReferenceError||error instanceof TypeError?' ('+String(error.message).slice(0,140)+')':'');$('riskBufferResult').textContent=message;setRadiusFactoryMessage(message);$('riskLocationStatus').textContent=message;});}
 async function runBuffer(){
  clearBuffer();
  const estateFeature=estateData.find(item=>normalize(item.properties?.['สำนักงานนิคมฯ'])===normalize(selectedEstate));
@@ -2307,6 +2313,7 @@ async function runBuffer(){
  if(!mapOnly)setRiskSearchPoint(origin,radiusWorkspaceArea(origin));
  const km=Number($('riskBufferRadius').value);if(!Number.isFinite(km)||km<0.1||km>50){$('riskBufferResult').textContent='ระบุรัศมีตั้งแต่ 0.1 ถึง 50 กม.';return;}
  const serial=bufferSerial,radius=km*1000;
+ emergencyEvent('state',{status:'loading'});
  if(!mapOnly){restoreSupportSelection();radiusDashboard={km,origin,loading:true,groups:null};contactCategory='';contactPage=0;resetSupportDetail();renderPlanDetails();window.dispatchEvent(new CustomEvent('risk-radius-scope',{detail:{metrics:null,km,loading:true,area:radiusWorkspaceArea(origin)}}));refreshRadiusDashboard();}
  radiusVisualScope={origin,km};simplifyBufferDisplay();bufferLayer=L.layerGroup().addTo(map);
  const paneName='riskRadiusOutline';if(!map.getPane(paneName)){map.createPane(paneName);map.getPane(paneName).style.zIndex=460;map.getPane(paneName).style.pointerEvents='none';}
@@ -2350,6 +2357,7 @@ async function runBuffer(){
  $('riskBufferResult').textContent=(incidentPoint?'จุดวิเคราะห์ '+origin.map(value=>value.toFixed(5)).join(', '):selectedEstate)+' · รัศมี '+km+' กม. · ระยะทางตรง (โรงงานวัดถึงขอบเขตแปลง)';
  renderNearest(supportResults,origin,km);
  renderPlanDetails();renderRiskReport();
+ emergencyEvent('state',{status:'ready',origin:[...origin],km,label:radiusWorkspaceArea(origin),attributes:incidentPoint?emergencyAttributes:null,groups:supportResults,support:[...bufferResults],factories:bufferFactories});
 }
 function bindRiskEnhancements(){bindV7();$('riskProvince').onchange=()=>{resetSupportDetail();selectedProvince=$('riskProvince').value;selectedRegion='';selectedEstate='';$('estate').value='';$('riskRegionSelect').value='';clearBuffer();count();focusEstate();loadExtraCounts();refresh()};$('riskRegionSelect').onchange=()=>{resetSupportDetail();const k=$('riskRegionSelect').value;if(!k){$('reset').click();return}document.querySelector('[data-risk-region="'+k+'"]')?.click()};$('riskBufferRun').onclick=startRadiusAnalysis;$('riskBufferClear').onclick=clearBuffer;document.querySelectorAll('[data-extra-support]').forEach(b=>b.onclick=async()=>{const k=b.dataset.extraSupport;if(['aqm','wqm','cem'].includes(k)&&selectRadiusSupport(k,b.querySelector('.risk-glass-label')?.textContent||k.toUpperCase()))return;if(document.body.dataset.riskView==='support')location.hash='gis';let layer;if(['aqm','wqm','cem'].includes(k)){contactCategory=k;contactPage=0;renderContactDetails();if(!monitorFeatures)await loadExtraCounts();if(!monitorFeatures){$('status').textContent='ทะเบียน e-Monitoring ยังไม่พร้อม';return}layer=monitorLayers[k]??=L.layerGroup();drawMonitoring(k);}if(layer){if(map.hasLayer(layer)&&b.getAttribute('aria-pressed')==='true'){map.removeLayer(layer);b.setAttribute('aria-pressed','false');focusEstate();return}if(!map.hasLayer(layer))layer.addTo(map);b.setAttribute('aria-pressed','true');const points=[];layer.eachLayer?.(l=>{if(l.getLatLng)points.push(l.getLatLng());else if(l.getBounds&&l.getBounds().isValid())points.push(l.getBounds().getSouthWest(),l.getBounds().getNorthEast())});if(points.length){map.invalidateSize({pan:false});map.fitBounds(L.latLngBounds(points),{padding:[35,35],maxZoom:15})}}});$('riskPng').onclick=async()=>{const b=$('riskPng'),status=$('riskPngStatus');b.disabled=true;try{if(!window.html2canvas)throw Error('renderer');if(document.fonts?.ready){await document.fonts.ready;await Promise.allSettled([300,400,500,600,700,800].map(w=>document.fonts.load(w+' 16px Noto Sans Thai Looped','แผนที่และข้อมูลสนับสนุน EMCC Risk Map 123')))};const paper=$('riskReportCapture');if(paper.scrollHeight>8000)throw Error('report too long');const width=paper.getBoundingClientRect().width;if(!width)throw Error('hidden report');const scale=Math.min(1600/width,16000/paper.scrollHeight,Math.sqrt(24000000/(width*paper.scrollHeight)));const canvas=await html2canvas(paper,{scale,backgroundColor:'#FFFFFF',useCORS:true});if(!canvas.width||!canvas.height)throw Error('empty');const blob=await new Promise((resolve,reject)=>canvas.toBlob(x=>x?resolve(x):reject(Error('blob')),'image/png'));const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='EMCC-Risk-Map-'+new Date().toISOString().slice(0,10)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='สร้างไฟล์รายงาน PNG แล้ว'}catch{status.textContent='สร้าง PNG ไม่สำเร็จ กรุณาใช้พิมพ์ / PDF'}finally{b.disabled=false}};loadExtraCounts()}
 
@@ -3387,6 +3395,41 @@ function wrapReport(c,str,max,size=17,weight=400,limit=2){
  font(c,size,weight);const out=[];let row='';const parts=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('th',{granularity:'word'}).segment(String(str))].map(x=>x.segment):Array.from(String(str));
  for(const token of parts){if(c.measureText(row+token).width<=max){row+=token;continue}if(row.trim())out.push(row.trim());row='';if(c.measureText(token).width<=max)row=token.trimStart();else for(const ch of Array.from(token)){if(row&&c.measureText(row+ch).width>max){out.push(row);row=''}row+=ch}}
  if(row.trim())out.push(row.trim());if(out.length>limit){out.length=limit;out[limit-1]=fit(c,out[limit-1]+'…',max,size,weight)}return out.length?out:['—'];
+}
+if(emergencyRisk){
+ let captureJob=null;
+ window.emccEmergencyRisk={
+  clearAnalysis:clearBuffer,
+  filter:(key,label)=>{
+   if(!radiusDashboard||radiusDashboard.loading)return;
+   if(key&&supportDetailState?.key!==key)selectRadiusSupport(key,label);
+   if(!key&&supportDetailState?.key)selectRadiusSupport(supportDetailState.key,supportDetailState.label);
+  },
+  focus:point=>{if(Array.isArray(point)&&point.length===2&&point.every(Number.isFinite))riskMove(point,Math.max(15,map.getZoom()),.55);},
+  wind:()=>{
+   const w=riskPointSelection?.wind;
+   if(!w||Date.now()-w.time>riskWindFreshMs)return null;
+   return {windSpeed:w.speed,windDegrees:w.to===null?null:(w.to+180)%360,time:'แบบจำลอง Open-Meteo (10 ม.) · '+riskWindLabelTime.format(w.time)+' น.'};
+  },
+  capture:()=>{
+   if(captureJob)return captureJob;
+   const scope=radiusVisualScope;
+   if(!scope||radiusDashboard?.loading)return Promise.reject(Error('Risk Map analysis not ready'));
+   captureJob=(async()=>{
+    const captured=await captureMap();
+    if(scope!==radiusVisualScope)throw Error('Risk Map scope changed');
+    const canvas=captured.canvas, c=canvas.getContext('2d');
+    c.save();c.setTransform(canvas.width/MAPW,0,0,canvas.height/MAPH,0,0);
+    paintRiskPoint(c,MAPW,MAPH,captured.point,captured.selection,true,true,captured.windObstacles);
+    c.fillStyle='#fffffff0';c.fillRect(0,MAPH-34,MAPW,34);
+    c.fillStyle='#1d1918';font(c,12,600);c.textBaseline='middle';
+    c.fillText('ฉบับทดสอบ · รัศมีค้นหาข้อมูล ไม่ใช่เขตอันตราย',8,MAPH-24,MAPW-16);
+    font(c,9,400);c.fillText(String(map.getContainer().querySelector('.leaflet-control-attribution')?.textContent||'').trim().slice(0,250),8,MAPH-10,MAPW-16);
+    c.restore();return canvas.toDataURL('image/png');
+   })().finally(()=>{captureJob=null;});
+   return captureJob;
+  }
+ };
 }
 function makeReport(data,captured){
  const out=document.createElement('canvas');out.width=W*OUTPUT_SCALE;out.height=H*OUTPUT_SCALE;
@@ -6124,4 +6167,25 @@ html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace #r
 }
 }
 </style>
+<style id="emcc-emergency-shared-ui">
+.emcc-emergency-risk-workspace #riskWorkspaceSidebar .ea-risk-unused,.emcc-emergency-risk-workspace #riskWorkspaceSidebar [hidden]{display:none!important}
+.emcc-emergency-risk-workspace .ea-risk-tabs,.emcc-emergency-risk-workspace .ea-risk-presets{display:flex;gap:7px;flex-wrap:wrap;padding:7px 0}
+.emcc-emergency-risk-workspace .ea-risk-tabs button[aria-current=page]{background:#e9e3fa!important;border-color:#7562a3!important;color:#242039!important}
+.emcc-emergency-risk-workspace .ea-risk-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:8px}
+.emcc-emergency-risk-workspace .ea-risk-filters label,.emcc-emergency-risk-workspace #riskMapLinePanel label{display:grid;gap:3px}
+.emcc-emergency-risk-workspace .ea-risk-filters :is(input,select),.emcc-emergency-risk-workspace #riskMapLinePanel :is(textarea,select){width:100%;min-width:0;padding:7px;border:1px solid #b9b0ca;border-radius:8px;background:#fff;font:inherit;color:inherit}
+.emcc-emergency-risk-workspace .ea-risk-list button{display:block;width:100%;text-align:left;margin:4px 0}
+.emcc-emergency-risk-workspace .ea-risk-preview{background:#fff4cb;border:1px solid #93844f;padding:8px;border-radius:7px;margin:0}
+.emcc-emergency-risk-workspace .ea-risk-steps{margin:10px 0;padding-inline-start:28px}
+.emcc-emergency-risk-workspace .ea-risk-mini-status{margin:8px 0}
+.emcc-emergency-risk-workspace .ea-risk-report-frame{width:100%;min-height:810px;border:1px solid #b9b0ca;border-radius:9px;background:#fff;margin-top:8px}
+.emcc-emergency-risk-workspace #riskWorkspaceSidebar #eaRiskNearby :is(.rws-section,.rws-content){min-width:0}
+.emcc-emergency-risk-workspace #riskMapLinePanel{display:grid;gap:6px}
+</style>
+<script>
+if(document.documentElement.classList.contains('emcc-emergency-risk-workspace')){
+ const load=(src)=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=reject;document.head.append(script);});
+ load('./dss-monitoring-report.js?v=20261113-cleanup-1').catch(()=>{}).then(()=>load('./emergency-risk-workspace.js?v=1')).catch(error=>{console.error(error);const node=document.getElementById('riskWorkspaceBar');if(node)node.textContent='โหลดหน้าวิเคราะห์ไม่สำเร็จ กรุณารีเฟรชหรือลองเปิดหน้าเดิม';});
+}
+</script>
 </body></html>

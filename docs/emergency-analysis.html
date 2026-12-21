@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="th">
-<head><style id="ea-riskmap-native-embed">
+<head>
+<script id="emcc-shared-risk-preview">
+(() => {
+ const here = new URL(location.href);
+ if(here.searchParams.get('eaPreview')!=='1'||here.searchParams.get('hazard')!=='fire'||(here.searchParams.has('incidentType')&&here.searchParams.get('incidentType')!=='fire'))return;
+ const shared = new URL('./dss-riskmap.html',here);
+ shared.searchParams.set('view','data');
+ shared.searchParams.set('workspace','emergency-fire');
+ location.replace(shared.href);
+})();
+</script>
+<style id="ea-riskmap-native-embed">
 @layer eaRiskEmbed {
  #eaRiskMapSwitcher{display:none}
  html[data-emergency="fire"]:not(.fire-map-expanded) body #coverageMap #eaRiskMapSwitcher{
