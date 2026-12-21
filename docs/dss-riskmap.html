@@ -6656,7 +6656,7 @@ html.risk-phone-map-first body.risk-workspace:not(.risk-map-fullpage) #map .leaf
  const update=()=>{for(const [id,b] of buttons){b.setAttribute('aria-pressed',String(id===selected));b.setAttribute('aria-expanded',String(id===selected));}};
  function close(focus=false){
   if(!root.classList.contains('risk-phone-map-first'))return;
-  selected='';main.dataset.phoneSheet='closed';delete main.dataset.phoneSection;side.inert=true;if(side.contains(document.activeElement))document.activeElement.blur();update();
+  selected='';main.dataset.phoneSheet='closed';delete main.dataset.phoneSection;main.removeAttribute('data-phone-keyboard');side.inert=true;if(side.contains(document.activeElement))document.activeElement.blur();update();
   if(focus)(returnFocus||buttons.get('rwsSearch'))?.focus({preventScroll:true});
  }
  function open(id,trigger,focusQuery=false){
