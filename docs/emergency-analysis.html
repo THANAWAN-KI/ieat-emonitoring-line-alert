@@ -20,6 +20,16 @@
  }
  html.chemical-report-view body #chemicalGeoHubHeader .unified-brand{padding:0 13px 0 0!important;border:0!important;border-right:1px solid #DADADA!important;border-radius:0!important;text-decoration:none!important}
  html.chemical-report-view body #chemicalGeoHubHeader h1.page-heading{padding:0!important;border:0!important;background:none!important}
+ html.chemical-report-view body #chemicalGeoHubHeader h1.page-heading::before,
+ html.chemical-report-view body #chemicalGeoHubHeader h1.page-heading::after{content:none!important;display:none!important}
+ @media screen and (min-width:761px){
+  html.chemical-report-view.emcc-local-sidebar:not(.fire-map-expanded) body #chemicalGeoHubHeader.top.unified-header{
+   width:calc(100% + var(--emcc-side-space,0px))!important;margin-inline-start:calc(-1 * var(--emcc-side-space,0px))!important;
+  }
+ }
+ html[data-chemical-workspace-tab="analysis"] #riskCoverage :is(#coverageOpenReport,#eaNext,#fireApplyRadius,#coverageSearchSupport)>span{
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;
+ }
  #eaRiskHeaderClock{display:flex!important;flex:1 1 auto!important;justify-content:center;align-items:baseline;gap:9px;min-width:0;color:var(--ea-rm-ink);white-space:nowrap}
  #eaRiskHeaderClock span{font:500 13px/1.35 "Noto Sans Thai Looped",system-ui,sans-serif!important;color:var(--ea-rm-ink)!important}
  #eaRiskHeaderClock time{font:700 15px/1.35 "Noto Sans Thai Looped",system-ui,sans-serif!important;color:var(--ea-rm-ink)!important;font-variant-numeric:tabular-nums}
