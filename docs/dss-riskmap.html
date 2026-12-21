@@ -6982,4 +6982,14 @@ html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.em
 }
 }
 </style>
+<style id="emcc-lavender-micro-accent">
+@layer emccUnifiedUI{
+@media screen and (min-width:901px){
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace[data-desktop-feed] #emccSpatialNav button[data-spatial-target]:not([data-spatial-target="rwsSearch"]).is-current[aria-current="true"]{background:#F0ECFA!important;color:#32264C!important}
+}
+@media screen{
+html:not(.emcc-contour-maponly):not(.emcc-fire-map-embed) body.risk-workspace.emcc-studio:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar input#riskLocationQuery:focus{outline:2px solid #776A9E!important;outline-offset:2px!important;border-color:#776A9E!important}
+}
+}
+</style>
 </body></html>
