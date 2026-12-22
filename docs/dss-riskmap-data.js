@@ -1441,14 +1441,69 @@
   };
  }
 
+ // Raster recovery for mobile or unavailable WebGL (not a replacement for GIS analysis).
+ let emergencyLastIncident=null;
+ if(persistentEmergencyMap())window.addEventListener('ieat-chemical-incident-selected',e=>{
+   const p=e.detail?.point;if(Number.isFinite(p?.lat)&&Number.isFinite(p?.lng))emergencyLastIncident={...p,name:e.detail.company||'จุดเกิดเหตุ'};
+ });
+ function emergencyRasterFallback(host,status,reason){
+   if(!host||!persistentEmergencyMap()||host.dataset.emccRasterFallback)return;
+   host.dataset.emccRasterFallback='active';
+   if(status)status.textContent='ใช้แผนที่พื้นฐานสำรอง · '+reason;
+   host.style.position='relative';
+   const wrap=el('div'),surface=el('div'),note=el('div');
+   wrap.style.cssText='position:absolute;inset:0;z-index:65;background:#eef2f5;isolation:isolate';
+   surface.style.cssText='position:absolute;inset:0;z-index:0';
+   note.setAttribute('role','status');
+   note.style.cssText='position:absolute;top:10px;left:54px;right:10px;z-index:1000;background:#fff;box-shadow:0 2px 12px #35475a22;padding:10px 12px;border-radius:12px;color:#24374e;line-height:1.5';
+   note.append(el('strong','แผนที่พื้นฐานสำรอง'),el('div','ไม่สามารถแสดงชั้น GIS ได้ · การวิเคราะห์ GIS และข้อมูลสนับสนุนอาจไม่พร้อมใช้งาน'));
+   const retry=el('button','ลองเปิด GIS ใหม่');retry.type='button';retry.style.cssText='margin-top:6px;padding:6px 10px;border-radius:8px;cursor:pointer';
+   retry.onclick=()=>location.reload();note.append(retry);wrap.append(surface,note);host.append(wrap);
+   if(!window.L){note.append(el('div','ไม่สามารถโหลดระบบแผนที่สำรองได้'));return;}
+   try{
+     const p=emergencyLastIncident;
+     const raster=L.map(surface,{zoomControl:true,preferCanvas:false,scrollWheelZoom:false}).setView(p?[p.lat,p.lng]:[14,101],p?14:6);
+     const root='https://server.arcgisonline.com/ArcGIS/rest/services/';
+     const tiles=L.tileLayer(root+'World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:19,updateWhenIdle:true}).addTo(raster);
+     let loaded=0,failed=0,changed=false;
+     tiles.on('tileload',()=>loaded++);
+     tiles.on('tileerror',()=>{if(!loaded&&++failed>=3){
+       if(!changed){changed=true;failed=0;tiles.setUrl(root+'World_Topo_Map/MapServer/tile/{z}/{y}/{x}');}
+       else if(!note.dataset.tileError){note.dataset.tileError='1';note.append(el('div','โหลดภาพแผนที่ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต'));}
+     }});
+     L.control.scale({position:'bottomleft',imperial:false}).addTo(raster);
+     let marker,circle;
+     function showIncident(){
+       if(!emergencyLastIncident)return;
+       const {lat,lng,name}=emergencyLastIncident;
+       if(marker)raster.removeLayer(marker);if(circle)raster.removeLayer(circle);
+       marker=L.circleMarker([lat,lng],{radius:8,color:'#fff',weight:2,fillColor:'#CE1141',fillOpacity:1}).addTo(raster);
+       marker.bindTooltip(el('span',name));
+       const km=Number($('coverageIncidentRadius')?.value);
+       if(Number.isFinite(km)&&km>0){circle=L.circle([lat,lng],{radius:km*1000,color:'#CE1141',weight:2,fillOpacity:.09}).addTo(raster);circle.bindTooltip('รัศมีค้นหา ไม่ใช่ขอบเขตผลกระทบ');raster.fitBounds(circle.getBounds(),{padding:[32,32],maxZoom:16});}
+       else raster.setView([lat,lng],15);
+     }
+     showIncident();
+     $('coverageIncidentRadius')?.addEventListener('change',showIncident);
+     window.addEventListener('ieat-chemical-incident-selected',showIncident);
+     if(window.ResizeObserver)new ResizeObserver(()=>raster.invalidateSize({pan:false})).observe(host);
+     requestAnimationFrame(()=>raster.invalidateSize({pan:false}));
+   }catch(error){console.warn('Emergency raster fallback:',error);note.append(el('div','ไม่สามารถเปิดระบบแผนที่สำรองได้'));}
+ }
  function createCoverageMap(){
   const host=$('coverageMapView'), status=$('coverageMapStatus');
   if(!host)return;
+  if(persistentEmergencyMap()&&!host.dataset.emergencyGpuChecked){
+   host.dataset.emergencyGpuChecked='1';
+   let probe;try{probe=document.createElement('canvas').getContext('webgl2');}catch{}
+   if(!probe){emergencyRasterFallback(host,status,'WebGL2 ไม่พร้อมใช้งาน');return;}
+   try{probe.getExtension('WEBGL_lose_context')?.loseContext();}catch{}
+  }
   if(typeof window.require!=='function'){
    // ArcGIS may arrive after the application code on slow/mobile connections.
    const attempts=Number(host.dataset.arcgisInitAttempts||0);
    if(attempts<30){host.dataset.arcgisInitAttempts=String(attempts+1);status.textContent='กำลังเชื่อมต่อระบบแผนที่ ArcGIS…';setTimeout(createCoverageMap,500);}
-   else status.textContent='ไม่สามารถโหลด ArcGIS ได้ กรุณาตรวจสอบการเชื่อมต่อแล้วโหลดหน้าใหม่';
+   else {status.textContent='ไม่สามารถโหลด ArcGIS ได้ กรุณาตรวจสอบการเชื่อมต่อแล้วโหลดหน้าใหม่';emergencyRasterFallback(host,status,'ไม่สามารถโหลด ArcGIS');}
    return;
   }
   window.require(['esri/Map','esri/views/MapView','esri/layers/FeatureLayer','esri/layers/GroupLayer','esri/widgets/LayerList','esri/widgets/Expand','esri/widgets/Home','esri/widgets/Legend','esri/layers/GraphicsLayer','esri/Graphic','esri/geometry/Circle','esri/widgets/Sketch/SketchViewModel','esri/layers/GeoJSONLayer','esri/widgets/DistanceMeasurement2D','esri/geometry/Point','esri/widgets/Compass'],
@@ -1732,11 +1787,24 @@
     }))).catch(error=>console.warn('Monitoring stations',error));
     const view=new MapView({container:host,map,center:[101,14],zoom:5});
     if(chemicalWorkspace){
-      let fallbackUsed=false;
-      const recoverBasemap=()=>{if(fallbackUsed)return;fallbackUsed=true;map.basemap='satellite';const select=$('coverageBasemap');if(select)select.value='satellite';};
+      let fallbackUsed=false,recoveryTimer;
+      const recoverBasemap=()=>{
+        if(fallbackUsed||host.dataset.emccRasterFallback)return;fallbackUsed=true;
+        const select=$('coverageBasemap');
+        if(select){select.value='satellite';select.dispatchEvent(new Event('change',{bubbles:true}));}
+        else map.basemap='satellite';
+      };
       map.basemap.load().catch(recoverBasemap);
-      view.watch('fatalError',error=>{if(error){try{view.tryFatalErrorRecovery();}catch{}recoverBasemap();}});
-      view.when(()=>{const layer=map.basemap.baseLayers.getItemAt(0);if(layer)view.whenLayerView(layer).catch(recoverBasemap);},recoverBasemap);
+      view.watch('fatalError',error=>{
+        clearTimeout(recoveryTimer);
+        if(!error)return;
+        try{view.tryFatalErrorRecovery();}catch{}
+        recoverBasemap();
+        recoveryTimer=setTimeout(()=>{if(view.fatalError)emergencyRasterFallback(host,status,'ตัวเรนเดอร์ GIS ไม่สามารถกู้คืนได้');},3500);
+      });
+      view.when(()=>{const layer=map.basemap.baseLayers.getItemAt(0);if(layer)view.whenLayerView(layer).catch(recoverBasemap);},error=>{
+        emergencyRasterFallback(host,status,error?.message||'เปิดแผนที่ GIS ไม่ได้');
+      });
     }
     function updateDetailMap(){}
     const trafficServiceUrl=window.ieatFireTrafficServiceUrl;
@@ -2168,7 +2236,7 @@
         if(sequence===request&&result.features.length)await view.goTo({target:result.features,zoom:13});
       }catch(error){if(sequence===request&&error.name!=='AbortError')status.textContent='ซูมไปยังนิคมฯ ที่เลือกไม่ได้';}
     });
-  },()=>{status.textContent='โหลดเครื่องมือแผนที่ไม่ได้';});
+  },()=>{status.textContent='โหลดเครื่องมือแผนที่ไม่ได้';emergencyRasterFallback(host,status,'โหลดเครื่องมือแผนที่ GIS ไม่ได้');});
  }
 
   function createCoverageOverview(){
@@ -2479,7 +2547,7 @@ $('searchButton').onclick=()=>{clearTimeout(searchTimer);changed();zoomMatches(t
  window.addEventListener('ieat-dss-chemical-ready',schedule);
  if(document.documentElement.hasAttribute('data-emergency')){
   // Start the ArcGIS viewport independently; a failure in cards/tables must not blank the emergency map.
-  try{createCoverageMap();}catch(error){console.error('Emergency ArcGIS map initialization',error);const status=$('coverageMapStatus');if(status)status.textContent='เปิดแผนที่ไม่สำเร็จ: '+(error.message||error);}
+  try{createCoverageMap();}catch(error){console.error('Emergency ArcGIS map initialization',error);const status=$('coverageMapStatus');if(status){status.textContent='เปิดแผนที่ไม่สำเร็จ: '+(error.message||error);emergencyRasterFallback($('coverageMapView'),status,'ระบบแผนที่เริ่มต้นไม่สำเร็จ');}}
   try{render();}catch(error){console.error('Emergency supporting data initial render',error);}
  }else{render();createCoverageMap();}
  (async()=>{const queue=[riskRegister,...datasets,...extraSupport];let next=0;async function worker(){while(next<queue.length)await load(queue[next++]);}await Promise.allSettled([worker(),worker(),worker()]);})();
