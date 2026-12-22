@@ -4267,7 +4267,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
   {key:'search',label:'ค้นหาและวิเคราะห์',icon:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'},
   {key:'support',label:'ข้อมูลสนับสนุน',icon:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'},
   {key:'factories',label:'รายชื่อโรงงาน',icon:'<path d="M3 21V10l6 4V9l6 4V4h5l1 17zM7 18h2m3 0h2m3 0h2"/>'},
-  {key:'overview',label:'ภาพรวมความเสี่ยง',icon:'<path d="M4 20V4m0 16h17M8 16v-4m4 4V8m4 8v-6m4 6V5"/>'}
+  {key:'overview',label:'ภาพรวมทั้งหมด',icon:'<path d="M4 20V4m0 16h17M8 16v-4m4 4V8m4 8v-6m4 6V5"/>'}
  ];
  const viewForSection={rwsSearch:'search',rwsResults:'search',rwsSupport:'support',rwsContacts:'support',rwsRadiusFactories:'factories',rwsOverview:'overview',rwsResources:'overview'};
  const viewRail=document.createElement('nav');viewRail.id='riskWorkspaceViewRail';viewRail.setAttribute('aria-label','หมวดข้อมูล Risk Map');viewRail.setAttribute('data-html2canvas-ignore','true');
@@ -4282,15 +4282,16 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
   b.addEventListener('click',()=>selectWorkspaceView(item.key));viewRail.append(b);
  }
  const railToggle=document.createElement('button');railToggle.type='button';railToggle.className='rws-rail-toggle';railToggle.title='เปิดหรือปิดแถบข้อมูล';railToggle.setAttribute('aria-label','เปิดหรือปิดแถบข้อมูล');railToggle.setAttribute('aria-controls','riskWorkspaceSidebar');railToggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';railToggle.setAttribute('aria-expanded',String(panelOpen));railToggle.onclick=()=>setPanel(!panelOpen);viewRail.prepend(railToggle);
- left.insertBefore(viewRail,sidebar);selectWorkspaceView('search',false);
+ left.insertBefore(viewRail,sidebar);selectWorkspaceView('overview',false);
  const searchInput=q('#riskLocationQuery');searchInput.removeAttribute('list');searchInput.placeholder='ชื่อ / พิกัด';searchInput.title='ค้นหานิคมฯ / โรงงาน / สถานที่ / พิกัด';q('#riskPickIncident').textContent='เลือกจุดบนแผนที่';q('#reset').textContent='ทั่วประเทศ';
  const toolbar=document.createElement('div');toolbar.id='riskSearchToolbar';
  const actionRow=document.createElement('div');actionRow.id='riskActionRow';actionRow.setAttribute('role','group');actionRow.setAttribute('aria-label','เครื่องมือค้นหาและวิเคราะห์พื้นที่');
  for(const id of ['riskPickIncident','reset']){const button=q('#'+id);if(button)actionRow.append(button);}
+ q('#reset')?.addEventListener('click',()=>selectWorkspaceView('overview'));
  toolbar.append(filters.querySelector('.risk-location-field'),filters.querySelector('.risk-radius-field'),actionRow);
  filters.append(toolbar);
  for(const id of ['riskLocationStatus','riskLocationResults']){const node=q('#'+id);if(node)filters.append(node);}
- const visibleGroups=['rwsSearch','rwsSupport','rwsContacts','rwsRadiusFactories','rwsResults','rwsOverview','rwsResources'];
+ const visibleGroups=['rwsSearch','rwsOverview','rwsSupport','rwsContacts','rwsRadiusFactories','rwsResources','rwsResults'];
  for(const id of visibleGroups){if(sections[id])sidebar.append(sections[id]);}
  main.dataset.workspaceMode='gis';
  for(const [id,s] of Object.entries(sections))s.hidden=id!=='rwsRadiusFactories'&&!visibleGroups.includes(id);
@@ -4315,7 +4316,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
   const wasLoading=displayedScope?.loading;displayedScope=detail;const active=!!detail;
   main.dataset.analysisState=!detail?'idle':detail.loading?'loading':detail.error?'error':'ready';
   main.dataset.resultScope=active?'radius':'overview';
-  radiusIntro.hidden=!active;sections.rwsResources.hidden=!active;collapseRepeatedLocation();
+  radiusIntro.hidden=!active;sections.rwsResources.hidden=false;collapseRepeatedLocation();
   radiusIntro.textContent=active?(detail.area||'จุดที่เลือก')+' · รัศมี '+detail.km+' กม.'+(detail.loading?' · กำลังวิเคราะห์…':detail.error?' · วิเคราะห์ไม่สำเร็จ':''):'';
   if(detail?.loading)revealMotion(radiusIntro,0,4);
   if(wasLoading&&!detail?.loading){for(const id of ['rwsContacts','rwsSupport','rwsRadiusFactories','rwsOverview'])transitions.get(sections[id])?.cancel();if(detail&&!detail.error)for(const [i,id] of ['rwsContacts','rwsSupport','rwsRadiusFactories','rwsOverview'].entries())revealMotion(sections[id],i*36);}
@@ -5090,7 +5091,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSearch #filters #riskSea
   if(mq.matches){
    if(side.hidden)document.getElementById('riskWorkspaceToggle')?.click();
    if(jump.parentNode!==side)search.after(jump);
-   if(mapHost.parentNode!==side)jump.after(mapHost);
+   const overview=document.getElementById('rwsOverview');if(mapHost.parentNode!==side)(overview||jump).after(mapHost);
   }else{
    jump.remove();if(mapHost.parentNode!==main)main.append(mapHost);
   }
@@ -6223,7 +6224,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     #riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar>.rws-section:not(#rwsSearch),
     #riskWorkspace[data-rws-view="support"] #riskWorkspaceSidebar>.rws-section:not(#rwsSupport,#rwsContacts),
     #riskWorkspace[data-rws-view="factories"] #riskWorkspaceSidebar>.rws-section:not(#rwsRadiusFactories),
-    #riskWorkspace[data-rws-view="overview"] #riskWorkspaceSidebar>.rws-section:not(#rwsOverview,#rwsResources){display:none!important}
+    #riskWorkspace[data-rws-view="overview"] #riskWorkspaceSidebar>.rws-section:not(#rwsSearch,#rwsOverview,#rwsSupport,#rwsContacts,#rwsRadiusFactories,#rwsResources){display:none!important}
     #riskWorkspace[data-rws-view="search"][data-result-scope="radius"] #riskWorkspaceSidebar>:is(#rwsSupport,#rwsContacts):not([hidden]){display:block!important;}
     html body.risk-workspace #riskWorkspaceSidebar #rwsSearch{width:100%!important;flex:none!important;margin:0 auto!important;}
     html body.risk-workspace #riskWorkspaceSidebar #rwsSearch>.rws-section-heading{
@@ -6339,7 +6340,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     border-color:#378D86!important;box-shadow:0 0 0 3px #378D8628!important;
   }
   @media screen and (min-width:901px){
-    html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar{padding-top:12px!important;}
+    html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view="search"],[data-rws-view="overview"]) #riskWorkspaceSidebar{padding-top:12px!important;}
     html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar{gap:12px!important;}
   }
   @media screen and (min-width:901px){
@@ -6590,6 +6591,18 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories::-webkit-scrollbar-thumb{background:#B8CCF5;border-radius:999px;}
   @media screen and (max-width:600px){
     html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories button{height:42px!important;min-height:42px!important;}
+  }
+
+  /* The home/overview view is a single complete nationwide dashboard. */
+  html body.risk-workspace #riskWorkspace[data-rws-view="overview"] #riskWorkspaceSidebar #rwsOverview>.rws-section-heading{
+    display:block!important;font-size:18px!important;font-weight:650!important;color:#1D1918!important;
+    line-height:1.4!important;padding:0 2px 10px!important;margin:0!important;
+  }
+  html body.risk-workspace #riskWorkspace[data-rws-view="overview"] #riskWorkspaceSidebar :is(#rwsSearch,#rwsOverview,#rwsSupport,#rwsContacts,#rwsRadiusFactories,#rwsResources):not([hidden]){
+    flex:0 0 auto!important;min-width:0!important;
+  }
+  @media screen and (max-width:900px){
+    html body.risk-workspace #riskWorkspaceSidebar #rwsOverview>.rws-section-heading{display:block!important;font-size:17px!important;font-weight:650!important;}
   }
 
   /* Two distinct desktop panes, with the map controls independent of the analysis panel. */
