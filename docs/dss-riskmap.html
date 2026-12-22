@@ -7011,6 +7011,43 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     color:#719638!important;background:none!important;-webkit-text-fill-color:currentColor!important;
   }
 
+  /* Olive support icons, pale-green badges, and a clearly outlined selected card. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]){
+    --card-ink:#587C35!important;--card-tint:#E9F2DE!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card{
+    border:1.5px solid transparent!important;box-sizing:border-box!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:not([data-support-selected="true"]) .support-card-symbol{
+    background:#EDF4E4!important;color:#587C35!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:not([data-support-selected="true"]) .support-card-symbol svg{
+    color:#587C35!important;stroke:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="false"]{
+    border:1.5px solid transparent!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="false"]:hover{
+    background:#F7FAF3!important;box-shadow:0 4px 12px #587C351C!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"]{
+    background:#EAF4DE!important;color:#365A23!important;
+    border:1.5px solid #456B2B!important;box-shadow:0 3px 10px #456B2B20!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"] :is(.risk-glass-label,.risk-support-metric strong,.risk-glass-unit),
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"][data-support-state]:not([data-support-state="ready"]) .risk-support-metric strong{
+    color:#365A23!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"] .support-card-symbol{
+    background:#D6E8C5!important;color:#365A23!important;box-shadow:none!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"] .support-card-symbol svg{
+    color:#365A23!important;stroke:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"]:focus-visible{
+    outline:2px solid #456B2B!important;outline-offset:2px!important;
+  }
+
   /* Two distinct desktop panes, with the map controls independent of the analysis panel. */
   @media screen and (min-width:901px){
     html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace{
