@@ -6181,6 +6181,8 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
 </script>
 <style id="riskmap-reference-dec22">
 @layer riskReferenceDec22 {
+  /* Keep all layer-menu labels black, including enabled layers and zoom hints. */
+  #map .leaflet-control-layers :is(.leaflet-control-layers-list,label,label span,.risk-layer-scale-hint){color:#000000!important;}
   /* Reference appearance: keep geographic data and all map controls unchanged. */
   body.risk-workspace #coverageMap>.risk-map-header{display:none!important}
   body.risk-workspace #emccPlacesPanel,body.risk-workspace #emccPlacesPanel button{font-family:Sarabun,system-ui,sans-serif!important}
