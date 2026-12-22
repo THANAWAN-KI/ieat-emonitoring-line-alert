@@ -2694,16 +2694,19 @@ function renderContactDetails(){
  const selectedTab=[...tabs.children].find(b=>b.dataset.contactCategory===contactCategory);
  if(previousTabKey!==contactCategory&&selectedTab){const a=tabs.getBoundingClientRect(),b=selectedTab.getBoundingClientRect();if(b.left<a.left+4)tabs.scrollLeft+=b.left-a.left-4;else if(b.right>a.right-4)tabs.scrollLeft+=b.right-a.right+4;}
  if(focusedTabKey!==undefined){const focusTab=[...tabs.children].find(b=>b.dataset.contactCategory===focusedTabKey);focusTab?.focus({preventScroll:true});}
- const pages=Math.max(1,Math.ceil(shown.length/12));contactPage=Math.min(contactPage,pages-1);
+ contactPage=0;
  const scope=radiusDashboard?activeRadiusLabel():scopeLabel(),partial=group?group.count===null:unknown.length>0;
  const groupStatus=group&&group.state!=='ready'?supportStateText[group.state]:null;
  $('contactDetailStatus').textContent=scope+' · '+(groupStatus||(radiusDashboard?.loading||unknown.length===groups.length&&unknown.every(d=>d.state==='loading')?'กำลังค้นหา':shown.length?fmt(shown.length)+' รายการ'+(partial?' · บางชั้นข้อมูลยังไม่พร้อม':''):partial?'ข้อมูลไม่ครบ ยังสรุปไม่ได้':'ไม่พบรายการ'));
  const host=$('contactDetailsRows'),grid=node('div','');grid.className='contact-directory-grid';
- for(const [i,e] of shown.slice(contactPage*12,contactPage*12+12).entries()){
+ const oldGrid=host.querySelector('.contact-directory-grid'),directoryKey=JSON.stringify([contactCategory,scope,radiusDashboard?.origin??null,radiusDashboard?.km??null]);
+ const sameDirectory=oldGrid?.dataset.directoryKey===directoryKey,oldScroll=sameDirectory?oldGrid.scrollTop:0,oldCount=sameDirectory?oldGrid.childElementCount:0;
+ oldGrid?.directoryResizeObserver?.disconnect();grid.dataset.directoryKey=directoryKey;grid.setAttribute('role','region');grid.setAttribute('aria-label','รายการข้อมูลสนับสนุน เลื่อนลงเพื่อดูรายการเพิ่มเติม');if(shown.length>4)grid.tabIndex=0;
+ function makeDirectoryCard(e,index){
   const card=node('article','');card.className='contact-directory-card';card.dataset.supportKind=e.key;
   const category=node('div','');category.className='directory-category';category.append(node('span',e.label));
   const head=node('div','');head.className='directory-card-head';const label=node('div','');
-  const title=node('button',(contactPage*12+i+1)+'. '+e.name);title.type='button';title.className='directory-card-name';title.title='คลิกเพื่อซูมไปยังตำแหน่งบนแผนที่';
+  const title=node('button',(index+1)+'. '+e.name);title.type='button';title.className='directory-card-name';title.title='คลิกเพื่อซูมไปยังตำแหน่งบนแผนที่';
   const status=node('small','');status.className='directory-location-status';status.setAttribute('role','status');
   const activate=()=>{if(card.getAttribute('aria-busy')!=='true')focusDirectoryEntry(e,status,card);};
   title.onclick=activate;card.classList.add('directory-card-clickable');card.addEventListener('click',event=>{if(!event.target.closest('a,button'))activate();});
@@ -2717,11 +2720,22 @@ function renderContactDetails(){
   }
   if(contactKinds.has(e.key)&&!e.info.phones.length){const missing=node('small','ไม่พบเบอร์ติดต่อในทะเบียน');missing.className='directory-no-phone';metrics.append(missing);}
   const zoom=node('button','');zoom.type='button';zoom.className='directory-map-button';zoom.title='ดูตำแหน่งบนแผนที่';zoom.setAttribute('aria-label','ดูตำแหน่ง '+e.name+' บนแผนที่');zoom.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+window.emccAppGlyph('line-pin')+'</svg>';zoom.onclick=activate;
-  card.append(category,head,metrics,zoom,status);grid.append(card);
+  card.append(category,head,metrics,zoom,status);return card;
  }
+ let rendered=0;
+ function appendDirectoryBatch(target){const fragment=document.createDocumentFragment();for(;rendered<Math.min(target,shown.length);rendered++)fragment.append(makeDirectoryCard(shown[rendered],rendered));grid.append(fragment);}
+ appendDirectoryBatch(Math.max(16,oldCount));
  host.replaceChildren(grid);
+ if(shown.length>4){
+  let measureFrame=0,scrollFrame=0;
+  const measureWindow=()=>{if(!grid.isConnected||grid.children.length<4)return;const first=grid.children[0].getBoundingClientRect(),fourth=grid.children[3].getBoundingClientRect();const height=Math.ceil(fourth.bottom-first.top);if(height>0&&grid.style.getPropertyValue('--directory-window-height')!==height+'px')grid.style.setProperty('--directory-window-height',height+'px');};
+  const scheduleMeasure=()=>{if(measureFrame)return;measureFrame=requestAnimationFrame(()=>{measureFrame=0;measureWindow();});};
+  if(window.ResizeObserver){const observer=new ResizeObserver(scheduleMeasure);grid.directoryResizeObserver=observer;observer.observe(grid);[...grid.children].slice(0,4).forEach(card=>observer.observe(card));}
+  grid.addEventListener('scroll',()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;if(grid.isConnected&&rendered<shown.length&&grid.scrollHeight-grid.scrollTop-grid.clientHeight<grid.clientHeight*1.4)appendDirectoryBatch(rendered+16);});},{passive:true});
+  requestAnimationFrame(()=>{measureWindow();if(grid.isConnected&&sameDirectory)grid.scrollTop=oldScroll;});
+ }
  if(!shown.length)host.append(node('p',radiusDashboard?.loading||group?.state==='loading'||!group&&unknown.length===groups.length&&unknown.every(d=>d.state==='loading')?'กำลังโหลดข้อมูล…':partial?group?.state==='scope'?'ทะเบียนชั้นนี้ไม่ระบุพื้นที่สำหรับใช้กรอง':group?.state==='unconfirmed'?'ข้อมูลชั้นนี้ยังไม่พร้อม ยังสรุปไม่ได้':'ตรวจข้อมูลไม่ครบ จึงยังสรุปไม่ได้ว่ามีรายการหรือไม่':group?'ไม่พบ '+group.label+' ในทะเบียน GIS ภายในขอบเขตที่เลือก':'ไม่พบรายการในทะเบียน GIS ภายในขอบเขตที่เลือก'));
- if(pages>1){const nav=node('div','');nav.className='directory-pagination';for(const [label,delta] of [['ก่อนหน้า',-1],['ถัดไป',1]]){const button=node('button',label);button.disabled=delta<0?contactPage===0:contactPage===pages-1;button.onclick=()=>{contactPage+=delta;renderContactDetails()};nav.append(button);}nav.append(node('span','หน้า '+(contactPage+1)+' / '+pages));host.append(nav);}
+
 }
 
 function renderPlanDetails(){
@@ -7368,6 +7382,51 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-phone a{align-items:flex-start!important;text-align:left!important;}
     html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-location-status{grid-row:3!important;}
   }
+
+  /* White, closely-spaced support directory with a four-row continuous scroll window. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailStatus{
+    color:#1D1918!important;margin:2px 1px 5px!important;font-weight:600!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows{
+    background:#FFFFFF!important;padding:0!important;border-radius:0!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-grid{
+    grid-auto-rows:max-content!important;align-content:start!important;gap:5px!important;
+    max-height:var(--directory-window-height,340px)!important;overflow-y:auto!important;overflow-x:hidden!important;
+    scrollbar-width:thin;scrollbar-color:#D2B5A3 transparent;scrollbar-gutter:stable;
+    overscroll-behavior-y:auto;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-grid:focus-visible{
+    outline:2px solid #B74A18!important;outline-offset:1px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-card{
+    min-height:68px!important;padding:7px 8px!important;gap:4px 7px!important;border-radius:11px!important;
+    background:#FFFFFF!important;border-color:#E1E4E7!important;box-shadow:none!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-card:is(:hover,:focus-within,.directory-card-active){
+    background:#FFFFFF!important;border-color:#E3BBA3!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-category>span{
+    background:#FCEDE3!important;color:#A13E12!important;padding:4px 6px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows :is(.directory-card-head small,.directory-phone-label,.directory-no-phone,.directory-coordinate,.directory-location-status){
+    color:#1D1918!important;-webkit-text-fill-color:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-row-metrics{gap:2px!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-phone a{padding:1px 0!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-phone a:hover{background:#FFF6F0!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-phone-number,
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-row-metrics .directory-distance{
+    color:#B74A18!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-map-button{
+    background:#FCEDE3!important;color:#B74A18!important;border-color:#F0BDA0!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-map-button:hover{
+    background:#F9DECE!important;color:#943C14!important;border-color:#E6A37B!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-card-name:hover{color:#A13E12!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows>p{color:#1D1918!important;}
 
 }
 </style>
