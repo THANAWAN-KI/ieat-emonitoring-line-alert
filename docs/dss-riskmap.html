@@ -2651,7 +2651,9 @@ function renderContactDetails(){
  if(contactCategory&&!groups.some(g=>g.key===contactCategory))contactCategory='';
  const group=groups.find(g=>g.key===contactCategory),shown=group?group.rows.slice():all;
  if(radiusDashboard)shown.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity)||a.name.localeCompare(b.name,'th'));
- const tabs=$('contactCategories');tabs.replaceChildren();
+ const tabs=$('contactCategories'),previousTabScroll=tabs.scrollLeft,previousTabKey=tabs.dataset.selectedCategory,focusedTabKey=tabs.contains(document.activeElement)?document.activeElement.dataset.contactCategory:undefined;
+ tabs.setAttribute('role','group');tabs.setAttribute('aria-label','เลือกหมวดข้อมูลสนับสนุน');tabs.replaceChildren();
+ if(!tabs.dataset.horizontalScrollBound){tabs.dataset.horizontalScrollBound='true';tabs.addEventListener('wheel',event=>{if(Math.abs(event.deltaX)>Math.abs(event.deltaY)||!event.deltaY)return;const max=tabs.scrollWidth-tabs.clientWidth;if(max<=1)return;const next=Math.max(0,Math.min(max,tabs.scrollLeft+event.deltaY*(event.deltaMode===1?16:1)));if(Math.abs(next-tabs.scrollLeft)>1){event.preventDefault();tabs.scrollLeft=next;}},{passive:false});}
  const panel=$('riskContactPanel');let quick=$('riskPriorityCalls');
  if(!quick&&panel){quick=node('section','');quick.id='riskPriorityCalls';quick.setAttribute('aria-label','ช่องทางติดต่อหน่วยสนับสนุนใกล้ที่สุด');tabs.before(quick);}
  if(quick){
@@ -2673,8 +2675,14 @@ function renderContactDetails(){
  }
  for(const g of [{key:'',label:'ทั้งหมด',count:all.length},...groups]){
   const count=g.key?(g.state==='ready'?fmt(g.count):supportStateText[g.state]):(unknown.length&&all.length?fmt(all.length)+'+':unknown.length?(unknown.every(d=>d.state==='loading')?'กำลังโหลด':'ข้อมูลไม่ครบ'):all.length?fmt(all.length):'ไม่พบ');
-  const button=node('button',g.label+' · '+count);button.type='button';button.style.setProperty('--filter-bg','#FFFFFF');button.setAttribute('aria-pressed',String(contactCategory===g.key));button.onclick=()=>{contactCategory=g.key;contactPage=0;renderContactDetails()};tabs.append(button);
+  const button=node('button','');button.type='button';button.dataset.contactCategory=g.key;button.style.setProperty('--filter-bg','#FFFFFF');button.setAttribute('aria-pressed',String(contactCategory===g.key));
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.innerHTML=window.emccAppGlyph(window.EMCC_APP_ICON_NAMES.categories[g.key]||'line-layers');
+  button.append(icon,node('span',g.label+' · '+count));button.onclick=()=>{contactCategory=g.key;contactPage=0;renderContactDetails()};tabs.append(button);
  }
+ tabs.dataset.selectedCategory=contactCategory;tabs.scrollLeft=previousTabScroll;
+ const selectedTab=[...tabs.children].find(b=>b.dataset.contactCategory===contactCategory);
+ if(previousTabKey!==contactCategory&&selectedTab){const a=tabs.getBoundingClientRect(),b=selectedTab.getBoundingClientRect();if(b.left<a.left+4)tabs.scrollLeft+=b.left-a.left-4;else if(b.right>a.right-4)tabs.scrollLeft+=b.right-a.right+4;}
+ if(focusedTabKey!==undefined){const focusTab=[...tabs.children].find(b=>b.dataset.contactCategory===focusedTabKey);focusTab?.focus({preventScroll:true});}
  const pages=Math.max(1,Math.ceil(shown.length/12));contactPage=Math.min(contactPage,pages-1);
  const scope=radiusDashboard?activeRadiusLabel():scopeLabel(),partial=group?group.count===null:unknown.length>0;
  const groupStatus=group&&group.state!=='ready'?supportStateText[group.state]:null;
@@ -6525,6 +6533,39 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     html body.risk-workspace #riskWorkspaceSidebar :is(#rwsSupport,#rwsContacts)>.rws-section-heading{font-size:17px!important;}
     html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories button{min-height:40px!important;}
     html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-map-button{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;}
+  }
+
+  /* One-row category selector matching the supplied blue segmented control. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories{
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+    background:#EAF0FC!important;border:0!important;border-radius:999px!important;
+    box-shadow:none!important;padding:4px!important;gap:3px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#B8CCF5 transparent;
+    -webkit-overflow-scrolling:touch;scroll-padding-inline:4px;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories button{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+    flex:0 0 auto!important;min-width:max-content!important;max-width:none!important;
+    height:38px!important;min-height:38px!important;padding:7px 13px!important;box-sizing:border-box!important;
+    background:transparent!important;color:#2862E0!important;border:1px solid transparent!important;border-radius:999px!important;
+    box-shadow:none!important;text-shadow:none!important;white-space:nowrap!important;font-size:13px!important;line-height:1.25!important;font-weight:500!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories button svg{
+    width:17px!important;height:17px!important;flex:0 0 17px!important;color:inherit!important;stroke:currentColor!important;pointer-events:none!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories button span{white-space:nowrap!important;color:inherit!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories button:hover:not([aria-pressed="true"]){
+    background:#DCE7FE!important;color:#2256C5!important;border-color:transparent!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories button[aria-pressed="true"]{
+    background:#3167E9!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;font-weight:650!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories button:focus-visible{outline:2px solid #1749BE!important;outline-offset:-3px!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories::-webkit-scrollbar{height:4px!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories::-webkit-scrollbar-thumb{background:#B8CCF5;border-radius:999px;}
+  @media screen and (max-width:600px){
+    html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories button{height:42px!important;min-height:42px!important;}
   }
 
   /* Two distinct desktop panes, with the map controls independent of the analysis panel. */
