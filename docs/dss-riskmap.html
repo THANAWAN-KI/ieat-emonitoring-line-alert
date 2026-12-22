@@ -1817,21 +1817,7 @@ const operatorFields=['ประเภทโรงงาน','ประกอบ
 function operatorValue(raw){const v=String(raw??'').trim();return v&&!/^(?:[-–—.]+|ไม่ระบุ(?:ข้อมูล)?|ไม่ทราบ|ไม่มีข้อมูล|N\/?A|NULL|undefined)$/i.test(v)?v:'';}
 function operatorField(attributes,key){return operatorValue(attributes?.[key]);}
 function mergeOperatorFields(target,source){const multi=new Set(['ประเภทโรงงาน','ประกอบอุตสาหกรรม','กลุ่มอุตสาหกรรม','เขตประกอบการ','ที่ดิน_edit','Name_Parcel_1','โทรศัพท์โรงงาน','โทรศัพท์สำนักงาน','สถานะ']);for(const k of operatorFields){const a=operatorField(target,k),b=operatorField(source,k);if(!a&&b)target[k]=source[k];else if(a&&b&&a!==b&&multi.has(k)&&!a.split(' | ').includes(b))target[k]=a+' | '+b;}}
-function operatorDetailLine(host,label,value){const line=node('div','');line.className='operator-detail-line';line.append(node('span',label),node('strong',value||'ไม่ระบุในข้อมูลที่โหลด'));host.append(line);return line;}
-function renderOperatorEquipment(host,estate){
- host.replaceChildren();const title=node('h4','ทรัพยากรสนับสนุนระดับนิคมฯ ตามแผน');host.append(title);
- const warning=node('p','ยังไม่มีทะเบียนอุปกรณ์รายโรงงานที่เชื่อมโยงกับ e-PP ในระบบนี้');warning.className='operator-equipment-note';host.append(warning);
- const estateKey=normalize(estate||'');if(!estateKey||estateKey==='—'||estateKey==='ไม่ระบุ'){host.append(node('p','ไม่สามารถระบุนิคมฯ เพื่อเชื่อมโยงบัญชีทรัพยากร'));return;}
- if(!detailPlans){host.append(node('p',detailPlans===undefined?'กำลังโหลดบัญชีทรัพยากรตามแผน…':'โหลดบัญชีทรัพยากรตามแผนไม่ได้'));return;}
- const plans=detailPlans.records.filter(p=>normalize(p.zone)===estateKey);
- const items=plans.flatMap(p=>(p.items||[]).filter(i=>i.record_kind==='inventory').map(item=>({plan:p,item})));
- if(!items.length){host.append(node('p',plans.length?'พบเอกสารแผน แต่ไม่มีรายการอุปกรณ์ประเภทบัญชีทรัพยากรในชุดข้อมูล':'ไม่พบรายการบัญชีทรัพยากรตามแผนของนิคมฯ นี้ในชุดข้อมูล'));return;}
- const details=node('details','');details.className='operator-equipment-list';const summary=node('summary',estate+' · '+fmt(items.length)+' รายการตามแผน');details.append(summary);
- const notice=node('p','ข้อมูลจากแผนรับมือเหตุ ไม่ใช่จำนวนคงเหลือหรือสถานะพร้อมใช้งานปัจจุบัน ต้องประสานผู้รับผิดชอบและยืนยันความเหมาะสมก่อนนำไปใช้');notice.className='operator-equipment-note';details.append(notice);
- const ul=node('ul','');for(const {plan,item} of items){const li=node('li',''),head=node('div','');head.append(node('strong',operatorValue(item.name)||'ไม่ระบุชื่อทรัพยากร'),node('b',[item.amount,item.unit].filter(v=>v!==null&&v!==undefined&&String(v).trim()).join(' ')||'ไม่ระบุจำนวน'));li.append(head);
- const description=[item.category,item.type,item.capacity].map(operatorValue).filter(Boolean).join(' · ');if(description)li.append(node('small',description));li.append(node('small',[plan.source_file||detailPlans.source,plan.source_year?'ปี '+plan.source_year:'',item.page?'หน้า '+item.page:''].filter(Boolean).join(' · ')));ul.append(li);}
- details.append(ul);host.append(details);
-}
+function operatorDetailLine(host,label,value){if(!operatorValue(value))return null;const line=node('div','');line.className='operator-detail-line';line.append(node('span',label),node('strong',String(value)));host.append(line);return line;}
 function buildOperatorDetail(host,{name,registration,estate,keys,attributes,distance}){
  host.replaceChildren();const title=node('h4',name);title.className='operator-detail-title';host.append(title);
  const summary=node('div','');summary.className='operator-detail-grid';
@@ -1846,13 +1832,12 @@ function buildOperatorDetail(host,{name,registration,estate,keys,attributes,dist
  const office=operatorField(attributes,'โทรศัพท์สำนักงาน');if(office&&office!==operatorField(attributes,'โทรศัพท์โรงงาน'))operatorDetailLine(summary,'โทรศัพท์สำนักงาน',office);
  const workers=operatorField(attributes,'จำนวนคนงาน');operatorDetailLine(summary,'จำนวนคนงานตามทะเบียน',workers?workers+' คน (ไม่ใช่จำนวนคน ณ จุดเกิดเหตุ)':'');
  if(distance!==undefined)operatorDetailLine(summary,'ระยะจากจุดวิเคราะห์',Number.isFinite(distance)?(distance/1000).toFixed(2)+' กม.':'');
- host.append(summary);
+ if(summary.childElementCount)host.append(summary);
  const risk=node('div','');risk.className='operator-risk-context';risk.append(node('strong','ธงความเสี่ยงตามทะเบียน e-PP'),node('p',keys.length?keys.map(k=>factoryGroupLabels[k]).join(' · '):'ไม่พบธงเข้าข่ายในข้อมูลที่โหลด'),node('small','ธงความเสี่ยงและประเภทกิจการเป็นข้อมูลประกอบการประเมิน ไม่ใช่ระดับความรุนแรงหรือการยืนยันว่าไฟจะลุกลาม/ไม่ลุกลาม ต้องตรวจสอบสาร วัสดุ กระบวนการ และสภาพหน้างานจริง'));
  host.append(risk);
- const eq=node('section','');eq.className='operator-equipment';eq.dataset.factoryPlanEstate=estate||'';renderOperatorEquipment(eq,estate);host.append(eq);
- const source=node('small','แหล่งข้อมูลกิจการ: ทะเบียน e-PP · อุปกรณ์รายโรงงานยังไม่มีข้อมูลเชื่อมโยง · ทรัพยากรตามแผนแสดงแยกจากโรงงาน');source.className='operator-source-note';host.append(source);
+ const source=node('small','แหล่งข้อมูล: ทะเบียน e-PP');source.className='operator-source-note';host.append(source);
 }
-window.addEventListener('risk-factory-plan-ready',()=>document.querySelectorAll('[data-factory-plan-estate]').forEach(el=>renderOperatorEquipment(el,el.dataset.factoryPlanEstate)));
+
 
 function createFactoryTable(host,inRadius){
  const table=node('table','');table.className='risk-factory-table '+(inRadius?'factory-table-radius':'factory-table-overview');table.setAttribute('aria-label',inRadius?'โรงงานในรัศมี เรียงตามระยะทาง':'รายชื่อโรงงานในทะเบียน e-PP');
@@ -1864,7 +1849,7 @@ function addFactoryTableRow(body,{index,name,registration,estate,keys,distance,o
  let nameButton=null;
  if(onFocus){const b=node('button',name);b.type='button';b.className='factory-name-link';b.title='คลิกเพื่อไปยังตำแหน่งบนแผนที่';b.onclick=()=>onFocus(b,status);n.append(b);nameButton=b;row.classList.add('factory-row-clickable');row.addEventListener('click',e=>{if(!e.target.closest('button')&&!b.disabled)b.click();});}
  else {const title=node('strong',name);title.className='factory-name-text';n.append(title);}
- const business=node('small',operatorField(attributes,'ประกอบอุตสาหกรรม')||'ไม่ระบุลักษณะกิจการในข้อมูลที่โหลด');business.className='factory-business-summary';n.append(business);const estateText=node('small',estate||'—');estateText.className='factory-estate-text';n.append(estateText);
+ const businessValue=operatorField(attributes,'ประกอบอุตสาหกรรม');if(businessValue){const business=node('small',businessValue);business.className='factory-business-summary';n.append(business);}const estateValue=operatorValue(estate);if(estateValue){const estateText=node('small',estateValue);estateText.className='factory-estate-text';n.append(estateText);}
  if(registration&&registration!=='—'){const reg=node('small',String(registration));reg.className='factory-registration-text';n.append(reg);}const detailBtn=node('button','รายละเอียดผู้ประกอบการ');detailBtn.type='button';detailBtn.className='operator-detail-toggle';detailBtn.setAttribute('aria-expanded','false');n.append(detailBtn,status);row.append(n);
  const risk=node('td','');for(const k of keys){const b=node('span',factoryGroupLabels[k]);b.className='factory-risk-tag '+k;risk.append(b);}if(!keys.length){const n=node('span','ไม่พบธงเข้าข่าย');n.className='factory-risk-neutral';risk.append(n);}row.append(risk);
  if(distance!==undefined)row.append(node('td',Number.isFinite(distance)?(distance/1000).toFixed(2):'—'));
@@ -1925,7 +1910,7 @@ function renderNearest(supportResults,origin,km){
  const fl=node('div','');fl.className='radius-location-entries radius-factory-grid';
  const pagination=node('div','');pagination.className='radius-factory-pagination';
  const prevFactory=node('button','ก่อนหน้า'),nextFactory=node('button','ถัดไป'),factoryPageLabel=node('span','');prevFactory.type=nextFactory.type='button';
- pagination.append(prevFactory,factoryPageLabel,nextFactory);const factoryHelp=node('p','กดรายละเอียดผู้ประกอบการเพื่อดูข้อมูลกิจการ เบอร์ติดต่อ และทรัพยากรตามแผนของนิคมฯ');factoryHelp.className='operator-list-help';factoryList.append(fh,factoryStatus,factoryHelp,fl,pagination);
+ pagination.append(prevFactory,factoryPageLabel,nextFactory);const factoryHelp=node('p','กดรายละเอียดผู้ประกอบการเพื่อดูข้อมูลกิจการและเบอร์ติดต่อ');factoryHelp.className='operator-list-help';factoryList.append(fh,factoryStatus,factoryHelp,fl,pagination);
  let factoryPageInRadius=0,factoryEstateFilter=null;const factoryPageSize=16;
  prevFactory.onclick=()=>{if(factoryPageInRadius>0){factoryPageInRadius--;drawFactories();}};nextFactory.onclick=()=>{factoryPageInRadius++;drawFactories();};
  function drawFactories(){
@@ -2245,7 +2230,7 @@ function renderOverviewFactoryDirectory(force=false){
   pagination.hidden=pages<=1;page.textContent=(overviewFactoryPage+1)+' / '+pages;prev.disabled=overviewFactoryPage===0;next.disabled=overviewFactoryPage>=pages-1;
  }
  prev.onclick=()=>{if(overviewFactoryPage>0){overviewFactoryPage--;draw();}};next.onclick=()=>{if(overviewFactoryPage<pages-1){overviewFactoryPage++;draw();}};
- const help=node('p','ค้นหาจุดและกำหนดรัศมีเพื่อดูโรงงานข้างเคียงตามระยะทาง · กดรายละเอียดผู้ประกอบการเพื่อดูข้อมูลกิจการและทรัพยากรตามแผน');help.className='operator-list-help';list.append(status,help,grid,pagination);host.replaceChildren(list);draw();
+ const help=node('p','ค้นหาจุดและกำหนดรัศมีเพื่อดูโรงงานข้างเคียงตามระยะทาง · กดรายละเอียดผู้ประกอบการเพื่อดูข้อมูลกิจการและเบอร์ติดต่อ');help.className='operator-list-help';list.append(status,help,grid,pagination);host.replaceChildren(list);draw();
 }
 window.addEventListener('risk-overview-factory-ready',()=>renderOverviewFactoryDirectory());
 
@@ -2867,7 +2852,7 @@ function bindExpandedDetails(){
  $('factoryDetailSearch').oninput=()=>{factoryPage=0;renderFactoryDetails()};$('riskMultiGroup').onchange=()=>{factoryPage=0;renderFactoryDetails()};
 
  $('planSearch').oninput=renderPlanDetails;
- json('./data/estate-emergency-equipment-2026.json').then(data=>{detailPlans=Array.isArray(data.records)?data:null;}).catch(()=>{detailPlans=null;}).finally(()=>{renderPlanDetails();renderRiskAnalytics();window.dispatchEvent(new CustomEvent('risk-factory-plan-ready'));});
+ json('./data/estate-emergency-equipment-2026.json').then(data=>{detailPlans=Array.isArray(data.records)?data:null;}).catch(()=>{detailPlans=null;}).finally(()=>{renderPlanDetails();renderRiskAnalytics();});
  renderExpandedDetails();
 }
 
@@ -8142,22 +8127,15 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-detail-line:first-child{grid-column:1/-1!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-detail-line span{font:500 11px/1.35 Sarabun,system-ui,sans-serif!important;color:#4F4665!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-detail-line strong{font:600 12px/1.45 Sarabun,system-ui,sans-serif!important;color:#1D1918!important;white-space:normal!important;overflow-wrap:anywhere!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-risk-context,html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-equipment{display:grid!important;gap:5px!important;min-width:0!important;border-radius:10px!important;padding:10px!important;background:#F7F5FB!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-risk-context>strong{font:650 13px/1.4 Sarabun,system-ui,sans-serif!important;color:#513A7C!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-risk-context p{font-weight:600!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-detail-panel :is(.operator-equipment-note,.operator-source-note,.operator-risk-context small){font:500 11px/1.4 Sarabun,system-ui,sans-serif!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-equipment{background:#F3F7EF!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-equipment-list{display:block!important;background:#FFFFFF!important;border-radius:8px!important;border:1px solid #DCE6D1!important;padding:7px!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-equipment-list summary{font:650 12px/1.45 Sarabun,system-ui,sans-serif!important;color:#365A23!important;cursor:pointer!important;padding:2px!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-equipment-list ul{display:grid!important;gap:0!important;padding:0!important;margin:7px 0 0!important;list-style:none!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-equipment-list li{display:grid!important;gap:3px!important;border-top:1px solid #E8EDE4!important;padding:7px 2px!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-equipment-list li>div{display:flex!important;justify-content:space-between!important;gap:7px!important;align-items:baseline!important;flex-wrap:wrap!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-equipment-list li :is(strong,b){font:600 12px/1.35 Sarabun,system-ui,sans-serif!important;color:#1D1918!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-equipment-list li small{font-size:11px!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-tag.twelve{background:#DFF2F1!important;color:#1D1918!important;border-left:3px solid #359E9B!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-tag.psm{background:#FCF3CE!important;color:#1D1918!important;border-left:3px solid #F2C230!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-tag.fire{background:#FEE3DD!important;color:#1D1918!important;border-left:3px solid #E82800!important;}
   @container(max-width:460px){html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-detail-grid{grid-template-columns:minmax(0,1fr)!important;}html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-detail-panel{padding:8px!important;}}
+
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-risk-context{display:grid!important;gap:5px!important;min-width:0!important;border-radius:10px!important;padding:10px!important;background:#F7F5FB!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .operator-detail-panel :is(.operator-source-note,.operator-risk-context small){font:500 11px/1.4 Sarabun,system-ui,sans-serif!important;}
 
 }
 </style>
