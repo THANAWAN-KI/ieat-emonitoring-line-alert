@@ -7212,6 +7212,29 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     }
   }
 
+  /* Center the search group in its main panel; only the two marked field captions turn black. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar label:is([for="riskLocationQuery"],[for="riskSearchRadius"]){
+    color:#1D1918!important;-webkit-text-fill-color:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch>.rws-content{
+    align-content:center!important;justify-items:stretch!important;padding-block:10px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #filters{
+    width:100%!important;max-width:100%!important;align-self:center!important;margin-inline:auto!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar{
+    width:100%!important;max-width:100%!important;margin-inline:auto!important;align-self:center!important;
+  }
+  /* The old analysis controls are hidden; an empty wrapper must not create a phantom grid row. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch>.rws-content>.risk-buffer-tools:not(:has(#riskBufferResult:not(:empty),#riskNearest:not(:empty))){
+    display:none!important;
+  }
+  @media screen and (min-width:901px){
+    html body.risk-workspace #riskWorkspaceSidebar #rwsSearch:has(+ #rwsSupport){
+      margin-block-end:-12px!important;
+    }
+  }
+
 }
 </style>
 </body></html>
