@@ -6414,6 +6414,30 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskLocationQuery{padding-left:35px!important;}
   }
 
+  /* Full-width white floating search surface, without the three action glyphs. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch>.rws-content{
+    width:100%!important;max-width:none!important;background:#fff!important;border:0!important;border-radius:19px!important;
+    box-shadow:0 5px 10px rgba(0,0,0,.11),0 1px 3px rgba(0,0,0,.035)!important;
+    padding:12px 12px!important;box-sizing:border-box!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset) :is(svg,.risk-action-line-icon){display:none!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset){gap:0!important;}
+  @media screen and (min-width:901px){
+    html body.risk-workspace #riskWorkspaceSidebar #rwsSearch{
+      --search-extra:calc(clamp(18px,2.3vw,44px) - 8px);
+      width:calc(100% + 2 * var(--search-extra))!important;max-width:none!important;
+      margin-inline:calc(-1 * var(--search-extra))!important;box-sizing:border-box!important;
+    }
+    @container(min-width:440px){
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar{
+        grid-template-columns:minmax(0,1fr) minmax(126px,148px) max-content!important;gap:8px!important;
+      }
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset){
+        min-width:70px!important;padding-inline:13px!important;
+      }
+    }
+  }
+
   /* Support directory: the same soft lavender/cyan action system as Search, PNG and Home. */
   html body.risk-workspace #riskWorkspaceSidebar :is(#rwsSupport,#rwsContacts){
     --support-accent:#705C9C;--support-line:#E7E4EE;--support-gradient:linear-gradient(110deg,#9B88C8 0%,#9D9FD1 55%,#8FC7DA 100%);
