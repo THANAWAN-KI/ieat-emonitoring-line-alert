@@ -3070,7 +3070,8 @@ async function captureMap(){
  const original=el.style.cssText,center=map.getCenter(),zoom=map.getZoom(),bounds=map.getBounds(),captureBasemap=q('#basemap')?.value;
  const set=(k,v)=>el.style.setProperty(k,v,'important');
  const scopeAtCapture=radiusVisualScope,baseAtCapture=baseRenderRevision,gl=baseReliefVector,cpu=baseVectorCanvasLayer,normalGLRatio=gl?.getPixelRatio?.(),normalRetina=L.Browser.retina;
- const highResOK=()=>!cpu||qa('canvas.leaflet-tile-loaded,canvas[data-rendered="1"]',el).some(tile=>tile.width>=parseFloat(tile.style.width)*OUTPUT_SCALE&&(tile.classList.contains('rm-relief-vector-tile')||tile.classList.contains('rm-osmsoft-tile')));
+ const highResOK=()=>!cpu||qa('canvas.leaflet-tile-loaded,canvas[data-rendered="1"]',el).some(tile=>tile.width>=Math.max(1,parseFloat(tile.style.width)||256)*OUTPUT_SCALE&&(tile.classList.contains('rm-relief-vector-tile')||tile.classList.contains('rm-osmsoft-tile')));
+ const reportTilesReady=()=>qa('.leaflet-tile',el).filter(tile=>tile.getBoundingClientRect().width>0&&tile.getBoundingClientRect().height>0).every(tile=>tile.tagName==='IMG'?tile.complete&&tile.naturalWidth>0:tile.tagName==='CANVAS'?tile.dataset.finished==='1'&&(tile.classList.contains('rm-relief-vector-tile')?tile.dataset.rendered==='1':true):true);
  try{
   map.stop();map.closePopup();
   // Paint vector features and labels at export density before copying pixels.
@@ -3083,21 +3084,46 @@ async function captureMap(){
   gl?.triggerRepaint?.();
   await paint();await wait(900);
   const deadline=Date.now()+14000;
-  while(Date.now()<deadline&&(!highResOK()||activeRequests.size||(captureBasemap==='osmrelief'&&baseReliefVector&&!baseReliefVector.areTilesLoaded())||qa('img.leaflet-tile',el).some(im=>!im.complete)||qa('canvas.leaflet-tile:not(.leaflet-tile-loaded)',el).some(c=>!c.dataset.finished)))await wait(350);
+  while(Date.now()<deadline&&(!highResOK()||activeRequests.size||(captureBasemap==='osmrelief'&&baseReliefVector&&!baseReliefVector.areTilesLoaded())||!reportTilesReady()))await wait(350);
   await paint();
   if(radiusVisualScope!==scopeAtCapture)throw Error('พื้นที่วิเคราะห์เปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
   if(q('#basemap')?.value!==captureBasemap||baseRenderRevision!==baseAtCapture)throw Error('แผนที่พื้นฐานเปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
-  if(!highResOK())throw Error('ภาพแผนที่ความละเอียดสูงยังโหลดไม่ครบ กรุณาลองใหม่');
+  if(!highResOK()||!reportTilesReady())throw Error('ภาพแผนที่พื้นฐานยังโหลดไม่ครบ กรุณาลองใหม่');
   if(!baseLoaded&&captureBasemap!=='plain')throw Error('แผนที่รายงานยังโหลดไม่เสร็จ กรุณาลองใหม่');
   if(captureBasemap==='osmrelief'&&baseReliefVector&&!baseReliefVector.areTilesLoaded())throw Error('แผนที่ Relief ในรายงานยังโหลดไม่ครบ กรุณาลองใหม่');
-  const images=qa('canvas:not([data-html2canvas-ignore])',el).map(c=>{try{return c.width&&c.height?c.toDataURL('image/png'):null}catch(e){throw Error('ไม่สามารถอ่านชั้นภาพแผนที่ได้ กรุณาเปลี่ยนแผนที่พื้นฐานแล้วลองใหม่')}});
+  // Safari can omit Leaflet canvas tiles from html2canvas: compose visible basemap
+  // pixels separately from the transparent GIS overlay in the same map viewport.
   const actualW=el.clientWidth,actualH=el.clientHeight;
-  const canvas=await html2canvas(el,{scale:OUTPUT_SCALE,width:actualW,height:actualH,backgroundColor:'#E9EEF0',useCORS:true,allowTaint:false,logging:false,windowWidth:Math.max(innerWidth,MAPW+20),windowHeight:Math.max(innerHeight,MAPH+20),scrollX:0,scrollY:0,imageTimeout:15000,onclone:doc=>{
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.round(actualW*OUTPUT_SCALE);canvas.height=Math.round(actualH*OUTPUT_SCALE);
+  const baseCtx=canvas.getContext('2d');
+  baseCtx.setTransform(OUTPUT_SCALE,0,0,OUTPUT_SCALE,0,0);
+  baseCtx.fillStyle='#F5F6F3';baseCtx.fillRect(0,0,actualW,actualH);
+  const mapRect=el.getBoundingClientRect();
+  const renderedTiles=qa('.leaflet-tile-pane .leaflet-tile, .leaflet-riskReliefTerrain-pane .leaflet-tile',el);
+  let painted=0;
+  for(const tile of renderedTiles){
+   if(tile.tagName!=='CANVAS'&&tile.tagName!=='IMG')continue;
+   if(tile.tagName==='IMG'&&(!tile.complete||!tile.naturalWidth))continue;
+   const box=tile.getBoundingClientRect(),x=box.left-mapRect.left,y=box.top-mapRect.top;
+   if(box.width<=0||box.height<=0||x>=actualW||y>=actualH||x+box.width<=0||y+box.height<=0)continue;
+   try{
+    baseCtx.globalAlpha=Number.isFinite(parseFloat(getComputedStyle(tile).opacity))?parseFloat(getComputedStyle(tile).opacity):1;
+    baseCtx.drawImage(tile,x,y,box.width,box.height);painted++;
+   }catch(e){console.warn('Report basemap tile capture',e);}
+  }
+  baseCtx.globalAlpha=1;
+  if(!painted&&captureBasemap!=='plain')throw Error('ไม่สามารถสร้างภาพแผนที่พื้นฐานได้ กรุณาเลือกแผนที่ถนนแล้วลองใหม่');
+  const images=qa('canvas:not([data-html2canvas-ignore])',el).map(c=>{try{return c.width&&c.height?c.toDataURL('image/png'):null}catch(e){return null}});
+  const overlayCanvas=await html2canvas(el,{scale:OUTPUT_SCALE,width:actualW,height:actualH,backgroundColor:null,useCORS:true,allowTaint:false,logging:false,windowWidth:Math.max(innerWidth,MAPW+20),windowHeight:Math.max(innerHeight,MAPH+20),scrollX:0,scrollY:0,imageTimeout:15000,onclone:doc=>{
    const target=doc.getElementById('map');if(!target)return;
-   qa('.leaflet-control',target).forEach(c=>{if(!c.classList.contains('leaflet-control-scale')&&!c.classList.contains('leaflet-control-attribution'))c.style.setProperty('display','none','important')});
-   qa('.leaflet-popup,.leaflet-tooltip,.rws-map-risk-tabs,.rws-map-summary-legend,.leaflet-googlePlacesResults-pane,.emcc-google-attribution',target).forEach(c=>c.style.setProperty('display','none','important'));
+   target.style.setProperty('background','transparent','important');
+   qa('.leaflet-control',target).forEach(c=>c.style.setProperty('display','none','important'));
+   qa('.leaflet-tile-pane,.leaflet-riskReliefTerrain-pane,.leaflet-popup,.leaflet-tooltip,.rws-map-risk-tabs,.rws-map-summary-legend,.leaflet-googlePlacesResults-pane,.emcc-google-attribution',target).forEach(c=>c.style.setProperty('display','none','important'));
    qa('canvas:not([data-html2canvas-ignore])',target).forEach((c,i)=>{if(!images[i])return;const im=doc.createElement('img');im.src=images[i];im.className=c.className;im.style.cssText=c.style.cssText;im.style.width=c.style.width||c.getBoundingClientRect().width+'px';im.style.height=c.style.height||c.getBoundingClientRect().height+'px';c.replaceWith(im);});
   }});
+  baseCtx.setTransform(1,0,0,1,0,0);
+  baseCtx.drawImage(overlayCanvas,0,0,canvas.width,canvas.height);
   if(radiusVisualScope!==scopeAtCapture||baseRenderRevision!==baseAtCapture)throw Error('พื้นที่หรือแผนที่เปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
   if(!canvas.width||!canvas.height)throw Error('แผนที่ไม่มีภาพ');
   const ctx=canvas.getContext('2d'),samples=new Set();let dark=0,n=0;for(let y=1;y<12;y++)for(let x=1;x<20;x++){const p=ctx.getImageData(Math.floor(canvas.width*x/20),Math.floor(canvas.height*y/12),1,1).data;samples.add([p[0],p[1],p[2]].join(','));if(p[0]+p[1]+p[2]<40)dark++;n++;}
