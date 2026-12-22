@@ -7164,7 +7164,13 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   }
   @media screen and (max-width:900px){
     html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view="search"],[data-rws-view="overview"]) #riskWorkspaceSidebar{
-      padding-top:2px!important;
+      padding-top:0!important;
+    }
+    html body.risk-workspace #riskWorkspaceSidebar #rwsSearch:has(+ #riskMobileJump){
+      margin-block-end:-4px!important;
+    }
+    html body.risk-workspace #riskWorkspaceSidebar #riskMobileJump:has(+ #rwsSupport){
+      margin-block-end:-4px!important;
     }
   }
 
