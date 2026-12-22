@@ -6352,7 +6352,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   #map .rm-radius-label-text::after{content:"";position:absolute;left:25%;top:100%;border:5px solid transparent;border-top-color:#181818;border-bottom:0}
   body.risk-workspace #map :is(.leaflet-control-zoom a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control){
     border-radius:50%!important;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(244,250,248,.75))!important;
-    border:1px solid rgba(255,255,255,.95)!important;color:#9C458F!important;--map-ink:#9C458F!important;
+    border:1px solid rgba(255,255,255,.95)!important;color:#A83B16!important;--map-ink:#A83B16!important;
     box-shadow:inset 0 1px 2px #ffffff,0 3px 9px #243B3526!important;
     backdrop-filter:blur(12px) saturate(1.18)!important;-webkit-backdrop-filter:blur(12px) saturate(1.18)!important;outline:0!important;
   }
@@ -6360,27 +6360,28 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   body.risk-workspace #map :is(.leaflet-control-zoom a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control)>svg,
   body.risk-workspace #map :is(.leaflet-control-zoom a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control)>svg :is(g,path,rect,circle,line,polyline,polygon){color:inherit!important;stroke:currentColor!important}
   body.risk-workspace #map :is(.leaflet-control-zoom a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control):hover{
-    background:linear-gradient(145deg,#fff,#F3E4F1)!important;color:#9C458F!important
+    background:linear-gradient(145deg,#fff,#FDECE3)!important;color:#A83B16!important
   }
   body.risk-workspace #map :is(.leaflet-control-zoom a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control):is([aria-pressed="true"],[aria-expanded="true"]),
   body.risk-workspace:has(#emccPlacesPanel:not([hidden])) #map [data-quick-tool="places"],
   body.risk-workspace #map .leaflet-control-layers-expanded .leaflet-control-layers-toggle{
-    background:linear-gradient(145deg,#F1E1EF,#E8CBE3)!important;color:#9C458F!important;--map-ink:#9C458F!important;
-    box-shadow:inset 0 1px 2px #ffffffb3,0 3px 8px #9C458F36!important;border-color:#EFDFED!important;
+    background:linear-gradient(145deg,#FDECD9,#F5D7C7)!important;color:#A83B16!important;--map-ink:#A83B16!important;
+    box-shadow:inset 0 1px 2px #ffffffb3,0 3px 8px #A83B1636!important;border-color:#F3D9C9!important;
   }
   body.risk-workspace #map .rws-map-risk-tabs{
     background:rgba(245,248,244,.83)!important;border:1px solid #ffffffb3!important;
     backdrop-filter:blur(12px)!important;box-shadow:0 2px 8px #293A3020!important;border-radius:999px!important;
   }
   body.risk-workspace #map .rws-map-risk-tabs button{
-    background:transparent!important;color:#9C458F!important;border:0!important;
+    background:transparent!important;color:#1D1918!important;border:0!important;
     box-shadow:none!important;border-radius:999px!important;outline:0!important;
   }
+  body.risk-workspace #map .rws-map-risk-tabs button:not([aria-pressed="true"]):hover{color:#A83B16!important;}
   body.risk-workspace #map .rws-map-risk-tabs button[aria-pressed="true"]{
-    background:rgba(255,255,255,.96)!important;color:#9C458F!important;font-weight:700!important;
-    box-shadow:inset 0 1px 1px #fff,0 2px 5px #9C458F22!important;
+    background:rgba(255,255,255,.96)!important;color:#A83B16!important;font-weight:700!important;
+    box-shadow:inset 0 1px 1px #fff,0 2px 5px #A83B1622!important;
   }
-  body.risk-workspace #map :is(.leaflet-control-zoom a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rws-map-risk-tabs button):focus-visible{outline:2px solid #9C458F!important;outline-offset:2px!important}
+  body.risk-workspace #map :is(.leaflet-control-zoom a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rws-map-risk-tabs button):focus-visible{outline:2px solid #A83B16!important;outline-offset:2px!important}
 }
 </style>
 </body></html>
