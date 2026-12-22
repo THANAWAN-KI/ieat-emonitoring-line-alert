@@ -6181,6 +6181,23 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
 </script>
 <style id="riskmap-reference-dec22">
 @layer riskReferenceDec22 {
+  /* Edge-to-edge GIS pane below the fixed dashboard header. Preserve mobile flow. */
+  @media screen and (min-width:901px){
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace{
+      padding:0!important;gap:0!important;margin:0!important;
+      grid-template-rows:minmax(0,1fr)!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace[data-panel="open"]{
+      grid-template-columns:minmax(0,55fr) minmax(0,45fr)!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace[data-panel="open"] #riskWorkspaceLeft{
+      padding:10px 8px 10px 10px!important;box-sizing:border-box!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace :is(#riskWorkspaceMap,#riskWorkspaceMap #coverageMap,#riskWorkspaceMap .map-wrap,#riskWorkspaceMap #map){
+      border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceMap{width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;}
+  }
   #map .leaflet-control-layers input[type="checkbox"], #map .leaflet-control-layers input[type="radio"]{accent-color:#21865C!important;}
   /* Keep all layer-menu labels black, including enabled layers and zoom hints. */
   #map .leaflet-control-layers :is(.leaflet-control-layers-list,label,label span,.risk-layer-scale-hint){color:#000000!important;}
