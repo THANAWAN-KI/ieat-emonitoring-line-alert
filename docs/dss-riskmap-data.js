@@ -171,7 +171,7 @@
   return icons[id]||icons.environment;
  }
  // Use a non-WebGL visual map on touch/mobile screens while the ArcGIS engine continues to query and analyze.
- function createEmergencyMobileDisplay(view){
+ function createEmergencyMobileDisplay(view,arcMap,sources){
    if(!window.L||!persistentEmergencyMap()||!matchMedia('(max-width: 999px), (pointer: coarse)').matches)return null;
    const host=$('coverageMapView');if(!host)return null;
    const surface=el('div');surface.className='emcc-mobile-raster';
@@ -182,12 +182,125 @@
      const root='https://server.arcgisonline.com/ArcGIS/rest/services/';
      const rasterLayer=path=>L.tileLayer(root+path+'/MapServer/tile/{z}/{y}/{x}',{crossOrigin:'anonymous',attribution:'Tiles © Esri',maxZoom:20,maxNativeZoom:19,updateWhenIdle:true,keepBuffer:2});
      const streets=rasterLayer('World_Street_Map'),satellite=rasterLayer('World_Imagery'),topo=rasterLayer('World_Topo_Map');
-     streets.addTo(raster);L.control.layers({'แผนที่ถนน':streets,'ดาวเทียม':satellite,'ภูมิประเทศ':topo},{},{position:'topright'}).addTo(raster);
+     streets.addTo(raster);const layerControl=L.control.layers({'แผนที่ถนน':streets,'ดาวเทียม':satellite,'ภูมิประเทศ':topo},{},{position:'topright'}).addTo(raster);
      L.control.scale({position:'bottomleft',imperial:false}).addTo(raster);
      const resources=L.layerGroup().addTo(raster),incident=L.layerGroup().addTo(raster);
      let site=null,records=[],lastKey='',currentCircle=null,selectedMarker=null,wind=null;
      const safe=(label)=>el('span',String(label||''));
-     const refreshSize=()=>{raster.invalidateSize({pan:false});};
+     const layerEntries=new Map(),mobileFeatureObjects=new Map();
+     let layerGeneration=0,layerTimer=null;
+     const layerStatus=el('div');layerStatus.setAttribute('role','status');
+     layerStatus.style.cssText='position:absolute;top:8px;left:56px;right:58px;z-index:800;padding:5px 8px;border-radius:8px;background:#fffffff0;color:#2e4859;font-size:12px;pointer-events:none;box-shadow:0 1px 6px #143b5926';
+     layerStatus.textContent='กำลังเชื่อมต่อชั้นข้อมูล กนอ. …';surface.append(layerStatus);
+     const colorMap={business:'#004B8D',estate:'#006B79',hospital:'#0082CA',fire:'#CE1141',police:'#264B72',community:'#199051',hydrant:'#B55318',cctv:'#384C68',waterWatch:'#00788B',school:'#936710',aqm:'#426477',wqm:'#00788B',cem:'#526576',environment:'#467256',parcel:'#566B75',psm:'#E3B32C',twelve:'#2878B9'};
+     const knownFields=['ชื่อบริษัทภาษาไทย','สำนักงานนิคมฯ','นิคมอุตสาหกรรม','โรงพยาบาล','Name','name','StationTH','Type','ชื่อ','ชื่อสถานี','IEAT'];
+     const kindOf=(layer,attrs={})=>{
+       const source=sources.find(s=>s.layer===layer);
+       if(source)return source.kind==='communityRisk'?'community':source.kind;
+       const title=String(layer.title||'');
+       if(/e-monitoring/i.test(title)){let t=String(attrs.Type||'').toLowerCase();return /air|aqm/.test(t)?'aqm':/wqm/.test(t)?'wqm':/cem/.test(t)?'cem':'environment';}
+       if(/PSM/i.test(title))return 'psm';
+       if(/12 ประเภท/.test(title))return 'twelve';
+       if(/อัคคีภัยสูง/.test(title))return 'fire';
+       if(/แปลง|เขตประกอบการ/.test(title))return 'parcel';
+       if(/นิคมอุตสาหกรรม|ท่าเรือ/.test(title))return 'estate';
+       return 'environment';
+     };
+     const visibleLayer=layer=>layer.visible!==false&&(!layer.parent||layer.parent.visible!==false);
+     const layerColor=(layer,kind)=>{
+       let color=layer.renderer?.symbol?.outline?.color||layer.renderer?.symbol?.color;
+       if(layer.geometryType==='polygon'&&color?.toCss){try{return color.toCss(false);}catch{}}
+       return colorMap[kind]||'#526b75';
+     };
+     const iconFor=kind=>{
+       if(!officialEmergencyIcons)return null;
+       const height=['hydrant','cctv'].includes(kind)?23:31;
+       return L.icon({iconUrl:officialEmergencyIcons.url(kind),iconSize:[height*48/56,height],iconAnchor:[height*24/56,height*54/56],popupAnchor:[0,-height+3]});
+     };
+     function vectorFor(feature,layer,state){
+       const g=feature.geometry,a=feature.attributes||{},kind=kindOf(layer,a),color=layerColor(layer,kind);
+       if(!g)return;
+       const label=[...(state.fields||[]),layer.displayField,...knownFields].map(k=>a[k]).find(v=>typeof v==='string'&&v.trim())||layer.title||'ข้อมูล กนอ.';
+       let shape,coordinates;
+       if(g.type==='point'){
+         const lat=Number(g.latitude??g.y),lng=Number(g.longitude??g.x);if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)return;
+         coordinates=[lat,lng];const icon=iconFor(kind);
+         shape=icon?L.marker(coordinates,{icon}):L.circleMarker(coordinates,{radius:6,color:'#fff',fillColor:color,weight:1,fillOpacity:1});
+       }else if(g.type==='polygon'){
+         coordinates=(g.rings||[]).map(r=>r.filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])).map(([x,y])=>[y,x])).filter(r=>r.length>=3);
+         if(!coordinates.length)return;
+         shape=L.polygon(coordinates,{color,weight:1.5,fillColor:color,fillOpacity:kind==='parcel'?.08:.13});
+       }else if(g.type==='polyline'){
+         coordinates=(g.paths||[]).map(r=>r.map(([x,y])=>[y,x]));if(!coordinates.length)return;
+         shape=L.polyline(coordinates,{color,weight:1.5});
+       }else return;
+       const info=el('div');info.append(el('strong',label),el('div',layer.title||'ข้อมูล กนอ.'));
+       shape.bindPopup(info);
+       if(g.type==='point'&&raster.getZoom()>=17&& !['hydrant','cctv','business'].includes(kind))shape.bindTooltip(safe(label),{direction:'top',offset:[0,-24]});
+       shape.addTo(state.group);
+       return {type:g.type,coordinates,kind,color,label};
+     }
+     function discoverLayers(){
+       for(const layer of arcMap.allLayers.toArray()){
+         if(!['feature','geojson'].includes(layer.type)||!layer.title||layer.listMode==='hide'||layerEntries.has(layer.id))continue;
+         const source=sources.find(s=>s.layer===layer);
+         const state={layer,group:L.layerGroup(),fields:source?.fields||[],handle:null};
+         layerEntries.set(layer.id,state);layerControl.addOverlay(state.group,layer.title);
+         if(visibleLayer(layer))state.group.addTo(raster);
+         state.handle=layer.watch?.('visible',on=>{
+           if(on&&visibleLayer(layer)&&!raster.hasLayer(state.group))state.group.addTo(raster);
+           else if(!on&&raster.hasLayer(state.group))raster.removeLayer(state.group);
+           queueLayers();
+         });
+       }
+     }
+     function queueLayers(){clearTimeout(layerTimer);layerTimer=setTimeout(loadMapFeatures,230);}
+     async function loadMapFeatures(){
+       discoverLayers();
+       const revision=++layerGeneration,zoom=raster.getZoom(),bounds=raster.getBounds();
+       if(!bounds?.isValid())return;
+       const geom={type:'extent',xmin:bounds.getWest(),ymin:bounds.getSouth(),xmax:bounds.getEast(),ymax:bounds.getNorth(),spatialReference:{wkid:4326}};
+       const scale=591657527.59/Math.pow(2,zoom);
+       const active=[...layerEntries.values()].filter(state=>raster.hasLayer(state.group));
+       let loaded=0,errors=0,limited=0;
+       layerStatus.textContent='กำลังโหลดชั้นข้อมูล GIS …';
+       await Promise.allSettled(active.map(async state=>{
+         const {layer}=state;
+         const kind=kindOf(layer);
+         if((zoom<10&&kind!=='estate')||(layer.minScale&&scale>layer.minScale*1.35&&!(kind==='parcel'&&zoom>=14))||(layer.maxScale&&scale<layer.maxScale)){
+           if(revision===layerGeneration){state.group.clearLayers();mobileFeatureObjects.delete(layer.id);}return;
+         }
+         try{
+           await layer.load();
+           if(revision!==layerGeneration)return;
+           const fields=new Set((layer.fields||[]).map(f=>f.name));
+           const available=[...new Set([layer.objectIdField,layer.displayField,...state.fields,...knownFields])].filter(f=>f&&fields.has(f));
+           const query=layer.createQuery();
+           query.geometry=geom;query.spatialRelationship='intersects';query.returnGeometry=true;
+           query.outSpatialReference={wkid:4326};query.outFields=available.length?available:['*'];query.num=350;
+           if(zoom<13)query.maxAllowableOffset=.00008;
+           const result=await layer.queryFeatures(query);
+           if(revision!==layerGeneration||!raster.hasLayer(state.group))return;
+           state.group.clearLayers();
+           const features=[];
+           for(const item of result.features||[]){const feature=vectorFor(item,layer,state);if(feature)features.push(feature);}
+           mobileFeatureObjects.set(layer.id,features);loaded++;
+           if(result.exceededTransferLimit||features.length>=350)limited++;
+         }catch(error){if(revision===layerGeneration){errors++;state.group.clearLayers();mobileFeatureObjects.delete(layer.id);console.warn('Mobile layer:',layer.title,error);}}
+       }));
+       if(revision!==layerGeneration)return;
+       layerStatus.textContent='ชั้นข้อมูล GIS '+loaded+' ชั้น'+(errors?' · โหลดไม่ได้ '+errors+' ชั้น':'')+(limited?' · ซูมเข้าเพื่อดูข้อมูลเพิ่มเติม':'');
+       if(!loaded&&!errors)layerStatus.textContent='ซูมเข้าเพื่อดูตำแหน่งและชั้นข้อมูลเพิ่มเติม';
+       if(records.length)showResources(records);
+       selectedMarker?.bringToFront();
+     }
+     raster.on('overlayadd',event=>{const state=[...layerEntries.values()].find(s=>s.group===event.layer);if(state&&state.layer.visible===false)state.layer.visible=true;queueLayers();});
+     raster.on('overlayremove',event=>{const state=[...layerEntries.values()].find(s=>s.group===event.layer);if(state){state.group.clearLayers();mobileFeatureObjects.delete(state.layer.id);if(state.layer.visible!==false)state.layer.visible=false;}queueLayers();});
+     arcMap.allLayers.on('change',()=>{discoverLayers();queueLayers();});
+     raster.on('moveend zoomend',queueLayers);
+     discoverLayers();queueLayers();
+     
+     const refreshSize=()=>{raster.invalidateSize({pan:false});queueLayers();};
      if(window.ResizeObserver)new ResizeObserver(refreshSize).observe(host);
      requestAnimationFrame(refreshSize);
      const renderIncident=(point,label,km)=>{
@@ -200,11 +313,13 @@
        currentCircle.bindTooltip('รัศมีค้นหา '+km+' กม.');
        selectedMarker=L.circleMarker([site.lat,site.lng],{radius:8,color:'#fff',weight:2.5,fillColor:'#CE1141',fillOpacity:1}).addTo(incident);
        selectedMarker.bindTooltip(safe(site.label),{permanent:true,direction:'top',offset:[0,-10]});
-       raster.invalidateSize({pan:false});raster.fitBounds(currentCircle.getBounds(),{padding:[28,35],maxZoom:17,animate:false});
+       raster.invalidateSize({pan:false});raster.fitBounds(currentCircle.getBounds(),{padding:[28,35],maxZoom:17,animate:false});queueLayers();
      };
      const showResources=rows=>{
        records=rows.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lng));resources.clearLayers();
+       const pointKeys=new Set();for(const [id,list] of mobileFeatureObjects){if(!raster.hasLayer(layerEntries.get(id)?.group))continue;for(const item of list){if(item.type==='point')pointKeys.add(item.kind+'|'+item.coordinates.map(c=>c.toFixed(5)).join(','));}}
        for(const row of records){
+         const kind=row.category?.id==='communityRisk'?'community':row.category?.id;if(pointKeys.has(kind+'|'+[row.lat,row.lng].map(c=>c.toFixed(5)).join(',')))continue;
          const color=row.category?.color||'#24748a';
          const point=L.circleMarker([row.lat,row.lng],{radius:row.category?.id==='business'?4:6,fillColor:color,color:'#fff',weight:1.5,fillOpacity:.92});
          const info=el('div');info.append(el('strong',row.name),el('div',(row.category?.label||'ข้อมูลสนับสนุน')+' · '+(row.source||'ไม่ระบุแหล่งข้อมูล')));
@@ -236,6 +351,21 @@
          covered+=Math.max(0,Math.min(r.right,mapRect.right)-Math.max(r.left,mapRect.left))*Math.max(0,Math.min(r.bottom,mapRect.bottom)-Math.max(r.top,mapRect.top));
        }
        if(covered<mapRect.width*mapRect.height*.88)throw Error('แผนที่ภาพยังโหลดไม่ครบ กรุณารอสักครู่');
+       // Include the GIS feature layers that are actually visible in the mobile map.
+       for(const [id,features] of mobileFeatureObjects){
+         const state=layerEntries.get(id);if(!state||!raster.hasLayer(state.group))continue;
+         for(const feature of features){
+           const {type,coordinates,color,kind}=feature;
+           if(type==='point'){
+             const q=raster.latLngToContainerPoint(coordinates);if(q.x<0||q.y<0||q.x>mapRect.width||q.y>mapRect.height)continue;
+             ctx.beginPath();ctx.arc(q.x,q.y,['hydrant','cctv'].includes(kind)?4:6,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke();
+           }else{
+             ctx.beginPath();for(const ring of coordinates){ring.forEach((coord,i)=>{const q=raster.latLngToContainerPoint(coord);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});if(type==='polygon')ctx.closePath();}
+             if(type==='polygon'){ctx.save();ctx.globalAlpha=.11;ctx.fillStyle=color;ctx.fill('evenodd');ctx.restore();}
+             ctx.strokeStyle=color;ctx.lineWidth=1;ctx.stroke();
+           }
+         }
+       }
        const p=raster.latLngToContainerPoint([site.lat,site.lng]),bounds=currentCircle.getBounds();
        const edge=raster.latLngToContainerPoint([site.lat,bounds.getEast()]),rad=Math.abs(edge.x-p.x);
        ctx.beginPath();ctx.arc(p.x,p.y,rad,0,Math.PI*2);ctx.fillStyle='rgba(206,17,65,.055)';ctx.fill();ctx.strokeStyle='#CE1141';ctx.lineWidth=2;ctx.stroke();
@@ -270,7 +400,7 @@
   const factoryName='ชื่อบริษัทภาษาไทย', oldReg='เลขทะเบียนเดิม', newReg='เลขทะเบียนใหม่';
   const fields=[factoryName,'ชื่อบริษัทภาษาอังกฤษ',oldReg,newReg,'นิคมอุตสาหกรรม'];
   let origin=null,pin=null,name='',picking=false,searchId=0,nearbyId=0,auxiliaryId=0,selectedFactory=null;
-   const mobileRaster=createEmergencyMobileDisplay(view);
+   const mobileRaster=createEmergencyMobileDisplay(view,map,sources);
    if(mobileRaster){window.ieatCaptureMobileRaster=mobileRaster.capture;mobileRaster.onClick(p=>{if(picking)selectPlace(new Point({latitude:p.lat,longitude:p.lng}),'จุดเกิดเหตุที่ระบุบนแผนที่');});}
   async function loadFactoryReport(point,km){
     const report={rows:[],failed:false,company:name,km};
