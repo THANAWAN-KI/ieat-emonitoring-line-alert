@@ -7824,6 +7824,32 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     html body.risk-workspace>header.top.unified-header>.unified-brand-row>.page-heading{font-size:17px!important;}
   }
 
+  /* Final visual QA: remove inherited label-pill duplicates, keep a single icon, and align the three lower panels. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .risk-overview-bar-label{
+    display:block!important;background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;padding:0!important;margin:0!important;color:var(--group-ink)!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .risk-overview-bar-label svg{display:none!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .risk-overview-bar-label::before,
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .risk-overview-bar-label::after{content:none!important;}
+  html body.risk-workspace #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories>.rws-section-heading{
+    padding:0 1px 7px!important;margin:0!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories #riskRadiusFactoriesHost,
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories #riskRadiusFactoriesHost .radius-local-factories{
+    padding:0!important;margin:0!important;width:100%!important;max-width:none!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories #riskRadiusFactoriesHost .radius-factory-grid{
+    margin:0!important;padding:0!important;width:100%!important;max-width:none!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-map-button :is(svg,path,circle){color:inherit!important;stroke:currentColor!important;fill:none!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsResources #riskResourcePanel .risk-resource-table{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;gap:8px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsResources #riskResourcePanel .risk-resource-table :is(.risk-detail-search,#planCategories,#planDetailStatus){
+    margin:0!important;min-height:0!important;
+  }
+
 }
 </style>
 </body></html>
