@@ -6936,6 +6936,73 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-state]:not([data-support-state="ready"]) .risk-support-metric strong{font-size:11px!important;}
   }
 
+  /* Calm Windy-inspired palette: readable solid type, one primary action, selected-only gradient. */
+  html body.risk-workspace>header.top.unified-header>.unified-brand-row>.page-heading{
+    color:#7556A7!important;background:none!important;-webkit-text-fill-color:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset){
+    text-shadow:none!important;box-shadow:none!important;color:#246F70!important;
+    background:#E7F4F4!important;border:1px solid #CFE6E6!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskSearchAnalyze{
+    background:#227F7D!important;color:#fff!important;border-color:#227F7D!important;
+    box-shadow:0 3px 8px #227F7D30!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #reset{
+    background:#fff!important;color:#246F70!important;border-color:#CFE6E6!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#reset):is(:hover,:focus-visible):not(:disabled){
+    background:#D6EEEE!important;color:#205F60!important;border-color:#A9D7D7!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskSearchAnalyze:is(:hover,:focus-visible):not(:disabled){
+    background:#176B69!important;color:#fff!important;border-color:#176B69!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset):focus-visible{
+    outline:2px solid #258481!important;outline-offset:2px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid{
+    gap:8px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]){
+    --card-ink:#287F7B!important;--card-tint:#E7F5F5!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card{
+    min-height:86px!important;padding-block:10px!important;row-gap:3px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:not([data-support-selected="true"]) .risk-glass-label{
+    color:#20282E!important;background:none!important;-webkit-text-fill-color:currentColor!important;font-weight:600!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-state="ready"]:not([data-support-selected="true"]) .risk-support-metric strong{
+    color:#247A77!important;background:none!important;-webkit-text-fill-color:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:not([data-support-selected="true"]) .risk-glass-unit{
+    color:#68737C!important;background:none!important;-webkit-text-fill-color:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:not([data-support-selected="true"]) .support-card-symbol{
+    background:linear-gradient(145deg,#F1FAFA,#E6F4F5)!important;color:#287F7B!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:not([data-support-selected="true"]) .support-card-symbol svg{
+    color:#287F7B!important;stroke:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="false"]:hover{
+    background:#F4FAFA!important;box-shadow:0 4px 12px #287F7B24!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"]{
+    background:linear-gradient(115deg,#7556A7 0%,#527FA3 46%,#227F7D 100%)!important;
+    box-shadow:0 5px 13px #527FA34A,inset 0 1px 1px #FFFFFF40!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"]:focus-visible{
+    outline:2px solid #7556A7!important;outline-offset:2px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"] :is(.risk-glass-label,.risk-support-metric strong,.risk-glass-unit){
+    color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;
+  }
+  @media screen and (max-width:600px){
+    html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card{
+      min-height:82px!important;padding-block:9px!important;
+    }
+  }
+
   /* Two distinct desktop panes, with the map controls independent of the analysis panel. */
   @media screen and (min-width:901px){
     html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace{
