@@ -4275,7 +4275,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  }
  const railToggle=document.createElement('button');railToggle.type='button';railToggle.className='rws-rail-toggle';railToggle.title='เปิดหรือปิดแถบข้อมูล';railToggle.setAttribute('aria-label','เปิดหรือปิดแถบข้อมูล');railToggle.setAttribute('aria-controls','riskWorkspaceSidebar');railToggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';railToggle.setAttribute('aria-expanded',String(panelOpen));railToggle.onclick=()=>setPanel(!panelOpen);viewRail.prepend(railToggle);
  left.insertBefore(viewRail,sidebar);selectWorkspaceView('search',false);
- const searchInput=q('#riskLocationQuery');searchInput.removeAttribute('list');searchInput.placeholder='ค้นหานิคมฯ / โรงงาน / สถานที่ / พิกัด';q('#riskPickIncident').textContent='เลือกจุดบนแผนที่';q('#reset').textContent='ทั่วประเทศ';
+ const searchInput=q('#riskLocationQuery');searchInput.removeAttribute('list');searchInput.placeholder='ชื่อ / พิกัด';searchInput.title='ค้นหานิคมฯ / โรงงาน / สถานที่ / พิกัด';q('#riskPickIncident').textContent='เลือกจุดบนแผนที่';q('#reset').textContent='ทั่วประเทศ';
  const toolbar=document.createElement('div');toolbar.id='riskSearchToolbar';
  const actionRow=document.createElement('div');actionRow.id='riskActionRow';actionRow.setAttribute('role','group');actionRow.setAttribute('aria-label','เครื่องมือค้นหาและวิเคราะห์พื้นที่');
  for(const id of ['riskPickIncident','reset']){const button=q('#'+id);if(button)actionRow.append(button);}
@@ -6358,6 +6358,52 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
       html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationQuery,#riskSearchRadius){padding:7px 10px!important;}
       html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskSearchRadius{min-width:42px!important;}
     }
+  }
+
+  /* Reference capsules/composer and emerald Resolve-style actions. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch>.rws-content{
+    background:#fff!important;border:1px solid #E9E9E9!important;border-radius:20px!important;
+    box-shadow:0 2px 7px #00000008!important;padding:10px 9px!important;box-sizing:border-box!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(.risk-location-field,.risk-radius-field) label{
+    color:#252525!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskLocationQuery{
+    background-color:#F2F2F2!important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23252525' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.8' cy='10.8' r='6.4'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E")!important;
+    background-repeat:no-repeat!important;background-position:11px center!important;background-size:16px 16px!important;
+    color:#252525!important;border:1.5px solid #E7E7E7!important;border-radius:999px!important;
+    box-shadow:inset 0 1px 2px #00000005!important;padding:7px 9px 7px 33px!important;
+    height:46px!important;min-height:46px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskLocationQuery::placeholder{color:#6C6C6C!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskSearchRadius{
+    background:#fff!important;color:#252525!important;border:4px solid #F1F1F1!important;border-radius:999px!important;
+    box-shadow:0 0 0 1px #E7E7E7,0 2px 5px #0000000C!important;
+    font-weight:500!important;text-align:center!important;padding:4px 5px!important;
+    height:46px!important;min-height:46px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationQuery,#riskSearchRadius):focus{
+    outline:2px solid #087C51!important;outline-offset:1px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset){
+    background:linear-gradient(180deg,#00985F 0%,#007744 100%)!important;
+    border:1px solid #006B3F!important;color:#fff!important;
+    box-shadow:inset 0 1px 1px #FFFFFF24,0 2px 4px #006B3F13!important;
+    text-shadow:none!important;border-radius:999px!important;
+    height:46px!important;min-height:46px!important;font-weight:550!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset):is(:hover,:focus-visible):not(:disabled){
+    background:linear-gradient(180deg,#008D57,#006A3D)!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset):focus-visible{
+    outline:2px solid #007744!important;outline-offset:2px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset) svg{
+    color:inherit!important;stroke:currentColor!important;
+  }
+  @media screen and (max-width:600px){
+    html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskLocationQuery{padding-left:35px!important;}
   }
 
   /* Support directory: the same soft lavender/cyan action system as Search, PNG and Home. */
