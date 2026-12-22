@@ -3069,7 +3069,7 @@ async function captureMap(){
  riskCaptureStill=true;stopRiskCamera(true);riskRingMotion?.cancel();
  const original=el.style.cssText,center=map.getCenter(),zoom=map.getZoom(),bounds=map.getBounds(),captureBasemap=q('#basemap')?.value;
  const set=(k,v)=>el.style.setProperty(k,v,'important');
- const scopeAtCapture=radiusVisualScope,baseAtCapture=baseRenderRevision,gl=baseReliefVector,cpu=baseVectorCanvasLayer,normalGLRatio=gl?.getPixelRatio?.(),normalRetina=L.Browser.retina;
+ const scopeAtCapture=radiusVisualScope,baseAtCapture=baseRenderRevision,gl=baseReliefVector||baseLayer?._maplibreGL?.getMaplibreMap?.(),cpu=baseVectorCanvasLayer,normalGLRatio=gl?.getPixelRatio?.(),normalRetina=L.Browser.retina;
  const highResOK=()=>!cpu||qa('canvas.leaflet-tile-loaded,canvas[data-rendered="1"]',el).some(tile=>tile.width>=Math.max(1,parseFloat(tile.style.width)||256)*OUTPUT_SCALE&&(tile.classList.contains('rm-relief-vector-tile')||tile.classList.contains('rm-osmsoft-tile')));
  const reportTilesReady=()=>qa('.leaflet-tile',el).filter(tile=>tile.getBoundingClientRect().width>0&&tile.getBoundingClientRect().height>0).every(tile=>tile.tagName==='IMG'?tile.complete&&tile.naturalWidth>0:tile.tagName==='CANVAS'?tile.dataset.finished==='1'&&(tile.classList.contains('rm-relief-vector-tile')?tile.dataset.rendered==='1':true):true);
  try{
@@ -3084,13 +3084,13 @@ async function captureMap(){
   gl?.triggerRepaint?.();
   await paint();await wait(900);
   const deadline=Date.now()+14000;
-  while(Date.now()<deadline&&(!highResOK()||activeRequests.size||(captureBasemap==='osmrelief'&&baseReliefVector&&!baseReliefVector.areTilesLoaded())||!reportTilesReady()))await wait(350);
+  while(Date.now()<deadline&&(!highResOK()||activeRequests.size||(gl&&!gl.areTilesLoaded())||!reportTilesReady()))await wait(350);
   await paint();
   if(radiusVisualScope!==scopeAtCapture)throw Error('พื้นที่วิเคราะห์เปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
   if(q('#basemap')?.value!==captureBasemap||baseRenderRevision!==baseAtCapture)throw Error('แผนที่พื้นฐานเปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
   if(!highResOK()||!reportTilesReady())throw Error('ภาพแผนที่พื้นฐานยังโหลดไม่ครบ กรุณาลองใหม่');
   if(!baseLoaded&&captureBasemap!=='plain')throw Error('แผนที่รายงานยังโหลดไม่เสร็จ กรุณาลองใหม่');
-  if(captureBasemap==='osmrelief'&&baseReliefVector&&!baseReliefVector.areTilesLoaded())throw Error('แผนที่ Relief ในรายงานยังโหลดไม่ครบ กรุณาลองใหม่');
+  if(gl&&!gl.areTilesLoaded())throw Error('แผนที่เวกเตอร์ในรายงานยังโหลดไม่ครบ กรุณาลองใหม่');
   // Safari can omit Leaflet canvas tiles from html2canvas: compose visible basemap
   // pixels separately from the transparent GIS overlay in the same map viewport.
   const actualW=el.clientWidth,actualH=el.clientHeight;
@@ -3100,7 +3100,11 @@ async function captureMap(){
   baseCtx.setTransform(OUTPUT_SCALE,0,0,OUTPUT_SCALE,0,0);
   baseCtx.fillStyle='#F5F6F3';baseCtx.fillRect(0,0,actualW,actualH);
   const mapRect=el.getBoundingClientRect();
-  const renderedTiles=qa('.leaflet-tile-pane .leaflet-tile, .leaflet-riskReliefTerrain-pane .leaflet-tile',el);
+  // Terrain is below the street/label pane. Capture WebGL explicitly.
+   const basePanes=[map.getPane('riskReliefTerrain'),map.getPane('tilePane')].filter(Boolean);
+   const renderedTiles=basePanes.flatMap(p=>qa('.leaflet-tile',p));
+   const vectorSource=gl?.getCanvas?.();
+   if(gl&&(!vectorSource||!vectorSource.width||!vectorSource.height))throw Error('แผนที่เวกเตอร์ยังไม่พร้อม กรุณาลองใหม่');
   let painted=0;
   for(const tile of renderedTiles){
    if(tile.tagName!=='CANVAS'&&tile.tagName!=='IMG')continue;
@@ -3113,7 +3117,29 @@ async function captureMap(){
    }catch(e){console.warn('Report basemap tile capture',e);}
   }
   baseCtx.globalAlpha=1;
-  if(!painted&&captureBasemap!=='plain')throw Error('ไม่สามารถสร้างภาพแผนที่พื้นฐานได้ กรุณาเลือกแผนที่ถนนแล้วลองใหม่');
+  if(vectorSource){
+    // Copy during the render event, before WebGL can discard the drawing buffer.
+    const vectorFrame=await new Promise((resolve,reject)=>{
+     let settled=false;
+     const finish=(err,value)=>{if(settled)return;settled=true;clearTimeout(timer);gl.off('render',copy);err?reject(err):resolve(value);};
+     const copy=()=>{try{
+      const frame=document.createElement('canvas');frame.width=vectorSource.width;frame.height=vectorSource.height;
+      const f=frame.getContext('2d');f.drawImage(vectorSource,0,0);
+      const preview=document.createElement('canvas');preview.width=96;preview.height=64;
+      const p=preview.getContext('2d',{willReadFrequently:true});p.drawImage(frame,0,0,96,64);
+      const pixels=p.getImageData(0,0,96,64).data,colors=new Set();let visible=0;
+      for(let i=0;i<pixels.length;i+=4){if(pixels[i+3]>24){visible++;colors.add([pixels[i],pixels[i+1],pixels[i+2]].join(','));}}
+      if(visible<32||colors.size<3){gl.triggerRepaint();return;}
+      finish(null,frame);
+     }catch(error){finish(error);}};
+     const timer=setTimeout(()=>finish(Error('ไม่สามารถจับภาพแผนที่เวกเตอร์ได้ กรุณาเลือกแผนที่ถนนแล้วลองใหม่')),6000);
+     gl.on('render',copy);gl.triggerRepaint();
+    });
+    const box=vectorSource.getBoundingClientRect();
+    if(box.width<=0||box.height<=0)throw Error('ไม่พบขนาดแผนที่เวกเตอร์');
+    baseCtx.drawImage(vectorFrame,box.left-mapRect.left,box.top-mapRect.top,box.width,box.height);painted++;
+   }
+   if(!painted&&captureBasemap!=='plain')throw Error('ไม่สามารถสร้างภาพแผนที่พื้นฐานได้ กรุณาเลือกแผนที่ถนนแล้วลองใหม่');
   const images=qa('canvas:not([data-html2canvas-ignore])',el).map(c=>{try{return c.width&&c.height?c.toDataURL('image/png'):null}catch(e){return null}});
   const overlayCanvas=await html2canvas(el,{scale:OUTPUT_SCALE,width:actualW,height:actualH,backgroundColor:null,useCORS:true,allowTaint:false,logging:false,windowWidth:Math.max(innerWidth,MAPW+20),windowHeight:Math.max(innerHeight,MAPH+20),scrollX:0,scrollY:0,imageTimeout:15000,onclone:doc=>{
    const target=doc.getElementById('map');if(!target)return;
@@ -3140,7 +3166,7 @@ async function captureMap(){
  }finally{
   try{
    reportTileRatio=0;L.Browser.retina=normalRetina;
-   if(gl&&gl===baseReliefVector&&Number.isFinite(normalGLRatio)){try{gl.setPixelRatio?.(normalGLRatio);}catch(e){console.warn('Restore map pixel ratio',e);}}
+   if(gl&&baseRenderRevision===baseAtCapture&&Number.isFinite(normalGLRatio)){try{gl.setPixelRatio?.(normalGLRatio);}catch(e){console.warn('Restore map pixel ratio',e);}}
    el.style.cssText=original;await paint();map.invalidateSize({pan:false,animate:false});
    if(radiusVisualScope===scopeAtCapture)map.setView(center,zoom,{animate:false});
    if(cpu&&cpu===baseVectorCanvasLayer&&map.hasLayer(cpu))cpu.redraw();
