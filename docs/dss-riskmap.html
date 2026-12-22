@@ -6202,6 +6202,15 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
 </script>
 <style id="riskmap-reference-dec22">
 @layer riskReferenceDec22 {
+  /* Match the olive-green map reference for the two header actions only. */
+  html body.risk-workspace>header.top.unified-header>.unified-brand-row>:is(#riskOverviewPng,.risk-header-home){
+    background:#587C35!important;color:#FFFFFF!important;border-color:#587C35!important;
+  }
+  html body.risk-workspace>header.top.unified-header>.unified-brand-row>:is(#riskOverviewPng,.risk-header-home):is(:hover,:focus-visible){
+    background:#48672B!important;color:#FFFFFF!important;border-color:#48672B!important;
+  }
+  html body.risk-workspace>header.top.unified-header>.unified-brand-row>:is(#riskOverviewPng,.risk-header-home) :is(span,svg){color:inherit!important;}
+
   /* A lean white workspace with an icon rail and one active information section. */
   #riskWorkspaceViewRail{display:none!important}
   @media screen and (min-width:901px){
@@ -6315,7 +6324,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     }
     html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"])>header.top.unified-header>.unified-brand-row>.risk-header-action{
       position:absolute!important;top:calc(var(--risk-map-top-edge) + 4px)!important;margin:0!important;height:36px!important;min-height:36px!important;max-height:36px!important;max-width:none!important;padding:5px 9px!important;font:500 13px/1.2 Sarabun,system-ui,sans-serif!important;box-sizing:border-box!important;box-shadow:0 2px 9px #263A352b!important;
-      background:rgba(255,255,255,.94)!important;backdrop-filter:blur(12px)!important;
+      background:#587C35!important;color:#FFFFFF!important;border-color:#587C35!important;backdrop-filter:blur(12px)!important;
     }
     html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"])>header.top.unified-header>.unified-brand-row>#riskOverviewPng{
       right:calc(var(--risk-map-top-edge) + var(--risk-map-action-width) + var(--risk-map-action-gap))!important;width:var(--risk-map-action-width)!important;min-width:var(--risk-map-action-width)!important;
