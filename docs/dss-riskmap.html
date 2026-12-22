@@ -2485,7 +2485,7 @@ function drawReliefCanvas(ctx,w,coords,tile,parent,style){
 function reliefCanvasLayer(readers,style){
  const Grid=L.GridLayer.extend({_clampZoom(z){return L.GridLayer.prototype._clampZoom.call(this,Math.round(z));},createTile(coords,done){
   const c=document.createElement('canvas'),w=this.getTileSize().x;
-  c.width=c.height=Math.round(w*(reportTileRatio||Math.min(2,window.devicePixelRatio||1)));c.className='rm-relief-vector-tile';c.setAttribute('aria-hidden','true');
+  c.width=c.height=Math.round(w*(reportTileRatio||Math.min(3,Math.max(2,window.devicePixelRatio||1))));c.className='rm-relief-vector-tile';c.setAttribute('aria-hidden','true');
   (async()=>{
    const z=coords.z-1;let lastError;
    const ctx=c.getContext('2d');if(!ctx)throw Error('Canvas context unavailable');
@@ -2500,7 +2500,7 @@ function reliefCanvasLayer(readers,style){
   })().then(()=>{c.dataset.finished='1';done(null,c);},e=>{c.dataset.finished='1';if(reportTileRatio)console.warn('Report Relief tile',coords.z,coords.x,coords.y,e);done(e,c);});
   return c;
  }});
- return new Grid({pane:'tilePane',tileSize:512,minZoom:1,maxZoom:19,keepBuffer:1,attribution:osmReliefCredit});
+ return new Grid({pane:'tilePane',tileSize:512,minZoom:1,maxZoom:19,keepBuffer:3,updateWhenIdle:false,attribution:osmReliefCredit});
 }
 let baseRenderRevision=0,baseReliefVector=null,baseVectorCanvasLayer=null,reportTileRatio=0;
 function addOsmRelief(current,ready,failed){
@@ -2548,6 +2548,8 @@ function addOsmRelief(current,ready,failed){
     const gl=vector._maplibreGL?.getMaplibreMap?.();if(!gl){beginCanvas();return;}
     baseReliefVector=gl;
     gl.once('idle',()=>{if(!usingCanvas&&gl.getCanvas()?.width&&gl.isStyleLoaded())ready();});
+   // Render vector geometry at high pixel density where the renderer supports it.
+   if(typeof gl.setPixelRatio==='function'){try{gl.setPixelRatio(Math.min(3,Math.max(2,window.devicePixelRatio||1)));}catch(e){console.warn('Vector pixel ratio',e);}}
     gl.once('webglcontextlost',()=>{if(current()){baseLoaded=false;beginCanvas();}});
    }catch(error){console.warn('OpenStreetMap Relief Canvas fallback',error);beginCanvas();}
   };
@@ -3073,7 +3075,7 @@ function updateMapScaleHints(){if(!map)return;const z=map.getZoom();for(const ro
 
 function init(){if(mapOnly){document.body.append($('coverageMap'));$('provinceRiskMode').value='boundary';$('basemap').value='gray';}
 if(!window.L){$('mapLoading').textContent='เครื่องมือแผนที่ยังโหลดไม่สำเร็จ กรุณาโหลดหน้านี้ใหม่';return;}
- map=L.map('map',{preferCanvas:true,zoomControl:true,zoomSnap:.25,zoomDelta:.5,...(mapOnly?{maxZoom:19}:{})}).setView(mapOnly?[12.73,101.15]:[13.05,101.34],mapOnly?14.5:5);if(!mapOnly){fitThailand();map.on('dragstart boxzoomstart',()=>{if(riskFlight)stopRiskCamera();});map.getContainer().addEventListener('wheel',()=>{if(riskFlight)stopRiskCamera();},{passive:true,capture:true});}window.emccRiskPlacesMap=()=>map;window.emccRiskPlacesScope=()=>{
+ map=L.map('map',{preferCanvas:true,zoomControl:true,zoomSnap:.25,zoomDelta:.5,maxZoom:19}).setView(mapOnly?[12.73,101.15]:[13.05,101.34],mapOnly?14.5:5);if(!mapOnly){fitThailand();map.on('dragstart boxzoomstart',()=>{if(riskFlight)stopRiskCamera();});map.getContainer().addEventListener('wheel',()=>{if(riskFlight)stopRiskCamera();},{passive:true,capture:true});}window.emccRiskPlacesMap=()=>map;window.emccRiskPlacesScope=()=>{
  const active=radiusDashboard,estate=selectedEstate&&estateData.find(f=>normalize(f.properties?.['สำนักงานนิคมฯ'])===normalize(selectedEstate));
  const origin=active?.origin||incidentPoint||(estate&&representative(estate));
  const km=active?.km??Number($('riskSearchRadius')?.value||5);
@@ -7184,7 +7186,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   body.risk-workspace #emccPlacesPanel :is(gmp-place-search,gmp-place-details){--gmp-mat-font-family:Sarabun,system-ui,sans-serif!important}
   #map.rm-osmrelief.leaflet-container{background:#FFFFFF!important}
   #map.rm-osmrelief .leaflet-riskReliefTerrain-pane{opacity:.40!important;background:#fff!important}
-  #map.rm-osmrelief .leaflet-tile-pane{opacity:.91!important;filter:none!important}
+  #map.rm-osmrelief .leaflet-tile-pane{opacity:1!important;filter:none!important}
   #map .rm-radius-label-text{
     position:relative;white-space:nowrap;background:#181818!important;color:#fff!important;
     border:0!important;border-radius:999px!important;padding:8px 15px!important;
