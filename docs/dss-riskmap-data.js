@@ -1444,7 +1444,13 @@
  function createCoverageMap(){
   const host=$('coverageMapView'), status=$('coverageMapStatus');
   if(!host)return;
-  if(typeof window.require!=='function'){status.textContent='โหลดระบบแผนที่ไม่ได้';return;}
+  if(typeof window.require!=='function'){
+   // ArcGIS may arrive after the application code on slow/mobile connections.
+   const attempts=Number(host.dataset.arcgisInitAttempts||0);
+   if(attempts<30){host.dataset.arcgisInitAttempts=String(attempts+1);status.textContent='กำลังเชื่อมต่อระบบแผนที่ ArcGIS…';setTimeout(createCoverageMap,500);}
+   else status.textContent='ไม่สามารถโหลด ArcGIS ได้ กรุณาตรวจสอบการเชื่อมต่อแล้วโหลดหน้าใหม่';
+   return;
+  }
   window.require(['esri/Map','esri/views/MapView','esri/layers/FeatureLayer','esri/layers/GroupLayer','esri/widgets/LayerList','esri/widgets/Expand','esri/widgets/Home','esri/widgets/Legend','esri/layers/GraphicsLayer','esri/Graphic','esri/geometry/Circle','esri/widgets/Sketch/SketchViewModel','esri/layers/GeoJSONLayer','esri/widgets/DistanceMeasurement2D','esri/geometry/Point','esri/widgets/Compass'],
     (ArcMap,MapView,FeatureLayer,GroupLayer,LayerList,Expand,Home,Legend,GraphicsLayer,Graphic,Circle,SketchViewModel,GeoJSONLayer,DistanceMeasurement2D,Point,Compass)=>{
     // Reuse the fire report's map presentation and layers without changing the incident type.
@@ -2370,7 +2376,9 @@
   };
   return renderCoverage;
  }
- const renderCoverage=$('riskCoverage')?createCoverageOverview():null;
+ let renderCoverage=null;
+ try{if($('riskCoverage'))renderCoverage=createCoverageOverview();}
+ catch(error){console.error('Risk Map supporting panel initialization',error);const status=$('coverageIncidentStatus');if(status)status.textContent='ข้อมูลสนับสนุนบางส่วนยังไม่พร้อม แต่แผนที่สามารถใช้งานได้';}
 
  function render(){updateOptions();renderCoverage?.();$('inventory').replaceChildren();datasets.forEach(d=>{const card=el('button',null,'inventory-card'+(selected.type===d.id?' active':''));card.type='button';card.style.setProperty('--accent',window.ieatInventoryCardColors?.[d.id]||d.color);const count=visibleRows(d,false).length;const icon=el('i',null,'card-art');icon.innerHTML=window.ieatInventoryCardIcons?.[d.id]||window.ieatInventoryCardIcon||cardIcons[d.id];icon.setAttribute('aria-hidden','true');const main=el('div',null,'card-value');main.append(icon,el('strong',d.status==='loading'?'…':d.status==='error'?'—':number(count)));card.append(el('span',d.label,'card-label'),main,el('small',d.status==='loading'?'กำลังโหลด':d.status==='error'?'เชื่อมต่อไม่ได้':d.status==='partial'?'ข้อมูลยังไม่ครบ':cardUnits[d.id]));card.setAttribute('aria-pressed',String(selected.type===d.id));card.onclick=()=>{$('type').value=selected.type===d.id?'':d.id;changed();zoomCardData(d.id)};$('inventory').append(card)});
   const business=datasets.find(d=>d.id==='business'),rows=visibleRows(business,!(location.pathname.endsWith('/hub.html')&&(new URLSearchParams(location.search).get('view')||'hazard')==='hazard')); 
@@ -2469,7 +2477,12 @@ $('searchButton').onclick=()=>{clearTimeout(searchTimer);changed();zoomMatches(t
  document.querySelectorAll('.nav-tab').forEach(button=>button.onclick=()=>{document.querySelectorAll('.nav-tab').forEach(b=>b.classList.toggle('active',b===button));const page=button.dataset.page;$('riskDashboard').hidden=page!=='risk';$('otherPage').hidden=page==='risk';if(page!=='risk'){const paths={flood:'./flood-report.html?v=20261027-popup',drought:'./drought.html?v=20261023-water-security',pm25:'./pm25.html',earthquake:'./earthquake.html?v=20261020-sarabun-2'};if($('otherFrame').getAttribute('src')!==paths[page])$('otherFrame').src=paths[page];}});
  loadOperatingZones();
  window.addEventListener('ieat-dss-chemical-ready',schedule);
- render();createCoverageMap();(async()=>{const queue=[riskRegister,...datasets,...extraSupport];let next=0;async function worker(){while(next<queue.length)await load(queue[next++]);}await Promise.allSettled([worker(),worker(),worker()]);})();
+ if(document.documentElement.hasAttribute('data-emergency')){
+  // Start the ArcGIS viewport independently; a failure in cards/tables must not blank the emergency map.
+  try{createCoverageMap();}catch(error){console.error('Emergency ArcGIS map initialization',error);const status=$('coverageMapStatus');if(status)status.textContent='เปิดแผนที่ไม่สำเร็จ: '+(error.message||error);}
+  try{render();}catch(error){console.error('Emergency supporting data initial render',error);}
+ }else{render();createCoverageMap();}
+ (async()=>{const queue=[riskRegister,...datasets,...extraSupport];let next=0;async function worker(){while(next<queue.length)await load(queue[next++]);}await Promise.allSettled([worker(),worker(),worker()]);})();
 
 
  function symbolStyle(def,attributes){
