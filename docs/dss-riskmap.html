@@ -2659,6 +2659,7 @@ async function focusDirectoryEntry(e,status,card){
 function renderContactDetails(){
  const groups=supportDirectoryGroups(),unknown=groups.filter(g=>g.count===null),all=groups.flatMap(g=>g.rows);
  if(contactCategory&&!groups.some(g=>g.key===contactCategory))contactCategory='';
+ for(const card of document.querySelectorAll('#supportGlassSummary .support-glass-grid>button.risk-glass-card')){const selected=!!contactCategory&&(card.dataset.support||card.dataset.extraSupport)===contactCategory;card.dataset.supportSelected=String(selected);if(selected)card.setAttribute('aria-current','true');else card.removeAttribute('aria-current');}
  const group=groups.find(g=>g.key===contactCategory),shown=group?group.rows.slice():all;
  if(radiusDashboard)shown.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity)||a.name.localeCompare(b.name,'th'));
  const tabs=$('contactCategories'),previousTabScroll=tabs.scrollLeft,previousTabKey=tabs.dataset.selectedCategory,focusedTabKey=tabs.contains(document.activeElement)?document.activeElement.dataset.contactCategory:undefined;
@@ -6840,6 +6841,34 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   }
   html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-state]:not([data-support-state="ready"]) .risk-support-metric strong{
     color:#666B70!important;background:none!important;-webkit-text-fill-color:currentColor!important;
+  }
+
+  /* Highlight the single support category whose details are currently displayed. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="false"]{
+    background:#fff!important;border:0!important;box-shadow:0 4px 12px rgba(25,35,45,.075),0 1px 3px rgba(25,35,45,.035)!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="false"]:hover{
+    background:#F2F6FC!important;box-shadow:0 4px 10px #397A9B1F!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="false"] .support-card-symbol{
+    background:linear-gradient(145deg,#EEEAF8 0%,#E5F4F4 55%,#DCEAF3 100%)!important;box-shadow:none!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"]{
+    background:linear-gradient(110deg,#7867AA 0%,#387D8D 58%,#306D91 100%)!important;color:#fff!important;
+    border:0!important;box-shadow:0 5px 13px #397A9B45,inset 0 1px 1px #FFFFFF40!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"] :is(.risk-glass-label,.risk-support-metric strong,.risk-glass-unit){
+    color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;
+    text-shadow:0 1px 1px #29476B22!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"] .support-card-symbol{
+    color:#fff!important;background:rgba(255,255,255,.20)!important;border:0!important;box-shadow:none!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"] .support-card-symbol svg{
+    color:#fff!important;stroke:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-selected="true"]:focus-visible{
+    outline:2px solid #306D91!important;outline-offset:2px!important;
   }
 
   /* Two distinct desktop panes, with the map controls independent of the analysis panel. */
