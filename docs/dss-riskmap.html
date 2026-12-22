@@ -7428,6 +7428,71 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-card-name:hover{color:#A13E12!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows>p{color:#1D1918!important;}
 
+  /* Cohesive blue action family and measured, low-contrast section rhythm. */
+  html body.risk-workspace>header.top.unified-header>.unified-brand-row>.page-heading{
+    color:#35668E!important;background:none!important;-webkit-text-fill-color:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset){
+    background:#6B9CBF!important;border:1px solid #6B9CBF!important;color:#1D1918!important;
+    -webkit-text-fill-color:currentColor!important;box-shadow:none!important;text-shadow:none!important;
+    border-radius:999px!important;font-weight:600!important;
+    transition:background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset):is(:hover,:focus-visible):not(:disabled){
+    background:#5C8EB4!important;border-color:#5C8EB4!important;color:#1D1918!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset):focus-visible{
+    outline:2px solid #35668E!important;outline-offset:2px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch>.rws-content{
+    border-radius:14px!important;box-shadow:0 3px 10px #26394C0E!important;
+    border:1px solid #E8EDF1!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid{
+    gap:8px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card{
+    min-height:77px!important;padding-block:8px!important;border-radius:14px!important;row-gap:3px!important;
+    transition:background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:not([data-support-selected="true"]){
+    background:#FFFFFF!important;border:1.5px solid #E7ECEF!important;
+    box-shadow:0 2px 8px #26394C0C!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:not([data-support-selected="true"]):hover{
+    background:#F5FAF6!important;border-color:#C9DECE!important;box-shadow:0 2px 8px #26394C10!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-grid{
+    scrollbar-width:thin;scrollbar-color:#AEBEC9 transparent;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #riskWorkspaceSidebar{
+    scrollbar-width:thin;scrollbar-color:#AEBEC9 transparent;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-grid:not([tabindex]){
+    max-height:none!important;overflow-y:visible!important;
+  }
+  @media screen and (min-width:901px){
+    @container(min-width:440px){
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset){
+        width:78px!important;min-width:78px!important;flex:0 0 78px!important;padding-inline:8px!important;
+      }
+    }
+  }
+  @media screen and (max-width:600px){
+    html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset){
+      width:100px!important;min-width:100px!important;flex:0 0 100px!important;
+    }
+    html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card{
+      min-height:77px!important;
+    }
+  }
+  @media(prefers-reduced-motion:reduce){
+    html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset),
+    html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card{
+      transition:none!important;
+    }
+  }
+
 }
 </style>
 </body></html>
