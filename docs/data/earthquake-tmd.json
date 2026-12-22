@@ -3,13 +3,36 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-21T23:01:53.847818+00:00",
+    "fetchedAt": "2026-12-22T06:45:18.049239+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1797697857000,
-    "latestEvent": 1797866341000
+    "oldestEvent": 1797705332000,
+    "latestEvent": 1797904652000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17606",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.941,
+          20.031,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.9,
+        "place": "ประเทศเมียนมา",
+        "time": 1797904652000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17606",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17605",
@@ -210,29 +233,6 @@
         "place": "ประเทศเมียนมา",
         "time": 1797705332000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17597",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17596",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          96.845,
-          15.199,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.7,
-        "place": "ใกล้ชายฝั่งทางตอนใต้ของประเทศเมียนมา",
-        "time": 1797697857000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17596",
         "source": "TMD",
         "types": "",
         "detail": null,
