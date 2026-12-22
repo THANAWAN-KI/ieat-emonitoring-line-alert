@@ -6198,6 +6198,59 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     }
     html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceMap{width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;}
   }
+  /* The right-hand map starts at y=0. Header content stays over the left panel;
+     the two action buttons float over the map rather than reserving a white bar. */
+  @media screen and (min-width:901px){
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"]){
+      --risk-overlay-header-height:70px;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"])>header.top.unified-header{
+      position:absolute!important;top:0!important;left:0!important;right:0!important;
+      width:100%!important;height:var(--risk-overlay-header-height)!important;min-height:0!important;
+      background:linear-gradient(to right,#FEFEFE 0%,#FEFEFE 55%,transparent 55%,transparent 100%)!important;
+      border:0!important;box-shadow:none!important;backdrop-filter:none!important;z-index:1100!important;
+      overflow:visible!important;pointer-events:none!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"])>header.top.unified-header>.unified-brand-row{
+      position:static!important;width:55%!important;max-width:55%!important;
+      height:var(--risk-overlay-header-height)!important;min-height:0!important;padding:8px 24px!important;
+      background:transparent!important;border:0!important;box-shadow:none!important;gap:12px!important;overflow:visible!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"])>header.top.unified-header>.unified-brand-row>:is(a,button){
+      pointer-events:auto!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"]) #riskHeaderDateTime{
+      flex:1 1 auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;justify-content:flex-end!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"])>header.top.unified-header>.unified-brand-row>.risk-header-action{
+      position:absolute!important;top:12px!important;margin:0!important;min-height:40px!important;max-width:none!important;box-shadow:0 2px 9px #263A352b!important;
+      background:rgba(255,255,255,.94)!important;backdrop-filter:blur(12px)!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"])>header.top.unified-header>.unified-brand-row>#riskOverviewPng{
+      right:160px!important;width:140px!important;min-width:140px!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"])>header.top.unified-header>.unified-brand-row>.risk-header-home{
+      right:16px!important;width:130px!important;min-width:130px!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace[data-panel="open"] #riskWorkspaceLeft{
+      padding-top:calc(var(--risk-overlay-header-height) + 10px)!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace[data-panel="open"] #map .rws-map-risk-tabs{
+      top:calc(var(--risk-overlay-header-height) + 10px)!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace[data-panel="open"] #map .leaflet-top:is(.leaflet-right,.leaflet-left){
+      top:calc(var(--risk-overlay-header-height) + 55px)!important;
+    }
+  }
+  @media screen and (min-width:901px) and (max-width:1500px){
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"]){--risk-overlay-header-height:86px;}
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"])>header.top.unified-header>.unified-brand-row{
+      flex-wrap:wrap!important;align-content:center!important;gap:3px 10px!important;padding:8px 18px!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace[data-panel="open"]) #riskHeaderDateTime{
+      flex:1 1 100%!important;min-height:22px!important;justify-content:flex-start!important;
+    }
+  }
   #map .leaflet-control-layers input[type="checkbox"], #map .leaflet-control-layers input[type="radio"]{accent-color:#21865C!important;}
   /* Keep all layer-menu labels black, including enabled layers and zoom hints. */
   #map .leaflet-control-layers :is(.leaflet-control-layers-list,label,label span,.risk-layer-scale-hint){color:#000000!important;}
