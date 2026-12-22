@@ -4326,7 +4326,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
   {key:'factories',label:'รายชื่อโรงงาน',icon:'<path d="M3 21V10l6 4V9l6 4V4h5l1 17zM7 18h2m3 0h2m3 0h2"/>'},
   {key:'overview',label:'ภาพรวมทั้งหมด',icon:'<path d="M4 20V4m0 16h17M8 16v-4m4 4V8m4 8v-6m4 6V5"/>'}
  ];
- const viewForSection={rwsSearch:'search',rwsResults:'search',rwsSupport:'support',rwsContacts:'support',rwsRadiusFactories:'factories',rwsOverview:'overview',rwsResources:'overview'};
+ const viewForSection={rwsSearch:'search',rwsResults:'search',rwsSupport:'support',rwsContacts:'support',rwsRadiusFactories:'factories',rwsOverview:'overview'};
  const viewRail=document.createElement('nav');viewRail.id='riskWorkspaceViewRail';viewRail.setAttribute('aria-label','หมวดข้อมูล Risk Map');viewRail.setAttribute('data-html2canvas-ignore','true');
  function selectWorkspaceView(key,scroll=true){
   if(!workspaceViews.some(v=>v.key===key))return;main.dataset.rwsView=key;
@@ -4348,7 +4348,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  toolbar.append(filters.querySelector('.risk-location-field'),filters.querySelector('.risk-radius-field'),actionRow);
  filters.append(toolbar);
  for(const id of ['riskLocationStatus','riskLocationResults']){const node=q('#'+id);if(node)filters.append(node);}
- const visibleGroups=['rwsSearch','rwsSupport','rwsContacts','rwsRadiusFactories','rwsOverview','rwsResources','rwsResults'];
+ const visibleGroups=['rwsSearch','rwsSupport','rwsContacts','rwsRadiusFactories','rwsOverview','rwsResults'];
  for(const id of visibleGroups){if(sections[id])sidebar.append(sections[id]);}
  main.dataset.workspaceMode='gis';
  for(const [id,s] of Object.entries(sections))s.hidden=id!=='rwsRadiusFactories'&&!visibleGroups.includes(id);
@@ -4373,7 +4373,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
   const wasLoading=displayedScope?.loading;displayedScope=detail;const active=!!detail;
   main.dataset.analysisState=!detail?'idle':detail.loading?'loading':detail.error?'error':'ready';
   main.dataset.resultScope=active?'radius':'overview';
-  radiusIntro.hidden=!active;sections.rwsResources.hidden=false;collapseRepeatedLocation();
+  radiusIntro.hidden=!active;sections.rwsResources.hidden=true;collapseRepeatedLocation();
   radiusIntro.textContent=active?(detail.area||'จุดที่เลือก')+' · รัศมี '+detail.km+' กม.'+(detail.loading?' · กำลังวิเคราะห์…':detail.error?' · วิเคราะห์ไม่สำเร็จ':''):'';
   if(detail?.loading)revealMotion(radiusIntro,0,4);
   if(wasLoading&&!detail?.loading){for(const id of ['rwsContacts','rwsSupport','rwsRadiusFactories','rwsOverview'])transitions.get(sections[id])?.cancel();if(detail&&!detail.error)for(const [i,id] of ['rwsContacts','rwsSupport','rwsRadiusFactories','rwsOverview'].entries())revealMotion(sections[id],i*36);}
@@ -7870,6 +7870,11 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   }
   html body.risk-workspace #riskWorkspaceSidebar #rwsResources #riskResourcePanel .risk-resource-table :is(.risk-detail-search,#planCategories,#planDetailStatus){
     margin:0!important;min-height:0!important;
+  }
+
+  /* The DSS inventory is retained for data/report logic but omitted from the Risk Map workspace. */
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #riskWorkspaceSidebar #rwsResources{
+    display:none!important;
   }
 
 }
