@@ -7141,6 +7141,33 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     box-shadow:inset 0 1px 1px #fff,0 2px 5px #A83B1622!important;
   }
   body.risk-workspace #map :is(.leaflet-control-zoom a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rws-map-risk-tabs button):focus-visible{outline:2px solid #A83B16!important;outline-offset:2px!important}
+  /* Windy blue lettering on the five marked search labels and controls. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar label:is([for="riskLocationQuery"],[for="riskSearchRadius"]),
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset),
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset):is(:hover,:focus-visible):not(:disabled){
+    color:#35668E!important;-webkit-text-fill-color:currentColor!important;
+  }
+  /* Keep search near the heading and the first support cards, while preserving touch targets. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch>.rws-content{
+    padding-block:10px!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch:has(+ #rwsSupport){
+    margin-block-end:-5px!important;
+  }
+  @media screen and (min-width:901px){
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace:is([data-rws-view="search"],[data-rws-view="overview"])[data-panel="open"] #riskWorkspaceLeft{
+      padding-top:calc(var(--risk-overlay-header-height) + 4px)!important;
+    }
+    html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view="search"],[data-rws-view="overview"]) #riskWorkspaceSidebar{
+      padding-top:4px!important;
+    }
+  }
+  @media screen and (max-width:900px){
+    html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view="search"],[data-rws-view="overview"]) #riskWorkspaceSidebar{
+      padding-top:2px!important;
+    }
+  }
+
 }
 </style>
 </body></html>
