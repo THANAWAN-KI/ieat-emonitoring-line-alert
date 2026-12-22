@@ -2106,7 +2106,7 @@ async function runBuffer(){
  const paneName='riskRadiusOutline';if(!map.getPane(paneName)){map.createPane(paneName);map.getPane(paneName).style.zIndex=460;map.getPane(paneName).style.pointerEvents='none';}
  const circle=L.circle(origin,{radius,pane:paneName,color:'#171717',weight:1.8,opacity:1,fillColor:'#F1F3F5',fillOpacity:.04,interactive:false,className:'risk-analysis-ring'}).addTo(bufferLayer);
  const labelPoint=[circle.getBounds().getNorth(),origin[1]];radiusVisualScope.labelPoint=labelPoint;radiusVisualScope.bounds=circle.getBounds();
- const areaKm2=Math.PI*km*km;const label=node('span',new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:3}).format(areaKm2)+' km²');label.className='rm-radius-label-text';label.title='พื้นที่วงกลมโดยประมาณ · รัศมี '+km+' กม.';
+ const label=node('span',new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(km)+' km');label.className='rm-radius-label-text';label.title='รัศมีวิเคราะห์ '+km+' กม.';
  L.marker(labelPoint,{pane:'riskEstateLabels',interactive:false,keyboard:false,icon:L.divIcon({className:'rm-radius-label',html:label,iconSize:[112,26],iconAnchor:[56,13]})}).addTo(bufferLayer);
  if(mapOnly&&!incidentPoint){L.circleMarker(origin,{pane:paneName,radius:6,color:'#FFFFFF',weight:2.5,fillColor:'#222222',fillOpacity:1,interactive:false}).addTo(bufferLayer);}
  riskBounds(circle.getBounds(),{padding:[38,38]},.68);
