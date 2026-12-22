@@ -7877,6 +7877,18 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     display:none!important;
   }
 
+  /* Five consistent rank colors, in requested order; all chart lettering black. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .rws-rank-panel .rws-group-rank-row:nth-child(1) .rws-rank-column{background:#8564BA!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .rws-rank-panel .rws-group-rank-row:nth-child(2) .rws-rank-column{background:#359E9B!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .rws-rank-panel .rws-group-rank-row:nth-child(3) .rws-rank-column{background:#8DD5D8!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .rws-rank-panel .rws-group-rank-row:nth-child(4) .rws-rank-column{background:#719638!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .rws-rank-panel .rws-group-rank-row:nth-child(5) .rws-rank-column{background:#F2C230!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .rws-rank-panel,
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .rws-rank-panel :is(.rws-rank-heading,.rws-rank-heading small,.rws-rank-name,.rws-rank-count,.rws-group-rank>p){
+    color:#1D1918!important;-webkit-text-fill-color:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .rws-risk-tile .rws-rank-panel .rws-rank-heading small{opacity:1!important;}
+
 }
 </style>
 </body></html>
