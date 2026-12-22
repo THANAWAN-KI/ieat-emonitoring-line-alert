@@ -6307,6 +6307,59 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskActionRow{grid-column:1!important;grid-row:3!important;justify-content:flex-end!important;}
   }
 
+  /* Compact search toolbar: blue-to-green palette from the supplied map reference. */
+  html body.risk-workspace>header.top.unified-header>.unified-brand-row>.page-heading{
+    color:#276D91!important;
+    background:linear-gradient(110deg,#276D91 0%,#28754F 100%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch>.rws-section-heading{display:none!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch>.rws-content{max-width:none!important;width:100%!important;margin:0!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset){
+    background:linear-gradient(110deg,#276D91 0%,#28754F 100%)!important;color:#fff!important;
+    border:1px solid transparent!important;text-shadow:0 1px 2px #16463B45!important;
+    box-shadow:0 3px 8px #286D7630,inset 0 1px 1px #FFFFFF40!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+    border-radius:999px!important;white-space:nowrap!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset) svg{color:inherit!important;stroke:currentColor!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset):is(:hover,:focus-visible):not(:disabled){
+    background:linear-gradient(110deg,#205E7D,#216641)!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset):focus-visible{outline:2px solid #276D91!important;outline-offset:2px!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationQuery,#riskSearchRadius):focus{
+    border-color:#378D86!important;box-shadow:0 0 0 3px #378D8628!important;
+  }
+  @media screen and (min-width:901px){
+    html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar{padding-top:12px!important;}
+    html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar{gap:12px!important;}
+  }
+  @media screen and (min-width:901px){
+    @container(min-width:510px){
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar{
+        display:grid!important;grid-template-columns:minmax(0,1fr) minmax(132px,168px) max-content!important;
+        grid-template-rows:auto!important;gap:7px!important;align-items:end!important;
+      }
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar>.risk-location-field{grid-column:1!important;grid-row:1!important;}
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar>.risk-radius-field{grid-column:2!important;grid-row:1!important;}
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar>#riskActionRow{
+        grid-column:3!important;grid-row:1!important;align-self:end!important;justify-content:flex-end!important;width:auto!important;flex-wrap:nowrap!important;
+      }
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar>.field label{
+        font-size:12px!important;line-height:1.35!important;min-height:0!important;white-space:normal!important;
+      }
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar .search-row{gap:5px!important;}
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(input,button){
+        height:40px!important;min-height:40px!important;font-size:12px!important;
+      }
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset){
+        min-width:0!important;width:auto!important;flex:0 0 auto!important;padding:7px 9px!important;
+      }
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationQuery,#riskSearchRadius){padding:7px 10px!important;}
+      html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskSearchRadius{min-width:42px!important;}
+    }
+  }
+
   /* Support directory: the same soft lavender/cyan action system as Search, PNG and Home. */
   html body.risk-workspace #riskWorkspaceSidebar :is(#rwsSupport,#rwsContacts){
     --support-accent:#705C9C;--support-line:#E7E4EE;--support-gradient:linear-gradient(110deg,#9B88C8 0%,#9D9FD1 55%,#8FC7DA 100%);
