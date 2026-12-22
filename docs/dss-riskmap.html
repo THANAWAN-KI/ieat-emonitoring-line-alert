@@ -1631,7 +1631,7 @@ function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false,
  if(!point||!selection||width<120||height<130)return;
  const {x,y}=point;if(x<0||x>width||y<0||y>height)return;
  const weather=riskWindPresentation(selection,exporting),hasDirection=showWind&&weather.to!==null;
- const ink='#16344B',pin='#B80C18',wind='#B80C18',edge=width-(exporting?166:width>=238?57:40);
+ const ink='#000000',pin='#B80C18',wind='#B80C18',edge=width-(exporting?166:width>=238?57:40);
  const angle=(weather.to-90)*Math.PI/180,dx=hasDirection?Math.cos(angle):1,dy=hasDirection?Math.sin(angle):0,nx=-dy,ny=dx;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const reach=Math.round(Math.max(66,Math.min(exporting?144:160,Math.min(width,height)*.34)));
