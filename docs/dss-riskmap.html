@@ -4268,7 +4268,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  const left=document.createElement('section');left.id='riskWorkspaceLeft';left.setAttribute('aria-label','เมนูและแผงข้อมูล');const panelToggle=bar.querySelector('#riskWorkspaceToggle');panelToggle.innerHTML="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g data-svg-repo=\"200644\"><use href=\"#risk-svg-200644\" width=\"24\" height=\"24\"/></g></svg><span>ปิดแถบข้อมูล</span>";nav.prepend(panelToggle);sidebar.prepend(bar);left.append(nav,sidebar);main.id='riskWorkspace';main.prepend(left,mapHost);document.body.classList.add('risk-workspace');document.body.dataset.riskView='overview';
  const toggle=q('#riskWorkspaceToggle');let panelOpen=true;
  const resize=()=>requestAnimationFrame(()=>{const map=window.emccRiskPlacesMap?.();if(map){map.invalidateSize({pan:false,debounceMoveend:true});}window.dispatchEvent(new Event('resize'));});
- function setPanel(open){panelOpen=open;sidebar.hidden=!open;main.dataset.panel=open?'open':'closed';toggle.setAttribute('aria-expanded',String(open));toggle.querySelector('span').textContent=open?'ปิดแถบข้อมูล':'เปิดแถบข้อมูล';toggle.title=open?'ปิดแถบข้อมูล':'เปิดแถบข้อมูล';toggle.setAttribute('aria-label',toggle.title);resize();}
+ function setPanel(open){panelOpen=open;sidebar.hidden=!open;main.dataset.panel=open?'open':'closed';toggle.setAttribute('aria-expanded',String(open));toggle.querySelector('span').textContent=open?'ปิดแถบข้อมูล':'เปิดแถบข้อมูล';toggle.title=open?'ปิดแถบข้อมูล':'เปิดแถบข้อมูล';toggle.setAttribute('aria-label',toggle.title);q('#riskWorkspaceViewRail .rws-rail-toggle')?.setAttribute('aria-expanded',String(open));resize();}
 
 
  // Keep all original section nodes and data handlers; only change how the left panel is navigated.
@@ -4290,7 +4290,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+item.icon+'</svg>';
   b.addEventListener('click',()=>selectWorkspaceView(item.key));viewRail.append(b);
  }
- const railToggle=document.createElement('button');railToggle.type='button';railToggle.className='rws-rail-toggle';railToggle.title='เปิดหรือปิดแถบข้อมูล';railToggle.setAttribute('aria-label','เปิดหรือปิดแถบข้อมูล');railToggle.setAttribute('aria-controls','riskWorkspaceSidebar');railToggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>';railToggle.onclick=()=>setPanel(!panelOpen);viewRail.prepend(railToggle);
+ const railToggle=document.createElement('button');railToggle.type='button';railToggle.className='rws-rail-toggle';railToggle.title='เปิดหรือปิดแถบข้อมูล';railToggle.setAttribute('aria-label','เปิดหรือปิดแถบข้อมูล');railToggle.setAttribute('aria-controls','riskWorkspaceSidebar');railToggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';railToggle.setAttribute('aria-expanded',String(panelOpen));railToggle.onclick=()=>setPanel(!panelOpen);viewRail.prepend(railToggle);
  left.insertBefore(viewRail,sidebar);selectWorkspaceView('search',false);
  const searchInput=q('#riskLocationQuery');searchInput.removeAttribute('list');searchInput.placeholder='ค้นหานิคมฯ / โรงงาน / สถานที่ / พิกัด';q('#riskPickIncident').textContent='เลือกจุดบนแผนที่';q('#reset').textContent='ทั่วประเทศ';
  const toolbar=document.createElement('div');toolbar.id='riskSearchToolbar';
@@ -6223,23 +6223,28 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #emccLocalSidebar{display:none!important;}
     html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #riskWorkspaceViewRail{
       position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;
-      justify-content:center!important;flex:0 0 66px!important;width:66px!important;min-width:66px!important;max-width:66px!important;
-      height:100%!important;gap:11px!important;padding:55px 5px 16px!important;margin:0!important;
-      background:#fff!important;border:0!important;border-right:1px solid #edf0ee!important;box-shadow:3px 0 12px #1e332509!important;
+      justify-content:center!important;flex:0 0 56px!important;width:56px!important;min-width:56px!important;max-width:56px!important;
+      height:100%!important;gap:5px!important;padding:4px 3px!important;margin:0!important;
+      background:#fff!important;border:0!important;border-right:1px solid #e8e9ed!important;box-shadow:3px 0 10px #24293608!important;box-sizing:border-box!important;
     }
     html body.risk-workspace #riskWorkspaceViewRail button{
-      width:46px!important;height:46px!important;min-height:46px!important;min-width:46px!important;max-width:46px!important;padding:0!important;
-      display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;box-shadow:none!important;color:#646a67!important;background:transparent!important;cursor:pointer;
+      width:42px!important;height:42px!important;min-height:42px!important;min-width:42px!important;max-width:42px!important;padding:0!important;
+      display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;box-shadow:none!important;color:#68686E!important;background:transparent!important;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease;
     }
-    html body.risk-workspace #riskWorkspaceViewRail button svg{width:23px!important;height:23px!important;pointer-events:none!important;}
-    html body.risk-workspace #riskWorkspaceViewRail button:hover{background:#EEF3E8!important;color:#587C35!important}
+    html body.risk-workspace #riskWorkspaceViewRail button svg{width:20px!important;height:20px!important;pointer-events:none!important;stroke:currentColor!important;}
+    html body.risk-workspace #riskWorkspaceViewRail button svg :is(path,rect,circle,line,polyline,polygon){stroke:currentColor!important;}
+    html body.risk-workspace #riskWorkspaceViewRail button:focus-visible{outline:2px solid #9584C4!important;outline-offset:2px!important;}
+    html body.risk-workspace #riskWorkspaceViewRail button:hover{background:#F1EEF8!important;color:#7865AE!important}
     html body.risk-workspace #riskWorkspaceViewRail button[aria-pressed="true"]{
-      background:#587C35!important;color:#fff!important;box-shadow:0 4px 12px #587C3533!important;
+      background:linear-gradient(110deg,#9B88C8 0%,#9D9FD1 55%,#8FC7DA 100%)!important;color:#fff!important;box-shadow:0 4px 12px #8173AD50,inset 0 1px 1px #FFFFFF65!important;
     }
-    html body.risk-workspace #riskWorkspaceViewRail .rws-rail-toggle{position:absolute!important;top:9px!important;left:9px!important;}
+    html body.risk-workspace #riskWorkspaceViewRail .rws-rail-toggle{position:absolute!important;top:0!important;left:50%!important;transform:translateX(-50%);}
+    html body.risk-workspace #riskWorkspaceViewRail button[aria-pressed="true"] svg{filter:drop-shadow(0 1px 1px #51477960);}
+    @media(prefers-reduced-motion:reduce){html body.risk-workspace #riskWorkspaceViewRail button{transition:none!important;}}
     html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #riskWorkspaceSidebar{
       background:#fff!important;padding:24px clamp(18px,2.3vw,44px)!important;gap:22px!important;flex:1 1 0!important;min-width:0!important;width:auto!important;
     }
+    html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace[data-panel="closed"]{grid-template-columns:58px minmax(0,1fr)!important;}
     html body.risk-workspace #riskWorkspace[data-panel="closed"] #riskWorkspaceSidebar{display:none!important}
     #riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar>.rws-section:not(#rwsSearch),
     #riskWorkspace[data-rws-view="support"] #riskWorkspaceSidebar>.rws-section:not(#rwsSupport,#rwsContacts),
