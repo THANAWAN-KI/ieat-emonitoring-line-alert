@@ -2418,7 +2418,7 @@ function riskReliefOverview(layers){
  return layers.filter(keepReliefGeography).map(layer=>{
   const source=layer['source-layer']||'';
   if(layer.type==='fill' && /(?:forest|wood|grass|park|vegetation|scrub|meadow|green|nature reserve)/i.test(source+' '+layer.id) && !/water|wetland|cemetery/i.test(layer.id)){
-   const color=/forest|wood|scrub/i.test(layer.id+' '+source)?'#A0C69A':'#B7D6A6';
+   const color=/forest|wood|scrub/i.test(layer.id+' '+source)?'#51864B':'#819B39';
    layer={...layer,paint:{...layer.paint,'fill-color':color}};
   }
   return /^(road|rail)(?:$|[ /])/.test(source)&&((layer.minzoom??0)<7)?{...layer,minzoom:7}:layer;
