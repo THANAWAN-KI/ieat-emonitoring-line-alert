@@ -6799,7 +6799,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
 
   /* One cohesive cool-blue palette, three wider tiles per row on desktop. */
   html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]){
-    --card-ink:#276D91!important;--card-tint:#DCECF4!important;
+    --card-ink:#397A9B!important;--card-tint:#DCEAF3!important;--support-text-gradient:linear-gradient(110deg,#7867AA 0%,#387D8D 58%,#306D91 100%);
   }
   html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid{
     grid-template-columns:repeat(3,minmax(0,1fr))!important;
@@ -6822,6 +6822,24 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   }
   @media screen and (min-width:601px){
     @container(max-width:330px){html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+  }
+
+  /* Shared lavender → turquoise → blue from the latest reference, white cards retained. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-glass-label,
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-state="ready"] .risk-support-metric strong,
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .risk-glass-unit{
+    color:#397A9B!important;background:var(--support-text-gradient)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .support-card-symbol{
+    background:linear-gradient(145deg,#EEEAF8 0%,#E5F4F4 55%,#DCEAF3 100%)!important;
+    color:#397A9B!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card .support-card-symbol svg{
+    color:#397A9B!important;stroke:currentColor!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card[data-support-state]:not([data-support-state="ready"]) .risk-support-metric strong{
+    color:#666B70!important;background:none!important;-webkit-text-fill-color:currentColor!important;
   }
 
   /* Two distinct desktop panes, with the map controls independent of the analysis panel. */
