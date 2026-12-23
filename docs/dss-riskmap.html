@@ -8607,14 +8607,14 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   /* Standalone factory directory fills only its information pane; overview remains compact. */
   @media screen and (min-width:901px){
     html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace[data-rws-view="factories"][data-panel="open"] #riskWorkspaceLeft{padding-top:calc(var(--risk-overlay-header-height) + 4px)!important;}
-    html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="factories"][data-panel="open"] #riskWorkspaceSidebar{padding-top:4px!important;overflow:hidden!important;}
+    html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="factories"][data-panel="open"] #riskWorkspaceSidebar{padding-top:4px!important;padding-bottom:4px!important;overflow:hidden!important;}
     html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="factories"] #riskWorkspaceSidebar > #rwsRadiusFactories:not([hidden]){display:flex!important;flex:1 1 0!important;min-height:0!important;max-height:none!important;flex-direction:column!important;overflow:hidden!important;}
     html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="factories"] #riskWorkspaceSidebar > #rwsRadiusFactories>.rws-content,
     html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="factories"] #riskWorkspaceSidebar > #rwsRadiusFactories #riskRadiusFactoriesHost,
     html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="factories"] #riskWorkspaceSidebar > #rwsRadiusFactories #riskRadiusFactoriesHost .radius-local-factories{display:flex!important;flex:1 1 0!important;flex-direction:column!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;gap:0!important;}
     html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="factories"] #riskWorkspaceSidebar > #rwsRadiusFactories .radius-factory-pagination{flex:0 0 auto!important;}
     html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="factories"] #riskWorkspaceSidebar > #rwsRadiusFactories #riskRadiusFactoriesHost .radius-factory-grid{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:auto!important;}
-    html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="factories"] #riskWorkspaceSidebar > #rwsRadiusFactories .risk-factory-table:has(tbody>.factory-data-row:nth-child(16)){min-height:100%!important;}
+    html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="factories"] #riskWorkspaceSidebar > #rwsRadiusFactories .risk-factory-table:has(tbody>.factory-data-row:nth-child(16)){height:100%!important;min-height:100%!important;}
   }
 
 }
