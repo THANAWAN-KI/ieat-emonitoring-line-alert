@@ -3700,7 +3700,7 @@ html:not(.emcc-contour-maponly) body>#coverageMap.risk-map-expanded{position:fix
 @media(max-width:760px){html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main{padding:8px!important}html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main .safety-grid{grid-template-columns:minmax(0,1fr)!important}html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main .safety-map-panel{grid-column:1!important}html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main .risk-region-column .risk-region-picker{grid-template-rows:auto!important}html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main .risk-region-column .risk-region-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important}html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main #coverageMap .map-wrap{height:65dvh!important;min-height:360px!important}#coverageMap .risk-map-header .safety-map-heading{font-size:13px!important}#riskFullMap{font-size:12px!important;padding:5px 7px!important}}
 html:not(.emcc-contour-maponly) #coverageMap .emcc-contour-notice{max-width:210px!important}
 </style>
-<script src="./riskmap-google-places.js?v=20261223-map-point-918862a3"></script>
+<script src="./riskmap-google-places.js?v=20261223-panel-6f1e103d"></script>
 
 <style id="risk-rail-minimal">
 html.emcc-local-sidebar{--emcc-side-width:68px;--emcc-side-space:68px}
@@ -8762,25 +8762,27 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
 
 
   /* Nearby Google Places: same white surface, Thai typography and controls as Risk Map. */
-  html body.risk-workspace #coverageMap #emccPlacesPanel{background:#FFFFFF!important;color:#1D1918!important;border:1px solid #E3E5EA!important;border-radius:16px!important;box-shadow:0 8px 24px #24282D22!important;backdrop-filter:none!important;--gp-purple:#286E81;--gp-muted:#5C626A;--gp-line:#E9EBEF;--gp-accent:#E4DCF4;font-family:Sarabun,system-ui,sans-serif!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel .gp-head{padding:14px 16px 12px!important;border-bottom:1px solid #E9EBEF!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel .gp-title strong{font:650 17px/1.4 Sarabun,system-ui,sans-serif!important;color:#1D1918!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel .gp-scope{display:block!important;padding:7px 10px!important;background:#E7F4F6!important;border-radius:8px!important;color:#286E81!important;font:600 12px/1.5 Sarabun,system-ui,sans-serif!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel .gp-scope-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel :is(#emccPlacesPick,#emccPlacesUseAnalysis,#emccPlacesSearchBtn,#emccPlacesConnect,#emccPlacesBack){background:linear-gradient(110deg,#E4DCF4,#D3E9EE)!important;border:1px solid #CFC8E2!important;border-radius:999px!important;color:#1D1918!important;font:600 13px/1.3 Sarabun,system-ui,sans-serif!important;min-height:36px!important;padding:7px 13px!important;box-shadow:none!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel :is(#emccPlacesPick,#emccPlacesUseAnalysis,#emccPlacesSearchBtn,#emccPlacesConnect,#emccPlacesBack):hover:not(:disabled){background:#D8E9EE!important;border-color:#B6D6DE!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel[data-picking="true"] #emccPlacesPick{background:linear-gradient(145deg,#FFE2C4,#F9BD92)!important;border-color:#DE865F!important;color:#8B3017!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel :is(input,select){background:#F3F5F8!important;border:1px solid #E0E6E9!important;border-radius:10px!important;min-height:39px!important;color:#1D1918!important;box-shadow:none!important;font:500 13px/1.4 Sarabun,system-ui,sans-serif!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel #emccPlacesClose{background:#FFF!important;border:1px solid #E3E5EA!important;color:#1D1918!important;border-radius:50%!important;box-shadow:none!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel .gp-source-key{color:#286E81!important;font-size:12px!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel .gp-source-dot{background:#579EAF!important;color:#FFFFFF!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel .gp-foot{background:#F8F9FA!important;color:#5C626A!important;border-color:#E9EBEF!important;text-align:left!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel .gp-contact-bar{background:#E7F4F6!important;border:1px solid #C8E3E8!important;box-shadow:none!important;--gp-purple:#286E81;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel .gp-directions{background:linear-gradient(145deg,#FFA65B,#DE581C)!important;color:#1D1918!important;border:0!important;border-radius:999px!important;box-shadow:none!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel[data-picking="true"] .gp-body{max-height:92px;overflow:auto;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel[data-picking="true"] :is(#emccPlacesAuth,#emccPlacesControls,#emccPlacesList,#emccPlaceDetail){display:none!important;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel :is(gmp-place-search,gmp-place-details){--gmp-mat-color-primary:#286E81;--gmp-mat-color-secondary-container:#E7F4F6;--gmp-mat-color-on-secondary-container:#255A68;}
-  html body.risk-workspace #coverageMap #emccPlacesPanel [hidden]{display:none!important;}
+  html body.risk-workspace #emccPlacesPanel{background:#FFFFFF!important;color:#1D1918!important;border:1px solid #E3E5EA!important;border-radius:16px!important;box-shadow:0 8px 24px #24282D22!important;backdrop-filter:none!important;--gp-purple:#286E81;--gp-muted:#5C626A;--gp-line:#E9EBEF;--gp-accent:#E4DCF4;font-family:Sarabun,system-ui,sans-serif!important;}
+  html body.risk-workspace #emccPlacesPanel .gp-head{padding:14px 16px 12px!important;border-bottom:1px solid #E9EBEF!important;}
+  html body.risk-workspace #emccPlacesPanel .gp-title strong{font:650 17px/1.4 Sarabun,system-ui,sans-serif!important;color:#1D1918!important;}
+  html body.risk-workspace #emccPlacesPanel .gp-scope{display:block!important;padding:7px 10px!important;background:#E7F4F6!important;border-radius:8px!important;color:#286E81!important;font:600 12px/1.5 Sarabun,system-ui,sans-serif!important;}
+  html body.risk-workspace #emccPlacesPanel .gp-scope-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  html body.risk-workspace #emccPlacesPanel :is(#emccPlacesPick,#emccPlacesUseAnalysis,#emccPlacesSearchBtn,#emccPlacesConnect,#emccPlacesBack){background:linear-gradient(110deg,#E4DCF4,#D3E9EE)!important;border:1px solid #CFC8E2!important;border-radius:999px!important;color:#1D1918!important;font:600 13px/1.3 Sarabun,system-ui,sans-serif!important;min-height:36px!important;padding:7px 13px!important;box-shadow:none!important;}
+  html body.risk-workspace #emccPlacesPanel :is(#emccPlacesPick,#emccPlacesUseAnalysis,#emccPlacesSearchBtn,#emccPlacesConnect,#emccPlacesBack):hover:not(:disabled){background:#D8E9EE!important;border-color:#B6D6DE!important;}
+  html body.risk-workspace #emccPlacesPanel[data-picking="true"] #emccPlacesPick{background:linear-gradient(145deg,#FFE2C4,#F9BD92)!important;border-color:#DE865F!important;color:#8B3017!important;}
+  html body.risk-workspace #emccPlacesPanel :is(input,select){background:#F3F5F8!important;border:1px solid #E0E6E9!important;border-radius:10px!important;min-height:39px!important;color:#1D1918!important;box-shadow:none!important;font:500 13px/1.4 Sarabun,system-ui,sans-serif!important;}
+  html body.risk-workspace #emccPlacesPanel #emccPlacesClose{background:#FFF!important;border:1px solid #E3E5EA!important;color:#1D1918!important;border-radius:50%!important;box-shadow:none!important;}
+  html body.risk-workspace #emccPlacesPanel .gp-source-key{color:#286E81!important;font-size:12px!important;}
+  html body.risk-workspace #emccPlacesPanel .gp-source-dot{background:#579EAF!important;color:#FFFFFF!important;}
+  html body.risk-workspace #emccPlacesPanel .gp-foot{background:#F8F9FA!important;color:#5C626A!important;border-color:#E9EBEF!important;text-align:left!important;}
+  html body.risk-workspace #emccPlacesPanel .gp-contact-bar{background:#E7F4F6!important;border:1px solid #C8E3E8!important;box-shadow:none!important;--gp-purple:#286E81;}
+  html body.risk-workspace #emccPlacesPanel .gp-directions{background:linear-gradient(145deg,#FFA65B,#DE581C)!important;color:#1D1918!important;border:0!important;border-radius:999px!important;box-shadow:none!important;}
+  html body.risk-workspace #emccPlacesPanel[data-picking="true"] .gp-body{max-height:92px;overflow:auto;}
+  html body.risk-workspace #emccPlacesPanel[data-picking="true"] :is(#emccPlacesAuth,#emccPlacesControls,#emccPlacesList,#emccPlaceDetail){display:none!important;}
+  html body.risk-workspace #emccPlacesPanel :is(gmp-place-search,gmp-place-details){--gmp-mat-color-primary:#286E81;--gmp-mat-color-secondary-container:#E7F4F6;--gmp-mat-color-on-secondary-container:#255A68;}
+  html body.risk-workspace #emccPlacesPanel [hidden]{display:none!important;}
+  @media(min-width:761px){html body.risk-workspace #emccPlacesPanel{position:fixed!important;left:auto!important;right:64px!important;top:72px!important;bottom:auto!important;width:min(396px,calc(50vw - 84px))!important;max-height:calc(100dvh - 90px)!important;z-index:30005!important;}}
+  @media(max-width:760px){html body.risk-workspace #emccPlacesPanel{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;max-height:52dvh!important;z-index:30005!important;}}
 }
 </style>
 
