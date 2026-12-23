@@ -121,5 +121,13 @@ def main():
   seen.update([item['id'],key]);clean.append(item)
  path.parent.mkdir(parents=True,exist_ok=True)
  path.write_text(json.dumps({'updatedAt':iso(now),'items':clean[:120],'sources':sources,'coverage':'Google News RSS search; headlines only; media reports require verification; publication time is not incident time','ddpm':ddpm},ensure_ascii=False)+'\n')
- Path('docs/data/tmd-radar.json').write_text(json.dumps(radar,ensure_ascii=False,separators=(',',':'))+'\n')
+ radar_path=Path('docs/data/tmd-radar.json')
+ if radar['status']!='ready':
+  try:
+   previous_radar=json.loads(radar_path.read_text())
+   if previous_radar.get('status')=='ready' and previous_radar.get('frames'):
+    # Keep the verified image timestamps; the UI refuses old frames.
+    radar=previous_radar
+  except (OSError,ValueError,KeyError,TypeError): pass
+ radar_path.write_text(json.dumps(radar,ensure_ascii=False,separators=(',',':'))+'\n')
 if __name__=='__main__':main()
