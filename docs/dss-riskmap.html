@@ -1839,6 +1839,13 @@ function buildOperatorDetail(host,{name,registration,estate,keys,attributes,dist
 }
 
 
+function mountFactoryPagination(host,prev,label,next){
+ const pill=node('div','');pill.className='factory-page-pill';pill.setAttribute('role','group');pill.setAttribute('aria-label','เปลี่ยนหน้ารายชื่อโรงงาน');
+ for(const [button, direction, name] of [[prev,'left','หน้าก่อนหน้า'],[next,'right','หน้าถัดไป']]){
+  button.classList.add('factory-page-arrow');button.setAttribute('aria-label',name);button.title=name;button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(direction==='left'?'M15 18l-6-6 6-6':'M9 6l6 6-6 6')+'"/></svg>';
+ }
+ label.classList.add('factory-page-current');label.setAttribute('aria-live','polite');label.setAttribute('aria-atomic','true');pill.append(prev,label,next);host.append(pill);
+}
 function createFactoryTable(host,inRadius){
  const table=node('table','');table.className='risk-factory-table '+(inRadius?'factory-table-radius':'factory-table-overview');table.setAttribute('aria-label',inRadius?'โรงงานในรัศมี เรียงตามระยะทาง':'รายชื่อโรงงานในทะเบียน e-PP');
  const cols=node('colgroup','');for(const k of ['name','business','estate','risk',...(inRadius?['distance']:[])]){const col=node('col','');col.className='factory-col-'+k;cols.append(col);}table.append(cols);
@@ -1909,7 +1916,7 @@ function renderNearest(supportResults,origin,km){
  const fl=node('div','');fl.className='radius-location-entries radius-factory-grid';
  const pagination=node('div','');pagination.className='radius-factory-pagination';
  const prevFactory=node('button','ก่อนหน้า'),nextFactory=node('button','ถัดไป'),factoryPageLabel=node('span','');prevFactory.type=nextFactory.type='button';
- pagination.append(prevFactory,factoryPageLabel,nextFactory);const factoryHelp=node('p','ไอคอนโรงงาน: รายละเอียดผู้ประกอบการ · ชื่อโรงงาน: ดูตำแหน่ง');factoryHelp.className='operator-list-help';const scopeBanner=node('div','');scopeBanner.className='factory-scope-banner';const scopeChip=node('span','ผลวิเคราะห์รัศมี');scopeChip.className='factory-scope-chip';scopeBanner.append(scopeChip,factoryStatus);factoryList.append(fh,scopeBanner,factoryHelp,fl,pagination);
+ mountFactoryPagination(pagination,prevFactory,factoryPageLabel,nextFactory);const factoryHelp=node('p','ไอคอนโรงงาน: รายละเอียดผู้ประกอบการ · ชื่อโรงงาน: ดูตำแหน่ง');factoryHelp.className='operator-list-help';const scopeBanner=node('div','');scopeBanner.className='factory-scope-banner';const scopeChip=node('span','ผลวิเคราะห์รัศมี');scopeChip.className='factory-scope-chip';scopeBanner.append(scopeChip,factoryStatus);factoryList.append(fh,scopeBanner,factoryHelp,fl,pagination);
  let factoryPageInRadius=0,factoryEstateFilter=null;const factoryPageSize=16;
  prevFactory.onclick=()=>{if(factoryPageInRadius>0){factoryPageInRadius--;drawFactories();}};nextFactory.onclick=()=>{factoryPageInRadius++;drawFactories();};
  function drawFactories(){
@@ -2216,7 +2223,7 @@ function renderOverviewFactoryDirectory(force=false){
  const list=node('section','');list.className='radius-local-factories overview-epp-directory';
  const status=node('p',scope+' · '+fmt(rows.length)+' โรงงานที่ระบุชื่อ จาก '+fmt(records.size)+' ทะเบียน'+(records.size>rows.length?' · ซ่อน '+fmt(records.size-rows.length)+' รายการไม่ระบุชื่อ':''));status.className='radius-factory-status';status.setAttribute('role','status');
  const grid=node('div','');grid.className='radius-location-entries radius-factory-grid';
- const pagination=node('div','');pagination.className='radius-factory-pagination';const prev=node('button','ก่อนหน้า'),next=node('button','ถัดไป'),page=node('span','');prev.type=next.type='button';pagination.append(prev,page,next);
+ const pagination=node('div','');pagination.className='radius-factory-pagination';const prev=node('button','ก่อนหน้า'),next=node('button','ถัดไป'),page=node('span','');prev.type=next.type='button';mountFactoryPagination(pagination,prev,page,next);
  const pageSize=16,pages=Math.max(1,Math.ceil(rows.length/pageSize));overviewFactoryPage=Math.min(overviewFactoryPage,pages-1);
  function draw(){
   grid.replaceChildren();grid.scrollTop=0;
@@ -8463,6 +8470,15 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-company-icon.operator-detail-toggle svg{width:17px!important;height:17px!important;stroke:#FFFFFF!important;fill:none!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-company-icon.operator-detail-toggle:is(:hover,[aria-expanded="true"]){background:#65469A!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-company-icon.operator-detail-toggle:focus-visible{outline:2px solid #8564BA!important;outline-offset:2px!important;}
+
+  /* A single segmented pagination capsule, matching risk category tabs. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination .factory-page-pill{display:inline-flex!important;align-items:center!important;gap:2px!important;padding:3px!important;border:1px solid #E3E6EB!important;border-radius:999px!important;background:#F2F4F7!important;box-sizing:border-box!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination .factory-page-pill .factory-page-arrow{display:grid!important;place-items:center!important;min-width:32px!important;width:32px!important;min-height:30px!important;height:30px!important;padding:0!important;margin:0!important;flex:0 0 32px!important;border:0!important;border-radius:999px!important;box-shadow:none!important;background:transparent!important;color:#65469A!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination .factory-page-pill .factory-page-arrow svg{display:block!important;width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination .factory-page-pill .factory-page-arrow:not(:disabled):hover{background:#E8E1F3!important;color:#513A7C!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination .factory-page-pill .factory-page-arrow:disabled{opacity:.36!important;cursor:default!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination .factory-page-pill .factory-page-arrow:focus-visible{outline:2px solid #8564BA!important;outline-offset:1px!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination .factory-page-pill .factory-page-current{display:grid!important;place-items:center!important;min-height:30px!important;min-width:70px!important;padding:0 12px!important;border:1px solid #D5CDEB!important;border-radius:999px!important;background:linear-gradient(110deg,#E5DDF4,#D8E9EE)!important;color:#1D1918!important;font:600 12px/1.25 Sarabun,system-ui,sans-serif!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;box-sizing:border-box!important;}
 
 }
 </style>
