@@ -2998,7 +2998,7 @@ function addDashboardMapTools(){
   const layer=L.layerGroup().addTo(map);
   const pane=map.createPane('rmElevationProfile');pane.style.zIndex=670;pane.style.pointerEvents='none';pane.setAttribute('data-html2canvas-ignore','true');
   let host=null,status=null,stats=null,chart=null,slider=null,reading=null,newBtn=null;
-  let points=[],samples=[],values=[],cursorMarker=null,collecting=false,request=null,serial=0;
+  let points=[],samples=[],values=[],cursorMarker=null,collecting=false,request=null,serial=0,plotWidth=0,resizeFrame=0;
   const fmt=n=>new Intl.NumberFormat('th-TH',{maximumFractionDigits:1}).format(n);
   const dist=n=>n>=1000?fmt(n/1000)+' กม.':fmt(n)+' ม.';
   const tell=t=>{if(status)status.textContent=t;};
@@ -3024,37 +3024,38 @@ function addDashboardMapTools(){
    const source=node('small','DEM Copernicus GLO-90 (~90 ม.) · Open-Meteo · ระดับความสูงโดยประมาณ ไม่ใช้ยืนยันความปลอดภัยหรือการไหลจริง');source.className='risk-elevation-source';
    const link=node('a','แหล่งข้อมูล');link.href='https://open-meteo.com/en/docs/elevation-api';link.target='_blank';link.rel='noopener noreferrer';source.append(' · ',link);
    host.append(head,status,stats,chart,slider,reading,source);map.getContainer().append(host);L.DomEvent.disableClickPropagation(host);L.DomEvent.disableScrollPropagation(host);
+   if(window.ResizeObserver)new ResizeObserver(()=>{if(host.hidden||!values.length||!chart.clientWidth||Math.abs(chart.clientWidth-plotWidth)<1||resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(!host.hidden&&values.length&&chart.clientWidth)render(Number(slider.value)||0);});}).observe(chart);
   }
   function open(){build();host.hidden=false;start();}
   function draw(){
    layer.clearLayers();cursorMarker=null;
    if(points.length===2)L.polyline(points,{pane:'rmElevationProfile',color:'#FFFFFF',weight:6,interactive:false}).addTo(layer);
-   if(points.length===2)L.polyline(points,{pane:'rmElevationProfile',color:'#6252B5',weight:3.5,interactive:false}).addTo(layer);
+   if(points.length===2)L.polyline(points,{pane:'rmElevationProfile',color:'#65469A',weight:3.5,interactive:false}).addTo(layer);
    points.forEach((p,i)=>{const marker=L.circleMarker(p,{pane:'rmElevationProfile',radius:6,color:'#FFFFFF',weight:2,fillColor:i?'#12647B':'#6252B5',fillOpacity:1,interactive:false}).addTo(layer);marker.bindTooltip(i?'B':'A',{permanent:true,direction:'top',offset:[0,-5],className:'risk-elevation-point-label',pane:'rmElevationProfile',interactive:false}).openTooltip();});
   }
   function select(index){
    if(!samples.length||!values.length)return;
    const i=Math.max(0,Math.min(values.length-1,index|0)),p=samples[i];slider.value=String(i);
    reading.textContent='ระยะจาก A '+dist(p.distance)+' · ระดับความสูง '+fmt(values[i])+' ม.';
-   if(!cursorMarker)cursorMarker=L.circleMarker([p.lat,p.lng],{pane:'rmElevationProfile',radius:5,color:'#FFFFFF',weight:2,fillColor:'#E76829',fillOpacity:1,interactive:false}).addTo(layer);
+   if(!cursorMarker)cursorMarker=L.circleMarker([p.lat,p.lng],{pane:'rmElevationProfile',radius:5,color:'#FFFFFF',weight:2,fillColor:'#5C893A',fillOpacity:1,interactive:false}).addTo(layer);
    else cursorMarker.setLatLng([p.lat,p.lng]);
    const line=chart.querySelector('[data-profile-cursor]'),dot=chart.querySelector('[data-profile-dot]');
    if(line&&dot){const x=dot.dataset.left*1+i*dot.dataset.dx,y=dot.dataset.bottom-values[i]*dot.dataset.scale+dot.dataset.min*dot.dataset.scale;line.setAttribute('x1',x);line.setAttribute('x2',x);dot.setAttribute('cx',x);dot.setAttribute('cy',y);}
   }
-  function render(){
+  function render(selectedIndex=0){
    const min=Math.min(...values),max=Math.max(...values),total=samples.at(-1).distance,delta=values.at(-1)-values[0];
    stats.replaceChildren();
    for(const [label,v] of [['ระยะทาง',dist(total)],['ต่ำสุด',fmt(min)+' ม.'],['สูงสุด',fmt(max)+' ม.'],['B − A',(delta>0?'+':'')+fmt(delta)+' ม.']]){
     const item=node('div','');item.append(node('small',label),node('strong',v));stats.append(item);
    }
-   const w=Math.max(245,Math.min(900,Math.round(chart.clientWidth||350))),h=145,left=43,right=w-12,top=12,bottom=111;
+   const w=Math.max(190,Math.round(chart.clientWidth||Math.max(190,host.clientWidth-26)||350)),h=166,left=43,right=w-13,top=12,bottom=133;plotWidth=w;
    const padding=Math.max(2,(max-min)*.12),lo=Math.floor((min-padding)/5)*5,hi=Math.ceil((max+padding)/5)*5,scale=(bottom-top)/(hi-lo),dx=(right-left)/(values.length-1);
    const xx=i=>left+i*dx,yy=v=>bottom-(v-lo)*scale;
    const coords=values.map((v,i)=>xx(i).toFixed(2)+','+yy(v).toFixed(2));
    const grid=[0,.25,.5,.75,1].map(t=>{const val=lo+t*(hi-lo),y=yy(val);return '<line x1="'+left+'" x2="'+right+'" y1="'+y+'" y2="'+y+'" stroke="#D9DFE2"/><text x="'+(left-5)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(val)+'</text>';}).join('');
-   chart.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="145" role="img" aria-label="กราฟระดับความสูงจาก A ถึง B" xmlns="http://www.w3.org/2000/svg"><g font-size="10" font-family="inherit" fill="#344054">'+grid+'<path d="M'+left+','+bottom+' L'+coords.join(' L')+' L'+right+','+bottom+' Z" fill="#A4A6E1" fill-opacity=".32"/><polyline points="'+coords.join(' ')+'" fill="none" stroke="#6252B5" stroke-width="2.5" stroke-linejoin="round"/><text x="4" y="9">ม.</text><text x="'+left+'" y="128">A · 0</text><text x="'+right+'" y="128" text-anchor="end">B · '+dist(total)+'</text><line data-profile-cursor x1="'+left+'" x2="'+left+'" y1="'+top+'" y2="'+bottom+'" stroke="#E76829" stroke-dasharray="4 3"/><circle data-profile-dot data-left="'+left+'" data-dx="'+dx+'" data-bottom="'+bottom+'" data-min="'+lo+'" data-scale="'+scale+'" cx="'+left+'" cy="'+yy(values[0])+'" r="4" fill="#E76829" stroke="white" stroke-width="1.5"/></g></svg>';
-   slider.max=String(values.length-1);slider.hidden=false;select(0);
-   const svg=chart.querySelector('svg');svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=svg.getBoundingClientRect();select(Math.round(((e.clientX-r.left)/r.width*w-left)/dx));});svg.addEventListener('click',e=>{const r=svg.getBoundingClientRect();select(Math.round(((e.clientX-r.left)/r.width*w-left)/dx));});
+   chart.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="166" role="img" aria-label="กราฟระดับความสูงจาก A ถึง B" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="riskElevationArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#B8A3DA" stop-opacity=".62"/><stop offset="100%" stop-color="#E9E2F5" stop-opacity=".36"/></linearGradient></defs><g font-size="11" font-family="inherit" fill="#3C3C3C">'+grid+'<path d="M'+left+','+bottom+' L'+coords.join(' L')+' L'+right+','+bottom+' Z" fill="url(#riskElevationArea)"/><polyline points="'+coords.join(' ')+'" fill="none" stroke="#65469A" stroke-width="2.5" stroke-linejoin="round"/><text x="4" y="9">ม.</text><text x="'+left+'" y="151">A · 0</text><text x="'+right+'" y="151" text-anchor="end">B · '+dist(total)+'</text><line data-profile-cursor x1="'+left+'" x2="'+left+'" y1="'+top+'" y2="'+bottom+'" stroke="#5C893A" stroke-dasharray="4 3"/><circle data-profile-dot data-left="'+left+'" data-dx="'+dx+'" data-bottom="'+bottom+'" data-min="'+lo+'" data-scale="'+scale+'" cx="'+left+'" cy="'+yy(values[0])+'" r="4" fill="#5C893A" stroke="white" stroke-width="1.5"/></g></svg>';
+   slider.max=String(values.length-1);slider.hidden=false;select(selectedIndex);
+   const svg=chart.querySelector('svg');const pick=e=>{const m=svg.getScreenCTM();if(!m)return;const point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;const x=point.matrixTransform(m.inverse()).x;select(Math.round((x-left)/dx));};svg.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')pick(e);});svg.addEventListener('click',pick);
   }
   async function load(){
    stop();const [a,b]=points,total=map.distance(a,b);
@@ -8620,6 +8621,25 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   /* Hide the duplicate radius-summary and quick-call block. The searchable support directory retains contacts. */
   html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #rwsContacts #riskPriorityCalls,
   html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:not([data-analysis-state="loading"]):not([data-analysis-state="error"]) #rwsContacts #rwsRadiusContext{display:none!important;margin:0!important;padding:0!important;}
+
+  /* Elevation profile: same white glass, lavender action pills and compact data cards as the dashboard. */
+  html body.risk-workspace #map .risk-elevation-panel{background:rgba(255,255,255,.96)!important;border:1px solid #E0E4EA!important;border-radius:18px!important;padding:12px!important;box-shadow:0 8px 24px #23304126!important;backdrop-filter:blur(14px)!important;max-height:min(65%,430px)!important;scrollbar-width:thin!important;scrollbar-color:#AEBEC9 transparent!important;font:13px/1.4 Sarabun,system-ui,sans-serif!important;}
+  html body.risk-workspace #map .risk-elevation-head{gap:8px!important;margin:0 0 6px!important;}
+  html body.risk-workspace #map .risk-elevation-head strong{font:650 15px/1.35 Sarabun,system-ui,sans-serif!important;color:#1D1918!important;}
+  html body.risk-workspace #map .risk-elevation-head button{min-height:34px!important;border-radius:999px!important;border:1px solid #D5CDEB!important;background:linear-gradient(110deg,#E4DCF4,#D3E9EE)!important;color:#1D1918!important;font:600 12px/1.25 Sarabun,system-ui,sans-serif!important;padding:5px 12px!important;box-shadow:0 2px 5px #51477917!important;}
+  html body.risk-workspace #map .risk-elevation-head button:last-child{width:34px!important;height:34px!important;padding:0!important;background:#FFFFFF!important;border:1px solid #E5E7EB!important;font-size:20px!important;}
+  html body.risk-workspace #map .risk-elevation-head button:focus-visible{outline:2px solid #8564BA!important;outline-offset:2px!important;}
+  html body.risk-workspace #map .risk-elevation-status{margin:0 0 8px!important;color:#4C4C4C!important;font-size:12px!important;}
+  html body.risk-workspace #map .risk-elevation-stats{gap:8px!important;margin:0 0 8px!important;}
+  html body.risk-workspace #map .risk-elevation-stats>div{min-width:0!important;padding:7px 10px!important;border-radius:12px!important;background:linear-gradient(145deg,#FFFFFF,#F5F2FA)!important;border:1px solid #E7E0F0!important;box-shadow:0 2px 5px #5147790D!important;gap:1px!important;}
+  html body.risk-workspace #map .risk-elevation-stats small{color:#292929!important;font-size:11px!important;}
+  html body.risk-workspace #map .risk-elevation-stats strong{color:#65469A!important;font:650 15px/1.35 Sarabun,system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important;}
+  html body.risk-workspace #map .risk-elevation-chart{margin:0 0 5px!important;width:100%!important;min-width:0!important;background:#FFFFFFA8!important;border-radius:10px!important;box-sizing:border-box!important;}
+  html body.risk-workspace #map .risk-elevation-chart svg{display:block!important;width:100%!important;height:auto!important;max-width:none!important;touch-action:pan-y!important;}
+  html body.risk-workspace #map .risk-elevation-panel input[type=range]{accent-color:#65469A!important;margin:0!important;height:19px!important;cursor:pointer!important;}
+  html body.risk-workspace #map .risk-elevation-reading{margin:4px 0 6px!important;padding:5px 9px!important;border-radius:8px!important;background:#EDF3E6!important;color:#4A672C!important;font:600 12px/1.35 Sarabun,system-ui,sans-serif!important;}
+  html body.risk-workspace #map .risk-elevation-source{font-size:10.5px!important;color:#525252!important;}
+  @media(max-width:600px){html body.risk-workspace #map .risk-elevation-panel{padding:9px!important;border-radius:14px!important;max-height:min(66%,430px)!important;}html body.risk-workspace #map .risk-elevation-stats{gap:5px!important;}html body.risk-workspace #map .risk-elevation-stats>div{padding:5px 7px!important;}}
 
 }
 </style>
