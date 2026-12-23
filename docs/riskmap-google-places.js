@@ -84,7 +84,7 @@
   </div>
 </div>
 <footer class="gp-foot">ค้นหาได้สูงสุด 20 รายการต่อครั้ง · ไม่นับรวมกับข้อมูล กนอ. หรือ PNG</footer>`;
-  coverage.append(panel);
+  document.body.append(panel); // Portal above both map and data stacking contexts.
   const $=id=>panel.querySelector('#'+id);
   const status=t=>{$('emccPlacesStatus').textContent=t;};
   let ready=false, loading=false, run=0, layer=null, activeMap=null, selectedMarker=null, timer=null;
