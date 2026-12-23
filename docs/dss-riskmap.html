@@ -3418,7 +3418,7 @@ function addDashboardMapTools(){
     if(!res.ok)throw Error('radar '+res.status);const json=await res.json();
     if(token!==request)return;
     let next=(json.status==='ready'&&json.unit==='dBZ'&&Array.isArray(json.frames)?json.frames:[]).filter(f=>Number.isFinite(Date.parse(f.observedAt))&&Date.parse(f.observedAt)<=Date.now()+300000&&Date.now()-Date.parse(f.observedAt)<=10800000&&typeof f.sourceUrl==='string'&&f.sourceUrl.startsWith('https://radargis.tmd.go.th/products/leaflet_overlay_dbz/')&&typeof f.image==='string'&&f.image.startsWith('data:image/png;base64,')&&Array.isArray(f.bounds)&&f.bounds.length===2&&f.bounds.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))).sort((a,b)=>Date.parse(a.observedAt)-Date.parse(b.observedAt));
-    if(!next.length||Date.now()-Date.parse(next[next.length-1].observedAt)>3600000)next=await directRadar();
+    if(!next.length||Date.now()-Date.parse(next[next.length-1].observedAt)>35*60000){const direct=await directRadar();if(direct.length){const merge=new Map(direct.map(f=>[Date.parse(f.observedAt),f]));for(const f of next)merge.set(Date.parse(f.observedAt),f);next=[...merge.values()].sort((a,b)=>Date.parse(a.observedAt)-Date.parse(b.observedAt)).slice(-6);}}
     if(token!==request)return;
     if(next.length&&Date.now()-Date.parse(next[next.length-1].observedAt)<=3600000){const prior=current()?.observedAt;frames=next;index=playing?Math.max(0,frames.findIndex(f=>f.observedAt===prior)):frames.length-1;status='ready';}
     else {frames=[];index=0;playing=false;status='unavailable';}
