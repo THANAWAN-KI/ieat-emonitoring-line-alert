@@ -2607,7 +2607,7 @@ function changeBase(){
  const ready=()=>{if(current()){baseLoaded=true;$('mapLoading').hidden=true;}};
  const failed=()=>{if(current()&&!baseLoaded)useBackup();};
  if(kind==='plain'){ready();return;}
- if(kind==='osmrelief'){addOsmRelief(current,ready,failed);return;}
+ if(kind==='osmrelief'){addOsmRelief(current,ready,failed);setTimeout(failed,45000);return;}
  if(kind==='osmsoft'){
   loadOsmSoftReaders().then(readers=>{if(!current())return;const layer=makeOsmSoftLayer(readers);baseVectorCanvasLayer=layer;layer.on('tileload',ready);baseLayer=layer;layer.addTo(map);}).catch(failed);
   setTimeout(failed,18000);return;
@@ -8585,6 +8585,24 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset):disabled{opacity:.55!important;}
 
   @media screen and (min-width:901px){@container(min-width:440px){html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar>#riskActionRow{padding-bottom:4px!important;box-sizing:border-box!important;}}}
+
+  /* One workspace spacing rhythm: 10px between visible sections, 8px within panels. */
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar{gap:10px!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > :is(#rwsSearch,#rwsSupport,#rwsContacts,#rwsRadiusFactories,#rwsOverview,#rwsResults,#rwsResources){margin-block:0!important;padding:0!important;box-sizing:border-box!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsSearch:has(+ #rwsSupport),html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsSearch:has(+ #riskMobileJump),html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsSupport:has(+ #rwsContacts){margin-block-end:0!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #riskMobileJump{margin-block:0!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsSearch>.rws-content{padding:4px 0 0!important;gap:8px!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsSearch #riskSearchToolbar{gap:8px!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > :is(#rwsSupport,#rwsContacts,#rwsRadiusFactories,#rwsOverview,#rwsResources)>.rws-content{padding:0!important;gap:8px!important;margin:0!important;box-sizing:border-box!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsSupport #supportGlassSummary .support-glass-grid{gap:8px!important;padding:0!important;margin:0!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsContacts .contact-filter-toolbar{gap:8px!important;margin:0 0 8px!important;padding:0!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsContacts #contactCategories{margin:0!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsContacts #contactDetailsRows{margin:0!important;padding:0!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsRadiusFactories .radius-factory-grid{margin:0!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsRadiusFactories .radius-factory-pagination{margin:8px 0 0!important;}
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:is([data-rws-view],[data-result-scope]) #riskWorkspaceSidebar > #rwsOverview #riskOverviewCharts .risk-overview-bars{gap:8px!important;padding:0!important;margin:0!important;}
+  /* Keep map status visible without whitening out GIS features while tiles are pending. */
+  html body.risk-workspace #mapLoading:not([hidden]){position:absolute!important;inset:auto auto 24px 50%!important;transform:translateX(-50%)!important;width:max-content!important;max-width:calc(100% - 32px)!important;min-height:0!important;padding:6px 12px!important;border:1px solid #DDE4E8!important;border-radius:999px!important;background:#FFFFFFEB!important;box-shadow:0 2px 7px #26394C1A!important;font-size:12px!important;line-height:1.35!important;text-align:center!important;pointer-events:none!important;}
 
 }
 </style>
