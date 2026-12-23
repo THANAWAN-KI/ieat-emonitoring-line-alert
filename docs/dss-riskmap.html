@@ -3208,9 +3208,9 @@ function addDashboardMapTools(){
   const tz=new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',dateStyle:'short',timeStyle:'short'}),time=t=>Number.isFinite(t)?tz.format(new Date(t)):'—';
   const fresh=(t,max,now=Date.now())=>Number.isFinite(t)&&t<=now+2*minute&&now-t<=max;
   const states=[
-   {key:'hotspot',title:'จุดความร้อน VIIRS',range:'24 ชม. · ไทยและพื้นที่ใกล้เคียง',legend:'จุดความร้อน VIIRS · NASA / Esri',source:'NASA FIRMS / Esri Living Atlas',href:'https://www.arcgis.com/home/item.html?id=dece90af1a0242dcbf0ca36d30276aa3',color:'#D46619'},
-   {key:'quake',title:'แผ่นดินไหว M ≥ 2.5',range:'7 วัน · ไทยและภูมิภาคใกล้เคียง',legend:'แผ่นดินไหว M ≥ 2.5 · USGS',source:'USGS Earthquake Hazards Program',href:'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson',color:'#7050B5'},
-   {key:'aqms',title:'AQMs ค่าสูงกว่า STD',range:'เฉพาะสถานีออนไลน์และค่าล่าสุด ≤ 3 ชม.',legend:'AQMs สูงกว่า STD ที่ระบุ · กนอ.',source:'E-Monitoring กนอ. · สำเนา AQMs อัตโนมัติ',href:'./pm25.html',color:'#B84133'}
+   {key:'hotspot',title:'จุดความร้อน VIIRS',range:'24 ชม. · ไทยและพื้นที่ใกล้เคียง',legend:'จุดความร้อน VIIRS · NASA / Esri',source:'NASA FIRMS / Esri Living Atlas',href:'https://www.arcgis.com/home/item.html?id=dece90af1a0242dcbf0ca36d30276aa3',color:'#F1D728'},
+   {key:'quake',title:'แผ่นดินไหว M ≥ 2.5',range:'7 วัน · ไทยและภูมิภาคใกล้เคียง',legend:'แผ่นดินไหว M ≥ 2.5 · USGS',source:'USGS Earthquake Hazards Program',href:'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson',color:'#42B5E5'},
+   {key:'aqms',title:'AQMs ค่าสูงกว่า STD',range:'เฉพาะสถานีออนไลน์และค่าล่าสุด ≤ 3 ชม.',legend:'AQMs สูงกว่า STD ที่ระบุ · กนอ.',source:'E-Monitoring กนอ. · สำเนา AQMs อัตโนมัติ',href:'./pm25.html',color:'#E52F3F'}
   ].map(v=>({...v,layer:L.layerGroup(),on:false,rows:[],status:'idle',checked:null,observed:null,serial:0,controller:null,markers:new Map()}));
   const pane=map.createPane('riskLiveWatch');pane.style.zIndex=650;
   const pulsePane=map.createPane('riskLiveWatchPulse');pulsePane.style.zIndex=649;pulsePane.style.pointerEvents='none';pulsePane.setAttribute('data-html2canvas-ignore','true');
@@ -3249,13 +3249,12 @@ function addDashboardMapTools(){
    const rows=[];for(const x of all.values()){const exceed=x.values.filter(v=>v.v>v.std);if(!exceed.length)continue;rows.push({...x,extra:exceed.map(v=>v.label+' '+v.v+' (STD '+v.std+') '+v.unit).join(' · '),note:'เปรียบเทียบเฉพาะค่า STD ที่ต้นทางระบุ ไม่ใช่การยืนยันการฝ่าฝืนมาตรฐานตามกฎหมาย'});}
    return {rows,sourceTime,eligible:all.size};
   }
-  function indicator(e,small=false){const span=node('span','');span.className='risk-watch-indicator';span.style.cssText='display:inline-block;flex:none;width:'+(small?'9':'12')+'px;height:'+(small?'9':'12')+'px;background:'+e.color+';border:1px solid #FFFFFF;box-shadow:0 0 0 1px '+e.color+';border-radius:'+(e.key==='quake'?'2px':'50%')+';'+(e.key==='quake'?'transform:rotate(45deg);':'');return span;}
+  function indicator(e,small=false){const span=node('span','');span.className='risk-watch-indicator';span.style.cssText='display:inline-block;flex:none;width:'+(small?'9':'13')+'px;height:'+(small?'9':'13')+'px;background:'+e.color+';border:1px solid #8B9095;border-radius:50%;box-sizing:border-box;';return span;}
   function popup(e,row){const box=node('div','');box.className='risk-watch-popup';box.append(node('strong',row.title),node('p',row.detail||'พิกัด '+row.lat.toFixed(5)+', '+row.lng.toFixed(5)));if(row.extra)box.append(node('p',row.extra));box.append(node('small','เวลาตรวจพบ/ตรวจวัด '+time(row.t)+' น.'),node('p',row.note));const link=node('a',e.source);link.href=row.href||e.href;link.target='_blank';link.rel='noopener noreferrer';box.append(link);return box;}
   function paint(e){
    e.layer.clearLayers();e.markers.clear();
-   for(const row of e.rows){let marker;if(e.key==='quake'){
-    const icon=L.divIcon({className:'risk-watch-quake-symbol',html:'<svg width="19" height="19" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 1 19 10 10 19 1 10Z" fill="#7050B5" stroke="#FFF" stroke-width="2"/><circle cx="10" cy="10" r="2" fill="#FFF"/></svg>',iconSize:[19,19],iconAnchor:[9.5,9.5]});marker=L.marker([row.lat,row.lng],{pane:'riskLiveWatch',icon,bubblingMouseEvents:false});
-   }else marker=L.circleMarker([row.lat,row.lng],{pane:'riskLiveWatch',radius:e.key==='hotspot'?5:7,color:'#FFFFFF',weight:1.6,fillColor:e.color,fillOpacity:.95,bubblingMouseEvents:false});
+   for(const row of e.rows){
+    const marker=L.circleMarker([row.lat,row.lng],{pane:'riskLiveWatch',radius:7,color:'#8B9095',weight:1.1,fillColor:e.color,fillOpacity:.96,bubblingMouseEvents:false});
     marker.bindPopup(popup(e,row));e.layer.addLayer(marker);e.markers.set(row.id,marker);
    }
   }
@@ -3532,7 +3531,7 @@ async function prepareLegend(legend){
 }
 function drawLegendIcon(c,e,x,y){
  if(e.type==='provinceClass'){rect(c,x,y-8,22,16,2,e.color,'#686868');return}
- if(e.type==='watch'){c.save();c.translate(x+11,y);c.fillStyle=e.color;c.strokeStyle='#FFFFFF';c.lineWidth=1.5;if(e.key==='quake'){c.rotate(Math.PI/4);c.fillRect(-6,-6,12,12);c.strokeRect(-6,-6,12,12);}else{c.beginPath();c.arc(0,0,7,0,Math.PI*2);c.fill();c.stroke();}c.restore();return}
+ if(e.type==='watch'){c.save();c.translate(x+11,y);c.fillStyle=e.color;c.strokeStyle='#8B9095';c.lineWidth=1.1;c.beginPath();c.arc(0,0,7,0,Math.PI*2);c.fill();c.stroke();c.restore();return}
  if(e.type==='boundary'){rect(c,x,y-8,22,16,2,'#A4A6E1','#7274BB');return}
  if(e.type==='province'||e.type==='radius'||e.type==='contour'){c.save();c.strokeStyle=e.type==='radius'?'#171717':e.type==='contour'?'#858B94':'#A1A1A1';c.lineWidth=2;c.setLineDash(e.type==='province'?[4,3]:[]);c.beginPath();c.moveTo(x,y);c.lineTo(x+23,y);c.stroke();c.restore();return}
  if(e.type==='risk'){rect(c,x,y-8,22,16,2,e.color,pinInk(e.key));return}
