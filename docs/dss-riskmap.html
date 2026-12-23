@@ -8727,41 +8727,39 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-bands>.factory-risk-neutral{background:#F4F5F7!important;color:#59616B!important;border:1px solid #E9EBEE!important;border-radius:7px!important;box-shadow:none!important;align-self:center!important;height:auto!important;min-height:26px!important;max-height:30px!important;}
 
   
-  /* Use the actual chart colors on the approved information surfaces, not a nearly invisible tint. */
+  /* Restore the original navigation/search controls; put dimension only on the requested data buttons and category cells. */
   html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]){
-    --info-ink:#4C5A1C;--info-accent:#84952F;--info-tint:#EEF3D8;--info-line:#D8E2BB;
+    --info-ink:#4C5A1C;--info-fill:linear-gradient(145deg,#9BB86C 0%,#719638 54%,#527A32 100%);--info-tint:#F1F6EA;
   }
   html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support="waterWatch"],[data-support="cctv"],[data-extra-support="aqm"],[data-extra-support="wqm"],[data-extra-support="cem"]){
-    --info-ink:#255A68;--info-accent:#579EAF;--info-tint:#DAEEF2;--info-line:#C4E0E7;
+    --info-ink:#255A68;--info-fill:linear-gradient(145deg,#83C6D4 0%,#579EAF 54%,#367C8B 100%);--info-tint:#EDF7F8;
   }
-  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]):not([data-support-selected="true"]){background:#FFFFFF!important;border-color:var(--info-line)!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]):not([data-support-selected="true"]):hover{border-color:var(--info-accent)!important;background:var(--info-tint)!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]):is([data-support-selected="true"],:not([data-support-selected="true"])) .support-card-symbol{background:var(--info-accent)!important;border-color:var(--info-accent)!important;color:#1D1918!important;box-shadow:none!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]):is([data-support-selected="true"],:not([data-support-selected="true"])) .support-card-symbol svg{color:#1D1918!important;stroke:currentColor!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]):is([data-support-selected="true"],:not([data-support-selected="true"])){
+    border:1px solid #E3E5E8!important;box-shadow:none!important;
+  }
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]):not([data-support-selected="true"]){background:#FFFFFF!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]):not([data-support-selected="true"]):hover{border-color:#D6D9DE!important;background:#F9FAFB!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support])[data-support-selected="true"]{background:var(--info-tint)!important;border-color:#D9DDE0!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]):is([data-support-selected="true"],:not([data-support-selected="true"])) .support-card-symbol{background:var(--info-fill)!important;border:0!important;border-radius:8px!important;color:#FFFFFF!important;box-shadow:inset 0 1px 0 #FFFFFF65!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]):is([data-support-selected="true"],:not([data-support-selected="true"])) .support-card-symbol svg{color:#FFFFFF!important;stroke:currentColor!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsSupport #supportGlassSummary .support-glass-grid>button.risk-glass-card:is([data-support],[data-extra-support]):is([data-support-selected="true"],:not([data-support-selected="true"]))[data-support-state="ready"] .risk-support-metric strong{color:var(--info-ink)!important;-webkit-text-fill-color:currentColor!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-card{--directory-info-tint:#EEF3D8;--directory-info-ink:#4C5A1C;--directory-info-accent:#84952F;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-card:is([data-support-kind="cctv"],[data-support-kind="waterWatch"],[data-support-kind="aqm"],[data-support-kind="wqm"],[data-support-kind="cem"]){--directory-info-tint:#DAEEF2;--directory-info-ink:#255A68;--directory-info-accent:#579EAF;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-category>span{background:var(--directory-info-tint)!important;color:var(--directory-info-ink)!important;border:1px solid var(--directory-info-accent)!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-map-button{background:#579EAF!important;color:#1D1918!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-map-button:hover{background:#255A68!important;color:#FFFFFF!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(.risk-location-field,.risk-radius-field)>.search-row{background:#F3F5F6!important;border-color:#E0E6E9!important;box-shadow:none!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset){background:var(--search-chart-accent,#579EAF)!important;border-color:var(--search-chart-accent,#579EAF)!important;color:#1D1918!important;-webkit-text-fill-color:currentColor!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskSearchAnalyze{--search-chart-accent:#84952F;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #reset{--search-chart-accent:#F2C230;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar :is(#riskLocationFind,#riskSearchAnalyze,#reset):is(:hover,:focus-visible):not(:disabled){background:var(--search-chart-hover,#255A68)!important;border-color:var(--search-chart-hover,#255A68)!important;color:#FFFFFF!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #riskSearchAnalyze{--search-chart-hover:#4C5A1C;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsSearch #riskSearchToolbar #reset{--search-chart-hover:#805D00;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-card{--directory-info-fill:linear-gradient(145deg,#DDE9A5 0%,#B7CA69 54%,#9DAF4D 100%);--directory-info-ink:#293510;--directory-info-edge:#84952F;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-card:is([data-support-kind="cctv"],[data-support-kind="waterWatch"],[data-support-kind="aqm"],[data-support-kind="wqm"],[data-support-kind="cem"]){--directory-info-fill:linear-gradient(145deg,#C6E7ED 0%,#8DD0DD 54%,#66ABBC 100%);--directory-info-ink:#173C46;--directory-info-edge:#579EAF;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-category>span{background:var(--directory-info-fill)!important;color:var(--directory-info-ink)!important;border:1px solid var(--directory-info-edge)!important;box-shadow:inset 0 1px 1px #FFFFFFAA,inset 0 -1px 1px #0000000D!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-data-icon{background:linear-gradient(145deg,#D8F0F5 0%,#A0D6E2 58%,#76B9C8 100%)!important;color:#255A68!important;border:1px solid #579EAF!important;box-shadow:inset 0 1px 1px #FFFFFFAA,inset 0 -1px 1px #0000000D!important;box-sizing:border-box!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-map-button{background:linear-gradient(145deg,#9BB86C,#5C893A)!important;color:#FFFFFF!important;box-shadow:none!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-map-button:hover{background:#4C5A1C!important;color:#FFFFFF!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table thead th{background:#579EAF!important;color:#1D1918!important;border-bottom-color:#367C8B!important;border-right-color:#76B1BE!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table :is(.factory-company-icon,.factory-company-icon.operator-detail-toggle){background:#84952F!important;color:#1D1918!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table :is(.factory-company-icon,.factory-company-icon.operator-detail-toggle) svg{stroke:#1D1918!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-company-icon.operator-detail-toggle:is(:hover,[aria-expanded="true"]){background:#4C5A1C!important;color:#FFFFFF!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-company-icon.operator-detail-toggle:is(:hover,[aria-expanded="true"]) svg{stroke:#FFFFFF!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination .factory-page-pill .factory-page-current{background:#DAEEF2!important;border-color:#579EAF!important;color:#255A68!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination .factory-page-pill .factory-page-arrow{color:#255A68!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination .factory-page-pill .factory-page-arrow:not(:disabled):hover{background:#DAEEF2!important;color:#255A68!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-bands>.factory-risk-tag.twelve{border-left:3px solid #579EAF!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-bands>.factory-risk-tag.psm{border-left:3px solid #84952F!important;}
-  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-bands>.factory-risk-tag.fire{border-left:3px solid #DE581C!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table :is(.factory-company-icon,.factory-company-icon.operator-detail-toggle){background:linear-gradient(145deg,#FFA65B,#DE581C)!important;color:#FFFFFF!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table :is(.factory-company-icon,.factory-company-icon.operator-detail-toggle) svg{stroke:#FFFFFF!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-company-icon.operator-detail-toggle:is(:hover,[aria-expanded="true"]){background:#A13E12!important;color:#FFFFFF!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-bands{inset:0!important;gap:1px!important;align-content:stretch!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-bands>.factory-risk-tag.twelve{background:linear-gradient(150deg,#B8DFE6 0%,#80C3D1 50%,#579EAF 100%)!important;color:#173C46!important;border:1px solid #438A9A!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-bands>.factory-risk-tag.psm{background:linear-gradient(150deg,#DEE7A3 0%,#B7CA69 50%,#84952F 100%)!important;color:#27330D!important;border:1px solid #728525!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-bands>.factory-risk-tag.fire{background:linear-gradient(150deg,#FFCD91 0%,#F7934B 50%,#DE581C 100%)!important;color:#431B0B!important;border:1px solid #C64B1F!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-bands>.factory-risk-neutral{background:linear-gradient(150deg,#F5F6F7,#E1E4E8)!important;color:#4B5563!important;border:1px solid #C8CDD4!important;align-self:stretch!important;height:100%!important;min-height:0!important;max-height:none!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-risk-bands>:is(.factory-risk-tag.twelve,.factory-risk-tag.psm,.factory-risk-tag.fire,.factory-risk-neutral){border-radius:0!important;box-shadow:inset 0 1px 1px #FFFFFF9C,inset 0 -1px 2px #0000000D!important;font-weight:600!important;}
+
 
 }
 </style>
