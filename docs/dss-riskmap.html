@@ -3213,6 +3213,10 @@ function addDashboardMapTools(){
    {key:'aqms',title:'AQMs ค่าสูงกว่า STD',range:'เฉพาะสถานีออนไลน์และค่าล่าสุด ≤ 3 ชม.',legend:'AQMs สูงกว่า STD ที่ระบุ · กนอ.',source:'E-Monitoring กนอ. · สำเนา AQMs อัตโนมัติ',href:'./pm25.html',color:'#E52F3F'}
   ].map(v=>({...v,layer:L.layerGroup(),on:false,rows:[],status:'idle',checked:null,observed:null,serial:0,controller:null,markers:new Map()}));
   const pane=map.createPane('riskLiveWatch');pane.style.zIndex=650;
+  const watchRenderer=L.canvas({pane:'riskLiveWatch',tolerance:5});
+  const watchRadius=()=>map.getZoom()<8?2.2:map.getZoom()<12?2.8:3.4;
+  function resizeWatchPoints(){const radius=watchRadius();for(const e of states)for(const marker of e.markers.values())if(marker.getRadius()!==radius)marker.setRadius(radius);}
+  map.on('zoomend',resizeWatchPoints);
   const pulsePane=map.createPane('riskLiveWatchPulse');pulsePane.style.zIndex=649;pulsePane.style.pointerEvents='none';pulsePane.setAttribute('data-html2canvas-ignore','true');
   const pulseLayer=L.layerGroup().addTo(map);let pulseSignature='';
   let started=false,host=null,refreshTimer=null,provinceAddedByWatch=false,newsExpanded=false;const news={status:'idle',rows:[],checked:null,controller:null};
@@ -3254,7 +3258,7 @@ function addDashboardMapTools(){
   function paint(e){
    e.layer.clearLayers();e.markers.clear();
    for(const row of e.rows){
-    const marker=L.circleMarker([row.lat,row.lng],{pane:'riskLiveWatch',radius:7,color:'#8B9095',weight:1.1,fillColor:e.color,fillOpacity:.96,bubblingMouseEvents:false});
+    const marker=L.circleMarker([row.lat,row.lng],{pane:'riskLiveWatch',renderer:watchRenderer,radius:watchRadius(),color:'#8B9095',weight:.65,fillColor:e.color,fillOpacity:.96,bubblingMouseEvents:false});
     marker.bindPopup(popup(e,row));e.layer.addLayer(marker);e.markers.set(row.id,marker);
    }
   }
@@ -3272,7 +3276,7 @@ function addDashboardMapTools(){
     return false;
    });e.focusCount=list.length;e.focusIds=new Set(list.map(r=>r.id));if(e.attentionColor)for(const [id,marker] of e.markers){const color=e.focusIds.has(id)?e.attentionColor:e.color;if(marker.options.fillColor!==color)marker.setStyle({fillColor:color});}for(const r of list.slice(0,25))selected.push({e,r});}
    const signature=selected.map(({e,r})=>e.key+':'+r.id+':'+r.t).join('|');if(signature!==pulseSignature){pulseSignature=signature;pulseLayer.clearLayers();for(const {e,r} of selected){
-    const icon=L.divIcon({className:'risk-watch-pulse-icon',html:'<span class="risk-watch-pulse-ring" style="--pulse-color:'+(e.attentionColor||e.color)+'"></span>',iconSize:[28,28],iconAnchor:[14,14]});
+    const icon=L.divIcon({className:'risk-watch-pulse-icon',html:'<span class="risk-watch-pulse-ring" style="--pulse-color:'+(e.attentionColor||e.color)+'"></span>',iconSize:[17,17],iconAnchor:[8.5,8.5]});
     L.marker([r.lat,r.lng],{icon,pane:'riskLiveWatchPulse',interactive:false,keyboard:false,bubblingMouseEvents:false}).addTo(pulseLayer);
    }}
    const count=states.reduce((n,e)=>n+(e.focusCount||0),0),btn=buttons.watch;
