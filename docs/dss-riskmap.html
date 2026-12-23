@@ -5621,7 +5621,16 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSearch #filters #riskSea
  for(const [label,id] of [['แผนที่','riskWorkspaceMap'],['ข้อมูลสนับสนุน','rwsSupport'],['รายชื่อโรงงาน','rwsRadiusFactories'],['ความเสี่ยง','rwsOverview']]){
   const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>document.getElementById(id)?.scrollIntoView({block:'start',behavior:'smooth'});jump.append(b);
  }
+ function reflow(center,zoom){
+  const map=window.emccRiskPlacesMap?.();if(!map)return;
+  const z=Number.isFinite(zoom)?zoom:map.getZoom(),c=center||map.getCenter();
+  map.invalidateSize({pan:true,animate:false,debounceMoveend:true});
+  const national=!document.getElementById('estate')?.value&&!document.getElementById('riskProvince')?.value&&!document.getElementById('riskRegionSelect')?.value&&!document.getElementById('riskLocationQuery')?.value;
+  if(mq.matches&&national&&z<=7)map.fitBounds([[5.60,97.30],[20.50,105.70]],{paddingTopLeft:[12,36],paddingBottomRight:[44,22],maxZoom:7,animate:false});
+  else if(c&&Number.isFinite(z))map.setView(c,z,{animate:false});
+ }
  function adapt(){
+  const map=window.emccRiskPlacesMap?.(),center=map?.getCenter?.(),zoom=map?.getZoom?.();
   if(mq.matches){
    if(side.hidden)document.getElementById('riskWorkspaceToggle')?.click();
    if(jump.parentNode!==side)search.after(jump);
@@ -5629,10 +5638,10 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSearch #filters #riskSea
   }else{
    jump.remove();if(mapHost.parentNode!==main)main.append(mapHost);
   }
-  requestAnimationFrame(()=>window.emccRiskPlacesMap?.()?.invalidateSize({pan:false,debounceMoveend:true}));
+  requestAnimationFrame(()=>reflow(center,zoom));
  }
  mq.addEventListener('change',adapt);adapt();
- window.addEventListener('load',()=>requestAnimationFrame(()=>window.emccRiskPlacesMap?.()?.invalidateSize({pan:false,debounceMoveend:true})),{once:true});
+ window.addEventListener('load',()=>requestAnimationFrame(()=>reflow()),{once:true});
 })();
 </script>
 
