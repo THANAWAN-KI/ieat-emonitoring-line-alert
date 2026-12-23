@@ -22,18 +22,20 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/build_geohub_news.py
-      - name: Publish only news data
+      - name: Publish only news and radar data
         run: |
           cp docs/data/geohub-news.json /tmp/geohub-news.json
+          cp docs/data/tmd-radar.json /tmp/tmd-radar.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
             cp /tmp/geohub-news.json docs/data/geohub-news.json
-            git add docs/data/geohub-news.json
+            cp /tmp/tmd-radar.json docs/data/tmd-radar.json
+            git add docs/data/geohub-news.json docs/data/tmd-radar.json
             git diff --cached --quiet && exit 0
-            git commit -m 'Refresh GeoHub public news'
+            git commit -m 'Refresh GeoHub public news and radar'
             if git push origin HEAD:main; then exit 0; fi
           done
           exit 1
