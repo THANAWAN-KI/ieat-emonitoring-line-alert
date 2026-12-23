@@ -27,11 +27,39 @@ def fetch(entry):
    rows.append({'id':hashlib.sha256(link.encode()).hexdigest()[:24],'title':title[:350],'url':link,'publisher':source[:150],'publishedAt':iso(published),'category':category,'verification':'media-unverified'})
   return rows,{'category':category,'status':'ready','count':len(rows)}
  except Exception as e: return [],{'category':category,'status':'error','error':type(e).__name__}
+
+def fetch_ddpm():
+ # Official public DDPM notice list. The endpoint has no cross-origin header,
+ # so publish only a minimal same-origin headline snapshot; never infer coordinates or active warning status.
+ endpoint='https://dpmreporter.disaster.go.th/portal/services/notification/get_disaster_alerts_list.php?'+urlencode({'category_id':1,'page_size':10,'page_number':1})
+ source='https://dpmreporter.disaster.go.th/portal/notification/disaster-alerts'
+ try:
+  with urlopen(Request(endpoint,headers={'User-Agent':'EMCC-GeoHub-News/1.0','Accept':'application/json'}),timeout=25) as r: data=json.loads(r.read(3000000))
+  raw=data.get('data',{}).get('data',{}).get('data')
+  if data.get('status')!='success' or not isinstance(raw,list): raise ValueError('invalid DDPM response')
+  items=[];seen=set()
+  for x in raw:
+   if str(x.get('is_publish'))!='1' or str(x.get('is_deleted'))!='0': continue
+   ident=str(x.get('id',''));title=str(x.get('alert_title') or '').strip()
+   if not ident.isdigit() or not title or ident in seen: continue
+   try:
+    published=dt.datetime.fromisoformat(str(x.get('created_date') or '').replace(' ','T')).replace(tzinfo=dt.timezone(dt.timedelta(hours=7)))
+   except (ValueError,TypeError): continue
+   if published>now+dt.timedelta(minutes=5) or now-published>dt.timedelta(days=7): continue
+   seen.add(ident)
+   items.append({'id':ident,'title':title[:350],'url':source+'/'+ident,'publishedAt':iso(published),'publisher':'กรมป้องกันและบรรเทาสาธารณภัย','category':', '.join(str(t.get('news_type_name','')).strip() for t in x.get('alert_type',[]) if t.get('news_type_name'))[:120]})
+  return {'status':'ready','checkedAt':iso(now),'source':source,'items':sorted(items,key=lambda x:x['publishedAt'],reverse=True)[:10],'coverage':'Recent official published notices; coordinates/validity not supplied; not a list of currently active incidents.'}
+ except Exception as e:
+  return {'status':'error','checkedAt':iso(now),'source':source,'items':[],'error':type(e).__name__}
+
 def main():
  path=Path('docs/data/geohub-news.json')
  try: previous=json.loads(path.read_text())
  except (OSError,ValueError): previous={}
- with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: results=list(pool.map(fetch,queries.items()))
+ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+  ddpm_future=pool.submit(fetch_ddpm)
+  results=list(pool.map(fetch,queries.items()))
+  ddpm=ddpm_future.result()
  rows=[];sources=[]
  for items,health in results:
   sources.append(health); rows.extend(items)
@@ -46,5 +74,5 @@ def main():
   if item['id'] in seen or key in seen:continue
   seen.update([item['id'],key]);clean.append(item)
  path.parent.mkdir(parents=True,exist_ok=True)
- path.write_text(json.dumps({'updatedAt':iso(now),'items':clean[:120],'sources':sources,'coverage':'Google News RSS search; headlines only; media reports require verification; publication time is not incident time'},ensure_ascii=False)+'\n')
+ path.write_text(json.dumps({'updatedAt':iso(now),'items':clean[:120],'sources':sources,'coverage':'Google News RSS search; headlines only; media reports require verification; publication time is not incident time','ddpm':ddpm},ensure_ascii=False)+'\n')
 if __name__=='__main__':main()
