@@ -8515,6 +8515,15 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   /* Remove the redundant visible directory status strip; retain live accessible status. */
   html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailStatus{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;max-height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:0!important;padding:0!important;border:0!important;}
 
+  /* Keep each contact immediately after its name with an inline grey divider. */
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-card{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-card-head{flex:0 1 auto!important;width:auto!important;max-width:57%!important;min-width:0!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-card-head>div{width:auto!important;max-width:100%!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-row-metrics{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;justify-content:flex-start!important;align-items:center!important;gap:9px!important;margin:0!important;padding:0!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-row-metrics:not(:empty){min-height:24px!important;border-left:1px solid #D0D4D9!important;padding-left:10px!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-row-metrics:empty{border-left:0!important;padding:0!important;}
+  html body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-map-button{flex:0 0 25px!important;margin-left:auto!important;align-self:center!important;}
+
 }
 </style>
 
