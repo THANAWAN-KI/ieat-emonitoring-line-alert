@@ -1380,10 +1380,12 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .risk-overview-bars>:not([hidden]),html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsOverview #riskOverviewCharts #rwsRankSwitcher#rwsRankSwitcher{width:100%!important;min-width:0!important;max-width:100%!important;flex:0 0 auto!important;align-self:stretch!important;grid-column:auto!important;grid-row:auto!important;box-sizing:border-box!important}
 }
 
-/* Light-mode canvas only: preserve white cards, tables and the original header. */
-html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceLeft,
-html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar{background:#F3F4F2!important}
-html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace header.top.unified-header .unified-brand-row{background:#F3F4F2!important}
+/* Light-mode frosted glass: soft, restrained tint beneath the translucent surface, without moving the map behind the data. */
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceLeft{background:radial-gradient(ellipse at 9% 5%,#FFFFFF 0%,transparent 55%),radial-gradient(ellipse at 100% 72%,#DCE8E3 0%,transparent 64%),linear-gradient(145deg,#E6EAE5 0%,#F3F4F2 48%,#DFE7E4 100%)!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar{background:rgba(245,248,244,.83)!important;background-image:linear-gradient(155deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 65%)!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace header.top.unified-header .unified-brand-row{background:rgba(245,248,244,.83)!important;-webkit-backdrop-filter:blur(12px) saturate(110%)!important;backdrop-filter:blur(12px) saturate(110%)!important}
+@media screen and (min-width:901px){html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar{-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}}
+
 html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar :is(#rwsSearch,#rwsSupport,#rwsContacts,#rwsOverview,#rwsRadiusFactories)>.rws-content,
 html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar :is(#rwsSearch,#rwsSupport,#rwsContacts,#rwsOverview,#rwsRadiusFactories,#supportGlassSummary,.support-glass-grid,.risk-overview-charts,.risk-overview-bars,.risk-overview-group-chart){background:transparent!important}
 
