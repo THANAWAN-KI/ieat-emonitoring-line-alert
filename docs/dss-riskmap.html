@@ -1322,17 +1322,34 @@ function pinColor(key,color){return pinColors[key]||color||'#F0F0F0';}
 function pinInk(key){return pinInks[key]||'#444444';}
 function pinRing(color){return pinRingColors[color]||color||'#929292';}
 function mapIcon(key,color,count=1,mix=null){return formalMapIcon(key,color,count,mix);}
+// Keep the established category colors, silhouettes, sizes and anchors.
+// Inline, uniquely named gradients render equally in Leaflet and exported SVG snapshots.
+let pinFinishSerial=0;
+function pinFinishMix(a,b,t){
+ if(!/^#[0-9a-f]{6}$/i.test(a)||!/^#[0-9a-f]{6}$/i.test(b))return a;
+ const channel=(v,i)=>parseInt(v.slice(i,i+2),16);
+ return '#'+[1,3,5].map(i=>Math.round(channel(a,i)*(1-t)+channel(b,i)*t).toString(16).padStart(2,'0')).join('');
+}
+function pinFinish(base,edge){
+ if(mapOnly)return {defs:'',fill:base};
+ const id='rm-pin-finish-'+(++pinFinishSerial);
+ const top=pinFinishMix(base,'#FFFFFF',.65),bottom=pinFinishMix(base,edge,.37);
+ return {fill:'url(#'+id+')',defs:'<defs><linearGradient id="'+id+'" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="'+top+'"/><stop offset="48%" stop-color="'+base+'"/><stop offset="100%" stop-color="'+bottom+'"/></linearGradient></defs>'};
+}
 function formalMapIcon(key,color,count=1,mix=null){
  const bg=pinColor(key,color),symbol=mapSymbols[key]||mapSymbols.estate,dark='#46515D',ink=pinInk(key),edge=pinRing(bg);
  if(count>1){
   const size=count>=100?36:32, mixed=!!(mix&&mix.size>1);let ring='';
   if(mixed){let offset=0;for(const [c,n] of mix){const len=100*n/count;ring+='<circle cx="18" cy="18" r="13.2" fill="none" stroke="'+pinRing(c)+'" stroke-width="4" pathLength="100" stroke-dasharray="'+len+' '+(100-len)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 18 18)"/>';offset+=len;}}
   else ring='<circle cx="18" cy="18" r="13.2" fill="none" stroke="'+pinRing(bg)+'" stroke-width="4"/>';
-  const html='<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="'+(mixed?'#FFFFFF':bg)+'" stroke="'+edge+'" stroke-width="1.4"/>'+ring+'<text x="18" y="18" dominant-baseline="central" text-anchor="middle" font-family="Sarabun,system-ui,sans-serif" font-size="'+(count>=1000?10:count>=100?12:14)+'" font-weight="700" fill="'+(mixed?dark:ink)+'">'+count+'</text></svg>';
+  const finish=pinFinish(mixed?'#FFFFFF':bg,mixed?'#DCE2E8':edge);
+  const html='<svg viewBox="0 0 36 36" aria-hidden="true">'+finish.defs+'<circle cx="18" cy="18" r="17" fill="'+finish.fill+'" stroke="'+edge+'" stroke-width="1.4"/>'+ring+'<text x="18" y="18" dominant-baseline="central" text-anchor="middle" font-family="Sarabun,system-ui,sans-serif" font-size="'+(count>=1000?10:count>=100?12:14)+'" font-weight="700" fill="'+(mixed?dark:ink)+'">'+count+'</text></svg>';
   return L.divIcon({className:'emcc-circle-marker rm-formal-marker rm-risk-cluster',iconSize:[size,size],iconAnchor:[size/2,size/2],popupAnchor:[0,-size/2],html});
  }
  const w=['cctv','hydrant'].includes(key)?25:key==='incident'?34:30,h=Math.round(w*36/32);
- const html='<svg viewBox="0 0 32 36" aria-hidden="true"><path d="M8 1.5h16a6.5 6.5 0 0 1 6.5 6.5v15a6.5 6.5 0 0 1-6.5 6.5h-4l-4 5-4-5H8A6.5 6.5 0 0 1 1.5 23V8A6.5 6.5 0 0 1 8 1.5z" fill="'+bg+'" stroke="'+edge+'" stroke-width="1.5" stroke-linejoin="round"/><g transform="translate(5.2 4.9) scale(.9)" fill="none" stroke="'+ink+'" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+symbol+'</g></svg>';
+ const finish=pinFinish(bg,edge),shape='M8 1.5h16a6.5 6.5 0 0 1 6.5 6.5v15a6.5 6.5 0 0 1-6.5 6.5h-4l-4 5-4-5H8A6.5 6.5 0 0 1 1.5 23V8A6.5 6.5 0 0 1 8 1.5z';
+ const inset=mapOnly?'':'<path d="'+shape+'" transform="translate(.8 1) scale(.95)" fill="none" stroke="#FFFFFF" stroke-opacity=".68" stroke-width=".65" stroke-linejoin="round"/>';
+ const html='<svg viewBox="0 0 32 36" aria-hidden="true">'+finish.defs+'<path d="'+shape+'" fill="'+finish.fill+'" stroke="'+edge+'" stroke-width="1.5" stroke-linejoin="round"/>'+inset+'<g transform="translate(5.2 4.9) scale(.9)" fill="none" stroke="'+ink+'" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+symbol+'</g></svg>';
  return L.divIcon({className:'emcc-circle-marker rm-formal-marker rm-risk-pin',iconSize:[w,h],iconAnchor:[w/2,h-1],popupAnchor:[0,-h+2],html});
 }
 const formalColors={"hospital":"#C50909","fire":"#C50909","hydrant":"#C50909","fireRisk":"#DE581C","incident":"#C50909","retail":"#C50909","police":"#F9E382","community":"#F9E382","communityRisk":"#F9E382","school":"#F9E382","psm":"#84952F","worship":"#F9E382","estate":"#58A90D","office":"#58A90D","twelve":"#579EAF","cctv":"#58A90D","waterWatch":"#58A90D","aqm":"#58A90D","wqm":"#58A90D","cem":"#58A90D","parcel":"#58A90D","landmark":"#58A90D","business":"#929292"};
