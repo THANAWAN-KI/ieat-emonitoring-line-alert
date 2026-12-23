@@ -62,6 +62,7 @@
 <header class="gp-head">
   <div class="gp-title"><strong>สถานที่ใกล้เคียง</strong><button type="button" id="emccPlacesClose" aria-label="ปิด Google Places"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div id="emccPlacesScope" class="gp-scope" role="status"></div>
+  <div class="gp-scope-actions"><button type="button" id="emccPlacesPick"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>เลือกจุดบนแผนที่</button><button type="button" id="emccPlacesUseAnalysis" hidden>ใช้จุดวิเคราะห์</button></div>
 </header>
 <div class="gp-body">
   <div id="emccPlacesAuth">
@@ -89,13 +90,49 @@
   let ready=false, loading=false, run=0, layer=null, activeMap=null, selectedMarker=null, timer=null;
   const attribution='<span class="emcc-google-attribution">Google Maps — Places UI Kit</span>';
   const paneName='googlePlacesResults';
-  const scope=()=>window.emccRiskPlacesScope?.()||null;
+  let localPoint=null,localMarker=null,pickMap=null,pickHandler=null,pickCursor='';
+  const dashboardScope=()=>window.emccRiskPlacesScope?.()||null;
+  const scope=()=>{
+    if(!localPoint)return dashboardScope();
+    const km=Number(document.getElementById('riskSearchRadius')?.value||5);
+    if(!Number.isFinite(km)||km<.1||km>50)return null;
+    return {center:{lat:localPoint.lat,lng:localPoint.lng},km,label:'จุดค้นหาบนแผนที่ '+localPoint.lat.toFixed(5)+', '+localPoint.lng.toFixed(5)};
+  };
+  function stopPick(){
+    if(pickMap&&pickHandler){pickMap.off('click',pickHandler);pickMap.getContainer().style.cursor=pickCursor;}
+    pickMap=null;pickHandler=null;delete panel.dataset.picking;
+    $('emccPlacesPick').innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>เลือกจุดบนแผนที่';
+  }
+  function clearLocalPoint(){localMarker?.remove();localMarker=null;localPoint=null;}
+  function beginPick(){
+    if(pickHandler){stopPick();refreshScope();return;}
+    const m=window.emccRiskPlacesMap?.();
+    if(!m||!window.L){status('แผนที่กำลังโหลด กรุณารอสักครู่แล้วเลือกจุดอีกครั้ง');return;}
+    pickMap=m;pickCursor=m.getContainer().style.cursor;
+    panel.dataset.picking='true';m.getContainer().style.cursor='crosshair';
+    $('emccPlacesPick').textContent='ยกเลิกการเลือกจุด';
+    status('คลิกตำแหน่งบนแผนที่ที่ต้องการค้นหาสถานที่ใกล้เคียง');
+    pickHandler=e=>{
+      const lat=e?.latlng?.lat,lng=e?.latlng?.lng;
+      if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
+      stopPick();clearLocalPoint();localPoint={lat,lng};
+      const pane=m.getPane(paneName)||m.createPane(paneName);pane.style.zIndex='640';
+      localMarker=L.circleMarker([lat,lng],{pane:paneName,radius:8,color:'#A13E12',weight:2,fillColor:'#F47D25',fillOpacity:.85,interactive:false}).addTo(m);
+      refreshScope();status(ready?'เลือกประเภทสถานที่ แล้วกดค้นหา':'เลือกจุดแล้ว กรุณาเชื่อมต่อ Google Maps');
+      if(ready)$('emccPlacesType').focus({preventScroll:true});
+    };
+    m.on('click',pickHandler);
+    if(window.matchMedia('(max-width:760px)').matches)m.getContainer().scrollIntoView({block:'center',behavior:'smooth'});
+  }
+  $('emccPlacesPick').addEventListener('click',beginPick);
+  $('emccPlacesUseAnalysis').addEventListener('click',()=>{stopPick();clearLocalPoint();refreshScope();});
   const scopeKey=s=>s?[s.center.lat,s.center.lng,s.km,s.label].join('|'):'';
   let visibleScope='',trigger=null;
   function refreshScope(){
     const s=scope(),key=scopeKey(s);
     if(key!==visibleScope){visibleScope=key;clearResults();if(ready)status(s?'เลือกประเภทแล้วกดค้นหา':'');}
-    $('emccPlacesScope').textContent=s?s.label+' · รัศมี '+s.km+' กม.':'เลือกนิคมฯ หรือกำหนดจุดวิเคราะห์บนแผนที่ก่อน';
+    $('emccPlacesScope').textContent=s?s.label+' · รัศมี '+s.km+' กม.':localPoint?'รัศมีต้องอยู่ระหว่าง 0.1–50 กม.':'เลือกจุดบนแผนที่ หรือใช้จุดวิเคราะห์ของ Dashboard';
+    $('emccPlacesUseAnalysis').hidden=!localPoint||!dashboardScope();
     $('emccPlacesSearchBtn').setAttribute('aria-label',s?'ค้นหาในรัศมี '+s.km+' กม.':'ค้นหาในรัศมีที่เลือก');
     if(!s)$('emccPlacesSearchBtn').disabled=true;
     return s;
@@ -117,12 +154,12 @@
     panel.hidden=!open;button.setAttribute('aria-expanded',String(open));
     const tool=coverage.querySelector('[data-quick-tool="places"]');
     if(tool){tool.setAttribute('aria-expanded',String(open));tool.setAttribute('aria-controls',panel.id);}
-    if(!open){clearResults();$('emccPlacesKey').value='';status('');trigger?.focus();}
+    if(!open){stopPick();clearLocalPoint();clearResults();$('emccPlacesKey').value='';status('');trigger?.focus();}
     else{trigger=tool||button;refreshScope();if(ready)$('emccPlacesType').focus();else $('emccPlacesKey').focus();}
   }
   button.addEventListener('click',()=>toggle(panel.hidden));
   $('emccPlacesClose').addEventListener('click',()=>toggle(false));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();toggle(false);}},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();if(pickHandler){stopPick();refreshScope();status('ยกเลิกการเลือกจุด');}else toggle(false);}},true);
   const coords=p=>{const l=p?.location;if(!l)return null;const lat=typeof l.lat==='function'?l.lat():l.lat,lng=typeof l.lng==='function'?l.lng():l.lng;return Number.isFinite(lat)&&Number.isFinite(lng)?[lat,lng]:null;};
   async function connect(){
     if(ready||loading)return;
@@ -145,7 +182,7 @@
         });
       }
       await window.google.maps.importLibrary('places');
-      ready=true;$('emccPlacesKey').value='';$('emccPlacesAuth').hidden=true;$('emccPlacesControls').hidden=false;refreshScope();status('เชื่อมต่อแล้ว เลือกประเภทสถานที่แล้วกดค้นหา');
+      ready=true;$('emccPlacesKey').value='';$('emccPlacesAuth').hidden=true;$('emccPlacesControls').hidden=false;const currentScope=refreshScope();status(currentScope?'เชื่อมต่อแล้ว เลือกประเภทสถานที่แล้วกดค้นหา':'เชื่อมต่อแล้ว เลือกจุดบนแผนที่ก่อนค้นหา');
     }catch(e){status('เชื่อมต่อไม่สำเร็จ: '+(e?.message||'โปรดตรวจสอบคีย์และโหลดหน้าใหม่'));}
     finally{loading=false;$('emccPlacesConnect').disabled=false;}
   }
@@ -188,7 +225,7 @@
   }
   function search(){
     if(!ready||panel.hidden)return;
-    const s=refreshScope();if(!s)return;
+    const s=refreshScope();if(!s){status('เลือกจุดบนแผนที่ก่อนค้นหา');return;}
     clearResults();const token=run,requestedScope=scopeKey(s);
     const chosen=$('emccPlacesType').value;
     const searchWidget=document.createElement('gmp-place-search');searchWidget.setAttribute('selectable','');
@@ -222,5 +259,5 @@
     $('emccPlacesList').replaceChildren(searchWidget);
   }
   $('emccPlacesSearchBtn').addEventListener('click',search);
-  $('emccPlacesType').addEventListener('change',()=>{if(ready){clearResults();refreshScope();status('กดค้นหาเพื่อโหลดประเภทที่เลือก');}});
+  $('emccPlacesType').addEventListener('change',()=>{if(ready){clearResults();const currentScope=refreshScope();status(currentScope?'กดค้นหาเพื่อโหลดประเภทที่เลือก':'เลือกจุดบนแผนที่ก่อนค้นหา');}});
 })();
