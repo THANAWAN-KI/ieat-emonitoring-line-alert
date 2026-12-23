@@ -1920,7 +1920,7 @@ function renderNearest(supportResults,origin,km){
   const scopedRows=localFactories.filter(x=>(!riskGroup||flagged(x.attributes?.[flags[riskGroup]]))&&(!factoryEstateFilter||normalize(x.estate)===normalize(factoryEstateFilter)));
   const rows=scopedRows.filter(x=>{const name=String(x.name||'').trim();return name&&!/^(?:ไม่ระบุ(?:ชื่อ(?:โรงงาน|บริษัท)?)?|ไม่ทราบ(?:ชื่อ)?|ไม่มีชื่อ|[-–—.]+|N\/?A|NULL|UNKNOWN|undefined)$/i.test(name);}).sort((a,b)=>a.distance-b.distance);
   fh.textContent='รายชื่อโรงงานในรัศมี '+km+' กม.'+(riskGroup?' · '+groupLabels[riskGroup]:'')+(factoryEstateFilter?' · '+factoryEstateFilter:'');const sectionHeading=document.querySelector('#rwsRadiusFactories > .rws-section-heading');if(sectionHeading)sectionHeading.textContent=fh.textContent;
-  if(!localCounts){factoryStatus.textContent='ไม่สามารถยืนยันข้อมูลโรงงานในรัศมีได้';return;}
+  if(!localCounts){factoryStatus.textContent='ไม่สามารถยืนยันข้อมูลโรงงานในรัศมีได้';const unavailable=node('p',factoryStatus.textContent);unavailable.className='rws-empty-result';unavailable.setAttribute('role','status');fl.append(unavailable);return;}
   factoryStatus.textContent=fmt(rows.length)+' โรงงานที่ระบุชื่อ'+(scopedRows.length>rows.length?' จาก '+fmt(scopedRows.length)+' รายการ · ซ่อน '+fmt(scopedRows.length-rows.length)+' รายการไม่ระบุชื่อ':'')+' · เรียงจากใกล้ที่สุด';
   if(!rows.length){fl.append(node('p','ไม่พบโรงงานที่ระบุชื่อในขอบเขตนี้'));return;}
   const pages=Math.max(1,Math.ceil(rows.length/factoryPageSize));factoryPageInRadius=Math.min(factoryPageInRadius,pages-1);
@@ -8221,6 +8221,10 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination{gap:7px!important;margin-top:7px!important;}
   html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-pagination button{min-height:30px!important;padding:4px 10px!important;}
   @container(max-width:460px){html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table .factory-col-name{width:32%!important;}html body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .risk-factory-table :is(th,td){padding:7px 6px!important;}}
+
+  /* The factory directory starts directly at its table; hide the redundant heading, count strip and instructions. */
+  html body.risk-workspace #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories > .rws-section-heading,
+  html body.risk-workspace #riskWorkspace #riskWorkspaceSidebar #rwsRadiusFactories :is(.factory-scope-banner,.operator-list-help){display:none!important;margin:0!important;padding:0!important;}
 
 }
 </style>
