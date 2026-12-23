@@ -8617,6 +8617,10 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsOverview .rws-risk-tile[
     html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace[data-rws-view="factories"] #riskWorkspaceSidebar > #rwsRadiusFactories .risk-factory-table:has(tbody>.factory-data-row:nth-child(16)){height:100%!important;min-height:100%!important;}
   }
 
+  /* Hide the duplicate radius-summary and quick-call block. The searchable support directory retains contacts. */
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #rwsContacts #riskPriorityCalls,
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace:not([data-analysis-state="loading"]):not([data-analysis-state="error"]) #rwsContacts #rwsRadiusContext{display:none!important;margin:0!important;padding:0!important;}
+
 }
 </style>
 
