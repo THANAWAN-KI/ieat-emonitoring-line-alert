@@ -5679,7 +5679,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSearch #filters #riskSea
   const z=Number.isFinite(zoom)?zoom:map.getZoom(),c=center||map.getCenter();
   map.invalidateSize({pan:true,animate:false,debounceMoveend:true});
   const national=!document.getElementById('estate')?.value&&!document.getElementById('riskProvince')?.value&&!document.getElementById('riskRegionSelect')?.value&&!document.getElementById('riskLocationQuery')?.value;
-  if(mq.matches&&national&&z<=7)map.fitBounds([[5.60,97.30],[20.50,105.70]],{paddingTopLeft:[12,36],paddingBottomRight:[44,22],maxZoom:7,animate:false});
+  if(national&&z<=7&&(mq.matches||center))map.fitBounds([[5.60,97.30],[20.50,105.70]],{paddingTopLeft:[12,36],paddingBottomRight:[44,22],maxZoom:7,animate:false});
   else if(c&&Number.isFinite(z))map.setView(c,z,{animate:false});
  }
  function adapt(){
