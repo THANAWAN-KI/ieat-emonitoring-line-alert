@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 if(new URLSearchParams(location.search).get('maponly')==='contour')return;
-const LIB='https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/';
+const LIB='./assets/vendor/maplibre-gl-5.6.0.bundle.js?v=1186f577';
 const IMAGERY='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const EMPTY=()=>({type:'FeatureCollection',features:[]});
@@ -28,10 +28,9 @@ const css=el('style');css.id='riskTerrain3DStyles';css.textContent=[
 ].join('\n');document.head.append(css);
 let panel=null,scene=null,launcher=null,sourceMap=null,observer=null,loading=null,ready=false,session=0,cloneSerial=0,markers=[],timeout=null,frame=0,underlyingView=null;
 function library(){if(window.maplibregl?.Map)return Promise.resolve(window.maplibregl);if(loading)return loading;loading=new Promise((resolve,reject)=>{
- const link=el('link');link.rel='stylesheet';link.href=LIB+'maplibre-gl.css';document.head.append(link);
- const script=el('script');script.src=LIB+'maplibre-gl.js';script.async=true;let finished=false;
- const done=error=>{if(finished)return;finished=true;clearTimeout(timer);if(error){script.remove();link.remove();reject(error);}else if(window.maplibregl?.Map)resolve(window.maplibregl);else reject(new Error('MapLibre unavailable'));};
- const timer=setTimeout(()=>done(new Error('โหลดเครื่องมือ 3D เกินเวลา')),17000);
+ const script=el('script');script.src=LIB;script.async=true;let finished=false;
+ const done=error=>{if(finished)return;finished=true;clearTimeout(timer);if(error){script.remove();reject(error);}else if(window.maplibregl?.Map)resolve(window.maplibregl);else reject(new Error('MapLibre unavailable'));};
+ const timer=setTimeout(()=>done(new Error('โหลดเครื่องมือ 3D เกินเวลา')),35000);
  script.onload=()=>done();script.onerror=()=>done(new Error('โหลดเครื่องมือ 3D ไม่สำเร็จ'));document.head.append(script);
  }).catch(err=>{loading=null;throw err;});return loading;}
 function validColor(x,fallback){return typeof x==='string'&&/^#[0-9a-f]{3,8}$/i.test(x)?x:fallback;}
