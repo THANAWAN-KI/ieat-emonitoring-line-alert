@@ -3208,8 +3208,8 @@ function addDashboardMapTools(){
   const tz=new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',dateStyle:'short',timeStyle:'short'}),time=t=>Number.isFinite(t)?tz.format(new Date(t)):'—';
   const fresh=(t,max,now=Date.now())=>Number.isFinite(t)&&t<=now+2*minute&&now-t<=max;
   const states=[
-   {key:'hotspot',title:'จุดความร้อน VIIRS',range:'24 ชม. · ไทยและพื้นที่ใกล้เคียง',legend:'จุดความร้อน VIIRS · NASA / Esri',source:'NASA FIRMS / Esri Living Atlas',href:'https://www.arcgis.com/home/item.html?id=dece90af1a0242dcbf0ca36d30276aa3',color:'#F1D728'},
-   {key:'quake',title:'แผ่นดินไหว M ≥ 2.5',range:'7 วัน · ไทยและภูมิภาคใกล้เคียง',legend:'แผ่นดินไหว M ≥ 2.5 · USGS',source:'USGS Earthquake Hazards Program',href:'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson',color:'#42B5E5'},
+   {key:'hotspot',title:'จุดความร้อน VIIRS',range:'24 ชม. · ไทยและพื้นที่ใกล้เคียง',legend:'จุดความร้อน VIIRS · NASA / Esri',source:'NASA FIRMS / Esri Living Atlas',href:'https://www.arcgis.com/home/item.html?id=dece90af1a0242dcbf0ca36d30276aa3',color:'#F1D728',attentionColor:'#F47D25'},
+   {key:'quake',title:'แผ่นดินไหว M ≥ 2.5',range:'7 วัน · ไทยและภูมิภาคใกล้เคียง',legend:'แผ่นดินไหว M ≥ 2.5 · USGS',source:'USGS Earthquake Hazards Program',href:'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson',color:'#69AB36'},
    {key:'aqms',title:'AQMs ค่าสูงกว่า STD',range:'เฉพาะสถานีออนไลน์และค่าล่าสุด ≤ 3 ชม.',legend:'AQMs สูงกว่า STD ที่ระบุ · กนอ.',source:'E-Monitoring กนอ. · สำเนา AQMs อัตโนมัติ',href:'./pm25.html',color:'#E52F3F'}
   ].map(v=>({...v,layer:L.layerGroup(),on:false,rows:[],status:'idle',checked:null,observed:null,serial:0,controller:null,markers:new Map()}));
   const pane=map.createPane('riskLiveWatch');pane.style.zIndex=650;
@@ -3265,14 +3265,14 @@ function addDashboardMapTools(){
    const now=Date.now(),estates=estateData.map(f=>representative(f)).filter(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)),scope=window.emccRiskPlacesScope?.();
    const within=(r,km)=>estates.some(p=>map.distance(p,[r.lat,r.lng])<=km*1000);
    const scoped=r=>scope&&map.distance([scope.center.lat,scope.center.lng],[r.lat,r.lng])<=scope.km*1000;
-   const selected=[];for(const e of states){e.focusCount=0;if(!e.on||e.status!=='ready')continue;const list=e.rows.filter(r=>{
+   const selected=[];for(const e of states){e.focusCount=0;e.focusIds=new Set();if(!e.on||e.status!=='ready')continue;const list=e.rows.filter(r=>{
     if(e.key==='aqms')return fresh(r.t,3*60*minute,now);
     if(e.key==='hotspot')return fresh(r.t,day,now)&&['nominal','high','n','h'].includes(r.confidence)&&(scoped(r)||within(r,5));
     if(e.key==='quake')return fresh(r.t,day,now)&&(r.mag>=4.5||scoped(r)||within(r,50));
     return false;
-   });e.focusCount=list.length;for(const r of list.slice(0,25))selected.push({e,r});}
+   });e.focusCount=list.length;e.focusIds=new Set(list.map(r=>r.id));if(e.attentionColor)for(const [id,marker] of e.markers){const color=e.focusIds.has(id)?e.attentionColor:e.color;if(marker.options.fillColor!==color)marker.setStyle({fillColor:color});}for(const r of list.slice(0,25))selected.push({e,r});}
    const signature=selected.map(({e,r})=>e.key+':'+r.id+':'+r.t).join('|');if(signature!==pulseSignature){pulseSignature=signature;pulseLayer.clearLayers();for(const {e,r} of selected){
-    const icon=L.divIcon({className:'risk-watch-pulse-icon',html:'<span class="risk-watch-pulse-ring" style="--pulse-color:'+e.color+'"></span>',iconSize:[28,28],iconAnchor:[14,14]});
+    const icon=L.divIcon({className:'risk-watch-pulse-icon',html:'<span class="risk-watch-pulse-ring" style="--pulse-color:'+(e.attentionColor||e.color)+'"></span>',iconSize:[28,28],iconAnchor:[14,14]});
     L.marker([r.lat,r.lng],{icon,pane:'riskLiveWatchPulse',interactive:false,keyboard:false,bubblingMouseEvents:false}).addTo(pulseLayer);
    }}
    const count=states.reduce((n,e)=>n+(e.focusCount||0),0),btn=buttons.watch;
@@ -3304,21 +3304,35 @@ function addDashboardMapTools(){
   function render(){
    updatePulse();buttons.watch?.setAttribute('aria-pressed',String(states.some(e=>e.on)));if(!host||!host.isConnected)return;
    host.replaceChildren();
-   const intro=node('small','วงกระจาย = จุดควรตรวจสอบตามเกณฑ์คัดกรอง ไม่ใช่การยืนยันเหตุฉุกเฉิน');intro.className='risk-watch-intro';host.append(intro,renderNews());
+   const tally=states.reduce((sum,e)=>sum+(e.focusCount||0),0);
+   const banner=node('div','');banner.className='risk-watch-overview';
+   const number=node('strong',fmt(tally));number.className='risk-watch-overview-count';
+   const meta=node('div','');meta.append(node('strong','จุดควรตรวจสอบ'),node('small','วงแอนิเมชันตามเกณฑ์คัดกรอง ไม่ใช่เหตุที่ยืนยัน'));
+   const refresh=node('button','');refresh.type='button';refresh.className='risk-watch-refresh';refresh.title='อัปเดตข้อมูล';refresh.setAttribute('aria-label','อัปเดตข้อมูล');refresh.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>';refresh.onclick=()=>refreshAll(true);
+   banner.append(number,meta,refresh);host.append(banner,renderNews());
    for(const e of states){
-    const box=node('section','');box.className='risk-watch-row';const label=node('label','');label.className='risk-watch-toggle';const cb=node('input','');cb.type='checkbox';cb.checked=e.on;cb.setAttribute('aria-label',e.title);cb.onchange=()=>toggle(e,cb.checked);label.append(cb,indicator(e),node('strong',e.title));box.append(label,node('small',e.range));
+    const box=node('section','');box.className='risk-watch-card';const head=node('div','');head.className='risk-watch-card-head';
+    const label=node('label','');label.className='risk-watch-toggle';const cb=node('input','');cb.type='checkbox';cb.checked=e.on;cb.setAttribute('aria-label',e.title);cb.onchange=()=>toggle(e,cb.checked);
+    label.append(cb,indicator(e),node('strong',e.title));
+    const count=node('strong',e.on&&e.status==='ready'?fmt(e.rows.length):'—');count.className='risk-watch-card-total';count.style.color=e.key==='hotspot'?'#8D650A':e.key==='quake'?'#4C7A27':'#B52C36';
+    head.append(label,count);box.append(head,node('small',e.range));
     if(e.on){
      const status=e.status==='loading'?'กำลังโหลด…':e.status==='error'?'ข้อมูลไม่พร้อม · '+(e.error||'เชื่อมต่อไม่ได้'):e.status==='ready'?(e.key==='aqms'?fmt(e.rows.length)+' จาก '+fmt(e.eligible)+' สถานีที่พร้อม':fmt(e.rows.length)+' รายการ'):'กำลังรอข้อมูล';
-     const result=node('strong',status);result.className='risk-watch-count';box.append(result);if(e.status==='ready'&&e.focusCount)box.append(node('small','◉ '+fmt(e.focusCount)+' จุดควรตรวจสอบ'));
-     if(e.status==='ready'){const label=e.key==='aqms'?'สำเนาต้นทาง ':e.key==='hotspot'?'ดาวเทียมทั่วโลกล่าสุด ':'ข้อมูล USGS อัปเดต ';box.append(node('small',label+time(e.sourceTime)+' น.'));if(e.rows.length){const scope=window.emccRiskPlacesScope?.(),nearest=scope?e.rows.map(r=>({r,d:map.distance([scope.center.lat,scope.center.lng],[r.lat,r.lng])})).filter(x=>x.d<=scope.km*1000).sort((a,b)=>a.d-b.d):[],chosen=nearest[0]?.r||e.rows[0];const latest=node('button',nearest.length?'ซูมจุดใกล้ที่สุดในรัศมี':'ดูจุดล่าสุด');latest.type='button';latest.onclick=()=>selectPoint(e,chosen);box.append(latest);if(nearest.length)box.append(node('small','พบในรัศมี '+fmt(nearest.length)+' รายการ'));}}
+     const metrics=node('div','');metrics.className='risk-watch-metrics';const result=node('strong',status);result.className='risk-watch-count';metrics.append(result);
+     if(e.status==='ready'&&e.focusCount){const chip=node('span','');chip.className='risk-watch-chip';chip.append(indicator({color:e.attentionColor||e.color},true),node('span',fmt(e.focusCount)+' ควรตรวจสอบ'));metrics.append(chip);}
+     box.append(metrics);
+     if(e.status==='ready'){
+      const tag=e.key==='aqms'?'สำเนาต้นทาง ':e.key==='hotspot'?'ดาวเทียมทั่วโลกล่าสุด ':'USGS อัปเดต ';box.append(node('small',tag+time(e.sourceTime)+' น.'));
+     }
     }
-    const src=node('a',e.source);src.href=e.href;src.target='_blank';src.rel='noopener noreferrer';src.className='risk-watch-source';box.append(src);host.append(box);
+    const foot=node('div','');foot.className='risk-watch-card-foot';const src=node('a',e.key==='hotspot'?'NASA / Esri':e.key==='quake'?'USGS':'E-Monitoring กนอ.');src.href=e.href;src.target='_blank';src.rel='noopener noreferrer';src.className='risk-watch-source';foot.append(src);
+    if(e.on&&e.status==='ready'&&e.rows.length){const scope=window.emccRiskPlacesScope?.(),near=scope?e.rows.map(r=>({r,d:map.distance([scope.center.lat,scope.center.lng],[r.lat,r.lng])})).filter(x=>x.d<=scope.km*1000).sort((a,b)=>a.d-b.d):[],chosen=near[0]?.r||e.rows[0];const btn=node('button',near.length?'ดูจุดในรัศมี':'ดูจุดล่าสุด');btn.type='button';btn.className='risk-watch-jump';btn.onclick=()=>selectPoint(e,chosen);foot.append(btn);}
+    box.append(foot);host.append(box);
    }
-   const refresh=node('button','อัปเดตข้อมูล');refresh.type='button';refresh.onclick=()=>refreshAll(true);host.append(refresh);
-   const block=node('section','');block.className='risk-watch-row';block.append(node('strong','ภาพรวมความเสี่ยงรายจังหวัด'));
+   const block=node('section','');block.className='risk-watch-card risk-watch-province';block.append(node('strong','ภาพรวมความเสี่ยงรายจังหวัด'));
    const sel=node('select','');sel.setAttribute('aria-label','แสดงสีจังหวัดตามทะเบียน e-PP');for(const [v,t] of [['boundary','ไม่แสดงสี'],['count','จำนวนโรงงานเข้าข่าย'],['rate','สัดส่วนโรงงานเข้าข่าย (%)']])sel.append(new Option(t,v));sel.value=$('provinceRiskMode').value==='density'?'boundary':$('provinceRiskMode').value;
    sel.onchange=()=>{const def=overlays.find(d=>d.local);if(!def)return;$('provinceRiskMode').value=sel.value;if(sel.value!=='boundary'&&!map.hasLayer(def.layer)){map.addLayer(def.layer);provinceAddedByWatch=true;}else if(sel.value==='boundary'&&provinceAddedByWatch){if(map.hasLayer(def.layer))map.removeLayer(def.layer);provinceAddedByWatch=false;}$('provinceRiskMode').dispatchEvent(new Event('change'));};
-   block.append(sel,node('small','อิงทะเบียน e-PP และจังหวัดของนิคมฯ ตามตัวกรอง ไม่ใช่คะแนนความรุนแรง'));host.append(block);
+   block.append(sel,node('small','ทะเบียน e-PP ตามตัวกรอง ไม่ใช่คะแนนความรุนแรง'));host.append(block);
   }
   function toggle(e,on){e.on=on;e.serial++;e.controller?.abort();e.controller=null;e.layer.clearLayers();e.markers.clear();e.rows=[];e.status='idle';if(on){e.layer.addTo(map);load(e);}else if(map.hasLayer(e.layer))map.removeLayer(e.layer);render();scheduleTimer();}
   async function load(e){
@@ -3331,8 +3345,8 @@ function addDashboardMapTools(){
   function scheduleTimer(){clearInterval(refreshTimer);if(started)refreshTimer=setInterval(()=>refreshAll(false),5*minute);}
   function start(){if(started)return;started=true;for(const e of states)toggle(e,true);loadNews();}
   function open(){host=node('div','');host.className='risk-watch-content';host.setAttribute('data-html2canvas-ignore','true');panel.append(host);start();render();}
-  function legend(){return states.filter(e=>e.on&&e.status==='ready'&&e.rows.length&&map.hasLayer(e.layer)).map(e=>({label:e.legend,key:e.key,type:'watch',color:e.color,threshold:0}));}
-  function appendLegend(){for(const e of states.filter(x=>x.on&&x.status==='ready'&&x.rows.length&&map.hasLayer(x.layer))){const row=node('div','');row.className='risk-tool-legend-row';row.append(indicator(e),node('span',e.legend));panel.append(row);}}
+  function legend(){const out=[];for(const e of states.filter(x=>x.on&&x.status==='ready'&&x.rows.length&&map.hasLayer(x.layer))){if(!e.attentionColor||e.rows.some(r=>!e.focusIds?.has(r.id)))out.push({label:e.legend,key:e.key,type:'watch',color:e.color,threshold:0});if(e.attentionColor&&e.focusCount)out.push({label:'จุดความร้อนควรตรวจสอบ',key:e.key+'-attention',type:'watch',color:e.attentionColor,threshold:0});}return out;}
+  function appendLegend(){for(const e of legend()){const row=node('div','');row.className='risk-tool-legend-row';row.append(indicator(e),node('span',e.label));panel.append(row);}}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started&&(states.some(e=>e.on&&(!e.checked||Date.now()-e.checked>5*minute))||!news.checked||Date.now()-news.checked>5*minute))refreshAll();});
   window.emccRiskWatchLegend=legend;window.emccRiskWatchUpdate=updatePulse;
   map.on('moveend',updatePulse);
@@ -9055,6 +9069,26 @@ selectRank('twelve');})();
 #map .risk-watch-news-item a{display:block;white-space:normal;overflow-wrap:anywhere;text-decoration:none;color:#20262D;font-size:12px;font-weight:600}
 #map .risk-watch-news-item a:hover{text-decoration:underline}
 #map .risk-watch-news>.risk-watch-source{display:block;padding-top:5px}
+
+#map .risk-map-quick-panel:has(.risk-watch-content){width:min(330px,calc(100vw - 85px))!important;max-height:min(610px,77vh)!important;padding:10px!important}
+#map .risk-watch-content{gap:7px!important}
+#map .risk-watch-overview{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;background:#FFF6E7;border:1px solid #F0DFC0;border-radius:10px;padding:8px}
+#map .risk-watch-overview-count{font-size:20px;color:#B24D16;line-height:1;font-variant-numeric:tabular-nums}
+#map .risk-watch-overview>div>strong{font-size:12.5px}
+#map .risk-watch-overview small{font-size:10.3px;line-height:1.25}
+#map .risk-watch-card{display:grid;gap:3px;padding:8px;border:1px solid #E0E4E7;border-radius:10px;background:#FFF}
+#map .risk-watch-card-head{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#map .risk-watch-card-head .risk-watch-toggle{display:flex;align-items:center;gap:5px;font-size:12.5px;min-width:0}
+#map .risk-watch-card-head .risk-watch-toggle strong{overflow-wrap:anywhere;line-height:1.25}
+#map .risk-watch-card-total{font-size:17px;line-height:1.1;font-variant-numeric:tabular-nums}
+#map .risk-watch-card small{font-size:10.6px;line-height:1.35}
+#map .risk-watch-metrics{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#map .risk-watch-card .risk-watch-count{font-size:11.7px}
+#map .risk-watch-chip{display:inline-flex;align-items:center;gap:4px;font-size:10.7px;font-weight:600;background:#F7F7F7;border:1px solid #E8E9EA;padding:1px 5px;border-radius:6px}
+#map .risk-watch-card-foot{display:flex;justify-content:space-between;align-items:center;gap:4px}
+html body.risk-workspace #map .risk-watch-content :is(.risk-watch-refresh,.risk-watch-jump){height:auto!important;min-height:25px!important;font-size:11px!important;border-radius:7px!important;padding:2px 7px!important;margin:0!important;line-height:1.25!important}
+#map .risk-watch-province strong{font-size:12.5px}
+#map .risk-watch-province select{font-size:12px;padding:4px!important}
 </style>
 
 </body></html>
