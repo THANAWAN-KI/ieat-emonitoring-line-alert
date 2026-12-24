@@ -2198,6 +2198,85 @@ function renderLegacyRadiusPreviews(){
 }
 
 
+
+// Explicit cartographic name labels for the five response-critical support types only.
+// Use true names at the exact primary marker coordinate; never label an unnamed record
+// or a different member of a mixed cluster.
+const eaImportantSupportNames=new Set(['hospital','fire','police','school','community']);
+function eaSupportLabelName(r){
+ if(!eaImportantSupportNames.has(r.key))return '';
+ const def=overlays.find(d=>d.supportKey===r.key),label=def?.title||r.kind||'';
+ const known=supportDirectoryName(r.key,r.attributes||{},def,label);
+ const valid=v=>v&&v!==label&&v!==r.kind&&!/(?:ไม่ระบุชื่อ|ไม่ทราบชื่อ|ไม่มีชื่อ|· รหัส)/.test(v)&&!/^[-–—.]+$|^(?:N\/?A|NULL|UNKNOWN|undefined)$/i.test(v);
+ if(valid(known))return known;
+ const fallback=String(r.name||'').trim();return valid(fallback)?fallback:'';
+}
+function eaPlaceSupportNames(candidates,width,height,obstacles,limit){
+ const occupied=obstacles.slice(),placed=[],seenNames=new Set(),seenTypes=new Set();
+ const sorted=candidates.slice().sort((a,b)=>a.distance-b.distance||a.name.localeCompare(b.name,'th'));
+ const first=[],rest=[];
+ for(const e of sorted){if(!seenTypes.has(e.key)){seenTypes.add(e.key);first.push(e)}else rest.push(e)}
+ for(const e of [...first,...rest]){
+  if(placed.length>=limit)break;
+  const identity=e.key+'|'+e.name.trim().toLocaleLowerCase();if(seenNames.has(identity))continue;
+  let accepted=false;for(const variant of [e,...(e.variants||[]).map(v=>({...e,...v}))]){
+  const w=variant.w,h=variant.h,xy=e.xy;
+  const offsets=[[w/2+29,0],[-w/2-29,0],[0,32],[0,-44],[w/2+29,-25],[-w/2-29,-25],[w/2+29,25],[-w/2-29,25]];
+  for(const [dx,dy] of offsets){
+   const box={l:xy.x+dx-w/2-3,r:xy.x+dx+w/2+3,t:xy.y+dy-h/2-2,b:xy.y+dy+h/2+2};
+   if(box.l<5||box.r>width-5||box.t<5||box.b>height-5||occupied.some(a=>a.l<box.r&&a.r>box.l&&a.t<box.b&&a.b>box.t))continue;
+   occupied.push(box);placed.push({...variant,box,dx,dy});seenNames.add(identity);accepted=true;break;
+  }
+  if(accepted)break;
+  }
+ }
+ return placed;
+}
+function eaRenderSupportNames(layer,candidates){
+ if(!radiusVisualScope||!candidates.length)return;
+ const {x:w,y:h}=map.getSize(),z=map.getZoom();if(w<180||h<150||z<10)return;
+ const root=map.getContainer(),frame=root.getBoundingClientRect(),obstacles=[];
+ // Actual icon bounds are more accurate than the conservative estate-label boxes.
+ if(radiusVisualScope.labelPoint){const pt=map.latLngToContainerPoint(radiusVisualScope.labelPoint);obstacles.push({l:pt.x-57,r:pt.x+57,t:pt.y-13,b:pt.y+13});}
+ // Avoid controls, other displayed map symbols and the active wind/incident annotation.
+ for(const el of root.querySelectorAll('.leaflet-control,.rws-map-risk-tabs,.rws-map-summary-legend,.leaflet-marker-icon:not(.ea-important-support-label):not(.risk-estate-label)')){
+  const r=el.getBoundingClientRect(),l=r.left-frame.left-root.clientLeft,t=r.top-frame.top-root.clientTop;
+  if(r.width&&r.height&&l<w&&t<h&&l+r.width>0&&t+r.height>0)obstacles.push({l:l-3,r:l+r.width+3,t:t-3,b:t+r.height+3});
+ }
+ const origin=map.latLngToContainerPoint(radiusVisualScope.origin);
+ obstacles.push({l:origin.x-95,r:origin.x+95,t:origin.y-62,b:origin.y+49});
+ const wind=riskWindPresentation(riskPointSelection||{},riskCaptureStill);
+ if(wind.to!==null&&Number.isFinite(wind.to)){
+  const theta=(wind.to-90)*Math.PI/180,reach=riskWindReach(w,h,riskCaptureStill);
+  for(const step of [.25,.5,.75,1]){
+   const x=origin.x+Math.cos(theta)*reach*step,y=origin.y+Math.sin(theta)*reach*step,r=18+reach*.22*step;
+   obstacles.push({l:x-r,r:x+r,t:y-r,b:y+r});
+  }
+ }
+ if(riskCaptureStill){
+  obstacles.push({l:0,r:90,t:0,b:95},{l:0,r:240,t:h-80,b:h},{l:w*.43,r:w,t:h-62,b:h});
+ }
+ const ctx=document.createElement('canvas').getContext('2d');if(!ctx)return;
+ ctx.font='600 11.5px Sarabun,system-ui,sans-serif';
+ const maxW=w<650?135:182;
+ const measured=candidates.map(e=>{
+  const shorten=cap=>{
+   const s=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(e.name)].map(x=>x.segment):Array.from(e.name);
+   let display=e.name;if(ctx.measureText(display).width>cap-8){while(s.length>1&&ctx.measureText(s.join('')+'…').width>cap-8)s.pop();display=s.join('')+'…'}
+   return {display,w:Math.max(24,Math.ceil(ctx.measureText(display).width)+8),h:19};
+  };
+  const best=shorten(maxW),compact=shorten(w<650?100:130);
+  return {...e,...best,variants:compact.w<best.w?[compact]:[]};
+ });
+ const limit=z<12?3:w<650?5:8;
+ for(const e of eaPlaceSupportNames(measured,w,h,obstacles,limit)){
+  radiusMarkerBoxes.push(e.box);
+  const el=node('span',e.display);el.title=e.name;
+  el.className='ea-important-support-label-text';el.style.cssText='display:block;white-space:nowrap;text-align:center;font:600 11.5px/19px Sarabun,system-ui,sans-serif;color:#1D1D1D;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 3px #fff;pointer-events:none;';
+  L.marker(e.p,{pane:'riskEstateLabels',interactive:false,keyboard:false,icon:L.divIcon({className:'ea-important-support-label',html:el,iconSize:[e.w,e.h],iconAnchor:[e.w/2-e.dx,e.h/2-e.dy]})}).addTo(layer);
+ }
+ queueRiskPointPaint();
+}
 function renderRadiusPreviews(){
  if(mapOnly){renderLegacyRadiusPreviews();return;}
  if(!map||!bufferLayer||!radiusVisualScope)return;
@@ -2206,7 +2285,7 @@ function renderRadiusPreviews(){
  const layer=L.layerGroup().addTo(bufferLayer);radiusPreviewLayers.set('unified',layer);
  const z=map.getZoom(),bounds=map.getBounds().pad(.05),narrow=map.getSize().x<650;
  const spacing=z<12?(narrow?78:72):z<14?(narrow?65:58):z<16?48:37;
- const rows=[],urgent=new Set(['hospital','fire','police']),focusKey=supportDetailState?.key;
+ const rows=[],nameCandidates=[],urgent=new Set(['hospital','fire','police']),focusKey=supportDetailState?.key;
  const add=row=>{if(row.p&&row.p.every(Number.isFinite)&&bounds.contains(row.p)&&inRadius(row.p))rows.push(row);};
  const keys=['hospital','fire','police','community','school','waterWatch','hydrant','cctv','aqm','wqm','cem'];
  for(const key of keys){
@@ -2222,7 +2301,7 @@ function renderRadiusPreviews(){
   if(radiusPreviewReady&&bufferFactories){for(const f of bufferFactories){if(Object.values(flags).some(k=>flagged(f.attributes?.[k])))continue;add({key:'business',p:f.point,name:f.name,kind:business.title,attributes:f.attributes,distance:f.distance});}}
   else for(const f of business.features||[]){const p=representative(f);if(!p)continue;add({key:'business',p,name:business.names.map(k=>f.properties?.[k]).find(Boolean)||business.title,kind:business.title,attributes:f.properties||{},distance:map.distance(radiusVisualScope.origin,p)});}
  }
- const priority=r=>r.key===focusKey?0:urgent.has(r.key)?1:r.key==='office'?2:r.key==='business'?5:['hydrant','cctv'].includes(r.key)?4:3;
+ const priority=r=>r.key===focusKey?0:urgent.has(r.key)?1:eaImportantSupportNames.has(r.key)?2:r.key==='office'?2.5:r.key==='business'?5:['hydrant','cctv'].includes(r.key)?4:3;
  rows.sort((a,b)=>priority(a)-priority(b)||a.distance-b.distance);
  const clusters=[];
  for(const r of rows){const xy=map.latLngToContainerPoint(r.p);let best=null,dist=spacing;for(const c of clusters){const d=xy.distanceTo(c.xy);if(d<dist){best=c;dist=d;}}if(best)best.items.push(r);else clusters.push({xy,items:[r]});}
@@ -2233,13 +2312,13 @@ function renderRadiusPreviews(){
   const items=c.items,x=items[0],categories=new Map(),mix=new Map();
   for(const r of items){if(!categories.has(r.key))categories.set(r.key,[]);categories.get(r.key).push(r);const color=pinColor(r.key,null);mix.set(color,(mix.get(color)||0)+1);}
   let icon=mapIcon(x.key,null,items.length,mix);
-  if(items.length>1&&(urgent.has(x.key)||x.key==='office'||x.key===focusKey)){
+  if(items.length>1&&(eaImportantSupportNames.has(x.key)||x.key==='office'||x.key===focusKey)){
    const base=mapIcon(x.key,null,1).options,n=items.length;
    icon=L.divIcon({className:'emcc-circle-marker rm-radius-priority',iconSize:base.iconSize,iconAnchor:base.iconAnchor,popupAnchor:base.popupAnchor,html:base.html+'<span class="rm-radius-count">'+n+'</span>'});
   }
   const title=items.length===1?x.name:items.length+' รายการ · '+[...categories.values()].map(a=>a[0].kind+' '+a.length).join(' / ');
   const marker=L.marker(x.p,{icon,keyboard:true,title,opacity:focusKey&&!categories.has(focusKey)?.4:1,zIndexOffset:urgent.has(x.key)?350:x.key==='office'?200:30}).addTo(layer);
-  const xy=c.xy;radiusMarkerBoxes.push({l:xy.x-25,r:xy.x+25,t:xy.y-36,b:xy.y+19});
+  const xy=c.xy,name=eaSupportLabelName(x);if(name&&(!focusKey||categories.has(focusKey)))nameCandidates.push({name,key:x.key,p:x.p,xy,distance:x.distance});radiusMarkerBoxes.push({l:xy.x-25,r:xy.x+25,t:xy.y-36,b:xy.y+19});
   const box=node('div','');box.className='rm-cluster-popup';
   if(items.length===1){box.append(node('strong',x.name),node('p',x.kind),node('p','ระยะ '+(x.distance/1000).toFixed(2)+' กม.'));}
   else{
@@ -2252,7 +2331,7 @@ function renderRadiusPreviews(){
   }
   marker.bindPopup(box,{maxWidth:320});
  }
- scheduleEstateLabels();
+ eaRenderSupportNames(layer,nameCandidates);scheduleEstateLabels();
 }
 const factoryGroupLabels={twelve:'12 ประเภท',psm:'PSM',fire:'อัคคีภัยสูง'};
 const namedRadiusFactory=x=>{const n=String(x.name||'').trim();return n&&!/^(?:ไม่ระบุ(?:ชื่อ(?:โรงงาน|บริษัท)?)?|ไม่ทราบ(?:ชื่อ)?|ไม่มีชื่อ|[-–—.]+|N\/?A|NULL|UNKNOWN|undefined)$/i.test(n);};
