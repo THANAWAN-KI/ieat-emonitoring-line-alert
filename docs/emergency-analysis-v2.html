@@ -5586,7 +5586,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
   const groups=[['all','ทั้งหมด'],['twelve','12 ประเภท'],['psm','PSM'],['fire','อัคคีภัยสูง']];
   for(const [key,label] of groups){const b=document.createElement('button');b.type='button';b.dataset.mapRiskGroup=key;b.textContent=label;b.title=(key==='all'?'แสดงพื้นที่เสี่ยงทั้งสามกลุ่ม':key==='twelve'?'พื้นที่ความเสี่ยงสูง 12 ประเภท':key==='psm'?'พื้นที่โรงงาน PSM':'พื้นที่ความเสี่ยงอัคคีภัยสูง')+' · กดซ้ำเพื่อปิด';b.setAttribute('aria-pressed','false');b.onclick=()=>{if(!window.emccRiskMapSelect)return;const active=window.emccRiskMapSelect(key),dataKey=active||'all';if(document.body.classList.contains('risk-radius-active')){q('#riskNearest')?.filterRadiusGroup?.(dataKey,true);}else{scopeSelect.value=dataKey;scopeSelect.dispatchEvent(new Event('change',{bubbles:true}));}syncTabs();};tabs.append(b);}
   const syncTabs=()=>{const keys=window.emccRiskMapKeys?.()||[],all=keys.length===3;for(const b of tabs.querySelectorAll('[data-map-risk-group]'))b.setAttribute('aria-pressed',String(b.dataset.mapRiskGroup==='all'?all:!all&&keys.includes(b.dataset.mapRiskGroup)));};
-  window.addEventListener('risk-map-layer-selection',syncTabs);syncTabs();const contour=document.createElement('button');contour.type='button';contour.id='rwsContourToggle';contour.textContent='เส้นชั้นความสูง';contour.setAttribute('aria-pressed','false');contour.title='เส้นชั้นความสูง 10 เมตร · แสดงเมื่อ Zoom 14 ขึ้นไป';contour.onclick=()=>{const c=window.emccRiskContour;if(!c)return;const on=c.map.hasLayer(c.layer);if(on)c.map.removeLayer(c.layer);else c.map.addLayer(c.layer);contour.setAttribute('aria-pressed',String(!on));};tabs.append(contour);const mapHeaderBackdrop=document.createElement('div');mapHeaderBackdrop.className='emcc-map-header-backdrop';mapHeaderBackdrop.setAttribute('aria-hidden','true');mapHeaderBackdrop.setAttribute('data-html2canvas-ignore','true');mapEl.append(mapHeaderBackdrop,tabs);
+  window.addEventListener('risk-map-layer-selection',syncTabs);syncTabs();const contour=document.createElement('button');contour.type='button';contour.id='rwsContourToggle';contour.textContent='เส้นชั้นความสูง';contour.setAttribute('aria-pressed','false');contour.title='เส้นชั้นความสูง 10 เมตร · แสดงเมื่อ Zoom 14 ขึ้นไป';contour.onclick=()=>{const c=window.emccRiskContour;if(!c)return;const on=c.map.hasLayer(c.layer);if(on)c.map.removeLayer(c.layer);else c.map.addLayer(c.layer);contour.setAttribute('aria-pressed',String(!on));};tabs.append(contour);mapEl.append(tabs);
   const legend=document.createElement('details');legend.className='rws-map-summary-legend';legend.open=true;const heading=document.createElement('summary');heading.textContent='สัญลักษณ์กลุ่มโรงงาน';legend.append(heading);
   const values=[['#579EAF','ความเสี่ยงสูง 12 ประเภท'],['#84952F','โรงงาน PSM'],['#DE581C','ความเสี่ยงอัคคีภัยสูง']];for(const [color,label] of values){const row=document.createElement('div'),dot=document.createElement('i'),name=document.createElement('span');dot.style.backgroundColor=color;name.textContent=label;row.append(dot,name);legend.append(row);}
   const detail=document.createElement('button');detail.type='button';detail.className='rws-legend-more';detail.textContent='สัญลักษณ์ทั้งหมด';detail.onclick=()=>mapEl.querySelector('[data-quick-tool="legend"]')?.click();legend.append(detail);mapEl.append(legend);
@@ -10690,9 +10690,8 @@ html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace 
 </style>
 
 <style id="emcc-map-risk-tabs-restore-20261224">
-/* The dashboard header floats above the map. Put its map-side paint behind the existing controls instead of covering them. */
+/* Desktop: continuous full-height rail and controls floating over the full-bleed map. */
 @layer emccMainWhite {
-.emcc-map-header-backdrop{display:none!important;pointer-events:none!important}
 @media screen and (min-width:901px){
 html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace)>header.top.unified-header,
 html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace)>header.top.unified-header>.unified-brand-row{
@@ -10701,15 +10700,27 @@ html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(
 html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace)>header.top.unified-header>.unified-brand-row>:is(a,button){
   pointer-events:auto!important;
 }
-html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #map>.emcc-map-header-backdrop{
-  display:block!important;position:absolute!important;inset:0 0 auto 0!important;width:100%!important;height:var(--risk-overlay-header-height,70px)!important;
-  background:#FFFFFF!important;z-index:800!important;pointer-events:none!important;
-}
-html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #map>.emcc-map-header-backdrop{
-  background:#000000!important;
-}
 html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #map>.rws-map-risk-tabs{
   display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:1001!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceViewRail{
+  position:fixed!important;inset:0 auto 0 0!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+  width:var(--risk-rail-width,66px)!important;min-width:var(--risk-rail-width,66px)!important;max-width:var(--risk-rail-width,66px)!important;
+  box-sizing:border-box!important;margin:0!important;padding:4px 3px!important;border-radius:0!important;border:0!important;border-right:1px solid #D9DDE4!important;
+  background:linear-gradient(90deg,#FFFFFF 0%,#FAFBFD 65%,#F1F3F7 100%)!important;
+  box-shadow:inset -1px 0 1px #FFFFFF,4px 0 15px rgba(42,53,78,.15)!important;z-index:1101!important;
+}
+html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceViewRail{
+  background:linear-gradient(90deg,#080808 0%,#141414 100%)!important;border-right-color:#353535!important;
+  box-shadow:inset -1px 0 0 #262626,4px 0 15px #0006!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceViewRail .rm-rail-preferences{
+  bottom:max(12px,env(safe-area-inset-bottom))!important;
+}
+}
+@media screen and (min-width:901px) and (max-height:490px){
+html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceViewRail .rm-rail-preferences{
+  bottom:max(5px,env(safe-area-inset-bottom))!important;
 }
 }
 }
