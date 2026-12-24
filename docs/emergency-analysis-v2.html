@@ -4243,12 +4243,12 @@ function renderOverviewPaper(data,captured,edits,total){
  y=topH;reportLine(c,M,y,CONTENT,accent);y+=10;
  rect(c,M,y,CONTENT,infoH,5,'#FFFFFF',edge);
  const xx=M+12;
- text(c,'สถานประกอบการ / จุดวิเคราะห์',xx,y+13,11.7,accent,650);
+ text(c,'สถานประกอบการ / จุดวิเคราะห์',xx,y+13,11.7,accent,600);
  let yy=y+31;
  nameLines.forEach((v,i)=>text(c,v,xx,yy+i*21,17,navy,700));yy+=nameLines.length*21;
  identity.forEach((v,i)=>text(c,v,xx,yy+i*16,12.5,ink2));yy+=identity.length*16;
  // Make the hazard and radius independently scannable, with coordinates and timestamp on the right.
- text(c,'ประเภทเหตุ: '+data.incidentType,xx,yy,13.1,ink2,650);
+ text(c,'ประเภทเหตุ: '+data.incidentType,xx,yy,13.1,ink2,600);
  text(c,'รัศมี: '+data.km+' กม.',xx+254,yy,13.1,accent,700);
  text(c,'พิกัด: '+data.coords,W-M-12,yy,12.5,ink2,500,'right');
  yy+=23;
@@ -4262,8 +4262,8 @@ function renderOverviewPaper(data,captured,edits,total){
  for(let i=0;i<leg.length;i++){
   const e=leg[i],lx=M+12+(i%cols)*colW,ly=y+31+Math.floor(i/cols)*legStep;
   drawReportLegend(c,[{...e,label:''}],lx,ly,1,colW,10.7);
-  const lines=wrapReport(c,e.label,colW-25,11,400,2);
-  lines.forEach((v,j)=>text(c,v,lx+22,ly+(j-(lines.length-1)/2)*10.5,11,ink2));
+  const lines=wrapReport(c,e.label,colW-29,11,400,2);
+  lines.forEach((v,j)=>text(c,v,lx+27,ly+(j-(lines.length-1)/2)*10.5,11,ink2));
  }
  y+=legendH+12;
  const gap=12,lw=318,rw=CONTENT-lw-gap,rx=M+lw+gap;
@@ -4274,7 +4274,7 @@ function renderOverviewPaper(data,captured,edits,total){
  const wind=riskWindPresentation(captured.selection||{},true),weather=captured.selection?.weather;
  const fresh=weather&&Date.now()-weather.time<=riskWindFreshMs&&weather.time-Date.now()<300000?weather:null;
  const weatherText=fresh?.condition||'ไม่มีข้อมูลสภาพท้องฟ้าล่าสุด';
- text(c,fit(c,weatherText,lw-24,13.2,650),M+12,y+44,13.2,ink2,650);
+ text(c,fit(c,weatherText,lw-24,13.2,600),M+12,y+44,13.2,ink2,600);
  const temp=Number.isFinite(fresh?.temperature)?fresh.temperature.toFixed(1)+' °C':'—',rh=Number.isFinite(fresh?.humidity)?Math.round(fresh.humidity)+' %':'—';
  text(c,'อุณหภูมิ '+temp,M+12,y+65,13,ink2);
  text(c,'ความชื้น '+rh,M+lw-12,y+65,13,ink2,400,'right');
