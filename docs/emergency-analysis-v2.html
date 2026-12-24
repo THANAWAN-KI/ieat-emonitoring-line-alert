@@ -1659,6 +1659,13 @@ function pinFinish(base,edge){
  const top=pinFinishMix(base,'#FFFFFF',.65),bottom=pinFinishMix(base,edge,.37);
  return {fill:'url(#'+id+')',defs:'<defs><linearGradient id="'+id+'" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="'+top+'"/><stop offset="48%" stop-color="'+base+'"/><stop offset="100%" stop-color="'+bottom+'"/></linearGradient></defs>'};
 }
+// Incident point flame: original supplied SVG paths, rendered identically in the live map and PNG.
+const eaIncidentFirePaths=["M187.899,164.809 C185.803,214.868 144.574,254.812 94.000,254.812 C42.085,254.812 -0.000,211.312 -0.000,160.812 C-0.000,154.062 -0.121,140.572 10.000,117.812 C16.057,104.191 19.856,95.634 22.000,87.812 C23.178,83.513 25.469,76.683 32.000,87.812 C35.851,94.374 36.000,103.812 36.000,103.812 C36.000,103.812 50.328,92.817 60.000,71.812 C74.179,41.019 62.866,22.612 59.000,9.812 C57.662,5.384 56.822,-2.574 66.000,0.812 C75.352,4.263 100.076,21.570 113.000,39.812 C131.445,65.847 138.000,90.812 138.000,90.812 C138.000,90.812 143.906,83.482 146.000,75.812 C148.365,67.151 148.400,58.573 155.999,67.813 C163.226,76.600 173.959,93.113 180.000,108.812 C190.969,137.321 187.899,164.809 187.899,164.809 Z","M94.000,254.812 C58.101,254.812 29.000,225.711 29.000,189.812 C29.000,168.151 37.729,155.000 55.896,137.166 C67.528,125.747 78.415,111.722 83.042,102.172 C83.953,100.292 86.026,90.495 94.019,101.966 C98.212,107.982 104.785,118.681 109.000,127.812 C116.266,143.555 118.000,158.812 118.000,158.812 C118.000,158.812 125.121,154.616 130.000,143.812 C131.573,140.330 134.753,127.148 143.643,140.328 C150.166,150.000 159.127,167.390 159.000,189.812 C159.000,225.711 129.898,254.812 94.000,254.812 Z","M95.000,183.812 C104.250,183.812 104.250,200.941 116.000,223.812 C123.824,239.041 112.121,254.812 95.000,254.812 C77.879,254.812 69.000,240.933 69.000,223.812 C69.000,206.692 85.750,183.812 95.000,183.812 Z"];
+const eaIncidentFireGeometry=eaIncidentFirePaths.map(d=>new Path2D(d));
+function eaIncidentFireIcon(){
+ const html='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-33 -5 255 265" width="36" height="37" aria-hidden="true"><defs><linearGradient id="ea-incident-fire-grad" gradientUnits="userSpaceOnUse" x1="94.141" y1="255" x2="94.141" y2=".188"><stop offset="0" stop-color="#ff4c0d"/><stop offset="1" stop-color="#fc9502"/></linearGradient></defs><path d="'+eaIncidentFirePaths[0]+'" fill="url(#ea-incident-fire-grad)" stroke="white" stroke-width="11" stroke-linejoin="round" paint-order="stroke fill"/><path d="'+eaIncidentFirePaths[1]+'" fill="#fc9502"/><path d="'+eaIncidentFirePaths[2]+'" fill="#fce202"/></svg>';
+ return L.divIcon({className:'emcc-circle-marker ea-incident-fire-marker',iconSize:[36,37],iconAnchor:[18,36],popupAnchor:[0,-34],html});
+}
 function formalMapIcon(key,color,count=1,mix=null){
  const bg=pinColor(key,color),symbol=mapSymbols[key]||mapSymbols.estate,dark='#46515D',ink=pinInk(key),edge=pinRing(bg);
  if(count>1){
@@ -2040,7 +2047,7 @@ function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false,
  if(!point||!selection||width<120||height<130)return;
  const {x,y}=point;if(x<0||x>width||y<0||y>height)return;
  const weather=riskWindPresentation(selection,exporting),hasDirection=showWind&&weather.to!==null;
- const ink='#000000',pin='#B80C18',wind='#B80C18',edge=width-(exporting?166:width>=238?57:40);
+ const ink='#000000',wind='#B80C18',edge=width-(exporting?166:width>=238?57:40);
  const angle=(weather.to-90)*Math.PI/180,dx=hasDirection?Math.cos(angle):1,dy=hasDirection?Math.sin(angle):0,nx=-dy,ny=dx;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const reach=riskWindReach(width,height,exporting);
@@ -2056,12 +2063,14 @@ function paintRiskPoint(c,width,height,point,selection,showWind,exporting=false,
   c.strokeStyle='#FFFFFF';c.lineWidth=3.1;c.stroke();c.strokeStyle=wind;c.lineWidth=1.45;c.stroke();
   if(!separateMotion)drawTwoRiskWindArrows(c,reach);c.restore();
  }
- c.beginPath();c.moveTo(x,y+1);c.bezierCurveTo(x-3,y-3,x-11,y-10,x-11,y-17);c.arc(x,y-17,11,Math.PI,0);c.bezierCurveTo(x+11,y-10,x+3,y-3,x,y+1);c.closePath();
- const pinFill=c.createLinearGradient(x-10,y-27,x+8,y);pinFill.addColorStop(0,'#D91D27');pinFill.addColorStop(.55,pin);pinFill.addColorStop(1,'#860A12');c.fillStyle=pinFill;c.fill();c.strokeStyle='#8E0D17';c.lineWidth=.8;c.stroke();
- c.beginPath();c.arc(x,y-17,3.8,0,Math.PI*2);c.fillStyle='#FFFFFF';c.fill();
+ // Center the flame base on the selected coordinate; preserve wind and radius geometry.
+ c.save();const flameScale=35/255;c.translate(x-94.141*flameScale,y-255*flameScale);c.scale(flameScale,flameScale);
+ const flameFill=c.createLinearGradient(94.141,255,94.141,.188);flameFill.addColorStop(0,'#ff4c0d');flameFill.addColorStop(1,'#fc9502');
+ c.lineJoin='round';c.lineWidth=11;c.strokeStyle='#FFFFFF';c.stroke(eaIncidentFireGeometry[0]);c.fillStyle=flameFill;c.fill(eaIncidentFireGeometry[0]);
+ c.fillStyle='#fc9502';c.fill(eaIncidentFireGeometry[1]);c.fillStyle='#fce202';c.fill(eaIncidentFireGeometry[2]);c.restore();
  const font=(size,weight)=>{c.font=weight+' '+size+'px "Sarabun", system-ui, sans-serif';};
  const clipLabel=(name,max)=>{const a=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(name)].map(g=>g.segment):Array.from(name);if(c.measureText(name).width<=max)return name;while(a.length>1&&c.measureText(a.join('')+'…').width>max)a.pop();return a.join('')+'…';};
- const used=[...obstacles,{l:x-14,r:x+14,t:y-35,b:y+3}];
+ const used=[...obstacles,{l:x-15,r:x+15,t:y-37,b:y+3}];
  if(hasDirection){
   // Reserve the full flow corridor so labels stay put during the animation.
   for(const step of [.26,.41,.56,.71,.87]){const p=at(reach*step,0),r=arrowSize*.66+3;used.push({l:p.x-r,r:p.x+r,t:p.y-r,b:p.y+r});}
@@ -2360,7 +2369,7 @@ let eaV2Factory=null;
 function setRiskIncidentPoint(lat,lng,label){
  eaV2Factory=null;
  picking=false;clearBuffer();incidentPoint=[lat,lng];if(incidentMarker)map.removeLayer(incidentMarker);
- if(mapOnly)incidentMarker=L.marker(incidentPoint,{icon:mapIcon('incident','#FFC8CB')}).addTo(map).bindTooltip('จุดวิเคราะห์');
+ if(mapOnly)incidentMarker=L.marker(incidentPoint,{icon:eaIncidentFireIcon()}).addTo(map).bindTooltip('จุดวิเคราะห์');
  else setRiskSearchPoint(incidentPoint,label);
  $('riskPickIncident').setAttribute('aria-pressed','false');$('map').style.cursor='';
  $('riskIncidentCoords').textContent=incidentPoint.map(x=>x.toFixed(5)).join(', ');
@@ -9793,7 +9802,7 @@ const root=document.createElement('div');root.id='eaWorkflow';
 root.innerHTML='<div id="eaV2TypeCard"><p class="ea-v2-label">เลือกประเภทเหตุการณ์</p><div class="ea-v2-hazards" role="group" aria-label="ประเภทเหตุการณ์"><button type="button" class="ea-v2-hazard" data-hazard="fire"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M515.392 53.632a38.4 38.4 0 0 1 39.744-2.56c120.256 62.784 225.088 151.936 287.04 280.832h-0.064c59.072 115.712 65.088 250.944 21.568 363.968-43.84 113.664-138.24 205.12-277.504 228.8C226.56 1003.52-17.472 571.712 238.08 307.52l12.544-12.48c13.504-13.312 51.072-48.256 68.8-60.928a38.4 38.4 0 0 1 60.736 31.168c0 8.448 2.56 42.88 8.832 73.152 1.92 9.408 4.032 17.088 5.952 22.848 36.416-4.416 65.088-31.808 84.928-81.92 21.568-54.656 27.712-126.72 19.52-189.248a38.4 38.4 0 0 1 16.064-36.48z m63.872 100.096c-0.896 52.736-9.6 107.008-28.032 153.792C524.544 375.04 473.28 435.84 390.08 438.464a49.024 49.024 0 0 1-37.952-7.36 68.672 68.672 0 0 1-21.504-25.152c-8.128-15.296-13.376-34.88-16.896-51.968-0.768-3.712-1.28-7.424-1.984-11.2-3.008 2.816-5.696 5.248-7.744 7.296l-0.512 0.512c-217.984 207.68-25.408 563.008 266.24 499.136l1.984-0.384c110.592-18.24 184.96-89.408 220.288-181.056 35.648-92.608 31.04-205.504-18.624-302.208l-0.448-0.896c-42.88-89.344-110.656-157.952-193.664-211.456z" fill="currentColor"/></svg><span>เพลิงไหม้</span></button><button type="button" class="ea-v2-hazard" data-hazard="chemical"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M857.6 512A345.664 345.664 0 1 0 166.272 512 345.664 345.664 0 0 0 857.6 512z m76.8 0a422.4 422.4 0 1 1-844.8 0.128A422.4 422.4 0 0 1 934.4 512z" fill="currentColor"/><path d="M512.448 296.576a44.8 44.8 0 0 1 0 89.6H512a44.8 44.8 0 0 1 0-89.6h0.448zM473.6 704V480a38.4 38.4 0 1 1 76.8 0V704a38.4 38.4 0 1 1-76.8 0z" fill="currentColor"/></svg><span>สารเคมีรั่วไหล</span></button></div></div><p class="ea-v2-label" id="eaV2SearchLabel">เลือกจุดเกิดเหตุ</p>';
 host.prepend(root);
 const detail=document.createElement('div');detail.id='eaV2Details';
-detail.innerHTML='<div id="eaV2Point" class="ea-v2-point" role="status" hidden></div><details class="ea-v2-card" id="eaV2Chemical" hidden><summary>ระบุสารเคมีที่เกี่ยวข้อง (ถ้าทราบ)</summary><div class="ea-v2-fields"><div class="ea-v2-dss-picker"><label for="eaV2DssChemical">เลือกสารเคมีจาก DSS ของโรงงานที่เลือก<select id="eaV2DssChemical" disabled><option value="">เลือกโรงงานก่อน</option></select></label><p id="eaV2DssChemicalStatus" class="ea-v2-note" role="status" aria-live="polite">เมื่อเลือกโรงงาน ระบบจะแสดงรายการสารเคมีที่เชื่อมโยงได้</p><button type="button" id="eaV2DssChemicalRetry" hidden>ลองโหลดข้อมูลใหม่</button></div><label>ชื่อสาร<input id="eaV2ChemicalName" placeholder="ยังไม่ทราบชนิดสาร" maxlength="160"></label><label>CAS No.<input id="eaV2CAS" placeholder="ถ้าทราบ" maxlength="32"></label><label>UN No.<input id="eaV2UN" placeholder="ถ้าทราบ" maxlength="32"></label><label>ปริมาณพร้อมหน่วย<input id="eaV2Quantity" placeholder="ยังไม่ยืนยัน" maxlength="160"></label><label>สถานะข้อมูล<select id="eaV2Confidence"><option>ยังไม่ยืนยัน</option><option>ข้อมูลที่ได้รับแจ้ง</option><option>เจ้าหน้าที่ตรวจสอบแล้ว</option></select></label><label>แหล่งอ้างอิง SDS / เลขเอกสาร<input id="eaV2SDS" placeholder="ถ้ามี" maxlength="500"></label></div><p class="ea-v2-note">ข้อมูลที่ได้รับแจ้งไม่ยืนยันชนิดหรือปริมาณสารรั่วจริง</p></details><div id="eaV2Status" role="status" aria-live="polite"></div><div id="eaV2Result" class="ea-v2-card" hidden><div id="eaV2Summary"></div></div><button type="button" id="eaV2Line" hidden>ข้อความสำหรับ LINE</button>';
+detail.innerHTML='<div id="eaV2Point" class="ea-v2-point" role="status" hidden></div><details class="ea-v2-card" id="eaV2Chemical" hidden><summary>ระบุสารเคมีที่เกี่ยวข้อง (ถ้าทราบ)</summary><div class="ea-v2-fields"><div class="ea-v2-dss-picker"><label for="eaV2DssChemical">เลือกสารเคมีจาก DSS ของโรงงานที่เลือก<select id="eaV2DssChemical" disabled><option value="">เลือกโรงงานก่อน</option></select></label><p id="eaV2DssChemicalStatus" class="ea-v2-note" role="status" aria-live="polite">เมื่อเลือกโรงงาน ระบบจะแสดงรายการสารเคมีที่เชื่อมโยงได้</p><button type="button" id="eaV2DssChemicalRetry" hidden>ลองโหลดข้อมูลใหม่</button></div><label>ชื่อสาร<input id="eaV2ChemicalName" placeholder="ยังไม่ทราบชนิดสาร" maxlength="160"></label><label>CAS No.<input id="eaV2CAS" placeholder="ถ้าทราบ" maxlength="32"></label><label>UN No.<input id="eaV2UN" placeholder="ถ้าทราบ" maxlength="32"></label><label>ปริมาณพร้อมหน่วย<input id="eaV2Quantity" placeholder="ยังไม่ยืนยัน" maxlength="160"></label><label>สถานะข้อมูล<select id="eaV2Confidence"><option>ยังไม่ยืนยัน</option><option>ข้อมูลที่ได้รับแจ้ง</option><option>เจ้าหน้าที่ตรวจสอบแล้ว</option></select></label><label>แหล่งอ้างอิง DSS / เลขเอกสาร<input id="eaV2SDS" placeholder="ถ้ามี" maxlength="500"></label></div><p class="ea-v2-note">ข้อมูลที่ได้รับแจ้งไม่ยืนยันชนิดหรือปริมาณสารรั่วจริง</p></details><div id="eaV2Status" role="status" aria-live="polite"></div><div id="eaV2Result" class="ea-v2-card" hidden><div id="eaV2Summary"></div></div><button type="button" id="eaV2Line" hidden>ข้อความสำหรับ LINE</button>';
 filters.after(detail);
 const line=$('eaV2Line'),core=window.emccEAV2Core;
 const dssPick=$('eaV2DssChemical'),dssStatus=$('eaV2DssChemicalStatus'),dssRetry=$('eaV2DssChemicalRetry');
