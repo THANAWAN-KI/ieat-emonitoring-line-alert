@@ -3940,8 +3940,7 @@ function makeReport(data,captured){
  const box=(x,y,w,h,fill=null,stroke=edge)=>rect(c,x,y,w,h,0,fill,stroke);
  c.save();c.lineWidth=1.4;c.strokeStyle=edge;c.strokeRect(7,7,W-14,H-14);c.restore();
  text(c,'แผนที่ความเสี่ยงและข้อมูลสนับสนุน',W/2,29,21,black,700,'center');
- text(c,fit(c,data.origin,W-54,14.2,600),W/2,50,14.2,black,600,'center');
- text(c,'จัดทำ '+data.stamp+' น.',W/2,65,10.8,sub,400,'center');
+ text(c,fit(c,data.origin+'  ·  จัดทำ '+data.stamp+' น.',W-54,13.2,600),W/2,55,13.2,black,600,'center');
  c.save();c.beginPath();c.rect(mapX,mapY,MAPW,MAPH);c.clip();c.imageSmoothingQuality='high';
  c.drawImage(captured.canvas,mapX,mapY,MAPW,MAPH);c.translate(mapX,mapY);
  paintRiskPoint(c,MAPW,MAPH,captured.point,captured.selection,true,true,[...(captured.windObstacles||[]),{l:0,r:MAPW,t:MAPH-REPORT_BOTTOM_BAND,b:MAPH}]);c.restore();
