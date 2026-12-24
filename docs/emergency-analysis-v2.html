@@ -1499,6 +1499,10 @@ html body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#risk
 </style>
 <style id="ea-fullwidth-search-20261224">
 @layer riskBlackMobile{
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > :is(#rwsSupport,#rwsContacts,#rwsRadiusFactories,#eaDssSupport):not([hidden]){margin-inline:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;align-self:stretch!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > :is(#rwsSupport,#rwsContacts,#rwsRadiusFactories)>.rws-content{margin-inline:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding-inline:0!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar #contactDetailsRows .contact-directory-grid{max-height:186px!important;overflow:auto!important}
+
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar{padding-inline:12px!important;box-sizing:border-box!important}
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > #rwsSearch#rwsSearch{margin:0!important;padding:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > #rwsSearch#rwsSearch>.rws-content{padding-inline:0!important;margin-inline:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;gap:9px!important}
@@ -9825,7 +9829,7 @@ function render(){
  stage=result?2:0;main.dataset.eaStage=String(stage);
  for(const b of root.querySelectorAll('[data-hazard]')){b.setAttribute('aria-pressed',String(b.dataset.hazard===mode));b.disabled=busy;}
  $('eaV2Chemical').hidden=mode==='fire';$('eaV2Result').hidden=!result;
- analyze.disabled=busy||!chosen||!radius.checkValidity();analyze.textContent=busy?'กำลังวิเคราะห์…':'วิเคราะห์';
+ analyze.disabled=busy||!chosen||!radius.checkValidity();analyze.textContent=busy?'กำลังโหลด…':'วิเคราะห์';
  radius.disabled=busy;location.disabled=busy;$('riskLocationFind').disabled=busy;showPoint();showSummary();setRail();
 }
 function invalidate(msg){
