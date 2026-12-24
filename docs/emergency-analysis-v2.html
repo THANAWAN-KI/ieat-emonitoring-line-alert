@@ -1328,7 +1328,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-status{font
 @media screen and (max-width:900px){
 html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceSidebar{gap:10px!important}
 html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceMap{height:clamp(570px,78svh,730px)!important;min-height:570px!important;border-radius:12px!important}
-html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump{position:sticky!important;top:0!important;z-index:1000!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;padding:6px!important;background:#FFFFFFF5!important;border:1px solid #E3E3E3!important;border-radius:10px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump{position:sticky!important;top:0!important;z-index:1000!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;padding:6px!important;background:#FFFFFFF5!important;border:1px solid #E3E3E3!important;border-radius:10px!important}
 html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump button{min-width:0!important;min-height:44px!important;font-size:12px!important;line-height:1.2!important;padding:6px 3px!important;white-space:normal!important}
 html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump{background:#000F!important;border-color:#383838!important}
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar .rm-mobile-preferences-host{padding:4px 0!important}
@@ -1435,11 +1435,13 @@ html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace 
 </style>
 <style id="ea-v2-workflow-style">
 @layer riskBlackMobile{
-html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > :is(#rwsSupport,#rwsContacts,#rwsRadiusFactories,#rwsOverview,#rwsResults,#eaDssSupport){display:none!important}
-html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="support"] #riskWorkspaceSidebar#riskWorkspaceSidebar > :is(#rwsSearch,#rwsOverview,#rwsResults){display:none!important}
-html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="support"] #riskWorkspaceSidebar#riskWorkspaceSidebar > :is(#rwsSupport,#rwsRadiusFactories,#eaDssSupport):not([hidden]){display:block!important;width:100%!important;max-width:none!important;flex:none!important;min-width:0!important}
-html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="support"] #riskWorkspaceSidebar#riskWorkspaceSidebar > #rwsContacts:not([hidden]){display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;flex:0 0 auto!important;min-height:225px!important}
-html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="support"] #riskWorkspaceSidebar#riskWorkspaceSidebar #contactDetailsRows .contact-directory-grid{max-height:225px!important;min-height:0!important;overflow:auto!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-ea-stage="2"][data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > #eaDssSupport:not([hidden]){display:block!important;width:100%!important;max-width:none!important;flex:none!important;min-width:0!important}
+
+html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > :is(#rwsOverview,#rwsResults){display:none!important}
+html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > #eaDssSupport{display:none!important}
+html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > :is(#rwsSupport,#rwsRadiusFactories):not([hidden]){display:block!important;width:100%!important;max-width:none!important;flex:none!important;min-width:0!important}
+html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > #rwsContacts:not([hidden]){display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;flex:0 0 auto!important;min-height:225px!important}
+html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar #contactDetailsRows .contact-directory-grid{max-height:225px!important;min-height:0!important;overflow:auto!important}
 html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > #rwsSearch{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important}
 html body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch>.rws-content{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;max-width:none!important;min-width:0!important;gap:12px!important;padding:4px 0 0!important;margin:0!important}
 html body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch>.rws-section-heading{display:none!important}
@@ -5115,14 +5117,13 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
  // Keep all original section nodes and data handlers; only change how the left panel is navigated.
  const workspaceViews=[
   {key:'search',label:'วิเคราะห์',icon:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M10.5 7v7M7 10.5h7"/>'},
-  {key:'support',label:'ข้อมูลสนับสนุน',icon:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'},
   {key:'report',label:'รายงาน',icon:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>'},
   {key:'line',label:'คัดลอกข้อความส่ง LINE',icon:'<path d="M20 11a7.5 7.5 0 0 1-7.5 7.5H9l-4 3v-5a7.5 7.5 0 0 1 4.5-13H12"/><rect x="13" y="3" width="8" height="11" rx="2"/><path d="M16 6h2m-2 3h2M7 9h3m-3 3h3"/>'}
  ];
- const viewForSection={rwsSearch:'search',rwsResults:'search',rwsSupport:'support',rwsContacts:'support',rwsRadiusFactories:'support',rwsOverview:'search'};
+ const viewForSection={rwsSearch:'search',rwsResults:'search',rwsSupport:'search',rwsContacts:'search',rwsRadiusFactories:'search',rwsOverview:'search'};
  const viewRail=document.createElement('nav');viewRail.id='riskWorkspaceViewRail';viewRail.setAttribute('aria-label','เมนูวิเคราะห์เหตุฉุกเฉิน');viewRail.setAttribute('data-html2canvas-ignore','true');
  function selectWorkspaceView(key,scroll=true){
-  if(key==='overview')key='search';if(key==='factories')key='support';
+  if(['overview','factories','support'].includes(key))key='search';
   if(!workspaceViews.some(v=>v.key===key))return;
   if(key==='report'||key==='line'){window.dispatchEvent(new CustomEvent('ea-v2-nav-request',{detail:key}));return;}
   main.dataset.rwsView=key;
@@ -5936,7 +5937,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSearch #filters #riskSea
  const main=document.getElementById('riskWorkspace'),side=document.getElementById('riskWorkspaceSidebar'),mapHost=document.getElementById('riskWorkspaceMap'),search=document.getElementById('rwsSearch');
  if(!main||!side||!mapHost||!search||document.documentElement.classList.contains('emcc-contour-maponly'))return;
  const jump=document.createElement('nav');jump.id='riskMobileJump';jump.setAttribute('aria-label','ไปยังส่วนข้อมูล');
- for(const [key,label] of [['search','วิเคราะห์'],['support','ข้อมูลสนับสนุน'],['report','รายงาน'],['line','คัดลอก LINE']]){
+ for(const [key,label] of [['search','วิเคราะห์'],['report','รายงาน'],['line','คัดลอก LINE']]){
   const b=document.createElement('button');b.type='button';b.dataset.eaMobileView=key;b.textContent=label;b.setAttribute('aria-label',key==='line'?'คัดลอกข้อความส่ง LINE':label);if(['report','line'].includes(key))b.setAttribute('aria-haspopup','dialog');
   b.onclick=()=>{const rail=document.querySelector('#riskWorkspaceViewRail [data-rws-view="'+key+'"]');if(!rail||rail.disabled)return;rail.click();if(key==='search'||key==='support')document.getElementById(key==='search'?'rwsSearch':'rwsSupport')?.scrollIntoView({block:'start',behavior:'smooth'});};jump.append(b);
  }
@@ -9783,7 +9784,7 @@ const root=document.createElement('div');root.id='eaWorkflow';
 root.innerHTML='<div id="eaV2TypeCard"><p class="ea-v2-label">เลือกประเภทเหตุการณ์</p><div class="ea-v2-hazards" role="group" aria-label="ประเภทเหตุการณ์"><button type="button" class="ea-v2-hazard" data-hazard="fire"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M515.392 53.632a38.4 38.4 0 0 1 39.744-2.56c120.256 62.784 225.088 151.936 287.04 280.832h-0.064c59.072 115.712 65.088 250.944 21.568 363.968-43.84 113.664-138.24 205.12-277.504 228.8C226.56 1003.52-17.472 571.712 238.08 307.52l12.544-12.48c13.504-13.312 51.072-48.256 68.8-60.928a38.4 38.4 0 0 1 60.736 31.168c0 8.448 2.56 42.88 8.832 73.152 1.92 9.408 4.032 17.088 5.952 22.848 36.416-4.416 65.088-31.808 84.928-81.92 21.568-54.656 27.712-126.72 19.52-189.248a38.4 38.4 0 0 1 16.064-36.48z m63.872 100.096c-0.896 52.736-9.6 107.008-28.032 153.792C524.544 375.04 473.28 435.84 390.08 438.464a49.024 49.024 0 0 1-37.952-7.36 68.672 68.672 0 0 1-21.504-25.152c-8.128-15.296-13.376-34.88-16.896-51.968-0.768-3.712-1.28-7.424-1.984-11.2-3.008 2.816-5.696 5.248-7.744 7.296l-0.512 0.512c-217.984 207.68-25.408 563.008 266.24 499.136l1.984-0.384c110.592-18.24 184.96-89.408 220.288-181.056 35.648-92.608 31.04-205.504-18.624-302.208l-0.448-0.896c-42.88-89.344-110.656-157.952-193.664-211.456z" fill="currentColor"/></svg><span>เพลิงไหม้</span></button><button type="button" class="ea-v2-hazard" data-hazard="chemical"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M857.6 512A345.664 345.664 0 1 0 166.272 512 345.664 345.664 0 0 0 857.6 512z m76.8 0a422.4 422.4 0 1 1-844.8 0.128A422.4 422.4 0 0 1 934.4 512z" fill="currentColor"/><path d="M512.448 296.576a44.8 44.8 0 0 1 0 89.6H512a44.8 44.8 0 0 1 0-89.6h0.448zM473.6 704V480a38.4 38.4 0 1 1 76.8 0V704a38.4 38.4 0 1 1-76.8 0z" fill="currentColor"/></svg><span>สารเคมีรั่วไหล</span></button></div></div><p class="ea-v2-label" id="eaV2SearchLabel">เลือกจุดเกิดเหตุ</p>';
 host.prepend(root);
 const detail=document.createElement('div');detail.id='eaV2Details';
-detail.innerHTML='<div id="eaV2Point" class="ea-v2-point" role="status" hidden></div><details class="ea-v2-card" id="eaV2Chemical" hidden><summary>ระบุสารเคมีที่เกี่ยวข้อง (ถ้าทราบ)</summary><div class="ea-v2-fields"><label>ชื่อสาร<input id="eaV2ChemicalName" placeholder="ยังไม่ทราบชนิดสาร" maxlength="160"></label><label>CAS No.<input id="eaV2CAS" placeholder="ถ้าทราบ" maxlength="32"></label><label>UN No.<input id="eaV2UN" placeholder="ถ้าทราบ" maxlength="32"></label><label>ปริมาณพร้อมหน่วย<input id="eaV2Quantity" placeholder="ยังไม่ยืนยัน" maxlength="160"></label><label>สถานะข้อมูล<select id="eaV2Confidence"><option>ยังไม่ยืนยัน</option><option>ข้อมูลที่ได้รับแจ้ง</option><option>เจ้าหน้าที่ตรวจสอบแล้ว</option></select></label><label>แหล่งอ้างอิง SDS / เลขเอกสาร<input id="eaV2SDS" placeholder="ถ้ามี" maxlength="500"></label></div><p class="ea-v2-note">ข้อมูลที่ได้รับแจ้งไม่ยืนยันชนิดหรือปริมาณสารรั่วจริง</p></details><div id="eaV2Status" role="status" aria-live="polite"></div><div id="eaV2Result" class="ea-v2-card" hidden><div id="eaV2Summary"></div><button id="eaV2OpenSupport" type="button">ดูข้อมูลสนับสนุน →</button></div><button type="button" id="eaV2Line" hidden>ข้อความสำหรับ LINE</button>';
+detail.innerHTML='<div id="eaV2Point" class="ea-v2-point" role="status" hidden></div><details class="ea-v2-card" id="eaV2Chemical" hidden><summary>ระบุสารเคมีที่เกี่ยวข้อง (ถ้าทราบ)</summary><div class="ea-v2-fields"><label>ชื่อสาร<input id="eaV2ChemicalName" placeholder="ยังไม่ทราบชนิดสาร" maxlength="160"></label><label>CAS No.<input id="eaV2CAS" placeholder="ถ้าทราบ" maxlength="32"></label><label>UN No.<input id="eaV2UN" placeholder="ถ้าทราบ" maxlength="32"></label><label>ปริมาณพร้อมหน่วย<input id="eaV2Quantity" placeholder="ยังไม่ยืนยัน" maxlength="160"></label><label>สถานะข้อมูล<select id="eaV2Confidence"><option>ยังไม่ยืนยัน</option><option>ข้อมูลที่ได้รับแจ้ง</option><option>เจ้าหน้าที่ตรวจสอบแล้ว</option></select></label><label>แหล่งอ้างอิง SDS / เลขเอกสาร<input id="eaV2SDS" placeholder="ถ้ามี" maxlength="500"></label></div><p class="ea-v2-note">ข้อมูลที่ได้รับแจ้งไม่ยืนยันชนิดหรือปริมาณสารรั่วจริง</p></details><div id="eaV2Status" role="status" aria-live="polite"></div><div id="eaV2Result" class="ea-v2-card" hidden><div id="eaV2Summary"></div></div><button type="button" id="eaV2Line" hidden>ข้อความสำหรับ LINE</button>';
 filters.after(detail);
 const line=$('eaV2Line'),core=window.emccEAV2Core;
 const label=host.querySelector('label[for="riskLocationQuery"]');
@@ -9849,9 +9850,9 @@ window.addEventListener('risk-radius-scope',e=>{
  const d=e.detail;if(!d){if(!awaiting&&result){result=null;analyzedRadius=null;if(main.dataset.rwsView==='support')openView('search');render()}return}
  if(d.loading){busy=true;awaiting=true;setStatus('กำลังค้นหาข้อมูลในรัศมีจากแหล่งข้อมูลจริง…');render();return}
  if(d.error){busy=false;awaiting=false;result=null;setStatus('วิเคราะห์ไม่สำเร็จ กรุณาลองใหม่');render();return}
- if(awaiting){busy=false;awaiting=false;result=core?.snapshot();analyzedRadius=result?.km??null;setStatus(result?(result.factories===null?'ข้อมูลทะเบียนโรงงานยังไม่พร้อม':''):'ยังไม่พบผลการวิเคราะห์ที่พร้อม');render();if(result)openView('support')}
+ if(awaiting){busy=false;awaiting=false;result=core?.snapshot();analyzedRadius=result?.km??null;setStatus(result?(result.factories===null?'ข้อมูลทะเบียนโรงงานยังไม่พร้อม':''):'ยังไม่พบผลการวิเคราะห์ที่พร้อม');render();if(result&&matchMedia('(max-width:900px)').matches)$('riskWorkspaceMap')?.scrollIntoView({block:'start',behavior:'instant'})}
 });
-$('eaV2OpenSupport').onclick=()=>openView('support');
+
 line.onclick=()=>{
  const r=core?.snapshot();if(!r)return;
  const c=k=>$(k)?.value.trim()||'';
