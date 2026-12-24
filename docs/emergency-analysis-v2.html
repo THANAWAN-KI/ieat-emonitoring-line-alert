@@ -6137,7 +6137,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSearch #filters #riskSea
  if(!main||!side||!mapHost||!search||document.documentElement.classList.contains('emcc-contour-maponly'))return;
  const jump=document.createElement('nav');jump.id='riskMobileJump';jump.setAttribute('aria-label','ไปยังส่วนข้อมูล');
  for(const [key,label] of [['search','วิเคราะห์'],['report','รายงาน'],['line','คัดลอก LINE']]){
-  const b=document.createElement('button');b.type='button';b.dataset.eaMobileView=key;b.textContent=label;b.setAttribute('aria-label',key==='line'?'คัดลอกข้อความส่ง LINE':label);if(['report','line'].includes(key))b.setAttribute('aria-haspopup','dialog');
+  const b=document.createElement('button');b.type='button';b.dataset.eaMobileView=key;b.textContent=label;b.setAttribute('aria-label',key==='line'?'คัดลอกข้อความส่ง LINE':label);if(key==='line')b.setAttribute('aria-haspopup','dialog');
   b.onclick=()=>{const rail=document.querySelector('#riskWorkspaceViewRail [data-rws-view="'+key+'"]');if(!rail||rail.disabled)return;rail.click();if(key==='search'||key==='support')document.getElementById(key==='search'?'rwsSearch':'rwsSupport')?.scrollIntoView({block:'start',behavior:'smooth'});};jump.append(b);
  }
  function reflow(center,zoom){
@@ -10288,9 +10288,9 @@ async function run(s){
 
 <style id="ea-inline-report-20261224">
 @layer riskBlackMobile{
-html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="report"] #riskWorkspaceSidebar#riskWorkspaceSidebar > :not(#eaInlineReport):not(.rm-mobile-preferences-host){display:none!important}
+html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="report"] #riskWorkspaceSidebar#riskWorkspaceSidebar > :not(#eaInlineReport):not(.rm-mobile-preferences-host):not(#riskMobileJump):not(#riskWorkspaceMap){display:none!important}
 html body.risk-workspace #riskWorkspace#riskWorkspace:not([data-rws-view="report"]) #eaInlineReport{display:none!important}
-html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="report"] #riskWorkspaceSidebar#riskWorkspaceSidebar{display:flex!important;flex-direction:column!important;gap:0!important;padding:10px 12px!important;background:#F2F4F3!important;min-width:0!important;box-sizing:border-box!important}
+html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="report"] #riskWorkspaceSidebar#riskWorkspaceSidebar:not([hidden]){display:flex!important;flex-direction:column!important;gap:0!important;padding:10px 12px!important;background:#F2F4F3!important;min-width:0!important;box-sizing:border-box!important}
 #eaInlineReport{display:flex!important;flex-direction:column;gap:9px;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:0!important;color:#20262B}
 #eaInlineReport .ea-report-bar{position:sticky;top:0;z-index:4;background:#F2F4F3;padding:5px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
 #eaInlineReport button,#eaInlineReport a,#eaInlineReport select{font:600 13px/1.25 Sarabun,system-ui,sans-serif;min-height:42px;box-sizing:border-box;border:1px solid #CBD9D9;border-radius:9px;padding:8px 10px;background:#FFF;color:#285D68;text-decoration:none;text-align:center;cursor:pointer}
@@ -10313,7 +10313,7 @@ html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="report"] #r
 #eaReportEditDialog::backdrop{background:#0006}
 html[data-rm-theme="dark"] body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="report"] #riskWorkspaceSidebar#riskWorkspaceSidebar,html[data-rm-theme="dark"] #eaInlineReport .ea-report-bar{background:#111!important}
 html[data-rm-theme="dark"] #eaInlineReport .ea-report-status{color:#EEE!important}
-@media(max-width:900px){html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="report"] #riskWorkspaceSidebar#riskWorkspaceSidebar{padding:8px!important}#eaInlineReport select{font-size:14px;min-height:44px}#eaInlineReport button,#eaInlineReport a{min-height:44px}}
+@media(max-width:900px){html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="report"] #riskWorkspaceSidebar#riskWorkspaceSidebar{padding:8px!important}#riskWorkspace[data-rws-view="report"] #riskMobileJump{order:-2;display:flex!important;margin-bottom:8px!important}#riskWorkspace[data-rws-view="report"] #riskWorkspaceMap{display:block!important;order:3;margin-top:12px!important}#eaInlineReport select{font-size:14px;min-height:44px}#eaInlineReport button,#eaInlineReport a{min-height:44px}}
 }
 </style>
 </body></html>
