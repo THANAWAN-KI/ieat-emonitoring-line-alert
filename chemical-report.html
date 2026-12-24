@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="refresh" content="0;url=docs/chemical-report.html?view=data">
-<title>รายงานสารเคมีรั่วไหล | EMCC</title>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emergency Analysis | EMCC</title></head><body>
+<p id="emccRouteMsg">กำลังเปิดระบบวิเคราะห์เหตุฉุกเฉิน…</p><p><a id="emccFire" href="docs/emergency-analysis-v2.html?view=data&amp;hazard=fire&amp;incidentType=fire">เหตุเพลิงไหม้</a> · <a id="emccChemical" href="docs/emergency-analysis-v2.html?view=data&amp;hazard=chemical&amp;incidentType=chemical">สารเคมีรั่วไหล</a></p>
 <script>
 (function(){
- const target=new URL('docs/chemical-report.html',location.href);
- target.search=location.search;
- target.searchParams.set('view','data');
- target.searchParams.set('hazard','chemical');
- target.searchParams.set('incidentType','chemical');
- target.hash=location.hash;
- location.replace(target.href);
+ const base=new URL('docs/emergency-analysis-v2.html',location.href);
+ base.search=location.search;
+ const kind=base.searchParams.get('incidentType')||base.searchParams.get('hazard');
+ base.searchParams.set('view','data');base.searchParams.delete('ui');base.searchParams.delete('v');base.hash='';
+ function route(mode){const u=new URL(base.href);u.searchParams.set('hazard',mode);u.searchParams.set('incidentType',mode);return u.href;}
+ document.getElementById('emccFire').href=route('fire');
+ document.getElementById('emccChemical').href=route('chemical');
+ if(kind==='combined'){document.getElementById('emccRouteMsg').textContent='กรุณาเลือกประเภทเหตุการณ์เพื่อวิเคราะห์ในระบบใหม่';return;}
+ location.replace(route(kind==='fire'||kind==='chemical'?kind:'chemical'));
 })();
-</script></head><body><p>กำลังเปิดรายงานสารเคมีรั่วไหล…</p><a href="docs/chemical-report.html?view=data">เปิดรายงานสารเคมีรั่วไหล</a></body></html>
+</script></body></html>

@@ -1,10 +1,16 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><title>Emergency Analysis | EMCC</title><script>
-const target=new URL('emergency-analysis.html',location.href);
-target.search=location.search;target.hash=location.hash;
-const kind=target.searchParams.get('incidentType')||target.searchParams.get('hazard');
-const mode=['fire','chemical','combined'].includes(kind)?kind:'chemical';
-target.searchParams.set('view','data');
-target.searchParams.set('hazard',mode);
-target.searchParams.set('incidentType',mode);
-location.replace(target.href);
-</script></head><body><a href="emergency-analysis.html?incidentType=chemical">เปิดระบบวิเคราะห์เหตุฉุกเฉิน</a></body></html>
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emergency Analysis | EMCC</title></head><body>
+<p id="emccRouteMsg">กำลังเปิดระบบวิเคราะห์เหตุฉุกเฉิน…</p><p><a id="emccFire" href="emergency-analysis-v2.html?view=data&amp;hazard=fire&amp;incidentType=fire">เหตุเพลิงไหม้</a> · <a id="emccChemical" href="emergency-analysis-v2.html?view=data&amp;hazard=chemical&amp;incidentType=chemical">สารเคมีรั่วไหล</a></p>
+<script>
+(function(){
+ const base=new URL('emergency-analysis-v2.html',location.href);
+ base.search=location.search;
+ const kind=base.searchParams.get('incidentType')||base.searchParams.get('hazard');
+ base.searchParams.set('view','data');base.searchParams.delete('ui');base.searchParams.delete('v');base.hash='';
+ function route(mode){const u=new URL(base.href);u.searchParams.set('hazard',mode);u.searchParams.set('incidentType',mode);return u.href;}
+ document.getElementById('emccFire').href=route('fire');
+ document.getElementById('emccChemical').href=route('chemical');
+ if(kind==='combined'){document.getElementById('emccRouteMsg').textContent='กรุณาเลือกประเภทเหตุการณ์เพื่อวิเคราะห์ในระบบใหม่';return;}
+ location.replace(route(kind==='fire'||kind==='chemical'?kind:'chemical'));
+})();
+</script></body></html>
