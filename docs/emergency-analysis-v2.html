@@ -4239,13 +4239,14 @@ function tableSections(data){
 function paginateReport(data){
  const ctx=document.createElement('canvas').getContext('2d'),pages=[{section:1,title:'แผนที่และข้อมูลสนับสนุน'}];
  for(const section of tableSections(data)){
-  let page={...section,rows:[],part:1},used=0;
-  const next=()=>{pages.push(page);page={...section,rows:[],part:page.part+1};used=0};
+  let page={...section,rows:[],part:1},used=0,previousStation='';
+  const next=()=>{pages.push(page);page={...section,rows:[],part:page.part+1};used=0;previousStation=''};
   for(const row of section.rows){
-   const cells=row.map((v,i)=>String(v??'—').split('\n').flatMap(s=>wrapReport(ctx,s,section.widths[i]-12,section.section===3?12.5:14,400,40)));
-   const height=Math.max(34,Math.max(...cells.map(z=>z.length))*17+12);
-   if(used+height>936&&page.rows.length)next();
-   page.rows.push({cells,height});used+=height;
+   const key=section.section===3?JSON.stringify(row.slice(0,4)):'';
+   const makeCells=()=>{const repeat=section.section===3&&key===previousStation;const cells=row.map((v,i)=>repeat&&i<4?[]:String(v??'—').split('\n').flatMap(s=>wrapReport(ctx,s,section.widths[i]-12,section.section===3?12.5:14,400,40)));return {cells,repeat,height:Math.max(34,Math.max(...cells.map(z=>z.length))*17+12)}};
+   let entry=makeCells();
+   if(used+entry.height>936&&page.rows.length){next();entry=makeCells();}
+   page.rows.push(entry);used+=entry.height;previousStation=key;
   }
   next();
  }
@@ -4267,14 +4268,14 @@ function renderTablePaper(data,page,index,total){
  });
  y=tableY+headH;let rowIndex=0;
  for(const row of page.rows){
-  if(rowIndex++%2)c.fillStyle='#F7F9F9',c.fillRect(M,y,CONTENT,row.height);
+  if(rowIndex++%2){const offset=row.repeat?page.widths.slice(0,4).reduce((a,b)=>a+b,0):0;c.fillStyle='#F7F9F9';c.fillRect(M+offset,y,CONTENT-offset,row.height);}
   x=M;
   row.cells.forEach((lines,i)=>{
    const isCompare=page.section===3&&i===7,red=isCompare&&lines.join('').includes('สูงกว่า STD'),green=isCompare&&lines.join('').includes('ไม่เกิน STD');
    for(let j=0;j<lines.length;j++)text(c,lines[j],x+6,y+13+j*17,page.section===3?12.5:14,red?'#AD261C':green?'#35652E':rInk,400);
    x+=page.widths[i];
   });
-  y+=row.height;reportLine(c,M,y,CONTENT,'#D0D6D7');
+  y+=row.height;const follow=page.rows[rowIndex];const partial=follow?.repeat?page.widths.slice(0,4).reduce((a,b)=>a+b,0):0;reportLine(c,M+partial,y,CONTENT-partial,'#D0D6D7');
  }
  if(!page.rows.length){text(c,page.empty,W/2,y+35,14,rSub,500,'center');y+=70;}
  rect(c,M,tableY,CONTENT,y-tableY,0,null,rEdge);
@@ -4297,19 +4298,19 @@ function editReport(){
  for(const [key,label,max] of fields){const l=node('label',label),a=document.createElement(key==='title'?'input':'textarea');a.maxLength=max;a.value=eaEditValues[key]||'';a.setAttribute('aria-label',label);l.append(a);inputs[key]=a;d.append(l);}
  d.append(node('p','ค่าจากทะเบียน ระยะทาง และผลตรวจวัดคงตามข้อมูลต้นทาง ไม่สามารถแก้ทับด้วยข้อความได้'));
  const footer=node('div','');footer.className='ea-report-edit-actions';const cancel=node('button','ยกเลิก'),save=node('button','บันทึกข้อความ');cancel.type=save.type='button';cancel.onclick=()=>d.close();
- save.onclick=()=>{for(const [key,,max] of fields)eaEditValues[key]=cleanEdit(inputs[key].value,max);d.close();drawEAPage();};
+ save.onclick=()=>{for(const [key,,max] of fields)eaEditValues[key]=cleanEdit(inputs[key].value,max);d.close();const select=q('#eaInlineReport select');if(select){select.value='0';select.dispatchEvent(new Event('change'));}else drawEAPage();};
  footer.append(cancel,save);d.append(footer);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
 }
 async function drawEAPage(){
  const current=eaPrepared;if(!current)return;
  const serial=++eaReportSerial,index=eaReportPage,host=reportHost(),status=q('.ea-report-status',host),image=q('.ea-report-paper',host),link=q('.ea-report-download',host);
  if(!status||!image||!link)return;
- link.removeAttribute('href');link.setAttribute('aria-disabled','true');status.textContent='กำลังจัดหน้ารายงาน…';releaseEAReportURL();
+ link.removeAttribute('href');link.setAttribute('aria-disabled','true');status.textContent='กำลังจัดหน้ารายงาน…';image.style.opacity='.35';releaseEAReportURL();
  try{
   const p=current.pages[index],out=p.section===1?renderOverviewPaper(current.data,current.captured,eaEditValues,current.pages.length):renderTablePaper(current.data,p,index+1,current.pages.length);
   const blob=await new Promise((resolve,reject)=>out.toBlob(b=>b?resolve(b):reject(Error('สร้าง PNG ไม่สำเร็จ')),'image/png'));
   if(serial!==eaReportSerial||current!==eaPrepared)return;
-  eaPngUrl=URL.createObjectURL(blob);image.src=eaPngUrl;image.alt=p.title+' · หน้า '+(index+1);
+  eaPngUrl=URL.createObjectURL(blob);image.src=eaPngUrl;image.style.opacity='1';image.alt=p.title+' · หน้า '+(index+1);
   link.href=eaPngUrl;link.download='EMCC-Emergency-'+current.data.date+'-page-'+String(index+1).padStart(2,'0')+'.png';link.removeAttribute('aria-disabled');
   status.textContent='หน้า '+(index+1)+' / '+current.pages.length+' · '+p.title+' · A4 แนวตั้ง';
  }catch(e){if(serial===eaReportSerial)status.textContent='สร้างภาพไม่ได้ กรุณาเลือกหน้าอีกครั้ง: '+e.message;}
@@ -10294,7 +10295,7 @@ html body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="report"] #r
 #eaInlineReport{display:flex!important;flex-direction:column;gap:9px;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:0!important;color:#20262B}
 #eaInlineReport .ea-report-bar{position:sticky;top:0;z-index:4;background:#F2F4F3;padding:5px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
 #eaInlineReport button,#eaInlineReport a,#eaInlineReport select{font:600 13px/1.25 Sarabun,system-ui,sans-serif;min-height:42px;box-sizing:border-box;border:1px solid #CBD9D9;border-radius:9px;padding:8px 10px;background:#FFF;color:#285D68;text-decoration:none;text-align:center;cursor:pointer}
-#eaInlineReport .ea-report-bar a{display:grid;place-items:center;background:#577C36;color:#FFF;border-color:#577C36}
+html body.risk-workspace #riskWorkspace#riskWorkspace #eaInlineReport .ea-report-bar a.ea-report-download{display:grid!important;place-items:center;background:#577C36!important;color:#FFF!important;-webkit-text-fill-color:#FFF!important;border-color:#577C36!important}
 #eaInlineReport a[aria-disabled="true"]{opacity:.5;pointer-events:none}
 #eaInlineReport button:disabled{opacity:.4;cursor:default}
 #eaInlineReport .ea-report-controls{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}
