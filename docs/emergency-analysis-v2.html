@@ -3672,7 +3672,7 @@ function addDashboardMapTools(){
   function select(index){
    if(!samples.length||!values.length)return;
    const i=Math.max(0,Math.min(values.length-1,index|0)),p=samples[i];slider.value=String(i);
-   reading.textContent='ระยะจาก A '+dist(p.distance)+' · ระดับความสูง '+fmt(values[i])+' ม.';
+   reading.textContent='ตำแหน่งที่เลือก: จาก A '+dist(p.distance)+' · สูง '+fmt(values[i])+' ม.';
    if(!cursorMarker)cursorMarker=L.circleMarker([p.lat,p.lng],{pane:'rmElevationProfile',radius:5,color:'#FFFFFF',weight:2,fillColor:'#5C893A',fillOpacity:1,interactive:false}).addTo(layer);
    else cursorMarker.setLatLng([p.lat,p.lng]);
    const line=chart.querySelector('[data-profile-cursor]'),dot=chart.querySelector('[data-profile-dot]');
@@ -3681,15 +3681,21 @@ function addDashboardMapTools(){
   function render(selectedIndex=0){
    const min=Math.min(...values),max=Math.max(...values),total=samples.at(-1).distance,delta=values.at(-1)-values[0];
    stats.replaceChildren();
-   for(const [label,v] of [['ระยะทาง',dist(total)],['ต่ำสุด',fmt(min)+' ม.'],['สูงสุด',fmt(max)+' ม.'],['B − A',(delta>0?'+':'')+fmt(delta)+' ม.']]){
+   for(const [label,v] of [['ระยะตามแนว A–B',dist(total)],['ระดับต่ำสุด',fmt(min)+' ม.'],['ระดับสูงสุด',fmt(max)+' ม.'],['ต่างระดับ B − A',(delta>0?'+':'')+fmt(delta)+' ม.']]){
     const item=node('div','');item.append(node('small',label),node('strong',v));stats.append(item);
    }
-   const w=Math.max(190,Math.round(chart.clientWidth||Math.max(190,host.clientWidth-26)||350)),h=166,left=43,right=w-13,top=12,bottom=133;plotWidth=w;
-   const padding=Math.max(2,(max-min)*.12),lo=Math.floor((min-padding)/5)*5,hi=Math.ceil((max+padding)/5)*5,scale=(bottom-top)/(hi-lo),dx=(right-left)/(values.length-1);
+   const w=Math.max(190,Math.round(chart.clientWidth||Math.max(190,host.clientWidth-26)||350)),h=154,left=w<320?39:46,right=w-14,top=14,bottom=118;plotWidth=w;
+   // Human-readable elevation ticks without changing the sampled DEM values.
+   const padding=Math.max(1,(max-min)*.12),desiredLo=min>=0?Math.max(0,min-padding):min-padding,desiredHi=max+padding;
+   const rough=Math.max(1,(desiredHi-desiredLo)/4),power=10**Math.floor(Math.log10(rough));
+   const step=([1,2,5,10].find(n=>n*power>=rough)||10)*power;
+   const lo=Math.floor(desiredLo/step)*step,hi=Math.max(lo+step,Math.ceil(desiredHi/step)*step),scale=(bottom-top)/(hi-lo),dx=(right-left)/(values.length-1);
    const xx=i=>left+i*dx,yy=v=>bottom-(v-lo)*scale;
    const coords=values.map((v,i)=>xx(i).toFixed(2)+','+yy(v).toFixed(2));
-   const grid=[0,.25,.5,.75,1].map(t=>{const val=lo+t*(hi-lo),y=yy(val);return '<line x1="'+left+'" x2="'+right+'" y1="'+y+'" y2="'+y+'" stroke="#D9DFE2"/><text x="'+(left-5)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(val)+'</text>';}).join('');
-   chart.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="166" role="img" aria-label="กราฟระดับความสูงจาก A ถึง B" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="riskElevationArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#B8A3DA" stop-opacity=".62"/><stop offset="100%" stop-color="#E9E2F5" stop-opacity=".36"/></linearGradient></defs><g font-size="11" font-family="inherit" fill="#3C3C3C">'+grid+'<path d="M'+left+','+bottom+' L'+coords.join(' L')+' L'+right+','+bottom+' Z" fill="url(#riskElevationArea)"/><polyline points="'+coords.join(' ')+'" fill="none" stroke="#65469A" stroke-width="2.5" stroke-linejoin="round"/><text x="4" y="9">ม.</text><text x="'+left+'" y="151">A · 0</text><text x="'+right+'" y="151" text-anchor="end">B · '+dist(total)+'</text><line data-profile-cursor x1="'+left+'" x2="'+left+'" y1="'+top+'" y2="'+bottom+'" stroke="#5C893A" stroke-dasharray="4 3"/><circle data-profile-dot data-left="'+left+'" data-dx="'+dx+'" data-bottom="'+bottom+'" data-min="'+lo+'" data-scale="'+scale+'" cx="'+left+'" cy="'+yy(values[0])+'" r="4" fill="#5C893A" stroke="white" stroke-width="1.5"/></g></svg>';
+   const ticks=Array.from({length:Math.round((hi-lo)/step)+1},(_,i)=>lo+i*step);
+   const grid=ticks.map(val=>{const y=yy(val);return '<line class="rm-elevation-gridline" x1="'+left+'" x2="'+right+'" y1="'+y+'" y2="'+y+'" stroke="#DCE1E8"/><text x="'+(left-6)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(val)+'</text>';}).join('');
+   const xTicks=(w>=480?[0,.25,.5,.75,1]:w>=300?[0,.5,1]:[0,1]).map(t=>{const x=left+(right-left)*t,label=t===0?'A · 0 ม.':t===1?'B · '+dist(total):dist(total*t);return '<line x1="'+x+'" x2="'+x+'" y1="'+bottom+'" y2="'+(bottom+4)+'" stroke="currentColor" stroke-opacity=".45"/><text x="'+x+'" y="140" text-anchor="'+(t===0?'start':t===1?'end':'middle')+'">'+label+'</text>';}).join('');
+   chart.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'" role="img" aria-label="กราฟระดับความสูงจาก A ถึง B หน่วยเมตร" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="riskElevationArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#8564BA" stop-opacity=".32"/><stop offset="100%" stop-color="#8DD5D8" stop-opacity=".08"/></linearGradient><linearGradient id="riskElevationStroke" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#8564BA"/><stop offset="100%" stop-color="#359E9B"/></linearGradient></defs><g font-size="11" font-family="inherit" fill="currentColor">'+grid+'<path d="M'+left+','+bottom+' L'+coords.join(' L')+' L'+right+','+bottom+' Z" fill="url(#riskElevationArea)"/><polyline points="'+coords.join(' ')+'" fill="none" stroke="url(#riskElevationStroke)" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/><text x="5" y="10" font-weight="600">ม.</text>'+xTicks+'<line data-profile-cursor x1="'+left+'" x2="'+left+'" y1="'+top+'" y2="'+bottom+'" stroke="#719638" stroke-width="1.2" stroke-dasharray="4 3"/><circle data-profile-dot data-left="'+left+'" data-dx="'+dx+'" data-bottom="'+bottom+'" data-min="'+lo+'" data-scale="'+scale+'" cx="'+left+'" cy="'+yy(values[0])+'" r="4.5" fill="#719638" stroke="white" stroke-width="1.6"/></g></svg>';
    slider.max=String(values.length-1);slider.hidden=false;select(selectedIndex);
    const svg=chart.querySelector('svg');const pick=e=>{const m=svg.getScreenCTM();if(!m)return;const point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;const x=point.matrixTransform(m.inverse()).x;select(Math.round((x-left)/dx));};svg.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')pick(e);});svg.addEventListener('click',pick);
   }
@@ -3705,7 +3711,7 @@ function addDashboardMapTools(){
     const response=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!response.ok)throw Error('HTTP '+response.status);
     const data=await response.json();if(current!==serial)return;
     if(!Array.isArray(data.elevation)||data.elevation.length!==count||!data.elevation.every(v=>typeof v==='number'&&Number.isFinite(v)))throw Error('invalid DEM');
-    values=data.elevation;render();tell('คลิกกราฟหรือเลื่อนแถบเพื่อดูตำแหน่งบนแผนที่'+(total/(count-1)>90?' · ระยะสุ่มตัวอย่าง ~'+fmt(total/(count-1))+' ม.':''));
+    values=data.elevation;render();tell('เลือกตำแหน่งจากกราฟหรือแถบเลื่อน · '+count+' จุด · ระยะตัวอย่าง ~'+fmt(total/(count-1))+' ม.');
    }catch(e){if(current===serial)tell('ดึงข้อมูลระดับความสูงไม่ได้ กรุณากดวาดแนวใหม่แล้วลองอีกครั้ง');}
    finally{clearTimeout(timeout);if(current===serial)request=null;}
   }
@@ -4152,7 +4158,6 @@ async function captureMap(){
    qa('canvas:not([data-html2canvas-ignore])',target).forEach((c,i)=>{if(!images[i])return;const im=doc.createElement('img');im.src=images[i];im.className=c.className;im.style.cssText=c.style.cssText;im.style.width=c.style.width||c.getBoundingClientRect().width+'px';im.style.height=c.style.height||c.getBoundingClientRect().height+'px';c.replaceWith(im);});
   }});
   baseCtx.setTransform(1,0,0,1,0,0);
-  baseCtx.drawImage(overlayCanvas,0,0,canvas.width,canvas.height);
   // Draw the analysis-radius path directly from the same Leaflet circle bounds.
   // iOS/Safari html2canvas can omit the SVG path even though its label is captured.
   if(scopeAtCapture?.bounds?.isValid()){
@@ -4166,6 +4171,7 @@ async function captureMap(){
     baseCtx.strokeStyle='#171717';baseCtx.lineWidth=1.8;baseCtx.setLineDash([]);baseCtx.stroke();
     baseCtx.restore();
   }
+  baseCtx.drawImage(overlayCanvas,0,0,canvas.width,canvas.height);
   const nearbyLegend=window.emccNearbyDrawReport?.(baseCtx,map,OUTPUT_SCALE,actualW,actualH)||[];
   if(radiusVisualScope!==scopeAtCapture||baseRenderRevision!==baseAtCapture)throw Error('พื้นที่หรือแผนที่เปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
   if(!canvas.width||!canvas.height)throw Error('แผนที่ไม่มีภาพ');
@@ -10782,6 +10788,54 @@ html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #ris
 html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace#riskWorkspace #riskWorkspaceViewRail>.rws-rail-toggle:is(:hover,:focus-visible){background:#EDEAF7!important;color:#6452A0!important}
 html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace#riskWorkspace #riskWorkspaceViewRail>.rws-rail-toggle{color:#F1F3F5!important;background:transparent!important}
 html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace#riskWorkspace #riskWorkspaceViewRail>.rws-rail-toggle:is(:hover,:focus-visible){background:#29243A!important;color:#FFF!important}
+}
+}
+</style>
+
+<style id="emcc-elevation-profile-finish-20261224">
+@layer emccMainWhite{
+@media screen {
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-panel{
+  left:12px!important;right:62px!important;bottom:70px!important;z-index:950!important;
+  max-height:min(56%,440px)!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+  border:1px solid #DCE1E8!important;border-radius:16px!important;background:#FFFFFFF7!important;
+  backdrop-filter:blur(12px)!important;box-shadow:0 8px 28px #1D293B26!important;
+  padding:12px 14px!important;box-sizing:border-box!important;color:#1D1918!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-head{display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 6px!important;flex-wrap:nowrap!important;}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-head strong{min-width:0!important;flex:1!important;font-size:15px!important;font-weight:700!important;line-height:1.4!important;display:flex!important;align-items:center!important;gap:7px!important;}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-head strong::before{content:""!important;display:block!important;width:4px!important;height:18px!important;flex:0 0 4px!important;border-radius:3px!important;background:linear-gradient(#8564BA,#359E9B)!important;}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-head button{flex:0 0 auto!important;min-height:36px!important;font-size:12px!important;line-height:1.25!important;white-space:nowrap!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-status{font-size:12px!important;line-height:1.4!important;margin:0 0 8px!important;color:#52616A!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:0 0 8px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-stats>div{min-width:0!important;border-radius:11px!important;border:1px solid #E3E6EB!important;background:#F8F9FB!important;box-shadow:none!important;padding:7px 9px!important;gap:2px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-stats small{font-size:11px!important;color:#3F4A54!important;white-space:normal!important;line-height:1.3!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-stats strong{font-size:17px!important;font-weight:700!important;color:#624A95!important;font-variant-numeric:tabular-nums!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-stats>div:nth-child(2) strong{color:#287A79!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-stats>div:nth-child(4) strong{color:#52742B!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-chart{background:#FFFFFF!important;border:1px solid #E5E8ED!important;border-radius:10px!important;padding:3px 4px!important;color:#344050!important;box-sizing:border-box!important;margin:0 0 5px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-chart:empty{display:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-chart svg{width:100%!important;height:auto!important;display:block!important;overflow:visible!important;max-height:166px!important;touch-action:pan-y!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-panel input[type=range]{accent-color:#8564BA!important;width:100%!important;height:22px!important;margin:0!important;cursor:pointer!important;}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-reading{margin:3px 0 5px!important;border-radius:8px!important;background:#EDF4E8!important;color:#426426!important;font-weight:650!important;font-size:12px!important;padding:6px 9px!important;line-height:1.35!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-reading:empty{display:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-source{display:block!important;color:#53616C!important;font-size:10.5px!important;line-height:1.35!important;overflow-wrap:anywhere!important;margin:4px 0 0!important}
+html[data-rm-theme="dark"] body.risk-workspace #map .risk-elevation-panel{background:#111111F7!important;color:#FFF!important;border-color:#363636!important}
+html[data-rm-theme="dark"] body.risk-workspace #map :is(.risk-elevation-stats>div,.risk-elevation-chart){background:#1B1B1B!important;border-color:#383838!important;color:#EDEDED!important}
+html[data-rm-theme="dark"] body.risk-workspace #map .risk-elevation-stats strong{color:#C5B2E7!important}
+html[data-rm-theme="dark"] body.risk-workspace #map .risk-elevation-stats>div:nth-child(2) strong{color:#8DD5D8!important}
+html[data-rm-theme="dark"] body.risk-workspace #map .risk-elevation-stats>div:nth-child(4) strong{color:#BAD69A!important}
+html[data-rm-theme="dark"] body.risk-workspace #map :is(.risk-elevation-status,.risk-elevation-stats small,.risk-elevation-source){color:#DBDEE1!important}
+html[data-rm-theme="dark"] body.risk-workspace #map .rm-elevation-gridline{stroke:#424242!important}
+html[data-rm-theme="dark"] body.risk-workspace #map .risk-elevation-reading{background:#1B3321!important;color:#C6E2AB!important}
+}
+@media screen and (max-width:600px){
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-panel{left:6px!important;right:49px!important;bottom:74px!important;max-height:min(58%,440px)!important;padding:9px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-head{flex-wrap:wrap!important;gap:5px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-head strong{font-size:13px!important;flex:1 1 100%!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-head button{min-height:40px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-stats strong{font-size:15px!important}
 }
 }
 </style>
