@@ -9581,18 +9581,7 @@ html body.risk-workspace #map .risk-watch-content :is(.risk-watch-refresh,.risk-
 </script>
 
 
-<style id="risk-white-main-background">
-html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace {--ref-page:#FFFFFF!important;--rws-surface:#FFFFFF!important;background:#FFFFFF!important;}
-html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace :is(#riskWorkspace#riskWorkspace,#riskWorkspaceLeft#riskWorkspaceLeft,#riskWorkspaceSidebar#riskWorkspaceSidebar,#riskWorkspaceBar,#riskWorkspaceViewRail,header.top.unified-header.unified-header.unified-header,.unified-brand-row.unified-brand-row,.rws-content,.rws-section){background:#FFFFFF!important;}
-</style>
-<style id="risk-white-main-final">
-html:not([data-rm-theme="dark"]) body.risk-workspace,
-html:not([data-rm-theme="dark"]) body.risk-workspace > header.top.unified-header.unified-header.unified-header > .unified-brand-row.unified-brand-row,
-html:not([data-rm-theme="dark"]) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar#riskWorkspaceSidebar,
-html:not([data-rm-theme="dark"]) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar#riskWorkspaceSidebar :is(.rws-section,.rws-content,.risk-glass-summary,.support-glass-grid,.risk-glass-grid,#supportGlassSummary,#riskSearchToolbar,.risk-location-field,.risk-radius-field),
-html:not([data-rm-theme="dark"]) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceLeft#riskWorkspaceLeft {background:#fff!important;background-image:none!important;}
-</style>
-<script>
-(function(){function white(){if(document.documentElement.dataset.rmTheme==='dark')return;document.querySelectorAll('body.risk-workspace,#riskWorkspace,#riskWorkspaceLeft,#riskWorkspaceSidebar,header.top.unified-header,.unified-brand-row,.rws-section,.rws-content,#supportGlassSummary,.support-glass-grid').forEach(function(e){e.style.setProperty('background','#ffffff','important');});}function sync(){if(document.documentElement.dataset.rmTheme==='dark'){document.querySelectorAll('[data-white-main]').forEach(function(e){e.style.removeProperty('background');e.removeAttribute('data-white-main');});return;}document.querySelectorAll('body.risk-workspace,#riskWorkspace,#riskWorkspaceLeft,#riskWorkspaceSidebar,header.top.unified-header,.unified-brand-row,.rws-section,.rws-content,#supportGlassSummary,.support-glass-grid').forEach(function(e){e.setAttribute('data-white-main','');});white();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);else sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-rm-theme']});window.addEventListener('load',sync);})();
-</script>
+
+
+
 </body></html>
