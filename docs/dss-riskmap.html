@@ -3848,11 +3848,25 @@ async function captureMap(){
    const target=doc.getElementById('map');if(!target)return;
    target.style.setProperty('background','transparent','important');
    qa('.leaflet-control',target).forEach(c=>c.style.setProperty('display','none','important'));
+   qa('.risk-analysis-ring',target).forEach(c=>c.style.setProperty('display','none','important'));
    qa('.leaflet-tile-pane,.leaflet-riskReliefTerrain-pane,.leaflet-popup,.leaflet-tooltip,.rws-map-risk-tabs,.rws-map-summary-legend,.leaflet-googlePlacesResults-pane,.leaflet-emccOsmPlacesResults-pane,.emcc-google-attribution',target).forEach(c=>c.style.setProperty('display','none','important'));
    qa('canvas:not([data-html2canvas-ignore])',target).forEach((c,i)=>{if(!images[i])return;const im=doc.createElement('img');im.src=images[i];im.className=c.className;im.style.cssText=c.style.cssText;im.style.width=c.style.width||c.getBoundingClientRect().width+'px';im.style.height=c.style.height||c.getBoundingClientRect().height+'px';c.replaceWith(im);});
   }});
   baseCtx.setTransform(1,0,0,1,0,0);
   baseCtx.drawImage(overlayCanvas,0,0,canvas.width,canvas.height);
+  // Draw the analysis-radius path directly from the same Leaflet circle bounds.
+  // iOS/Safari html2canvas can omit the SVG path even though its label is captured.
+  if(scopeAtCapture?.bounds?.isValid()){
+    const nw=map.latLngToContainerPoint(scopeAtCapture.bounds.getNorthWest());
+    const se=map.latLngToContainerPoint(scopeAtCapture.bounds.getSouthEast());
+    const rx=(se.x-nw.x)/2,ry=(se.y-nw.y)/2;
+    if(![nw.x,nw.y,rx,ry].every(Number.isFinite)||rx<=0||ry<=0)throw Error('ไม่สามารถวาดขอบเขตรัศมีในรายงานได้ กรุณาลองใหม่');
+    baseCtx.save();
+    baseCtx.setTransform(OUTPUT_SCALE,0,0,OUTPUT_SCALE,0,0);
+    baseCtx.beginPath();baseCtx.ellipse(nw.x+rx,nw.y+ry,rx,ry,0,0,Math.PI*2);
+    baseCtx.strokeStyle='#171717';baseCtx.lineWidth=1.8;baseCtx.setLineDash([]);baseCtx.stroke();
+    baseCtx.restore();
+  }
   const nearbyLegend=window.emccNearbyDrawReport?.(baseCtx,map,OUTPUT_SCALE,actualW,actualH)||[];
   if(radiusVisualScope!==scopeAtCapture||baseRenderRevision!==baseAtCapture)throw Error('พื้นที่หรือแผนที่เปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
   if(!canvas.width||!canvas.height)throw Error('แผนที่ไม่มีภาพ');
@@ -9597,7 +9611,7 @@ html body.risk-workspace #map .risk-watch-content :is(.risk-watch-refresh,.risk-
  function controls(container,cls){const wrap=document.createElement('div');wrap.className=cls;wrap.dataset.rmPreference='true';wrap.setAttribute('data-html2canvas-ignore','true');const l=document.createElement('button');l.type='button';l.dataset.rmLanguageButton='true';l.className='rm-pref-lang';l.onclick=()=>{applyLanguage(lang==='en'?'th':'en');themeButtons()};const t=document.createElement('button');t.type='button';t.dataset.rmThemeButton='true';t.onclick=()=>applyTheme(theme==='dark'?'light':'dark');wrap.append(l,t);container.append(wrap);}
  function init(){
   const rail=document.querySelector('#riskWorkspaceViewRail'),sidebar=document.querySelector('#riskWorkspaceSidebar');if(!rail||!sidebar||rail.querySelector('[data-rm-preference]'))return;
-  controls(rail,'rm-rail-preferences');const mobile=document.createElement('div');mobile.className='rm-mobile-preferences-host';sidebar.prepend(mobile);controls(mobile,'rm-mobile-preferences');
+  controls(rail,'rm-rail-preferences');const mobile=document.createElement('div');mobile.className='rm-mobile-preferences-host';const mobileQuery=matchMedia('(max-width:900px)');const mobileHeader=document.querySelector('header.top.unified-header>.unified-brand-row');const placeMobilePrefs=()=>{if(mobileQuery.matches&&mobileHeader)mobileHeader.append(mobile);else sidebar.prepend(mobile);};placeMobilePrefs();mobileQuery.addEventListener?.('change',placeMobilePrefs);controls(mobile,'rm-mobile-preferences');
   previousBase=read(keyBase,'osmrelief');applyLanguage(read(keyLang,'th'));applyTheme(read(keyTheme,'light'),true);
  }
  if(document.querySelector('#riskWorkspaceViewRail'))init();else{const boot=new MutationObserver(()=>{if(document.querySelector('#riskWorkspaceViewRail')){boot.disconnect();init();}});boot.observe(document.body,{subtree:true,childList:true});}
@@ -9675,6 +9689,35 @@ html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #ris
   bottom:max(5px,env(safe-area-inset-bottom))!important;
 }
 }
+}
+</style>
+
+<style id="emcc-mobile-arrangement-20261224">
+@layer emccMainWhite {
+@media screen and (max-width:900px){
+/* Keep the title row and the action row compact; put language/theme beside Home. */
+html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row{
+ display:flex!important;align-items:center!important;flex-wrap:wrap!important;justify-content:flex-start!important;column-gap:8px!important;row-gap:4px!important;padding:8px!important;height:auto!important;min-height:0!important;max-width:100%!important;overflow:visible!important;box-sizing:border-box!important;
+}
+html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .unified-brand{order:0!important;flex:0 1 auto!important;max-width:46%!important;min-width:0!important;white-space:normal!important;font-size:clamp(13px,3.6vw,16px)!important;line-height:1.25!important}
+html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .page-heading{order:1!important;flex:1 1 0!important;max-width:none!important;min-width:0!important;white-space:normal!important;line-height:1.25!important;margin:0!important}
+html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row::after{content:''!important;display:block!important;flex:0 0 100%!important;height:0!important;order:2!important;background:transparent!important;box-shadow:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .risk-header-action{order:3!important;position:relative!important;inset:auto!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:6px 10px!important;white-space:nowrap!important;font-size:12px!important;margin:0!important}
+html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .rm-mobile-preferences-host{order:4!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto!important;min-width:0!important;margin:0 0 0 auto!important;padding:0!important;background:transparent!important;box-shadow:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .rm-mobile-preferences-host .rm-mobile-preferences{display:flex!important;align-items:center!important;gap:5px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .rm-mobile-preferences-host button{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;border-radius:10px!important;padding:5px!important;display:grid!important;place-items:center!important}
+
+/* Search has its own readable row; radius, Analyze and Nationwide share the second row. */
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;grid-template-areas:"location location" "radius actions"!important;gap:8px 6px!important;align-items:end!important;width:100%!important;min-width:0!important;}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar > .risk-location-field{grid-area:location!important;min-width:0!important;width:100%!important;max-width:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar > .risk-radius-field{grid-area:radius!important;min-width:0!important;width:100%!important;max-width:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar > #riskActionRow{grid-area:actions!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end!important;align-items:center!important;align-self:end!important;width:auto!important;min-width:0!important;max-width:none!important;gap:0!important;margin:0!important;padding:0 0 3px!important;}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar > .risk-radius-field > .search-row{display:flex!important;flex-wrap:nowrap!important;width:100%!important;min-width:0!important;gap:3px!important;}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar #riskSearchRadius{flex:1 1 0!important;width:0!important;min-width:0!important;font-size:16px!important;min-height:44px!important;text-align:center!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar :is(#riskSearchAnalyze,#reset){width:clamp(78px,24vw,100px)!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:5px 8px!important;white-space:nowrap!important;font-size:14px!important;box-sizing:border-box!important;}
+
+}
+@media screen and (min-width:901px){html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .rm-mobile-preferences-host{display:none!important}}
 }
 </style>
 </body></html>
