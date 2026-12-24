@@ -3710,7 +3710,7 @@ function addDashboardMapTools(){
   }
   function refreshAll(force=false){if(riskCaptureStill||(document.hidden&&!force))return;for(const e of states)if(e.on&&e.status!=='loading')load(e);loadNews();}
   function scheduleTimer(){clearInterval(refreshTimer);if(started)refreshTimer=setInterval(()=>refreshAll(false),5*minute);}
-  function start(){if(started)return;started=true;for(const e of states)toggle(e,true);loadNews();}
+  function start(){if(started)return;started=true;/* Watch observation layers remain off until an operator explicitly enables them. */loadNews();scheduleTimer();render();}
   function open(){host=node('div','');host.className='risk-watch-content';host.setAttribute('data-html2canvas-ignore','true');panel.append(host);start();render();}
   function legend(){const out=[];for(const e of states.filter(x=>x.on&&x.status==='ready'&&x.rows.length&&map.hasLayer(x.layer))){
    if(e.key==='quake'){
