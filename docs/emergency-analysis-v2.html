@@ -1463,7 +1463,7 @@ html body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#risk
 html body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #eaWorkflow .ea-v2-hazard[aria-pressed="true"]{background:#2C64E7!important;color:#fff!important;box-shadow:0 1px 3px #234EBF33!important}
 html body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #eaWorkflow .ea-v2-hazard[aria-pressed="true"] *{color:#fff!important;stroke:currentColor!important}
 html body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #eaV2Details .ea-v2-point{padding:10px 12px!important;border-radius:12px!important;background:#EDF5EF!important;color:#31523A!important;border:1px solid #D0E3D5!important;overflow-wrap:anywhere!important;font-size:13px!important;line-height:1.5!important}
-html body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #eaV2Details .ea-v2-card{display:block!important;background:#FFF!important;border:1px solid #DDE1E0!important;border-radius:13px!important;padding:12px!important;min-width:0!important;box-shadow:none!important}
+html body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #eaV2Details .ea-v2-card:not([hidden]){display:block!important;background:#FFF!important;border:1px solid #DDE1E0!important;border-radius:13px!important;padding:12px!important;min-width:0!important;box-shadow:none!important}
 #eaV2Chemical summary{cursor:pointer;font-weight:650;color:inherit}
 #eaV2Chemical .ea-v2-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;min-width:0}
 #eaV2Chemical .ea-v2-fields label{display:grid;gap:4px;font-size:12px;font-weight:550;min-width:0}
@@ -9815,6 +9815,7 @@ function invalidate(msg){
 function setMode(k){if(!modes[k]||busy)return;const changed=k!==mode;mode=k;window.emccEAV2IncidentType=modes[k];if(changed&&result)invalidate('เปลี่ยนประเภทเหตุแล้ว กรุณากดวิเคราะห์ใหม่');else render();}
 for(const b of root.querySelectorAll('[data-hazard]'))b.onclick=()=>setMode(b.dataset.hazard);
 radius.addEventListener('input',()=>{if(result&&Number(radius.value)!==analyzedRadius)invalidate('เปลี่ยนรัศมีแล้ว กรุณากดวิเคราะห์ใหม่');else render()});
+radius.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!analyze.disabled)analyze.click()}});
 window.addEventListener('ea-v2-selection',e=>{chosen=e.detail||null;invalidate(chosen?'เลือกตำแหน่งแล้ว · กำหนดรัศมีและกดวิเคราะห์':'ไม่พบพิกัด กรุณาเลือกจุดอีกครั้ง')});
 window.addEventListener('ea-v2-input-changed',()=>{chosen=null;invalidate('เลือกตำแหน่งจากผลการค้นหาก่อนวิเคราะห์')});
 window.addEventListener('ea-v2-clear',()=>{chosen=null;invalidate('')});
@@ -9921,7 +9922,7 @@ function render(s){
 }
 const chemAliases=[{names:['แอมโมเนีย','แอมโมเนียแอนไฮดรัส','ammonia','nh3','nh₃'],cas:'7664-41-7'},{names:['เอทานอล','เอทิลแอลกอฮอล์','ethanol'],cas:'64-17-5'},{names:['เมทานอล','เมทิลแอลกอฮอล์','methanol'],cas:'67-56-1'},{names:['ไดเอทาโนลามีน','diethanolamine'],cas:'111-42-2'},{names:['ไตรเอทาโนลามีน','triethanolamine'],cas:'102-71-6'}];
 function chemMatches(data,r,term){
- const n=norm(term),alias=chemAliases.find(a=>a.names.some(x=>norm(x)===n)),name=norm(data.names[r[1]]),cas=norm(data.cas[r[2]]);
+ const n=norm(term).replace(/^(?:cas(?:no\.?|number)?|un(?:no\.?|number)?)[\s:.-]*/i,''),alias=chemAliases.find(a=>a.names.some(x=>norm(x)===n)),name=norm(data.names[r[1]]),cas=norm(data.cas[r[2]]);
  return name.includes(n)||cas.includes(n)||norm(r[3]).includes(n)||(alias&&cas===alias.cas);
 }
 async function chemicals(scope,term){
@@ -9949,12 +9950,20 @@ async function chemicals(scope,term){
 }
 let equipmentPending;
 async function equipmentData(){
- if(!equipmentPending)equipmentPending=(async()=>{const r=await fetch('./dss-data.json',{signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.json(),features=Array.isArray(raw)?raw:raw?.features;if(!Array.isArray(features))throw Error('รูปแบบข้อมูลอุปกรณ์ DSS ไม่ถูกต้อง');return features})().catch(e=>{equipmentPending=null;throw e});
+ if(!equipmentPending)equipmentPending=(async()=>{
+  const urls=['./data/equipment_latest.json','https://emonitor.ieat.go.th/envisys/gis/file/equimentPQbOLMB5TIGSziiCggBx77R8ITBd2aCRPaybDRoqZBejLTEQ4SICTxC1Vay15xIG.json'];
+  for(const [i,url] of urls.entries()){try{const r=await fetch(url,{signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.json(),rows=Array.isArray(raw)?raw:(raw?.features||raw?.data||raw?.records);
+  if(!Array.isArray(rows)||!rows.length)throw Error('ไม่พบชุดข้อมูลอุปกรณ์ DSS');const features=rows.map(row=>row.type==='Feature'?row:{type:'Feature',properties:row.properties||row.attributes||row,geometry:row.__geometry||row.geometry||null});
+  if(!features.some(f=>Object.keys(f.properties||{}).some(k=>/^equipment\d+_name$/.test(k))))throw Error('ชุดข้อมูลไม่มีบัญชีอุปกรณ์');
+  return {features,source:i?'ระบบ DSS กนอ. (ต้นทาง)':'สำเนาบัญชีอุปกรณ์ DSS'};
+  }catch(e){console.warn('DSS equipment lookup',e)}}
+  throw Error('โหลดบัญชีอุปกรณ์ DSS ไม่สำเร็จ');
+ })().catch(e=>{equipmentPending=null;throw e});
  return equipmentPending;
 }
 const distanceKm=(a,b)=>{const t=Math.PI/180,dy=(b[0]-a[0])*t,dx=(b[1]-a[1])*t,h=Math.sin(dy/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dx/2)**2;return 12742*Math.asin(Math.sqrt(Math.min(1,h)))};
 async function equipment(scope,term){
- const features=await equipmentData(),items=[],seen=new Set(),needle=norm(term),classD=/(?:class|ประเภท)\s*[-:]?\s*d\b/i.test(term)||needle==='d';
+ const {features,source}=await equipmentData(),items=[],seen=new Set(),needle=norm(term),classD=/(?:class|ประเภท)\s*[-:]?\s*d\b/i.test(term)||needle==='d';
  for(const f of features){
   const p=f.properties||f.attributes||{};if(p.doc_active!==true||!p.comp_name)continue;
   const coord=f.geometry?.coordinates||[f.geometry?.x,f.geometry?.y];if(!Array.isArray(coord)||coord.length<2)continue;const x=Number(coord[0]),y=Number(coord[1]);if(!Number.isFinite(x)||!Number.isFinite(y)||x<97||x>106||y<5||y>22)continue;
@@ -9965,7 +9974,7 @@ async function equipment(scope,term){
    const amount=val(p[prefix+'amount']),unit=val(p[prefix+'amountUnit']),capacity=val(p[prefix+'volume']),capacityUnit=val(p[prefix+'volumeUnit']);
    const id=[p.comp_uid||p.comp_no||p.comp_name,name,type,amount,unit,capacity,capacityUnit,x,y].join('|');if(seen.has(id))continue;seen.add(id);
    const phone=val(p.comp_phone||p.comp_tel||p.comp_telephone||p.company_phone),position=val(p[prefix+'location']||p[prefix+'position']);
-   items.push({title:name,company:val(p.comp_name),estate:val(p.comp_zone),point,distance,details:[type?'ประเภท '+type:'',amount?'จำนวนตามทะเบียน '+[amount,unit].filter(Boolean).join(' '):'',capacity?'ความจุตามทะเบียน '+[capacity,capacityUnit].filter(Boolean).join(' '):'',position?'จุดจัดเก็บ '+position:'',phone?'ติดต่อ '+phone:'','ระยะทางตรง '+distance.toFixed(2)+' กม.','บัญชีอุปกรณ์ DSS · ยังไม่ยืนยันความพร้อม']});
+   items.push({title:name,company:val(p.comp_name),estate:val(p.comp_zone),point,distance,details:[type?'ประเภท '+type:'',amount?'จำนวนตามทะเบียน '+[amount,unit].filter(Boolean).join(' '):'',capacity?'ความจุตามทะเบียน '+[capacity,capacityUnit].filter(Boolean).join(' '):'',position?'จุดจัดเก็บ '+position:'',phone?'ติดต่อ '+phone:'','ระยะทางตรง '+distance.toFixed(2)+' กม.',source+' · ยังไม่ยืนยันความพร้อม']});
   }
  }
  items.sort((a,b)=>a.distance-b.distance||a.title.localeCompare(b.title,'th'));return {items,warning:''};
