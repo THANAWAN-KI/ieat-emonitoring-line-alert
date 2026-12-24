@@ -1473,6 +1473,11 @@ html body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#risk
 #eaV2Chemical .ea-v2-fields label{display:grid;gap:4px;font-size:12px;font-weight:550;min-width:0}
 #eaV2Chemical .ea-v2-fields :is(input,select){min-width:0;width:100%;min-height:40px;padding:6px 9px;border:1px solid #D9DEDD;background:#F6F7F6;border-radius:9px;color:#222;font:inherit;box-sizing:border-box}
 #eaV2Chemical .ea-v2-fields label:last-child{grid-column:1/-1}
+#eaV2Chemical .ea-v2-dss-picker{grid-column:1/-1;display:grid;gap:6px;min-width:0;padding:10px;border:1px solid #DDE1E0;border-radius:12px;background:rgba(141,213,216,.12)}
+#eaV2Chemical #eaV2DssChemical{cursor:pointer;text-overflow:ellipsis}
+#eaV2Chemical #eaV2DssChemicalRetry{justify-self:start;border:1px solid #D6DFDD;border-radius:999px;background:transparent;color:inherit;padding:6px 12px;cursor:pointer;font:inherit;font-size:12px}
+html[data-rm-theme="dark"] #eaV2Chemical .ea-v2-dss-picker{background:#151515;border-color:#393939}
+html[data-rm-theme="dark"] #eaV2Chemical #eaV2DssChemical{background:#111;color:#FFF;border-color:#393939}
 #eaV2Details .ea-v2-note{font-size:12px!important;line-height:1.5!important;color:#555!important;margin:0!important;overflow-wrap:anywhere!important}
 #eaV2Details #eaV2Status{font-size:13px;line-height:1.45;color:#486052;overflow-wrap:anywhere}
 #eaV2Details #eaV2Status:empty{display:none}
@@ -9788,9 +9793,64 @@ const root=document.createElement('div');root.id='eaWorkflow';
 root.innerHTML='<div id="eaV2TypeCard"><p class="ea-v2-label">เลือกประเภทเหตุการณ์</p><div class="ea-v2-hazards" role="group" aria-label="ประเภทเหตุการณ์"><button type="button" class="ea-v2-hazard" data-hazard="fire"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M515.392 53.632a38.4 38.4 0 0 1 39.744-2.56c120.256 62.784 225.088 151.936 287.04 280.832h-0.064c59.072 115.712 65.088 250.944 21.568 363.968-43.84 113.664-138.24 205.12-277.504 228.8C226.56 1003.52-17.472 571.712 238.08 307.52l12.544-12.48c13.504-13.312 51.072-48.256 68.8-60.928a38.4 38.4 0 0 1 60.736 31.168c0 8.448 2.56 42.88 8.832 73.152 1.92 9.408 4.032 17.088 5.952 22.848 36.416-4.416 65.088-31.808 84.928-81.92 21.568-54.656 27.712-126.72 19.52-189.248a38.4 38.4 0 0 1 16.064-36.48z m63.872 100.096c-0.896 52.736-9.6 107.008-28.032 153.792C524.544 375.04 473.28 435.84 390.08 438.464a49.024 49.024 0 0 1-37.952-7.36 68.672 68.672 0 0 1-21.504-25.152c-8.128-15.296-13.376-34.88-16.896-51.968-0.768-3.712-1.28-7.424-1.984-11.2-3.008 2.816-5.696 5.248-7.744 7.296l-0.512 0.512c-217.984 207.68-25.408 563.008 266.24 499.136l1.984-0.384c110.592-18.24 184.96-89.408 220.288-181.056 35.648-92.608 31.04-205.504-18.624-302.208l-0.448-0.896c-42.88-89.344-110.656-157.952-193.664-211.456z" fill="currentColor"/></svg><span>เพลิงไหม้</span></button><button type="button" class="ea-v2-hazard" data-hazard="chemical"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M857.6 512A345.664 345.664 0 1 0 166.272 512 345.664 345.664 0 0 0 857.6 512z m76.8 0a422.4 422.4 0 1 1-844.8 0.128A422.4 422.4 0 0 1 934.4 512z" fill="currentColor"/><path d="M512.448 296.576a44.8 44.8 0 0 1 0 89.6H512a44.8 44.8 0 0 1 0-89.6h0.448zM473.6 704V480a38.4 38.4 0 1 1 76.8 0V704a38.4 38.4 0 1 1-76.8 0z" fill="currentColor"/></svg><span>สารเคมีรั่วไหล</span></button></div></div><p class="ea-v2-label" id="eaV2SearchLabel">เลือกจุดเกิดเหตุ</p>';
 host.prepend(root);
 const detail=document.createElement('div');detail.id='eaV2Details';
-detail.innerHTML='<div id="eaV2Point" class="ea-v2-point" role="status" hidden></div><details class="ea-v2-card" id="eaV2Chemical" hidden><summary>ระบุสารเคมีที่เกี่ยวข้อง (ถ้าทราบ)</summary><div class="ea-v2-fields"><label>ชื่อสาร<input id="eaV2ChemicalName" placeholder="ยังไม่ทราบชนิดสาร" maxlength="160"></label><label>CAS No.<input id="eaV2CAS" placeholder="ถ้าทราบ" maxlength="32"></label><label>UN No.<input id="eaV2UN" placeholder="ถ้าทราบ" maxlength="32"></label><label>ปริมาณพร้อมหน่วย<input id="eaV2Quantity" placeholder="ยังไม่ยืนยัน" maxlength="160"></label><label>สถานะข้อมูล<select id="eaV2Confidence"><option>ยังไม่ยืนยัน</option><option>ข้อมูลที่ได้รับแจ้ง</option><option>เจ้าหน้าที่ตรวจสอบแล้ว</option></select></label><label>แหล่งอ้างอิง SDS / เลขเอกสาร<input id="eaV2SDS" placeholder="ถ้ามี" maxlength="500"></label></div><p class="ea-v2-note">ข้อมูลที่ได้รับแจ้งไม่ยืนยันชนิดหรือปริมาณสารรั่วจริง</p></details><div id="eaV2Status" role="status" aria-live="polite"></div><div id="eaV2Result" class="ea-v2-card" hidden><div id="eaV2Summary"></div></div><button type="button" id="eaV2Line" hidden>ข้อความสำหรับ LINE</button>';
+detail.innerHTML='<div id="eaV2Point" class="ea-v2-point" role="status" hidden></div><details class="ea-v2-card" id="eaV2Chemical" hidden><summary>ระบุสารเคมีที่เกี่ยวข้อง (ถ้าทราบ)</summary><div class="ea-v2-fields"><div class="ea-v2-dss-picker"><label for="eaV2DssChemical">เลือกสารเคมีจาก DSS ของโรงงานที่เลือก<select id="eaV2DssChemical" disabled><option value="">เลือกโรงงานก่อน</option></select></label><p id="eaV2DssChemicalStatus" class="ea-v2-note" role="status" aria-live="polite">เมื่อเลือกโรงงาน ระบบจะแสดงรายการสารเคมีที่เชื่อมโยงได้</p><button type="button" id="eaV2DssChemicalRetry" hidden>ลองโหลดข้อมูลใหม่</button></div><label>ชื่อสาร<input id="eaV2ChemicalName" placeholder="ยังไม่ทราบชนิดสาร" maxlength="160"></label><label>CAS No.<input id="eaV2CAS" placeholder="ถ้าทราบ" maxlength="32"></label><label>UN No.<input id="eaV2UN" placeholder="ถ้าทราบ" maxlength="32"></label><label>ปริมาณพร้อมหน่วย<input id="eaV2Quantity" placeholder="ยังไม่ยืนยัน" maxlength="160"></label><label>สถานะข้อมูล<select id="eaV2Confidence"><option>ยังไม่ยืนยัน</option><option>ข้อมูลที่ได้รับแจ้ง</option><option>เจ้าหน้าที่ตรวจสอบแล้ว</option></select></label><label>แหล่งอ้างอิง SDS / เลขเอกสาร<input id="eaV2SDS" placeholder="ถ้ามี" maxlength="500"></label></div><p class="ea-v2-note">ข้อมูลที่ได้รับแจ้งไม่ยืนยันชนิดหรือปริมาณสารรั่วจริง</p></details><div id="eaV2Status" role="status" aria-live="polite"></div><div id="eaV2Result" class="ea-v2-card" hidden><div id="eaV2Summary"></div></div><button type="button" id="eaV2Line" hidden>ข้อความสำหรับ LINE</button>';
 filters.after(detail);
 const line=$('eaV2Line'),core=window.emccEAV2Core;
+const dssPick=$('eaV2DssChemical'),dssStatus=$('eaV2DssChemicalStatus'),dssRetry=$('eaV2DssChemicalRetry');
+let dssToken=0,dssKey='',dssOptions=[],dssSelected=null;
+const chemicalFields=['eaV2ChemicalName','eaV2CAS','eaV2UN','eaV2Quantity','eaV2SDS'];
+function resetChemicalFields(){
+ for(const id of chemicalFields)$(id).value='';
+ $('eaV2Confidence').selectedIndex=0;dssSelected=null;
+}
+function chemicalOptions(data,f,catalog){
+ const ids=String(f.registration||'').split(/\s+\/\s+/).map(x=>x.trim()).filter(x=>x&&!['-','—'].includes(x));
+ let indices=catalog.findCompanies(data,f.name,f.estate,ids);
+ if(!f.estate||['-','—'].includes(f.estate))indices=indices.filter(i=>ids.some(id=>catalog.normalize(id)===catalog.normalize(data.companies[i][1])));
+ const companyIds=new Set(indices),seen=new Set(),items=[];
+ for(const r of data.rows){
+  if(!companyIds.has(r[0]))continue;
+  const clean=v=>{const s=String(v??'').trim();return ['-','—','null','undefined'].includes(s)?'':s};
+  const name=clean(data.names[r[1]]),cas=clean(data.cas[r[2]]),un=clean(r[3]);
+  if(!name&&!cas&&!un)continue;
+  const key=JSON.stringify([catalog.normalize(name),catalog.normalize(cas),catalog.normalize(un)]);if(seen.has(key))continue;seen.add(key);
+  items.push({name,cas,un,source:data.companySources?.[r[0]]==='catalog'?'คลังสารเคมี DSS':'รายงานสารเคมี DSS'+(data.period?' · '+data.period:'')});
+ }
+ items.sort((a,b)=>a.name.localeCompare(b.name,'th')||a.cas.localeCompare(b.cas)||a.un.localeCompare(b.un));
+ const matchedRegistration=indices.some(i=>ids.some(id=>catalog.normalize(id)===catalog.normalize(data.companies[i][1])));
+ return {items,matched:indices.length>0,matchedRegistration,warning:data.sourceWarning||''};
+}
+function dssPlaceholder(label){const o=document.createElement('option');o.value='';o.textContent=label;dssPick.replaceChildren(o);dssPick.disabled=true;dssOptions=[]}
+function clearDssSelection(){
+ dssToken++;dssKey='';dssRetry.hidden=true;resetChemicalFields();dssPlaceholder('เลือกโรงงานก่อน');
+ dssStatus.textContent='เมื่อเลือกโรงงาน ระบบจะแสดงรายการสารเคมีที่เชื่อมโยงได้';
+}
+async function loadIncidentChemicals(force=false){
+ if(mode==='fire')return;
+ const f=chosen?.factory;
+ if(!f){dssPlaceholder('ไม่พบโรงงานที่เลือก');dssStatus.textContent=chosen?'ตำแหน่งนี้ไม่ได้เชื่อมกับทะเบียนโรงงาน สามารถระบุสารเคมีเองได้':'เลือกโรงงานก่อน หรือระบุสารเคมีเองหากทราบ';return}
+ const key=JSON.stringify([f.name,f.estate,f.registration]);
+ if(!force&&key===dssKey)return;
+ const token=++dssToken;dssKey=key;dssRetry.hidden=true;dssPlaceholder('กำลังโหลดข้อมูล DSS…');dssStatus.textContent='กำลังค้นหารายการสารเคมีของ '+f.name;
+ try{
+  const catalog=window.IEATDssChemicalCatalog;if(!catalog)throw Error('บริการสารเคมี DSS ยังไม่พร้อม');
+  const data=await catalog.load();if(token!==dssToken)return;
+  const result=chemicalOptions(data,f,catalog);
+  if(!result.items.length){dssPlaceholder('ไม่พบรายการที่เชื่อมโยงได้');dssStatus.textContent=(result.matched?'ไม่พบรายชื่อสารเคมีของโรงงานนี้ในข้อมูล DSS':'ไม่พบข้อมูล DSS ที่ตรงกับโรงงานนี้อย่างชัดเจน')+' · ระบุเองได้'+(result.warning?' · '+result.warning:'');return}
+  dssPlaceholder('เลือกสารเคมี (ถ้าทราบ)');dssOptions=result.items;
+  for(const [i,item] of dssOptions.entries()){const o=document.createElement('option');o.value=String(i);o.textContent=[item.name||'ไม่ระบุชื่อ',item.cas?'CAS '+item.cas:'',item.un?'UN '+item.un:''].filter(Boolean).join(' · ');dssPick.append(o)}
+  dssPick.disabled=false;dssStatus.textContent='พบ '+dssOptions.length.toLocaleString('th-TH')+' รายการจาก DSS · '+(result.matchedRegistration?'เชื่อมด้วยเลขทะเบียนโรงงาน':'เชื่อมด้วยชื่อโรงงานและนิคมฯ (ตรวจสอบอีกครั้ง)')+' · ไม่ใช่การยืนยันสารที่เกี่ยวข้องกับเหตุ'+(result.warning?' · '+result.warning:'');
+ }catch(e){if(token!==dssToken)return;dssPlaceholder('โหลดข้อมูล DSS ไม่สำเร็จ');dssStatus.textContent='ไม่สามารถโหลดข้อมูล DSS ได้ในขณะนี้ · ระบุเองได้';dssRetry.hidden=false;dssKey=''}
+}
+dssRetry.onclick=()=>loadIncidentChemicals(true);
+dssPick.addEventListener('change',()=>{
+ resetChemicalFields();
+ const item=dssPick.value===''?null:dssOptions[Number(dssPick.value)];
+ if(!item)return;dssSelected=item;
+ $('eaV2ChemicalName').value=item.name;$('eaV2CAS').value=item.cas;$('eaV2UN').value=item.un;
+});
+for(const id of ['eaV2ChemicalName','eaV2CAS','eaV2UN'])$(id).addEventListener('input',()=>{dssPick.value='';dssSelected=null});
+
 const label=host.querySelector('label[for="riskLocationQuery"]');
 if(label)label.textContent='ค้นหาสถานที่หรือพิกัด (ในและนอกนิคมฯ)';
 location.placeholder='ชื่อโรงงาน / เลขทะเบียน / สถานที่ / พิกัด';location.title=location.placeholder;location.setAttribute('aria-label',location.placeholder);
@@ -9837,15 +9897,15 @@ function invalidate(msg){
  if(had)core?.clearResult();
  if(main.dataset.rwsView==='support')openView('search');setStatus(msg||'');render();
 }
-function setMode(k){if(!modes[k]||busy)return;const changed=k!==mode;mode=k;window.emccEAV2IncidentType=modes[k];if(changed&&result)invalidate('เปลี่ยนประเภทเหตุแล้ว กรุณากดวิเคราะห์ใหม่');else render();}
+function setMode(k){if(!modes[k]||busy)return;const changed=k!==mode;mode=k;window.emccEAV2IncidentType=modes[k];if(changed&&result)invalidate('เปลี่ยนประเภทเหตุแล้ว กรุณากดวิเคราะห์ใหม่');else render();if(mode==='chemical'){loadIncidentChemicals();if(chosen)$('eaV2Chemical').open=true;}}
 function queueAnalysis(){const token=++autoToken;requestAnimationFrame(()=>{if(token===autoToken&&chosen&&!busy&&!analyze.disabled&&radius.checkValidity())analyze.click()});}
 for(const b of root.querySelectorAll('[data-hazard]'))b.onclick=()=>setMode(b.dataset.hazard);
 radius.addEventListener('input',()=>{if(result&&Number(radius.value)!==analyzedRadius)invalidate('');else render()});
 radius.addEventListener('change',()=>{if(chosen&&!busy&&radius.checkValidity()&&Number(radius.value)!==analyzedRadius)queueAnalysis()});
 radius.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!analyze.disabled)analyze.click()}});
-window.addEventListener('ea-v2-selection',e=>{chosen=e.detail||null;invalidate('');if(chosen)queueAnalysis()});
-window.addEventListener('ea-v2-input-changed',()=>{chosen=null;invalidate('')});
-window.addEventListener('ea-v2-clear',()=>{chosen=null;invalidate('')});
+window.addEventListener('ea-v2-selection',e=>{clearDssSelection();chosen=e.detail||null;invalidate('');if(chosen){if(mode==='chemical')$('eaV2Chemical').open=true;loadIncidentChemicals();queueAnalysis()}});
+window.addEventListener('ea-v2-input-changed',()=>{chosen=null;clearDssSelection();invalidate('')});
+window.addEventListener('ea-v2-clear',()=>{chosen=null;clearDssSelection();invalidate('')});
 analyze.addEventListener('click',e=>{
  if(busy||!chosen||!radius.reportValidity()){e.preventDefault();e.stopImmediatePropagation();return}
  result=null;analyzedRadius=null;busy=true;awaiting=true;setStatus('กำลังวิเคราะห์พื้นที่…');render();
@@ -9862,7 +9922,7 @@ line.onclick=()=>{
  const c=k=>$(k)?.value.trim()||'';
  const parts=['ร่างข้อความแจ้งเหตุฉุกเฉิน (รอตรวจสอบ)','ประเภทเหตุ: '+modes[mode],'จุดเกิดเหตุ: '+r.name,'พิกัด: '+r.point.map(n=>n.toFixed(6)).join(', '),'รัศมีค้นหาข้อมูล: '+r.km+' กม.'];
  if(chosen?.factory){const a=chosen.factory;for(const [label,value] of [['นิคมฯ',a.estate],['เลขทะเบียน',a.registration],['เลขแปลง',a.parcel],['ประกอบกิจการ',a.activity||a.industry]])if(value)parts.push(label+': '+value)}
- if(mode!=='fire'&&(c('eaV2ChemicalName')||c('eaV2CAS')||c('eaV2UN')||c('eaV2Quantity'))){parts.push('ข้อมูลสารที่ได้รับแจ้ง: '+[c('eaV2ChemicalName'),c('eaV2CAS')?'CAS '+c('eaV2CAS'):'',c('eaV2UN')?'UN '+c('eaV2UN'):'',c('eaV2Quantity'),c('eaV2Confidence')].filter(Boolean).join(' · '));if(c('eaV2SDS'))parts.push('อ้างอิงที่ได้รับแจ้ง: '+c('eaV2SDS'))}
+ if(mode!=='fire'&&(c('eaV2ChemicalName')||c('eaV2CAS')||c('eaV2UN')||c('eaV2Quantity'))){parts.push('ข้อมูลสารที่ระบุเพื่อประกอบการตรวจสอบ: '+[c('eaV2ChemicalName'),c('eaV2CAS')?'CAS '+c('eaV2CAS'):'',c('eaV2UN')?'UN '+c('eaV2UN'):'',c('eaV2Quantity'),c('eaV2Confidence')].filter(Boolean).join(' · '));if(dssSelected)parts.push('ที่มารายชื่อสาร: '+dssSelected.source+' (ทะเบียนโรงงาน ไม่ยืนยันสารที่เกี่ยวข้องกับเหตุ)');if(c('eaV2SDS'))parts.push('อ้างอิงที่ได้รับแจ้ง: '+c('eaV2SDS'))}
  if(r.wind?.speed)parts.push('ข้อมูลลม: '+r.wind.head+' '+r.wind.speed+' ('+r.wind.source+')');else parts.push('ข้อมูลลม: ยังไม่มีข้อมูลล่าสุด');
  parts.push('ทะเบียนโรงงานในรัศมี: '+(r.factories===null?'โหลดข้อมูลไม่ได้':r.factories.toLocaleString('th-TH')+' รายการ'),'ข้อมูลสนับสนุน:');
  for(const g of r.support)parts.push('• '+g.label+': '+(g.count===null?'โหลดข้อมูลไม่ได้':g.count===0?'ไม่พบในรัศมี':g.count.toLocaleString('th-TH')+' รายการ'));
