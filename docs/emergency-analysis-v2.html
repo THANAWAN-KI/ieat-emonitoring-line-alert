@@ -1413,15 +1413,16 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace
 html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsOverview #riskOverviewCharts .risk-overview-bars>:not([hidden]),html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsOverview #riskOverviewCharts #rwsRankSwitcher#rwsRankSwitcher{width:100%!important;min-width:0!important;max-width:100%!important;flex:0 0 auto!important;align-self:stretch!important;grid-column:auto!important;grid-row:auto!important;box-sizing:border-box!important}
 }
 
-/* Light-mode frosted glass: soft, restrained tint beneath the translucent surface, without moving the map behind the data. */
-html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceLeft{background:radial-gradient(ellipse at 9% 5%,#FFFFFF 0%,transparent 55%),radial-gradient(ellipse at 100% 72%,#DCE8E3 0%,transparent 64%),linear-gradient(145deg,#E6EAE5 0%,#F3F4F2 48%,#DFE7E4 100%)!important}
-html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar{background:rgba(245,248,244,.83)!important;background-image:linear-gradient(155deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 65%)!important}
-html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace header.top.unified-header .unified-brand-row{background:rgba(245,248,244,.83)!important;-webkit-backdrop-filter:blur(12px) saturate(110%)!important;backdrop-filter:blur(12px) saturate(110%)!important}
-@media screen and (min-width:901px){html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar{-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace header.top.unified-header .unified-brand-row{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-image:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,0))!important}
- /* Keep the left navigation rail white all the way to the top; the translucent header starts after it. */
+/* Emergency Analysis: pure white main canvas in light mode. Keep control, card, map and risk colors intact. */
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace,
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceLeft,
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar{background:#FFFFFF!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace header.top.unified-header .unified-brand-row{background:#FFFFFF!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media screen and (min-width:901px){
+ /* Preserve the existing half-width header geometry and white rail. */
  html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage):has(#riskWorkspace)>header.top.unified-header>.unified-brand-row{
   background-color:transparent!important;
-  background-image:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,0)),linear-gradient(rgba(245,248,244,.83),rgba(245,248,244,.83))!important;
+  background-image:linear-gradient(#FFFFFF,#FFFFFF)!important;
   background-size:calc(100% - var(--risk-rail-width,66px)) 100%!important;
   background-position:right top!important;background-repeat:no-repeat!important;
  }
@@ -9943,6 +9944,23 @@ window.emccEAV2IncidentType=modes[mode];
 render();
 })();
 </script>
+<style id="ea-white-canvas-polish-20261224">
+@layer riskBlackMobile{
+/* Consistent breathing room across the initial and analyzed view. Do not resize the split. */
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar{gap:12px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar > :is(#rwsSearch,#rwsSupport,#rwsContacts,#rwsRadiusFactories,#eaDssSupport):not([hidden]){margin-block:0!important;min-width:0!important;box-sizing:border-box!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch>.rws-content{gap:10px!important;padding-block:0!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar #eaV2Details:not(:has(> :not([hidden]):not(:empty))){display:none!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar #eaWorkflow{gap:10px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar #eaV2TypeCard{gap:7px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar #riskSearchToolbar{gap:10px!important}
+html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar #eaV2Details{gap:10px!important}
+@media(max-width:540px){
+ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace[data-rws-view="search"] #riskWorkspaceSidebar#riskWorkspaceSidebar{gap:10px!important}
+ #eaV2Chemical .ea-v2-fields{grid-template-columns:minmax(0,1fr)!important}
+}
+}
+</style>
 <style id="ea-dss-support-style">
 @layer riskBlackMobile{
 html body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #eaDssSupport{width:100%!important;min-width:0!important;max-width:none!important;padding:0!important;margin:0!important;box-sizing:border-box!important}
