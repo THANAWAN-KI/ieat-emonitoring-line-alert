@@ -3720,7 +3720,10 @@ function addDashboardMapTools(){
   const hotspotHaloRadius=()=>map.getZoom()<8?5.5:map.getZoom()<12?7:8;
   const quakeRadius=mag=>mag<3?3.1:mag<4?4.6:mag<5?7.1:10.5;
   const quakeStar='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="100%" height="100%" aria-hidden="true"><path d="M16 1.8 20.1 11 30.1 11.8 22.4 18.3 24.8 28.2 16 22.9 7.2 28.2 9.6 18.3 1.9 11.8 11.9 11Z" fill="#FFEC45" stroke="#8B6E1A" stroke-width="1.2" stroke-linejoin="round"/></svg>';
-  function resizeWatchPoints(){const radius=hotspotRadius();for(const marker of states[0].markers.values()){if(marker.getRadius()!==radius)marker.setRadius(radius);if(marker.watchHalo&&marker.watchHalo.getRadius()!==hotspotHaloRadius())marker.watchHalo.setRadius(hotspotHaloRadius());}}
+  // Keep alert points compact at national overview; measurements remain available by clicking.
+  const aqmWatchSize=()=>map.getZoom()<8?12:map.getZoom()<12?14:18;
+  function aqmWatchIcon(size=aqmWatchSize()){const mark=node('span','!');mark.className='risk-watch-aqms-dot';mark.style.fontSize=Math.round(size*.75)+'px';return L.divIcon({className:'risk-watch-aqms-symbol',html:mark,iconSize:[size,size],iconAnchor:[size/2,size/2]});}
+  function resizeWatchPoints(){const radius=hotspotRadius();for(const marker of states[0].markers.values()){if(marker.getRadius()!==radius)marker.setRadius(radius);if(marker.watchHalo&&marker.watchHalo.getRadius()!==hotspotHaloRadius())marker.watchHalo.setRadius(hotspotHaloRadius());}const size=aqmWatchSize();for(const marker of states[2].markers.values()){if(marker.watchAQMSize!==size){marker.setIcon(aqmWatchIcon(size));marker.watchAQMSize=size;}}updatePulse();}
   map.on('zoomend',resizeWatchPoints);
   const pulsePane=map.createPane('riskLiveWatchPulse');pulsePane.style.zIndex=649;pulsePane.style.pointerEvents='none';pulsePane.setAttribute('data-html2canvas-ignore','true');
   const pulseLayer=L.layerGroup().addTo(map);let pulseSignature='';
@@ -3763,12 +3766,12 @@ function addDashboardMapTools(){
    if(e.key==='hotspot'||e.key==='hotspot-attention'){span.style.background='#F67BC24D';span.style.borderRadius='50%';const dot=node('i','');dot.style.cssText='width:'+ (small?4:5)+'px;height:'+(small?4:5)+'px;background:'+e.color+';border-radius:50%;';span.append(dot);}
    else if(e.key==='quake-major'){span.innerHTML=quakeStar;}
    else if(e.key==='quake'){const dot=node('i','');dot.style.cssText='width:'+(small?7:12)+'px;height:'+(small?7:12)+'px;border:1px solid #A8111C;background:'+e.color+';border-radius:50%;';span.append(dot);}
-   else if(e.key==='aqms'){span.style.background=e.color;span.style.borderRadius='50%';span.style.color='#252525';span.style.font='700 9px/1 Sarabun,sans-serif';span.textContent='>STD';if(!small)span.style.fontSize='7px';}
+   else if(e.key==='aqms'){span.style.background=e.color;span.style.borderRadius='50%';span.style.border='1px solid #9B741A';span.style.color='#252525';span.style.font='800 '+(small?10:13)+'px/1 Sarabun,sans-serif';span.textContent='!';}
    else {span.style.background=e.color;span.style.borderRadius='50%';}
    return span;
   }
   function quakeScale(){const line=node('div','');line.className='risk-watch-quake-scale';for(const mag of [2.5,3,4,5,6]){const item=node('span','');item.style.cssText='display:inline-flex;align-items:center;gap:3px;white-space:nowrap';const icon=node('i','');const size=mag===6?22:quakeRadius(mag)*2;icon.style.cssText='display:inline-block;flex:none;width:'+size+'px;height:'+size+'px;';if(mag===6)icon.innerHTML=quakeStar;else{icon.style.background='#E01823';icon.style.border='1px solid #A8111C';icon.style.borderRadius='50%';}item.append(icon,node('span',mag===6?'≥6.0':mag.toFixed(1)));line.append(item);}return line;}
-  function popup(e,row){const box=node('div','');box.className='risk-watch-popup';box.append(node('strong',row.title),node('p',row.detail||'พิกัด '+row.lat.toFixed(5)+', '+row.lng.toFixed(5)));if(row.extra)box.append(node('p',row.extra));if(e.key==='aqms'&&row.displayValue){const v=row.displayValue;box.append(node('small','ค่าที่แสดงบนแผนที่: '+v.label+' '+v.v+' '+v.unit+' · STD '+v.std+' (ไม่ใช่ AQI)'));}box.append(node('small','เวลาตรวจพบ/ตรวจวัด '+time(row.t)+' น.'),node('p',row.note));const link=node('a',e.source);link.href=row.href||e.href;link.target='_blank';link.rel='noopener noreferrer';box.append(link);return box;}
+  function popup(e,row){const box=node('div','');box.className='risk-watch-popup';box.append(node('strong',row.title),node('p',row.detail||'พิกัด '+row.lat.toFixed(5)+', '+row.lng.toFixed(5)));if(row.extra)box.append(node('p',row.extra));if(e.key==='aqms'&&row.displayValue){const v=row.displayValue;box.append(node('small','ค่าที่ใช้แจ้งเตือน: '+v.label+' '+v.v+' '+v.unit+' · STD '+v.std+' (ไม่ใช่ AQI)'));}box.append(node('small','เวลาตรวจพบ/ตรวจวัด '+time(row.t)+' น.'),node('p',row.note));const link=node('a',e.source);link.href=row.href||e.href;link.target='_blank';link.rel='noopener noreferrer';box.append(link);return box;}
   function paint(e){
    e.layer.clearLayers();e.markers.clear();const halos=new Map();
    // Draw all translucent pink rings first, so no ring obscures a red point in dense groups.
@@ -3782,8 +3785,7 @@ function addDashboardMapTools(){
     }else if(e.key==='quake'){
      marker=L.circleMarker(pos,{pane:'riskLiveWatch',renderer:watchRenderer,radius:quakeRadius(row.mag),color:'#A8111C',weight:.8,fillColor:e.color,fillOpacity:.96,bubblingMouseEvents:false});
     }else{
-     const v=row.displayValue;if(!v)continue;const value=String(v.v),size=value.length>5?48:40,mark=node('span','');mark.className='risk-watch-aqms-value';mark.style.width=mark.style.height=size+'px';const n=node('b',value),poll=node('small',v.label);n.style.fontSize=(value.length>6?10:value.length>4?12:14)+'px';mark.append(n,poll);
-     marker=L.marker(pos,{pane:'riskLiveWatch',icon:L.divIcon({className:'risk-watch-aqms-symbol',html:mark,iconSize:[size,size],iconAnchor:[size/2,size/2]}),title:row.title+' · '+v.label+' '+v.v+' '+v.unit+' (STD '+v.std+')',bubblingMouseEvents:false});
+     const v=row.displayValue;if(!v)continue;const size=aqmWatchSize();marker=L.marker(pos,{pane:'riskLiveWatch',icon:aqmWatchIcon(size),title:row.title+' · '+v.label+' '+v.v+' '+v.unit+' (STD '+v.std+')',keyboard:true,bubblingMouseEvents:false});marker.watchAQMSize=size;
     }
     marker.bindPopup(popup(e,row));e.layer.addLayer(marker);e.markers.set(row.id,marker);
    }
@@ -3801,9 +3803,9 @@ function addDashboardMapTools(){
     if(e.key==='quake')return fresh(r.t,day,now)&&(r.mag>=4.5||scoped(r)||within(r,50));
     return false;
    });e.focusCount=list.length;e.focusIds=new Set(list.map(r=>r.id));if(e.attentionColor)for(const [id,marker] of e.markers){const color=e.focusIds.has(id)?e.attentionColor:e.color;if(marker.options.fillColor!==color)marker.setStyle({fillColor:color});}for(const r of list.slice(0,25))selected.push({e,r});}
-   const signature=selected.map(({e,r})=>e.key+':'+r.id+':'+r.t).join('|');if(signature!==pulseSignature){pulseSignature=signature;pulseLayer.clearLayers();for(const {e,r} of selected){
-    const value=e.key==='aqms'?String(r.displayValue?.v??''):'',size=e.key==='aqms'?(value.length>5?54:46):e.key==='quake'?(r.mag>=6?36:Math.max(20,quakeRadius(r.mag)*2+8)):16;
-    const icon=L.divIcon({className:'risk-watch-pulse-icon',html:'<span class="risk-watch-pulse-ring" style="--pulse-color:'+(e.key==='aqms'?'#BB8F15':e.attentionColor||e.color)+'"></span>',iconSize:[size,size],iconAnchor:[size/2,size/2]});
+   const signature=selected.map(({e,r})=>e.key+':'+r.id+':'+r.t+(e.key==='aqms'?':'+aqmWatchSize():'')).join('|');if(signature!==pulseSignature){pulseSignature=signature;pulseLayer.clearLayers();for(const {e,r} of selected){
+    const size=e.key==='aqms'?aqmWatchSize()+4:e.key==='quake'?(r.mag>=6?36:Math.max(20,quakeRadius(r.mag)*2+8)):16;
+    const icon=L.divIcon({className:'risk-watch-pulse-icon',html:'<span class="risk-watch-pulse-ring'+(e.key==='aqms'?' risk-watch-aqms-pulse':'')+'" style="--pulse-color:'+(e.key==='aqms'?'#BB8F15':e.attentionColor||e.color)+'"></span>',iconSize:[size,size],iconAnchor:[size/2,size/2]});
     L.marker([r.lat,r.lng],{icon,pane:'riskLiveWatchPulse',interactive:false,keyboard:false,bubblingMouseEvents:false}).addTo(pulseLayer);
    }}
    const count=states.reduce((n,e)=>n+(e.focusCount||0),0),btn=buttons.watch;
@@ -4172,7 +4174,7 @@ function drawLegendIcon(c,e,x,y){
   c.save();c.translate(x+11,y);
   if(e.key==='hotspot'||e.key==='hotspot-attention'){paintDot(c,0,0,'#F67BC25C',7);paintDot(c,0,0,e.color,2.7);}
   else if(e.key==='quake-major'){c.beginPath();for(let i=0;i<10;i++){const r=i%2===0?10:4.4,a=-Math.PI/2+i*Math.PI/5;const px=Math.cos(a)*r,py=Math.sin(a)*r;i?c.lineTo(px,py):c.moveTo(px,py);}c.closePath();c.fillStyle='#FFEC45';c.fill();c.strokeStyle='#8B6E1A';c.lineWidth=.8;c.stroke();}
-  else if(e.key==='aqms'){paintDot(c,0,0,e.color,9);text(c,'>STD',0,0,6,'#252525',700,'center');}
+  else if(e.key==='aqms'){paintDot(c,0,0,e.color,7);c.strokeStyle='#9B741A';c.lineWidth=1;c.beginPath();c.arc(0,0,7,0,Math.PI*2);c.stroke();text(c,'!',0,0,10,'#252525',700,'center');}
   else {paintDot(c,0,0,e.color,6.8);c.strokeStyle='#A8111C';c.lineWidth=.8;c.beginPath();c.arc(0,0,6.8,0,Math.PI*2);c.stroke();}
   c.restore();return
  }
@@ -10101,9 +10103,8 @@ selectRank('twelve');})();
 #map .risk-watch-content select{margin-top:4px}
 #map :is(.risk-watch-quake-symbol,.risk-watch-aqms-symbol){background:transparent!important;border:0!important;}
 #map .risk-watch-quake-symbol svg{display:block;width:100%;height:100%;}
-#map .risk-watch-aqms-value{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;border-radius:50%;background:#FFD84B!important;color:#282313!important;font-family:Sarabun,system-ui,sans-serif;line-height:1.05;box-shadow:0 1px 3px #654C222B;box-sizing:border-box;white-space:nowrap}
-#map .risk-watch-aqms-value b{color:#282313!important;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
-#map .risk-watch-aqms-value small{display:block;color:#282313!important;font-size:9px;line-height:1.05;font-weight:600}
+#map .risk-watch-aqms-dot{display:grid!important;place-items:center;width:100%;height:100%;border-radius:50%;border:1px solid #9B741A;background:#FFD84B!important;color:#282313!important;font:800 10px/1 Sarabun,system-ui,sans-serif;box-sizing:border-box;box-shadow:0 0 0 1px #FFFFFFD9;white-space:nowrap}
+#map .risk-watch-aqms-pulse{border-width:1px!important;box-shadow:none!important}
 #map .risk-watch-quake-scale{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:10px;color:inherit;padding:3px 0}
 #map .risk-watch-quake-scale svg{display:block}
 #map .risk-watch-pulse-icon{background:transparent;border:0;pointer-events:none!important}
