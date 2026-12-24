@@ -3902,16 +3902,17 @@ function makeReport(data,captured){
  const reportInk='#20262D',sub='#505A61',edge='#CDD5D8',teal='#286E81';
  const riskNames={twelve:'12 ประเภท',psm:'PSM',fire:'อัคคีภัยสูง'};
  const box=(x,y,w,h,fill=null,stroke=edge)=>rect(c,x,y,w,h,0,fill,stroke);
- const mapY=81;
- text(c,'แผนที่ความเสี่ยงและข้อมูลสนับสนุนในรัศมีวิเคราะห์',M,29,25,reportInk,700);
- text(c,fit(c,data.origin,CONTENT-245,15,600),M,56,15,reportInk,600);
- text(c,fit(c,'จัดทำ '+data.stamp,240,11.2),W-M,56,11.2,sub,500,'right');
- reportLine(c,M,70,CONTENT,edge);
+ const mapY=76;
+ c.save();c.strokeStyle='#171717';c.lineWidth=2.5;c.strokeRect(9,9,W-18,H-18);c.restore();
+ text(c,'แผนที่ความเสี่ยงและข้อมูลสนับสนุนในรัศมีวิเคราะห์',W/2,29,21,reportInk,600,'center');
+ text(c,fit(c,data.origin,CONTENT-245,15,600),W/2,53,14,reportInk,500,'center');
+ 
+ 
  c.save();c.beginPath();c.rect(M,mapY,MAPW,MAPH);c.clip();
  c.imageSmoothingQuality='high';c.drawImage(captured.canvas,M,mapY,MAPW,MAPH);c.translate(M,mapY);paintRiskPoint(c,MAPW,MAPH,captured.point,captured.selection,true,true,captured.windObstacles);c.restore();
- box(M,mapY,MAPW,MAPH,null,'#71808B');
+ box(M,mapY,MAPW,MAPH,null,'#171717');
  const nx=M+MAPW-23,ny=mapY+18;
- box(nx-13,ny-10,26,44,'#FFFFFFE8','#AEB6BB');text(c,'N',nx,ny,11,reportInk,700,'center');
+ box(nx-13,ny-10,26,44,'#FFFFFFE8',null);text(c,'N',nx,ny,11,reportInk,700,'center');
  c.fillStyle=reportInk;c.beginPath();c.moveTo(nx,ny+7);c.lineTo(nx-7,ny+26);c.lineTo(nx,ny+21);c.lineTo(nx+7,ny+26);c.closePath();c.fill();
  if(Number.isFinite(captured.scaleMetersPerPixel)&&captured.scaleMetersPerPixel>0){
   const mpp=captured.scaleMetersPerPixel,steps=[10,20,50,100,200,500,1000,2000,5000,10000,20000,50000],v=(1000/mpp>=28&&1000/mpp<=145)?1000:steps.filter(n=>n/mpp>=30&&n/mpp<=135).pop();
@@ -3935,8 +3936,10 @@ function makeReport(data,captured){
  if(!legend.length)text(c,'ไม่มีชั้นข้อมูลที่เปิดแสดง',M,ly+19,11.5,sub);
  const top=ly+Math.max(1,Math.ceil(legend.length/cols))*rh+18;
  reportLine(c,M,top,CONTENT,edge);
- const sw=418,rx=M+sw+G,rw=W-M-rx,cellW=(sw-12)/2,firstY=top+7;
- const rowH=Math.min(46,Math.floor((H-M-firstY)/6));
+ const sw=418,rx=M+sw+G,rw=W-M-rx,cellW=(sw-12)/2,firstY=top+25;
+ text(c,'สรุปข้อมูลสนับสนุนในรัศมี',M+sw/2,top+12,13,reportInk,600,'center');
+ text(c,'รายชื่อโรงงานใกล้เคียง (สูงสุด 6 แห่ง)',rx+rw/2,top+12,13,reportInk,600,'center');
+ const rowH=Math.min(46,Math.floor((H-76-firstY)/6));
  const icons=Object.fromEntries((captured.summaryIcons||[]).map(e=>[e.key,e]));
  const icon=(key,x,y)=>{const e=icons[key]||{key,type:'point',color:markerColors[key]};c.save();c.translate(x,y);c.scale(.85,.85);drawLegendIcon(c,e,0,0);c.restore();};
  const supportRows=reportSupportSpecs.map(([key,label,unit])=>({key,label,unit,value:data.support.find(x=>x.key===key)?.value??'—'}));
@@ -3961,6 +3964,11 @@ function makeReport(data,captured){
  });
  const fy=firstY+6*rowH;
  reportLine(c,M,fy,CONTENT,edge);
+ box(M-4,top,CONTENT+8,fy-top,null,'#222222');
+ c.save();c.strokeStyle='#222222';c.lineWidth=1;c.beginPath();c.moveTo(rx-G/2,top);c.lineTo(rx-G/2,fy);c.stroke();c.restore();
+ text(c,'จัดทำโดย ศูนย์เฝ้าระวังและควบคุมสิ่งแวดล้อม (EMCC)',W-M,H-49,12,reportInk,500,'right');
+ text(c,'การนิคมอุตสาหกรรมแห่งประเทศไทย (กนอ.)',W-M,H-33,11.5,reportInk,400,'right');
+ text(c,'จัดทำ '+data.stamp,W-M,H-19,10,'#A8111C',400,'right');
  return out;
 }
 async function showPreview(data,captured){
