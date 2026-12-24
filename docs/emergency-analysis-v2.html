@@ -1640,7 +1640,7 @@ html[data-rm-theme="dark"] #contactDetailsRows .directory-village-source{color:#
 <section class="risk-detail-box" id="riskContactPanel"><h2>เบอร์ติดต่อหน่วยงานสนับสนุน</h2><div class="contact-filter-toolbar"><div id="contactCategories" class="directory-filters"></div><p id="contactDetailStatus" role="status"></p></div><div id="contactDetailsRows" class="risk-detail-scroll" tabindex="0" aria-label="ตารางข้อมูล"></div></section></div><section class="risk-detail-box" id="riskResourcePanel"><h2>ความพร้อมของทรัพยากร</h2><p>ข้อมูลตามเอกสารแผนรับมือเหตุ · โปรดยืนยันความพร้อมปัจจุบันกับผู้ดูแล</p><div class="risk-resource-layout"><div id="planMetrics" class="risk-detail-metrics"></div><div class="risk-resource-table"><h3>บัญชีทรัพยากรตามแผน</h3><label class="risk-detail-search">ค้นหาทรัพยากร <input id="planSearch" type="search" placeholder="ชื่ออุปกรณ์ / หมวด / นิคมฯ"></label><div id="planCategories" class="directory-filters"></div><p id="planDetailStatus" role="status"></p><div id="planDetails" class="risk-detail-scroll" tabindex="0" aria-label="ตารางข้อมูล"></div></div></div></section><section id="riskReportPanel" class="risk-detail-box"><h2>รายงานข้อมูลความเสี่ยง</h2><p>พิมพ์หรือบันทึก PDF จากข้อมูลและตัวกรองปัจจุบัน โดยใช้เมนูพิมพ์ของเบราว์เซอร์</p><label class="risk-inline">รูปแบบรายงาน <select id="riskReportMode"><option value="executive">สรุปผู้บริหาร</option><option value="estate">รายนิคมฯ</option><option value="emergency">รอบจุดวิเคราะห์</option><option value="dss">ความครอบคลุม DSS</option></select></label> <button type="button" id="riskCsv">ดาวน์โหลด CSV</button> <button type="button" id="riskPrint">พิมพ์ / บันทึก PDF</button> <button type="button" id="riskPng">ดาวน์โหลด PNG</button><p id="riskPngStatus" role="status"></p><div id="riskReportCapture" class="risk-report-capture"><header><img src="assets/TH-Vertical.png" alt="การนิคมอุตสาหกรรมแห่งประเทศไทย"><div><b>EMCC Industry GeoHub</b><small>ศูนย์เฝ้าระวังสิ่งแวดล้อมและความปลอดภัย</small></div></header><div class="risk-report-title"><h2>รายงานข้อมูลความเสี่ยงนิคมอุตสาหกรรม</h2><p>ข้อมูลทะเบียนโรงงานและข้อมูลสนับสนุนการรับมือเหตุฉุกเฉิน</p></div><div id="riskReportData"></div></div><a class="risk-tool-link" href="riskmap-standalone.html">เปิดเครื่องมือวิเคราะห์ Risk Map</a></section></main><footer>ศูนย์เฝ้าระวังสิ่งแวดล้อมและความปลอดภัย กนอ. · EMCC GIS</footer>
 <script src="vendor/html2canvas-1.4.1.min.js"></script><script src="./assets/vendor/leaflet-1.9.4.js"></script>
 <script src="https://unpkg.com/esri-leaflet@3.0.19/dist/esri-leaflet.js"></script>
-<script src="https://unpkg.com/esri-leaflet-vector@4.3.2/dist/esri-leaflet-vector.js"></script><script src="./assets/emcc-villages-20261224-v3.js"></script>
+<script src="https://unpkg.com/esri-leaflet-vector@4.3.2/dist/esri-leaflet-vector.js"></script><script src="./assets/emcc-villages-20261224-v4.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -4042,14 +4042,18 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms)),paint=()=>new Promise(r=>request
 const W=864,H=1222,M=24,G=16,CONTENT=W-M*2,MAPW=822,MAPH=824,OUTPUT_SCALE=4,LANDW=1222,LANDH=864,LANDM=14,LANDY=20;
 const ink='#242B31',muted='#657078',line='#E8ECEE',green='#477C18',yellow='#8D6A06',red='#B50909',blue='#365D88';
 const colors={twelve:['#579EAF','#255A68','#DAEEF2'],psm:['#84952F','#4C5A1C','#EEF3D8'],fire:['#DE581C','#8B3017','#FCE1D3']};
-function takeData(){
+async function takeData(){
  if(!radiusDashboard||!radiusVisualScope)throw Error('กรุณากำหนดจุดและรัศมี แล้วกดวิเคราะห์ก่อนส่งออก');
  if(radiusDashboard.loading)throw Error('กรุณารอผลวิเคราะห์ให้เสร็จ');
- const groups=supportDirectoryGroups(),support=groups.map(g=>({key:g.key,label:g.label,value:g.count===null?'—':fmt(g.count),unit:txt('[data-support="'+g.key+'"] .risk-glass-unit')==='—'?txt('[data-extra-support="'+g.key+'"] .risk-glass-unit'):txt('[data-support="'+g.key+'"] .risk-glass-unit')}));
+ const scopeAtStart=radiusVisualScope,dashboardAtStart=radiusDashboard;
+ const villages=await window.emccVillageLayer?.reportGroup?.()||{key:'village',label:'หมู่บ้าน (GeoNames)',count:null,state:'unavailable',rows:[]};
+ if(radiusVisualScope!==scopeAtStart||radiusDashboard!==dashboardAtStart)throw Error('พื้นที่วิเคราะห์เปลี่ยนระหว่างสร้างรายงาน กรุณาลองใหม่');
+ const groups=supportDirectoryGroups().map(g=>g.key==='community'?{...g,label:'ชุมชน กนอ.'}:g);groups.splice(groups.findIndex(g=>g.key==='community')+1,0,villages);
+ const support=groups.map(g=>({key:g.key,label:g.label,value:g.count===null?'—':fmt(g.count),unit:g.key==='village'?'จุด':txt('[data-support="'+g.key+'"] .risk-glass-unit')==='—'?txt('[data-extra-support="'+g.key+'"] .risk-glass-unit'):txt('[data-support="'+g.key+'"] .risk-glass-unit')}));
  const coords=p=>Array.isArray(p)&&p.length>=2&&p.every(Number.isFinite)?p.map(n=>n.toFixed(5)).join(', '):'—';
  const supportRows=groups.flatMap(g=>g.rows.slice().sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity)).map(e=>{
-  const info=contactDetails(e.name,e.key,e.attrs),phones=[...new Set(info.phones.map(p=>p[1]))];
-  return {key:g.key,label:g.label,name:e.name,estate:e.estate||'',coords:coords(e.point),point:e.point,distance:Number.isFinite(e.distance)?e.distance:null,phones,verified:!!info.verified};
+  const info=e.key==='village'?{phones:[],verified:false}:contactDetails(e.name,e.key,e.attrs),phones=[...new Set(info.phones.map(p=>p[1]))];
+  return {key:g.key,label:g.label,name:e.name,estate:e.key==='village'?(e.attrs?.Province||''):e.estate||'',coords:coords(e.point),point:e.point,distance:Number.isFinite(e.distance)?e.distance:null,phones,verified:!!info.verified};
  }));
  const all=bufferFactories||[],named=all.filter(namedRadiusFactory).sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));
  const factories=named.map(x=>({name:x.name,activity:operatorField(x.attributes||{},'ประกอบอุตสาหกรรม')||operatorField(x.attributes||{},'กลุ่มอุตสาหกรรม')||'',registration:[...new Set([validRadiusRegistration(x.attributes?.['เลขทะเบียนใหม่']),validRadiusRegistration(x.attributes?.['เลขทะเบียนเดิม'])].filter(Boolean))].join(' / '),estate:x.estate||'—',site:operatorField(x.attributes||{},'เขตประกอบการ'),factoryType:operatorField(x.attributes||{},'ประเภทโรงงาน'),keys:Object.entries(flags).filter(([k,f])=>flagged(x.attributes?.[f])).map(([k])=>k),distance:Number.isFinite(x.distance)?x.distance:null,point:x.point}));
@@ -4192,7 +4196,7 @@ function paintDot(c,x,y,color,r=5){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill
 function supportTone(k){return ['hospital','fire','hydrant'].includes(k)?[red,'#FCF1F1']:['community','school','police'].includes(k)?[yellow,'#FFFAEB']:[green,'#F3F8EE']}
 async function prepareLegend(legend){
  await Promise.all(legend.filter(e=>e.type==='point').map(async e=>{
-  try{let svg=mapIcon(e.key,e.color).options.html.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();e.image=im;}catch(_){}
+  try{let svg=mapIcon(e.key==='village'?'community':e.key,e.color).options.html.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();e.image=im;}catch(_){}
  }));
 }
 function drawLegendIcon(c,e,x,y){
@@ -4228,7 +4232,7 @@ function wrapReport(c,str,max,size=17,weight=400,limit=2){
  for(const token of parts){if(c.measureText(row+token).width<=max){row+=token;continue}if(row.trim())out.push(row.trim());row='';if(c.measureText(token).width<=max)row=token.trimStart();else for(const ch of (typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(token)].map(g=>g.segment):Array.from(token))){if(row&&c.measureText(row+ch).width>max){out.push(row);row=''}row+=ch}}
  if(row.trim())out.push(row.trim());if(out.length>limit){out.length=limit;out[limit-1]=fit(c,out[limit-1]+'…',max,size,weight)}return out.length?out:['—'];
 }
-const reportSupportSpecs=[['hospital','โรงพยาบาล','แห่ง'],['fire','สถานีดับเพลิง','สถานี'],['police','สถานีตำรวจ','สถานี'],['community','ชุมชน','พื้นที่'],['hydrant','หัวจ่ายน้ำดับเพลิง','ตำแหน่ง'],['cctv','กล้อง CCTV','ตำแหน่ง'],['waterWatch','จุดเฝ้าระวังระดับน้ำ','จุด'],['school','โรงเรียน','แห่ง'],['aqm','AQMs','สถานี'],['wqm','WQMs','สถานี'],['cem','CEMs','จุด'],['office','สำนักงานนิคมฯ','แห่ง']];
+const reportSupportSpecs=[['hospital','โรงพยาบาล','แห่ง'],['fire','สถานีดับเพลิง','สถานี'],['police','สถานีตำรวจ','สถานี'],['community','ชุมชน กนอ.','พื้นที่'],['village','หมู่บ้าน (GeoNames)','จุด'],['hydrant','หัวจ่ายน้ำดับเพลิง','ตำแหน่ง'],['cctv','กล้อง CCTV','ตำแหน่ง'],['waterWatch','จุดเฝ้าระวังระดับน้ำ','จุด'],['school','โรงเรียน','แห่ง'],['aqm','AQMs','สถานี'],['wqm','WQMs','สถานี'],['cem','CEMs','จุด'],['office','สำนักงานนิคมฯ','แห่ง']];
 
 const EA_REPORT_ID='eaInlineReport';
 let eaReportSerial=0,eaPrepared=null,eaReportPage=0,eaPngUrl='',eaEditValues=null;
@@ -4330,7 +4334,7 @@ function drawSupportOverview(c,data,captured){
   text(c,value,sx+sw-11,yy,12.4,rBlue,650,'right');
   reportLine(c,sx+10,yy+15,sw-20,'#DCE4E5');
  });
- let y=top+72+12*step;
+ let y=top+72+reportSupportSpecs.length*step;
  if(data.monitorSnapshot)y=writeWrapped(c,data.monitorSnapshot+' · ไม่ใช่ข้อมูลสด',sx+12,y,sw-24,11.4,400,rSub,3,15);
  writeWrapped(c,'จำนวนที่พบในรัศมี ไม่ใช่การยืนยันความพร้อมปฏิบัติการ',sx+12,y+6,sw-24,11.3,400,rSub,3,15);
  const legend=supportMapLegend(captured),legendY=top+mapH+13;
@@ -4404,11 +4408,11 @@ function renderOverviewPaper(data,captured,edits,total){
  summary.row('โรงงานที่ระบุชื่อได้ (e-PP)',totalFactory,12.1);
  if(!data.factoryUnavailable&&data.unnamed)summary.add('อีก '+fmt(data.unnamed)+' รายการไม่ระบุชื่อ (ไม่นับรวมข้างต้น)',11.1);
  summary.line();
- const sgap=14,sw=(iw-sgap)/2,sc=[makeBlock(sw),makeBlock(sw)],specs=reportSupportSpecs;
- const shortLabels={waterWatch:'เฝ้าระวังระดับน้ำ',office:'สำนักงานนิคมฯ',hydrant:'หัวจ่ายน้ำดับเพลิง',cctv:'กล้อง CCTV',aqm:'อากาศ (AQMs)',wqm:'น้ำ (WQMs)',cem:'ปล่อง (CEMs)'};
+ const sgap=14,sw=(iw-sgap)/2,sc=[makeBlock(sw),makeBlock(sw)],specs=reportSupportSpecs,slots=Math.ceil(specs.length/2);
+ const shortLabels={community:'ชุมชน กนอ.',village:'หมู่บ้าน GeoNames',waterWatch:'เฝ้าระวังระดับน้ำ',office:'สำนักงานนิคมฯ',hydrant:'หัวจ่ายน้ำดับเพลิง',cctv:'กล้อง CCTV',aqm:'อากาศ (AQMs)',wqm:'น้ำ (WQMs)',cem:'ปล่อง (CEMs)'};
  specs.forEach(([key,label,unit],i)=>{
   const g=data.support.find(z=>z.key===key),v=(!g||g.value==='—')?'ไม่พร้อม':g.value+' '+unit;
-  sc[Math.floor(i/6)].row(shortLabels[key]||label,v,11.8);
+  sc[Math.floor(i/slots)].row(shortLabels[key]||label,v,11.8);
  });
  const countH=Math.max(...sc.map(a=>a.height));summary.custom(countH,(x,y)=>{sc[0].draw(x,y);sc[1].draw(x+sw+sgap,y);c.save();c.strokeStyle=soft;c.lineWidth=.7;c.beginPath();c.moveTo(x+sw+sgap/2,y);c.lineTo(x+sw+sgap/2,y+countH);c.stroke();c.restore()});
  summary.line();summary.add('หน่วยงานใกล้จุดเกิดเหตุที่สุด',12.7,700);
@@ -4425,7 +4429,7 @@ function renderOverviewPaper(data,captured,edits,total){
   text(c,'จัดทำโดย ศูนย์เฝ้าระวังและควบคุมคุณภาพสิ่งแวดล้อม',tx,y+10,10.8,black,600);
   text(c,'(EMCC) การนิคมอุตสาหกรรมแห่งประเทศไทย',tx,y+25,10.9,black,600);
  });
- footer.add('ที่มาข้อมูล : GIS กนอ. / e-PP / e-Monitoring / Open-Meteo',10.3,400,'left',3);
+ footer.add('ที่มา : GIS กนอ. / e-PP / e-Monitoring / Open-Meteo / GeoNames',10.3,400,'left',3);
  footer.add('ระยะห่างวัดเป็นเส้นตรง · รัศมีนี้ใช้ค้นหาข้อมูล ไม่ใช่พื้นที่อันตราย',10.3,400,'left',3);
  footer.add('โปรดตรวจสอบเหตุและความพร้อมของหน่วยงานก่อนใช้งาน',10.3,400,'left',2);
  const blocks=[title,details,legendBlock,summary,footer],padding=7,gutter=7,totalH=blocks.reduce((n,b)=>n+b.height,0),available=MAPH-(blocks.length-1)*gutter-2*padding*blocks.length;
@@ -4487,7 +4491,7 @@ function tableSections(data){
  // then retain existing nearest-station order; the full CSV stays in source order.
  const airSummary=airRows.map((row,i)=>({row,i})).sort((a,b)=>Number(b.row[7]==='สูงกว่า STD')-Number(a.row[7]==='สูงกว่า STD')||a.i-b.i).map(({row},index)=>[String(index+1),...row]);
  return [
- {section:2,title:'ข้อมูลสนับสนุนและพื้นที่โดยรอบจุดเกิดเหตุ',columns:['ลำดับ','ประเภทข้อมูล','จำนวนที่พบ','จุดสนับสนุนใกล้ที่สุดในรัศมี','นิคมฯ / พื้นที่','ระยะห่าง','เบอร์ติดต่อ'],widths:[45,160,120,390,185,95,179],rows:supportSummary,fullRows:supportFull,fullColumns:supportFullColumns,summary:'สรุป '+reportSupportSpecs.length+' ประเภท · รายละเอียดตำแหน่งที่พบ '+fmt(supportFull.length)+' รายการ'+(data.unknown?.length?' · บางแหล่งข้อมูลไม่พร้อม':''),empty:'ไม่พบข้อมูลสนับสนุน',note:'แสดงจำนวนและหน่วยงานใกล้ที่สุดของแต่ละประเภท · รายการตำแหน่งทั้งหมดอยู่ใน CSV · ระยะห่างวัดเป็นเส้นตรง',source:'ทะเบียน GIS กนอ. / e-Monitoring'+(data.monitorSnapshot?' · '+data.monitorSnapshot+' (ข้อมูลสำรอง)':'')},
+ {section:2,title:'ข้อมูลสนับสนุนและพื้นที่โดยรอบจุดเกิดเหตุ',columns:['ลำดับ','ประเภทข้อมูล','จำนวนที่พบ','จุดสนับสนุนใกล้ที่สุดในรัศมี','นิคมฯ / พื้นที่','ระยะห่าง','เบอร์ติดต่อ'],widths:[45,160,120,390,185,95,179],rows:supportSummary,fullRows:supportFull,fullColumns:supportFullColumns,summary:'สรุป '+reportSupportSpecs.length+' ประเภท · รายละเอียดตำแหน่งที่พบ '+fmt(supportFull.length)+' รายการ'+(data.unknown?.length?' · บางแหล่งข้อมูลไม่พร้อม':''),empty:'ไม่พบข้อมูลสนับสนุน',note:'แสดงจำนวนและจุดใกล้ที่สุดแต่ละประเภท · GeoNames แยกจากทะเบียนชุมชน กนอ. · รายชื่อทั้งหมดใน CSV · ระยะทางตรง',source:'ทะเบียน GIS กนอ. / e-Monitoring / GeoNames (CC BY 4.0)'+(data.monitorSnapshot?' · '+data.monitorSnapshot+' (ข้อมูลสำรอง)':'')},
  {section:3,title:'รายชื่อโรงงานในรัศมีจุดเกิดเหตุ',columns:['ลำดับ','ชื่อโรงงาน','เลขทะเบียนโรงงาน','นิคมฯ / เขตประกอบการ','ประเภทโรงงาน / กิจการ','ระยะห่าง'],widths:[44,290,200,220,320,100],rows:factoryRows,fullRows:factoryRows,summary:count,empty:data.factoryUnavailable?'ข้อมูลทะเบียนโรงงานไม่พร้อม':'ไม่พบรายชื่อโรงงานในรัศมี',note:'ระยะห่างเป็นระยะทางตรงถึงพื้นที่โรงงาน ไม่ใช่ระยะทางเดินทาง · — ไม่พบข้อมูลในทะเบียน',source:'ทะเบียนผู้ประกอบการ e-PP กนอ.'},
  {section:4,title:'สถานี e-Monitoring ใกล้จุดเกิดเหตุ',columns:['ลำดับ','ชื่อสถานี / เวลา / สถานะ','ประเภท','นิคมฯ','ระยะห่าง','พารามิเตอร์','ค่าตรวจวัด / หน่วย','เกณฑ์ STD ต้นทาง','ผลเทียบเกณฑ์'],widths:[48,240,100,140,80,122,146,145,153],rows:airSummary,fullRows:airFull,summary:'สถานีด้านอากาศ '+fmt(airCount)+' แห่ง · AQMs / CEMs · ผลสูงกว่า STD ก่อน แล้วเรียงระยะใกล้สุด'+(unknown.length?' · '+unknown.join(', ')+' ข้อมูลไม่พร้อม':''),empty:unknown.length?'ข้อมูลบางประเภทไม่พร้อม หรือไม่พบสถานีในรัศมี':'ไม่พบสถานีตรวจวัดด้านอากาศในรัศมี',note:'เทียบเกณฑ์ STD ตามต้นทางเท่านั้น · งดเทียบเมื่อสถานีไม่ออนไลน์หรือข้อมูลเกิน 3 ชั่วโมง · ไม่ใช่การรับรองมาตรฐานกฎหมาย',source:'e-Monitoring กนอ.'+(data.monitorSnapshot?' · '+data.monitorSnapshot+' (ข้อมูลสำรอง)':' · ทะเบียนสถานีที่โหลดไว้')}
  ];
@@ -4642,7 +4646,7 @@ button.addEventListener('click',async()=>{
   if(!window.html2canvas)throw Error('ตัวสร้างภาพไม่พร้อม');
   if(!radiusDashboard||radiusDashboard.loading)throw Error('กรุณารอผลการวิเคราะห์รัศมีให้เสร็จ');
   if(document.fonts?.ready){await document.fonts.ready;await Promise.allSettled([400,500,600,700].map(w=>document.fonts.load(w+' 16px Sarabun','แผนที่และข้อมูลสนับสนุน EMCC 123')));}
-  await paint();const data=takeData();setRiskSearchPoint(radiusDashboard.origin,radiusWorkspaceArea(radiusDashboard.origin));
+  await paint();const data=await takeData();setRiskSearchPoint(radiusDashboard.origin,radiusWorkspaceArea(radiusDashboard.origin));
   const captured=await captureMap();await showPreview(data,captured);
  }catch(err){
   console.error('Emergency report PNG',err);
