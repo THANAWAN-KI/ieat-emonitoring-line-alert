@@ -6,5 +6,10 @@ const mode=['fire','chemical','combined'].includes(kind)?kind:'fire';
 target.searchParams.set('view','data');
 target.searchParams.set('hazard',mode);
 target.searchParams.set('incidentType',mode);
+if(mode==='fire'){
+  target.pathname=target.pathname.replace(/emergency-analysis\.html$/,'emergency-analysis-v2.html');
+  target.searchParams.delete('ui');target.searchParams.delete('v');
+  if(target.hash==='#riskCoverage')target.hash='';
+}
 location.replace(target.href);
-</script></head><body><a href="emergency-analysis.html?incidentType=fire">เปิดระบบวิเคราะห์เหตุฉุกเฉิน</a></body></html>
+</script></head><body><a href="emergency-analysis-v2.html?view=data&amp;hazard=fire&amp;incidentType=fire">เปิดระบบวิเคราะห์เหตุฉุกเฉิน</a></body></html>
