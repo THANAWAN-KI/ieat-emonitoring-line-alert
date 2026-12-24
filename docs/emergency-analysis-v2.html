@@ -4113,6 +4113,7 @@ async function captureMap(){
   const images=qa('canvas:not([data-html2canvas-ignore])',el).map(c=>{try{return c.width&&c.height?c.toDataURL('image/png'):null}catch(e){return null}});
   const overlayCanvas=await html2canvas(el,{scale:OUTPUT_SCALE,width:actualW,height:actualH,backgroundColor:null,useCORS:true,allowTaint:false,logging:false,windowWidth:Math.max(innerWidth,MAPW+20),windowHeight:Math.max(innerHeight,MAPH+20),scrollX:0,scrollY:0,imageTimeout:15000,onclone:doc=>{
    const target=doc.getElementById('map');if(!target)return;
+   if(scopeAtCapture?.km)qa('.rm-radius-label-text',target).forEach(n=>n.textContent='รัศมี '+scopeAtCapture.km+' กม.');
    target.style.setProperty('background','transparent','important');
    qa('.leaflet-control',target).forEach(c=>c.style.setProperty('display','none','important'));
    qa('.leaflet-tile-pane,.leaflet-riskReliefTerrain-pane,.leaflet-popup,.leaflet-tooltip,.rws-map-risk-tabs,.rws-map-summary-legend,.leaflet-googlePlacesResults-pane,.emcc-google-attribution',target).forEach(c=>c.style.setProperty('display','none','important'));
@@ -4256,7 +4257,7 @@ function drawReportMap(c,captured,x,y,focused=false){
  if(credit){const cw=MAPW*.56,ls=wrapReport(c,credit,cw-12,8.5,400,5),h=ls.length*10.5+7,cx=x+MAPW-cw-3,cy=y+MAPH-h-3;rect(c,cx,cy,cw,h,0,'#FFFFFFF0',null);ls.forEach((v,k)=>text(c,v,cx+6,cy+8+k*10.5,8.5,rSub));}
 }
 function defaultReportEdits(data){
- return {title:'แผนที่แสดงข้อมูลสนับสนุนเหตุฉุกเฉิน',received:'',note:''};
+ return {title:'แผนที่สนับสนุนเหตุฉุกเฉิน',received:'',note:''};
 }
 
 function drawReportLegend(c,legend,x,y,cols,width,size=11.3){
@@ -4330,25 +4331,25 @@ function renderOverviewPaper(data,captured,edits,total){
   return {add,gap,line,row,custom,get height(){return h},draw:(x,y)=>ops.forEach(fn=>fn(x,y))};
  };
  const title=makeBlock();
- title.add(edits.title||'แผนที่แสดงข้อมูลสนับสนุนเหตุฉุกเฉิน',16.5,700,'center',3);
- title.gap(2);title.add(f?.name||data.selection?.name||data.origin,14,600,'center',3);
- if(f?.estate)title.add('นิคมฯ / ท่าเรือ '+f.estate,11.7,400,'center',3);
- title.add('จัดทำเมื่อ '+data.stamp+' น.',11.7,400,'center',2);
+ title.add(edits.title||'แผนที่สนับสนุนเหตุฉุกเฉิน',16.5,700,'center',3);
+ title.gap(2);title.add((f?'สถานประกอบการ : ':'จุดวิเคราะห์ : ')+(f?.name||data.selection?.name||data.origin),14,600,'center',3);
+ if(f?.estate)title.add('พื้นที่ : '+f.estate,11.7,400,'center',3);
+ title.add('จัดทำ : '+data.stamp+' น.',11.7,400,'center',2);
  const details=makeBlock();
- details.add('รายละเอียดเหตุการณ์',14,700);details.gap(1);
- details.add(data.incidentType+'  |  รัศมี '+data.km+' กิโลเมตร',12.4,600);
- details.add('พิกัด : '+data.coords,12.1);
- if(f?.registration)details.add('เลขทะเบียน : '+f.registration,11.9,400,'left',4);
- if(f?.parcel)details.add('เลขแปลง : '+f.parcel,11.9,400,'left',3);
- details.add('ข้อมูลรับแจ้ง : '+(edits.received||'ยังไม่ระบุ'),11.9,400,'left',6);
+ details.add('ข้อมูลจุดเกิดเหตุ',14,700);details.gap(1);
+ details.add(data.incidentType+'  ·  รัศมีค้นหา '+data.km+' กม.',12.4,600);
+ details.add('พิกัด (ละติจูด, ลองจิจูด) : '+data.coords,12.1);
+ if(f?.registration)details.add('เลขทะเบียนโรงงาน : '+f.registration,11.9,400,'left',4);
+ if(f?.parcel)details.add('เลขแปลงที่ดิน : '+f.parcel,11.9,400,'left',3);
+ details.add('รายละเอียดรับแจ้ง : '+(edits.received||'ยังไม่ระบุ'),11.9,400,'left',6);
  if(data.chemical)details.add(data.chemical,11.9,400,'left',6);
  details.line();details.add('สภาพอากาศ',13.2,700);
  const wind=riskWindPresentation(captured.selection||{},true),weather=captured.selection?.weather;
  const fresh=weather&&Date.now()-weather.time<=riskWindFreshMs&&weather.time-Date.now()<300000?weather:null;
  const temp=Number.isFinite(fresh?.temperature)?fresh.temperature.toFixed(1)+' °C':'—',rh=Number.isFinite(fresh?.humidity)?Math.round(fresh.humidity)+' %':'—';
  details.add((fresh?.condition||'ไม่มีข้อมูลสภาพท้องฟ้าล่าสุด')+'  |  อุณหภูมิ '+temp+'  |  ความชื้น '+rh,11.9,400);
- details.add(wind.speed?((wind.fromName?'ลมจาก '+wind.fromName+(wind.toName?' ไป '+wind.toName:''):wind.head)+' · '+wind.speed):'ไม่มีข้อมูลลมล่าสุด',11.9,500,'left',4);
- details.add(fresh?'Open-Meteo '+riskWindLabelTime.format(fresh.time)+' น.':wind.speed?wind.source:'Open-Meteo · ข้อมูลไม่พร้อม',10.7,400);
+ if(wind.speed){details.add(wind.fromName?'ลมพัดจาก '+wind.fromName+(wind.toName?' → '+wind.toName:''):wind.head,11.9,500,'left',3);details.add('ความเร็วลม : '+wind.speed,11.9,500);}else details.add('ยังไม่มีข้อมูลลมล่าสุด',11.9,400);
+ details.add(fresh?'แบบจำลอง Open-Meteo ณ '+riskWindLabelTime.format(fresh.time)+' น.':wind.speed?wind.source:'Open-Meteo · ข้อมูลไม่พร้อม',10.7,400);
  const legendBlock=makeBlock();
  legendBlock.add('คำอธิบายสัญลักษณ์',14,700);legendBlock.gap(2);
  const legend=supportMapLegend(captured),cols=2,lgap=6,lcw=(iw-lgap)/2,legSize=11.7,lrows=Math.ceil(legend.length/cols);
@@ -4356,7 +4357,7 @@ function renderOverviewPaper(data,captured,edits,total){
   const ls=[];
   for(let col=0;col<cols;col++){
    const e=legend[row+col*lrows];if(!e)continue;
-   const label=e.label.replace(/^จุดเกิดเหตุ \/ จุดวิเคราะห์$/,'จุดวิเคราะห์เหตุ').replace(/^ขอบเขตนิคมอุตสาหกรรม$/,'ขอบเขตนิคมฯ').replace(/^ตำแหน่ง(?=ผู้ประกอบการ|โรงพยาบาล|สถานีดับเพลิง|สถานีตำรวจ|ชุมชน|โรงเรียน|สำนักงานนิคมฯ)/,'');
+   const label=e.label.replace(/^แนวลมจำลอง$/,'ทิศทางลม (แบบจำลอง)').replace(/^จุดความร้อนควรตรวจสอบ$/,'จุดความร้อนเฝ้าระวัง').replace(/^แผ่นดินไหว · ขนาดวงตาม M$/,'แผ่นดินไหว (วงตามขนาด M)').replace(/^จุดเกิดเหตุ \/ จุดวิเคราะห์$/,'จุดวิเคราะห์เหตุ').replace(/^ขอบเขตนิคมอุตสาหกรรม$/,'ขอบเขตนิคมฯ').replace(/^ตำแหน่ง(?=ผู้ประกอบการ|โรงพยาบาล|สถานีดับเพลิง|สถานีตำรวจ|ชุมชน|โรงเรียน|สำนักงานนิคมฯ)/,'');
    ls.push({e,col,lines:wrapReport(c,label,lcw-24,legSize,400,3)});
   }
   const rowH=Math.max(18,...ls.map(a=>a.lines.length*(legSize+1.8)+2));
@@ -4365,26 +4366,26 @@ function renderOverviewPaper(data,captured,edits,total){
    u.lines.forEach((v,j)=>text(c,v,xx+23,yy+(j-(u.lines.length-1)/2)*(legSize+1.8),legSize,black,400));}
   });
  }
+ legendBlock.gap(2);legendBlock.add('วงกลมที่มีตัวเลข = จำนวนรายการที่รวมไว้ใกล้กัน',10.8,400,'left',2);
  const summary=makeBlock();
- summary.add('สรุปข้อมูลสนับสนุนในรัศมี '+data.km+' กม.',14,700);summary.gap(2);
- const totalFactory=data.factoryUnavailable?'ไม่พร้อม':fmt(data.factories.length)+' รายชื่อ';
- summary.row('โรงงานในทะเบียน e-PP',totalFactory,12.1);
- if(!data.factoryUnavailable&&data.unnamed)summary.add('ไม่ระบุชื่อ '+fmt(data.unnamed)+' รายการ',11.1);
+ summary.add('ข้อมูลที่พบในรัศมี '+data.km+' กม.',14,700);summary.gap(2);
+ const totalFactory=data.factoryUnavailable?'ข้อมูลไม่พร้อม':fmt(data.factories.length)+' รายการ';
+ summary.row('โรงงานที่ระบุชื่อได้ (e-PP)',totalFactory,12.1);
+ if(!data.factoryUnavailable&&data.unnamed)summary.add('อีก '+fmt(data.unnamed)+' รายการไม่ระบุชื่อ (ไม่นับรวมข้างต้น)',11.1);
  summary.line();
- const sgap=8,sw=(iw-sgap)/2,sc=[makeBlock(sw),makeBlock(sw)],specs=reportSupportSpecs;
- const shortLabels={waterWatch:'เฝ้าระวังระดับน้ำ',office:'สำนักงานนิคมฯ',hydrant:'หัวจ่ายดับเพลิง',cctv:'CCTV'};
+ const sgap=14,sw=(iw-sgap)/2,sc=[makeBlock(sw),makeBlock(sw)],specs=reportSupportSpecs;
+ const shortLabels={waterWatch:'เฝ้าระวังระดับน้ำ',office:'สำนักงานนิคมฯ',hydrant:'หัวจ่ายน้ำดับเพลิง',cctv:'กล้อง CCTV',aqm:'อากาศ (AQMs)',wqm:'น้ำ (WQMs)',cem:'ปล่อง (CEMs)'};
  specs.forEach(([key,label,unit],i)=>{
   const g=data.support.find(z=>z.key===key),v=(!g||g.value==='—')?'ไม่พร้อม':g.value+' '+unit;
   sc[Math.floor(i/6)].row(shortLabels[key]||label,v,11.8);
  });
- summary.custom(Math.max(...sc.map(a=>a.height)),(x,y)=>{sc[0].draw(x,y);sc[1].draw(x+sw+sgap,y)});
- summary.line();summary.add('หน่วยสนับสนุนใกล้ที่สุด',12.7,700);
- for(const [key,label] of [['fire','ดับเพลิง'],['hospital','โรงพยาบาล'],['police','ตำรวจ']]){
+ const countH=Math.max(...sc.map(a=>a.height));summary.custom(countH,(x,y)=>{sc[0].draw(x,y);sc[1].draw(x+sw+sgap,y);c.save();c.strokeStyle=soft;c.lineWidth=.7;c.beginPath();c.moveTo(x+sw+sgap/2,y);c.lineTo(x+sw+sgap/2,y+countH);c.stroke();c.restore()});
+ summary.line();summary.add('หน่วยงานใกล้จุดเกิดเหตุที่สุด',12.7,700);
+ for(const [key,label] of [['fire','สถานีดับเพลิง'],['hospital','โรงพยาบาล'],['police','สถานีตำรวจ']]){
   const g=data.support.find(z=>z.key===key),found=data.supportRows.filter(r=>r.key===key&&Number.isFinite(r.distance)&&r.distance>=0&&r.distance<=data.km*1000).sort((a,b)=>a.distance-b.distance)[0];
-  const desc=found?found.name+' · '+distanceText(found.distance):(!g||g.value==='—'?'ข้อมูลไม่พร้อม':g.value==='0'?'ไม่พบในรัศมี':'ไม่พบระยะห่างที่ยืนยันได้');
-  summary.add(label+' : '+desc,11.7,400,'left',4);
+  if(found){summary.add(label+' : ห่าง '+distanceText(found.distance),11.7,600,'left',2);summary.add(found.name,11.7,400,'left',3);}else{const desc=(!g||g.value==='—'?'ข้อมูลไม่พร้อม':g.value==='0'?'ไม่พบในรัศมีค้นหา':'ไม่พบระยะห่างที่ยืนยันได้');summary.add(label+' : '+desc,11.7,400,'left',2);}
  }
- if(data.monitorSnapshot)summary.add(data.monitorSnapshot+' · ไม่ใช่ข้อมูลสด',10.7,400,'left',3);
+ if(data.monitorSnapshot)summary.add('สถานี e-Monitoring: '+data.monitorSnapshot+' (ไม่ใช่ข้อมูลสด)',10.7,400,'left',3);
  if(edits.note)summary.add('หมายเหตุ : '+edits.note,11.7,400,'left',5);
  const footer=makeBlock(),logo=captured.reportLogo;
  footer.custom(38,(x,y)=>{
@@ -4394,8 +4395,8 @@ function renderOverviewPaper(data,captured,edits,total){
   text(c,'(EMCC) การนิคมอุตสาหกรรมแห่งประเทศไทย',tx,y+25,10.9,black,600);
  });
  footer.add('ที่มาข้อมูล : GIS กนอ. / e-PP / e-Monitoring / Open-Meteo',10.3,400,'left',3);
- footer.add('ระยะทางเส้นตรง · รัศมีค้นหาข้อมูลไม่ใช่ขอบเขตอันตราย',10.3,400,'left',3);
- footer.add('ตรวจสอบเหตุและความพร้อมหน่วยงานก่อนนำไปใช้',10.3,400,'left',2);
+ footer.add('ระยะห่างวัดเป็นเส้นตรง · รัศมีนี้ใช้ค้นหาข้อมูล ไม่ใช่พื้นที่อันตราย',10.3,400,'left',3);
+ footer.add('โปรดตรวจสอบเหตุและความพร้อมของหน่วยงานก่อนใช้งาน',10.3,400,'left',2);
  const blocks=[title,details,legendBlock,summary,footer],padding=7,gutter=7,totalH=blocks.reduce((n,b)=>n+b.height,0),available=MAPH-(blocks.length-1)*gutter-2*padding*blocks.length;
  const scale=Math.min(1,available/totalH);
  // Keep every section inside its own thin map-layout frame; equalize spare vertical space.
