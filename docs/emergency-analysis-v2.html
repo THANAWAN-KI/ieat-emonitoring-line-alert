@@ -3934,7 +3934,7 @@ if(!window.L){$('mapLoading').textContent='เครื่องมือแผ�
 const q=(s,p=document)=>p.querySelector(s),qa=(s,p=document)=>[...p.querySelectorAll(s)],txt=(s,p=document)=>q(s,p)?.textContent.trim()||'—';
 const num=v=>/^\d[\d,]*(?:\.\d+)?%?$/.test(String(v).trim())?Number(String(v).replace(/[,%]/g,'')):null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),paint=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-const W=864,H=1222,M=24,G=16,CONTENT=W-M*2,MAPW=816,MAPH=548,OUTPUT_SCALE=4;
+const W=864,H=1222,M=24,G=16,CONTENT=W-M*2,MAPW=816,MAPH=1080,OUTPUT_SCALE=4;
 const ink='#242B31',muted='#657078',line='#E8ECEE',green='#477C18',yellow='#8D6A06',red='#B50909',blue='#365D88';
 const colors={twelve:['#579EAF','#255A68','#DAEEF2'],psm:['#84952F','#4C5A1C','#EEF3D8'],fire:['#DE581C','#8B3017','#FCE1D3']};
 function takeData(){
@@ -3967,7 +3967,7 @@ async function captureMap(){
   if(gl?.setPixelRatio){try{gl.setPixelRatio(OUTPUT_SCALE);}catch(e){console.warn('Report vector pixel ratio',e);}}
   for(const [k,v] of Object.entries({position:'fixed',top:'0',left:'0',right:'auto',bottom:'auto',width:MAPW+'px',height:MAPH+'px','min-height':MAPH+'px','max-height':MAPH+'px','min-width':MAPW+'px','max-width':MAPW+'px','z-index':'2147483646','pointer-events':'none','border-radius':'0','margin':'0'}))set(k,v);
   await paint();map.invalidateSize({pan:false,animate:false});
-  if(radiusVisualScope?.bounds)map.fitBounds(radiusVisualScope.bounds,{paddingTopLeft:[34,20],paddingBottomRight:[34,24],animate:false});else map.fitBounds(bounds,{padding:[8,8],animate:false,maxZoom:zoom});
+  if(radiusVisualScope?.bounds)map.fitBounds(radiusVisualScope.bounds,{paddingTopLeft:[34,28],paddingBottomRight:[34,490],animate:false});else map.fitBounds(bounds,{padding:[8,8],animate:false,maxZoom:zoom});
   if(cpu&&map.hasLayer(cpu))cpu.redraw();
   gl?.triggerRepaint?.();
   await paint();await wait(900);
@@ -4216,102 +4216,82 @@ function drawSupportOverview(c,data,captured){
 }
 function renderOverviewPaper(data,captured,edits,total){
  const {out,c}=reportPaper(),f=data.selection?.factory;
- const navy='#183E58',accent='#286E80',edge='#D9E3E5',soft='#F2F7F8',ink2='#253039';
+ const black='#202020',grey='#4A4F51',rule='#313638',thin='#C6CBCB';
  const title=edits.title||'รายงานสรุปแผนที่ความเสี่ยงเหตุฉุกเฉิน';
- const logo=captured.reportLogo,hasLogo=!!(logo?.naturalWidth&&logo.naturalHeight);
- const titleX=M+(hasLogo?75:0),titleLines=wrapReport(c,title,W-M-titleX,22,700,2);
- const nameLines=wrapReport(c,(f?.name||data.selection?.name||data.origin),CONTENT-24,17,700,2);
- const idParts=[f?.estate?'นิคมฯ / ท่าเรือ: '+f.estate:'',f?.registration?'ทะเบียน: '+f.registration:'',f?.parcel?'แปลง: '+f.parcel:''].filter(Boolean);
- const identity=idParts.length?wrapReport(c,idParts.join('   |   '),CONTENT-24,12.5,400,3):[];
- const infoLines=wrapReport(c,'ข้อมูลรับแจ้ง: '+(edits.received||'ยังไม่ระบุ'),CONTENT-24,12.5,400,3);
- const chemLines=data.chemical?wrapReport(c,data.chemical,CONTENT-24,12.1,400,3):[];
- const notes=edits.note?wrapReport(c,'หมายเหตุ: '+edits.note,CONTENT-24,12.3,400,3):[];
- const monitorNote=data.monitorSnapshot?wrapReport(c,data.monitorSnapshot+' · ไม่ใช่ข้อมูลสด',CONTENT-24,11.7,400,2):[];
- const leg=supportMapLegend(captured),cols=leg.length>20?5:4,legRows=Math.ceil(leg.length/cols),legStep=21;
- const topH=Math.max(65,28+titleLines.length*26);
- const infoH=16+nameLines.length*21+identity.length*16+23+infoLines.length*16+chemLines.length*15+12;
- const legendH=25+legRows*legStep+7;
- const panelsH=151,countsH=132,extrasH=(notes.length+monitorNote.length)*15;
- const bodyH=topH+10+infoH+10+MAPH+10+legendH+12+panelsH+12+countsH+extrasH+9;
- // For unusually long incident text, scale the entire composition uniformly; never stretch or crop the map.
- const scale=Math.min(1,(H-72-18)/bodyH);
- c.save();c.translate((W-W*scale)/2,18);c.scale(scale,scale);
- let y=0;
- if(hasLogo){const ratio=Math.min(60/logo.naturalWidth,60/logo.naturalHeight);c.drawImage(logo,M+3,(topH-logo.naturalHeight*ratio)/2,logo.naturalWidth*ratio,logo.naturalHeight*ratio)}
- text(c,'การนิคมอุตสาหกรรมแห่งประเทศไทย  |  EMCC',titleX,11,12.7,accent,700);
- titleLines.forEach((v,i)=>text(c,v,titleX,34+i*26,22,navy,700));
- y=topH;reportLine(c,M,y,CONTENT,accent);y+=10;
- rect(c,M,y,CONTENT,infoH,5,'#FFFFFF',edge);
- const xx=M+12;
- text(c,'สถานประกอบการ / จุดวิเคราะห์',xx,y+13,11.7,accent,600);
- let yy=y+31;
- nameLines.forEach((v,i)=>text(c,v,xx,yy+i*21,17,navy,700));yy+=nameLines.length*21;
- identity.forEach((v,i)=>text(c,v,xx,yy+i*16,12.5,ink2));yy+=identity.length*16;
- // Make the hazard and radius independently scannable, with coordinates and timestamp on the right.
- text(c,'ประเภทเหตุ: '+data.incidentType,xx,yy,13.1,ink2,600);
- text(c,'รัศมี: '+data.km+' กม.',xx+254,yy,13.1,accent,700);
- text(c,'พิกัด: '+data.coords,W-M-12,yy,12.5,ink2,500,'right');
- yy+=23;
- infoLines.forEach((v,i)=>text(c,v,xx,yy+i*16,12.5,ink2));yy+=infoLines.length*16;
- chemLines.forEach((v,i)=>text(c,v,xx,yy+i*15,12.1,ink2));y+=infoH+10;
- // Full-width landscape map, drawn at the exact captured aspect ratio.
- drawReportMap(c,captured,M,y,false);y+=MAPH+10;
- rect(c,M,y,CONTENT,legendH,5,soft,edge);
- text(c,'คำอธิบายสัญลักษณ์บนแผนที่',M+12,y+12,12.4,navy,700);
- const colW=(CONTENT-24)/cols;
- for(let i=0;i<leg.length;i++){
-  const e=leg[i],lx=M+12+(i%cols)*colW,ly=y+31+Math.floor(i/cols)*legStep;
-  drawReportLegend(c,[{...e,label:''}],lx,ly,1,colW,10.7);
-  const lines=wrapReport(c,e.label,colW-29,11,400,2);
-  lines.forEach((v,j)=>text(c,v,lx+27,ly+(j-(lines.length-1)/2)*10.5,11,ink2));
- }
- y+=legendH+12;
- const gap=12,lw=318,rw=CONTENT-lw-gap,rx=M+lw+gap;
- rect(c,M,y,lw,panelsH,5,'#FFFFFF',edge);rect(c,rx,y,rw,panelsH,5,'#FFFFFF',edge);
- rect(c,M,y,lw,28,5,soft,null);rect(c,rx,y,rw,28,5,soft,null);
- text(c,'สภาพอากาศ ณ จุดวิเคราะห์',M+12,y+14,14,navy,700);
- text(c,'หน่วยสนับสนุนใกล้ที่สุด',rx+12,y+14,14,navy,700);
+ const titleLines=wrapReport(c,title,CONTENT-116,21,700,2);
+ const logo=captured.reportLogo;
+ // Conventional GIS map sheet: thin black neatline, centered title, full portrait map.
+ if(logo?.naturalWidth&&logo.naturalHeight){const ratio=Math.min(49/logo.naturalWidth,49/logo.naturalHeight);c.drawImage(logo,M+4,17,logo.naturalWidth*ratio,logo.naturalHeight*ratio);}
+ titleLines.forEach((s,i)=>text(c,s,W/2,titleLines.length===1?31:23+i*24,21,black,700,'center'));
+ text(c,'ศูนย์เฝ้าระวังและควบคุมคุณภาพสิ่งแวดล้อม (EMCC)  |  '+data.stamp,W/2,60,12,grey,500,'center');
+ const mapY=74;drawReportMap(c,captured,M,mapY,false);
+ rect(c,M,mapY,MAPW,MAPH,0,null,rule);
+ // The live map capture reserves the lower area for these white cartographic insets.
+ // The incident and entire analysis radius stay above the inset band.
+ const bottom=mapY+MAPH-58;
+ const lx=M+10,lw=298,rx=lx+lw+10,rw=W-M-10-rx;
+ const legend=supportMapLegend(captured);
+ const lc=legend.length>18?2:1,legCol=(lw-20)/lc,rows=Math.ceil(legend.length/lc);
+ const slot=Math.min(lc===1?22:28, (400-44)/Math.max(1,rows)),legSize=lc===1?13:Math.min(11.6,(slot-2)/2);
+ const legendH=32+rows*slot+10,legendY=bottom-legendH;
+ rect(c,lx,legendY,lw,legendH,0,'#FFFFFF',rule);
+ text(c,'สัญลักษณ์',lx+10,legendY+15,15,black,700);
+ reportLine(c,lx+10,legendY+28,lw-20,thin);
+ legend.forEach((e,i)=>{
+  // Fill columns downwards, like the reference legend.
+  const col=Math.floor(i/rows),r=i%rows,x=lx+10+col*legCol,y=legendY+34+r*slot+slot/2;
+  drawReportLegend(c,[{...e,label:''}],x,y,1,legCol,legSize);
+  const ls=wrapReport(c,e.label,legCol-24,legSize,400,lc===1?1:2);
+  ls.forEach((v,j)=>text(c,v,x+24,y+(j-(ls.length-1)/2)*(legSize+1.5),legSize,black));
+ });
+ // The summary is a single plain white inset with distinct typography, not stacked dashboard cards.
+ const iw=rw-24,commands=[];let sy=0;
+ // Store absolute offsets so dynamic content is measured before painting.
+ const add=(s,size=13,weight=400,color=black,max=iw,limit=8)=>{
+  const lines=wrapReport(c,s,max,size,weight,limit);const step=size+5.2;
+  for(const value of lines){const off=sy+step/2;commands.push((x,y)=>text(c,value,x,y+off,size,color,weight));sy+=step;}
+ };
+ const section=(s)=>{sy+=7;const off=sy;commands.push((x,y)=>reportLine(c,x,y+off,iw,thin));sy+=5;add(s,14.5,700);};
+ add('สรุปข้อมูลจุดเกิดเหตุ',16,700);sy+=2;
+ add(f?.name||data.selection?.name||data.origin,15,700,black,iw,3);
+ const id=[f?.estate?'นิคมฯ / ท่าเรือ: '+f.estate:'',f?.registration?'ทะเบียน: '+f.registration:'',f?.parcel?'แปลง: '+f.parcel:''].filter(Boolean);
+ if(id.length)add(id.join('  |  '),12.4,400,black,iw,4);
+ add('ประเภทเหตุ: '+data.incidentType+'  |  รัศมี '+data.km+' กม.',13,600);
+ add('พิกัด '+data.coords,12.4,400);
+ add('ข้อมูลรับแจ้ง: '+(edits.received||'ยังไม่ระบุ'),12.5,400,black,iw,5);
+ if(data.chemical)add(data.chemical,12.5,400,black,iw,5);
+ section('สภาพอากาศ');
  const wind=riskWindPresentation(captured.selection||{},true),weather=captured.selection?.weather;
  const fresh=weather&&Date.now()-weather.time<=riskWindFreshMs&&weather.time-Date.now()<300000?weather:null;
- const weatherText=fresh?.condition||'ไม่มีข้อมูลสภาพท้องฟ้าล่าสุด';
- text(c,fit(c,weatherText,lw-24,13.2,600),M+12,y+44,13.2,ink2,600);
  const temp=Number.isFinite(fresh?.temperature)?fresh.temperature.toFixed(1)+' °C':'—',rh=Number.isFinite(fresh?.humidity)?Math.round(fresh.humidity)+' %':'—';
- text(c,'อุณหภูมิ '+temp,M+12,y+65,13,ink2);
- text(c,'ความชื้น '+rh,M+lw-12,y+65,13,ink2,400,'right');
- reportLine(c,M+12,y+77,lw-24,edge);
- const from=wind.speed?(wind.fromName?'จาก '+wind.fromName+(wind.toName?' → '+wind.toName:''):wind.head):'ไม่มีข้อมูลลมล่าสุด';
- const wl=wrapReport(c,from,lw-24,12.1,500,2);wl.forEach((v,i)=>text(c,v,M+12,y+89+i*15,12.1,ink2,500));
- if(wind.speed)text(c,'ความเร็วลม '+wind.speed,M+12,y+121,13,accent,700);
+ add((fresh?.condition||'ไม่มีข้อมูลสภาพท้องฟ้าล่าสุด')+'  |  '+temp+'  |  ความชื้น '+rh,12.5);
+ add(wind.speed?((wind.fromName?'ลมจาก '+wind.fromName+(wind.toName?' ไป '+wind.toName:''):wind.head)+' · '+wind.speed):'ไม่มีข้อมูลลมล่าสุด',12.5,600,black,iw,3);
  const wt=fresh?'Open-Meteo · '+riskWindLabelTime.format(fresh.time)+' น.':wind.speed?wind.source:'Open-Meteo · ข้อมูลไม่พร้อม';
- text(c,fit(c,wt,lw-24,10.7),M+12,y+140,10.7,rSub);
- for(const [i,[key,label]] of [['fire','สถานีดับเพลิง'],['hospital','โรงพยาบาล'],['police','สถานีตำรวจ']].entries()){
-  const ty=y+34+i*38,g=data.support.find(z=>z.key===key);
-  const found=data.supportRows.filter(r=>r.key===key&&Number.isFinite(r.distance)&&r.distance>=0&&r.distance<=data.km*1000).sort((a,b)=>a.distance-b.distance)[0];
-  const e=captured.summaryIcons?.find(z=>z.key===key);if(e){c.save();c.translate(rx+12,ty+7);c.scale(.78,.78);drawLegendIcon(c,e,0,0);c.restore()}
-  text(c,label,rx+34,ty+7,12.1,accent,700);
-  if(found)text(c,distanceText(found.distance),rx+rw-12,ty+7,13.2,navy,700,'right');
-  const name=found?.name||(g?.value==='—'||!g?'ข้อมูลต้นทางไม่พร้อม':g.value==='0'?'ไม่พบข้อมูลในรัศมี':'ไม่พบระยะห่างที่ยืนยันได้');
-  text(c,fit(c,name,rw-46,12.6,500),rx+34,ty+24,12.6,ink2,500);
-  if(i<2)reportLine(c,rx+12,ty+34,rw-24,edge);
- }
- y+=panelsH+12;
- rect(c,M,y,CONTENT,countsH,5,'#FFFFFF',edge);rect(c,M,y,CONTENT,28,5,soft,null);
- text(c,'ภาพรวมข้อมูลภายในรัศมี '+data.km+' กม.',M+12,y+14,14,navy,700);
- const fac=data.factoryUnavailable?'ไม่พร้อม':fmt(data.factories.length)+' รายชื่อ'+(data.unnamed?' (+ '+fmt(data.unnamed)+' ไม่ระบุชื่อ)':'');
- text(c,'โรงงาน e-PP: '+fac,W-M-12,y+14,13,accent,700,'right');
- const cells=(CONTENT-24)/3;
+ add(wt,11,400,grey);
+ section('ข้อมูลสนับสนุนในรัศมี '+data.km+' กม.');
+ const fac=data.factoryUnavailable?'ข้อมูลไม่พร้อม':fmt(data.factories.length)+' รายชื่อ'+(data.unnamed?' (+ '+fmt(data.unnamed)+' ไม่ระบุชื่อ)':'');
+ add('โรงงานในทะเบียน e-PP: '+fac,13,700);
+ const cw=iw/2;
  reportSupportSpecs.forEach(([key,label,unit],i)=>{
-  const cx=M+12+(i%3)*cells,cy=y+42+Math.floor(i/3)*25,g=data.support.find(z=>z.key===key);
-  const v=(!g||g.value==='—')?'ไม่พร้อม':g.value+' '+unit;
-  text(c,fit(c,label,cells-94,12.3,500),cx,cy,12.3,ink2,500);
-  text(c,fit(c,v,82,12.9,700),cx+cells-8,cy,12.9,accent,700,'right');
-  if(i<9)reportLine(c,cx,cy+12,cells-8,edge);
- });
- y+=countsH+9;
- for(const line of monitorNote){text(c,line,M+12,y,11.7,rSub);y+=15}
- for(const line of notes){text(c,line,M+12,y,12.3,ink2);y+=15}
- c.restore();
- text(c,'ตรวจสอบเหตุและความพร้อมหน่วยงานก่อนเผยแพร่ · ระยะทางเส้นตรง · รัศมีค้นหาข้อมูลไม่ใช่ขอบเขตอันตราย',M,H-60,11.2,rSub,600);
+  const g=data.support.find(z=>z.key===key),v=(!g||g.value==='—')?'ไม่พร้อม':g.value+' '+unit;
+  const off=sy+Math.floor(i/2)*18+9,j=i%2;
+  commands.push((x,y)=>{
+   const ox=x+j*cw; text(c,fit(c,label,cw-78,12.2),ox,y+off,12.2,black);
+   text(c,fit(c,v,73,12.2,600),ox+cw-8,y+off,12.2,black,600,'right');
+  });
+ });sy+=Math.ceil(reportSupportSpecs.length/2)*18;
+ section('หน่วยสนับสนุนใกล้ที่สุด');
+ for(const [key,label] of [['fire','ดับเพลิง'],['hospital','โรงพยาบาล'],['police','ตำรวจ']]){
+  const g=data.support.find(z=>z.key===key),found=data.supportRows.filter(r=>r.key===key&&Number.isFinite(r.distance)&&r.distance>=0&&r.distance<=data.km*1000).sort((a,b)=>a.distance-b.distance)[0];
+  const desc=found?found.name+' · '+distanceText(found.distance):(!g||g.value==='—'?'ข้อมูลต้นทางไม่พร้อม':g.value==='0'?'ไม่พบในรัศมี':'ไม่พบระยะห่างที่ยืนยันได้');
+  add(label+': '+desc,12.1,400,black,iw,3);
+ }
+ if(data.monitorSnapshot)add(data.monitorSnapshot+' · ไม่ใช่ข้อมูลสด',11.2,400,grey,iw,2);
+ if(edits.note)add('หมายเหตุ: '+edits.note,12.1,400,black,iw,4);
+ const s=Math.min(1,396/(sy+8)),panelH=sy*s+20,panelY=bottom-panelH;
+ rect(c,rx,panelY,rw,panelH,0,'#FFFFFF',rule);
+ c.save();c.translate(rx+12,panelY+10);c.scale(s,s);commands.forEach(fn=>fn(0,0));c.restore();
+ text(c,'ระยะทางเส้นตรง · รัศมีค้นหาข้อมูลไม่ใช่ขอบเขตอันตราย · ตรวจสอบความพร้อมก่อนเผยแพร่',M,H-54,11.7,black,500);
  reportFooter(c,data,1,1,'ที่มา: GIS กนอ. / e-PP / e-Monitoring / Open-Meteo · '+data.stamp);
  return out;
 }
