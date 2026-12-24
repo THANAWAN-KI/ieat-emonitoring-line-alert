@@ -4243,7 +4243,7 @@ function renderOverviewPaper(data,captured,edits,total){
  legend.forEach((e,i)=>{
   const col=Math.floor(i/rows),row=i%rows,x=lx+10+col*legCol,y=legendY+30+row*slot+slot/2;
   drawReportLegend(c,[{...e,label:''}],x,y,1,legCol,legSize);
-  const label=e.label.replace(/^ตำแหน่ง(?=โรงพยาบาล|สถานีดับเพลิง|สถานีตำรวจ|ชุมชน|โรงเรียน|สำนักงานนิคมฯ)/,'');
+  const label=e.label.replace(/^จุดเกิดเหตุ \/ จุดวิเคราะห์$/,'จุดวิเคราะห์เหตุ').replace(/^ขอบเขตนิคมอุตสาหกรรม$/,'ขอบเขตนิคมฯ').replace(/^ตำแหน่ง(?=ผู้ประกอบการ|โรงพยาบาล|สถานีดับเพลิง|สถานีตำรวจ|ชุมชน|โรงเรียน|สำนักงานนิคมฯ)/,'');
   const ls=wrapReport(c,label,legCol-26,legSize,400,lc===1?1:2);
   ls.forEach((v,j)=>text(c,v,x+24,y+(j-(ls.length-1)/2)*(legSize+1.2),legSize,black));
  });
@@ -4290,7 +4290,7 @@ function renderOverviewPaper(data,captured,edits,total){
   left.add(label+' : '+desc,12.1,400,4);
  }
  right.heading('สรุปข้อมูลในรัศมี '+data.km+' กม.');
- const fac=data.factoryUnavailable?'ไม่พร้อม':fmt(data.factories.length)+' แห่ง';
+ const fac=data.factoryUnavailable?'ไม่พร้อม':fmt(data.factories.length)+' รายชื่อ';
  right.pair('โรงงานในทะเบียน e-PP',fac);
  if(!data.factoryUnavailable&&data.unnamed)right.add('ไม่ระบุชื่อ '+fmt(data.unnamed)+' รายการ',11.7);
  for(const [key,label,unit] of reportSupportSpecs){
@@ -4315,7 +4315,7 @@ function renderOverviewPaper(data,captured,edits,total){
  text(c,'หมายเหตุ : ระยะทางเส้นตรง รัศมีค้นหาข้อมูลไม่ใช่ขอบเขตอันตราย ควรตรวจสอบเหตุและความพร้อมก่อนใช้งาน',M,H-55,11.2,black,400);
  reportLine(c,M,H-46,CONTENT,border);
  text(c,'ที่มาข้อมูล : GIS กนอ. / e-PP / e-Monitoring / Open-Meteo',M,H-33,11.4,black,400);
- text(c,'จัดทำโดย ศูนย์เฝ้าระวังและควบคุมคุณภาพสิ่งแวดล้อม (EMCC)',M,H-18,11.4,black,500);
+ text(c,fit(c,'จัดทำโดย ศูนย์เฝ้าระวังและควบคุมคุณภาพสิ่งแวดล้อม (EMCC) การนิคมอุตสาหกรรมแห่งประเทศไทย',CONTENT-126,11.4,500),M,H-18,11.4,black,500);
  const logo=captured.reportLogo;
  if(logo?.naturalWidth&&logo.naturalHeight){const ratio=Math.min(35/logo.naturalWidth,35/logo.naturalHeight);c.drawImage(logo,W-M-40, H-43,logo.naturalWidth*ratio,logo.naturalHeight*ratio);}
  text(c,'หน้า 1 / 1',W-M-48,H-20,11.4,black,400,'right');
