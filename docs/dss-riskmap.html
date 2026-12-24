@@ -3710,7 +3710,7 @@ function addDashboardMapTools(){
  })();
  function fillLegend(){if(active!=='legend')return;while(panel.children.length>1)panel.lastChild.remove();for(const d of overlays){if(!map.hasLayer(d.layer))continue;if(d.landUse){panel.append(node('strong',d.title));for(const [k,label] of Object.entries(planLabels)){const row=node('div','');row.className='risk-tool-legend-row';const sw=node('span','');sw.className='risk-tool-legend-swatch';sw.style.background=planPalette[k];sw.style.borderColor='#FFFFFF';row.append(sw,node('span',label));panel.append(row);}continue;}if(d.risk||d.boundary||d.local){const row=node('div','');row.className='risk-tool-legend-row';const sw=node('span','');sw.className='risk-tool-legend-swatch';sw.style.borderColor=d.risk?pinInk(markerKey(d)):d.boundary?'#7274BB':d.color;if(d.risk){sw.style.background='color-mix(in srgb, '+d.color+' 50%, #FFFFFF)';}if(d.boundary){sw.style.background='#A4A6E1';sw.style.boxShadow='none';}row.append(sw,node('span',d.title));panel.append(row);}else legendRow(markerKey(d),d.color,d.title+(d.generalFactory?' (ไม่พบธงเข้าข่าย)':''));}
  if(bufferLayer){const row=node('div','');row.className='risk-tool-legend-row';const sw=node('span','');sw.className='risk-tool-legend-swatch radius';row.append(sw,node('span','ขอบเขตรัศมีวิเคราะห์'));panel.append(row);panel.append(node('small','ตัวเลขบนหมุดคือจำนวนจุดรวมในบริเวณเดียวกัน กดหมุดเพื่อดูรายละเอียดแยกประเภท'));for(const k of ['hospital','fire','police','hydrant','community','school','waterWatch'])if(bufferResults.some(x=>x.key===k)){const d=overlays.find(x=>x.supportKey===k);if(d&&!map.hasLayer(d.layer))legendRow(k,d.color,d.title+' (ใกล้จุดวิเคราะห์)');}}
- watch.appendLegend();radar.appendLegend();window.emccVillageLayer?.appendLegend(panel);
+ watch.appendLegend();radar.appendLegend();window.emccVillageLayer?.appendLegend(panel);window.emccNearbyAppendLegend?.(panel);
  const contour=node('div','');contour.className='risk-tool-legend-row';const line=node('span','');line.className='risk-tool-legend-line';contour.append(line,node('span','เส้นชั้นความสูง 10 ม. (เมื่อเปิดและซูมถึงระดับที่แสดง)'));panel.append(contour);
  }
  function command(key){if(key==='base'){if(!openPanel(key,'แผนที่พื้นฐาน'))return;const select=node('select','');select.setAttribute('aria-label','แผนที่พื้นฐาน');for(const opt of $('basemap').options)select.append(new Option(opt.textContent,opt.value));select.value=$('basemap').value;select.onchange=()=>{$('basemap').value=select.value;$('basemap').dispatchEvent(new Event('change'));closePanel();};panel.append(select);}
@@ -3724,7 +3724,7 @@ function addDashboardMapTools(){
  else if(key==='elevation'){if(openPanel(key,'ระดับความสูง')){panel.hidden=true;elevation.open();}}
  else if(key==='measure'){if(active==='measure'){toggleMeasure(false);closePanel();return;}if(!openPanel(key,'วัดระยะทาง'))return;const start=node('button','เริ่มวัดใหม่'),finish=node('button','จบการวัด'),clear=node('button','ล้างเส้น');for(const b of [start,finish,clear])b.type='button';start.onclick=()=>{pts=[];measureLayer.clearLayers();toggleMeasure(true);updateMeasure();};finish.onclick=()=>{toggleMeasure(false);updateMeasure();};clear.onclick=()=>{pts=[];measureLayer.clearLayers();toggleMeasure(false);updateMeasure();};measurementText=node('p','');panel.append(measurementText,start,finish,clear);if(!pts.length)toggleMeasure(true);updateMeasure();}
  }
- control.onAdd=()=>{const root=node('div','');root.className='risk-map-quick-tools';const stack=node('div','');stack.className='risk-map-tool-stack';const definitions=[['base','แผนที่พื้นฐาน'],['full','แผนที่เต็มหน้า'],['places','สถานที่ใกล้เคียง (Google Maps)'],['legend','คำอธิบายสัญลักษณ์'],['home','มุมมองเริ่มต้น'],['compass','เข็มทิศ'],['measure','วัดระยะทาง'],['elevation','ระดับความสูง'],['watch','เฝ้าระวังสถานการณ์ล่าสุด'],['radar','เรดาร์ฝน']];for(const [key,label] of definitions){const b=node('button','');b.type='button';b.className='emcc-map-control risk-map-quick-btn';b.dataset.quickTool=key;b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-expanded','false');b.innerHTML='<svg viewBox="0 0 24 24" data-emcc-glyph fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+paths[key]+'</svg>';b.onclick=()=>command(key);buttons[key]=b;stack.append(b);}panel=node('div','');panel.className='risk-map-quick-panel';panel.hidden=true;root.append(stack,panel);L.DomEvent.disableClickPropagation(root);L.DomEvent.disableScrollPropagation(root);return root;};control.addTo(map);$('coverageMap').classList.add('risk-has-quick-tools');
+ control.onAdd=()=>{const root=node('div','');root.className='risk-map-quick-tools';const stack=node('div','');stack.className='risk-map-tool-stack';const definitions=[['base','แผนที่พื้นฐาน'],['full','แผนที่เต็มหน้า'],['places','สถานที่ใกล้เคียง'],['legend','คำอธิบายสัญลักษณ์'],['home','มุมมองเริ่มต้น'],['compass','เข็มทิศ'],['measure','วัดระยะทาง'],['elevation','ระดับความสูง'],['watch','เฝ้าระวังสถานการณ์ล่าสุด'],['radar','เรดาร์ฝน']];for(const [key,label] of definitions){const b=node('button','');b.type='button';b.className='emcc-map-control risk-map-quick-btn';b.dataset.quickTool=key;b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-expanded','false');b.innerHTML='<svg viewBox="0 0 24 24" data-emcc-glyph fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+paths[key]+'</svg>';b.onclick=()=>command(key);buttons[key]=b;stack.append(b);}panel=node('div','');panel.className='risk-map-quick-panel';panel.hidden=true;root.append(stack,panel);L.DomEvent.disableClickPropagation(root);L.DomEvent.disableScrollPropagation(root);return root;};control.addTo(map);$('coverageMap').classList.add('risk-has-quick-tools');
  // Load watch points after the base dashboard begins; the user can turn each layer off.
  setTimeout(()=>watch.start(),1200);
  setTimeout(()=>radar.start(),1600);
@@ -3856,11 +3856,12 @@ async function captureMap(){
    const target=doc.getElementById('map');if(!target)return;
    target.style.setProperty('background','transparent','important');
    qa('.leaflet-control',target).forEach(c=>c.style.setProperty('display','none','important'));
-   qa('.leaflet-tile-pane,.leaflet-riskReliefTerrain-pane,.leaflet-popup,.leaflet-tooltip,.rws-map-risk-tabs,.rws-map-summary-legend,.leaflet-googlePlacesResults-pane,.emcc-google-attribution',target).forEach(c=>c.style.setProperty('display','none','important'));
+   qa('.leaflet-tile-pane,.leaflet-riskReliefTerrain-pane,.leaflet-popup,.leaflet-tooltip,.rws-map-risk-tabs,.rws-map-summary-legend,.leaflet-googlePlacesResults-pane,.leaflet-emccOsmPlacesResults-pane,.emcc-google-attribution',target).forEach(c=>c.style.setProperty('display','none','important'));
    qa('canvas:not([data-html2canvas-ignore])',target).forEach((c,i)=>{if(!images[i])return;const im=doc.createElement('img');im.src=images[i];im.className=c.className;im.style.cssText=c.style.cssText;im.style.width=c.style.width||c.getBoundingClientRect().width+'px';im.style.height=c.style.height||c.getBoundingClientRect().height+'px';c.replaceWith(im);});
   }});
   baseCtx.setTransform(1,0,0,1,0,0);
   baseCtx.drawImage(overlayCanvas,0,0,canvas.width,canvas.height);
+  const nearbyLegend=window.emccNearbyDrawReport?.(baseCtx,map,OUTPUT_SCALE,actualW,actualH)||[];
   if(radiusVisualScope!==scopeAtCapture||baseRenderRevision!==baseAtCapture)throw Error('พื้นที่หรือแผนที่เปลี่ยนระหว่างสร้างรายงาน กรุณาส่งออกอีกครั้ง');
   if(!canvas.width||!canvas.height)throw Error('แผนที่ไม่มีภาพ');
   const ctx=canvas.getContext('2d'),samples=new Set();let dark=0,n=0;for(let y=1;y<12;y++)for(let x=1;x<20;x++){const p=ctx.getImageData(Math.floor(canvas.width*x/20),Math.floor(canvas.height*y/12),1,1).data;samples.add([p[0],p[1],p[2]].join(','));if(p[0]+p[1]+p[2]<40)dark++;n++;}
@@ -3872,6 +3873,7 @@ async function captureMap(){
   if(radiusVisualScope)legend.push({label:'ขอบเขตรัศมีวิเคราะห์',type:'radius',threshold:0});
   if(window.emccRiskWatchLegend)legend.push(...window.emccRiskWatchLegend());
   if(window.emccVillageLayer)legend.push(...window.emccVillageLayer.legend());
+  legend.push(...nearbyLegend);
   if(window.emccRiskRadarLegend)legend.push(...window.emccRiskRadarLegend());
   const provinceMode=q('#provinceRiskMode')?.value;
   if(['count','rate'].includes(provinceMode)&&legend.some(e=>e.type==='province')){const at=legend.findIndex(e=>e.type==='province');legend.splice(at,1,...provinceRiskLabels[provinceMode].map((label,i)=>({label:'จังหวัด: '+label,type:'provinceClass',color:provinceRiskPalette[i],threshold:0})));}
@@ -3879,7 +3881,7 @@ async function captureMap(){
   const point=map.latLngToContainerPoint(origin);
   const selection=chosen?.key===origin.map(n=>n.toFixed(6)).join(',')?{name:chosen.name,wind:chosen.wind}:{name:radiusWorkspaceArea(origin),wind:null};
   const scaleMetersPerPixel=map.distance(map.containerPointToLatLng([10,actualH-25]),map.containerPointToLatLng([110,actualH-25]))/100;
-  return {canvas,legend,zoom:map.getZoom(),point,selection,scaleMetersPerPixel,basemapName:q('#basemap')?.selectedOptions?.[0]?.textContent.trim()||'แผนที่พื้นฐานปัจจุบัน',attribution:el.querySelector('.leaflet-control-attribution')?.textContent.trim()||'',windObstacles:windMapObstacles(el),status:q('#status')?.textContent.trim()||''};
+  return {canvas,legend,zoom:map.getZoom(),point,selection,scaleMetersPerPixel,basemapName:q('#basemap')?.selectedOptions?.[0]?.textContent.trim()||'แผนที่พื้นฐานปัจจุบัน',attribution:(el.querySelector('.leaflet-control-attribution')?.textContent.trim()||'').replace(/\s*\|?\s*Google Maps — Places UI Kit/g,''),windObstacles:windMapObstacles(el),status:q('#status')?.textContent.trim()||''};
  }finally{
   try{
    reportTileRatio=0;L.Browser.retina=normalRetina;
@@ -4269,7 +4271,7 @@ html:not(.emcc-contour-maponly) body>#coverageMap.risk-map-expanded{position:fix
 @media(max-width:760px){html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main{padding:8px!important}html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main .safety-grid{grid-template-columns:minmax(0,1fr)!important}html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main .safety-map-panel{grid-column:1!important}html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main .risk-region-column .risk-region-picker{grid-template-rows:auto!important}html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main .risk-region-column .risk-region-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important}html:not(.emcc-contour-maponly) body[data-risk-view="gis"] main #coverageMap .map-wrap{height:65dvh!important;min-height:360px!important}#coverageMap .risk-map-header .safety-map-heading{font-size:13px!important}#riskFullMap{font-size:12px!important;padding:5px 7px!important}}
 html:not(.emcc-contour-maponly) #coverageMap .emcc-contour-notice{max-width:210px!important}
 </style>
-<script src="./riskmap-google-places.js?v=20261223-panel-6f1e103d"></script>
+<script src="./riskmap-nearby-places-20261224.js"></script>
 
 <style id="risk-rail-minimal">
 html.emcc-local-sidebar{--emcc-side-width:68px;--emcc-side-space:68px}
