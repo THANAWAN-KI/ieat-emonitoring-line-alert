@@ -3900,7 +3900,6 @@ function makeReport(data,captured){
  const out=document.createElement('canvas');out.width=W*OUTPUT_SCALE;out.height=H*OUTPUT_SCALE;
  const c=out.getContext('2d');c.scale(OUTPUT_SCALE,OUTPUT_SCALE);c.fillStyle='#FFF';c.fillRect(0,0,W,H);
  const reportInk='#20262D',sub='#505A61',edge='#CDD5D8',teal='#286E81';
- const counts=data.factoryUnavailable?'—':fmt(data.factories.length+data.unnamed);
  const riskNames={twelve:'12 ประเภท',psm:'PSM',fire:'อัคคีภัยสูง'};
  const box=(x,y,w,h,fill=null,stroke=edge)=>rect(c,x,y,w,h,0,fill,stroke);
  const mapY=81;
@@ -3936,11 +3935,8 @@ function makeReport(data,captured){
  if(!legend.length)text(c,'ไม่มีชั้นข้อมูลที่เปิดแสดง',M,ly+19,11.5,sub);
  const top=ly+Math.max(1,Math.ceil(legend.length/cols))*rh+18;
  reportLine(c,M,top,CONTENT,edge);
- const sw=418,rx=M+sw+G,rw=W-M-rx,cellW=(sw-12)/2,firstY=top+57;
- const rowH=Math.min(40,Math.floor((H-M-firstY)/6));
- text(c,'ข้อมูลสนับสนุนในรัศมี '+data.km+' กม.',M,top+15,16,reportInk,700);
- text(c,'จำนวนแยกตามประเภทข้อมูล',M,top+32,11.4,sub);
- if(data.monitorSnapshot)text(c,fit(c,'AQMs / WQMs / CEMs: '+data.monitorSnapshot,sw,10.5),M,top+46,10.5,sub);
+ const sw=418,rx=M+sw+G,rw=W-M-rx,cellW=(sw-12)/2,firstY=top+7;
+ const rowH=Math.min(46,Math.floor((H-M-firstY)/6));
  const icons=Object.fromEntries((captured.summaryIcons||[]).map(e=>[e.key,e]));
  const icon=(key,x,y)=>{const e=icons[key]||{key,type:'point',color:markerColors[key]};c.save();c.translate(x,y);c.scale(.85,.85);drawLegendIcon(c,e,0,0);c.restore();};
  const supportRows=reportSupportSpecs.map(([key,label,unit])=>({key,label,unit,value:data.support.find(x=>x.key===key)?.value??'—'}));
@@ -3953,10 +3949,7 @@ function makeReport(data,captured){
   text(c,fit(c,a.label,cellW-27-countW-6,12.6,650),x+25,mid,12.6,reportInk,650);
   text(c,count,x+cellW,mid,12.5,a.value==='—'?sub:reportInk,700,'right');
  });
- text(c,'รายชื่อโรงงานใกล้จุดวิเคราะห์',rx,top+15,15.5,reportInk,700);
  const factories=data.factories.slice(0,6);
- text(c,fit(c,data.factoryUnavailable?'ทะเบียน e-PP ไม่พร้อม':'ทะเบียน e-PP '+counts+' แห่ง · แสดง '+fmt(factories.length)+' รายชื่อใกล้ที่สุด',rw,11.2,600),rx,top+32,11.2,sub,600);
- text(c,'ชื่อโรงงาน · ระยะทางตรง · ประเภทความเสี่ยงที่พบ',rx,top+46,10.6,sub);
  if(!factories.length)text(c,fit(c,data.factoryUnavailable?'ไม่สามารถยืนยันรายชื่อโรงงานได้':'ไม่พบรายชื่อโรงงานที่ระบุชื่อ',rw,12),rx,firstY+12,12,sub);
  factories.forEach((a,i)=>{
   const y=firstY+i*rowH,keys=a.keys||[],mid=keys.length?y+10:y+rowH/2;reportLine(c,rx,y,rw,'#E4E8E9');icon('business',rx,mid);
