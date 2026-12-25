@@ -3135,16 +3135,60 @@ function setRiskIncidentPoint(lat,lng,label){
  $('riskIncidentCoords').textContent=incidentPoint.map(x=>x.toFixed(5)).join(', ');
 }
 
+// Resolve the selected establishment's estate from the actual registry, not from a nearby factory.
+function eaV2EstateName(v){const n=operatorValue(v);return n&&!/^(?:0+|ไม่ระบุในทะเบียน|ไม่มีชื่อ(?:นิคมฯ)?|ไม่พบข้อมูล(?:ในทะเบียน)?|ไม่อยู่ในนิคมฯ)$/i.test(n)?n:'';}
+function eaV2RegistrationSet(factory){return new Set(String(factory?.registration||'').split(/\s+\/\s+|\s*\|\s*/).map(validRadiusRegistration).filter(Boolean));}
+function eaV2UniqueEstate(values){
+ const found=new Map();for(const v of values){const n=eaV2EstateName(v),k=normalize(n);if(n&&k&&!found.has(k))found.set(k,n)}
+ return found.size===1?[...found.values()][0]:'';
+}
+function eaV2MatchingRegistryEstate(selection,rows){
+ const f=selection?.factory;if(!f||!Array.isArray(rows))return '';
+ const registrations=eaV2RegistrationSet(f),sourceId=f.sourceId==null?'':String(f.sourceId);
+ const matching=rows.filter(row=>{
+  if(sourceId&&row.sourceId!=null&&String(row.sourceId)===sourceId)return true;
+  return [row.registration,row.attributes?.['เลขทะเบียนใหม่'],row.attributes?.['เลขทะเบียนเดิม']].map(validRadiusRegistration).some(n=>n&&registrations.has(n));
+ });
+ return eaV2UniqueEstate(matching.map(row=>row.estate||row.attributes?.['นิคมอุตสาหกรรม']));
+}
+function eaV2RegistryEstate(selection,rows){
+ const direct=eaV2EstateName(selection?.factory?.estate)||eaV2EstateName(selection?.estate)||(selection?.kind==='estate'?eaV2EstateName(selection.name):'');
+ if(direct)return {name:direct,source:'registry'};
+ const matched=eaV2MatchingRegistryEstate(selection,rows);return matched?{name:matched,source:'registry'}:null;
+}
+async function eaV2ResolveIncidentEstate(selection,origin){
+ const exact=eaV2RegistryEstate(selection,bufferFactories);if(exact)return exact;
+ if(!Array.isArray(origin)||origin.length!==2||!origin.every(Number.isFinite))return null;
+ const registrations=eaV2RegistrationSet(selection?.factory);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
+ try{
+  const fields='นิค,เล_12,เลข',params={f:'json',outFields:fields,returnGeometry:'false',resultRecordCount:'80'};
+  const rowsFrom=d=>Array.isArray(d?.features)&&!d.exceededTransferLimit?d.features.map(f=>f.attributes||f.properties||{}):[];
+  const regMatch=a=>[a['เล_12'],a['เลข']].map(validRadiusRegistration).some(n=>n&&registrations.has(n));
+  // Verify that the chosen point actually intersects a registered industrial-estate parcel.
+  let spatial=[];try{spatial=rowsFrom(await query('Map/FeatureServer/10',{...params,geometry:origin[1]+','+origin[0],geometryType:'esriGeometryPoint',inSR:'4326',spatialRel:'esriSpatialRelIntersects'},controller.signal));}catch(_){}
+  const containingMatch=eaV2UniqueEstate(spatial.filter(regMatch).map(a=>a['นิค']));
+  if(containingMatch)return {name:containingMatch,source:'gis'};
+  const containing=eaV2UniqueEstate(spatial.map(a=>a['นิค']));
+  // Prefer a matching registration over a spatial-only result; never take the closest unrelated factory.
+  if(registrations.size&&!controller.signal.aborted){
+   const parts=[...registrations].filter(v=>v&&!/[%_]/.test(v)).flatMap(v=>{const safe=v.replace(/'/g,"''");return ["เล_12 LIKE '%"+safe+"%'","เลข LIKE '%"+safe+"%'"]});
+   if(parts.length){try{const rows=rowsFrom(await query('Map/FeatureServer/10',{...params,where:'('+parts.join(' OR ')+')'},controller.signal));const matchedRows=rows.filter(regMatch),match=eaV2UniqueEstate(matchedRows.map(a=>a['นิค']));if(match)return {name:match,source:'gis'};if(matchedRows.some(a=>eaV2EstateName(a['นิค'])))return null;}catch(_){}}
+  }
+  if(containing)return {name:containing,source:'gis'};
+ }catch(_){}finally{clearTimeout(timer)}
+ return null;
+}
 function eaV2Selection(){
  const f=selectedEstate&&estateData.find(x=>normalize(x.properties?.['สำนักงานนิคมฯ'])===normalize(selectedEstate));
  const point=incidentPoint||(f&&representative(f));if(!point||!point.every(Number.isFinite))return null;
- return {point:[...point],name:radiusWorkspaceArea(point),kind:eaV2Factory?'factory':incidentPoint?'point':'estate',factory:eaV2Factory?{...eaV2Factory}:null};
+ return {point:[...point],name:radiusWorkspaceArea(point),kind:eaV2Factory?'factory':incidentPoint?'point':'estate',estate:eaV2Factory?eaV2EstateName(eaV2Factory.estate):!incidentPoint?eaV2EstateName(selectedEstate):'',factory:eaV2Factory?{...eaV2Factory}:null};
 }
 function eaV2NotifySelection(zoom=false){
  const detail=eaV2Selection();if(detail&&zoom&&map)riskMove(detail.point,Math.max(12,map.getZoom()),.55);
  window.dispatchEvent(new CustomEvent('ea-v2-selection',{detail}));
 }
-window.emccEAV2Core={selection:eaV2Selection,clearResult:()=>clearBuffer(),
+window.emccEAV2Core={selection:eaV2Selection,resolveEstate:eaV2ResolveIncidentEstate,clearResult:()=>clearBuffer(),
  dssScope:()=>{if(!radiusDashboard||radiusDashboard.loading||!radiusDashboard.groups)return null;return {
   name:radiusWorkspaceArea(radiusDashboard.origin),point:[...radiusDashboard.origin],km:radiusDashboard.km,
   factories:bufferFactories===null?null:bufferFactories.map(f=>({name:f.name,estate:f.estate,registrations:[validRadiusRegistration(f.attributes?.['เลขทะเบียนใหม่']),validRadiusRegistration(f.attributes?.['เลขทะเบียนเดิม'])].filter(Boolean),point:f.point,distance:f.distance}))
@@ -3152,8 +3196,9 @@ window.emccEAV2Core={selection:eaV2Selection,clearResult:()=>clearBuffer(),
  focusDssPoint:(point,title)=>{if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))return;const p=node('div',title||'ตำแหน่งจาก DSS');riskMove(point,Math.max(14,map.getZoom()),.55);L.popup().setLatLng(point).setContent(p).openOn(map);if(matchMedia('(max-width:900px)').matches)$('coverageMap')?.scrollIntoView({block:'start',behavior:'smooth'});},
  snapshot:()=>{
  if(!radiusDashboard||radiusDashboard.loading||!radiusDashboard.groups)return null;
- const origin=radiusDashboard.origin;
- return {name:radiusWorkspaceArea(origin),point:[...origin],km:radiusDashboard.km,
+ const origin=radiusDashboard.origin,selection=eaV2Selection();
+ const selected=selection&&selection.point.every((n,i)=>Math.abs(n-origin[i])<1e-6)?selection:null;
+ return {name:radiusWorkspaceArea(origin),point:[...origin],km:radiusDashboard.km,selection:selected,estate:eaV2RegistryEstate(selected,bufferFactories),
   support:supportDirectoryGroups().map(g=>({label:g.label,count:g.count,key:g.key,nearest:['fire','hospital','police'].includes(g.key)?g.rows.filter(e=>Number.isFinite(e.distance)&&e.distance>=0&&e.distance<=radiusDashboard.km*1000&&e.name).reduce((best,e)=>!best||e.distance<best.distance?{name:e.name,distance:e.distance}:best,null):null})),
   weather:riskPointSelection?.key===origin.map(n=>n.toFixed(6)).join(',')&&riskPointSelection.weather&&Date.now()-riskPointSelection.weather.time<=riskWindFreshMs?{...riskPointSelection.weather,stamp:riskWindLabelTime.format(riskPointSelection.weather.time)+' น.'}:null,
   factories:bufferFactories===null?null:bufferFactories.length,
@@ -3182,7 +3227,7 @@ function bindLocationSearch(){
  const name=value('ชื่อบริษัทภาษาไทย')||value('ชื่อบริษัทภาษาอังกฤษ')||'';
  const registration=[value('เลขทะเบียนใหม่'),value('เลขทะเบียนเดิม')].filter(Boolean);
  const parcels=[value('ที่ดิน_edit'),value('Name_Parcel_1')].filter(Boolean);
- return {name,english:value('ชื่อบริษัทภาษาอังกฤษ'),estate:value('นิคมอุตสาหกรรม'),registration:[...new Set(registration)].join(' / '),parcel:[...new Set(parcels)].join(' / '),activity:value('ประกอบอุตสาหกรรม'),industry:value('กลุ่มอุตสาหกรรม'),factoryType:value('ประเภทโรงงาน')};
+ return {name,english:value('ชื่อบริษัทภาษาอังกฤษ'),sourceId:a.OBJECTID??a.objectid??a.FID??null,estate:eaV2EstateName(value('นิคมอุตสาหกรรม')),registration:[...new Set(registration)].join(' / '),parcel:[...new Set(parcels)].join(' / '),activity:value('ประกอบอุตสาหกรรม'),industry:value('กลุ่มอุตสาหกรรม'),factoryType:value('ประเภทโรงงาน')};
  }
  function appendFactoryMeta(host,a){
   const dl=node('div','');dl.className='ea-factory-meta';
@@ -11082,8 +11127,11 @@ function buildEALineText(r,selected,incidentType,kind,chemicalLines=[]){
  const num=(v,d=0)=>Number(v).toLocaleString('th-TH',{maximumFractionDigits:d,minimumFractionDigits:d});
  const f=selected?.factory;
  const name=norm(f?.name||selected?.name||r.name)||'จุดที่เลือก';
- const estate=norm(f?.estate||(selected?.kind==='estate'?selected.name:''));
- const p=[kind==='drill'?'(ซ้อมแผน สน.)':'(แจ้งข้อมูลเหตุ)','ศสป.กนอ. ขอส่งสรุปข้อมูลแผนที่ความเสี่ยงของ '+name,'นิคมฯ / ท่าเรือ: '+(estate||'ไม่ระบุ'),'ประเภทเหตุ: '+incidentType+' · รัศมีค้นหา '+Number(r.km).toLocaleString('th-TH',{maximumFractionDigits:3})+' กิโลเมตร'];
+ const estateValue=v=>{const n=norm(v);return n&&!/^(?:[-–—.]+|0+|ไม่ระบุ(?:ข้อมูล|ในทะเบียน)?|ไม่ทราบ|ไม่มีข้อมูล|N\/?A|NULL|undefined)$/i.test(n)?n:''};
+ const directEstate=estateValue(f?.estate)||estateValue(selected?.estate)||(selected?.kind==='estate'?estateValue(selected.name):'');
+ const estate=directEstate||estateValue(r.estate?.name);
+ const estateText=estate?(estate+(r.estate?.source==='gis'&&!directEstate?' (อ้างอิงขอบเขตแปลง GIS)':'')):'ไม่ระบุ';
+ const p=[kind==='drill'?'(ซ้อมแผน สน.)':'(แจ้งข้อมูลเหตุ)','ศสป.กนอ. ขอส่งสรุปข้อมูลแผนที่ความเสี่ยงของ '+name,'นิคมฯ / ท่าเรือ: '+estateText,'ประเภทเหตุ: '+incidentType+' · รัศมีค้นหา '+Number(r.km).toLocaleString('th-TH',{maximumFractionDigits:3})+' กิโลเมตร'];
  if(!f&&r.point?.every(Number.isFinite))p.push('พิกัดจุดวิเคราะห์: '+r.point.map(n=>n.toFixed(6)).join(', '));
  if(chemicalLines.length)p.push('',...chemicalLines);
  const w=r.weather,wind=r.wind;
@@ -11106,9 +11154,19 @@ function buildEALineText(r,selected,incidentType,kind,chemicalLines=[]){
  p.push('','หมายเหตุ: ระยะห่างเป็นระยะทางเส้นตรง รัศมีใช้ค้นหาข้อมูล ไม่ใช่ขอบเขตอันตราย');
  return p.join('\n');
 }
-line.onclick=()=>{
- if(!result||busy)return;
+let eaLineResolving=false;
+line.onclick=async()=>{
+ if(!result||busy||eaLineResolving)return;
  const r=core?.snapshot();if(!r)return;
+ const expectedResult=result,chosenAtStart=chosen;
+ const matchesOrigin=v=>v?.point?.length===2&&v.point.every((n,i)=>Math.abs(n-r.point[i])<1e-6);
+ const selected=(matchesOrigin(r.selection)&&r.selection.factory?r.selection:matchesOrigin(chosenAtStart)&&chosenAtStart.factory?chosenAtStart:matchesOrigin(r.selection)?r.selection:matchesOrigin(chosenAtStart)?chosenAtStart:null);
+ let resolved=r.estate;
+ if(!resolved&&core?.resolveEstate){
+  eaLineResolving=true;line.disabled=true;line.setAttribute('aria-busy','true');
+  try{resolved=await core.resolveEstate(selected,r.point);}catch(_){}finally{eaLineResolving=false;line.removeAttribute('aria-busy');setRail();}
+  if(result!==expectedResult||busy)return;
+ }
  const c=k=>$(k)?.value.trim()||'';
  const chemicals=[];
  if(mode!=='fire'&&(c('eaV2ChemicalName')||c('eaV2CAS')||c('eaV2UN')||c('eaV2Quantity'))){chemicals.push('ข้อมูลสารที่ระบุเพื่อประกอบการตรวจสอบ: '+[c('eaV2ChemicalName'),c('eaV2CAS')?'CAS '+c('eaV2CAS'):'',c('eaV2UN')?'UN '+c('eaV2UN'):'',c('eaV2Quantity'),c('eaV2Confidence')].filter(Boolean).join(' · '));if(dssSelected)chemicals.push('ที่มารายชื่อสาร: '+dssSelected.source+' (ทะเบียนโรงงาน ไม่ยืนยันสารที่เกี่ยวข้องกับเหตุ)');if(c('eaV2SDS'))chemicals.push('อ้างอิงที่ได้รับแจ้ง: '+c('eaV2SDS'))}
@@ -11124,7 +11182,7 @@ line.onclick=()=>{
  const actions=document.createElement('div');actions.className='ea-line-actions';
  const refresh=document.createElement('button');refresh.type='button';refresh.textContent='สร้างข้อความใหม่';
  let kind='notice',initial='',edited=false;const drafts=new Map();
- const renderText=(fresh=false)=>{const s=core?.snapshot();if(!s||!result||busy)return;initial=buildEALineText(s,chosen,modes[mode],kind,chemicals);a.value=fresh?initial:(drafts.get(kind)??initial);edited=a.value!==initial;copy.textContent='คัดลอกข้อความ';status.textContent='ตรวจสอบและแก้ไขข้อความก่อนคัดลอกส่ง LINE';for(const b of options.children)b.setAttribute('aria-pressed',String(b.dataset.lineType===kind));};
+ const renderText=(fresh=false)=>{const s=core?.snapshot();if(!s||!result||busy)return;initial=buildEALineText({...s,estate:s.estate||resolved},selected,modes[mode],kind,chemicals);a.value=fresh?initial:(drafts.get(kind)??initial);edited=a.value!==initial;copy.textContent='คัดลอกข้อความ';status.textContent='ตรวจสอบและแก้ไขข้อความก่อนคัดลอกส่ง LINE';for(const b of options.children)b.setAttribute('aria-pressed',String(b.dataset.lineType===kind));};
  for(const [key,name] of [['notice','แจ้งข้อมูลเหตุ'],['drill','ซ้อมแผนฉุกเฉิน']]){const b=document.createElement('button');b.type='button';b.dataset.lineType=key;b.textContent=name;b.onclick=()=>{if(kind===key)return;if(edited)drafts.set(kind,a.value);kind=key;renderText();};options.append(b)}
  a.addEventListener('input',()=>{edited=true;drafts.set(kind,a.value);copy.textContent='คัดลอกข้อความ';});
  refresh.onclick=()=>{if(edited&&!window.confirm('สร้างข้อความใหม่จากข้อมูลล่าสุดแทนข้อความที่แก้ไขไว้หรือไม่?'))return;drafts.delete(kind);renderText(true)};
