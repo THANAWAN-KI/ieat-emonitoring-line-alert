@@ -1862,9 +1862,9 @@ html[data-rm-theme="dark"] #contactDetailsRows .directory-village-source{color:#
 
   /* 3. Map Container Height (#riskWorkspaceMap) & Full-Fill #map — Zero Empty Gap */
   html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceMap {
-    height: clamp(440px, 56svh, 500px) !important;
+    height: clamp(465px, 58svh, 520px) !important;
     min-height: 0 !important;
-    max-height: 500px !important;
+    max-height: 520px !important;
     margin-bottom: 10px !important;
   }
   html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceMap #coverageMap,
@@ -1941,7 +1941,9 @@ html[data-rm-theme="dark"] #contactDetailsRows .directory-village-source{color:#
     max-width: calc(100% - 20px) !important;
   }
   html:not(.emcc-contour-maponly) body.risk-workspace #map .leaflet-control-attribution {
-    max-width: calc(100% - 12px) !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    max-width: 310px !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
@@ -2116,7 +2118,8 @@ html[data-rm-theme="dark"] #contactDetailsRows .directory-village-source{color:#
     width: 100% !important;
   }
   html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr[hidden],
-  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr:empty {
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr:empty,
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr:has(> td:only-child:empty) {
     display: none !important;
   }
   html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr,
@@ -2202,6 +2205,30 @@ html[data-rm-theme="dark"] #contactDetailsRows .directory-village-source{color:#
   }
   html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefRegistry .risk-ref-ring-center span {
     color: #B9C7D6 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefAffected .risk-heat-row,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefAffected .risk-heat-row :is(strong, b, span, small) {
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody td,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody td :not(.factory-risk-tag) {
+    background: transparent !important;
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table .factory-risk-neutral {
+    background: #2A384D !important;
+    color: #CBD5E1 !important;
+    border-color: #4E6382 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace :is(#riskFactoryPage, .directory-pagination, .radius-factory-pagination) {
+    background: #202A38 !important;
+    border-color: #405065 !important;
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace :is(#riskFactoryPage, .directory-pagination, .radius-factory-pagination) button {
+    background: #253140 !important;
+    border-color: #405065 !important;
+    color: #F1F5F9 !important;
   }
 }
 }

@@ -2005,6 +2005,11 @@ html[data-rm-theme="dark"] #contactDetailsRows .directory-village-source{color:#
     border-color: #405065 !important;
     box-shadow: none !important;
   }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr[hidden],
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr:empty,
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr:has(> td:only-child:empty) {
+    display: none !important;
+  }
   html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody td,
   html:not(.emcc-contour-maponly) body.risk-workspace #factoryDetails tbody td {
     display: block !important;
@@ -2019,6 +2024,16 @@ html[data-rm-theme="dark"] #contactDetailsRows .directory-village-source{color:#
     text-overflow: unset !important;
     overflow-wrap: anywhere !important;
     box-sizing: border-box !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody td,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody td :not(.factory-risk-tag) {
+    background: transparent !important;
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table .factory-risk-neutral {
+    background: #2A384D !important;
+    color: #CBD5E1 !important;
+    border-color: #4E6382 !important;
   }
   html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody td:first-child,
   html:not(.emcc-contour-maponly) body.risk-workspace #factoryDetails tbody td:first-child {
@@ -2067,6 +2082,20 @@ html[data-rm-theme="dark"] #contactDetailsRows .directory-village-source{color:#
   }
   html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefRegistry .risk-ref-ring-center span {
     color: #B9C7D6 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefAffected .risk-heat-row,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefAffected .risk-heat-row :is(strong, b, span, small) {
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace :is(#riskFactoryPage, .directory-pagination, .radius-factory-pagination) {
+    background: #202A38 !important;
+    border-color: #405065 !important;
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace :is(#riskFactoryPage, .directory-pagination, .radius-factory-pagination) button {
+    background: #253140 !important;
+    border-color: #405065 !important;
+    color: #F1F5F9 !important;
   }
 }
 
