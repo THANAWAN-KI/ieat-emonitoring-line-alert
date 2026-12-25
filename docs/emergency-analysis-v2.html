@@ -2027,18 +2027,24 @@ html[data-rm-theme="dark"] #contactDetailsRows .directory-village-source{color:#
     align-self: flex-start !important;
     flex: 0 0 auto !important;
   }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows {
+    max-height: 380px !important;
+  }
   html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-row-metrics {
     display: flex !important;
+    flex: 0 0 auto !important;
     flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: flex-start !important;
+    width: 100% !important;
     gap: 8px !important;
     position: static !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
     overflow: visible !important;
-    padding-top: 8px !important;
+    border-left: 0 !important;
+    padding: 8px 0 0 0 !important;
     border-top: 1px solid rgba(162, 184, 207, 0.3) !important;
   }
   html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-phone {
