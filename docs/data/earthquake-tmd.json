@@ -3,13 +3,36 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-25T06:03:02.163153+00:00",
+    "fetchedAt": "2026-12-25T13:50:12.204036+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1797941341000,
-    "latestEvent": 1798135000000
+    "oldestEvent": 1797943625000,
+    "latestEvent": 1798195993000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17619",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.026,
+          20.017,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.6,
+        "place": "ประเทศลาว",
+        "time": 1798195993000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17619",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17618",
@@ -210,29 +233,6 @@
         "place": "หมู่เกาะอันดามัน ประเทศอินเดีย",
         "time": 1797943625000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17610",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17609",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.166,
-          24.215,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 3.9,
-        "place": "มณฑลยูนนาน, ประเทศจีน",
-        "time": 1797941341000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17609",
         "source": "TMD",
         "types": "",
         "detail": null,
