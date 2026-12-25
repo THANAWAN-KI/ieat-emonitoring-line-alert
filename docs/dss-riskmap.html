@@ -2027,6 +2027,38 @@ html[data-rm-theme="dark"] #contactDetailsRows .directory-village-source{color:#
     border-radius: 999px !important;
     font-size: 14px !important;
   }
+
+  /* 10. Dark Mode Contrast Fix for #riskRefGroups & #riskRefRegistry */
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-row,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-button {
+    background: #1B2433 !important;
+    border-color: #3B4C66 !important;
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-label,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-label span,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-count,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-count strong,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-count small {
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-share {
+    background: #2A384D !important;
+    color: #FFFFFF !important;
+    border: 1px solid #4E6382 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-cell[data-fill="empty"] {
+    background: #283447 !important;
+    border-color: #3E4F69 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefRegistry .risk-ref-legend b,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefRegistry .risk-ref-legend span,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefRegistry .risk-ref-ring-center strong {
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefRegistry .risk-ref-ring-center span {
+    color: #B9C7D6 !important;
+  }
 }
 
 }
