@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><style>@layer emccMainWhite, riskBlackMobile, riskReferenceDec22, riskWhiteWorkspace, riskFrostedGlass, riskLineIcons, riskOverviewTiles, riskContactRows, riskLavenderTheme, riskBalancedLayout, riskToneInk, riskSupportCardTheme, riskMobileResponsive;</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emergency Analysis Dashboard | EMCC Industry GeoHub</title><link rel="icon" type="image/svg+xml" sizes="any" href="./assets/riskmap-planet-favicon.svg">
+<!doctype html><html lang="th"><head><style id="emcc-boot-cloak">html.rm-booting body{opacity:0!important;overflow:hidden!important}body{transition:opacity .15s ease-out}</style><script id="emcc-boot-cloak-js">(function(){var d=document.documentElement;d.classList.add("rm-booting");var done=false;function show(){if(done)return;done=true;d.classList.remove("rm-booting");}document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(show);});});window.addEventListener("load",show);setTimeout(show,700);})();</script><style>@layer emccMobileUpgrade, emccMainWhite, riskBlackMobile, riskReferenceDec22, riskWhiteWorkspace, riskFrostedGlass, riskLineIcons, riskOverviewTiles, riskContactRows, riskLavenderTheme, riskBalancedLayout, riskToneInk, riskSupportCardTheme, riskMobileResponsive;</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emergency Analysis Dashboard | EMCC Industry GeoHub</title><link rel="icon" type="image/svg+xml" sizes="any" href="./assets/riskmap-planet-favicon.svg">
 <!-- New, independent Emergency Analysis page, copied from the approved Risk Map baseline. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="./assets/vendor/leaflet-1.9.4.css"><style>
 *{box-sizing:border-box}body{margin:0;background:#FFFFFF;color:#1D1918;font-family:Sarabun,system-ui,sans-serif;font-size:14px;line-height:1.6}button,input,select{font:inherit;color:inherit}a{color:inherit}.brand{display:flex;align-items:center;gap:22px;padding:12px 24px}.brand a{text-decoration:none;font-size:30px;letter-spacing:2px;color:#1D1918}.brand span{font-size:15px}.global-nav{background:#1D1918;color:#FFFFFF;display:flex;align-items:center;gap:0;padding-left:24px;min-height:54px}.global-nav>span{margin-right:auto}.global-nav>a,.global-nav summary{padding:16px 20px;display:block;text-decoration:none;cursor:pointer}.global-nav>a:hover,.global-nav summary:hover{background:#1D1918}.global-nav details{position:relative}.global-nav details>div{position:absolute;right:0;top:100%;min-width:230px;background:#FFFFFF;color:#1D1918;box-shadow:0 5px 15px #1D191822;border:1px solid #FFFFFF;z-index:1500}.global-nav details a{display:block;padding:10px 16px;text-decoration:none}.global-nav details a:hover{background:#FFFFFF}main{max-width:1800px;margin:auto;padding:24px 4% 12px}.title{padding-bottom:17px;border-bottom:1px solid #FFFFFF;margin-bottom:18px}.title small{display:block;color:#1D1918;font-size:10px;letter-spacing:.16em}.title h1{font-size:28px;line-height:1.5;font-weight:600;color:#1D1918;margin:6px 0 0}.filters{display:grid;grid-template-columns:minmax(280px,1.8fr) minmax(210px,1fr) minmax(210px,1fr) auto;gap:18px;align-items:end;margin:0 0 18px;padding-bottom:18px;border-bottom:1px solid #FFFFFF}.field{min-width:0}.field label{display:block;margin-bottom:5px;font-size:13px}.field :is(input,select){width:100%;min-width:0;height:42px;padding:8px 10px;border:1px solid #FFFFFF;background:#FFFFFF;border-radius:0}.search-row{display:flex;gap:7px}button{border:1px solid #FFFFFF;background:#FFFFFF;padding:9px 12px;border-radius:0;cursor:pointer;min-height:42px;white-space:nowrap}button:hover{background:#FFFFFF}:is(a,button,input,select,summary):focus-visible{outline:2px solid #02B18A;outline-offset:3px}.workspace{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px;align-items:start}.summary{border:1px solid #FFFFFF;border-top:4px solid #D3DFE8;padding:19px 17px;background:#FFFFFF}.summary h2{font-size:15px;font-weight:500;color:#1D1918;margin:0 0 7px}.summary .scope{font-size:13px;border-bottom:1px solid #FFFFFF;padding-bottom:13px;margin:0 0 17px}.summary .number{display:block;font-size:48px;line-height:1.2;letter-spacing:-.03em;color:#1D1918;font-weight:650;font-variant-numeric:tabular-nums}.summary .label{font-size:15px;font-weight:500;margin:8px 0 12px}.summary .note{font-size:12px;color:#1D1918;line-height:1.8}.summary .state{font-size:12px;color:#1D1918;padding-bottom:15px;border-bottom:1px solid #FFFFFF}.summary .hint{margin:17px 0;padding:12px;background:#FFFFFF;border:1px solid #FFFFFF;font-size:12px;line-height:1.8;color:#1D1918}.summary small{font-size:11px;color:#1D1918}.map-panel{min-width:0}.levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:9px}.levels span{height:64px;display:flex;align-items:center;justify-content:center;font-size:14px;background:var(--c);color:var(--ink,#FFFFFF)}.map-title{font-size:15px;font-weight:500;text-align:center;margin:0 0 8px}.map-wrap{position:relative;border:1px solid #FFFFFF;background:#FFFFFF}#map{height:clamp(380px,calc(100vh - 420px),850px);min-height:380px;width:100%;z-index:0}.map-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;background:#FFFFFFAA;z-index:500;color:#1D1918;font-size:14px}.map-loading[hidden]{display:none}.map-status{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-top:7px;font-size:12px;color:#1D1918}.map-status button{min-height:0;padding:4px 10px;font-size:12px}.scale-note{font-size:11px;color:#1D1918;margin:6px 0;line-height:1.7}footer{padding:12px 20px;text-align:center;font-size:11px;color:#1D1918}.leaflet-container{font-family:Sarabun,system-ui,sans-serif}.leaflet-control-layers-toggle{background-image:none!important;display:flex!important;align-items:center;justify-content:center}.leaflet-control-layers-toggle:after{content:'☷';font-size:29px;color:#1D1918}.leaflet-popup-content{font-size:13px;line-height:1.7}.leaflet-popup-content p{margin:5px 0}.error{color:#1D1918!important}@media(max-width:1100px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:190px minmax(0,1fr);gap:12px}.summary{padding:14px 12px}.summary .number{font-size:40px}}@media(max-width:650px){.brand span,.global-nav>span{display:none}.global-nav{justify-content:flex-end}.brand{padding:8px 15px}.global-nav>a,.global-nav summary{padding:12px 14px}.title h1{font-size:22px}main{padding:18px 12px}.filters{grid-template-columns:1fr;gap:10px}.workspace{grid-template-columns:1fr}.summary{display:grid;grid-template-columns:auto 1fr;gap:3px 14px}.summary h2,.summary .scope{grid-column:1/-1}.summary .scope{margin-bottom:3px}.summary .number{grid-column:1;grid-row:3/5;font-size:36px}.summary .label{grid-column:2;margin:0;font-size:13px}.summary .state{grid-column:2;margin:0;padding:0;border:0}.summary .note,.summary .hint,.summary small{display:none}.levels{grid-template-columns:repeat(3,1fr);gap:6px}.levels span{height:42px;font-size:12px}#map{height:450px}}
@@ -1580,6 +1580,626 @@ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #riskWorkspac
 html[data-rm-theme="dark"] #villageDirectoryFilter{background:#171717!important;color:#fff!important;border-color:#383838!important}
 #contactDetailsRows .directory-village-source{font-size:11px!important;font-weight:500;color:#796018!important}
 html[data-rm-theme="dark"] #contactDetailsRows .directory-village-source{color:#F9E382!important}
+</style>
+
+<style id="emcc-mobile-upgrade-20261225">
+@layer emccMobileUpgrade {
+/* ==========================================================================
+   EMCC Emergency Analysis Dashboard (v2) — Mobile UX/UI Upgrade
+   Scoped strictly to <= 900px: 0% impact on Desktop layout & Light/Dark theme.
+   ========================================================================== */
+
+@media screen and (max-width: 900px) {
+  html {
+    scroll-behavior: smooth;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace {
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+    padding-bottom: 88px !important;
+  }
+
+  /* 1. Compact, Harmonized Header (36px Uniform Pill Controls) */
+  html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header {
+    box-shadow: 0 2px 10px rgba(29, 25, 24, 0.05) !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row {
+    padding: 8px 10px 7px !important;
+    column-gap: 6px !important;
+    row-gap: 6px !important;
+    align-items: center !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .unified-brand {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .page-heading {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .risk-header-action {
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    padding: 0 12px !important;
+    border-radius: 999px !important;
+    border: 0 !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    box-shadow: 0 2px 8px rgba(129, 115, 173, 0.24) !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .rm-mobile-preferences-host .rm-mobile-preferences {
+    gap: 6px !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .rm-mobile-preferences-host button {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    border-radius: 999px !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    border: 1px solid #DADBE7 !important;
+    background: #F5F6FA !important;
+    box-shadow: 0 1px 4px rgba(24, 30, 32, 0.06) !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace > header.top.unified-header > .unified-brand-row > .rm-mobile-preferences-host button {
+    border-color: #405065 !important;
+    background: #253140 !important;
+    color: #F1F5F9 !important;
+    box-shadow: none !important;
+  }
+
+  /* 1B. Compact Hazard Selector (#eaV2TypeCard) + Single-Row Search & Radius Bar */
+  html:not(.emcc-contour-maponly) body.risk-workspace #eaV2TypeCard {
+    padding: 6px 8px !important;
+    margin-bottom: 6px !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #eaV2TypeCard .ea-v2-hazard {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 4px 10px !important;
+    font-size: 13px !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 2px 0 !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar :is(.risk-location-field, .risk-radius-field) > label,
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar :is(.risk-location-field, .risk-radius-field) > .field-label,
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar :is(.risk-location-field, .risk-radius-field) > span:first-child {
+    display: none !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar > .risk-location-field {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar > .risk-location-field .search-row,
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar > .risk-radius-field .search-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 3px !important;
+    padding: 2px 3px !important;
+    min-height: 40px !important;
+    height: 40px !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar #riskLocationQuery {
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 70px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    font-size: 12.5px !important;
+    padding: 0 4px 0 26px !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar #riskLocationFind {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar > .risk-radius-field {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar #riskSearchRadius {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 38px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 2px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    -moz-appearance: textfield !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar #riskSearchRadius::-webkit-outer-spin-button,
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar #riskSearchRadius::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace#riskWorkspace #riskWorkspaceSidebar#riskWorkspaceSidebar #rwsSearch #filters #riskSearchToolbar :is(#riskSearchAnalyze, #reset) {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+
+  /* 2. Floating Glass Bottom Navigation Dock (#riskMobileJump — 3 Tabs: วิเคราะห์ / รายงาน / คัดลอก LINE) */
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump {
+    position: fixed !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    margin: 0 !important;
+    z-index: 2600 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    padding: 5px !important;
+    gap: 4px !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(218, 219, 231, 0.9) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(18px) saturate(1.4) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.4) !important;
+    box-shadow: 0 10px 28px rgba(38, 52, 68, 0.16), 0 1px 0 rgba(255, 255, 255, 0.9) inset !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    isolation: isolate !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump {
+    background: rgba(21, 29, 41, 0.92) !important;
+    border-color: rgba(197, 179, 242, 0.28) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.52), 0 1px 0 rgba(255, 255, 255, 0.06) inset !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump .rm-jump-slider {
+    position: absolute !important;
+    top: 5px !important;
+    bottom: 5px !important;
+    left: 0 !important;
+    width: 100px;
+    border-radius: 17px !important;
+    background: linear-gradient(110deg, #9B88C8 0%, #9D9FD1 55%, #8FC7DA 100%) !important;
+    box-shadow: 0 4px 14px rgba(129, 115, 173, 0.42) !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform, width !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump button {
+    position: relative !important;
+    z-index: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    border-radius: 16px !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #5C626A !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    padding: 4px 2px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    transition: color 0.25s ease, opacity 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump button {
+    color: #B9C7D6 !important;
+    background: transparent !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump button:disabled {
+    opacity: 0.42 !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump button:not(:disabled):active {
+    transform: scale(0.93) !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump button .rm-jump-ic {
+    width: 17px !important;
+    height: 17px !important;
+    display: block !important;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump button.is-active,
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump button[aria-pressed="true"] {
+    color: #FFFFFF !important;
+    background: transparent !important;
+    opacity: 1 !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump button.is-active .rm-jump-ic,
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump button[aria-pressed="true"] .rm-jump-ic {
+    transform: translateY(-1px) scale(1.08) !important;
+  }
+
+  /* 3. Map Container Height (#riskWorkspaceMap) & Full-Fill #map — Zero Empty Gap */
+  html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceMap {
+    height: clamp(440px, 56svh, 500px) !important;
+    min-height: 0 !important;
+    max-height: 500px !important;
+    margin-bottom: 10px !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceMap #coverageMap,
+  html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceMap .map-wrap,
+  html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceMap #map {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  /* Map Top Filter Pills — Horizontal Scroll, Zero Clipping */
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .rws-map-risk-tabs {
+    max-width: calc(100% - 16px) !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .rws-map-risk-tabs::-webkit-scrollbar {
+    display: none !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .rws-map-risk-tabs > button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  /* 4. Map Right Tool Rail — Balanced 2-Column Compact Grid Well Above Bottom Edge */
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .leaflet-top.leaflet-right {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: wrap !important;
+    align-content: flex-end !important;
+    max-height: 268px !important;
+    gap: 5px !important;
+    padding: 6px 6px 0 0 !important;
+    pointer-events: none !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .leaflet-top.leaflet-right > * {
+    margin: 0 !important;
+    pointer-events: auto !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .leaflet-top.leaflet-right a,
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .leaflet-top.leaflet-right button {
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+  }
+
+  /* 5. Map Popovers — Bottom-Docked Above Floating Bottom Dock */
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .leaflet-control-layers-expanded,
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-map-quick-panel,
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-panel,
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-legend-panel,
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-places-panel {
+    position: fixed !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 76px !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: 54vh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    border-radius: 18px !important;
+    z-index: 2500 !important;
+    box-shadow: 0 -8px 28px rgba(24, 30, 32, 0.24) !important;
+  }
+
+  /* 6. Leaflet Attribution — Single Compact Line, Zero Overlap With Scale Bar */
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .leaflet-bottom.leaflet-left {
+    bottom: 28px !important;
+    max-width: calc(100% - 20px) !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #map .leaflet-control-attribution {
+    max-width: calc(100% - 12px) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+    padding: 2px 6px !important;
+    border-radius: 8px 0 0 0 !important;
+    opacity: 0.85 !important;
+  }
+
+  /* 7. Support Resource Directory Cards (#contactDetailsRows) — Reset 46px Height & Clean Stack */
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: auto !important;
+    gap: 10px !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    gap: 8px !important;
+    padding: 12px 14px !important;
+    border-radius: 16px !important;
+    position: relative !important;
+    overflow: visible !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-card-head {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    position: static !important;
+    padding-right: 46px !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .contact-directory-card .directory-map-button {
+    position: absolute !important;
+    top: 10px !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    border-radius: 999px !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-card-head > div {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    height: auto !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-card-head .directory-card-name,
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-card-head strong {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    text-align: left !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-category {
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-self: flex-start !important;
+    flex: 0 0 auto !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-row-metrics {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(162, 184, 207, 0.3) !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-phone {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactDetailsRows .directory-phone a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 38px !important;
+    padding: 5px 12px !important;
+    border-radius: 999px !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    background: rgba(155, 136, 200, 0.14) !important;
+    border: 1px solid rgba(155, 136, 200, 0.38) !important;
+  }
+
+  /* Support Category Filter Chips — Smooth Horizontal Scroll */
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 6px !important;
+    padding-bottom: 4px !important;
+    scrollbar-width: none !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories::-webkit-scrollbar {
+    display: none !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsContacts #contactCategories button {
+    flex: 0 0 auto !important;
+    min-height: 40px !important;
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+  }
+
+  /* 8. Factory Registry Table — Stacked Mobile Cards, Zero Horizontal Scroll */
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories .radius-factory-grid,
+  html:not(.emcc-contour-maponly) body.risk-workspace #factoryDetails {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table,
+  html:not(.emcc-contour-maponly) body.risk-workspace #factoryDetails table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    display: block !important;
+    border: 0 !important;
+    table-layout: auto !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table thead,
+  html:not(.emcc-contour-maponly) body.risk-workspace #factoryDetails thead {
+    display: none !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody,
+  html:not(.emcc-contour-maponly) body.risk-workspace #factoryDetails tbody {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr[hidden],
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr:empty {
+    display: none !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr,
+  html:not(.emcc-contour-maponly) body.risk-workspace #factoryDetails tbody tr {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 12px 14px !important;
+    border-radius: 16px !important;
+    border: 1px solid #E8E8E7 !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(24, 30, 32, 0.045) !important;
+    box-sizing: border-box !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody tr,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #factoryDetails tbody tr {
+    background: #202A38 !important;
+    border-color: #405065 !important;
+    box-shadow: none !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody td,
+  html:not(.emcc-contour-maponly) body.risk-workspace #factoryDetails tbody td {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 1px 0 !important;
+    border: 0 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+  }
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #rwsRadiusFactories table.risk-factory-table tbody td:first-child,
+  html:not(.emcc-contour-maponly) body.risk-workspace #factoryDetails tbody td:first-child {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+  }
+
+  /* 9. Pagination Buttons — 44x44px Touch Friendly */
+  html:not(.emcc-contour-maponly) body.risk-workspace #riskFactoryPage button,
+  html:not(.emcc-contour-maponly) body.risk-workspace .directory-pagination button,
+  html:not(.emcc-contour-maponly) body.risk-workspace .radius-factory-pagination button {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    border-radius: 999px !important;
+    font-size: 14px !important;
+  }
+
+  /* 10. Dark Mode Contrast Fix for #riskRefGroups & #riskRefRegistry */
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-row,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-button {
+    background: #1B2433 !important;
+    border-color: #3B4C66 !important;
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-label,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-label span,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-count,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-count strong,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-count small {
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-share {
+    background: #2A384D !important;
+    color: #FFFFFF !important;
+    border: 1px solid #4E6382 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefGroups .risk-block-cell[data-fill="empty"] {
+    background: #283447 !important;
+    border-color: #3E4F69 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefRegistry .risk-ref-legend b,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefRegistry .risk-ref-legend span,
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefRegistry .risk-ref-ring-center strong {
+    color: #F1F5F9 !important;
+  }
+  html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace #riskRefRegistry .risk-ref-ring-center span {
+    color: #B9C7D6 !important;
+  }
+}
+}
+
 </style>
 </head><body data-risk-view="overview"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden;pointer-events:none"><defs><symbol id="risk-svg-544321" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V13h6v8M14 21l1-13h4l1 13M15 4c2-2 4 2 6-1"/></g></symbol><symbol id="risk-svg-544322" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2.3 2.3 0 0 1 4 0l7 13a2 2 0 0 1-1.8 3H4.8A2 2 0 0 1 3 17zM12 9v4m0 3h.01"/></g></symbol><symbol id="risk-svg-200642" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></g></symbol><symbol id="risk-svg-544324" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V9l6 4V4h4v17H3zM6 17h2m3 0h2m3 0h1"/></g></symbol><symbol id="risk-svg-544325" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/></g></symbol><symbol id="risk-svg-200646" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 4-2 6-2 9 2-1 3-3 4-5 3 3 5 6 5 9a7 7 0 0 1-14 0c0-3 2-6 4-8-.4 2 .4 4 1 4"/></g></symbol><symbol id="risk-svg-544327" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 7-2 11 3-2 15-9-3-7 3V5zM10 3v15m0-8 10 2M3 13l7-3"/></g></symbol><symbol id="risk-svg-200645" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h1m6 0h1"/></g></symbol><symbol id="risk-svg-200643" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g></symbol><symbol id="risk-svg-544330" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17.5" cy="9" r="2.3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2zM16 15a4.5 4.5 0 0 1 5 4.5v.5"/></g></symbol><symbol id="risk-svg-544331" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10M9 21V8h6v13M8 8h8V5H8zM10.5 5V3h3v2M9 11H5v5h4m6-5h4v5h-4M12 11v3"/></g></symbol><symbol id="risk-svg-200644" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></g></symbol><symbol id="risk-svg-200647" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8z"/></g></symbol><symbol id="risk-svg-544314" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V8a1.5 1.5 0 0 1 1.5-1.5H14V17M14 10h4l3 4v3h-3M3 17h2m4 0h5m0 0h1M6 10h5M8 8V4m3 4V4"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></g></symbol><symbol id="risk-svg-544317" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 4-7 8-7 12a7 7 0 0 0 14 0c0-4-4-8-7-12zM9 15l2 2 4-4"/></g></symbol><symbol id="risk-svg-544318" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="8" rx="2"/><path d="m16 8 5-3v8l-5-3M8 13v4h9m0 0v4"/></g></symbol><symbol id="risk-svg-544319" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v13m0-10h4M6 10h3m-3 4h4M3 19q2.5-2 5 0t5 0 5 0 3 0M16 4c-2 3-4 5-4 7a4 4 0 0 0 8 0c0-2-2-4-4-7z"/></g></symbol></defs></svg><header class="top unified-header"><div class="unified-brand-row"><a class="brand unified-brand" href="geohub.html">EMCC Industry GeoHub</a><h1 class="page-heading" >Emergency Analysis Dashboard</h1><a class="back unified-back risk-header-action risk-header-home" href="https://emcc-gis.pages.dev/#choose" title="กลับหน้าเลือกระบบ EMCC GIS">HOME</a></div><nav id="emccLocalSidebar" class="local-tabs" aria-label="เมนู Risk Map"><a href="#overview" data-nav="overview"><svg class="nav-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g data-svg-repo="544319"><use href="#risk-svg-544319" width="24" height="24"/></g></svg><span>ภาพรวม</span></a><a href="#gis" data-nav="gis"><svg class="nav-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g data-svg-repo="200645"><use href="#risk-svg-200645" width="24" height="24"/></g></svg><span>แผนที่ GIS</span></a><a href="#risk" data-nav="risk"><svg class="nav-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g data-svg-repo="544322"><use href="#risk-svg-544322" width="24" height="24"/></g></svg><span>ความเสี่ยง</span></a><a href="#support" data-nav="support"><svg class="nav-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g data-svg-repo="200644"><use href="#risk-svg-200644" width="24" height="24"/></g></svg><span>ข้อมูลสนับสนุน</span></a><a href="#reports" data-nav="reports"><svg class="nav-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><g data-svg-repo="200644"><use href="#risk-svg-200644" width="24" height="24"/></g></svg><span>รายงาน</span></a></nav></header><div id="eaInternalReportAction" hidden aria-hidden="true" style="display:none!important"><button id="riskOverviewPng" tabindex="-1" type="button" data-html2canvas-ignore="true" title="ส่งออกหน้า Dashboard เป็น PNG">ส่งออก PNG</button></div>
 <div class="emcc-site-header"><header class="emcc-brand"><a href="https://emcc-gis.pages.dev/">EMCC</a><span data-en="Geographic Information System for Situation Monitoring and Risk Surveillance in Industrial Estates">ระบบสารสนเทศภูมิศาสตร์เพื่อการติดตามสถานการณ์และเฝ้าระวังความเสี่ยงในนิคมอุตสาหกรรม</span><details id="dashboardExportMenu" data-html2canvas-ignore><summary aria-label="เมนูดาวน์โหลดภาพ" title="ดาวน์โหลดภาพ"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><g data-svg-repo="200644"><use href="#risk-svg-200644" width="24" height="24"/></g></svg></summary><div class="dashboard-export-panel"><button id="downloadDashboard" type="button">ดาวน์โหลดภาพแดชบอร์ด</button></div></details><details id="dashboardLanguage" class="emcc-header-picker" data-html2canvas-ignore>
@@ -10839,4 +11459,84 @@ html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-stats s
 }
 }
 </style>
+
+<script id="emcc-mobile-nav-enhance">
+(function () {
+  var ICON_MAP = {
+    search: '<svg class="rm-jump-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    report: '<svg class="rm-jump-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+    line: '<svg class="rm-jump-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'
+  };
+
+  function enhanceEaDock() {
+    var nav = document.getElementById('riskMobileJump');
+    if (!nav || nav.dataset.rmEaEnhanced === '1') return false;
+    var buttons = Array.prototype.slice.call(nav.querySelectorAll('button'));
+    if (!buttons.length) return false;
+
+    nav.dataset.rmEaEnhanced = '1';
+
+    var slider = document.createElement('span');
+    slider.className = 'rm-jump-slider';
+    slider.setAttribute('aria-hidden', 'true');
+    nav.prepend(slider);
+
+    function syncSlider() {
+      var activeBtn = buttons.find(function (b) { return b.getAttribute('aria-pressed') === 'true'; }) || buttons[0];
+      buttons.forEach(function (b) { b.classList.toggle('is-active', b === activeBtn); });
+      if (!activeBtn) return;
+      var w = activeBtn.offsetWidth;
+      var l = activeBtn.offsetLeft;
+      if (w > 0) {
+        slider.style.width = w + 'px';
+        slider.style.transform = 'translateX(' + l + 'px)';
+      }
+    }
+
+    buttons.forEach(function (btn, idx) {
+      var view = btn.getAttribute('data-ea-mobile-view') || (idx === 0 ? 'search' : idx === 1 ? 'report' : 'line');
+      var label = btn.textContent.trim();
+      var svg = ICON_MAP[view] || ICON_MAP.search;
+      btn.innerHTML = svg + '<span>' + label + '</span>';
+
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        requestAnimationFrame(function () {
+          syncSlider();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    });
+
+    // Observe aria-pressed changes triggered by EA workflow scripts
+    var attrObs = new MutationObserver(function () {
+      requestAnimationFrame(syncSlider);
+    });
+    buttons.forEach(function (b) {
+      attrObs.observe(b, { attributes: true, attributeFilter: ['aria-pressed', 'disabled'] });
+    });
+
+    window.addEventListener('resize', function () { requestAnimationFrame(syncSlider); });
+    requestAnimationFrame(function () { requestAnimationFrame(syncSlider); });
+    return true;
+  }
+
+  function init() {
+    if (enhanceEaDock()) return;
+    var obs = new MutationObserver(function () {
+      if (enhanceEaDock()) obs.disconnect();
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(enhanceEaDock, 300);
+    setTimeout(enhanceEaDock, 900);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
 </body></html>
