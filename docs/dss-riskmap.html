@@ -4614,7 +4614,31 @@ function wrapReport(c,str,max,size=17,weight=400,limit=2){
  if(row.trim())out.push(row.trim());if(out.length>limit){out.length=limit;out[limit-1]=fit(c,out[limit-1]+'…',max,size,weight)}return out.length?out:['—'];
 }
 const reportSupportSpecs=[['hospital','โรงพยาบาล','แห่ง'],['fire','สถานีดับเพลิง','สถานี'],['police','สถานีตำรวจ','สถานี'],['community','ชุมชน กนอ.','พื้นที่'],['village','หมู่บ้าน (77 จังหวัด)','จุด'],['hydrant','หัวจ่ายน้ำดับเพลิง','ตำแหน่ง'],['cctv','กล้อง CCTV','ตำแหน่ง'],['waterWatch','จุดเฝ้าระวังระดับน้ำ','จุด'],['school','โรงเรียน','แห่ง'],['aqm','AQMs','สถานี'],['wqm','WQMs','สถานี'],['cem','CEMs','จุด'],['office','สำนักงานนิคมฯ','แห่ง']];
-function makeReport(data,captured){
+/* Reuse the homepage support glyphs rather than inventing a second symbol set for PNG. */
+async function prepareReportSummarySymbols(){
+ const keys=[...reportSupportSpecs.map(v=>v[0]),'factories'];
+ const icons=new Map(),orange=new Set(['waterWatch','cctv','aqm','wqm','cem']);
+ await Promise.all(keys.map(async key=>{
+  const category=key==='village'?'community':key==='factories'?'business':key;
+  const orangeIcon=orange.has(key),tone=key==='factories'?{fill:'#ECE5F9',edge:'#C4B1E2',ink:'#69479E'}:orangeIcon?{fill:'#FCE8D9',edge:'#E1AA83',ink:'#8A3D16'}:{fill:'#FFF3D0',edge:'#DECA88',ink:'#76570B'};
+  // The category glyph library is also used by support-card-symbol on the first page.
+  const glyphName=window.EMCC_APP_ICON_NAMES?.categories?.[category];
+  const glyph=(glyphName&&window.emccAppGlyph?.(glyphName))||mapSymbols[category]||mapSymbols.estate;
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" color="'+tone.ink+'" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+glyph+'</svg>';
+  const image=new Image();const loaded=new Promise(resolve=>{image.onload=()=>resolve(true);image.onerror=()=>resolve(false)});image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  const ok=await loaded;icons.set(key,{...tone,image:ok?image:null,glyph});
+ }));
+ return icons;
+}
+function drawReportSummarySymbol(c,icons,key,x,cy,size){
+ const tone=icons?.get(key);if(!tone)return 0;
+ const y=cy-size/2;c.save();rect(c,x,y,size,size,Math.min(4,size/4),tone.fill,tone.edge);
+ if(tone.image)c.drawImage(tone.image,x+size*.16,y+size*.16,size*.68,size*.68);
+ else{c.strokeStyle=tone.ink;c.lineWidth=1.2;c.beginPath();c.arc(x+size/2,cy,size*.22,0,Math.PI*2);c.stroke();}
+ c.restore();return size+5;
+}
+
+function makeReport(data,captured,summarySymbols){
  const out=document.createElement('canvas');out.width=W*OUTPUT_SCALE;out.height=H*OUTPUT_SCALE;
  const c=out.getContext('2d');c.scale(OUTPUT_SCALE,OUTPUT_SCALE);c.fillStyle='#FFFFFF';c.fillRect(0,0,W,H);
  const black='#171717',sub='#4B4B4B',light='#E4E7E8',edge='#242424';
@@ -4638,7 +4662,7 @@ function makeReport(data,captured){
   box(mapX+5,creditY,MAPW-10,creditH,'#FFFFFF',null);
   creditLines.forEach((v,i)=>text(c,v,mapX+11,creditY+7+i*10.1,8.6,sub,400));
  }
- // One quiet summary panel. Equal columns, generous row separation and no dense icon legend.
+ // One quiet summary panel. Equal columns and compact category symbols matching the homepage.
  const x=mapX+9,y=bandY+8,w=MAPW-18,h=creditY-y-7;
  box(x,y,w,h,'#FFFFFF',edge);
  text(c,'สรุปข้อมูลที่พบในรัศมี '+data.km+' กม.',x+w/2,y+20,17,black,700,'center');
@@ -4652,7 +4676,8 @@ function makeReport(data,captured){
   const a=summary[i],col=Math.floor(i/rows),row=i%rows,l=x+inset+col*(colW+gap),yy=gridY+(row+.5)*rowH;
   const count=a.value==='—'?'ไม่พร้อม':a.value+' '+a.unit;
   font(c,13.8,700);const cw=c.measureText(count).width;
-  text(c,fit(c,short[a.key]||a.label,colW-cw-9,13.1,500),l,yy,13.1,black,500);
+  const iconSize=Math.max(12,Math.min(19,rowH-5)),iconSpace=drawReportSummarySymbol(c,summarySymbols,a.key,l,yy,iconSize);
+  text(c,fit(c,short[a.key]||a.label,Math.max(20,colW-cw-iconSpace-9),13.1,500),l+iconSpace,yy,13.1,black,500);
   text(c,count,l+colW,yy,13.8,black,700,'right');
  }
  for(let col=1;col<cols;col++){
@@ -4661,7 +4686,8 @@ function makeReport(data,captured){
  const namesY=gridY+rows*rowH+9;
  reportLine(c,x+inset,namesY,w-2*inset,light);
  const factories=data.factories.slice(0,3);
- text(c,'ชื่อโรงงานใกล้ที่สุด',x+inset,namesY+14,12.2,black,600);
+ const nameIconSpace=drawReportSummarySymbol(c,summarySymbols,'factories',x+inset,namesY+14,15);
+ text(c,'ชื่อโรงงานใกล้ที่สุด',x+inset+nameIconSpace,namesY+14,12.2,black,600);
  if(!factories.length)text(c,data.factoryUnavailable?'ข้อมูลทะเบียนโรงงานไม่พร้อม':'ไม่พบโรงงานที่ระบุชื่อในรัศมี',x+inset,namesY+33,12,sub);
  else for(const [i,f] of factories.entries()){
   const l=x+inset+i*(colW+gap),ls=wrapReport(c,f.name,colW-16,11.9,400,2);
@@ -4672,7 +4698,7 @@ function makeReport(data,captured){
  return out;
 }
 async function showPreview(data,captured){
- // Summary-only report: no legend or logo assets needed.
+ // Summary-only report: use the existing category glyphs, no separate legend or logo.
  const previous=q('#riskPngPreview');if(previous)previous.remove();
  const dialog=document.createElement('dialog');dialog.id='riskPngPreview';dialog.style.cssText='width:min(94vw,780px);max-width:96vw;max-height:93vh;border:1px solid #cfcfcf;border-radius:12px;padding:0;background:white;color:#1D1918;box-shadow:0 12px 60px #0003;overflow:hidden;font-family:Sarabun,system-ui,sans-serif';
  const head=node('div','');head.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #ddd';
@@ -4680,7 +4706,7 @@ async function showPreview(data,captured){
  const close=node('button','ปิด');close.type='button';close.style.cssText='border:1px solid #D3DFE8;background:#fff;color:#333;border-radius:8px;padding:7px 10px';
  const link=node('a','ดาวน์โหลด PNG');link.style.cssText='background:#F9E382;color:#4D3909;border:1px solid #D3DFE8;border-radius:8px;padding:7px 12px;text-decoration:none;font-weight:600';
  const body=node('div','');body.style.cssText='max-height:calc(93vh - 75px);overflow:auto;background:#f1f1f1;padding:12px';const im=new Image();im.alt='รายงานแผนที่และข้อมูลสนับสนุนในรัศมี 1 หน้า';im.style.cssText='width:100%;height:auto;display:block;background:white';body.append(im);
- const out=makeReport(data,captured);const blob=await new Promise((resolve,reject)=>out.toBlob(v=>v?resolve(v):reject(Error('สร้างภาพไม่ได้')),'image/png'));const objectUrl=URL.createObjectURL(blob);im.src=objectUrl;link.href=objectUrl;link.download='EMCC-RiskMap-'+data.date+'.png';
+ const summarySymbols=await prepareReportSummarySymbols();const out=makeReport(data,captured,summarySymbols);const blob=await new Promise((resolve,reject)=>out.toBlob(v=>v?resolve(v):reject(Error('สร้างภาพไม่ได้')),'image/png'));const objectUrl=URL.createObjectURL(blob);im.src=objectUrl;link.href=objectUrl;link.download='EMCC-RiskMap-'+data.date+'.png';
  head.append(title,link,close);dialog.append(head,body);document.body.append(dialog);close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialog.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),30000)},{once:true});dialog.showModal();
 }
 button.addEventListener('click',async()=>{if(button.disabled)return;const label=button.querySelector('span')||button,original=label.textContent;button.disabled=true;label.textContent='กำลังสร้าง PNG…';
