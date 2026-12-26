@@ -3,13 +3,36 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-26T13:07:11.717900+00:00",
+    "fetchedAt": "2026-12-26T18:52:53.692594+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1798023181000,
-    "latestEvent": 1798285639000
+    "oldestEvent": 1798030084000,
+    "latestEvent": 1798303273000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17623",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.302,
+          11.037,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 3.9,
+        "place": "หมู่เกาะอันดามัน ประเทศอินเดีย",
+        "time": 1798303273000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17623",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17622",
@@ -210,29 +233,6 @@
         "place": "ประเทศเมียนมา",
         "time": 1798030084000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17614",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17613",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          101.026,
-          19.887,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 1.8,
-        "place": "ประเทศลาว",
-        "time": 1798023181000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17613",
         "source": "TMD",
         "types": "",
         "detail": null,
