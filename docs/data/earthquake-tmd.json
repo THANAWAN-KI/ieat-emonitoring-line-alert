@@ -3,13 +3,59 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-27T05:48:07.127080+00:00",
+    "fetchedAt": "2026-12-27T13:20:46.930521+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1798048847000,
-    "latestEvent": 1798338370000
+    "oldestEvent": 1798075277000,
+    "latestEvent": 1798374762000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17626",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.088,
+          20.87,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 2.9,
+        "place": "ประเทศเมียนมา",
+        "time": 1798374762000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17626",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17625",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.058,
+          20.089,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.8,
+        "place": "ประเทศลาว",
+        "time": 1798368386000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17625",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17624",
@@ -187,52 +233,6 @@
         "place": "ประเทศเมียนมา",
         "time": 1798075277000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17617",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17616",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.878,
-          14.48,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.4,
-        "place": "ต.ไทรโยค อ.ไทรโยค จ.กาญจนบุรี",
-        "time": 1798057829000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17616",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17615",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.822,
-          22.545,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 3.2,
-        "place": "พรมแดนประเทศเมียนมา - ประเทศจีน",
-        "time": 1798048847000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17615",
         "source": "TMD",
         "types": "",
         "detail": null,
