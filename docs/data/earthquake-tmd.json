@@ -3,13 +3,36 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-26T23:41:17.777101+00:00",
+    "fetchedAt": "2026-12-27T05:48:07.127080+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1798030084000,
-    "latestEvent": 1798303273000
+    "oldestEvent": 1798048847000,
+    "latestEvent": 1798338370000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17624",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.193,
+          23.852,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 4.2,
+        "place": "มณฑลยูนนาน, ประเทศจีน",
+        "time": 1798338370000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17624",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17623",
@@ -210,29 +233,6 @@
         "place": "พรมแดนประเทศเมียนมา - ประเทศจีน",
         "time": 1798048847000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17615",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17614",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          93.771,
-          21.25,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 3.5,
-        "place": "ประเทศเมียนมา",
-        "time": 1798030084000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17614",
         "source": "TMD",
         "types": "",
         "detail": null,
