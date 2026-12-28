@@ -1,4 +1,40 @@
-<!doctype html><html lang="th"><head><style id="emcc-seven-targeted-colors-20261228">
+<!doctype html><html lang="th"><head><style id="emcc-watch-panel-and-buttons-20261228">
+@layer emccWatchPanelButtons {
+@media screen {
+/* Circle count (including on the smaller mobile tool rail); preserve the actual tally and visibility. */
+html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-badge:not([hidden]){display:grid!important;place-items:center!important;box-sizing:border-box!important;width:23px!important;height:23px!important;min-width:23px!important;max-width:23px!important;padding:0!important;border-radius:50%!important;font-size:10px!important;line-height:1!important;border:1.5px solid #FFFFFF!important;text-align:center!important}
+/* Image 1 & 4: same circular gradient, black glyph and soft dimensional shadow as the selected navigation rail. */
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map :is(.leaflet-control-zoom a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control):is([aria-pressed="true"],[aria-expanded="true"]),
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace:has(#emccPlacesPanel:not([hidden])) #map [data-quick-tool="places"],
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .leaflet-control-layers-expanded .leaflet-control-layers-toggle{background:linear-gradient(110deg,#9B88C8 0%,#9D9FD1 55%,#8FC7DA 100%)!important;border-radius:50%!important;border-color:#FFFFFFA8!important;color:#000000!important;--map-ink:#000000!important;box-shadow:0 4px 12px #8173AD50,inset 0 1px 1px #FFFFFF65!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-map-quick-btn:is([aria-pressed="true"],[aria-expanded="true"]) svg{color:#000000!important;stroke:currentColor!important;filter:none!important}
+/* Image 2 & 3: temperature-strip accent hues on watch-panel chrome; actual hazard legend symbols retain their map colors. */
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-overview{background:#F8EDC3!important;border-color:#D1A507!important;color:#151515!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-overview-count{color:#913008!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-overview small{color:#48331B!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-news{background:#EDEBF8!important;border-color:#9488D1!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-news summary{color:#56358B!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-news-item{border-bottom-color:#CDC8E7!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-content .risk-watch-toggle input{accent-color:#748D22!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-card[data-watch-kind="hotspot"]{border-color:#DF5F10!important;background:#FFFBF7!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-card[data-watch-kind="quake"]{border-color:#9488D1!important;background:#F8F7FD!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-card[data-watch-kind="aqms"]{border-color:#D1A507!important;background:#FFFCF2!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-card[data-watch-kind] .risk-watch-card-total{color:#913008!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-card[data-watch-kind="aqms"] .risk-watch-card-total{color:#765500!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-card .risk-watch-count{color:#151515!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-chip{background:#F8EDC3!important;border-color:#D1A507!important;color:#48331B!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-source{color:#315E83!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-content :is(.risk-watch-refresh,.risk-watch-jump){background:#FFFFFF!important;color:#56358B!important;border-color:#9488D1!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-watch-content :is(.risk-watch-refresh,.risk-watch-jump):hover{background:#EDEBF8!important;color:#56358B!important}
+/* Image 5 -> 6: white raised filter-style HOME pill and dark purple ink. */
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace>header.top.unified-header>.unified-brand-row>.risk-header-home{background:rgba(255,255,255,.96)!important;color:#56358B!important;-webkit-text-fill-color:currentColor!important;border:1.5px solid #FFFFFF!important;border-radius:999px!important;box-shadow:inset 0 1px 1px #FFFFFF,0 2px 5px #56358B25!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace>header.top.unified-header>.unified-brand-row>.risk-header-home :is(span,svg){color:#56358B!important;-webkit-text-fill-color:currentColor!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace>header.top.unified-header>.unified-brand-row>.risk-header-home:hover,html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace>header.top.unified-header>.unified-brand-row>.risk-header-home:focus-visible{background:#F3F0FA!important;color:#56358B!important;outline-color:#56358B!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .rws-map-risk-tabs button[aria-pressed="true"],html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .rws-map-risk-tabs button:not([aria-pressed="true"]):hover{color:#56358B!important;-webkit-text-fill-color:#56358B!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .rws-map-risk-tabs button[aria-pressed="true"]{box-shadow:inset 0 1px 1px #FFFFFF,0 2px 5px #56358B22!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .rws-map-risk-tabs button:focus-visible{outline-color:#56358B!important}
+}
+}</style><style id="emcc-seven-targeted-colors-20261228">
 @layer emccSevenTargetedColors {
 @media screen {
 /* Images 1–2: preserve the heading text and typography, replace only the gradient ink. */
@@ -4325,7 +4361,7 @@ function addDashboardMapTools(){
    const refresh=node('button','');refresh.type='button';refresh.className='risk-watch-refresh';refresh.title='อัปเดตข้อมูล';refresh.setAttribute('aria-label','อัปเดตข้อมูล');refresh.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>';refresh.onclick=()=>refreshAll(true);
    banner.append(number,meta,refresh);host.append(banner,renderNews());
    for(const e of states){
-    const box=node('section','');box.className='risk-watch-card';const head=node('div','');head.className='risk-watch-card-head';
+    const box=node('section','');box.className='risk-watch-card';box.dataset.watchKind=e.key;const head=node('div','');head.className='risk-watch-card-head';
     const label=node('label','');label.className='risk-watch-toggle';const cb=node('input','');cb.type='checkbox';cb.checked=e.on;cb.setAttribute('aria-label',e.title);cb.onchange=()=>toggle(e,cb.checked);
     label.append(cb,indicator(e),node('strong',e.title));
     const count=node('strong',e.on&&e.status==='ready'?fmt(e.rows.length):'—');count.className='risk-watch-card-total';count.style.color=e.key==='hotspot'||e.key==='quake'?'#B52C36':'#815B07';
