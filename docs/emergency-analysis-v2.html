@@ -1,4 +1,25 @@
-<!doctype html><html lang="th"><head><style id="emcc-hazard-and-support-type-balance-20261228">
+<!doctype html><html lang="th"><head><style id="emcc-radar-panel-aligned-20261228">
+@layer emccRadarPanelAligned {
+@media screen {
+/* Same raised white and dark-violet pills as the map filters. The radar data and dBZ legend colors are unchanged. */
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-map-quick-panel:has(.risk-radar-panel){background:rgba(249,249,252,.97)!important;border-color:#E3DFEC!important;box-shadow:0 8px 24px #51477920!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-map-quick-panel:has(.risk-radar-panel) .risk-map-tool-title strong{color:#1D1918!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel{color:#1D1918!important;gap:8px!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel .risk-radar-card{background:#FFFFFF!important;border:1px solid #E3DFEC!important;box-shadow:none!important;border-radius:11px!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel .risk-radar-toggle,html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel .risk-radar-opacity>span:first-child,html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel .risk-radar-caption{font-size:13px!important;font-weight:600!important;color:#1D1918!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel input:is([type="checkbox"],[type="range"]){accent-color:#8A87C6!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel .risk-radar-time-label{color:#4B455B!important;font-size:12px!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel .risk-radar-time{background:#EDEBF8!important;border:1px solid #DFD9EF!important;color:#56358B!important;font-size:13px!important;font-weight:700!important;line-height:1.4!important;border-radius:9px!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel .risk-radar-count{background:#EDEBF8!important;color:#56358B!important;border:1px solid #DFD9EF!important;font-size:13px!important;font-weight:700!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel .risk-radar-opacity{border-color:#E3DFEC!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel :is([data-radar="play"],[data-radar="refresh"]){background:#FFFFFF!important;color:#56358B!important;-webkit-text-fill-color:currentColor!important;border:1px solid #CFC7E5!important;border-radius:999px!important;box-shadow:inset 0 1px 1px #FFFFFF,0 2px 5px #56358B18!important;font-size:13px!important;font-weight:600!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel :is([data-radar="play"],[data-radar="refresh"]) :is(span,svg){color:#56358B!important;-webkit-text-fill-color:currentColor!important;stroke:currentColor!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel :is([data-radar="play"],[data-radar="refresh"]):is(:hover,:focus-visible){background:#EDEBF8!important;border-color:#8A87C6!important;outline-color:#56358B!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel .risk-radar-ticks{color:#1D1918!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel .risk-radar-notes small{color:#42404A!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #map .risk-radar-panel .risk-radar-notes a{color:#315E83!important}
+}
+}</style><style id="emcc-hazard-and-support-type-balance-20261228">
 @layer emccHazardSupportTypeBalance {
 @media screen {
 html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar #eaWorkflow .ea-v2-hazards{background:rgba(245,246,248,.94)!important;border:1px solid #E8E4EF!important;border-radius:999px!important;box-shadow:inset 0 1px 1px #FFFFFF!important}
