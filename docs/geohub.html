@@ -524,4 +524,42 @@ html.geo-motion .gh-appear.geo-seen{opacity:1;transform:none;transition:opacity 
  html:not(.gh-locked) body>footer.geo-editorial-footer{padding:22px 15px!important;border-radius:19px!important}
 }
 @media(prefers-reduced-motion:reduce){html:not(.gh-locked){scroll-behavior:auto!important}.geo-hero-art,.geo-editorial-hero h1{animation:none!important}html.geo-motion .gh-appear{opacity:1!important;transform:none!important;transition:none!important}.geo-action,.geo-index-row img,.geo-index-arrow,.geo-editorial .gh-category{transition:none!important}}
+</style>
+<style id="emcc-directory-refine-v1">
+/* Align the system chooser with the GeoHub editorial black/white visual language. */
+html:not(.gh-locked) #systems.geo-editorial .geo-editorial-directory{background:#f8f8f7!important}
+html:not(.gh-locked) #systems.geo-editorial .geo-system-head{border-top:1px solid #dbdad9;padding-top:24px!important}
+html:not(.gh-locked) #systems.geo-editorial .geo-directory-search{background:#fff!important;border:1px solid #e1e0e1!important;padding:12px 16px!important;border-radius:20px!important;box-shadow:0 8px 26px #22222209!important}
+html:not(.gh-locked) #systems.geo-editorial #gh-directory-query{background:#f5f5f4!important;border-color:#e7e6e5!important}
+html:not(.gh-locked) #systems.geo-editorial #gh-directory-query:focus{outline:3px solid #b8a5ed55!important;border-color:#9c86d5!important}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs{gap:14px!important}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category{
+ --vibrant:#fff!important;--tile-ink:#1d1918!important;
+ background:linear-gradient(146deg,#fff 14%,#f5f4f7 100%)!important;
+ border:1px solid #e2e0e4!important;
+ border-radius:24px!important;
+ min-height:250px!important;
+ box-shadow:0 10px 26px #17141d0b,inset 0 1px 0 #fff!important;
+ padding:26px!important;
+ transition:transform .3s cubic-bezier(.22,.8,.25,1),box-shadow .3s,border-color .3s!important
+}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category:nth-child(1){grid-column:span 7!important;background:linear-gradient(135deg,#e9e2fa 0%,#f9f6ff 74%)!important}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category:nth-child(2){grid-column:span 5!important;background:linear-gradient(135deg,#e7f4ed 0%,#fbfdfb 80%)!important}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category:nth-child(3){grid-column:span 5!important;background:linear-gradient(135deg,#e9effc 0%,#fafbff 80%)!important}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category:nth-child(4){grid-column:span 7!important;background:linear-gradient(135deg,#f7f1df 0%,#fffcf3 80%)!important}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category:before{content:"";inset:auto -9% -48% auto;width:58%;aspect-ratio:1;border:1px solid #ffffffce;border-radius:50%;background:radial-gradient(circle,#ffffffa0,transparent 70%);box-shadow:0 0 0 32px #ffffff43,0 0 0 64px #ffffff2b}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category .gh-cat-index{font-size:12px!important;letter-spacing:.11em!important;color:#6c6382!important}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category strong{font-size:clamp(25px,2.7vw,38px)!important;letter-spacing:-.04em!important;max-width:68%!important}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category small{font-size:14px!important;color:#66616a!important;max-width:68%!important}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category .gh-cat-art{height:75%!important;width:49%!important;right:2%!important;bottom:2%!important;z-index:1!important;opacity:.98}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category .gh-cat-art:before{background:#ffffff69;box-shadow:0 0 0 19px #ffffff45,0 0 0 40px #ffffff23}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category .gh-cat-art img{width:min(80%,160px)!important;filter:drop-shadow(8px 16px 14px #25203323)!important;transform:rotate(-5deg)!important}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category .gh-cat-cta{background:#1d1918!important;color:#fff!important;border:1px solid #1d1918!important;box-shadow:0 5px 14px #1d191825!important}
+html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category .gh-cat-cta:after{content:"↗";font-size:18px}
+@media(hover:hover) and (pointer:fine){html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category:hover{transform:translateY(-6px)!important;border-color:#bba8dd!important;box-shadow:0 20px 38px #241b3024!important}html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category:hover .gh-cat-art img{transform:rotate(0deg) translateY(-8px) scale(1.07)!important}}
+html:not(.gh-locked) #systems.geo-editorial .gh-search-result{background:#fff;border:1px solid #e5e2e7;border-radius:16px;box-shadow:0 5px 16px #17141d08}
+html:not(.gh-locked) #systems.geo-editorial .gh-search-result:hover{border-color:#b19add}
+@media(max-width:900px){html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category:nth-child(n){grid-column:span 6!important;min-height:228px!important}}
+@media(max-width:560px){html:not(.gh-locked) #systems.geo-editorial .geo-directory-search{padding:10px!important;border-radius:16px!important}html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category:nth-child(n){grid-column:1!important;min-height:208px!important;padding:20px!important}html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category strong{font-size:25px!important;max-width:69%!important}html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category small{font-size:12px!important;max-width:70%!important}html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category .gh-cat-art{width:44%!important;height:71%!important}html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category .gh-cat-art img{width:min(90%,120px)!important}}
+@media(prefers-reduced-motion:reduce){html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category,html:not(.gh-locked) #systems.geo-editorial .gh-directory-tabs>.gh-category .gh-cat-art img{transition:none!important;transform:none!important}}
 </style><script id="geohub-editorial-motion-v1">(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const items=[...document.querySelectorAll('#systems.geo-editorial .gh-appear')];if(!items.length)return;try{const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('geo-seen');observer.unobserve(e.target)}},{threshold:.08});for(const item of items)observer.observe(item);document.documentElement.classList.add('geo-motion');}catch(err){document.documentElement.classList.remove('geo-motion');}})();</script></body></html>
