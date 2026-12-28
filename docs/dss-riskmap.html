@@ -1,6 +1,10 @@
 <!doctype html><html lang="th"><head>
 <style id="emcc-clean-gis-dashboard-20261228">@layer emccCleanGIS {
 @media screen{
+
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar > #rwsContacts:not([hidden]){flex-direction:column!important;align-items:stretch!important;grid-template-columns:minmax(0,1fr)!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar > #rwsContacts:not([hidden]) > .rws-section-heading{flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important;box-sizing:border-box!important}
+html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar > #rwsContacts:not([hidden]) > .rws-content{width:100%!important;min-width:0!important;box-sizing:border-box!important}
 /* One quiet white-and-lavender UI; existing risk classifications retain their own colors. */
 html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceLeft,html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceViewRail{background:#FFFFFF!important}
 html:not([data-rm-theme="dark"]):not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceViewRail{border-right:1px solid #E5E7EB!important;box-shadow:none!important}
