@@ -5,8 +5,7 @@
  */
 (function(global){
  'use strict';
- const referencePins=/\/(?:dss-riskmap|emergency-analysis-v2)\.html$/i.test(location.pathname)&&new URLSearchParams(location.search).get('maponly')!=='contour';
- const TITLE='หมู่บ้าน / ชุมชน (77 จังหวัด)',MIN_ZOOM=12,COLOR=referencePins?'#ECCC68':'#FCF7DE',EDGE=referencePins?'#D1A507':'#AC8C24';
+ const TITLE='หมู่บ้าน / ชุมชน (77 จังหวัด)',MIN_ZOOM=12,COLOR='#FCF7DE',EDGE='#AC8C24';
  const DATA='./data/villages-20261224-77/',ATTR='หมู่บ้าน/ชุมชน: DOPA ตามไฟล์ / <a href="https://www.geonames.org/">GeoNames (กทม.)</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)';
  const textNode=(tag,txt)=>{const n=document.createElement(tag);n.textContent=txt;return n;};
  const name=r=>r[3];
