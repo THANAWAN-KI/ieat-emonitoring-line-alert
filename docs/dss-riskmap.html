@@ -2492,7 +2492,7 @@ function bindRiskMapNavigation() {
    if (window.matchMedia('(max-width:760px)').matches) $('coverageMap').scrollIntoView({block:'start'});
  }));
 }
-async function loadProvinceBoundaries(){const def=overlays.find(d=>d.local);if(!def)return;try{const data=await json('./assets/thailand-provinces-expo.geojson');for(const feature of data.features||[]){const name=feature.properties?.name||'';const key=name.replace(/Province|Chang Wat/gi,'').replace(/[^a-z]/gi,'').toLowerCase();feature.properties={...feature.properties,'จังหวัด':provinceThai[key]||name};}drawContext(def,data.features||[]);if(!mapOnly)drawRiskPreviews(data.features||[]);if(!mapOnly&&!selectedEstate&&!selectedRegion&&!selectedProvince&&!selectedSupport&&!incidentPoint&&!bufferLayer&&map.getZoom()<=7)fitThailand();const select=$('riskProvince');select.length=1;for(const name of [...new Set(data.features.map(f=>f.properties['จังหวัด']))].sort((a,b)=>a.localeCompare(b,'th'))){const o=node('option',name);o.value=name;select.append(o)}count();map.attributionControl.addAttribution('ขอบเขตจังหวัด: geoBoundaries 2017 (ODbL)');errors.delete('ขอบเขตจังหวัด');}catch{errors.add('ขอบเขตจังหวัด');}showStatus();}
+async function loadProvinceBoundaries(){const def=overlays.find(d=>d.local);if(!def)return;try{const data=await json('./assets/thailand-provinces-expo.geojson');for(const feature of data.features||[]){const name=feature.properties?.name||'';const key=name.replace(/Province|Chang Wat/gi,'').replace(/[^a-z]/gi,'').toLowerCase();feature.properties={...feature.properties,'จังหวัด':provinceThai[key]||name};}drawContext(def,data.features||[]);if(!mapOnly)drawRiskPreviews(data.features||[]);if(!mapOnly&&!selectedEstate&&!selectedRegion&&!selectedProvince&&!selectedSupport&&!incidentPoint&&!bufferLayer&&map.getZoom()<=7+Number(map.options.zoomDelta||.5))fitThailand();const select=$('riskProvince');select.length=1;for(const name of [...new Set(data.features.map(f=>f.properties['จังหวัด']))].sort((a,b)=>a.localeCompare(b,'th'))){const o=node('option',name);o.value=name;select.append(o)}count();map.attributionControl.addAttribution('ขอบเขตจังหวัด: geoBoundaries 2017 (ODbL)');errors.delete('ขอบเขตจังหวัด');}catch{errors.add('ขอบเขตจังหวัด');}showStatus();}
 
 function geoLayer(def){if(!def.risk)return contextLayer(def);def.polygons=L.geoJSON(null,{...(mapOnly?{pane:'rmRiskShapes'}:{}),style:mapOnly?formalShapeStyle(def):{color:pinInk(markerKey(def)),weight:riskStyles[def.riskKey].width,fillColor:def.color,fillOpacity:.32},filter:f=>['Polygon','MultiPolygon'].includes(f.geometry?.type),onEachFeature:(f,l)=>popup(f,l,def.title,def.names)});def.markers=L.layerGroup();return L.featureGroup([def.polygons,def.markers]);}
 function updateRiskSymbols(){if(!map)return;scheduleOverviewClusters();for(const def of overlays.filter(d=>d.risk)){def.markers.clearLayers();if(def.layer.hasLayer(def.markers))def.layer.removeLayer(def.markers);}}
@@ -3420,10 +3420,23 @@ function riskBounds(bounds,options,duration=.62){
  riskMove(map.unproject(map.project(bounds.getSouthWest(),zoom).add(map.project(bounds.getNorthEast(),zoom)).divideBy(2).add(offset),zoom),zoom,duration);
 }
 riskReduce.addEventListener?.('change',e=>{if(e.matches){if(riskFlight)stopRiskCamera(true);riskRingMotion?.cancel();}});
+// The dashboard opens one existing zoom-control step closer, around the previous fitted center.
+function riskNationalView(bounds,framing,smooth=false){
+ bounds=L.latLngBounds(bounds);
+ const first=L.point(framing.paddingTopLeft||[0,0]),last=L.point(framing.paddingBottomRight||[0,0]);
+ const baseZoom=Math.min(framing.maxZoom??7,map.getBoundsZoom(bounds,false,first.add(last)));
+ if(!Number.isFinite(baseZoom)){map.fitBounds(bounds,{...framing,animate:false});return;}
+ const center=map.unproject(map.project(bounds.getSouthWest(),baseZoom).add(map.project(bounds.getNorthEast(),baseZoom)).divideBy(2).add(last.subtract(first).divideBy(2)),baseZoom);
+ const zoom=Math.min(map.getMaxZoom(),baseZoom+(mapOnly?0:Number(map.options.zoomDelta||.5)));
+ if(smooth)riskMove(center,zoom,.72);else map.setView(center,zoom,{animate:false});
+}
+window.emccRiskNationalView=(bounds,framing)=>riskNationalView(bounds,framing,false);
 function fitThailand(smooth=false){
  const source=overlays.find(d=>d.local)?.shapes?.getBounds();
  const whole=source?.isValid()?source:L.latLngBounds([5.60,97.30],[20.50,105.70]);
- map.invalidateSize({pan:false});const framing={paddingTopLeft:[22,34],paddingBottomRight:[24,24],maxZoom:7};if(smooth)riskBounds(whole,framing,.72);else map.fitBounds(whole,{...framing,animate:false});
+ map.invalidateSize({pan:false});const framing={paddingTopLeft:[22,34],paddingBottomRight:[24,24],maxZoom:7};
+ if(mapOnly){if(smooth)riskBounds(whole,framing,.72);else map.fitBounds(whole,{...framing,animate:false});return;}
+ riskNationalView(whole,framing,smooth);
 }
 function focusEstate(){if(!map)return;if(!mapOnly&&!incidentPoint){const f=selectedEstate&&estateData.find(item=>normalize(item.properties?.['สำนักงานนิคมฯ'])===normalize(selectedEstate));setRiskSearchPoint(f?representative(f):null,selectedEstate);}if(!selectedEstate){if(selectedRegion){map.fitBounds(riskPreviews.get(selectedRegion)?.bounds||riskRegions[selectedRegion],{padding:[24,24]});return}const f=overlays.find(d=>d.local)?.features?.find(f=>f.properties['จังหวัด']===selectedProvince);if(f)map.fitBounds(L.geoJSON(f).getBounds(),{padding:[20,20],maxZoom:10});else fitThailand(true);return;}const features=estateData.filter(f=>normalize(f.properties?.['สำนักงานนิคมฯ'])===normalize(selectedEstate)),bounds=L.geoJSON({type:'FeatureCollection',features}).getBounds();if(bounds.isValid()){if(mapOnly)map.setView(bounds.getCenter(),14.5);else riskBounds(bounds,{maxZoom:15,padding:[35,35]},.72);}else{$('status').textContent='ยังไม่พบตำแหน่งนิคมฯ นี้ กรุณาเลือกจากรายชื่อที่แนะนำ';}refresh();}
 function calmRiskBasemap(style){
@@ -6642,7 +6655,7 @@ html:not(.emcc-contour-maponly) body.risk-workspace #rwsSearch #filters #riskSea
   const z=Number.isFinite(zoom)?zoom:map.getZoom(),c=center||map.getCenter();
   map.invalidateSize({pan:true,animate:false,debounceMoveend:true});
   const national=!document.getElementById('estate')?.value&&!document.getElementById('riskProvince')?.value&&!document.getElementById('riskRegionSelect')?.value&&!document.getElementById('riskLocationQuery')?.value;
-  if(national&&z<=7&&(mq.matches||center))map.fitBounds([[5.60,97.30],[20.50,105.70]],{paddingTopLeft:[12,36],paddingBottomRight:[44,22],maxZoom:7,animate:false});
+  if(national&&z<=7+Number(map.options.zoomDelta||.5)&&(mq.matches||center)){const bounds=[[5.60,97.30],[20.50,105.70]],framing={paddingTopLeft:[12,36],paddingBottomRight:[44,22],maxZoom:7};if(window.emccRiskNationalView)window.emccRiskNationalView(bounds,framing);else map.fitBounds(bounds,{...framing,animate:false});}
   else if(c&&Number.isFinite(z))map.setView(c,z,{animate:false});
  }
  function adapt(){
