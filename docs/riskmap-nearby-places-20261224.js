@@ -48,6 +48,8 @@
 @media(max-width:359px){#emccPlacesPanel .gp-contact-bar{grid-template-columns:minmax(0,1fr)}#emccPlacesPanel .gp-directions{justify-self:start}}
 #map .emcc-google-pin{display:grid;place-items:center;width:25px;height:25px;border:2px solid #fff;border-radius:50%;background:#563487;color:#fff;box-shadow:0 1px 5px #0006;font:700 14px/1 Arial,sans-serif}
 #map .emcc-google-selected .emcc-google-pin{outline:2px solid #563487;outline-offset:2px}
+html[data-emcc-reference-pin-palette='true'] #map .emcc-google-pin{background:#9488D1;color:#151515}
+html[data-emcc-reference-pin-palette='true'] #map .emcc-google-selected .emcc-google-pin{outline-color:#898AC5}
 #map .emcc-google-attribution{display:block;font-weight:600}
 @media(max-width:760px){#emccPlacesPanel{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:52dvh;border-radius:14px}#emccPlacesPanel .gp-head,#emccPlacesPanel .gp-body,#emccPlacesPanel .gp-foot{padding-left:12px;padding-right:12px}#emccPlacesPanel .gp-title strong{font-size:16px}}
 @media(max-width:359px){#emccPlacesPanel .gp-form-row{grid-template-columns:minmax(0,1fr)}}
@@ -117,7 +119,10 @@ document.head.append(style);
   const status=t=>{$('emccPlacesStatus').textContent=t;};
   let ready=false, loading=false, run=0, layer=null, activeMap=null, selectedMarker=null, timer=null,mode='osm',layerMode='',osmRecords=[],osmController=null,osmCache=new Map(),lastOsmRequest=0;
   const attribution='<span class="emcc-google-attribution">Google Maps — Places UI Kit</span>';
-  const paneName='googlePlacesResults',osmPane='emccOsmPlacesResults',osmColor='#14786F',osmAttribution='สถานที่เพิ่มเติม © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+  const referencePins=/\/(?:dss-riskmap|emergency-analysis-v2)\.html$/i.test(location.pathname)&&new URLSearchParams(location.search).get('maponly')!=='contour';
+  if(referencePins)document.documentElement.dataset.emccReferencePinPalette='true';
+  const googlePinColor=referencePins?'#9488D1':'#563487';
+  const paneName='googlePlacesResults',osmPane='emccOsmPlacesResults',osmColor=referencePins?'#7AC3C0':'#14786F',osmAttribution='สถานที่เพิ่มเติม © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
   let localPoint=null,localMarker=null,pickMap=null,pickHandler=null,pickCursor='';
   const dashboardScope=()=>window.emccRiskPlacesScope?.()||null;
   const scope=()=>{
@@ -145,7 +150,7 @@ document.head.append(style);
       if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
       stopPick();clearLocalPoint();localPoint={lat,lng};
       const pane=m.getPane(paneName)||m.createPane(paneName);pane.style.zIndex='640';
-      localMarker=L.circleMarker([lat,lng],{pane:paneName,radius:8,color:'#A13E12',weight:2,fillColor:'#F47D25',fillOpacity:.85,interactive:false}).addTo(m);
+      localMarker=L.circleMarker([lat,lng],{pane:paneName,radius:8,color:referencePins?'#913008':'#A13E12',weight:2,fillColor:referencePins?'#DF5F10':'#F47D25',fillOpacity:.85,interactive:false}).addTo(m);
       refreshScope();status('เลือกประเภทสถานที่ แล้วกดค้นหา');
       $('emccPlacesType').querySelector('input')?.focus({preventScroll:true});
     };
@@ -403,7 +408,7 @@ document.head.append(style);
   };
   window.emccNearbyAppendLegend=panel=>{
     if(!layerMode||!layer||!activeMap?.hasLayer(layer))return;
-    const row=txt('div','');row.className='risk-tool-legend-row';const dot=txt('span',layerMode==='google'?'G':'');dot.style.cssText='display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;border:1px solid white;background:'+(layerMode==='google'?'#563487':osmColor)+';color:white;font-size:9px;flex:none';row.append(dot,txt('span',layerMode==='google'?'สถานที่ Google Maps (สดเท่านั้น)':'สถานที่เพิ่มเติม (OpenStreetMap)'));panel.append(row);
+    const row=txt('div','');row.className='risk-tool-legend-row';const dot=txt('span',layerMode==='google'?'G':'');dot.style.cssText='display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;border:1px solid white;background:'+(layerMode==='google'?googlePinColor:osmColor)+';color:'+(referencePins?'#151515':'white')+';font-size:9px;flex:none';row.append(dot,txt('span',layerMode==='google'?'สถานที่ Google Maps (สดเท่านั้น)':'สถานที่เพิ่มเติม (OpenStreetMap)'));panel.append(row);
   };
   refreshScope();
 
