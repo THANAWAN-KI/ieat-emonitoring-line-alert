@@ -1122,4 +1122,4 @@ html.pm-reference-dark[data-pm-theme=light] body #gis#gis .pm-popup-mini-context
 @media(max-width:760px){html.pm-reference-dark body #gis#gis .pm-popup-mini-context>div{padding:5px 6px!important}html.pm-reference-dark body #gis#gis .pm-popup-mini-context>div>small,html.pm-reference-dark body #gis#gis .pm-popup-mini-context>div>span{font-size:9px!important}html.pm-reference-dark body #gis#gis .pm-popup-mini-context>div>b{font-size:11px!important}}
 
 /* EMCC monitoring night map: hue from background, subdued separate Esri labels. */
-html body #gis#gis #viewDiv#viewDiv:has(.emcc-night-base){background:#111923!important}
+html.pm-reference-dark body #gis#gis .map-shell:has(#base option[value=gray]:checked) #viewDiv#viewDiv:has(.emcc-night-base),html body #gis#gis #viewDiv#viewDiv:has(.emcc-night-base){background:#111923!important}
