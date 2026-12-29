@@ -500,26 +500,30 @@ function setOptions(select,options,placeholder,chosen){
  const signature=JSON.stringify([placeholder,options]);if(select.dataset.signature!==signature){select.innerHTML='';const empty=document.createElement('option');empty.value='';empty.textContent=placeholder;select.append(empty);for(const [value,label] of options){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)}select.dataset.signature=signature}
  select.value=chosen||'';
 }
+function estateMatchesSearch(e){
+ const q=searchText($('dssEstateQuery').value);
+ return !!e&&(!filterOperation||e.operation===filterOperation)&&(!q||searchText(e.name,e.code,e.operation).includes(q));
+}
 function renderEstateResults(){
  const all=[...estateIndex.values()].sort((a,b)=>a.name.localeCompare(b.name,'th'));
  const operations=[...new Set(all.map(e=>e.operation).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th'));
  if(filterOperation&&!operations.includes(filterOperation)&&!loading)filterOperation='';
  setOptions($('dssOperationFilter'),operations.map(v=>[v,v]),'ทุกสายปฏิบัติการ',filterOperation);
- const q=searchText($('dssEstateQuery').value),matches=all.filter(e=>(!filterOperation||e.operation===filterOperation)&&(!q||searchText(e.name,e.code,e.operation).includes(q)));
- const current=estateIndex.get(selectedEstate),listed=current&&!matches.includes(current)?[current,...matches]:matches;
- const options=listed.map(e=>[e.id,e.name+(sourceRows.operators?' · '+fmtN(e.factoryCount)+' โรงงาน':'')]);
- setOptions($('dssEstateChoice'),options,all.length?'ทุกพื้นที่':loading?'กำลังโหลดพื้นที่…':'ข้อมูลพื้นที่ไม่พร้อม',selectedEstate);
- $('dssEstateCount').textContent=all.length?'พบ '+fmtN(matches.length)+' จาก '+fmtN(all.length)+' พื้นที่':loading?'กำลังโหลดรายชื่อนิคมฯ…':'ข้อมูลพื้นที่ยังไม่พร้อม';
+ const matches=all.filter(estateMatchesSearch),current=estateIndex.get(selectedEstate),outside=!!current&&!matches.includes(current),filtered=!!(filterOperation||searchText($('dssEstateQuery').value));
+ const options=matches.map(e=>[e.id,e.name+(sourceRows.operators?' · '+fmtN(e.factoryCount)+' โรงงาน':'')]);
+ const choice=$('dssEstateChoice');choice.disabled=!matches.length;
+ setOptions(choice,options,all.length?(filtered?(matches.length?'เลือกพื้นที่จากผลค้นหา':'ไม่พบพื้นที่ตรงคำค้น'):'ทุกพื้นที่'):loading?'กำลังโหลดพื้นที่…':'ข้อมูลพื้นที่ไม่พร้อม',outside?'':selectedEstate);
+ $('dssEstateCount').textContent=all.length?'พบ '+fmtN(matches.length)+' จาก '+fmtN(all.length)+' พื้นที่'+(outside?' · ภาพรวมปัจจุบัน: '+current.name:''):loading?'กำลังโหลดรายชื่อนิคมฯ…':'ข้อมูลพื้นที่ยังไม่พร้อม';
 }
 function renderFactoryResults(){
- const e=estateIndex.get(selectedEstate),q=searchText($('dssFactoryQuery').value),all=[...factoryIndex.values()].filter(f=>e&&f.estate===selectedEstate).sort((a,b)=>a.name.localeCompare(b.name,'th')),matches=all.filter(f=>!q||searchText(f.name,f.regNew,f.regOld,f.parcel,f.cid,f.work).includes(q));
- const prev=matches.find(f=>f.key===draftFactory);if(!prev&&!loading)draftFactory='';
+ const current=estateIndex.get(selectedEstate),outside=!!current&&!estateMatchesSearch(current),e=outside?null:current,q=searchText($('dssFactoryQuery').value),all=[...factoryIndex.values()].filter(f=>e&&f.estate===selectedEstate).sort((a,b)=>a.name.localeCompare(b.name,'th')),matches=all.filter(f=>!q||searchText(f.name,f.regNew,f.regOld,f.parcel,f.cid,f.work).includes(q));
+ const prev=matches.find(f=>f.key===draftFactory);if(!prev&&!loading&&!outside)draftFactory='';
  const options=matches.map(f=>[f.key,f.name+[f.regNew||f.regOld,f.parcel?'แปลง '+f.parcel:''].filter(Boolean).map(v=>' · '+v).join('')]);
- const input=$('dssFactoryQuery'),select=$('dssFactoryChoice');input.disabled=!e;input.placeholder=e?'ค้นหาชื่อ / ทะเบียน / เลขแปลง':'เลือกนิคมฯ ก่อน';select.disabled=!e||!sourceRows.operators||!matches.length;
- setOptions(select,options,!e?'เลือกนิคมฯ ก่อน':sourceRows.operators?(matches.length?'เลือกโรงงาน':'ไม่พบโรงงาน'):loading?'กำลังโหลดข้อมูล…':'ข้อมูลโรงงานไม่พร้อม',draftFactory);
- $('dssFactoryCount').textContent=e?(sourceRows.operators?'พบ '+fmtN(matches.length)+' จาก '+fmtN(all.length)+' โรงงาน':loading?'กำลังโหลดข้อมูลโรงงาน…':'ข้อมูลโรงงานยังไม่พร้อม'):'เลือกนิคมฯ เพื่อค้นหาโรงงาน';
+ const input=$('dssFactoryQuery'),select=$('dssFactoryChoice');input.disabled=!e;input.placeholder=e?'ค้นหาชื่อ / ทะเบียน / เลขแปลง':outside?'เลือกพื้นที่จากผลค้นหาใหม่':'เลือกนิคมฯ ก่อน';select.disabled=!e||!sourceRows.operators||!matches.length;
+ setOptions(select,options,!e?(outside?'เลือกพื้นที่ใหม่':'เลือกนิคมฯ ก่อน'):sourceRows.operators?(matches.length?'เลือกโรงงาน':'ไม่พบโรงงาน'):loading?'กำลังโหลดข้อมูล…':'ข้อมูลโรงงานไม่พร้อม',outside?'':draftFactory);
+ $('dssFactoryCount').textContent=e?(sourceRows.operators?'พบ '+fmtN(matches.length)+' จาก '+fmtN(all.length)+' โรงงาน':loading?'กำลังโหลดข้อมูลโรงงาน…':'ข้อมูลโรงงานยังไม่พร้อม'):(outside?'เลือกพื้นที่จากผลค้นหาก่อน':'เลือกนิคมฯ เพื่อค้นหาโรงงาน');
  $('dssOpenFactoryDetail').hidden=!prev;
- $('dssShowEstateOverview').textContent=e?'ดูภาพรวมพื้นที่':'ดูภาพรวม';
+ $('dssShowEstateOverview').textContent=current?'ดูภาพรวมพื้นที่':'ดูภาพรวม';
 }
 function showDocumentRows(rows,kind,limit=25){if(!rows?.length)return '';const names=kind==='chemical'?fields.chemical:fields.equipment;return '<div class="dss-detail-items">'+rows.slice(0,limit).map(r=>{const name=field(r,names)||'ไม่ระบุชื่อรายการ',quantity=field(r,fields.quantity),unit=field(r,fields.unit),cas=kind==='chemical'?field(r,fields.cas):'',un=kind==='chemical'?field(r,fields.un):'';return '<div><b>'+esc(name)+'</b><small>'+esc([quantity?'จำนวน/ปริมาณ '+quantity+(unit?' '+unit:''):'',cas?'CAS '+cas:'',un?'UN '+un:''].filter(Boolean).join(' · ')||'ไม่มีรายละเอียดเพิ่มเติม')+'</small></div>'}).join('')+(rows.length>limit?'<small>แสดง '+limit+' จาก '+fmtN(rows.length)+' รายการ</small>':'')+'</div>'}
 function renderFactoryDetails(){
@@ -532,7 +536,7 @@ function renderFactoryDetails(){
 }
 function renderSearch(){const dialog=$('dssSearchDialog');if(!dialog.open)return;$('dssSearchReload').disabled=loading;if(searchStep==='detail')renderFactoryDetails();else{renderEstateResults();renderFactoryResults()}}
 function resetDoc(){if(docRequest)docRequest.abort();docRequest=null;$('dssSearchToken').value='';$('dssFactoryDocResult').textContent='';$('dssFactoryDocStatus').textContent='';$('dssLoadFactoryDoc').disabled=false}
-function openSearch(step){const dialog=$('dssSearchDialog');if(!dialog.open)dialog.showModal();setSearchStep('estate');requestAnimationFrame(()=>$(step==='factory'&&selectedEstate?'dssFactoryQuery':'dssEstateQuery')?.focus())}
+function openSearch(step){const dialog=$('dssSearchDialog');if(!dialog.open)dialog.showModal();setSearchStep('estate');requestAnimationFrame(()=>$(step==='factory'&&selectedEstate&&!$('dssFactoryQuery').disabled?'dssFactoryQuery':'dssEstateQuery')?.focus())}
 function selectEstate(id){if(id&&!estateIndex.has(id))return;selectedEstate=id;selectedFactory='';draftFactory='';resetDoc();$('dssFactoryQuery').value='';updateOverviewFromRealData();setSearchStep('estate')}
 function selectFactory(key){const f=factoryIndex.get(key);if(!f||f.estate!==selectedEstate)return;selectedFactory=key;resetDoc();setSearchStep('detail')}
 function unwrapDoc(value){if(typeof value==='string'){try{return JSON.parse(value)}catch{return null}}return value}
@@ -556,8 +560,8 @@ function start(){
  $('dssScopeSearch').addEventListener('click',()=>openSearch('factory'));
  $('dssScopeClear').addEventListener('click',()=>{selectedEstate='';selectedFactory='';draftFactory='';filterOperation='';$('dssEstateQuery').value='';$('dssFactoryQuery').value='';resetDoc();updateOverviewFromRealData();renderSearch()});
  $('dssSearchClose').addEventListener('click',()=>$('dssSearchDialog').close());$('dssSearchDialog').addEventListener('close',resetDoc);$('dssSearchDialog').addEventListener('click',e=>{if(e.target===$('dssSearchDialog'))$('dssSearchDialog').close()});
- $('dssEstateQuery').addEventListener('input',renderEstateResults);$('dssFactoryQuery').addEventListener('input',()=>{draftFactory='';renderFactoryResults()});
- $('dssOperationFilter').addEventListener('change',e=>{filterOperation=e.target.value;const current=estateIndex.get(selectedEstate);if(current&&filterOperation&&current.operation!==filterOperation)selectEstate('');else renderEstateResults()});
+ $('dssEstateQuery').addEventListener('input',renderSearch);$('dssFactoryQuery').addEventListener('input',()=>{draftFactory='';renderFactoryResults()});
+ $('dssOperationFilter').addEventListener('change',e=>{filterOperation=e.target.value;renderSearch()});
  $('dssEstateChoice').addEventListener('change',e=>selectEstate(e.target.value));
  $('dssFactoryChoice').addEventListener('change',e=>{draftFactory=e.target.value;$('dssOpenFactoryDetail').hidden=!draftFactory});
  $('dssOpenFactoryDetail').addEventListener('click',()=>selectFactory(draftFactory));
