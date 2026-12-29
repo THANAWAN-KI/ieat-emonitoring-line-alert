@@ -216,13 +216,76 @@ main>footer{font-size:11px!important;font-weight:400!important;line-height:1.5!i
 #dssSearchDialog .dss-factory-data-card>strong{font-size:18px!important}
 }
 @media(max-width:350px){.dss-standard-header .dss-header-title,.dss-standard-header .dss-header-title a{font-size:16px!important}.dss-overview .dss-chart-col strong.chart-number{font-size:13px!important}.dss-overview .mini-stat .mini-body>strong{font-size:16px!important}}
-</style><style id="dss-tor-head-trim">.tor-section{margin-top:var(--dss-card-gap,14px)}.tor-section-head.tor-scope-only{justify-content:flex-end;margin-bottom:8px}</style></head><body><div class="dss-app">
+</style><style id="dss-tor-head-trim">.tor-section{margin-top:var(--dss-card-gap,14px)}.tor-section-head.tor-scope-only{justify-content:flex-end;margin-bottom:8px}</style><style id="dss-compact-form-export-20261229">
+:root{--dss-card-gap:10px;--dss-main-row:292px;--dss-summary-row:244px}
+.dss-overview{padding-top:var(--dss-card-gap)!important}.dss-scope-bar{margin-bottom:var(--dss-card-gap)!important}
+.dss-bento-top,.dss-bento-bottom,.dss-bento-stack,.tor-grid{gap:var(--dss-card-gap)!important}
+.dss-bento-bottom,.tor-section{margin-top:var(--dss-card-gap)!important}
+.dss-bento-top>.card,.dss-bento-bottom>.card,.dss-bento-stack>.card,.tor-grid>.card.tor-card{padding:14px 16px!important}
+.dss-bento-top>.card{min-height:292px!important}.dss-bento-bottom,.dss-bento-bottom>.card{min-height:244px!important}
+.dss-bento-top>.overview-chart{padding-bottom:10px!important}.dss-chart-columns{min-height:170px!important}.chart-area{height:90px;min-height:78px}
+.dss-overview .card-head{margin-bottom:10px!important}.geo-card .coverage-bars{gap:10px;margin:11px 0 8px;padding-top:10px}
+.dss-bento-stack>.mini-stat{min-height:112px}.rank-card .dss-rank-list{max-height:178px}.tor-grid>.card.tor-card{min-height:232px!important}
+.tor-note{margin-top:9px}.tor-disclaimer{margin:var(--dss-card-gap) 2px 0}#torScope{max-width:46%;overflow:hidden;text-overflow:ellipsis;font-size:10px!important}
+main>footer{margin-top:var(--dss-card-gap)!important}
+#dssSearchDialog:not(.is-detail){width:min(684px,calc(100vw - 32px));max-height:calc(100dvh - 28px);border-radius:23px;overflow:auto;background:linear-gradient(145deg,#fafafa,#edf1f4);border:1px solid #ffffff;box-shadow:0 18px 55px #253b4536}
+#dssSearchDialog .dss-search-shell{padding:22px 24px}
+#dssSearchDialog .dss-search-header{align-items:center;padding:0 0 15px;border-bottom:1px solid #d8e2e2;margin:0 0 16px;gap:10px}
+.dss-search-titlegroup{display:flex;align-items:center;gap:12px;min-width:0}
+.dss-filter-icon{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:13px;background:#dcebe9;color:#2b6b71}
+.dss-filter-icon svg{width:22px;height:22px}
+#dssSearchDialog .dss-search-header h2{margin:0;font-size:18px!important;font-weight:600!important;line-height:1.4!important}
+#dssSearchDialog .dss-search-close{width:39px;height:39px;border:0;border-radius:12px;background:#e2e8e9;color:#2c3a40;font-size:22px!important}
+#dssSearchDialog .dss-search-close:hover{background:#d4e1e0}
+#dssSearchDialog .dss-unified-search{display:grid;gap:15px}
+#dssFilterView>.dss-search-field{height:54px;margin:0;background:#fff9;border:1px solid #cbd8d9;border-radius:14px;padding:0 15px;box-shadow:none}
+#dssFilterView .dss-search-field svg{width:20px;height:20px;color:#3c7880}
+#dssFilterView .dss-search-field input{font-size:14px!important;font-weight:500!important;padding:13px 0;min-width:0;letter-spacing:0!important}
+.dss-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 14px}
+.dss-filter-field{display:grid;gap:6px;min-width:0}
+#dssFilterView .dss-filter-field>label{font-size:12px!important;color:#4a5b5f;font-weight:600!important}
+.dss-filter-field select,.dss-factory-field{width:100%;min-width:0;height:48px;min-height:48px;background:#ffffffad;border:1px solid #cbd8d9;border-radius:12px;padding:0 12px;color:#25373c;font-size:13px!important;font-weight:500!important}
+.dss-filter-field select{appearance:auto;padding-right:9px;cursor:pointer}.dss-filter-field select:disabled,.dss-filter-field:has(input:disabled) .dss-factory-field{opacity:.6;cursor:not-allowed;background:#e9edee}
+.dss-filter-field input:disabled{cursor:not-allowed}.dss-filter-counts{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#5b656c;font-size:11px;line-height:1.5}
+.dss-filter-footer{border-top:1px solid #d8e2e2;padding-top:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dss-filter-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#dssFilterView :is(.dss-search-primary,.dss-search-secondary){display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;padding:10px 15px;border-radius:12px;font-size:12px!important;font-weight:600!important;line-height:1.4!important;white-space:nowrap}
+#dssFilterView .dss-search-primary{background:#263d42;color:#fff;border-color:#263d42}
+#dssFilterView .dss-search-secondary{background:transparent;color:#214f53;border-color:#c5d5d6}
+#dssFilterView button svg{width:17px;height:17px;flex:none}
+#dssFilterView button:disabled{opacity:.55}
+#dssFilterView [hidden]{display:none!important}
+.dss-export-dialog{position:fixed;width:calc(100vw - 18px);max-width:none;height:calc(100dvh - 18px);max-height:none;padding:0;border:1px solid #dbe1e3;border-radius:18px;background:#fff;color:#151515;box-shadow:0 24px 80px #161a203b;overflow:hidden}
+.dss-export-dialog::backdrop{background:#18252b6b;backdrop-filter:blur(4px)}
+.dss-export-shell{height:100%;display:flex;flex-direction:column;min-height:0}
+.dss-export-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#fff;border-bottom:1px solid #e0e5e7}
+.dss-export-head h2{margin:0;color:#171717;font-size:17px;font-weight:600;line-height:1.4}
+.dss-export-buttons{display:flex;align-items:center;gap:8px;flex:none}
+.dss-export-buttons button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:30px;padding:10px 16px;min-height:43px;font-size:13px;font-weight:600;line-height:1.4;color:#fff;background:#263d42;border:1px solid #263d42}
+.dss-export-buttons button svg{width:18px;height:18px}.dss-export-buttons #dssCloseExport{color:#222;background:#f5f6f7;border:1px solid #dce0e3}
+.dss-export-buttons button:disabled{opacity:.5;cursor:wait}
+.dss-export-body{overflow:auto;min-height:0;flex:1;padding:10px;background:#f2f4f5;text-align:center}
+.dss-export-body img{width:100%;height:auto;max-width:100%;display:block;margin:0 auto;background:#fff;border:1px solid #e4e5e7}
+.dss-export-body p{padding:28px 12px;color:#59686e;font-size:14px;line-height:1.5}
+@media(max-width:640px){
+.dss-bento-top>.card,.dss-bento-bottom>.card,.dss-bento-stack>.card,.tor-grid>.card.tor-card{padding:13px 14px!important;min-height:0!important}
+.dss-bento-bottom{min-height:0!important}.dss-bento-bottom>.rank-card{min-height:170px!important}.dss-bento-stack>.mini-stat{min-height:110px!important}.dss-bento-bottom>.insight-card{min-height:190px!important}.rank-card .dss-rank-list{max-height:none}
+#dssSearchDialog:not(.is-detail){width:calc(100vw - 20px);border-radius:18px}
+#dssSearchDialog .dss-search-shell{padding:15px}#dssSearchDialog .dss-search-header{padding-bottom:12px;margin-bottom:12px}
+.dss-filter-icon{width:36px;height:36px;border-radius:10px}#dssSearchDialog .dss-search-header h2{font-size:16px!important}
+#dssSearchDialog .dss-search-close{width:34px;height:34px}
+#dssSearchDialog .dss-unified-search{gap:12px}.dss-filter-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+#dssFilterView .dss-search-field input{font-size:16px!important;font-weight:400!important}.dss-filter-field select{font-size:13px!important}
+.dss-filter-footer{gap:8px;padding-top:12px}.dss-filter-actions{gap:6px}#dssFilterView :is(.dss-search-primary,.dss-search-secondary){min-height:39px;padding:8px 11px;font-size:11px!important}
+.dss-export-dialog{width:calc(100vw - 10px);height:calc(100dvh - 10px);border-radius:13px}.dss-export-head{padding:10px 9px;gap:6px;flex-wrap:wrap}.dss-export-head h2{font-size:14px}.dss-export-buttons{gap:5px}.dss-export-buttons button{padding:7px 10px;min-height:36px;font-size:11px}.dss-export-buttons button svg{width:15px;height:15px}.dss-export-body{padding:5px}
+}
+</style></head><body><div class="dss-app">
 <header class="emcc-site-header dss-standard-header">
 <aside class="dss-rail" aria-label="เครื่องมือและเมนูหลัก">
 <button type="button" class="dss-rail-icon dss-rail-toggle" id="dssRailCollapse" title="ปิดแถบด้านซ้าย" aria-label="ปิดแถบด้านซ้าย" aria-controls="dssRailMiddle dssRailBottom" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 
 <div class="dss-rail-middle" id="dssRailMiddle"><a href="#dssOverview" class="dss-rail-icon dss-overview-trigger is-active" aria-label="ภาพรวม" title="ภาพรวม"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></a>
-<details id="dashboardExportMenu" data-html2canvas-ignore><summary class="dss-rail-icon" aria-label="ดาวน์โหลดรายงาน" title="ดาวน์โหลดรายงาน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></summary><div class="dashboard-export-panel"><button id="downloadDashboard" type="button">พิมพ์ / บันทึก PDF</button></div></details></div>
+<button id="downloadDashboard" class="dss-rail-icon" type="button" aria-label="ดาวน์โหลดภาพ Dashboard PNG" title="ดาวน์โหลดภาพ Dashboard PNG" data-html2canvas-ignore><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button></div>
 <div class="dss-rail-bottom" id="dssRailBottom"><details id="dashboardLanguage" class="emcc-header-picker" data-html2canvas-ignore><summary class="dss-rail-icon" aria-label="เลือกภาษาส่วนหัว" title="เลือกภาษา" id="dssRailLang">TH</summary><div class="emcc-header-action-panel"><button type="button" data-header-lang="th" aria-pressed="true">ไทย</button><button type="button" data-header-lang="en" aria-pressed="false">EN</button></div></details><span class="dss-rail-icon dss-light-status" title="ธีมสว่าง" aria-label="ธีมสว่าง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span></div>
 </aside>
 <div class="dss-headerbar"><h1 class="dss-header-title"><a href="#dssOverview">DSS Dashboard</a></h1>
@@ -234,8 +297,8 @@ main>footer{font-size:11px!important;font-weight:400!important;line-height:1.5!i
 <article class="card geo-card"><div class="card-head"><div><h2>ข้อมูลเชิงพื้นที่</h2><p>เฉพาะระเบียนที่อ่านข้อมูลพิกัดได้</p></div></div><div class="big-value" id="dssGeoCount">—</div><span class="unit-label">ระเบียนที่อ่านพิกัดได้</span><div class="coverage-bars"><div class="coverage-row"><div><span>ผู้ประกอบการ</span><b data-coverage-count="operators">—</b></div><div class="meter blue"><i data-coverage="operators" style="width:0%"></i></div></div><div class="coverage-row"><div><span>นิคมอุตสาหกรรม</span><b data-coverage-count="estates">—</b></div><div class="meter green"><i data-coverage="estates" style="width:0%"></i></div></div><div class="coverage-row"><div><span>สารเคมี</span><b data-coverage-count="chemical">—</b></div><div class="meter pink"><i data-coverage="chemical" style="width:0%"></i></div></div></div><small class="muted">แถบแสดงสัดส่วนระเบียนที่มีพิกัดต่อชุดข้อมูลที่โหลดได้</small></article></div>
 <div class="dss-bento-bottom"><article class="card rank-card"><div class="card-head"><div><h2 id="dssRankTitle">นิคมฯ ที่มีรายการสารเคมีสูงสุด</h2><p id="dssRankSubtitle">10 อันดับตามชุดข้อมูลที่โหลดได้</p></div></div><div id="dssEstateRankChart" class="dss-rank-list"><div class="empty-state">กำลังโหลดข้อมูลสารเคมี…</div></div></article>
 <div class="dss-bento-stack"><article class="card mini-stat"><div class="card-head"><div><h2>ตำแหน่งผู้ประกอบการ</h2><p>ระเบียน GIS ที่มีข้อมูลพิกัด</p></div></div><div class="mini-body"><strong id="dssOperatorGeo">—</strong><div class="dot-chart green" id="dssOperatorDots" aria-hidden="true"></div><span class="mini-label" id="dssOperatorGeoLabel">รอข้อมูล</span></div></article><article class="card mini-stat"><div class="card-head"><div><h2>ตำแหน่งนิคมอุตสาหกรรม</h2><p>ระเบียน GIS ที่มีข้อมูลพิกัด</p></div></div><div class="mini-body"><strong id="dssEstateGeo">—</strong><div class="dot-chart blue" id="dssEstateDots" aria-hidden="true"></div><span class="mini-label" id="dssEstateGeoLabel">รอข้อมูล</span></div></article></div>
-<article class="card insight-card"><div class="insight-shape" aria-hidden="true"></div><strong id="dssSourcePercent">—</strong><h2>แหล่งข้อมูลที่โหลดสำเร็จ</h2><p id="dssSourceDescription">กำลังตรวจสอบแหล่งข้อมูล GIS และ DSS</p><div class="insight-progress" id="dssSourcesSegments" aria-label="สถานะแหล่งข้อมูล"></div><small>ไม่ใช่ร้อยละความครบถ้วนของการยื่นเอกสาร</small></article></div><section class="tor-section" aria-label="ภาพรวมข้อมูลด้านความปลอดภัย DSS"><div class="tor-section-head tor-scope-only"><span id="torScope">ทุกนิคมฯ / ท่าเรือฯ</span></div><div class="tor-grid">
-<article class="card tor-card"><div class="card-head"><div><h2>ความครอบคลุมข้อมูลด้านความปลอดภัย</h2><p>โรงงานในฐานทะเบียน e-PP ที่ยืนยันตัวตนได้</p></div><span class="tor-card-tag">DSS × GIS</span></div><div class="tor-coverage"><div class="tor-ring" id="torCoverageRing"><div><strong id="torCoveragePct">—</strong><small>เชื่อมโยงได้</small></div></div><div class="tor-kpis"><div class="tor-kpi"><span>โรงงานที่มีรหัสอ้างอิง</span><strong id="torTotal">—</strong></div><div class="tor-kpi"><span>พบข้อมูล DSS ที่จับคู่ได้</span><strong id="torLinked">—</strong></div><div class="tor-kpi"><span>ยังยืนยันไม่ได้</span><strong id="torUnknown">—</strong></div></div></div><p class="tor-note" id="torCoverageNote">กำลังตรวจสอบแหล่งข้อมูล</p></article>
+<article class="card insight-card"><div class="insight-shape" aria-hidden="true"></div><strong id="dssSourcePercent">—</strong><h2>แหล่งข้อมูลที่โหลดสำเร็จ</h2><p id="dssSourceDescription">กำลังตรวจสอบแหล่งข้อมูล GIS และ DSS</p><div class="insight-progress" id="dssSourcesSegments" aria-label="สถานะแหล่งข้อมูล"></div><small>ไม่ใช่ร้อยละความครบถ้วนของการยื่นเอกสาร</small></article></div><section class="tor-section" aria-label="ภาพรวมข้อมูลด้านความปลอดภัย DSS"><div class="tor-grid">
+<article class="card tor-card"><div class="card-head"><div><h2>ความครอบคลุมข้อมูลด้านความปลอดภัย</h2><p>โรงงานในฐานทะเบียน e-PP ที่ยืนยันตัวตนได้</p></div><span id="torScope">ทุกนิคมฯ / ท่าเรือฯ</span></div><div class="tor-coverage"><div class="tor-ring" id="torCoverageRing"><div><strong id="torCoveragePct">—</strong><small>เชื่อมโยงได้</small></div></div><div class="tor-kpis"><div class="tor-kpi"><span>โรงงานที่มีรหัสอ้างอิง</span><strong id="torTotal">—</strong></div><div class="tor-kpi"><span>พบข้อมูล DSS ที่จับคู่ได้</span><strong id="torLinked">—</strong></div><div class="tor-kpi"><span>ยังยืนยันไม่ได้</span><strong id="torUnknown">—</strong></div></div></div><p class="tor-note" id="torCoverageNote">กำลังตรวจสอบแหล่งข้อมูล</p></article>
 <article class="card tor-card"><div class="card-head"><div><h2>ความครบถ้วนของข้อมูล DSS</h2><p>จำนวนโรงงานที่พบข้อมูลแต่ละหมวด</p></div><span class="tor-card-tag">4 หมวด</span></div><div class="tor-rows"><div class="tor-stat-row" style="--tor-color:#784491"><div><span>สารเคมี</span><strong id="tor_chemical">—</strong></div><div class="tor-meter" aria-hidden="true"><i id="tor_chemicalBar"></i></div></div><div class="tor-stat-row" style="--tor-color:#B18A12"><div><span>อุปกรณ์ระงับเหตุ</span><strong id="tor_equipment">—</strong></div><div class="tor-meter" aria-hidden="true"><i id="tor_equipmentBar"></i></div></div><div class="tor-stat-row" style="--tor-color:#288D9A"><div><span>แผนผังทีมตอบโต้ภาวะฉุกเฉิน</span><strong id="tor_personnelPlan">—</strong></div><div class="tor-meter" aria-hidden="true"><i id="tor_personnelPlanBar"></i></div></div><div class="tor-stat-row" style="--tor-color:#587B23"><div><span>แผนผังโรงงาน</span><strong id="tor_factoryPlan">—</strong></div><div class="tor-meter" aria-hidden="true"><i id="tor_factoryPlanBar"></i></div></div></div><div class="tor-complete"><span>พบข้อมูลครบทั้ง 4 หมวด</span><strong id="torComplete">—</strong></div><p class="tor-note" id="torCompletenessNote">การพบรายการไม่เท่ากับการตรวจสอบความถูกต้องของเอกสาร</p></article>
 <article class="card tor-card"><div class="card-head"><div><h2>ข้อมูลสนับสนุนการระงับเหตุ</h2><p>ภาพรวมทรัพยากรที่มีระเบียนเชื่อมโยงกับโรงงาน</p></div><span class="tor-card-tag">ภาพรวม</span></div><div class="tor-resource"><div class="tor-kpi"><span>รายการอุปกรณ์</span><strong id="torEquipRecords">—</strong></div><div class="tor-kpi"><span>ระเบียนบุคลากร</span><strong id="torStaffRecords">—</strong></div><div class="tor-kpi"><span>โรงงานที่พบข้อมูลอุปกรณ์</span><strong id="torEquipFactories">—</strong></div><div class="tor-kpi"><span>โรงงานที่พบแผนผังทีม</span><strong id="torTeamFactories">—</strong></div></div><div id="torEquipTypes" class="tor-equip-types"><span>ประเภทอุปกรณ์</span><b>—</b></div><div class="tor-callout"><span class="tor-callout-icon" aria-hidden="true">i</span><span>เป็นข้อมูลสำหรับประกอบการประสานงาน ไม่ใช่จำนวนอุปกรณ์ที่พร้อมใช้งานจริง ณ ขณะเกิดเหตุ</span></div><p class="tor-note" id="torResourcesNote">แสดงเฉพาะจำนวนรวม ไม่เปิดเผยข้อมูลบุคคลหรือแผนผังภายในโรงงาน</p></article>
 <article class="card tor-card"><div class="card-head"><div><h2>สถานะการจัดทำเอกสาร DSS</h2><p>สถานะอนุมัติจากระบบเอกสาร ไม่ใช่สถานะการโหลดข้อมูล GIS</p></div><span class="tor-card-tag">ติดตามผล</span></div><div class="tor-status"><div><i style="--status:#587B23"></i><span>อนุมัติแล้ว</span><strong>—</strong></div><div><i style="--status:#B18A12"></i><span>อยู่ระหว่างการจัดทำ</span><strong>—</strong></div><div><i style="--status:#784491"></i><span>รอข้อมูลเพิ่มเติม</span><strong>—</strong></div></div><div class="tor-time"><span>ปรับปรุงเอกสารล่าสุด</span><b>ไม่ระบุจากต้นทาง</b></div><div class="tor-time"><span>ตรวจสอบชุดข้อมูลล่าสุด</span><b id="torChecked">กำลังตรวจสอบ</b></div><p class="tor-note">ยังไม่มีชุดข้อมูลสรุปสถานะเอกสารที่เปิดให้หน้า Dashboard อ่านได้ · — หมายถึงไม่พร้อมประเมิน</p></article>
@@ -243,21 +306,29 @@ main>footer{font-size:11px!important;font-weight:400!important;line-height:1.5!i
 <footer>ศูนย์เฝ้าระวังสิ่งแวดล้อมและความปลอดภัย (ศสป.กนอ.) · การนิคมอุตสาหกรรมแห่งประเทศไทย</footer>
 </main></div>
 
-<dialog id="dssSearchDialog" class="dss-search-dialog" aria-labelledby="dssSearchTitle"><div class="dss-search-shell"><div class="dss-search-header"><div><span class="dss-search-eyebrow">DSS · ค้นหาข้อมูล</span><h2 id="dssSearchTitle">ค้นหานิคมอุตสาหกรรม / ท่าเรือฯ</h2><p id="dssSearchSubtitle">เลือกนิคมฯ เพื่อดูภาพรวม จากนั้นเลือกโรงงานเพื่อดูข้อมูลแบบละเอียด</p></div><button type="button" id="dssSearchClose" class="dss-search-close" aria-label="ปิดหน้าค้นหา">×</button></div>
-<div class="dss-search-steps"><span id="dssStepEstate" class="is-active">1 · นิคมฯ</span><i></i><span id="dssStepFactory">2 · โรงงาน</span><i></i><span id="dssStepDetail">3 · รายละเอียด</span></div>
-<div class="dss-search-content" id="dssEstateView"><label for="dssEstateQuery">ค้นหาชื่อนิคมอุตสาหกรรม / ท่าเรือฯ</label><div class="dss-search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="dssEstateQuery" type="search" autocomplete="off" placeholder="เช่น บางปู มาบตาพุด บางพลี"></div><div class="dss-search-result-count" id="dssEstateCount" role="status"></div><div class="dss-search-results" id="dssEstateResults"></div><button type="button" id="dssSearchReload" class="dss-search-secondary">โหลดข้อมูลใหม่</button></div>
-<div class="dss-search-content" id="dssFactoryView" hidden><div class="dss-search-scope"><div><small>พื้นที่ที่เลือก</small><b id="dssSelectedEstate">—</b></div><button type="button" id="dssChangeEstate" class="dss-search-secondary">เปลี่ยนนิคมฯ</button></div><label for="dssFactoryQuery">ค้นหาชื่อโรงงาน / เลขทะเบียน / เลขแปลง</label><div class="dss-search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="dssFactoryQuery" type="search" autocomplete="off" placeholder="พิมพ์ชื่อหรือเลขทะเบียนโรงงาน"></div><div id="dssFactoryCount" class="dss-search-result-count" role="status"></div><div class="dss-search-results" id="dssFactoryResults"></div><button type="button" id="dssShowEstateOverview" class="dss-search-primary">ดูภาพรวมของนิคมฯ ที่เลือก</button></div>
+<dialog id="dssSearchDialog" class="dss-search-dialog" aria-labelledby="dssSearchTitle"><div class="dss-search-shell"><div class="dss-search-header"><div class="dss-search-titlegroup"><span class="dss-filter-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><path d="M9 5v4m6 1v4m-5 1v4"/></svg></span><h2 id="dssSearchTitle">ค้นหาและกรองข้อมูล</h2></div><button type="button" id="dssSearchClose" class="dss-search-close" aria-label="ปิดหน้าค้นหา">×</button></div>
+<div class="dss-search-content dss-unified-search" id="dssFilterView">
+<div class="dss-search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="dssEstateQuery" type="search" autocomplete="off" aria-label="ค้นหานิคมอุตสาหกรรมหรือท่าเรือ" placeholder="ค้นหาชื่อนิคมอุตสาหกรรม / ท่าเรือฯ"></div>
+<div class="dss-filter-grid">
+<div class="dss-filter-field"><label for="dssOperationFilter">สายปฏิบัติการ</label><select id="dssOperationFilter"><option value="">ทุกสายปฏิบัติการ</option></select></div>
+<div class="dss-filter-field"><label for="dssEstateChoice">นิคมอุตสาหกรรม / พื้นที่</label><select id="dssEstateChoice"><option value="">ทุกพื้นที่</option></select></div>
+<div class="dss-filter-field"><label for="dssFactoryQuery">ชื่อโรงงาน / เลขทะเบียน</label><div class="dss-search-field dss-factory-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="dssFactoryQuery" type="search" autocomplete="off" placeholder="เลือกนิคมฯ ก่อน" disabled></div></div>
+<div class="dss-filter-field"><label for="dssFactoryChoice">สถานประกอบการ</label><select id="dssFactoryChoice" disabled><option value="">เลือกนิคมฯ ก่อน</option></select></div>
+</div>
+<div class="dss-filter-counts"><span id="dssEstateCount" role="status"></span><span id="dssFactoryCount" role="status"></span></div>
+<div class="dss-filter-footer"><button id="dssClearFilters" type="button" class="dss-search-secondary">ล้างตัวกรอง</button><div class="dss-filter-actions"><button id="dssSearchReload" type="button" class="dss-search-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5m-4 4a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></svg> อัปเดตข้อมูล</button><button id="dssShowEstateOverview" type="button" class="dss-search-primary">ดูภาพรวม</button><button id="dssOpenFactoryDetail" type="button" class="dss-search-primary" hidden>ดูรายละเอียด</button></div></div>
+</div>
 <div class="dss-search-content" id="dssDetailView" hidden><button id="dssBackFactories" type="button" class="dss-search-secondary">← กลับรายชื่อโรงงาน</button><div id="dssFactoryDetails"></div><section id="dssFactoryAuth" class="dss-search-auth" hidden><h3>เอกสาร DSS รายโรงงาน</h3><p>โหลดจาก API ด้วยรหัส CID ของโรงงานที่เลือก โดยใช้ Dashboard Access Token สำหรับรอบการใช้งานนี้</p><label for="dssSearchToken">Dashboard Access Token</label><input id="dssSearchToken" type="password" autocomplete="off" placeholder="ระบุ Token ที่ได้รับอนุญาต"><button id="dssLoadFactoryDoc" type="button" class="dss-search-primary">โหลดข้อมูล DSS</button><p id="dssFactoryDocStatus" role="status" class="dss-search-result-count"></p><div id="dssFactoryDocResult"></div></section></div>
-</div></dialog>
+</div></dialog><dialog id="dssExportDialog" class="dss-export-dialog" aria-labelledby="dssExportTitle" data-html2canvas-ignore><div class="dss-export-shell"><header class="dss-export-head"><h2 id="dssExportTitle">ภาพหน้า DSS Dashboard</h2><div class="dss-export-buttons"><button type="button" id="dssSavePng" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>ดาวน์โหลดภาพ PNG</span></button><button type="button" id="dssCloseExport">ปิด</button></div></header><div class="dss-export-body"><p id="dssExportMessage" role="status">กำลังจัดเตรียมภาพ Dashboard…</p><img id="dssExportImage" alt="ภาพสรุป DSS Dashboard ณ เวลาที่สร้าง" hidden></div></div></dialog>
 <script>
 const railCollapse=document.getElementById('dssRailCollapse'),railGroups=[document.getElementById('dssRailMiddle'),document.getElementById('dssRailBottom')];
 function setRailCollapsed(collapsed){document.documentElement.classList.toggle('dss-rail-collapsed',collapsed);railGroups.forEach(el=>{el.hidden=collapsed;if(collapsed)el.querySelectorAll('details[open]').forEach(d=>d.open=false)});railCollapse.setAttribute('aria-expanded',String(!collapsed));railCollapse.setAttribute('aria-label',collapsed?'เปิดแถบเมนู':'ปิดแถบเมนู');railCollapse.title=collapsed?'เปิดแถบเมนู':'ปิดแถบเมนู';}
 railCollapse.addEventListener('click',()=>setRailCollapsed(!document.documentElement.classList.contains('dss-rail-collapsed')));
 </script>
 <script>
-const headerLanguage=btn=>{const en=btn.dataset.headerLang==='en';document.querySelectorAll('[data-header-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));document.getElementById('dssRailLang').textContent=en?'EN':'TH';document.getElementById('dashboardLanguage').open=false;for(const [selector,th,eng] of [['.dss-overview-trigger','ภาพรวม','Overview'],['#dashboardExportMenu summary','ดาวน์โหลดรายงาน','Download report'],['#dssSearchOpen','ค้นหานิคมอุตสาหกรรมและโรงงาน','Find estate and factory'],['.dss-home-link','กลับหน้าหลัก EMCC GIS','HOME · EMCC GIS']]){const el=document.querySelector(selector);if(el){el.title=en?eng:th;el.setAttribute('aria-label',en?eng:th)}}document.getElementById('downloadDashboard').textContent=en?'Print / Save PDF':'พิมพ์ / บันทึก PDF'};
+const headerLanguage=btn=>{const en=btn.dataset.headerLang==='en';document.querySelectorAll('[data-header-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));document.getElementById('dssRailLang').textContent=en?'EN':'TH';document.getElementById('dashboardLanguage').open=false;for(const [selector,th,eng] of [['.dss-overview-trigger','ภาพรวม','Overview'],['#downloadDashboard','ดาวน์โหลดภาพ Dashboard PNG','Download dashboard PNG'],['#dssSearchOpen','ค้นหานิคมอุตสาหกรรมและโรงงาน','Find estate and factory'],['.dss-home-link','กลับหน้าหลัก EMCC GIS','HOME · EMCC GIS']]){const el=document.querySelector(selector);if(el){el.title=en?eng:th;el.setAttribute('aria-label',en?eng:th)}}};
 document.querySelectorAll('[data-header-lang]').forEach(btn=>btn.addEventListener('click',()=>headerLanguage(btn)));
-document.getElementById('downloadDashboard').addEventListener('click',()=>{document.getElementById('dashboardExportMenu').open=false;window.print()});
+
 document.addEventListener('click',e=>document.querySelectorAll('.emcc-site-header details[open]').forEach(d=>{if(!d.contains(e.target))d.open=false}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.emcc-site-header details[open]').forEach(d=>d.open=false)});
 </script>
@@ -417,24 +488,38 @@ async function fetchArcgis(itemId,subLayer){
 }
 async function fetchFactoryPlan(){// A .js document is not assumed to be valid JSON. Read as text and parse only explicit JSON.
  const c=new AbortController(),timer=setTimeout(()=>c.abort(),16000);let txt;try{const r=await fetch(urls.factoryPlan,{mode:'cors',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);txt=await r.text()}finally{clearTimeout(timer)}let trimmed=txt.trim();if(trimmed.startsWith('{')||trimmed.startsWith('['))return JSON.parse(trimmed);let match=trimmed.match(/^\s*(?:var|let|const)\s+[\w$]+\s*=\s*([\s\S]*?)\s*;?\s*$/);if(match){let body=match[1].replace(/;\s*$/,'');return JSON.parse(body)}throw Error('รูปแบบ JS ไม่ใช่ JSON ที่อ่านได้โดยตรง')}
+let filterOperation='',draftFactory='';
 function setSearchStep(step){
- searchStep=step;
- for(const [k,id] of [['estate','dssEstateView'],['factory','dssFactoryView'],['detail','dssDetailView']])$(id).hidden=k!==step;
- for(const [k,id] of [['estate','dssStepEstate'],['factory','dssStepFactory'],['detail','dssStepDetail']])$(id).classList.toggle('is-active',k===step);
- $('dssSearchTitle').textContent=step==='estate'?'ค้นหานิคมอุตสาหกรรม / ท่าเรือฯ':step==='factory'?'ค้นหาโรงงานในพื้นที่ที่เลือก':'รายละเอียดโรงงาน';
- $('dssSearchSubtitle').textContent=step==='estate'?'เลือกพื้นที่เพื่อดูภาพรวมและค้นหาโรงงาน':step==='factory'?'ค้นหาด้วยชื่อโรงงาน เลขทะเบียน หรือแปลงที่ดิน':'ข้อมูลผู้ประกอบการและข้อมูล DSS ที่เชื่อมโยงได้จากต้นทาง';
+ searchStep=step==='detail'?'detail':'estate';
+ $('dssFilterView').hidden=searchStep==='detail';$('dssDetailView').hidden=searchStep!=='detail';
+ $('dssSearchTitle').textContent=searchStep==='detail'?'รายละเอียดโรงงาน':'ค้นหาและกรองข้อมูล';
+ $('dssSearchDialog').classList.toggle('is-detail',searchStep==='detail');
  renderSearch();
 }
+function setOptions(select,options,placeholder,chosen){
+ const signature=JSON.stringify([placeholder,options]);if(select.dataset.signature!==signature){select.innerHTML='';const empty=document.createElement('option');empty.value='';empty.textContent=placeholder;select.append(empty);for(const [value,label] of options){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)}select.dataset.signature=signature}
+ select.value=chosen||'';
+}
 function renderEstateResults(){
- const q=searchText($('dssEstateQuery').value),all=[...estateIndex.values()].sort((a,b)=>a.name.localeCompare(b.name,'th')),matches=all.filter(e=>!q||searchText(e.name,e.code,e.operation).includes(q));
- $('dssEstateCount').textContent=all.length?'พบ '+fmtN(matches.length)+' จาก '+fmtN(all.length)+' พื้นที่'+(loading?' · กำลังโหลดข้อมูลเพิ่มเติม':''):loading?'กำลังโหลดรายชื่อนิคมฯ…':'ไม่สามารถอ่านรายชื่อนิคมฯ จากต้นทางได้ กรุณาลองโหลดใหม่';
- $('dssEstateResults').innerHTML=matches.length?matches.slice(0,100).map(e=>'<button type="button" class="dss-result-row" data-estate-id="'+esc(e.id)+'"><div><b>'+esc(e.name)+'</b><small>'+esc([e.operation,e.code?'รหัส '+e.code:''].filter(Boolean).join(' · ')||'ข้อมูลพื้นที่จาก GIS')+'</small></div><span>'+esc(sourceRows.operators?fmtN(e.factoryCount)+' โรงงาน':'รอข้อมูลโรงงาน')+' ›</span></button>').join(''):'<div class="dss-search-empty">'+(all.length?'ไม่พบนิคมฯ ที่ตรงกับคำค้น':loading?'รอข้อมูลต้นทาง':'ข้อมูลไม่พร้อม')+'</div>';
+ const all=[...estateIndex.values()].sort((a,b)=>a.name.localeCompare(b.name,'th'));
+ const operations=[...new Set(all.map(e=>e.operation).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th'));
+ if(filterOperation&&!operations.includes(filterOperation)&&!loading)filterOperation='';
+ setOptions($('dssOperationFilter'),operations.map(v=>[v,v]),'ทุกสายปฏิบัติการ',filterOperation);
+ const q=searchText($('dssEstateQuery').value),matches=all.filter(e=>(!filterOperation||e.operation===filterOperation)&&(!q||searchText(e.name,e.code,e.operation).includes(q)));
+ const current=estateIndex.get(selectedEstate),listed=current&&!matches.includes(current)?[current,...matches]:matches;
+ const options=listed.map(e=>[e.id,e.name+(sourceRows.operators?' · '+fmtN(e.factoryCount)+' โรงงาน':'')]);
+ setOptions($('dssEstateChoice'),options,all.length?'ทุกพื้นที่':loading?'กำลังโหลดพื้นที่…':'ข้อมูลพื้นที่ไม่พร้อม',selectedEstate);
+ $('dssEstateCount').textContent=all.length?'พบ '+fmtN(matches.length)+' จาก '+fmtN(all.length)+' พื้นที่':loading?'กำลังโหลดรายชื่อนิคมฯ…':'ข้อมูลพื้นที่ยังไม่พร้อม';
 }
 function renderFactoryResults(){
- const e=estateIndex.get(selectedEstate),q=searchText($('dssFactoryQuery').value),all=[...factoryIndex.values()].filter(f=>f.estate===selectedEstate).sort((a,b)=>a.name.localeCompare(b.name,'th')),matches=all.filter(f=>!q||searchText(f.name,f.regNew,f.regOld,f.parcel,f.cid,f.work).includes(q));
- $('dssSelectedEstate').textContent=e?.name||'พื้นที่ที่เลือก';
- $('dssFactoryCount').textContent=sourceRows.operators?'พบ '+fmtN(matches.length)+' จาก '+fmtN(all.length)+' โรงงานที่มีรายชื่อ'+(matches.length>100?' · แสดง 100 รายการแรก':''):loading?'กำลังโหลดข้อมูลผู้ประกอบการ…':'ข้อมูลผู้ประกอบการยังไม่พร้อม';
- $('dssFactoryResults').innerHTML=matches.length?matches.slice(0,100).map(f=>'<button type="button" class="dss-result-row dss-factory-row" data-factory-key="'+esc(f.key)+'"><div><b>'+esc(f.name)+'</b><small>ทะเบียน '+esc([f.regNew,f.regOld].filter(Boolean).join(' / ')||'—')+' · แปลง '+esc(f.parcel||'—')+'</small><small>'+esc(f.work||'ไม่พบประเภทกิจการในระเบียน')+'</small></div><span>ดูรายละเอียด ›</span></button>').join(''):'<div class="dss-search-empty">'+(sourceRows.operators?'ไม่พบโรงงานที่ตรงกับคำค้นในพื้นที่นี้':loading?'กำลังโหลดข้อมูลผู้ประกอบการ':'ข้อมูลผู้ประกอบการไม่พร้อม')+'</div>';
+ const e=estateIndex.get(selectedEstate),q=searchText($('dssFactoryQuery').value),all=[...factoryIndex.values()].filter(f=>e&&f.estate===selectedEstate).sort((a,b)=>a.name.localeCompare(b.name,'th')),matches=all.filter(f=>!q||searchText(f.name,f.regNew,f.regOld,f.parcel,f.cid,f.work).includes(q));
+ const prev=matches.find(f=>f.key===draftFactory);if(!prev&&!loading)draftFactory='';
+ const options=matches.map(f=>[f.key,f.name+[f.regNew||f.regOld,f.parcel?'แปลง '+f.parcel:''].filter(Boolean).map(v=>' · '+v).join('')]);
+ const input=$('dssFactoryQuery'),select=$('dssFactoryChoice');input.disabled=!e;input.placeholder=e?'ค้นหาชื่อ / ทะเบียน / เลขแปลง':'เลือกนิคมฯ ก่อน';select.disabled=!e||!sourceRows.operators||!matches.length;
+ setOptions(select,options,!e?'เลือกนิคมฯ ก่อน':sourceRows.operators?(matches.length?'เลือกโรงงาน':'ไม่พบโรงงาน'):loading?'กำลังโหลดข้อมูล…':'ข้อมูลโรงงานไม่พร้อม',draftFactory);
+ $('dssFactoryCount').textContent=e?(sourceRows.operators?'พบ '+fmtN(matches.length)+' จาก '+fmtN(all.length)+' โรงงาน':loading?'กำลังโหลดข้อมูลโรงงาน…':'ข้อมูลโรงงานยังไม่พร้อม'):'เลือกนิคมฯ เพื่อค้นหาโรงงาน';
+ $('dssOpenFactoryDetail').hidden=!prev;
+ $('dssShowEstateOverview').textContent=e?'ดูภาพรวมพื้นที่':'ดูภาพรวม';
 }
 function showDocumentRows(rows,kind,limit=25){if(!rows?.length)return '';const names=kind==='chemical'?fields.chemical:fields.equipment;return '<div class="dss-detail-items">'+rows.slice(0,limit).map(r=>{const name=field(r,names)||'ไม่ระบุชื่อรายการ',quantity=field(r,fields.quantity),unit=field(r,fields.unit),cas=kind==='chemical'?field(r,fields.cas):'',un=kind==='chemical'?field(r,fields.un):'';return '<div><b>'+esc(name)+'</b><small>'+esc([quantity?'จำนวน/ปริมาณ '+quantity+(unit?' '+unit:''):'',cas?'CAS '+cas:'',un?'UN '+un:''].filter(Boolean).join(' · ')||'ไม่มีรายละเอียดเพิ่มเติม')+'</small></div>'}).join('')+(rows.length>limit?'<small>แสดง '+limit+' จาก '+fmtN(rows.length)+' รายการ</small>':'')+'</div>'}
 function renderFactoryDetails(){
@@ -445,10 +530,10 @@ function renderFactoryDetails(){
  $('dssFactoryDetails').innerHTML='<div class="dss-factory-identity"><span>ข้อมูลผู้ประกอบการจาก e-PP</span><h3>'+esc(f.name)+'</h3><dl>'+summary.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v||'—')+'</dd></div>').join('')+'</dl></div><h3 class="dss-detail-heading">ข้อมูล DSS ที่เชื่อมโยงใน GIS</h3><p class="dss-detail-note">จับคู่จากเลขทะเบียนโรงงานหรือ CID ที่ยืนยันได้เท่านั้น ไม่ใช้ชื่อที่คล้ายกัน</p><div class="dss-factory-data-grid">'+blocks+'</div>';
  $('dssFactoryAuth').hidden=!f.cid||!/^[A-Za-z0-9._-]{1,120}$/.test(f.cid);
 }
-function renderSearch(){const dialog=$('dssSearchDialog');if(!dialog.open)return;$('dssSearchReload').disabled=loading;if(searchStep==='estate')renderEstateResults();else if(searchStep==='factory')renderFactoryResults();else renderFactoryDetails()}
+function renderSearch(){const dialog=$('dssSearchDialog');if(!dialog.open)return;$('dssSearchReload').disabled=loading;if(searchStep==='detail')renderFactoryDetails();else{renderEstateResults();renderFactoryResults()}}
 function resetDoc(){if(docRequest)docRequest.abort();docRequest=null;$('dssSearchToken').value='';$('dssFactoryDocResult').textContent='';$('dssFactoryDocStatus').textContent='';$('dssLoadFactoryDoc').disabled=false}
-function openSearch(step){const dialog=$('dssSearchDialog');if(!dialog.open)dialog.showModal();setSearchStep(step);requestAnimationFrame(()=>$(step==='estate'?'dssEstateQuery':'dssFactoryQuery')?.focus())}
-function selectEstate(id){if(!estateIndex.has(id))return;selectedEstate=id;selectedFactory='';resetDoc();$('dssFactoryQuery').value='';updateOverviewFromRealData();setSearchStep('factory');requestAnimationFrame(()=>$('dssFactoryQuery').focus())}
+function openSearch(step){const dialog=$('dssSearchDialog');if(!dialog.open)dialog.showModal();setSearchStep('estate');requestAnimationFrame(()=>$(step==='factory'&&selectedEstate?'dssFactoryQuery':'dssEstateQuery')?.focus())}
+function selectEstate(id){if(id&&!estateIndex.has(id))return;selectedEstate=id;selectedFactory='';draftFactory='';resetDoc();$('dssFactoryQuery').value='';updateOverviewFromRealData();setSearchStep('estate')}
 function selectFactory(key){const f=factoryIndex.get(key);if(!f||f.estate!==selectedEstate)return;selectedFactory=key;resetDoc();setSearchStep('detail')}
 function unwrapDoc(value){if(typeof value==='string'){try{return JSON.parse(value)}catch{return null}}return value}
 function arrayAt(doc,keys){for(const key of keys){if(doc&&Object.prototype.hasOwnProperty.call(doc,key)){const v=unwrapDoc(doc[key]);if(Array.isArray(v))return v;if(v===null)return null}}return null}
@@ -469,12 +554,15 @@ async function reload(){if(loading)return;loading=true;torLastCheck=null;const b
 function start(){
  $('dssSearchOpen').addEventListener('click',()=>openSearch(selectedEstate&&estateIndex.has(selectedEstate)?'factory':'estate'));
  $('dssScopeSearch').addEventListener('click',()=>openSearch('factory'));
- $('dssScopeClear').addEventListener('click',()=>{selectedEstate='';selectedFactory='';resetDoc();updateOverviewFromRealData();renderSearch()});
+ $('dssScopeClear').addEventListener('click',()=>{selectedEstate='';selectedFactory='';draftFactory='';filterOperation='';$('dssEstateQuery').value='';$('dssFactoryQuery').value='';resetDoc();updateOverviewFromRealData();renderSearch()});
  $('dssSearchClose').addEventListener('click',()=>$('dssSearchDialog').close());$('dssSearchDialog').addEventListener('close',resetDoc);$('dssSearchDialog').addEventListener('click',e=>{if(e.target===$('dssSearchDialog'))$('dssSearchDialog').close()});
- $('dssEstateQuery').addEventListener('input',renderEstateResults);$('dssFactoryQuery').addEventListener('input',renderFactoryResults);
- $('dssEstateResults').addEventListener('click',e=>{const b=e.target.closest('[data-estate-id]');if(b)selectEstate(b.dataset.estateId)});
- $('dssFactoryResults').addEventListener('click',e=>{const b=e.target.closest('[data-factory-key]');if(b)selectFactory(b.dataset.factoryKey)});
- $('dssChangeEstate').addEventListener('click',()=>setSearchStep('estate'));$('dssBackFactories').addEventListener('click',()=>{resetDoc();setSearchStep('factory')});
+ $('dssEstateQuery').addEventListener('input',renderEstateResults);$('dssFactoryQuery').addEventListener('input',()=>{draftFactory='';renderFactoryResults()});
+ $('dssOperationFilter').addEventListener('change',e=>{filterOperation=e.target.value;const current=estateIndex.get(selectedEstate);if(current&&filterOperation&&current.operation!==filterOperation)selectEstate('');else renderEstateResults()});
+ $('dssEstateChoice').addEventListener('change',e=>selectEstate(e.target.value));
+ $('dssFactoryChoice').addEventListener('change',e=>{draftFactory=e.target.value;$('dssOpenFactoryDetail').hidden=!draftFactory});
+ $('dssOpenFactoryDetail').addEventListener('click',()=>selectFactory(draftFactory));
+ $('dssClearFilters').addEventListener('click',()=>{filterOperation='';draftFactory='';$('dssEstateQuery').value='';$('dssFactoryQuery').value='';selectEstate('')});
+ $('dssBackFactories').addEventListener('click',()=>{resetDoc();setSearchStep('estate')});
  $('dssShowEstateOverview').addEventListener('click',()=>{$('dssSearchDialog').close();window.scrollTo({top:0,behavior:'smooth'})});
  $('dssSearchReload').addEventListener('click',reload);$('dssLoadFactoryDoc').addEventListener('click',loadFactoryDoc);
  reload()
@@ -485,4 +573,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 
-</body></html>
+<script id="dss-dashboard-png">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),dialog=$('dssExportDialog'),save=$('dssSavePng'),img=$('dssExportImage'),msg=$('dssExportMessage'),trigger=$('downloadDashboard');
+let pngUrl='',generation=0,libraryPromise=null;
+function clearPreview(){if(pngUrl)URL.revokeObjectURL(pngUrl);pngUrl='';img.removeAttribute('src');img.hidden=true;save.disabled=true}
+function loadCaptureLibrary(){if(typeof window.html2canvas==='function')return Promise.resolve();if(libraryPromise)return libraryPromise;
+ libraryPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';script.integrity='sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H';script.crossOrigin='anonymous';let timer=setTimeout(()=>{script.remove();reject(Error('โหลดเครื่องมือสร้างภาพไม่สำเร็จ'))},18000);script.onload=()=>{clearTimeout(timer);typeof window.html2canvas==='function'?resolve():reject(Error('ไม่พบเครื่องมือสร้างภาพ'))};script.onerror=()=>{clearTimeout(timer);script.remove();reject(Error('ไม่สามารถโหลดเครื่องมือสร้างภาพ'))};document.head.append(script)}).catch(e=>{libraryPromise=null;throw e});return libraryPromise;
+}
+function preserveRing(clone){const ring=clone.querySelector('.tor-ring');if(!ring)return;const pct=Math.max(0,Math.min(100,parseFloat(ring.style.getPropertyValue('--coverage'))||0));ring.style.background='#e3e8e7';ring.style.boxShadow='none';const svg=clone.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('width','100%');svg.setAttribute('height','100%');svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0';
+ const circle=clone.createElementNS(svg.namespaceURI,'circle');for(const [n,v] of Object.entries({cx:'50',cy:'50',r:'44',fill:'none',stroke:'#288D9A','stroke-width':'12','stroke-dasharray':(pct/100*276.46)+' 276.46',transform:'rotate(-90 50 50)'}))circle.setAttribute(n,v);svg.append(circle);ring.prepend(svg);const center=ring.querySelector('div');if(center){center.style.position='relative';center.style.zIndex='1'}
+}
+async function openPreview(){if(dialog.open)return;const token=++generation;clearPreview();msg.hidden=false;msg.textContent='กำลังจัดเตรียมภาพ Dashboard…';dialog.showModal();trigger.setAttribute('aria-busy','true');
+ try{await loadCaptureLibrary();if(document.fonts?.ready)await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3000))]);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(token!==generation||!dialog.open)return;
+ const app=document.querySelector('.dss-app'),width=Math.ceil(app.getBoundingClientRect().width),height=Math.ceil(app.getBoundingClientRect().height);if(width<100||height<100)throw Error('ไม่พบพื้นที่ Dashboard ที่จะแสดง');
+ // Capture actual dashboard DOM in its existing responsive width, including all cards below viewport.
+ const scale=Math.min(2,Math.sqrt(22000000/(width*height)),8192/width,8192/height);
+ const capture=window.html2canvas(app,{backgroundColor:'#FFFFFF',scale:Math.max(0.5,scale),width,height,windowWidth:window.innerWidth,windowHeight:window.innerHeight,scrollX:0,scrollY:0,useCORS:true,allowTaint:false,logging:false,imageTimeout:12000,ignoreElements:el=>el.tagName==='DIALOG'||el.tagName==='IFRAME'||el.classList?.contains('dss-rail'),onclone:clone=>{const page=clone.querySelector('.dss-app');page.style.setProperty('background','#fff','important');page.style.setProperty('background-image','none','important');page.style.setProperty('margin','0','important');page.style.setProperty('width',width+'px','important');clone.body.style.setProperty('background','#fff','important');clone.body.style.setProperty('background-image','none','important');const head=clone.querySelector('.dss-standard-header');head.style.setProperty('position','relative','important');const rail=clone.querySelector('.dss-rail');if(rail)rail.style.setProperty('display','none','important');clone.querySelectorAll('dialog,iframe').forEach(d=>d.remove());const style=clone.createElement('style');style.textContent='html,body{overflow:visible!important;scrollbar-gutter:auto!important;scroll-behavior:auto!important}*{animation:none!important;transition:none!important}';clone.head.append(style);clone.querySelectorAll('.dss-scope-bar button').forEach(b=>b.style.visibility='hidden');preserveRing(clone);const status=clone.querySelector('#dashboardExportStatus');if(status)status.hidden=true;}});let timeoutId;const canvas=await Promise.race([capture,new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(Error('ใช้เวลาสร้างภาพนานเกินไป กรุณาลองอีกครั้ง')),45000)})]).finally(()=>clearTimeout(timeoutId));
+ if(token!==generation||!dialog.open)return;
+ if(!canvas.width||!canvas.height)throw Error('ไม่สามารถสร้างภาพ Dashboard ได้');
+ const thumb=document.createElement('canvas');thumb.width=32;thumb.height=32;const ctx=thumb.getContext('2d');ctx.drawImage(canvas,0,0,32,32);const pixels=ctx.getImageData(0,0,32,32).data;let nonwhite=0;for(let i=0;i<pixels.length;i+=4)if(pixels[i]<244||pixels[i+1]<244||pixels[i+2]<244)nonwhite++;if(nonwhite<8)throw Error('ภาพมีแต่พื้นสีขาว กรุณาลองใหม่');
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob?.size)throw Error('ไม่สามารถสร้างไฟล์ PNG ได้');if(token!==generation||!dialog.open)return;
+ pngUrl=URL.createObjectURL(blob);img.src=pngUrl;img.hidden=false;msg.hidden=true;save.disabled=false;
+ }catch(e){if(token===generation&&dialog.open){clearPreview();msg.hidden=false;msg.textContent='สร้างภาพไม่สำเร็จ: '+(e?.message||'กรุณาลองใหม่');}}finally{if(token===generation)trigger.removeAttribute('aria-busy')}
+}
+trigger.addEventListener('click',openPreview);
+$('dssCloseExport').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{generation++;clearPreview();trigger.removeAttribute('aria-busy')});
+save.addEventListener('click',()=>{if(!pngUrl)return;const a=document.createElement('a');const date=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'});a.href=pngUrl;a.download='EMCC-DSS-Dashboard-'+date+'.png';document.body.append(a);a.click();a.remove()});
+})();
+</script></body></html>
