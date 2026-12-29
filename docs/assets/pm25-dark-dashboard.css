@@ -1011,3 +1011,27 @@ html.pm-reference-dark body #gis.motion-paused #pmLiveCallouts :is(.pm-live-card
 @media(max-width:760px){html.pm-reference-dark body[data-view] header.top h1.page-heading{font-size:20px!important}#pmMapLiveBadge{font-size:9px!important;gap:4px!important;margin-right:2px!important}#pmMapLiveBadge>i{width:6px;height:6px}html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-card{padding:5px 7px!important;gap:2px!important}#pmLiveCallouts .pm-live-card-name{font-size:10px!important}#pmLiveCallouts .pm-live-reading>strong{font-size:18px!important}#pmLiveCallouts .pm-live-reading>small,#pmLiveCallouts .pm-live-time,#pmLiveCallouts .pm-live-level{font-size:9px!important}}
 
 html.pm-reference-dark body #gis:has([data-map-mode=province][aria-pressed=true]) #pmLiveCallouts,html.pm-reference-dark body #gis:has([data-layer=aqms]:not(:checked)) #pmLiveCallouts,html.pm-reference-dark body #gis:has(#mapLayerMenu[open]) #pmLiveCallouts{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+
+/* Shared EMCC monitoring callout: status-colored surface and white reading hierarchy. */
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-card{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:4px!important;
+ padding:8px 11px!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.35)!important;
+ background:linear-gradient(145deg,var(--alert-top),var(--alert-bottom))!important;
+ color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+ box-shadow:0 5px 15px #0005,inset 0 1px 0 #ffffff0f!important;
+ overflow:hidden!important;backdrop-filter:none!important;
+}
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-card:focus-visible{outline:2px solid white!important;outline-offset:3px!important}
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-card-name{font-size:12px!important;font-weight:600!important;line-height:1.25!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-reading{display:flex!important;align-items:baseline!important;gap:5px!important;font-weight:500!important;color:#fff!important}
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-reading>strong{font-size:22px!important;font-weight:700!important;line-height:1.05!important;color:#fff!important;-webkit-text-fill-color:#fff!important;letter-spacing:-.025em!important;font-variant-numeric:tabular-nums}
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-reading>small{font-size:10px!important;font-weight:500!important;line-height:1.2!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-level{align-self:center!important;margin-left:auto!important;display:inline-flex!important;align-items:center!important;gap:4px!important;padding:3px 6px!important;border-radius:999px!important;background:rgba(0,0,0,.18)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:10px!important;font-weight:600!important;line-height:1.15!important;white-space:nowrap!important}
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-time{font-size:10px!important;font-weight:500!important;line-height:1.25!important;white-space:nowrap!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media(max-width:760px){
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-card{padding:6px 8px!important;gap:3px!important}
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-card-name{font-size:10px!important}
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-reading>strong{font-size:19px!important}
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-reading>small,html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-level,html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-time{font-size:9px!important}
+html.pm-reference-dark body #gis#gis #pmLiveCallouts .pm-live-level{padding:2px 5px!important}
+}
