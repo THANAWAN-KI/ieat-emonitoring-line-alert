@@ -110,3 +110,7 @@ body{background:#e6e6e8;background-image:radial-gradient(ellipse at 12% 5%,rgba(
 .dss-api-status{background:linear-gradient(125deg,rgba(240,235,250,.80),rgba(229,223,245,.58));border-color:rgba(255,255,255,.84)}
 @media(max-width:640px){.dss-rail{border-top:1px solid rgba(255,255,255,.89);border-right:0;box-shadow:0 -2px 12px rgba(56,64,77,.06)}}
 @media print{body,.dss-app{background:#fff!important;background-image:none!important}.card:not(.insight-card),.op-panel,.dss-ref-card,.availability-note{background:#fff;border:1px solid #ddd;box-shadow:none;backdrop-filter:none}}
+
+/* The sticky header must not establish the containing block of its fixed rail/drawer. Apply blur only to a decorative pseudo-element. */
+.dss-standard-header{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.dss-standard-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,rgba(248,248,250,.77),rgba(241,242,245,.62));-webkit-backdrop-filter:blur(22px) saturate(115%);backdrop-filter:blur(22px) saturate(115%)}
