@@ -537,3 +537,7 @@ html.pm-reference-dark body[data-view=overview] main>#pmRefHistory{display:flex!
 html.pm-reference-dark body[data-view=overview] main>#pmRefHistory .pm-ref-heatmap{max-width:100%!important;overflow:auto!important}
 html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main>#pmRefHistory{background:#fff!important;color:#16161b!important;border-color:#dedde4!important}
 @media(max-width:1000px){html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace,html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace:has(#gis.pm-map-advanced){grid-template-rows:none!important;grid-auto-rows:auto!important}}
+
+@media(max-width:760px){html.pm-reference-dark body[data-view=overview] main>#pmRefHistory{order:0!important}}
+#pmSharedFilters .pm-filter-advanced:not([open])>:not(summary),#pmSharedFilters .pm-filter-favorites:not([open])>:not(summary){display:none!important}
+html.pm-reference-dark body[data-view=overview] main #pmRefHistory:has(.pm-ref-empty) {min-height:0!important}
