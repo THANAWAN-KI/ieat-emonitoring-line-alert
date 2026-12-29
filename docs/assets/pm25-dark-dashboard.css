@@ -945,3 +945,5 @@ html.pm-reference-dark body[data-view=overview] :is(#airKpis button,.pm-one-deci
 @media(prefers-reduced-motion:reduce){html.pm-reference-dark body :is(#pmSharedFilters,#pmScreenshotDialog,.pm-live-alert .pm-data,.pm-live-alert .pm-data::after){animation:none!important}html.pm-reference-dark body[data-view=overview] :is(#airKpis button,.pm-one-decision-row,.bento-cells button,.map-overlay>button,.map-overlay summary,#pmRefFind,#pmHeaderAlerts){transition:none!important}}
 
 #pmScreenshotDialog #pmScreenshotDownload{cursor:pointer!important;text-decoration:none!important;box-sizing:border-box!important}#pmScreenshotDialog #pmScreenshotDownload[aria-disabled=true]{pointer-events:none!important;cursor:wait!important}
+
+@media(max-width:760px){html.pm-reference-dark body #gis#gis .map-north{bottom:64px!important;right:12px!important}html.pm-reference-dark body #gis#gis .pm-one-map-pills{left:50px!important;right:48px!important}html.pm-reference-dark body.pm-map-fullscreen #gis#gis.expanded .pm-one-map-pills{left:50px!important;right:48px!important}}
