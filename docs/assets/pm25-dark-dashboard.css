@@ -470,3 +470,7 @@ html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>s
 html.pm-reference-dark body[data-view=overview] main #airKpis.air-kpis button.pm-one-kpi{min-height:27px!important;padding:2px 0!important}
 html.pm-reference-dark body[data-view=overview] main #gis .leaflet-control button,html.pm-reference-dark body[data-view=overview] main #gis .leaflet-control a,html.pm-reference-dark body[data-view=overview] main #gis .map-toolbar button{border-radius:50%!important}
 html.pm-reference-dark body[data-view=overview] #pmOneDecisionBadge{color:#d0d0da!important;}
+
+@media(min-width:1001px){html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace:not(:has(#gis.pm-map-advanced)){grid-template-rows:clamp(190px,20vh,204px) clamp(195px,23vh,218px) minmax(330px,360px) 194px auto auto auto!important}}
+html.pm-reference-dark body[data-view=overview] main #gis .map-overlay>button,html.pm-reference-dark body[data-view=overview] main #gis .map-overlay>details>summary,html.pm-reference-dark body[data-view=overview] main #gis .leaflet-control-zoom a{border-radius:50%!important;background:#161719dc!important}
+html.pm-reference-dark body[data-view=overview] main #gis .map-overlay>button:focus-visible,html.pm-reference-dark body[data-view=overview] main #gis .map-overlay>details>summary:focus-visible{outline:2px solid #B5A2FF;outline-offset:2px}
