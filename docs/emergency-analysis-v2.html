@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><style>@layer emccEmergencyHome;</style><style>@layer emccFlatStandard;</style><link rel="stylesheet" href="assets/emcc-flat-standard.css?v=20261229-1"><style id="emcc-map-info-badges-aligned-20261228">
+<!doctype html><html lang="th"><head><style>@layer emccEmergencyFourControls;</style><style>@layer emccEmergencyHome;</style><style>@layer emccFlatStandard;</style><link rel="stylesheet" href="assets/emcc-flat-standard.css?v=20261229-1"><style id="emcc-map-info-badges-aligned-20261228">
 @layer emccMapInfoBadgesAligned {
 @media screen {
 html:not(.emcc-contour-maponly) body.risk-workspace #map :is(.risk-radar-status,.emcc-village-count){font-family:"Noto Sans Thai Looped",system-ui,sans-serif!important;font-size:11px!important;font-weight:600!important;line-height:1.35!important;padding:5px 10px!important;border-radius:999px!important;box-sizing:border-box!important;width:max-content!important;max-width:min(330px,calc(100vw - 80px))!important;white-space:normal!important;overflow-wrap:anywhere!important;pointer-events:none!important}
@@ -6494,7 +6494,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
 
  // Keep all original section nodes and data handlers; only change how the left panel is navigated.
  const workspaceViews=[
-  {key:'search',label:'วิเคราะห์',icon:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M10.5 7v7M7 10.5h7"/>'},
+  {key:'search',label:'วิเคราะห์',icon:'<rect x="3.2" y="3.2" width="8" height="8" rx="1.2"/><rect x="13.5" y="3.2" width="7.3" height="6" rx="1.2"/><rect x="3.2" y="13.5" width="6" height="7.3" rx="1.2"/><rect x="11.5" y="11.5" width="9.3" height="9.3" rx="1.2"/>'},
   {key:'report',label:'รายงาน',icon:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>'},
   {key:'line',label:'คัดลอกข้อความส่ง LINE',icon:'<path d="M20 11a7.5 7.5 0 0 1-7.5 7.5H9l-4 3v-5a7.5 7.5 0 0 1 4.5-13H12"/><rect x="13" y="3" width="8" height="11" rx="2"/><path d="M16 6h2m-2 3h2M7 9h3m-3 3h3"/>'}
  ];
@@ -11804,4 +11804,23 @@ html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-stats s
 </script>
 
 <style id="emcc-emergency-home-dark-20261229">@layer emccEmergencyHome {@media screen {html body a#emccEmergencyHome{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;box-sizing:border-box!important;background:linear-gradient(145deg,#38393c,#252629 68%,#202124)!important;border:1px solid #45464a!important;border-radius:12px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 1px 1px #ffffff30,0 4px 9px #0004!important;text-shadow:none!important;font-weight:700!important;text-decoration:none!important}html body a#emccEmergencyHome>svg{width:18px!important;height:18px!important;min-width:18px!important;flex:0 0 18px!important;color:#fff!important;stroke:currentColor!important;fill:none!important}html body a#emccEmergencyHome>span{color:#fff!important;-webkit-text-fill-color:#fff!important}html body a#emccEmergencyHome:focus-visible{outline:2px solid #9488D1!important;outline-offset:2px!important}} @media(max-width:600px){html body a#emccEmergencyHome{gap:5px!important;border-radius:10px!important}html body a#emccEmergencyHome>svg{width:16px!important;height:16px!important;min-width:16px!important;flex-basis:16px!important}}}</style>
+
+<style id="emcc-emergency-four-controls-20261229">@layer emccEmergencyFourControls {@media screen {
+html body.risk-workspace #map :is([data-quick-tool="watch"],[data-quick-tool="radar"]){background:linear-gradient(145deg,#38393c,#252629 68%,#202124)!important;border:1px solid #45464a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 1px 1px #ffffff30,0 3px 8px #0004!important;text-shadow:none!important}
+html body.risk-workspace #map :is([data-quick-tool="watch"],[data-quick-tool="radar"]):hover{background:linear-gradient(145deg,#46474a,#2a2b2e)!important}
+html body.risk-workspace #map :is([data-quick-tool="watch"],[data-quick-tool="radar"]) :is(svg,img){color:#fff!important}
+html body.risk-workspace #map :is([data-quick-tool="watch"],[data-quick-tool="radar"]) svg :is(path,circle,rect,line,polyline,polygon,ellipse){stroke:currentColor!important}
+html body.risk-workspace #map .rws-map-risk-tabs{display:flex!important;gap:4px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:2px!important}
+html body.risk-workspace #map .rws-map-risk-tabs>button{background:linear-gradient(145deg,#38393c,#252629 68%,#202124)!important;border:1px solid #45464a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 1px 1px #ffffff30,0 3px 8px #0004!important;text-shadow:none!important;border-radius:11px!important;font-weight:600!important;white-space:nowrap!important}
+html body.risk-workspace #map .rws-map-risk-tabs>button[aria-pressed="true"]{background:linear-gradient(145deg,#55565b,#333438)!important;border:1px solid #c7c9ce!important;box-shadow:inset 0 0 0 1px #ffffff30,0 2px 8px #0005!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body.risk-workspace #map .rws-map-risk-tabs>button:not([aria-pressed="true"]):hover{background:linear-gradient(145deg,#48494d,#28292d)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body.risk-workspace #map .rws-map-risk-tabs>button:focus-visible{outline:2px solid #a4a6b2!important;outline-offset:2px!important}
+html:not([data-rm-theme="dark"]) body.risk-workspace>header.top.unified-header>.unified-brand-row :is(.brand,.page-heading),html:not([data-rm-theme="dark"]) body.risk-workspace>header.top.unified-header>.unified-brand-row :is(.brand,.page-heading) :is(span,strong){color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important}
+html body.risk-workspace #riskWorkspaceViewRail button[data-rws-view="search"][aria-pressed="true"],html body.risk-workspace #riskMobileJump button[data-ea-mobile-view="search"][aria-pressed="true"]{background:linear-gradient(145deg,#38393c,#252629 68%,#202124)!important;border:1px solid #45464a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:inset 0 1px 1px #ffffff30,0 3px 8px #0004!important;text-shadow:none!important;border-radius:14px!important}
+html body.risk-workspace #riskWorkspaceViewRail button[data-rws-view="search"][aria-pressed="true"]>svg,html body.risk-workspace #riskMobileJump button[data-ea-mobile-view="search"][aria-pressed="true"]>svg{color:#fff!important;stroke:currentColor!important;fill:none!important;filter:none!important}
+html body.risk-workspace #riskWorkspaceViewRail button[data-rws-view="search"][aria-pressed="true"]>svg :is(rect,path),html body.risk-workspace #riskMobileJump button[data-ea-mobile-view="search"][aria-pressed="true"]>svg :is(rect,path){stroke:#fff!important;fill:none!important}
+html body.risk-workspace #riskWorkspaceViewRail button[data-rws-view="search"]:not([aria-pressed="true"])>svg,html body.risk-workspace #riskMobileJump button[data-ea-mobile-view="search"]:not([aria-pressed="true"])>svg{stroke:currentColor!important;fill:none!important}
+}
+@media screen and (max-width:600px){html body.risk-workspace #map .rws-map-risk-tabs{gap:3px!important}html body.risk-workspace #map .rws-map-risk-tabs>button{border-radius:8px!important}}
+}</style>
 </body></html>
