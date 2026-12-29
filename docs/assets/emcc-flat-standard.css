@@ -1,0 +1,71 @@
+
+/* EMCC monitoring UI: flat information/map seam, common type scale, accessible violet controls. */
+@layer emccFlatStandard {
+@media screen {
+ html:not(.emcc-contour-maponly) body.risk-workspace{
+  --emcc-flat-divider:#DDE1E7;--emcc-flat-scroll:#B1BCC8;--emcc-flat-violet:#6B5AA8;--emcc-flat-violet-hover:#58498F;
+  font-family:"Noto Sans Thai Looped",system-ui,sans-serif!important;font-size:14px!important;font-weight:400!important;line-height:1.45!important;
+ }
+ html[data-rm-theme="dark"]:not(.emcc-contour-maponly) body.risk-workspace{--emcc-flat-divider:#405065;--emcc-flat-scroll:#718094}
+ /* A hairline is sufficient to distinguish the two functional surfaces. Keep the split and scroll intact. */
+ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace :is(#riskWorkspaceLeft,#riskWorkspaceSidebar,#riskWorkspaceMap){box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #riskWorkspaceSidebar{scrollbar-width:thin!important;scrollbar-color:var(--emcc-flat-scroll) transparent!important}
+ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #riskWorkspaceSidebar::-webkit-scrollbar{width:7px!important}
+ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #riskWorkspaceSidebar::-webkit-scrollbar-track{background:transparent!important;box-shadow:none!important}
+ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspace #riskWorkspaceSidebar::-webkit-scrollbar-thumb{background:var(--emcc-flat-scroll)!important;border-radius:8px!important;box-shadow:none!important}
+ @media(min-width:901px){
+ html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace[data-panel="open"] #riskWorkspaceLeft{border:0!important;border-right:1px solid var(--emcc-flat-divider)!important;box-shadow:none!important}
+ html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace[data-panel="closed"] #riskWorkspaceLeft{border:0!important;box-shadow:none!important}
+ html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceViewRail{background:#fff!important;box-shadow:none!important;backdrop-filter:none!important;border-right:1px solid var(--emcc-flat-divider)!important}
+ html[data-rm-theme="dark"] body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceViewRail{background:#202A38!important}
+ }
+ @media(max-width:900px){
+ html:not(.emcc-contour-maponly) body.risk-workspace:not(.risk-map-fullpage) #riskWorkspace #riskWorkspaceMap{border-top:1px solid var(--emcc-flat-divider)!important}
+ }
+ /* Separate visible information groups without adding card shadows or changing their contents. */
+ html:not(.emcc-contour-maponly) body.risk-workspace #riskWorkspaceSidebar>.rws-section:not([hidden])~:is(#rwsSupport,#rwsContacts,#rwsRadiusFactories,#eaDssSupport).rws-section:not([hidden]){
+ border-top:1px solid var(--emcc-flat-divider)!important;padding-top:10px!important;box-shadow:none!important
+ }
+ /* Same hierarchy in both dashboards; report-specific print sizing is deliberately untouched. */
+ html:not(.emcc-contour-maponly) body.risk-workspace :is(header.top.unified-header,#riskWorkspace,#riskWorkspaceSidebar,#map,#riskPngPreview,#eaV2LineDialog,#eaReportEditDialog) :is(button,input,select,textarea,option,label,summary,table,th,td,p,span,small,strong,b,h1,h2,h3,a,svg text){font-family:"Noto Sans Thai Looped",system-ui,sans-serif!important;letter-spacing:0!important}
+ html body.risk-workspace header.top.unified-header .unified-brand{font-size:18px!important;font-weight:700!important;line-height:1.3!important}
+ html body.risk-workspace header.top.unified-header .page-heading{font-size:21px!important;font-weight:700!important;line-height:1.3!important}
+ html body.risk-workspace #riskWorkspaceSidebar :is(h2,.rws-title):not(#riskReportCapture *):not(#eaReportPreview *){font-size:15px!important;font-weight:700!important;line-height:1.4!important}
+ html body.risk-workspace #riskWorkspaceSidebar :is(h3,.risk-matrix-title,.ea-v2-label,.risk-block-label,.risk-glass-label):not(#riskReportCapture *):not(#eaReportPreview *){font-size:13px!important;font-weight:600!important;line-height:1.4!important}
+ html body.risk-workspace #riskWorkspaceSidebar .risk-glass-card[data-support-state="ready"] .risk-support-metric strong{font-size:13px!important;font-weight:700!important;line-height:1.35!important;font-variant-numeric:tabular-nums!important}
+ html body.risk-workspace #riskWorkspaceSidebar :is(.risk-glass-unit,.ea-factory-meta,.ea-v2-note,.ea-dss-note,.ea-dss-status){font-size:12px!important;font-weight:400!important;line-height:1.45!important}
+ html body.risk-workspace #riskWorkspaceSidebar :is(.risk-factory-table th,.risk-factory-table td){font-size:12px!important;line-height:1.45!important}
+ html body.risk-workspace #riskWorkspaceSidebar .risk-factory-table th{font-weight:600!important}
+ html body.risk-workspace #riskWorkspaceSidebar .risk-factory-table td{font-weight:400!important}
+ html body.risk-workspace #riskWorkspaceSidebar :is(.factory-name-link,.directory-card-name,.ea-factory-name){font-size:13px!important;font-weight:600!important;line-height:1.4!important}
+ html body.risk-workspace #riskWorkspaceSidebar :is(#riskLocationFind,#riskSearchAnalyze,#reset,.ea-v2-hazard,.ea-v2-point,#contactCategories button){font-size:13px!important;font-weight:600!important;line-height:1.4!important}
+ html body.risk-workspace #map :is(.leaflet-popup-content,.leaflet-control-layers){font-size:12px!important;font-weight:400!important;line-height:1.45!important}
+ @media(min-width:901px) and (max-width:1200px){
+ html body.risk-workspace header.top.unified-header .unified-brand{font-size:15px!important}
+ html body.risk-workspace header.top.unified-header .page-heading{font-size:17px!important}
+ }
+ @media(max-width:900px){
+ html body.risk-workspace header.top.unified-header .unified-brand{font-size:13px!important}
+ html body.risk-workspace header.top.unified-header .page-heading{font-size:14px!important}
+ html body.risk-workspace #riskWorkspaceSidebar :is(h2,.rws-title):not(#riskReportCapture *):not(#eaReportPreview *){font-size:14px!important}
+ html body.risk-workspace #riskWorkspaceSidebar :is(#riskLocationFind,#riskSearchAnalyze,#reset,.ea-v2-hazard,.ea-v2-point,#contactCategories button){font-size:12px!important}
+ }
+ /* Only purple control chrome: a common deeper violet so white text/icons remain legible (WCAG contrast > 5:1). Do not recolor map markers, category colors, or white filter pills. */
+ html:not(.emcc-contour-maponly) body.risk-workspace :is(#riskWorkspaceViewRail button[aria-pressed="true"],#riskOverviewPng,.factory-company-icon.operator-detail-toggle),
+ html:not(.emcc-contour-maponly) body.risk-workspace #map :is(.leaflet-control-zoom a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control):is([aria-pressed="true"],[aria-expanded="true"]),
+ html:not(.emcc-contour-maponly) body.risk-workspace:has(#emccPlacesPanel:not([hidden])) #map [data-quick-tool="places"],
+ html:not(.emcc-contour-maponly) body.risk-workspace #map .leaflet-control-layers-expanded .leaflet-control-layers-toggle{
+ background:var(--emcc-flat-violet)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;--map-ink:#fff!important;border-color:var(--emcc-flat-violet)!important;box-shadow:none!important;text-shadow:none!important
+ }
+ html:not(.emcc-contour-maponly) body.risk-workspace :is(#riskWorkspaceViewRail button[aria-pressed="true"],#riskOverviewPng,.factory-company-icon.operator-detail-toggle):is(:hover,:focus-visible):not(:disabled),
+ html:not(.emcc-contour-maponly) body.risk-workspace #map :is(.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control):is([aria-pressed="true"],[aria-expanded="true"]):hover{background:var(--emcc-flat-violet-hover)!important;color:#fff!important}
+ html:not(.emcc-contour-maponly) body.risk-workspace :is(#riskWorkspaceViewRail button[aria-pressed="true"],#riskOverviewPng,.factory-company-icon.operator-detail-toggle,#map :is(.leaflet-control-zoom a,.leaflet-control-layers-toggle,.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control):is([aria-pressed="true"],[aria-expanded="true"]),#map .leaflet-control-layers-expanded .leaflet-control-layers-toggle) :is(span,svg):not(.risk-watch-badge){color:#fff!important;-webkit-text-fill-color:#fff!important;filter:none!important;text-shadow:none!important}
+ html:not(.emcc-contour-maponly) body.risk-workspace :is(#riskWorkspaceViewRail button[aria-pressed="true"],#riskOverviewPng,.factory-company-icon.operator-detail-toggle,#map :is(.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control):is([aria-pressed="true"],[aria-expanded="true"])) svg :is(path,rect,circle,line,polyline,polygon):not([stroke="none"]):not([fill]:not([fill="none"])){stroke:#fff!important}
+ html:not(.emcc-contour-maponly) body.risk-workspace :is(#riskWorkspaceViewRail button[aria-pressed="true"],#riskOverviewPng,.factory-company-icon.operator-detail-toggle,#map :is(.risk-map-quick-btn,.rm-rail-btn,.emcc-map-control):is([aria-pressed="true"],[aria-expanded="true"])) svg [fill]:not([fill="none"]):not([fill="transparent"]){fill:#fff!important}
+ @media(max-width:900px){
+ html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump .rm-jump-slider{background:var(--emcc-flat-violet)!important;box-shadow:none!important}
+ html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump :is(a.is-active,button.is-active,button[aria-pressed="true"]){color:#fff!important;-webkit-text-fill-color:#fff!important;background:transparent!important;font-weight:600!important}
+ html:not(.emcc-contour-maponly) body.risk-workspace #riskMobileJump :is(a.is-active,button.is-active,button[aria-pressed="true"]) :is(span,svg){color:#fff!important;-webkit-text-fill-color:#fff!important}
+ }
+}
+}
