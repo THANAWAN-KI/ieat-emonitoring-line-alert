@@ -285,3 +285,188 @@ html.pm-reference-dark body[data-view] .pm-identity-avatar{width:34px;height:34p
 html.pm-reference-dark body[data-view] .pm-reference-actions .pm-identity-text,html.pm-reference-dark body[data-view] .pm-header-identity>svg{display:none!important}
 html.pm-reference-dark body[data-view] .pm-header-alert-panel{right:11px;width:calc(100vw - 22px);box-sizing:border-box}
 }
+
+/* One-page PM2.5 workspace, arranged on the exact E-Monitoring overview grid. */
+html.pm-reference-dark body[data-view=overview] > main{gap:10px!important;padding-top:0!important}
+html.pm-reference-dark body[data-view=overview] > main>#pmRefToolbar,html.pm-reference-dark body[data-view=overview] > main>#source,html.pm-reference-dark body[data-view=overview] > main>.command-heading,html.pm-reference-dark body[data-view=overview] main #pmRefExtra{display:none!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:clamp(166px,19vh,188px) clamp(195px,23vh,218px) minmax(330px,360px) 194px auto auto auto!important;gap:10px!important;grid-auto-rows:auto!important;align-items:stretch!important;width:100%!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>section:is(#airKpis,#pmGauge,#pmMatrix,#pmPriority,#pmDecision78,#pmHealth,#pmNetworks){display:flex!important;flex-direction:column!important;gap:7px!important;background:linear-gradient(135deg,#181819,#151516)!important;border:1px solid #323237!important;border-radius:17px!important;padding:13px 15px!important;box-shadow:inset 0 1px 0 #ffffff08!important;min-width:0!important;max-width:none!important;width:100%!important;box-sizing:border-box!important;overflow:hidden!important;margin:0!important;color:#f3f4f6!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#gis:not(.expanded){grid-area:1/1/3/9!important;padding:0!important;gap:0!important;min-height:0!important;height:auto!important;border:1px solid #323237!important;border-radius:17px!important;overflow:hidden!important;background:#161719!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#airKpis{grid-area:1/9/2/13!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;padding:13px 15px!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmGauge{grid-area:2/9/3/13!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmPriority{grid-area:3/1/4/4!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmDecision78{grid-area:3/4/4/9!important;overflow:auto!important;scrollbar-width:thin;scrollbar-color:#424248 transparent}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmMatrix{grid-area:3/9/4/13!important;overflow:auto!important;scrollbar-width:thin;scrollbar-color:#424248 transparent}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmHealth{grid-area:4/1/5/5!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmNetworks{grid-area:4/5/5/13!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#gis:not(.expanded)>.section-head.pm-one-map-head{min-height:39px!important;padding:8px 13px!important;margin:0!important;flex:0 0 auto!important;border:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;background:#171719!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#gis:not(.expanded)>.section-head.pm-one-map-head h2{font-size:15px!important;font-weight:650!important;margin:0!important;line-height:1.35!important}
+html.pm-reference-dark body[data-view=overview] main #pmMapToolsToggle{font-size:10px!important;min-height:23px!important;padding:3px 8px!important;border-radius:999px!important;border:1px solid #35353B!important;background:#1d1d20!important;color:#c7c9ce!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#gis:not(.expanded) .map-shell{height:auto!important;flex:1 1 0!important;min-height:0!important;width:100%!important;border:0!important;border-radius:0 0 16px 16px!important;overflow:hidden!important;position:relative!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#gis:not(.expanded) #viewDiv{height:100%!important;min-height:0!important;flex:1 1 0!important;border-radius:0 0 16px 16px!important;width:100%!important}
+html.pm-reference-dark body[data-view=overview] main #gis:not(.expanded) .maptools{display:none!important}
+html.pm-reference-dark body[data-view=overview] main #gis.pm-map-advanced:not(.expanded) .maptools{display:flex!important;padding:4px 10px!important;min-height:24px!important}
+html.pm-reference-dark body[data-view=overview] main #gis:not(.expanded) .pm-history-tools,html.pm-reference-dark body[data-view=overview] main #gis:not(.expanded) .staff-tools{display:none!important}
+html.pm-reference-dark body[data-view=overview] main #gis.pm-map-advanced:not(.expanded) .pm-history-tools{display:flex!important;flex-wrap:wrap!important;margin:5px 10px!important;padding:8px!important}
+html.pm-reference-dark body[data-view=overview] main #gis.pm-map-advanced:not(.expanded) .staff-tools{display:block!important;margin:5px 10px!important;padding:7px!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace:has(#gis.pm-map-advanced){grid-template-rows:minmax(176px,auto) minmax(218px,auto) minmax(330px,360px) 194px auto auto auto!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#gis.pm-map-advanced:not(.expanded) .map-shell{height:335px!important;flex:none!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>section:is(#airKpis,#pmGauge,#pmMatrix,#pmPriority,#pmDecision78,#pmHealth,#pmNetworks) h2{font-size:15px!important;font-weight:650!important;line-height:1.4!important;color:#f1f2f4!important;padding:0!important;margin:0 0 4px!important;border:0!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>section:is(#pmGauge,#pmMatrix,#pmPriority,#pmDecision78,#pmHealth,#pmNetworks) .section-head{padding:0!important;margin:0!important;border:0!important}
+.pm-one-kpi-head,.pm-one-kpi{display:grid!important;grid-template-columns:minmax(0,1fr) 60px 62px!important;align-items:center!important;gap:6px!important;width:100%!important;text-align:left!important;font-family:inherit!important}
+.pm-one-kpi-head{font-size:10px;color:#aeb0b9;padding:1px 0 5px!important;border-bottom:1px solid #33343a}
+.pm-one-kpi-head>span:not(:first-child){text-align:right}
+html.pm-reference-dark body[data-view=overview] main #airKpis button.pm-one-kpi{background:transparent!important;border:0!important;border-bottom:1px solid #303035!important;border-radius:0!important;box-shadow:none!important;padding:4px 0!important;min-height:31px!important;max-height:none!important;color:#F3F4F6!important}
+html.pm-reference-dark body[data-view=overview] main #airKpis button.pm-one-kpi:last-of-type{border-bottom:0!important}
+html.pm-reference-dark body[data-view=overview] main #airKpis button.pm-one-kpi[aria-pressed=true]{background:#2d263d!important;border-radius:7px!important;outline:1px solid #9488D1}
+.pm-one-kpi>span{display:flex;align-items:center;gap:7px;font-size:12px;white-space:normal;min-width:0;line-height:1.25}.pm-one-kpi i{width:24px;height:24px;display:grid;place-items:center;flex:none;color:var(--mark);font-style:normal}.pm-one-kpi i svg{width:24px;height:24px;display:block}.pm-one-kpi strong{font-size:22px!important;font-weight:700!important;line-height:1.1!important;text-align:right;color:var(--mark)!important;font-variant-numeric:tabular-nums}.pm-one-kpi small{font-size:11px!important;text-align:right;color:#aeb0b9!important;white-space:nowrap}
+html.pm-reference-dark body[data-view=overview] main #airKpis .pm-ref-note{font-size:9px!important;margin-top:auto!important;line-height:1.3!important}
+html.pm-reference-dark body[data-view=overview] main #pmGaugeContent{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;gap:4px!important;min-height:0!important;flex:1!important}
+.pm-one-gauge-head{display:flex;align-items:baseline;gap:7px;color:#b3b5bf}.pm-one-gauge-head strong{font-size:27px;font-weight:700;color:#f7f7f8!important}.pm-one-gauge-head span{font-size:12px}
+html.pm-reference-dark body[data-view=overview] main #pmGaugeContent svg{display:block!important;max-width:100%!important;width:190px!important;height:auto!important;max-height:112px!important;align-self:center;color:#f3f4f6}
+.pm-one-gauge-foot{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#c0c3c9}.pm-one-gauge-foot span{display:flex;align-items:center;gap:4px}.pm-one-gauge-foot i{width:3px;height:10px;border-radius:2px}
+.pm-one-priority-total,.pm-one-health-total{display:flex;align-items:baseline;gap:6px;line-height:1.3}.pm-one-priority-total strong,.pm-one-health-total strong{font-size:26px!important;color:#fff!important;font-weight:700!important}.pm-one-priority-total span,.pm-one-health-total span{color:#adb0b8;font-size:11px}
+html.pm-reference-dark body[data-view=overview] main #pmPriority .command-ranks{gap:7px!important;margin:8px 0!important;overflow:auto!important;max-height:240px}
+html.pm-reference-dark body[data-view=overview] main #pmPriority .command-ranks button{background:transparent!important;border:0!important;border-bottom:1px solid #2f3035!important;border-radius:0!important;padding:5px 0!important;color:#e7e8ea!important;font-size:11px!important;box-shadow:none!important}
+html.pm-reference-dark body[data-view=overview] main .command-rank-track{background:#2d2e34!important;border:0!important;height:8px!important;border-radius:5px!important;overflow:hidden!important}
+.pm-one-badge{font-size:10px;color:#b0b2ba;padding:3px 8px;border:1px solid #36373c;border-radius:999px;white-space:nowrap}
+html.pm-reference-dark body[data-view=overview] main #pmDecision78 #pmDecisionContent{font-size:11px!important;line-height:1.45!important;color:#e9e9ec!important;background:none!important;border:0!important;padding:0!important;margin:0!important}
+.pm-one-decision-head,.pm-one-decision-row{display:grid!important;grid-template-columns:minmax(0,1fr) repeat(3,48px);gap:5px;align-items:center;text-align:left;min-width:0}.pm-one-decision-head{font-size:9px;color:#aeb0b9;padding:5px 0;border-bottom:1px solid #303035}.pm-one-decision-head span:not(:first-child){text-align:center}
+html.pm-reference-dark body[data-view=overview] main .pm-one-decision-row{background:transparent!important;border:0!important;border-radius:0!important;border-bottom:1px solid #2e2f34!important;min-height:34px!important;padding:5px 0!important;width:100%!important;color:#f1f1f3!important;box-shadow:none!important;font-size:11px!important}
+.pm-one-decision-row>span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.pm-one-decision-row b{justify-self:center;min-width:25px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:11px}.pm-one-decision-row b.high{color:#ff6570!important;background:#441e25}.pm-one-decision-row b.watch{color:#f1cb42!important;background:#3d341a}.pm-one-decision-row b.unknown{color:#b7bac5!important;background:#2e3038}
+#pmOneDecisionMeta{font-size:10px;line-height:1.4;color:#b4b6bf;margin-top:4px}
+.pm-one-decision-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px}
+html.pm-reference-dark body[data-view=overview] main .pm-one-decision-links a{display:inline-flex;align-items:center;background:#222226!important;border:1px solid #34343a!important;border-radius:999px;padding:4px 9px;color:#f4f4f6!important;text-decoration:none;font-size:10px;line-height:1.6}
+html.pm-reference-dark body[data-view=overview] main #pmDecision78 .pm-decision-grid{display:block!important;margin:0!important;padding:0!important}
+html.pm-reference-dark body[data-view=overview] main #pmDecision78 .pm-decision-grid>article{background:none!important;border:0!important;border-radius:0!important;padding:2px 0!important;margin:0!important}
+html.pm-reference-dark body[data-view=overview] main #pmDecision78 .pm-decision-grid>article:first-child{display:none!important}
+html.pm-reference-dark body[data-view=overview] main #pmDecision78 .pm-decision-grid>article h3{display:none!important}
+html.pm-reference-dark body[data-view=overview] main #pmDecision78 #pmAdvice{color:#c8cad1!important;font-size:10px;line-height:1.4}
+html.pm-reference-dark body[data-view=overview] main #pmDecision78 .pm-decision-grid>article a,html.pm-reference-dark body[data-view=overview] main #pmDecision78 .pm-external-links{font-size:10px!important;padding:1px 0!important}
+html.pm-reference-dark body[data-view=overview] main #pmMatrix .bento-matrix-groups{max-height:225px!important;overflow:auto!important;gap:5px!important;scrollbar-width:thin}
+html.pm-reference-dark body[data-view=overview] main #pmMatrix .bento-cells{display:grid!important;grid-template-columns:repeat(24,minmax(0,1fr))!important;gap:3px!important}
+html.pm-reference-dark body[data-view=overview] main #pmMatrix .bento-cells button{min-width:0!important;aspect-ratio:auto!important;height:11px!important;min-height:11px!important;max-height:11px!important;border:0!important;background:var(--mark)!important;border-radius:3px!important;box-shadow:inset 0 1px 0 #FFFFFF13!important}
+html.pm-reference-dark body[data-view=overview] main #pmMatrix .bento-cells button.pm-stale-cell{border:1px dashed #aaaeb6!important;opacity:.55}
+html.pm-reference-dark body[data-view=overview] main #pmMatrix .bento-status-legend{border:0!important;border-top:1px solid #34343b!important;border-radius:0!important;padding:6px 0 0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:7px 0!important}
+html.pm-reference-dark body[data-view=overview] main #pmMatrix .bento-status-legend button{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:3px 0!important;gap:3px 5px!important;grid-template-columns:8px 1fr!important;display:grid!important;text-align:left!important}
+html.pm-reference-dark body[data-view=overview] main #pmMatrix .bento-status-legend button i{width:7px!important;height:7px!important;border-radius:2px!important}
+html.pm-reference-dark body[data-view=overview] main #pmMatrix .bento-status-legend button b{font-size:14px!important;line-height:1.1}
+html.pm-reference-dark body[data-view=overview] main #pmMatrix .bento-status-legend button small{grid-column:2!important;font-size:10px!important;color:#aeb0b9!important}
+html.pm-reference-dark body[data-view=overview] main #pmMatrixContent>small{display:block!important;font-size:10px!important;line-height:1.45!important;color:#aeb0b9!important}
+.pm-one-health-track{height:12px;background:#34343b;border-radius:6px;overflow:hidden;margin:8px 0}.pm-one-health-track i{display:block;height:100%;background:#98b966;border-radius:6px}.pm-one-health-foot{display:flex;justify-content:space-between;gap:7px;font-size:11px;color:#aeb0b9}.pm-one-health-foot b{font-size:17px!important;color:#f5f5f6!important;display:block}
+html.pm-reference-dark body[data-view=overview] main #pmNetworkCards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;flex:1!important}
+html.pm-reference-dark body[data-view=overview] main #pmNetworkCards .bento-system{background:#151516!important;border:1px solid #34343a!important;border-radius:10px!important;box-shadow:none!important;padding:10px!important}
+html.pm-reference-dark body[data-view=overview] main #pmNetworkCards .bento-system>span{border:0!important;color:#f1f2f4!important}
+html.pm-reference-dark body[data-view=overview] main #pmNetworkCards .bento-segments{gap:4px!important}
+html.pm-reference-dark body[data-view=overview] main #pmNetworkCards .bento-segments i{height:14px!important;border:0!important;border-radius:3px!important;background:linear-gradient(to right,#A0D65B var(--fill),#5b5d69 var(--fill))!important}
+.pm-one-map-pills{position:absolute;top:10px;left:54px;right:51px;display:flex;align-items:center;gap:5px;z-index:700;flex-wrap:wrap;pointer-events:none}
+.pm-one-map-pills :is(.pm-ref-context,.map-modes){display:flex!important;gap:5px!important;align-items:center!important;flex-wrap:wrap!important;margin:0!important;padding:0!important;min-width:0!important;pointer-events:auto}
+.pm-one-map-pills .pm-ref-context .pm-ref-dot,.pm-one-map-pills #pmRefScope{display:none!important}
+html.pm-reference-dark body[data-view=overview] main #gis .pm-one-map-pills :is(.pm-ref-net,.map-modes button){height:30px!important;min-height:30px!important;padding:5px 10px!important;font-size:11px!important;border:1px solid #35353b!important;background:#18191b!important;color:#eff0f3!important;border-radius:999px!important;box-shadow:none!important;white-space:nowrap!important}
+html.pm-reference-dark body[data-view=overview] main #gis .pm-one-map-pills :is(.pm-ref-net,.map-modes button)[aria-pressed=true]{background:#a4a0d8!important;border-color:#a4a0d8!important;color:#171821!important;font-weight:650}
+.pm-one-legend[hidden]{display:none!important}
+.pm-one-legend{position:absolute;top:57px;left:10px;z-index:690;max-width:194px;width:192px;box-sizing:border-box;padding:10px;background:#161719ed;border:1px solid #35353b;border-radius:12px;box-shadow:0 4px 15px #0007;color:#dddfe6;font-size:10px}
+.pm-one-legend>strong{display:block;font-size:11px;margin:0 0 7px;font-weight:650;color:#f4f4f5}
+.pm-one-legend>small{display:block;line-height:1.4;font-size:9px;color:#bfc2c9;margin-top:6px}
+html.pm-reference-dark body[data-view=overview] main .pm-one-legend button{display:grid!important;grid-template-columns:7px minmax(0,1fr) 32px!important;align-items:center!important;gap:5px!important;width:100%!important;min-height:24px!important;font-size:10px!important;padding:3px 5px!important;margin-bottom:3px!important;color:#e5e7e9!important;background:#25262a!important;border:1px solid #33343a!important;border-radius:6px!important;line-height:1.3;text-align:left!important}
+.pm-one-legend button i{width:7px;height:7px;border-radius:50%;background:var(--mark)}.pm-one-legend button b{text-align:right;font-weight:600;color:#fff!important}
+html.pm-reference-dark body[data-view=overview] main .pm-one-legend button[aria-pressed=true]{outline:1px solid #a4a0d8!important}
+html.pm-reference-dark body[data-view=overview] main #gis .map-overlay :is(button,summary){border-radius:50%!important;border-color:#34343a!important;background:#171719!important;color:#eff0f3!important}
+html.pm-reference-dark body[data-view=overview] main #gis #mapLegendToggle:not([hidden]){display:grid!important;place-items:center!important}
+html.pm-reference-dark body[data-view=overview] main #gis .map-north{border-radius:50%!important;background:#18191b!important;border:1px solid #37383c!important;color:white!important}
+html.pm-reference-dark body[data-view=overview] main #pmOneDetailHeading{grid-area:5/1/6/13!important;display:flex!important;align-items:baseline;justify-content:space-between;padding:6px 2px 0}
+#pmOneDetailHeading h2{font-size:17px;margin:0;color:#f1f3f5}#pmOneDetailHeading span{font-size:11px;color:#aeb0b9}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>.pm-ref-card{border-radius:17px!important;background:linear-gradient(135deg,#181819,#151516)!important;border:1px solid #323237!important;padding:13px 15px!important;min-height:165px!important}
+html.pm-reference-dark body[data-view=overview] main #pmRefLive{grid-area:6/1/7/5!important}
+html.pm-reference-dark body[data-view=overview] main #pmRefEnvironment{grid-area:6/5/7/9!important}
+html.pm-reference-dark body[data-view=overview] main #pmRefToday{grid-area:6/9/7/13!important}
+html.pm-reference-dark body[data-view=overview] main #pmRefAdvice{grid-area:7/1/8/5!important}
+html.pm-reference-dark body[data-view=overview] main #pmRefHistory{grid-area:7/5/8/9!important}
+html.pm-reference-dark body[data-view=overview] main #pmRefWatch{grid-area:7/9/8/13!important}
+html.pm-reference-dark body[data-view=overview] main #pmRefWatchBody{max-height:290px!important}
+html.pm-reference-dark body[data-view=overview] main #pmRefLive .pm-ref-live-value{min-height:95px!important}
+html.pm-reference-dark body[data-view=overview] main #pmRefLive .pm-ref-live-line strong{font-size:38px!important}
+html.pm-reference-dark body[data-view=overview] main>section:is(#detail,#pmAnalysis,#stations,#networkTrend,#provincePanel,#pmProvince78){display:block!important;width:100%!important;max-width:none!important;min-width:0!important;padding:14px 16px!important;box-sizing:border-box!important;border-radius:17px!important;margin:0!important;background:#171719!important;border:1px solid #323237!important;color:#f1f2f4!important;scroll-margin-top:12px}
+html.pm-reference-dark body[data-view=overview] main>section:is(#intelligence){display:none!important}
+html.pm-reference-dark body[data-view=overview] main #detail .section-head,html.pm-reference-dark body[data-view=overview] main #pmAnalysis .section-head,html.pm-reference-dark body[data-view=overview] main #stations .section-head{padding-bottom:8px!important;gap:7px!important;border-bottom:1px solid #36363c!important}
+html.pm-reference-dark body[data-view=overview] main #pmOneTrendTools{display:block;margin:8px 0}
+html.pm-reference-dark body[data-view=overview] main #pmOneTrendTools .public-tools{display:flex!important;flex-wrap:wrap;align-items:end;gap:8px!important}
+html.pm-reference-dark body[data-view=overview] main #pmOneTrendTools .public-tools label{flex:1 1 220px!important}
+html.pm-reference-dark body[data-view=overview] main #pmOneTrendTools .public-tools select{width:100%!important;min-width:0!important}
+html.pm-reference-dark body[data-view=overview] main #pmAnalysisKpis{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;margin:10px 0}
+html.pm-reference-dark body[data-view=overview] main #pmAnalysisKpis>article{display:grid;gap:5px;border:1px solid #36363c!important;background:#202023!important;border-radius:12px!important;color:#f1f2f4!important;padding:10px!important;min-width:0!important}
+html.pm-reference-dark body[data-view=overview] main #pmAnalysisKpis>article strong{font-size:24px!important;font-weight:700!important;color:var(--kpi-bg,#f6f6f6)!important}
+html.pm-reference-dark body[data-view=overview] main #pmAnalysis .pm-analysis-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+html.pm-reference-dark body[data-view=overview] main #pmAnalysis .pm-analysis-grid>article{background:#1b1b1e!important;border:1px solid #35353b!important;border-radius:12px!important;padding:12px!important;min-width:0!important;overflow:auto!important}
+html.pm-reference-dark body[data-view=overview] main .emon-radial-card{background:#202023!important;border:1px solid #36363c!important;border-radius:10px!important;color:#eef0f2!important}
+html.pm-reference-dark body[data-view=overview] main :is(#trend,#pmAnalysisGauge,#pmGaugeContent) svg text{fill:#eef0f2!important}
+html.pm-reference-dark body[data-view=overview] main #stations .table-wrap{max-height:480px!important;overflow:auto!important;border:1px solid #36363c!important;border-radius:11px!important;scrollbar-width:thin}
+html.pm-reference-dark body[data-view=overview] main #stations .table-wrap table{width:100%!important;min-width:700px!important}
+html.pm-reference-dark body[data-view=overview] main #stations .table-wrap th{position:sticky;top:0;background:#202024!important;z-index:1}
+html.pm-reference-dark body[data-view=overview] main #stations .table-wrap td{padding:8px!important;color:#e1e2e7!important}
+html.pm-reference-dark body[data-view=overview] main #stations .table-wrap td button{background:none!important;border:0!important;text-align:left!important;box-shadow:none!important;color:#f1f2f4!important}
+html.pm-reference-dark body[data-view=overview] main #stations .table-wrap .pill{background:var(--c)!important;color:#161719!important;border-radius:999px!important;border:0!important}
+html.pm-reference-dark body[data-view=overview] main #detail #trend svg{display:block!important;width:100%!important;height:auto!important;max-height:280px!important}
+html.pm-reference-dark body[data-view=overview] main #detail :is(.pollutants>div,.comparison,.v23-metric){background:#202023!important;border:1px solid #36363c!important;color:#f4f4f6!important;border-radius:10px!important}
+html.pm-reference-dark body[data-view=overview] main #detail .pm-shared-kpis{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important}
+html.pm-reference-dark body[data-view=overview] main #detail .pm-shared-kpis .v23-metric{padding:10px!important}
+html.pm-reference-dark body[data-view=overview] main #detail .pm-shared-kpis .v23-metric strong{color:var(--kpi-bg,#fff)!important}
+@media(min-width:1001px) and (max-width:1200px){
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#gis:not(.expanded){grid-area:1/1/3/8!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#airKpis{grid-area:1/8/2/13!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmGauge{grid-area:2/8/3/13!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmDecision78{grid-area:3/4/4/8!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmMatrix{grid-area:3/8/4/13!important}
+.pm-one-decision-head,.pm-one-decision-row{grid-template-columns:minmax(0,1fr) repeat(3,40px)}
+}
+@media(min-width:761px) and (max-width:1000px){
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#gis:not(.expanded){grid-area:auto!important;grid-column:1/-1!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#gis:not(.expanded) .map-shell{height:370px!important;min-height:0!important;flex:none!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>section:is(#airKpis,#pmGauge,#pmPriority,#pmDecision78,#pmMatrix,#pmHealth,#pmNetworks,#pmRefLive,#pmRefEnvironment,#pmRefToday,#pmRefAdvice,#pmRefHistory,#pmRefWatch){grid-area:auto!important;grid-column:auto!important;min-height:185px!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmOneDetailHeading{grid-area:auto!important;grid-column:1/-1!important}
+}
+@media(max-width:760px){
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace{display:flex!important;flex-direction:column!important;gap:9px!important;grid-template-columns:1fr!important;grid-template-rows:none!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>section,html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmOneDetailHeading{grid-area:auto!important;grid-column:1!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#gis:not(.expanded){order:-20!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#gis:not(.expanded) .map-shell{height:340px!important;min-height:0!important;flex:none!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#airKpis{order:-19!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmDecision78{order:-18!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmMatrix{order:-17!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmGauge{order:-16!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmPriority{order:-15!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmHealth{order:-14!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmNetworks{order:-13!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>#pmOneDetailHeading{order:-12!important}
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>section.pm-ref-card{order:0!important}
+.pm-one-map-pills{left:43px;right:39px;top:7px;gap:4px}
+html.pm-reference-dark body[data-view=overview] main #gis .pm-one-map-pills :is(.pm-ref-net,.map-modes button){min-height:25px!important;height:25px!important;padding:3px 6px!important;font-size:9px!important}
+.pm-one-legend{max-width:156px;top:67px;left:6px;padding:7px;font-size:9px}
+html.pm-reference-dark body[data-view=overview] main .pm-one-legend button{min-height:20px!important;font-size:9px!important}
+html.pm-reference-dark body[data-view=overview] main #pmMatrix .bento-cells{grid-template-columns:repeat(20,minmax(0,1fr))!important}
+html.pm-reference-dark body[data-view=overview] main #pmAnalysisKpis,html.pm-reference-dark body[data-view=overview] main #detail .pm-shared-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.pm-reference-dark body[data-view=overview] main #pmAnalysis .pm-analysis-grid{grid-template-columns:minmax(0,1fr)!important}
+html.pm-reference-dark body[data-view=overview] main>section:is(#detail,#pmAnalysis,#stations,#networkTrend,#provincePanel,#pmProvince78){padding:10px!important}
+}
+/* Preserve the user-selectable light theme without changing the default dark reference. */
+html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main .pm-bento-board.workspace>section:is(#airKpis,#pmGauge,#pmMatrix,#pmPriority,#pmDecision78,#pmHealth,#pmNetworks,#gis,#pmRefLive,#pmRefEnvironment,#pmRefToday,#pmRefAdvice,#pmRefHistory,#pmRefWatch),html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main>section:is(#detail,#pmAnalysis,#stations,#networkTrend,#provincePanel,#pmProvince78){background:#fff!important;border-color:#dfe1e5!important;color:#20232b!important}
+html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main .pm-bento-board.workspace>section:is(#airKpis,#pmGauge,#pmMatrix,#pmPriority,#pmDecision78,#pmHealth,#pmNetworks) h2,html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #pmOneDetailHeading h2{color:#252630!important}
+html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main .pm-one-kpi-head,html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main .pm-one-kpi>span,html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main .pm-one-decision-row,html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #pmDecisionContent,html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #pmOneDecisionMeta{color:#252630!important}
+html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main :is(#pmGaugeContent,#pmHealthContent,#pmPriorityContent) strong{color:#252630!important}
+html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #pmGaugeContent svg,html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #pmGaugeContent svg text{color:#252630!important;fill:#252630!important}
+html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #gis:not(.expanded)>.section-head.pm-one-map-head{background:#fff!important}
+html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #pmAnalysis .pm-analysis-grid>article,html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #pmAnalysisKpis>article,html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #detail :is(.pollutants>div,.comparison,.v23-metric){background:#fff!important;border-color:#dfe1e5!important;color:#252630!important}
+html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #stations .table-wrap th{background:#f0f1f4!important;color:#252630!important}
+html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #stations .table-wrap td,html.pm-reference-dark[data-pm-theme=light] body[data-view=overview] main #stations .table-wrap td button{color:#252630!important}
+
+html.pm-reference-dark body[data-view=overview] #gis:not(.pm-map-advanced) .maptools:has(#mapNotice:not(:empty),#provinceMapStatus:not(:empty)){display:flex!important;flex-wrap:wrap}
+
+/* Match overview placement despite the legacy PM KPI grid rules. */
+html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>section#airKpis.air-kpis{display:flex!important;flex-direction:column!important;gap:4px!important;align-items:stretch!important;justify-content:flex-start!important;min-height:0!important;grid-template-columns:none!important}
+@media(min-width:1001px){html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>section#airKpis.air-kpis{grid-area:1/9/2/13!important}}
+@media(min-width:1001px) and (max-width:1200px){html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>section#airKpis.air-kpis{grid-area:1/8/2/13!important}}
+@media(max-width:1000px){html.pm-reference-dark body[data-view=overview] main .pm-bento-board.workspace>section#airKpis.air-kpis{grid-area:auto!important;grid-column:auto!important;min-height:180px!important}}
+html.pm-reference-dark body[data-view=overview] main #airKpis.air-kpis button.pm-one-kpi{min-height:27px!important;padding:2px 0!important}
+html.pm-reference-dark body[data-view=overview] main #gis .leaflet-control button,html.pm-reference-dark body[data-view=overview] main #gis .leaflet-control a,html.pm-reference-dark body[data-view=overview] main #gis .map-toolbar button{border-radius:50%!important}
+html.pm-reference-dark body[data-view=overview] #pmOneDecisionBadge{color:#d0d0da!important;}
