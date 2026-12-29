@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><style>@layer emccFlatStandard;</style><link rel="stylesheet" href="assets/emcc-flat-standard.css?v=20261229-1"><style id="emcc-map-info-badges-aligned-20261228">
+<!doctype html><html lang="th"><head><style>@layer emccRiskMapCharcoalControls;</style><style>@layer emccFlatStandard;</style><link rel="stylesheet" href="assets/emcc-flat-standard.css?v=20261229-1"><style id="emcc-map-info-badges-aligned-20261228">
 @layer emccMapInfoBadgesAligned {
 @media screen {
 html:not(.emcc-contour-maponly) body.risk-workspace #map :is(.risk-radar-status,.emcc-village-count){font-family:"Noto Sans Thai Looped",system-ui,sans-serif!important;font-size:11px!important;font-weight:600!important;line-height:1.35!important;padding:5px 10px!important;border-radius:999px!important;box-sizing:border-box!important;width:max-content!important;max-width:min(330px,calc(100vw - 80px))!important;white-space:normal!important;overflow-wrap:anywhere!important;pointer-events:none!important}
@@ -5839,7 +5839,7 @@ html body.risk-workspace #riskWorkspaceSidebar #rwsMapOptions .rws-layer-cards [
   {key:'search',label:'ค้นหาและวิเคราะห์',icon:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'},
   {key:'support',label:'ข้อมูลสนับสนุน',icon:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'},
   {key:'factories',label:'รายชื่อโรงงาน',icon:'<path d="M3 21V10l6 4V9l6 4V4h5l1 17zM7 18h2m3 0h2m3 0h2"/>'},
-  {key:'overview',label:'ภาพรวมทั้งหมด',icon:'<path d="M4 20V4m0 16h17M8 16v-4m4 4V8m4 8v-6m4 6V5"/>'}
+  {key:'overview',label:'ภาพรวมทั้งหมด',icon:'<rect x="3.2" y="3.2" width="8" height="8" rx="1.2"/><rect x="13.5" y="3.2" width="7.3" height="6" rx="1.2"/><rect x="3.2" y="13.5" width="6" height="7.3" rx="1.2"/><rect x="11.5" y="11.5" width="9.3" height="9.3" rx="1.2"/>'}
  ];
  const viewForSection={rwsSearch:'search',rwsResults:'search',rwsSupport:'support',rwsContacts:'support',rwsRadiusFactories:'factories',rwsOverview:'overview'};
  const viewRail=document.createElement('nav');viewRail.id='riskWorkspaceViewRail';viewRail.setAttribute('aria-label','หมวดข้อมูล Risk Map');viewRail.setAttribute('data-html2canvas-ignore','true');
@@ -10803,4 +10803,29 @@ html:not(.emcc-contour-maponly) body.risk-workspace #map .risk-elevation-stats s
 })();
 
 </script>
+
+<style id="emcc-riskmap-charcoal-controls-20261229">@layer emccRiskMapCharcoalControls {@media screen{
+html body.risk-workspace #map .rws-map-risk-tabs{display:flex!important;gap:4px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:2px!important}
+html body.risk-workspace #map .rws-map-risk-tabs>button{background:linear-gradient(145deg,#38393c,#252629 68%,#202124)!important;border:1px solid #45464a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;border-radius:11px!important;font-weight:600!important;white-space:nowrap!important;box-shadow:none!important;filter:none!important}
+html body.risk-workspace #map .rws-map-risk-tabs>button[aria-pressed="true"]{background:linear-gradient(145deg,#55565b,#333438)!important;border:1px solid #c7c9ce!important;box-shadow:none!important;filter:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important}
+html body.risk-workspace #map .rws-map-risk-tabs>button:not([aria-pressed="true"]):hover{background:linear-gradient(145deg,#48494d,#28292d)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important}
+html body.risk-workspace #map .rws-map-risk-tabs>button:focus-visible{outline:2px solid #a4a6b2!important;outline-offset:2px!important}
+html body.risk-workspace>header.top.unified-header>.unified-brand-row>:is(#riskOverviewPng,.risk-header-home){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;box-sizing:border-box!important;background:linear-gradient(145deg,#38393c,#252629 68%,#202124)!important;border:1px solid #45464a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;box-shadow:inset 0 1px 1px #ffffff30,0 3px 8px #0004!important;border-radius:12px!important;font-weight:700!important;text-decoration:none!important}
+html body.risk-workspace>header.top.unified-header>.unified-brand-row>:is(#riskOverviewPng,.risk-header-home)>svg{width:18px!important;height:18px!important;min-width:18px!important;flex:0 0 18px!important;color:#fff!important;stroke:currentColor!important;fill:none!important}
+html body.risk-workspace>header.top.unified-header>.unified-brand-row>:is(#riskOverviewPng,.risk-header-home)>span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body.risk-workspace>header.top.unified-header>.unified-brand-row>:is(#riskOverviewPng,.risk-header-home):hover{background:linear-gradient(145deg,#48494d,#28292d)!important}
+html body.risk-workspace>header.top.unified-header>.unified-brand-row>:is(#riskOverviewPng,.risk-header-home):focus-visible{outline:2px solid #9488d1!important;outline-offset:2px!important}
+html body.risk-workspace #map :is([data-quick-tool="watch"],[data-quick-tool="radar"]){background:linear-gradient(145deg,#38393c,#252629 68%,#202124)!important;border:1px solid #45464a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;box-shadow:inset 0 1px 1px #ffffff30,0 3px 8px #0004!important}
+html body.risk-workspace #map :is([data-quick-tool="watch"],[data-quick-tool="radar"]):hover{background:linear-gradient(145deg,#46474a,#2a2b2e)!important}
+html body.risk-workspace #map :is([data-quick-tool="watch"],[data-quick-tool="radar"]) :is(svg,img){color:#fff!important}
+html body.risk-workspace #map :is([data-quick-tool="watch"],[data-quick-tool="radar"]) svg :is(path,circle,rect,line,polyline,polygon,ellipse){stroke:currentColor!important}
+html:not([data-rm-theme="dark"]) body.risk-workspace #map :is(.risk-radar-status,.emcc-village-count),html:not([data-rm-theme="dark"]) body.risk-workspace #map :is(.risk-radar-status,.emcc-village-count) :is(span,strong,small){color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important}
+html:not([data-rm-theme="dark"]) body.risk-workspace>header.top.unified-header>.unified-brand-row :is(.brand,.page-heading),html:not([data-rm-theme="dark"]) body.risk-workspace>header.top.unified-header>.unified-brand-row :is(.brand,.page-heading) :is(span,strong){color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important}
+html body.risk-workspace #riskWorkspaceViewRail button[data-rws-view="overview"][aria-pressed="true"],html body.risk-workspace #riskMobileJump button[data-rws-view="overview"][aria-pressed="true"]{background:linear-gradient(145deg,#38393c,#252629 68%,#202124)!important;border:1px solid #45464a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;box-shadow:inset 0 1px 1px #ffffff30,0 3px 8px #0004!important;border-radius:14px!important}
+html body.risk-workspace #riskWorkspaceViewRail button[data-rws-view="overview"][aria-pressed="true"]>svg,html body.risk-workspace #riskMobileJump button[data-rws-view="overview"][aria-pressed="true"]>svg{color:#fff!important;stroke:currentColor!important;fill:none!important;filter:none!important}
+html body.risk-workspace #riskWorkspaceViewRail button[data-rws-view="overview"][aria-pressed="true"]>svg :is(path,rect),html body.risk-workspace #riskMobileJump button[data-rws-view="overview"][aria-pressed="true"]>svg :is(path,rect){stroke:#fff!important;fill:none!important}
+html body.risk-workspace #riskWorkspaceViewRail button[data-rws-view="overview"]:not([aria-pressed="true"])>svg,html body.risk-workspace #riskMobileJump button[data-rws-view="overview"]:not([aria-pressed="true"])>svg{stroke:currentColor!important;fill:none!important}
+}
+@media screen and (max-width:600px){html body.risk-workspace #map .rws-map-risk-tabs{gap:3px!important}html body.risk-workspace #map .rws-map-risk-tabs>button{border-radius:8px!important}html body.risk-workspace>header.top.unified-header>.unified-brand-row>:is(#riskOverviewPng,.risk-header-home){gap:5px!important;border-radius:10px!important}html body.risk-workspace>header.top.unified-header>.unified-brand-row>:is(#riskOverviewPng,.risk-header-home)>svg{width:16px!important;height:16px!important;min-width:16px!important;flex-basis:16px!important}}
+}</style>
 </body></html>
