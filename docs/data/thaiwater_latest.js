@@ -1,7 +1,7 @@
 window.IEAT_THAIWATER_DATA = {
   "schema_version": 3,
   "status": "ok",
-  "generated_at": "2026-12-30T23:08:47+07:00",
+  "generated_at": "2026-12-31T05:07:32+07:00",
   "methodology": {
     "watch_radius_km": 30.0,
     "display_radius_km": 50.0,
@@ -538,7 +538,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 9,
       "max_rainfall_mm": null,
       "nearest_alert_km": 16.217707747846468,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 5,
@@ -554,7 +554,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 22,
       "max_rainfall_mm": null,
       "nearest_alert_km": 2.4064739406342297,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 6,
@@ -570,7 +570,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 15,
       "max_rainfall_mm": null,
       "nearest_alert_km": 9.25031772245073,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 7,
@@ -586,7 +586,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 13,
       "max_rainfall_mm": null,
       "nearest_alert_km": 4.665867272460714,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 8,
@@ -596,29 +596,13 @@ window.IEAT_THAIWATER_DATA = {
       "operations": "สายปฎิบัติการ1",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
-      "alert_station_count": 8,
+      "alert_station_count": 7,
       "rain_alert_count": 0,
       "heavy_rain_alert_count": 0,
-      "water_alert_count": 8,
+      "water_alert_count": 7,
       "max_rainfall_mm": null,
       "nearest_alert_km": 4.674934171316372,
-      "latest_observed_at": "2026-12-30 22:50"
-    },
-    {
-      "id": 9,
-      "name": "นิคมอุตสาหกรรมสินสาคร",
-      "lat": 13.546536590000073,
-      "lon": 100.34361750000005,
-      "operations": "สายปฎิบัติการ1",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "alert_station_count": 10,
-      "rain_alert_count": 0,
-      "heavy_rain_alert_count": 0,
-      "water_alert_count": 10,
-      "max_rainfall_mm": null,
-      "nearest_alert_km": 4.60388187720373,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 10,
@@ -634,7 +618,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 5,
       "max_rainfall_mm": null,
       "nearest_alert_km": 3.6632876362743403,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 11,
@@ -644,13 +628,13 @@ window.IEAT_THAIWATER_DATA = {
       "operations": "สายปฎิบัติการ1",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
-      "alert_station_count": 10,
+      "alert_station_count": 9,
       "rain_alert_count": 0,
       "heavy_rain_alert_count": 0,
-      "water_alert_count": 10,
+      "water_alert_count": 9,
       "max_rainfall_mm": null,
       "nearest_alert_km": 5.96409557705208,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 12,
@@ -666,7 +650,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 9,
       "max_rainfall_mm": null,
       "nearest_alert_km": 7.15377827813516,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 14,
@@ -682,7 +666,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 17,
       "max_rainfall_mm": null,
       "nearest_alert_km": 3.183177745060809,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 15,
@@ -698,7 +682,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 18.29739283152536,
-      "latest_observed_at": "2026-12-30 22:00"
+      "latest_observed_at": "2026-12-31 04:00"
     },
     {
       "id": 16,
@@ -714,7 +698,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 5,
       "max_rainfall_mm": null,
       "nearest_alert_km": 8.832622883882104,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 17,
@@ -730,7 +714,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 4,
       "max_rainfall_mm": null,
       "nearest_alert_km": 12.70008602758719,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 18,
@@ -746,7 +730,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 6,
       "max_rainfall_mm": null,
       "nearest_alert_km": 12.030145507083846,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 19,
@@ -762,7 +746,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 5,
       "max_rainfall_mm": null,
       "nearest_alert_km": 1.7752687912394733,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 20,
@@ -778,7 +762,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 3,
       "max_rainfall_mm": null,
       "nearest_alert_km": 7.282739229159408,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 21,
@@ -794,7 +778,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 3,
       "max_rainfall_mm": null,
       "nearest_alert_km": 16.878766058468745,
-      "latest_observed_at": "2026-12-30 22:00"
+      "latest_observed_at": "2026-12-31 04:00"
     },
     {
       "id": 24,
@@ -810,7 +794,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 7,
       "max_rainfall_mm": null,
       "nearest_alert_km": 10.518375340120038,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 29,
@@ -826,7 +810,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 14.183489533396038,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 44,
@@ -842,7 +826,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 6,
       "max_rainfall_mm": null,
       "nearest_alert_km": 3.0979043867166878,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 64,
@@ -858,7 +842,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 9,
       "max_rainfall_mm": null,
       "nearest_alert_km": 13.394951271729203,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 67,
@@ -874,7 +858,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 4,
       "max_rainfall_mm": null,
       "nearest_alert_km": 2.7582426638140114,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 68,
@@ -890,7 +874,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 5,
       "max_rainfall_mm": null,
       "nearest_alert_km": 16.13408602290715,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 69,
@@ -906,7 +890,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 6,
       "max_rainfall_mm": null,
       "nearest_alert_km": 11.262984530747252,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 72,
@@ -922,7 +906,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 9,
       "max_rainfall_mm": null,
       "nearest_alert_km": 6.384441677806887,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 82,
@@ -938,7 +922,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 3,
       "max_rainfall_mm": null,
       "nearest_alert_km": 8.186112995160817,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 83,
@@ -954,7 +938,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 4,
       "max_rainfall_mm": null,
       "nearest_alert_km": 12.29672311989434,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 86,
@@ -970,7 +954,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 1,
       "max_rainfall_mm": null,
       "nearest_alert_km": 26.67303898721316,
-      "latest_observed_at": "2026-12-30 22:00"
+      "latest_observed_at": "2026-12-31 04:00"
     },
     {
       "id": 2,
@@ -986,7 +970,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 10,
       "max_rainfall_mm": null,
       "nearest_alert_km": 2.0362140416044405,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 3,
@@ -1002,7 +986,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 16,
       "max_rainfall_mm": null,
       "nearest_alert_km": 11.986228512238855,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 4,
@@ -1018,7 +1002,23 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 11,
       "max_rainfall_mm": null,
       "nearest_alert_km": 10.202214564103116,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
+    },
+    {
+      "id": 9,
+      "name": "นิคมอุตสาหกรรมสินสาคร",
+      "lat": 13.546536590000073,
+      "lon": 100.34361750000005,
+      "operations": "สายปฎิบัติการ1",
+      "status": "วิกฤต",
+      "severity_score": 3,
+      "alert_station_count": 9,
+      "rain_alert_count": 0,
+      "heavy_rain_alert_count": 0,
+      "water_alert_count": 9,
+      "max_rainfall_mm": null,
+      "nearest_alert_km": 4.60388187720373,
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 13,
@@ -1034,7 +1034,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 7,
       "max_rainfall_mm": null,
       "nearest_alert_km": 14.872698547385934,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 22,
@@ -1050,7 +1050,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 3,
       "max_rainfall_mm": null,
       "nearest_alert_km": 21.55275682743432,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 23,
@@ -1066,7 +1066,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 8,
       "max_rainfall_mm": null,
       "nearest_alert_km": 10.49470424209022,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 25,
@@ -1082,7 +1082,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 8,
       "max_rainfall_mm": null,
       "nearest_alert_km": 10.49470424209022,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 26,
@@ -1098,7 +1098,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 8,
       "max_rainfall_mm": null,
       "nearest_alert_km": 8.540324535327358,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 27,
@@ -1114,7 +1114,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 1,
       "max_rainfall_mm": null,
       "nearest_alert_km": 22.896520903983966,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 35,
@@ -1130,7 +1130,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 13.13054124918554,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 36,
@@ -1146,7 +1146,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 11.73364334398306,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 37,
@@ -1162,7 +1162,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 11.655572721313916,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 38,
@@ -1178,7 +1178,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 13.498206811257244,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 39,
@@ -1194,7 +1194,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 7.192908582449252,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 40,
@@ -1210,7 +1210,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 12.37875399626464,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 41,
@@ -1226,7 +1226,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 11.454059287411958,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 49,
@@ -1242,7 +1242,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 7.316758839087152,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 50,
@@ -1258,7 +1258,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 6.807575134903321,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 51,
@@ -1274,7 +1274,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 9.098279075215103,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 52,
@@ -1290,7 +1290,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 5.6523093721227236,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 53,
@@ -1306,7 +1306,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 19.775135848211736,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 60,
@@ -1322,7 +1322,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 1,
       "max_rainfall_mm": null,
       "nearest_alert_km": 27.539102019134173,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 70,
@@ -1338,7 +1338,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 8.325202663257581,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 71,
@@ -1354,7 +1354,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 1,
       "max_rainfall_mm": null,
       "nearest_alert_km": 27.39688878611207,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 84,
@@ -1370,7 +1370,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 1,
       "max_rainfall_mm": null,
       "nearest_alert_km": 29.914156745530203,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     },
     {
       "id": 85,
@@ -1386,7 +1386,7 @@ window.IEAT_THAIWATER_DATA = {
       "water_alert_count": 2,
       "max_rainfall_mm": null,
       "nearest_alert_km": 7.06507776964934,
-      "latest_observed_at": "2026-12-30 22:50"
+      "latest_observed_at": "2026-12-31 04:50"
     }
   ],
   "stations": [
@@ -1398,53 +1398,15 @@ window.IEAT_THAIWATER_DATA = {
       "district": "ปากพะยูน",
       "lat": 7.277592,
       "lon": 100.33808,
-      "waterlevel_msl": 2.28,
+      "waterlevel_msl": 2.27,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "2.28 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "2.27 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 30.0441492242339,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "อบต. บ้านแมด",
-      "station_code": "TKH.128",
-      "province": "อุดรธานี",
-      "district": "เมืองอุดรธานี",
-      "lat": 17.445194,
-      "lon": 102.854528,
-      "waterlevel_msl": 167.89,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "167.89 ม.รทก.",
-      "observed_at": "2026-12-30 20:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 16.13408602290715,
-      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สถานีฝายกุมภวาปี",
-      "station_code": "LP-02",
-      "province": "อุดรธานี",
-      "district": "กุมภวาปี",
-      "lat": 17.0762,
-      "lon": 103.0233,
-      "waterlevel_msl": 166.44,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "166.44 ม.รทก.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 29.628593181156308,
-      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
       "agency": "ชป."
     },
     {
@@ -1459,7 +1421,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": null,
       "bankfull_msl": null,
       "value_text": "41.26 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 47.7324180155879,
@@ -1468,439 +1430,40 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "คลองเพรียว",
-      "station_code": "TS.24",
-      "province": "สระบุรี",
-      "district": "เมืองสระบุรี",
-      "lat": 14.529712,
-      "lon": 100.931485,
-      "waterlevel_msl": 14.43,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "14.43 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 13.394951271729203,
-      "nearest_estate": "นิคมอุตสาหกรรมแก่งคอย",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สถานีแม่น้ำปิง (P.1) สะพานนวรัฐ",
-      "station_code": "TP.1",
-      "province": "เชียงใหม่",
-      "district": "เมืองเชียงใหม่",
-      "lat": 18.787005,
-      "lon": 99.005066,
-      "waterlevel_msl": 301.81,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "301.81 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 20.84416942539745,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "ฝายท่าเชียด",
-      "station_code": "TX21A",
-      "province": "พัทลุง",
-      "district": "บางแก้ว",
-      "lat": 7.361018,
-      "lon": 100.1085,
-      "waterlevel_msl": 22.24,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "22.24 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 48.03374283041742,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "คลองตงตอนบน",
-      "station_code": "TSL37",
-      "province": "สงขลา",
-      "district": "หาดใหญ่",
-      "lat": 6.817693,
-      "lon": 100.553952,
-      "waterlevel_msl": 39.34,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "39.34 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 30.138215549802513,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บ้านพรุพร้อ",
-      "station_code": "TX69",
-      "province": "สงขลา",
-      "district": "รัตภูมิ",
-      "lat": 7.19253,
-      "lon": 100.221,
-      "waterlevel_msl": 26.02,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "26.02 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 25.581632172415926,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "คลองหวะตอนล่าง",
-      "station_code": "TSL40",
-      "province": "สงขลา",
-      "district": "หาดใหญ่",
-      "lat": 6.987312,
-      "lon": 100.474043,
-      "waterlevel_msl": 1.19,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "1.19 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 12.82134403938696,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "คลองหวะตอนบน",
-      "station_code": "TSL39",
-      "province": "สงขลา",
-      "district": "นาหม่อม",
-      "lat": 6.969362,
-      "lon": 100.558293,
-      "waterlevel_msl": 19.84,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "19.84 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 22.329694424387654,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "เหนือเขื่อนป่าสัก",
-      "station_code": "TS.10",
-      "province": "ลพบุรี",
-      "district": "พัฒนานิคม",
-      "lat": 14.848254,
-      "lon": 101.090205,
-      "waterlevel_msl": 41.14,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "41.14 ม.รทก.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 26.384962279972882,
-      "nearest_estate": "นิคมอุตสาหกรรมแก่งคอย",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "วัดท่าไม้",
-      "station_code": "TY.58",
-      "province": "นครสวรรค์",
-      "district": "ชุมแสง",
-      "lat": 15.915063,
-      "lon": 100.247163,
-      "waterlevel_msl": 19.83,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "19.83 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 46.1772366654261,
-      "nearest_estate": "นิคมอุตสาหกรรมแอลพีพี นครสวรรค์",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บางขนาก",
-      "station_code": "TKgt60",
-      "province": "ฉะเชิงเทรา",
-      "district": "บางน้ำเปรี้ยว",
-      "lat": 13.874795,
-      "lon": 101.141647,
-      "waterlevel_msl": 0.62,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "0.62 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 34.479976734366765,
-      "nearest_estate": "นิคมอุตสาหกรรมเอเซีย (สุวรรณภูมิ)",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "อำเภอโพธิ์ประทับช้าง จ.พิจิตร",
-      "station_code": "TY.42",
-      "province": "พิจิตร",
-      "district": "โพธิ์ประทับช้าง",
-      "lat": 16.310319,
-      "lon": 100.271461,
-      "waterlevel_msl": 28.2,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "28.2 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 32.23801708576194,
-      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สถานีคลองรำใหญ่",
-      "station_code": "STN10",
-      "province": "สงขลา",
-      "district": "สะเดา",
-      "lat": 6.761329,
-      "lon": 100.399158,
-      "waterlevel_msl": 20.58,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "20.58 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 24.457064560132796,
-      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "คลองตงตอนล่าง",
-      "station_code": "TSL38",
-      "province": "สงขลา",
-      "district": "หาดใหญ่",
-      "lat": 6.848806,
-      "lon": 100.471146,
-      "waterlevel_msl": 10.29,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "10.29 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 21.57347033053051,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "วัดบางคนฑีใน",
-      "station_code": "TK.72",
-      "province": "สมุทรสงคราม",
-      "district": "บางคนที",
-      "lat": 13.4913,
-      "lon": 99.9445,
-      "waterlevel_msl": 1.02,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "1.02 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 19.178957036570175,
-      "nearest_estate": "นิคมอุตสาหกรรมราชบุรี",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บ้านอุใดใต้",
-      "station_code": "LA04 (TX.334)",
-      "province": "สตูล",
-      "district": "ควนกาหลง",
-      "lat": 6.928031,
-      "lon": 99.935987,
-      "waterlevel_msl": 23.9,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "23.9 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 47.62145726325911,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "ปตร.ท่าช้าง-บางกล่ำ",
-      "station_code": "TSL28",
+      "station": "สถานี X.181",
+      "station_code": "STN02",
       "province": "สงขลา",
       "district": "บางกล่ำ",
-      "lat": 7.127928,
-      "lon": 100.433274,
-      "waterlevel_msl": 0.67,
+      "lat": 7.060311,
+      "lon": 100.454271,
+      "waterlevel_msl": 0.52,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "0.67 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "0.52 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
-      "distance_km": 15.581715399865779,
+      "distance_km": 11.923906869186597,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "ชป."
     },
     {
       "kind": "waterlevel",
-      "station": "บ้านหนองน้ำใส",
-      "station_code": "TTL.02",
-      "province": "สระแก้ว",
-      "district": "วัฒนานคร",
-      "lat": 13.85454,
-      "lon": 102.377483,
-      "waterlevel_msl": 65.56,
+      "station": "แม่น้ำยม ปากคลองเข้า ปตร.บางพระ",
+      "station_code": "TY.55",
+      "province": "สุโขทัย",
+      "district": "เมืองสุโขทัย",
+      "lat": 16.9145,
+      "lon": 99.8438,
+      "waterlevel_msl": 41.78,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "65.56 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "41.78 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
-      "distance_km": 24.020798806607928,
-      "nearest_estate": "นิคมอุตสาหกรรมสระแก้ว",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สะพานห้วยลม",
-      "station_code": "TKH.119",
-      "province": "อุดรธานี",
-      "district": "หนองวัวซอ",
-      "lat": 17.323277,
-      "lon": 102.543788,
-      "waterlevel_msl": 133.54,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "133.54 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 35.144952484662454,
-      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บ้านแหลม",
-      "station_code": "TPB15",
-      "province": "เพชรบุรี",
-      "district": "บ้านแหลม",
-      "lat": 13.212777,
-      "lon": 99.982754,
-      "waterlevel_msl": 0.78,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "0.78 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 43.438133353034026,
-      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "คลองแม่น้ำใน(โพธิ์แทน)",
-      "station_code": "TNy10",
-      "province": "นครนายก",
-      "district": "องครักษ์",
-      "lat": 14.212921,
-      "lon": 100.942453,
-      "waterlevel_msl": 1.15,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "1.15 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 19.73828437653031,
-      "nearest_estate": "นิคมอุตสาหกรรมหนองแค",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "ศรีมหาโพธิ์",
-      "station_code": "TKgt62",
-      "province": "ปราจีนบุรี",
-      "district": "ศรีมหาโพธิ",
-      "lat": 13.973075,
-      "lon": 101.512525,
-      "waterlevel_msl": 1.81,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "1.81 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 16.878766058468745,
-      "nearest_estate": "นิคมอุตสาหกรรมไฮเทค กบินทร์",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "เขื่อนนายก",
-      "station_code": "TNy11",
-      "province": "นครนายก",
-      "district": "เมืองนครนายก",
-      "lat": 14.18205,
-      "lon": 101.162164,
-      "waterlevel_msl": 3.32,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "3.32 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 35.95410833234516,
-      "nearest_estate": "นิคมอุตสาหกรรมหนองแค",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สะพานข้ามลำภาชี",
-      "station_code": "TK.68",
-      "province": "ราชบุรี",
-      "district": "จอมบึง",
-      "lat": 13.7521,
-      "lon": 99.4374,
-      "waterlevel_msl": 53.67,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "53.67 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 46.3689507943451,
-      "nearest_estate": "นิคมอุตสาหกรรมราชบุรี",
+      "distance_km": 49.77735864308142,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
       "agency": "ชป."
     },
     {
@@ -1915,10 +1478,371 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": null,
       "bankfull_msl": null,
       "value_text": "12.64 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 3.183177745060809,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "โรงเรียนบ้านลาดใหญ่สามัคคี",
+      "station_code": "TK.74",
+      "province": "สมุทรสงคราม",
+      "district": "เมืองสมุทรสงคราม",
+      "lat": 13.482,
+      "lon": 100.044,
+      "waterlevel_msl": 0.7,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "0.7 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 18.023939117114256,
+      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "โรงเรียนวัดบางปลา",
+      "station_code": "TTC07",
+      "province": "นครปฐม",
+      "district": "บางเลน",
+      "lat": 13.983198,
+      "lon": 100.179057,
+      "waterlevel_msl": 1.49,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "1.49 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 49.10232557437147,
+      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "เขื่อนทดน้ำบางปะกง",
+      "station_code": "TKgt58",
+      "province": "ฉะเชิงเทรา",
+      "district": "เมืองฉะเชิงเทรา",
+      "lat": 13.706797,
+      "lon": 101.136945,
+      "waterlevel_msl": 0.45,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "0.45 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 22.09939112273897,
+      "nearest_estate": "นิคมอุตสาหกรรมทีเอฟดี 1",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ประจันตคาม",
+      "station_code": "TKgt51",
+      "province": "ปราจีนบุรี",
+      "district": "ประจันตคาม",
+      "lat": 14.069966,
+      "lon": 101.518579,
+      "waterlevel_msl": 0.76,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "0.76 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 23.27638078151886,
+      "nearest_estate": "นิคมอุตสาหกรรมไฮเทค กบินทร์",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สถานีบ่อยาง",
+      "station_code": "TSL09",
+      "province": "สงขลา",
+      "district": "เมืองสงขลา",
+      "lat": 7.200311,
+      "lon": 100.587907,
+      "waterlevel_msl": 0.73,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "0.73 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 33.007849785401035,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สะพานห้วยลม",
+      "station_code": "TKH.119",
+      "province": "อุดรธานี",
+      "district": "หนองวัวซอ",
+      "lat": 17.323277,
+      "lon": 102.543788,
+      "waterlevel_msl": 133.55,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "133.55 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 35.144952484662454,
+      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองหวะตอนบน",
+      "station_code": "TSL39",
+      "province": "สงขลา",
+      "district": "นาหม่อม",
+      "lat": 6.969362,
+      "lon": 100.558293,
+      "waterlevel_msl": 19.83,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "19.83 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 22.329694424387654,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองตงตอนบน",
+      "station_code": "TSL37",
+      "province": "สงขลา",
+      "district": "หาดใหญ่",
+      "lat": 6.817693,
+      "lon": 100.553952,
+      "waterlevel_msl": 39.35,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "39.35 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 30.138215549802513,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ฝายท่าลาด",
+      "station_code": "TKgt59",
+      "province": "ฉะเชิงเทรา",
+      "district": "พนมสารคาม",
+      "lat": 13.707719,
+      "lon": 101.401415,
+      "waterlevel_msl": 2.72,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "2.72 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 12.932995220382105,
+      "nearest_estate": "นิคมอุตสาหกรรมเกตเวย์ ซิตี้",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านผังปาล์ม 1",
+      "station_code": "LA07 (TX.336)",
+      "province": "สตูล",
+      "district": "มะนัง",
+      "lat": 6.998849,
+      "lon": 99.911013,
+      "waterlevel_msl": 14.3,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "14.3 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 49.54217177724728,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองหวะตอนล่าง",
+      "station_code": "TSL40",
+      "province": "สงขลา",
+      "district": "หาดใหญ่",
+      "lat": 6.987312,
+      "lon": 100.474043,
+      "waterlevel_msl": 1.16,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "1.16 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 12.82134403938696,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "TW.28",
+      "station_code": "TW.28",
+      "province": "ลำปาง",
+      "district": "เมืองปาน",
+      "lat": 18.559259,
+      "lon": 99.466838,
+      "waterlevel_msl": 289.76,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "289.76 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 44.62214506278063,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคเหนือ",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านตะเภาลาย",
+      "station_code": "TKgt53",
+      "province": "ปราจีนบุรี",
+      "district": "บ้านสร้าง",
+      "lat": 14.012733,
+      "lon": 101.265193,
+      "waterlevel_msl": 0.7,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "0.7 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 43.48505998336849,
+      "nearest_estate": "นิคมอุตสาหกรรมไฮเทค กบินทร์",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านหนองน้ำใส",
+      "station_code": "TTL.02",
+      "province": "สระแก้ว",
+      "district": "วัฒนานคร",
+      "lat": 13.85454,
+      "lon": 102.377483,
+      "waterlevel_msl": 65.56,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "65.56 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 24.020798806607928,
+      "nearest_estate": "นิคมอุตสาหกรรมสระแก้ว",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านอุใดใต้",
+      "station_code": "LA04 (TX.334)",
+      "province": "สตูล",
+      "district": "ควนกาหลง",
+      "lat": 6.928031,
+      "lon": 99.935987,
+      "waterlevel_msl": 23.89,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "23.89 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 47.62145726325911,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สถานีคลองรำใหญ่",
+      "station_code": "STN10",
+      "province": "สงขลา",
+      "district": "สะเดา",
+      "lat": 6.761329,
+      "lon": 100.399158,
+      "waterlevel_msl": 20.57,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "20.57 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 24.457064560132796,
+      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สะพานข้ามลำภาชี",
+      "station_code": "TK.68",
+      "province": "ราชบุรี",
+      "district": "จอมบึง",
+      "lat": 13.7521,
+      "lon": 99.4374,
+      "waterlevel_msl": 53.68,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "53.68 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 46.3689507943451,
+      "nearest_estate": "นิคมอุตสาหกรรมราชบุรี",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านพรุพร้อ",
+      "station_code": "TX69",
+      "province": "สงขลา",
+      "district": "รัตภูมิ",
+      "lat": 7.19253,
+      "lon": 100.221,
+      "waterlevel_msl": 26.0,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "26 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 25.581632172415926,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ฝายท่าเชียด",
+      "station_code": "TX21A",
+      "province": "พัทลุง",
+      "district": "บางแก้ว",
+      "lat": 7.361018,
+      "lon": 100.1085,
+      "waterlevel_msl": 22.23,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "22.23 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 48.03374283041742,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "ชป."
     },
@@ -1930,11 +1854,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "หาดใหญ่",
       "lat": 6.987824,
       "lon": 100.462205,
-      "waterlevel_msl": 2.55,
+      "waterlevel_msl": 2.6,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "2.55 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "2.6 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 11.527643673342766,
@@ -1943,21 +1867,59 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "บ้านเนินหินกอง",
-      "station_code": "TKgt48",
-      "province": "ปราจีนบุรี",
-      "district": "กบินทร์บุรี",
-      "lat": 13.782015,
-      "lon": 101.900566,
-      "waterlevel_msl": 22.82,
+      "station": "ปตร.บ้านวังสะตือ",
+      "station_code": "TY.57",
+      "province": "พิษณุโลก",
+      "district": "บางระกำ",
+      "lat": 16.87341,
+      "lon": 100.02551,
+      "waterlevel_msl": 39.74,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "22.82 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "39.74 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
-      "distance_km": 20.084732908100303,
-      "nearest_estate": "นิคมอุตสาหกรรมบ่อทอง 33",
+      "distance_km": 35.6529638557236,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ศูนย์การเรียนรู้ อบต.เตาไห",
+      "station_code": "TKH.121",
+      "province": "อุดรธานี",
+      "district": "เพ็ญ",
+      "lat": 17.638449,
+      "lon": 103.098806,
+      "waterlevel_msl": 158.73,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "158.73 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 44.42692268951202,
+      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สะพานห้วยน้ำขุ่น",
+      "station_code": "TKH.124",
+      "province": "อุดรธานี",
+      "district": "เพ็ญ",
+      "lat": 17.550091,
+      "lon": 102.958432,
+      "waterlevel_msl": 169.4,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "169.4 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 29.07690450503529,
+      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
       "agency": "ชป."
     },
     {
@@ -1968,15 +1930,72 @@ window.IEAT_THAIWATER_DATA = {
       "district": "บางคนที",
       "lat": 13.4689,
       "lon": 99.9401,
-      "waterlevel_msl": 1.04,
+      "waterlevel_msl": 1.03,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "1.04 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "1.03 ม.รทก.",
+      "observed_at": "2026-12-30 23:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 21.105129795715424,
       "nearest_estate": "นิคมอุตสาหกรรมราชบุรี",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านโพธิ์",
+      "station_code": "TKgt56",
+      "province": "ฉะเชิงเทรา",
+      "district": "บ้านโพธิ์",
+      "lat": 13.58335,
+      "lon": 101.070917,
+      "waterlevel_msl": 0.04,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "0.04 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 8.413886475651438,
+      "nearest_estate": "นิคมอุตสาหกรรมฉะเชิงเทรา บลูเทค ซิตี้",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "อ่างเก็บน้ำห้วยหลวง",
+      "station_code": "TKH.130",
+      "province": "อุดรธานี",
+      "district": "หนองวัวซอ",
+      "lat": 17.375118,
+      "lon": 102.599133,
+      "waterlevel_msl": 200.85,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "200.85 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 30.312998761667174,
+      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "วัดจอมเกษ",
+      "station_code": "TS.25",
+      "province": "พระนครศรีอยุธยา",
+      "district": "บางปะหัน",
+      "lat": 14.414349,
+      "lon": 100.55782,
+      "waterlevel_msl": 0.85,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "0.85 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 9.283656836824175,
+      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
       "agency": "ชป."
     },
     {
@@ -1991,125 +2010,11 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": null,
       "bankfull_msl": null,
       "value_text": "24.52 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 26.67303898721316,
       "nearest_estate": "นิคมอุตสาหกรรมแอลพีพี นครสวรรค์",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บ้านผังปาล์ม 1",
-      "station_code": "LA07 (TX.336)",
-      "province": "สตูล",
-      "district": "มะนัง",
-      "lat": 6.998849,
-      "lon": 99.911013,
-      "waterlevel_msl": 14.28,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "14.28 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 49.54217177724728,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สถานีบ่อยาง",
-      "station_code": "TSL09",
-      "province": "สงขลา",
-      "district": "เมืองสงขลา",
-      "lat": 7.200311,
-      "lon": 100.587907,
-      "waterlevel_msl": 0.6,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "0.6 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 33.007849785401035,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "อ่างเก็บน้ำห้วยยาง",
-      "station_code": "TTL.01",
-      "province": "สระแก้ว",
-      "district": "ตาพระยา",
-      "lat": 14.013375,
-      "lon": 102.644844,
-      "waterlevel_msl": 101.72,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "101.72 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 33.629371981357586,
-      "nearest_estate": "นิคมอุตสาหกรรมสระแก้ว",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บ้านฟากห้วย",
-      "station_code": "TTL.04",
-      "province": "สระแก้ว",
-      "district": "อรัญประเทศ",
-      "lat": 13.684085,
-      "lon": 102.501103,
-      "waterlevel_msl": 38.61,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "38.61 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 7.282739229159408,
-      "nearest_estate": "นิคมอุตสาหกรรมสระแก้ว",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "T.ปตร.ผักไห่",
-      "station_code": "T.PhakhaiRegulator",
-      "province": "พระนครศรีอยุธยา",
-      "district": "ผักไห่",
-      "lat": 14.43626,
-      "lon": 100.375495,
-      "waterlevel_msl": 2.76,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "2.76 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 24.435510867872697,
-      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "ฝายคลองสุคต",
-      "station_code": "TS.22",
-      "province": "สระบุรี",
-      "district": "วังม่วง",
-      "lat": 14.863621,
-      "lon": 101.119957,
-      "waterlevel_msl": 47.59,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "47.59 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 29.16809110290915,
-      "nearest_estate": "นิคมอุตสาหกรรมแก่งคอย",
       "agency": "ชป."
     },
     {
@@ -2124,7 +2029,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": null,
       "bankfull_msl": null,
       "value_text": "295.88 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 11.170325905245045,
@@ -2143,7 +2048,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": null,
       "bankfull_msl": null,
       "value_text": "33.91 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 21.958961752754117,
@@ -2152,325 +2057,97 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "สถานีฝายวังปาน",
-      "station_code": "TUP.22",
-      "province": "เชียงใหม่",
-      "district": "จอมทอง",
-      "lat": 18.405082,
-      "lon": 98.702804,
-      "waterlevel_msl": 272.86,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "272.86 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 41.51530649466649,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "โรงเรียนบ้านลาดใหญ่สามัคคี",
-      "station_code": "TK.74",
-      "province": "สมุทรสงคราม",
-      "district": "เมืองสมุทรสงคราม",
-      "lat": 13.482,
-      "lon": 100.044,
-      "waterlevel_msl": 1.18,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "1.18 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 18.023939117114256,
-      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "โรงเรียนวัดบางปลา",
-      "station_code": "TTC07",
-      "province": "นครปฐม",
-      "district": "บางเลน",
-      "lat": 13.983198,
-      "lon": 100.179057,
-      "waterlevel_msl": 1.52,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "1.52 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 49.10232557437147,
-      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สถานีแม่น้ำปิงที่ฝายหนองสลีก",
-      "station_code": "TUP.10",
-      "province": "ลำพูน",
-      "district": "ป่าซาง",
-      "lat": 18.525197,
-      "lon": 98.902161,
-      "waterlevel_msl": 285.31,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "285.31 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 16.60868138155647,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "ปตร.บ้านวังสะตือ",
-      "station_code": "TY.57",
-      "province": "พิษณุโลก",
-      "district": "บางระกำ",
-      "lat": 16.87341,
-      "lon": 100.02551,
-      "waterlevel_msl": 39.75,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "39.75 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 35.6529638557236,
-      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "แม่น้ำยม ปากคลองเข้า ปตร.บางพระ",
-      "station_code": "TY.55",
-      "province": "สุโขทัย",
-      "district": "เมืองสุโขทัย",
-      "lat": 16.9145,
-      "lon": 99.8438,
-      "waterlevel_msl": 41.78,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "41.78 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 49.77735864308142,
-      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "เขื่อนทดน้ำบางปะกง",
-      "station_code": "TKgt58",
-      "province": "ฉะเชิงเทรา",
-      "district": "เมืองฉะเชิงเทรา",
-      "lat": 13.706797,
-      "lon": 101.136945,
-      "waterlevel_msl": 1.51,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "1.51 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 22.09939112273897,
-      "nearest_estate": "นิคมอุตสาหกรรมทีเอฟดี 1",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "ฝายท่าลาด",
-      "station_code": "TKgt59",
-      "province": "ฉะเชิงเทรา",
-      "district": "พนมสารคาม",
-      "lat": 13.707719,
-      "lon": 101.401415,
-      "waterlevel_msl": 2.83,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "2.83 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 12.932995220382105,
-      "nearest_estate": "นิคมอุตสาหกรรมเกตเวย์ ซิตี้",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บ้านตะเภาลาย",
-      "station_code": "TKgt53",
-      "province": "ปราจีนบุรี",
-      "district": "บ้านสร้าง",
-      "lat": 14.012733,
-      "lon": 101.265193,
-      "waterlevel_msl": 0.6,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "0.6 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 43.48505998336849,
-      "nearest_estate": "นิคมอุตสาหกรรมไฮเทค กบินทร์",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "ประจันตคาม",
-      "station_code": "TKgt51",
-      "province": "ปราจีนบุรี",
-      "district": "ประจันตคาม",
-      "lat": 14.069966,
-      "lon": 101.518579,
-      "waterlevel_msl": 0.79,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "0.79 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 23.27638078151886,
-      "nearest_estate": "นิคมอุตสาหกรรมไฮเทค กบินทร์",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "ศูนย์การเรียนรู้ อบต.เตาไห",
-      "station_code": "TKH.121",
-      "province": "อุดรธานี",
-      "district": "เพ็ญ",
-      "lat": 17.638449,
-      "lon": 103.098806,
-      "waterlevel_msl": 158.73,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "158.73 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 44.42692268951202,
-      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "TW.28",
-      "station_code": "TW.28",
-      "province": "ลำปาง",
-      "district": "เมืองปาน",
-      "lat": 18.559259,
-      "lon": 99.466838,
-      "waterlevel_msl": 289.76,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "289.76 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 44.62214506278063,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคเหนือ",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สะพานห้วยน้ำขุ่น",
-      "station_code": "TKH.124",
-      "province": "อุดรธานี",
-      "district": "เพ็ญ",
-      "lat": 17.550091,
-      "lon": 102.958432,
-      "waterlevel_msl": 169.4,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "169.4 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 29.07690450503529,
-      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สถานี X.181",
-      "station_code": "STN02",
+      "station": "คลองตงตอนล่าง",
+      "station_code": "TSL38",
       "province": "สงขลา",
-      "district": "บางกล่ำ",
-      "lat": 7.060311,
-      "lon": 100.454271,
-      "waterlevel_msl": 0.54,
+      "district": "หาดใหญ่",
+      "lat": 6.848806,
+      "lon": 100.471146,
+      "waterlevel_msl": 10.28,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "0.54 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "10.28 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
-      "distance_km": 11.923906869186597,
+      "distance_km": 21.57347033053051,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "ชป."
     },
     {
       "kind": "waterlevel",
-      "station": "วัดจอมเกษ",
-      "station_code": "TS.25",
+      "station": "วัดบางคนฑีใน",
+      "station_code": "TK.72",
+      "province": "สมุทรสงคราม",
+      "district": "บางคนที",
+      "lat": 13.4913,
+      "lon": 99.9445,
+      "waterlevel_msl": 0.63,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "0.63 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 19.178957036570175,
+      "nearest_estate": "นิคมอุตสาหกรรมราชบุรี",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "อ่างเก็บน้ำห้วยยาง",
+      "station_code": "TTL.01",
+      "province": "สระแก้ว",
+      "district": "ตาพระยา",
+      "lat": 14.013375,
+      "lon": 102.644844,
+      "waterlevel_msl": 101.72,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "101.72 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 33.629371981357586,
+      "nearest_estate": "นิคมอุตสาหกรรมสระแก้ว",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านฟากห้วย",
+      "station_code": "TTL.04",
+      "province": "สระแก้ว",
+      "district": "อรัญประเทศ",
+      "lat": 13.684085,
+      "lon": 102.501103,
+      "waterlevel_msl": 38.61,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "38.61 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 7.282739229159408,
+      "nearest_estate": "นิคมอุตสาหกรรมสระแก้ว",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "T.ปตร.ผักไห่",
+      "station_code": "T.PhakhaiRegulator",
       "province": "พระนครศรีอยุธยา",
-      "district": "บางปะหัน",
-      "lat": 14.414349,
-      "lon": 100.55782,
-      "waterlevel_msl": 0.85,
+      "district": "ผักไห่",
+      "lat": 14.43626,
+      "lon": 100.375495,
+      "waterlevel_msl": 2.75,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "0.85 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "2.75 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
-      "distance_km": 9.283656836824175,
+      "distance_km": 24.435510867872697,
       "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "เขื่อนแม่กวงอุดมธารา",
-      "station_code": "TUP.12",
-      "province": "เชียงใหม่",
-      "district": "ดอยสะเก็ด",
-      "lat": 18.929542,
-      "lon": 99.127708,
-      "waterlevel_msl": 377.78,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "377.78 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 37.64000523472821,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สถานีคลองส่งน้ำแม่แตง",
-      "station_code": "TUP.19",
-      "province": "เชียงใหม่",
-      "district": "เมืองเชียงใหม่",
-      "lat": 18.804512,
-      "lon": 98.959762,
-      "waterlevel_msl": 321.43,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "321.43 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 23.94734582105726,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "ชป."
     },
     {
@@ -2481,14 +2158,33 @@ window.IEAT_THAIWATER_DATA = {
       "district": "หาดใหญ่",
       "lat": 6.975436,
       "lon": 100.36767,
-      "waterlevel_msl": 16.18,
+      "waterlevel_msl": 16.17,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "16.18 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "16.17 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 3.7516262325205503,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองเหมืองตะกั่ว",
+      "station_code": "TSL35",
+      "province": "พัทลุง",
+      "district": "ตะโหมด",
+      "lat": 7.26871,
+      "lon": 100.094388,
+      "waterlevel_msl": 37.27,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "37.27 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 41.18610578740122,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "ชป."
     },
@@ -2504,7 +2200,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": null,
       "bankfull_msl": null,
       "value_text": "20.74 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 18.29739283152536,
@@ -2523,68 +2219,11 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": null,
       "bankfull_msl": null,
       "value_text": "14.07 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 17.740743742646153,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "คลองเหมืองตะกั่ว",
-      "station_code": "TSL35",
-      "province": "พัทลุง",
-      "district": "ตะโหมด",
-      "lat": 7.26871,
-      "lon": 100.094388,
-      "waterlevel_msl": 37.27,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "37.27 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 41.18610578740122,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "อ่างเก็บน้ำห้วยหลวง",
-      "station_code": "TKH.130",
-      "province": "อุดรธานี",
-      "district": "หนองวัวซอ",
-      "lat": 17.375118,
-      "lon": 102.599133,
-      "waterlevel_msl": 200.86,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "200.86 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 30.312998761667174,
-      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บ้านโพธิ์",
-      "station_code": "TKgt56",
-      "province": "ฉะเชิงเทรา",
-      "district": "บ้านโพธิ์",
-      "lat": 13.58335,
-      "lon": 101.070917,
-      "waterlevel_msl": 1.41,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "1.41 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ล้นตลิ่ง",
-      "severity_score": 4,
-      "distance_km": 8.413886475651438,
-      "nearest_estate": "นิคมอุตสาหกรรมฉะเชิงเทรา บลูเทค ซิตี้",
       "agency": "ชป."
     },
     {
@@ -2595,11 +2234,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "บ้านสร้าง",
       "lat": 13.960857,
       "lon": 101.216475,
-      "waterlevel_msl": 1.71,
+      "waterlevel_msl": 1.75,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "1.71 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "1.75 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 40.38261214685205,
@@ -2614,11 +2253,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "องครักษ์",
       "lat": 13.970389,
       "lon": 101.138699,
-      "waterlevel_msl": 0.35,
+      "waterlevel_msl": 0.43,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "0.35 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "0.43 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 42.3540411127709,
@@ -2633,11 +2272,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "เมืองปราจีนบุรี",
       "lat": 14.031635,
       "lon": 101.42646,
-      "waterlevel_msl": 0.72,
+      "waterlevel_msl": 0.77,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "0.72 ม.รทก.",
-      "observed_at": "2026-12-30 21:00",
+      "value_text": "0.77 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 28.137859157261943,
@@ -2646,21 +2285,78 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "วัดท่ากระบือ",
-      "station_code": "TTC09",
-      "province": "สมุทรสาคร",
-      "district": "กระทุ่มแบน",
-      "lat": 13.662052,
-      "lon": 100.223332,
-      "waterlevel_msl": 0.88,
+      "station": "อบต. บ้านแมด",
+      "station_code": "TKH.128",
+      "province": "อุดรธานี",
+      "district": "เมืองอุดรธานี",
+      "lat": 17.445194,
+      "lon": 102.854528,
+      "waterlevel_msl": 167.9,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "0.88 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "167.9 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
-      "distance_km": 13.166988830996637,
-      "nearest_estate": "นิคมอุตสาหกรรมสมุทรสาคร",
+      "distance_km": 16.13408602290715,
+      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "เหนือเขื่อนป่าสัก",
+      "station_code": "TS.10",
+      "province": "ลพบุรี",
+      "district": "พัฒนานิคม",
+      "lat": 14.848254,
+      "lon": 101.090205,
+      "waterlevel_msl": 41.16,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "41.16 ม.รทก.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 26.384962279972882,
+      "nearest_estate": "นิคมอุตสาหกรรมแก่งคอย",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "เขื่อนแม่กวงอุดมธารา",
+      "station_code": "TUP.12",
+      "province": "เชียงใหม่",
+      "district": "ดอยสะเก็ด",
+      "lat": 18.929542,
+      "lon": 99.127708,
+      "waterlevel_msl": 377.77,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "377.77 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 37.64000523472821,
+      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สถานีคลองส่งน้ำแม่แตง",
+      "station_code": "TUP.19",
+      "province": "เชียงใหม่",
+      "district": "เมืองเชียงใหม่",
+      "lat": 18.804512,
+      "lon": 98.959762,
+      "waterlevel_msl": 321.44,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "321.44 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 23.94734582105726,
+      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "ชป."
     },
     {
@@ -2671,11 +2367,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "ห้างฉัตร",
       "lat": 18.368642,
       "lon": 99.326625,
-      "waterlevel_msl": 304.7,
+      "waterlevel_msl": 304.48,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "304.7 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "304.48 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 38.708831039853074,
@@ -2690,15 +2386,281 @@ window.IEAT_THAIWATER_DATA = {
       "district": "เกาะคา",
       "lat": 18.241214,
       "lon": 99.316761,
-      "waterlevel_msl": 240.94,
+      "waterlevel_msl": 240.93,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "240.94 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "240.93 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ล้นตลิ่ง",
       "severity_score": 4,
       "distance_km": 48.39494078518871,
       "nearest_estate": "นิคมอุตสาหกรรมภาคเหนือ",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ปตร.ท่าช้าง-บางกล่ำ",
+      "station_code": "TSL28",
+      "province": "สงขลา",
+      "district": "บางกล่ำ",
+      "lat": 7.127928,
+      "lon": 100.433274,
+      "waterlevel_msl": 0.8,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "0.8 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 15.581715399865779,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองแม่น้ำใน(โพธิ์แทน)",
+      "station_code": "TNy10",
+      "province": "นครนายก",
+      "district": "องครักษ์",
+      "lat": 14.212921,
+      "lon": 100.942453,
+      "waterlevel_msl": 1.16,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "1.16 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 19.73828437653031,
+      "nearest_estate": "นิคมอุตสาหกรรมหนองแค",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ศรีมหาโพธิ์",
+      "station_code": "TKgt62",
+      "province": "ปราจีนบุรี",
+      "district": "ศรีมหาโพธิ",
+      "lat": 13.973075,
+      "lon": 101.512525,
+      "waterlevel_msl": 1.82,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "1.82 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 16.878766058468745,
+      "nearest_estate": "นิคมอุตสาหกรรมไฮเทค กบินทร์",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "เขื่อนนายก",
+      "station_code": "TNy11",
+      "province": "นครนายก",
+      "district": "เมืองนครนายก",
+      "lat": 14.18205,
+      "lon": 101.162164,
+      "waterlevel_msl": 3.45,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "3.45 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 35.95410833234516,
+      "nearest_estate": "นิคมอุตสาหกรรมหนองแค",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านเนินหินกอง",
+      "station_code": "TKgt48",
+      "province": "ปราจีนบุรี",
+      "district": "กบินทร์บุรี",
+      "lat": 13.782015,
+      "lon": 101.900566,
+      "waterlevel_msl": 22.82,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "22.82 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 20.084732908100303,
+      "nearest_estate": "นิคมอุตสาหกรรมบ่อทอง 33",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สถานีฝายกุมภวาปี",
+      "station_code": "LP-02",
+      "province": "อุดรธานี",
+      "district": "กุมภวาปี",
+      "lat": 17.0762,
+      "lon": 103.0233,
+      "waterlevel_msl": 166.44,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "166.44 ม.รทก.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 29.628593181156308,
+      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองเพรียว",
+      "station_code": "TS.24",
+      "province": "สระบุรี",
+      "district": "เมืองสระบุรี",
+      "lat": 14.529712,
+      "lon": 100.931485,
+      "waterlevel_msl": 14.41,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "14.41 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 13.394951271729203,
+      "nearest_estate": "นิคมอุตสาหกรรมแก่งคอย",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สถานีแม่น้ำปิงที่ฝายหนองสลีก",
+      "station_code": "TUP.10",
+      "province": "ลำพูน",
+      "district": "ป่าซาง",
+      "lat": 18.525197,
+      "lon": 98.902161,
+      "waterlevel_msl": 285.34,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "285.34 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 16.60868138155647,
+      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สถานีแม่น้ำปิง (P.1) สะพานนวรัฐ",
+      "station_code": "TP.1",
+      "province": "เชียงใหม่",
+      "district": "เมืองเชียงใหม่",
+      "lat": 18.787005,
+      "lon": 99.005066,
+      "waterlevel_msl": 301.85,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "301.85 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 20.84416942539745,
+      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "วัดท่าไม้",
+      "station_code": "TY.58",
+      "province": "นครสวรรค์",
+      "district": "ชุมแสง",
+      "lat": 15.915063,
+      "lon": 100.247163,
+      "waterlevel_msl": 19.87,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "19.87 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 46.1772366654261,
+      "nearest_estate": "นิคมอุตสาหกรรมแอลพีพี นครสวรรค์",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บางขนาก",
+      "station_code": "TKgt60",
+      "province": "ฉะเชิงเทรา",
+      "district": "บางน้ำเปรี้ยว",
+      "lat": 13.874795,
+      "lon": 101.141647,
+      "waterlevel_msl": 0.39,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "0.39 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 34.479976734366765,
+      "nearest_estate": "นิคมอุตสาหกรรมเอเซีย (สุวรรณภูมิ)",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "อำเภอโพธิ์ประทับช้าง จ.พิจิตร",
+      "station_code": "TY.42",
+      "province": "พิจิตร",
+      "district": "โพธิ์ประทับช้าง",
+      "lat": 16.310319,
+      "lon": 100.271461,
+      "waterlevel_msl": 28.13,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "28.13 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 32.23801708576194,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ฝายคลองสุคต",
+      "station_code": "TS.22",
+      "province": "สระบุรี",
+      "district": "วังม่วง",
+      "lat": 14.863621,
+      "lon": 101.119957,
+      "waterlevel_msl": 47.58,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "47.58 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 29.16809110290915,
+      "nearest_estate": "นิคมอุตสาหกรรมแก่งคอย",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สถานีฝายวังปาน",
+      "station_code": "TUP.22",
+      "province": "เชียงใหม่",
+      "district": "จอมทอง",
+      "lat": 18.405082,
+      "lon": 98.702804,
+      "waterlevel_msl": 272.87,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "272.87 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ล้นตลิ่ง",
+      "severity_score": 4,
+      "distance_km": 41.51530649466649,
+      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "ชป."
     },
     {
@@ -2741,6 +2703,25 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
+      "station": "ปากรอ",
+      "station_code": "SLA005",
+      "province": "สงขลา",
+      "district": "สิงหนคร",
+      "lat": 7.261514,
+      "lon": 100.42447,
+      "waterlevel_msl": 0.89,
+      "storage_percent": 98.85,
+      "bankfull_msl": null,
+      "value_text": "0.89 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "วิกฤต",
+      "severity_score": 3,
+      "distance_km": 29.050330940229774,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
       "station": "หน้าที่ว่าการอำเภอ",
       "station_code": "T.1",
       "province": "นครปฐม",
@@ -2779,20 +2760,20 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "ปากรอ",
-      "station_code": "SLA005",
+      "station": "สะพานข้ามคลองอู่ตะเภา",
+      "station_code": "ONE037",
       "province": "สงขลา",
-      "district": "สิงหนคร",
-      "lat": 7.261514,
-      "lon": 100.42447,
-      "waterlevel_msl": 0.8,
-      "storage_percent": 97.62,
+      "district": "หาดใหญ่",
+      "lat": 7.134997,
+      "lon": 100.45321,
+      "waterlevel_msl": 0.73,
+      "storage_percent": 98.02,
       "bankfull_msl": null,
-      "value_text": "0.8 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.73 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
-      "distance_km": 29.050330940229774,
+      "distance_km": 17.45953341454558,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "สสน."
     },
@@ -2852,25 +2833,6 @@ window.IEAT_THAIWATER_DATA = {
       "distance_km": 17.865368429464525,
       "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
       "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สะพานข้ามคลองอู่ตะเภา",
-      "station_code": "ONE037",
-      "province": "สงขลา",
-      "district": "หาดใหญ่",
-      "lat": 7.134997,
-      "lon": 100.45321,
-      "waterlevel_msl": 0.58,
-      "storage_percent": 95.22,
-      "bankfull_msl": null,
-      "value_text": "0.58 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "วิกฤต",
-      "severity_score": 3,
-      "distance_km": 17.45953341454558,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "สสน."
     },
     {
       "kind": "waterlevel",
@@ -2950,154 +2912,21 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "สะพานกรุงเทพ",
-      "station_code": "CPY015",
-      "province": "กรุงเทพมหานคร",
-      "district": "ธนบุรี",
-      "lat": 13.700301,
-      "lon": 100.49277,
-      "waterlevel_msl": 0.63,
-      "storage_percent": 91.43,
-      "bankfull_msl": null,
-      "value_text": "0.63 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "วิกฤต",
-      "severity_score": 3,
-      "distance_km": 22.631190161803122,
-      "nearest_estate": "นิคมอุตสาหกรรมแพรกษา",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บางน้ำเปรี้ยว",
-      "station_code": "BPK003",
-      "province": "ฉะเชิงเทรา",
-      "district": "บางน้ำเปรี้ยว",
-      "lat": 13.87032,
-      "lon": 101.14574,
-      "waterlevel_msl": 0.4,
-      "storage_percent": 91.42,
-      "bankfull_msl": null,
-      "value_text": "0.4 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "วิกฤต",
-      "severity_score": 3,
-      "distance_km": 34.46042027634919,
-      "nearest_estate": "นิคมอุตสาหกรรมเอเซีย (สุวรรณภูมิ)",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
       "station": "สะพานข้ามคลองบางม่วง",
       "station_code": "ONE024",
       "province": "พัทลุง",
       "district": "ปากพะยูน",
       "lat": 7.365284,
       "lon": 100.27959,
-      "waterlevel_msl": 0.8,
-      "storage_percent": 91.3,
+      "waterlevel_msl": 0.74,
+      "storage_percent": 89.84,
       "bankfull_msl": null,
-      "value_text": "0.8 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.74 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
       "distance_km": 40.67365550525883,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สะพานนวลฉวี",
-      "station_code": "CPY014",
-      "province": "นนทบุรี",
-      "district": "ปากเกร็ด",
-      "lat": 13.94749,
-      "lon": 100.53507,
-      "waterlevel_msl": 0.96,
-      "storage_percent": 90.26,
-      "bankfull_msl": null,
-      "value_text": "0.96 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "วิกฤต",
-      "severity_score": 3,
-      "distance_km": 24.300920472922257,
-      "nearest_estate": "นิคมอุตสาหกรรมบางชัน",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "พระรามสอง",
-      "station_code": "MKG006",
-      "province": "สมุทรสงคราม",
-      "district": "เมืองสมุทรสงคราม",
-      "lat": 13.38362,
-      "lon": 99.9836,
-      "waterlevel_msl": 0.57,
-      "storage_percent": 89.78,
-      "bankfull_msl": null,
-      "value_text": "0.57 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "วิกฤต",
-      "severity_score": 3,
-      "distance_km": 29.19079991757201,
-      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "ปตร.วัดบางกระเจ้านอก",
-      "station_code": "BKC002",
-      "province": "สมุทรปราการ",
-      "district": "พระประแดง",
-      "lat": 13.689612,
-      "lon": 100.554886,
-      "waterlevel_msl": 0.98,
-      "storage_percent": 89.51,
-      "bankfull_msl": null,
-      "value_text": "0.98 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "วิกฤต",
-      "severity_score": 3,
-      "distance_km": 16.515461215669056,
-      "nearest_estate": "นิคมอุตสาหกรรมอัญธานี",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สะพานนครชัยศรี",
-      "station_code": "THA008",
-      "province": "นครปฐม",
-      "district": "นครชัยศรี",
-      "lat": 13.79217,
-      "lon": 100.19817,
-      "waterlevel_msl": 0.89,
-      "storage_percent": 89.32,
-      "bankfull_msl": null,
-      "value_text": "0.89 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "วิกฤต",
-      "severity_score": 3,
-      "distance_km": 27.81450504933709,
-      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บางปะกง",
-      "station_code": "BPK001",
-      "province": "ฉะเชิงเทรา",
-      "district": "บางปะกง",
-      "lat": 13.54901,
-      "lon": 101.00111,
-      "waterlevel_msl": 0.22,
-      "storage_percent": 89.17,
-      "bankfull_msl": null,
-      "value_text": "0.22 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "วิกฤต",
-      "severity_score": 3,
-      "distance_km": 1.7752687912394733,
-      "nearest_estate": "นิคมอุตสาหกรรมทีเอฟดี 1",
       "agency": "สสน."
     },
     {
@@ -3121,21 +2950,21 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "เมืองแกลง",
-      "station_code": "RAY001",
-      "province": "ระยอง",
-      "district": "แกลง",
-      "lat": 12.802991,
-      "lon": 101.65024,
-      "waterlevel_msl": 3.19,
-      "storage_percent": 87.9,
+      "station": "บางน้ำเปรี้ยว",
+      "station_code": "BPK003",
+      "province": "ฉะเชิงเทรา",
+      "district": "บางน้ำเปรี้ยว",
+      "lat": 13.87032,
+      "lon": 101.14574,
+      "waterlevel_msl": -0.04,
+      "storage_percent": 87.85,
       "bankfull_msl": null,
-      "value_text": "3.19 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "-0.04 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
-      "distance_km": 22.688334160220514,
-      "nearest_estate": "นิคมอุตสาหกรรมหลักชัยเมืองยาง",
+      "distance_km": 34.46042027634919,
+      "nearest_estate": "นิคมอุตสาหกรรมเอเซีย (สุวรรณภูมิ)",
       "agency": "สสน."
     },
     {
@@ -3165,11 +2994,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "บางเลน",
       "lat": 14.01636,
       "lon": 100.17979,
-      "waterlevel_msl": 0.99,
-      "storage_percent": 87.49,
+      "waterlevel_msl": 0.96,
+      "storage_percent": 87.23,
       "bankfull_msl": null,
-      "value_text": "0.99 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.96 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
       "distance_km": 49.05798711025778,
@@ -3178,40 +3007,78 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "คลองมหาสวัสดิ บางกรวย-สวนผัก",
-      "station_code": "BKK003",
-      "province": "กรุงเทพมหานคร",
-      "district": "ตลิ่งชัน",
-      "lat": 13.79965,
-      "lon": 100.43863,
-      "waterlevel_msl": 1.27,
-      "storage_percent": 84.58,
+      "station": "สะพานนครชัยศรี",
+      "station_code": "THA008",
+      "province": "นครปฐม",
+      "district": "นครชัยศรี",
+      "lat": 13.79217,
+      "lon": 100.19817,
+      "waterlevel_msl": 0.66,
+      "storage_percent": 87.01,
       "bankfull_msl": null,
-      "value_text": "1.27 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.66 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
-      "distance_km": 28.741410424380156,
+      "distance_km": 27.81450504933709,
+      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สะพานนวลฉวี",
+      "station_code": "CPY014",
+      "province": "นนทบุรี",
+      "district": "ปากเกร็ด",
+      "lat": 13.94749,
+      "lon": 100.53507,
+      "waterlevel_msl": 0.32,
+      "storage_percent": 86.21,
+      "bankfull_msl": null,
+      "value_text": "0.32 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "วิกฤต",
+      "severity_score": 3,
+      "distance_km": 24.300920472922257,
       "nearest_estate": "นิคมอุตสาหกรรมบางชัน",
       "agency": "สสน."
     },
     {
       "kind": "waterlevel",
-      "station": "บางตะบูนและบางตะบูนออก",
-      "station_code": "GLF003",
-      "province": "เพชรบุรี",
-      "district": "บ้านแหลม",
-      "lat": 13.26553,
-      "lon": 99.9418,
-      "waterlevel_msl": 0.86,
-      "storage_percent": 84.19,
+      "station": "เมืองแกลง",
+      "station_code": "RAY001",
+      "province": "ระยอง",
+      "district": "แกลง",
+      "lat": 12.802991,
+      "lon": 101.65024,
+      "waterlevel_msl": 3.06,
+      "storage_percent": 85.87,
       "bankfull_msl": null,
-      "value_text": "0.86 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "3.06 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
-      "distance_km": 41.45314445360332,
-      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
+      "distance_km": 22.688334160220514,
+      "nearest_estate": "นิคมอุตสาหกรรมหลักชัยเมืองยาง",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สะพานกรุงเทพ",
+      "station_code": "CPY015",
+      "province": "กรุงเทพมหานคร",
+      "district": "ธนบุรี",
+      "lat": 13.700301,
+      "lon": 100.49277,
+      "waterlevel_msl": -0.51,
+      "storage_percent": 85.04,
+      "bankfull_msl": null,
+      "value_text": "-0.51 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "วิกฤต",
+      "severity_score": 3,
+      "distance_km": 22.631190161803122,
+      "nearest_estate": "นิคมอุตสาหกรรมแพรกษา",
       "agency": "สสน."
     },
     {
@@ -3235,21 +3102,21 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "เมืองสมุทรสาคร",
-      "station_code": "THA009",
-      "province": "สมุทรสาคร",
-      "district": "เมืองสมุทรสาคร",
-      "lat": 13.58598,
-      "lon": 100.23048,
-      "waterlevel_msl": 0.5,
-      "storage_percent": 83.94,
+      "station": "สะพานสวนเฉลิมพระเกียรติ 72 พรรษามหาราชินี",
+      "station_code": "ONE038",
+      "province": "สงขลา",
+      "district": "สิงหนคร",
+      "lat": 7.182746,
+      "lon": 100.59448,
+      "waterlevel_msl": 0.63,
+      "storage_percent": 84.06,
       "bankfull_msl": null,
-      "value_text": "0.5 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.63 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
-      "distance_km": 4.674934171316372,
-      "nearest_estate": "นิคมอุตสาหกรรมสมุทรสาคร",
+      "distance_km": 32.35698288447142,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "สสน."
     },
     {
@@ -3273,40 +3140,40 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "บางปะอิน",
-      "station_code": "CPY012",
-      "province": "พระนครศรีอยุธยา",
-      "district": "บางปะอิน",
-      "lat": 14.30455,
-      "lon": 100.56645,
-      "waterlevel_msl": 0.44,
-      "storage_percent": 80.57,
+      "station": "พระรามสอง",
+      "station_code": "MKG006",
+      "province": "สมุทรสงคราม",
+      "district": "เมืองสมุทรสงคราม",
+      "lat": 13.38362,
+      "lon": 99.9836,
+      "waterlevel_msl": -0.33,
+      "storage_percent": 83.26,
       "bankfull_msl": null,
-      "value_text": "0.44 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "-0.33 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
-      "distance_km": 7.998524231584936,
-      "nearest_estate": "นิคมอุตสาหกรรมบ้านหว้า",
+      "distance_km": 29.19079991757201,
+      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
       "agency": "สสน."
     },
     {
       "kind": "waterlevel",
-      "station": "สะพานสวนเฉลิมพระเกียรติ 72 พรรษามหาราชินี",
-      "station_code": "ONE038",
-      "province": "สงขลา",
-      "district": "สิงหนคร",
-      "lat": 7.182746,
-      "lon": 100.59448,
-      "waterlevel_msl": 0.57,
-      "storage_percent": 80.54,
+      "station": "บางปะกง",
+      "station_code": "BPK001",
+      "province": "ฉะเชิงเทรา",
+      "district": "บางปะกง",
+      "lat": 13.54901,
+      "lon": 101.00111,
+      "waterlevel_msl": -0.8,
+      "storage_percent": 81.51,
       "bankfull_msl": null,
-      "value_text": "0.57 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "-0.8 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
-      "distance_km": 32.35698288447142,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "distance_km": 1.7752687912394733,
+      "nearest_estate": "นิคมอุตสาหกรรมทีเอฟดี 1",
       "agency": "สสน."
     },
     {
@@ -3321,7 +3188,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 80.42,
       "bankfull_msl": null,
       "value_text": "2.02 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 00:50",
       "status": "วิกฤต",
       "severity_score": 3,
       "distance_km": 16.810791452117027,
@@ -3355,11 +3222,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "ค่ายบางระจัน",
       "lat": 14.815288,
       "lon": 100.36448,
-      "waterlevel_msl": 8.21,
-      "storage_percent": 79.71,
+      "waterlevel_msl": 8.22,
+      "storage_percent": 79.84,
       "bankfull_msl": null,
-      "value_text": "8.21 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "8.22 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
       "distance_km": 43.95975694360689,
@@ -3368,21 +3235,21 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "คลองมหาชัย วัดพันท้ายนรสิงห์",
-      "station_code": "BKK006",
-      "province": "สมุทรสาคร",
-      "district": "เมืองสมุทรสาคร",
-      "lat": 13.58184,
-      "lon": 100.36587,
-      "waterlevel_msl": 0.49,
-      "storage_percent": 79.5,
+      "station": "บางปะอิน",
+      "station_code": "CPY012",
+      "province": "พระนครศรีอยุธยา",
+      "district": "บางปะอิน",
+      "lat": 14.30455,
+      "lon": 100.56645,
+      "waterlevel_msl": 0.26,
+      "storage_percent": 78.93,
       "bankfull_msl": null,
-      "value_text": "0.49 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.26 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
-      "distance_km": 4.60388187720373,
-      "nearest_estate": "นิคมอุตสาหกรรมสินสาคร",
+      "distance_km": 7.998524231584936,
+      "nearest_estate": "นิคมอุตสาหกรรมบ้านหว้า",
       "agency": "สสน."
     },
     {
@@ -3444,36 +3311,17 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "คลองอ้อมนนท์ บางใหญ่ (ถนนบางกรวย-ไทรน้อย)",
-      "station_code": "BKK007",
-      "province": "นนทบุรี",
-      "district": "บางใหญ่",
-      "lat": 13.87089,
-      "lon": 100.43626,
-      "waterlevel_msl": 0.85,
-      "storage_percent": 78.16,
-      "bankfull_msl": null,
-      "value_text": "0.85 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "วิกฤต",
-      "severity_score": 3,
-      "distance_km": 29.93130739016791,
-      "nearest_estate": "นิคมอุตสาหกรรมบางชัน",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
       "station": "คลองเปรมประชากร หลักหก",
       "station_code": "BKK002",
       "province": "ปทุมธานี",
       "district": "เมืองปทุมธานี",
       "lat": 13.96562,
       "lon": 100.60262,
-      "waterlevel_msl": 0.67,
-      "storage_percent": 76.8,
+      "waterlevel_msl": 0.68,
+      "storage_percent": 77.1,
       "bankfull_msl": null,
-      "value_text": "0.67 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.68 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
       "distance_km": 21.095038483394372,
@@ -3489,10 +3337,10 @@ window.IEAT_THAIWATER_DATA = {
       "lat": 16.8586,
       "lon": 100.05965,
       "waterlevel_msl": 38.56,
-      "storage_percent": 75.8,
+      "storage_percent": 75.88,
       "bankfull_msl": null,
       "value_text": "38.56 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
       "distance_km": 32.89890323153971,
@@ -3520,17 +3368,55 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
+      "station": "บางตะบูนและบางตะบูนออก",
+      "station_code": "GLF003",
+      "province": "เพชรบุรี",
+      "district": "บ้านแหลม",
+      "lat": 13.26553,
+      "lon": 99.9418,
+      "waterlevel_msl": 0.01,
+      "storage_percent": 73.39,
+      "bankfull_msl": null,
+      "value_text": "0.01 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "วิกฤต",
+      "severity_score": 3,
+      "distance_km": 41.45314445360332,
+      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บางกล่ำ",
+      "station_code": "SLA007",
+      "province": "สงขลา",
+      "district": "บางกล่ำ",
+      "lat": 7.079418,
+      "lon": 100.42788,
+      "waterlevel_msl": 0.7,
+      "storage_percent": 73.22,
+      "bankfull_msl": null,
+      "value_text": "0.7 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "วิกฤต",
+      "severity_score": 3,
+      "distance_km": 10.910660310627168,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
       "station": "คลองจระเข้ใหญ่ บางเสาธง (วัดศรีวารีน้อย)",
       "station_code": "BKK017",
       "province": "สมุทรปราการ",
       "district": "บางเสาธง",
       "lat": 13.66949,
       "lon": 100.80058,
-      "waterlevel_msl": -0.28,
-      "storage_percent": 72.87,
+      "waterlevel_msl": -0.27,
+      "storage_percent": 73.1,
       "bankfull_msl": null,
-      "value_text": "-0.28 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "-0.27 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
       "distance_km": 9.945006421763477,
@@ -3546,10 +3432,10 @@ window.IEAT_THAIWATER_DATA = {
       "lat": 13.7407,
       "lon": 100.79468,
       "waterlevel_msl": -0.43,
-      "storage_percent": 72.22,
+      "storage_percent": 72.35,
       "bankfull_msl": null,
       "value_text": "-0.43 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
       "distance_km": 2.0362140416044405,
@@ -3568,11 +3454,30 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 72.1,
       "bankfull_msl": null,
       "value_text": "29.16 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
       "distance_km": 20.435200528780566,
       "nearest_estate": "นิคมอุตสาหกรรมบางชัน",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "เมืองสมุทรสาคร",
+      "station_code": "THA009",
+      "province": "สมุทรสาคร",
+      "district": "เมืองสมุทรสาคร",
+      "lat": 13.58598,
+      "lon": 100.23048,
+      "waterlevel_msl": -0.55,
+      "storage_percent": 72.09,
+      "bankfull_msl": null,
+      "value_text": "-0.55 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "วิกฤต",
+      "severity_score": 3,
+      "distance_km": 4.674934171316372,
+      "nearest_estate": "นิคมอุตสาหกรรมสมุทรสาคร",
       "agency": "สสน."
     },
     {
@@ -3583,11 +3488,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "บางระกำ",
       "lat": 16.75792,
       "lon": 100.11558,
-      "waterlevel_msl": 36.6,
-      "storage_percent": 71.79,
+      "waterlevel_msl": 36.58,
+      "storage_percent": 71.55,
       "bankfull_msl": null,
-      "value_text": "36.6 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "36.58 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "วิกฤต",
       "severity_score": 3,
       "distance_km": 20.60824297575545,
@@ -3596,21 +3501,21 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "บางปะหัน",
-      "station_code": "LBI001",
-      "province": "พระนครศรีอยุธยา",
-      "district": "บางปะหัน",
-      "lat": 14.42731,
-      "lon": 100.55605,
-      "waterlevel_msl": 1.96,
-      "storage_percent": 70.03,
+      "station": "คลองมหาสวัสดิ บางกรวย-สวนผัก",
+      "station_code": "BKK003",
+      "province": "กรุงเทพมหานคร",
+      "district": "ตลิ่งชัน",
+      "lat": 13.79965,
+      "lon": 100.43863,
+      "waterlevel_msl": 0.58,
+      "storage_percent": 71.2,
       "bankfull_msl": null,
-      "value_text": "1.96 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.58 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "วิกฤต",
       "severity_score": 3,
-      "distance_km": 8.11290468175869,
-      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
+      "distance_km": 28.741410424380156,
+      "nearest_estate": "นิคมอุตสาหกรรมบางชัน",
       "agency": "สสน."
     },
     {
@@ -3621,13 +3526,13 @@ window.IEAT_THAIWATER_DATA = {
       "district": "เมืองลพบุรี",
       "lat": 14.818599,
       "lon": 100.576515,
-      "waterlevel_msl": 5.6,
-      "storage_percent": 70.0,
+      "waterlevel_msl": 5.63,
+      "storage_percent": 70.38,
       "bankfull_msl": null,
-      "value_text": "5.6 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
+      "value_text": "5.63 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "วิกฤต",
+      "severity_score": 3,
       "distance_km": 36.67026197358812,
       "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
       "agency": "สสน."
@@ -3653,21 +3558,40 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "บางกล่ำ",
-      "station_code": "SLA007",
-      "province": "สงขลา",
-      "district": "บางกล่ำ",
-      "lat": 7.079418,
-      "lon": 100.42788,
-      "waterlevel_msl": 0.57,
-      "storage_percent": 69.32,
+      "station": "บางปะหัน",
+      "station_code": "LBI001",
+      "province": "พระนครศรีอยุธยา",
+      "district": "บางปะหัน",
+      "lat": 14.42731,
+      "lon": 100.55605,
+      "waterlevel_msl": 1.91,
+      "storage_percent": 69.49,
       "bankfull_msl": null,
-      "value_text": "0.57 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "1.91 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
-      "distance_km": 10.910660310627168,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "distance_km": 8.11290468175869,
+      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองระพีพัฒน์แยกใต้ หนองเสือ",
+      "station_code": "BKK013",
+      "province": "ปทุมธานี",
+      "district": "หนองเสือ",
+      "lat": 14.2206,
+      "lon": 100.89168,
+      "waterlevel_msl": 2.56,
+      "storage_percent": 69.05,
+      "bankfull_msl": null,
+      "value_text": "2.56 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 18.479318846322684,
+      "nearest_estate": "นิคมอุตสาหกรรมหนองแค",
       "agency": "สสน."
     },
     {
@@ -3678,35 +3602,16 @@ window.IEAT_THAIWATER_DATA = {
       "district": "บางระกำ",
       "lat": 16.76212,
       "lon": 100.1212,
-      "waterlevel_msl": 36.53,
-      "storage_percent": 69.25,
+      "waterlevel_msl": 36.49,
+      "storage_percent": 68.73,
       "bankfull_msl": null,
-      "value_text": "36.53 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "36.49 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 20.975722275758176,
       "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
       "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "คลองระพีพัฒน์แยกใต้ หนองเสือ",
-      "station_code": "BKK013",
-      "province": "ปทุมธานี",
-      "district": "หนองเสือ",
-      "lat": 14.2206,
-      "lon": 100.89168,
-      "waterlevel_msl": 2.54,
-      "storage_percent": 68.68,
-      "bankfull_msl": null,
-      "value_text": "2.54 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 18.479318846322684,
-      "nearest_estate": "นิคมอุตสาหกรรมหนองแค",
-      "agency": "สสน."
     },
     {
       "kind": "waterlevel",
@@ -3717,10 +3622,10 @@ window.IEAT_THAIWATER_DATA = {
       "lat": 14.76049,
       "lon": 100.5996,
       "waterlevel_msl": 4.19,
-      "storage_percent": 68.28,
+      "storage_percent": 68.29,
       "bankfull_msl": null,
       "value_text": "4.19 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 30.153470420161305,
@@ -3735,53 +3640,15 @@ window.IEAT_THAIWATER_DATA = {
       "district": "บางเขน",
       "lat": 13.85402,
       "lon": 100.58746,
-      "waterlevel_msl": 1.4,
-      "storage_percent": 68.26,
+      "waterlevel_msl": 1.37,
+      "storage_percent": 67.19,
       "bankfull_msl": null,
-      "value_text": "1.4 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "1.37 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 13.837600556856398,
       "nearest_estate": "นิคมอุตสาหกรรมบางชัน",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "เสนา",
-      "station_code": "CPY017",
-      "province": "พระนครศรีอยุธยา",
-      "district": "เสนา",
-      "lat": 14.31976,
-      "lon": 100.37952,
-      "waterlevel_msl": 1.89,
-      "storage_percent": 67.58,
-      "bankfull_msl": null,
-      "value_text": "1.89 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 25.846600860267063,
-      "nearest_estate": "นิคมอุตสาหกรรมบางปะอิน",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "วัดขนอนใต้",
-      "station_code": "HDA005",
-      "province": "พระนครศรีอยุธยา",
-      "district": "บางปะอิน",
-      "lat": 14.288251,
-      "lon": 100.61132,
-      "waterlevel_msl": 1.03,
-      "storage_percent": 66.54,
-      "bankfull_msl": null,
-      "value_text": "1.03 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 4.665867272460714,
-      "nearest_estate": "นิคมอุตสาหกรรมบ้านหว้า",
       "agency": "สสน."
     },
     {
@@ -3792,15 +3659,53 @@ window.IEAT_THAIWATER_DATA = {
       "district": "องครักษ์",
       "lat": 14.113633,
       "lon": 101.01952,
-      "waterlevel_msl": 0.56,
-      "storage_percent": 64.92,
+      "waterlevel_msl": 0.67,
+      "storage_percent": 66.83,
       "bankfull_msl": null,
-      "value_text": "0.56 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.67 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 32.80225767760791,
       "nearest_estate": "นิคมอุตสาหกรรมหนองแค",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองอ้อมนนท์ บางใหญ่ (ถนนบางกรวย-ไทรน้อย)",
+      "station_code": "BKK007",
+      "province": "นนทบุรี",
+      "district": "บางใหญ่",
+      "lat": 13.87089,
+      "lon": 100.43626,
+      "waterlevel_msl": 0.3,
+      "storage_percent": 66.14,
+      "bankfull_msl": null,
+      "value_text": "0.3 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 29.93130739016791,
+      "nearest_estate": "นิคมอุตสาหกรรมบางชัน",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "วัดขนอนใต้",
+      "station_code": "HDA005",
+      "province": "พระนครศรีอยุธยา",
+      "district": "บางปะอิน",
+      "lat": 14.288251,
+      "lon": 100.61132,
+      "waterlevel_msl": 0.97,
+      "storage_percent": 65.21,
+      "bankfull_msl": null,
+      "value_text": "0.97 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 4.665867272460714,
+      "nearest_estate": "นิคมอุตสาหกรรมบ้านหว้า",
       "agency": "สสน."
     },
     {
@@ -3862,39 +3767,39 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
+      "station": "เสนา",
+      "station_code": "CPY017",
+      "province": "พระนครศรีอยุธยา",
+      "district": "เสนา",
+      "lat": 14.31976,
+      "lon": 100.37952,
+      "waterlevel_msl": 1.6,
+      "storage_percent": 62.07,
+      "bankfull_msl": null,
+      "value_text": "1.6 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 25.846600860267063,
+      "nearest_estate": "นิคมอุตสาหกรรมบางปะอิน",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
       "station": "นครหลวง",
       "station_code": "PAS009",
       "province": "พระนครศรีอยุธยา",
       "district": "นครหลวง",
       "lat": 14.40269,
       "lon": 100.5864,
-      "waterlevel_msl": 0.37,
-      "storage_percent": 61.98,
+      "waterlevel_msl": 0.31,
+      "storage_percent": 61.31,
       "bankfull_msl": null,
-      "value_text": "0.37 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.31 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 9.687099448793155,
-      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "คลองบางบาล",
-      "station_code": "CPY010",
-      "province": "พระนครศรีอยุธยา",
-      "district": "บางบาล",
-      "lat": 14.42303,
-      "lon": 100.48186,
-      "waterlevel_msl": 3.09,
-      "storage_percent": 60.79,
-      "bankfull_msl": null,
-      "value_text": "3.09 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 14.306312776039722,
       "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
       "agency": "สสน."
     },
@@ -3919,6 +3824,44 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
+      "station": "แม่น้ำลี้ บ้านโฮ่ง",
+      "station_code": "PIN009",
+      "province": "ลำพูน",
+      "district": "บ้านโฮ่ง",
+      "lat": 18.310793,
+      "lon": 98.82355,
+      "waterlevel_msl": 309.05,
+      "storage_percent": 60.58,
+      "bankfull_msl": null,
+      "value_text": "309.05 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 39.00045685599943,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคเหนือ",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองบางบาล",
+      "station_code": "CPY010",
+      "province": "พระนครศรีอยุธยา",
+      "district": "บางบาล",
+      "lat": 14.42303,
+      "lon": 100.48186,
+      "waterlevel_msl": 3.06,
+      "storage_percent": 60.41,
+      "bankfull_msl": null,
+      "value_text": "3.06 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 14.306312776039722,
+      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
       "station": "ศาลาดิน",
       "station_code": "VLGE20",
       "province": "นครปฐม",
@@ -3934,25 +3877,6 @@ window.IEAT_THAIWATER_DATA = {
       "severity_score": 2,
       "distance_km": 29.667511489847108,
       "nearest_estate": "นิคมอุตสาหกรรมสมุทรสาคร",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "แม่น้ำลี้ บ้านโฮ่ง",
-      "station_code": "PIN009",
-      "province": "ลำพูน",
-      "district": "บ้านโฮ่ง",
-      "lat": 18.310793,
-      "lon": 98.82355,
-      "waterlevel_msl": 309.04,
-      "storage_percent": 60.36,
-      "bankfull_msl": null,
-      "value_text": "309.04 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 39.00045685599943,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคเหนือ",
       "agency": "สสน."
     },
     {
@@ -3976,21 +3900,21 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "ป้อมพระจุลจอมเกล้า",
-      "station_code": "GLF001",
-      "province": "สมุทรปราการ",
-      "district": "พระสมุทรเจดีย์",
-      "lat": 13.57378,
-      "lon": 100.57396,
-      "waterlevel_msl": 0.44,
-      "storage_percent": 58.79,
+      "station": "คลองมหาชัย วัดพันท้ายนรสิงห์",
+      "station_code": "BKK006",
+      "province": "สมุทรสาคร",
+      "district": "เมืองสมุทรสาคร",
+      "lat": 13.58184,
+      "lon": 100.36587,
+      "waterlevel_msl": -0.3,
+      "storage_percent": 59.8,
       "bankfull_msl": null,
-      "value_text": "0.44 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "-0.3 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
-      "distance_km": 8.540324535327358,
-      "nearest_estate": "นิคมอุตสาหกรรมแพรกษา",
+      "distance_km": 4.60388187720373,
+      "nearest_estate": "นิคมอุตสาหกรรมสินสาคร",
       "agency": "สสน."
     },
     {
@@ -4005,7 +3929,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 58.51,
       "bankfull_msl": null,
       "value_text": "439.98 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 22.197415007222318,
@@ -4020,33 +3944,14 @@ window.IEAT_THAIWATER_DATA = {
       "district": "บางบาล",
       "lat": 14.4158,
       "lon": 100.44071,
-      "waterlevel_msl": 0.69,
-      "storage_percent": 58.46,
+      "waterlevel_msl": 0.68,
+      "storage_percent": 58.31,
       "bankfull_msl": null,
-      "value_text": "0.69 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.68 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 18.586439945291232,
-      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "พระนครศรีอยุธยา",
-      "station_code": "CPY011",
-      "province": "พระนครศรีอยุธยา",
-      "district": "พระนครศรีอยุธยา",
-      "lat": 14.36913,
-      "lon": 100.52861,
-      "waterlevel_msl": 0.52,
-      "storage_percent": 57.06,
-      "bankfull_msl": null,
-      "value_text": "0.52 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 15.195312328999318,
       "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
       "agency": "สสน."
     },
@@ -4062,12 +3967,31 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 56.58,
       "bankfull_msl": null,
       "value_text": "291.51 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 6.384441677806887,
       "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "พพภ"
+    },
+    {
+      "kind": "waterlevel",
+      "station": "พระนครศรีอยุธยา",
+      "station_code": "CPY011",
+      "province": "พระนครศรีอยุธยา",
+      "district": "พระนครศรีอยุธยา",
+      "lat": 14.36913,
+      "lon": 100.52861,
+      "waterlevel_msl": 0.44,
+      "storage_percent": 56.29,
+      "bankfull_msl": null,
+      "value_text": "0.44 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 15.195312328999318,
+      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
+      "agency": "สสน."
     },
     {
       "kind": "waterlevel",
@@ -4078,33 +4002,14 @@ window.IEAT_THAIWATER_DATA = {
       "lat": 13.97396,
       "lon": 100.31901,
       "waterlevel_msl": 1.38,
-      "storage_percent": 56.19,
+      "storage_percent": 56.11,
       "bankfull_msl": null,
       "value_text": "1.38 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 39.08855794765454,
       "nearest_estate": "นิคมอุตสาหกรรมบางปะอิน",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": " สะพานข้ามคลองโคน",
-      "station_code": "PTTEP1",
-      "province": "สมุทรสงคราม",
-      "district": "เมืองสมุทรสงคราม",
-      "lat": 13.3319,
-      "lon": 99.96896,
-      "waterlevel_msl": 0.31,
-      "storage_percent": 56.03,
-      "bankfull_msl": null,
-      "value_text": "0.31 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 34.11919849605185,
-      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
       "agency": "สสน."
     },
     {
@@ -4119,7 +4024,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 55.7,
       "bankfull_msl": null,
       "value_text": "34.01 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 23.82531823296878,
@@ -4172,34 +4077,15 @@ window.IEAT_THAIWATER_DATA = {
       "district": "กงไกรลาศ",
       "lat": 16.92732,
       "lon": 99.95933,
-      "waterlevel_msl": 39.74,
-      "storage_percent": 55.42,
+      "waterlevel_msl": 39.75,
+      "storage_percent": 55.45,
       "bankfull_msl": null,
-      "value_text": "39.74 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "39.75 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 44.0367060718405,
       "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "เมืองสระแก้ว",
-      "station_code": "SKE002",
-      "province": "สระแก้ว",
-      "district": "เมืองสระแก้ว",
-      "lat": 13.809611,
-      "lon": 102.05431,
-      "waterlevel_msl": 30.09,
-      "storage_percent": 55.41,
-      "bankfull_msl": null,
-      "value_text": "30.09 ม.รทก.",
-      "observed_at": "2026-12-23 00:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 25.640208181648024,
-      "nearest_estate": "นิคมอุตสาหกรรมบ่อทอง 33",
       "agency": "สสน."
     },
     {
@@ -4230,33 +4116,14 @@ window.IEAT_THAIWATER_DATA = {
       "lat": 13.88207,
       "lon": 100.29086,
       "waterlevel_msl": 1.45,
-      "storage_percent": 54.77,
+      "storage_percent": 54.74,
       "bankfull_msl": null,
       "value_text": "1.45 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 37.742377106873434,
       "nearest_estate": "นิคมอุตสาหกรรมสินสาคร",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "คลองลาดพร้าว ปากคลอง2สายใต้",
-      "station_code": "BKK020",
-      "province": "กรุงเทพมหานคร",
-      "district": "ลาดพร้าว",
-      "lat": 13.93183,
-      "lon": 100.63952,
-      "waterlevel_msl": 0.59,
-      "storage_percent": 53.62,
-      "bankfull_msl": null,
-      "value_text": "0.59 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 15.87492828233833,
-      "nearest_estate": "นิคมอุตสาหกรรมบางชัน",
       "agency": "สสน."
     },
     {
@@ -4267,15 +4134,34 @@ window.IEAT_THAIWATER_DATA = {
       "district": "คลองหลวง",
       "lat": 14.20612,
       "lon": 100.74476,
-      "waterlevel_msl": 2.14,
-      "storage_percent": 53.53,
+      "waterlevel_msl": 2.17,
+      "storage_percent": 53.97,
       "bankfull_msl": null,
-      "value_text": "2.14 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "2.17 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 15.195758700698022,
       "nearest_estate": "นิคมอุตสาหกรรมบ้านหว้า",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองผันน้ำยม-น่าน2",
+      "station_code": "DIV002",
+      "province": "พิษณุโลก",
+      "district": "พรหมพิราม",
+      "lat": 16.95387,
+      "lon": 100.12127,
+      "waterlevel_msl": 40.72,
+      "storage_percent": 53.33,
+      "bankfull_msl": null,
+      "value_text": "40.72 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 42.19110745038412,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
       "agency": "สสน."
     },
     {
@@ -4299,21 +4185,40 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "คลองผันน้ำยม-น่าน2",
-      "station_code": "DIV002",
-      "province": "พิษณุโลก",
-      "district": "พรหมพิราม",
-      "lat": 16.95387,
-      "lon": 100.12127,
-      "waterlevel_msl": 40.7,
-      "storage_percent": 53.12,
+      "station": "คลองลาดพร้าว ปากคลอง2สายใต้",
+      "station_code": "BKK020",
+      "province": "กรุงเทพมหานคร",
+      "district": "ลาดพร้าว",
+      "lat": 13.93183,
+      "lon": 100.63952,
+      "waterlevel_msl": 0.57,
+      "storage_percent": 53.19,
       "bankfull_msl": null,
-      "value_text": "40.7 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.57 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
-      "distance_km": 42.19110745038412,
-      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
+      "distance_km": 15.87492828233833,
+      "nearest_estate": "นิคมอุตสาหกรรมบางชัน",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองพระยาบรรลือ",
+      "station_code": "CPY016",
+      "province": "พระนครศรีอยุธยา",
+      "district": "ลาดบัวหลวง",
+      "lat": 14.16476,
+      "lon": 100.30725,
+      "waterlevel_msl": 1.16,
+      "storage_percent": 52.92,
+      "bankfull_msl": null,
+      "value_text": "1.16 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 30.819479632166193,
+      "nearest_estate": "นิคมอุตสาหกรรมบางปะอิน",
       "agency": "สสน."
     },
     {
@@ -4328,49 +4233,11 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 52.87,
       "bankfull_msl": null,
       "value_text": "13.51 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 43.87220334815228,
       "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "คลองพระยาบรรลือ",
-      "station_code": "CPY016",
-      "province": "พระนครศรีอยุธยา",
-      "district": "ลาดบัวหลวง",
-      "lat": 14.16476,
-      "lon": 100.30725,
-      "waterlevel_msl": 1.16,
-      "storage_percent": 52.86,
-      "bankfull_msl": null,
-      "value_text": "1.16 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 30.819479632166193,
-      "nearest_estate": "นิคมอุตสาหกรรมบางปะอิน",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สะพานเดชาติวงศ์",
-      "station_code": "CPY001",
-      "province": "นครสวรรค์",
-      "district": "เมืองนครสวรรค์",
-      "lat": 15.68849,
-      "lon": 100.12381,
-      "waterlevel_msl": 17.16,
-      "storage_percent": 51.03,
-      "bankfull_msl": null,
-      "value_text": "17.16 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 49.28308700895721,
-      "nearest_estate": "นิคมอุตสาหกรรมแอลพีพี นครสวรรค์",
       "agency": "สสน."
     },
     {
@@ -4381,15 +4248,34 @@ window.IEAT_THAIWATER_DATA = {
       "district": "ท่าเรือ",
       "lat": 14.56014,
       "lon": 100.71987,
-      "waterlevel_msl": 0.43,
-      "storage_percent": 50.81,
+      "waterlevel_msl": 0.54,
+      "storage_percent": 51.76,
       "bankfull_msl": null,
-      "value_text": "0.43 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.54 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 15.510084795335397,
       "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สะพานเดชาติวงศ์",
+      "station_code": "CPY001",
+      "province": "นครสวรรค์",
+      "district": "เมืองนครสวรรค์",
+      "lat": 15.68849,
+      "lon": 100.12381,
+      "waterlevel_msl": 17.27,
+      "storage_percent": 51.66,
+      "bankfull_msl": null,
+      "value_text": "17.27 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 49.28308700895721,
+      "nearest_estate": "นิคมอุตสาหกรรมแอลพีพี นครสวรรค์",
       "agency": "สสน."
     },
     {
@@ -4413,40 +4299,40 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "ฝ่ายส่งน้ำและบำรุงรักษาที่ 2",
-      "station_code": "TBW008",
-      "province": "เชียงใหม่",
-      "district": "สันทราย",
-      "lat": 18.88353,
-      "lon": 99.08182,
-      "waterlevel_msl": 320.48,
-      "storage_percent": 49.61,
-      "bankfull_msl": null,
-      "value_text": "320.48 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 31.649037474678174,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
       "station": "คลองหกวา ลำลูกกา คลอง8",
       "station_code": "BKK015",
       "province": "ปทุมธานี",
       "district": "ลำลูกกา",
       "lat": 13.9416,
       "lon": 100.77499,
-      "waterlevel_msl": 0.06,
-      "storage_percent": 48.98,
+      "waterlevel_msl": 0.07,
+      "storage_percent": 49.09,
       "bankfull_msl": null,
-      "value_text": "0.06 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.07 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 17.087742962577927,
       "nearest_estate": "นิคมอุตสาหกรรมบางชัน",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สะพานโยธาอำนวยพัฒนา",
+      "station_code": "TB0006",
+      "province": "เชียงใหม่",
+      "district": "สันป่าตอง",
+      "lat": 18.57391,
+      "lon": 98.86222,
+      "waterlevel_msl": 290.63,
+      "storage_percent": 49.06,
+      "bankfull_msl": null,
+      "value_text": "290.63 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 18.71260178716996,
+      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "สสน."
     },
     {
@@ -4470,25 +4356,6 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "นาทวี",
-      "station_code": "JNA002",
-      "province": "สงขลา",
-      "district": "นาทวี",
-      "lat": 6.738124,
-      "lon": 100.69319,
-      "waterlevel_msl": 20.16,
-      "storage_percent": 48.61,
-      "bankfull_msl": null,
-      "value_text": "20.16 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 37.8139582811628,
-      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
       "station": "สะพานแมน้ำปาสัก บ้านนาโฉง",
       "station_code": "HDA012",
       "province": "สระบุรี",
@@ -4508,20 +4375,20 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "ปตร.ลาดชะโด (ทุ่งผักไห่)",
-      "station_code": "TCP003",
-      "province": "พระนครศรีอยุธยา",
-      "district": "ผักไห่",
-      "lat": 14.464386,
-      "lon": 100.366005,
-      "waterlevel_msl": 2.0,
-      "storage_percent": 48.28,
+      "station": "สะพานคลองส่งน้ำชลประทาน บ้านตลาดใหม่",
+      "station_code": "HDA008",
+      "province": "อ่างทอง",
+      "district": "วิเศษชัยชาญ",
+      "lat": 14.553573,
+      "lon": 100.316765,
+      "waterlevel_msl": 2.79,
+      "storage_percent": 48.33,
       "bankfull_msl": null,
-      "value_text": "2 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "2.79 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
-      "distance_km": 24.887388401638866,
+      "distance_km": 30.86535432381292,
       "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
       "agency": "สสน."
     },
@@ -4546,78 +4413,59 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "เหนือปตร.บางหยี",
-      "station_code": "HDY008",
+      "station": "นาทวี",
+      "station_code": "JNA002",
       "province": "สงขลา",
-      "district": "บางกล่ำ",
-      "lat": 7.123166,
-      "lon": 100.43369,
-      "waterlevel_msl": 1.14,
-      "storage_percent": 47.92,
+      "district": "นาทวี",
+      "lat": 6.738124,
+      "lon": 100.69319,
+      "waterlevel_msl": 20.14,
+      "storage_percent": 48.21,
       "bankfull_msl": null,
-      "value_text": "1.14 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "20.14 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
-      "distance_km": 15.156698529524544,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "distance_km": 37.8139582811628,
+      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
       "agency": "สสน."
     },
     {
       "kind": "waterlevel",
-      "station": "สะพานโยธาอำนวยพัฒนา",
-      "station_code": "TB0006",
-      "province": "เชียงใหม่",
-      "district": "สันป่าตอง",
-      "lat": 18.57391,
-      "lon": 98.86222,
-      "waterlevel_msl": 290.59,
-      "storage_percent": 47.65,
+      "station": "ปตร.ลาดชะโด (ทุ่งผักไห่)",
+      "station_code": "TCP003",
+      "province": "พระนครศรีอยุธยา",
+      "district": "ผักไห่",
+      "lat": 14.464386,
+      "lon": 100.366005,
+      "waterlevel_msl": 1.99,
+      "storage_percent": 48.1,
       "bankfull_msl": null,
-      "value_text": "290.59 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "1.99 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
-      "distance_km": 18.71260178716996,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สะพานคลองส่งน้ำชลประทาน บ้านตลาดใหม่",
-      "station_code": "HDA008",
-      "province": "อ่างทอง",
-      "district": "วิเศษชัยชาญ",
-      "lat": 14.553573,
-      "lon": 100.316765,
-      "waterlevel_msl": 2.75,
-      "storage_percent": 47.38,
-      "bankfull_msl": null,
-      "value_text": "2.75 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 30.86535432381292,
+      "distance_km": 24.887388401638866,
       "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
       "agency": "สสน."
     },
     {
       "kind": "waterlevel",
-      "station": "ปากแม่น้ำท่าจีน",
-      "station_code": "GLF002",
-      "province": "สมุทรสาคร",
-      "district": "เมืองสมุทรสาคร",
-      "lat": 13.5178,
-      "lon": 100.27499,
-      "waterlevel_msl": 0.56,
-      "storage_percent": 47.36,
+      "station": "ท้ายปตร.บางหยี",
+      "station_code": "HDY009",
+      "province": "สงขลา",
+      "district": "ควนเนียง",
+      "lat": 7.133623,
+      "lon": 100.43394,
+      "waterlevel_msl": 0.65,
+      "storage_percent": 47.74,
       "bankfull_msl": null,
-      "value_text": "0.56 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.65 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
-      "distance_km": 5.407063059099814,
-      "nearest_estate": "นิคมอุตสาหกรรมสมุทรสาคร",
+      "distance_km": 16.162917520878327,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "สสน."
     },
     {
@@ -4632,7 +4480,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 47.17,
       "bankfull_msl": null,
       "value_text": "34.97 ม.รทก.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 21.807326663586515,
@@ -4647,15 +4495,53 @@ window.IEAT_THAIWATER_DATA = {
       "district": "บ้านค่าย",
       "lat": 12.849195,
       "lon": 101.301346,
-      "waterlevel_msl": 12.01,
-      "storage_percent": 46.51,
+      "waterlevel_msl": 12.04,
+      "storage_percent": 46.91,
       "bankfull_msl": null,
-      "value_text": "12.01 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "12.04 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 5.6523093721227236,
       "nearest_estate": "นิคมอุตสาหกรรมดับบลิวเอชเอ อีสเทิร์นซีบอร์ด 4",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "เหนือปตร.บางหยี",
+      "station_code": "HDY008",
+      "province": "สงขลา",
+      "district": "บางกล่ำ",
+      "lat": 7.123166,
+      "lon": 100.43369,
+      "waterlevel_msl": 1.04,
+      "storage_percent": 46.83,
+      "bankfull_msl": null,
+      "value_text": "1.04 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 15.156698529524544,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ฝ่ายส่งน้ำและบำรุงรักษาที่ 2",
+      "station_code": "TBW008",
+      "province": "เชียงใหม่",
+      "district": "สันทราย",
+      "lat": 18.88353,
+      "lon": 99.08182,
+      "waterlevel_msl": 320.38,
+      "storage_percent": 46.74,
+      "bankfull_msl": null,
+      "value_text": "320.38 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 31.649037474678174,
+      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "สสน."
     },
     {
@@ -4698,21 +4584,21 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "ท้ายปตร.บางหยี",
-      "station_code": "HDY009",
-      "province": "สงขลา",
-      "district": "ควนเนียง",
-      "lat": 7.133623,
-      "lon": 100.43394,
-      "waterlevel_msl": 0.5,
-      "storage_percent": 45.56,
+      "station": "ปตร.วัดบางกระเจ้านอก",
+      "station_code": "BKC002",
+      "province": "สมุทรปราการ",
+      "district": "พระประแดง",
+      "lat": 13.689612,
+      "lon": 100.554886,
+      "waterlevel_msl": -0.2,
+      "storage_percent": 45.32,
       "bankfull_msl": null,
-      "value_text": "0.5 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "-0.2 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
-      "distance_km": 16.162917520878327,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "distance_km": 16.515461215669056,
+      "nearest_estate": "นิคมอุตสาหกรรมอัญธานี",
       "agency": "สสน."
     },
     {
@@ -4736,36 +4622,17 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "โพธาราม",
-      "station_code": "RAJ001",
-      "province": "ราชบุรี",
-      "district": "โพธาราม",
-      "lat": 13.63308,
-      "lon": 99.8164,
-      "waterlevel_msl": 0.93,
-      "storage_percent": 44.61,
-      "bankfull_msl": null,
-      "value_text": "0.93 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 3.6632876362743403,
-      "nearest_estate": "นิคมอุตสาหกรรมราชบุรี",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
       "station": "สะพานคลองลำพญาธาร",
       "station_code": "MOU460",
       "province": "ปราจีนบุรี",
       "district": "นาดี",
       "lat": 14.26568,
       "lon": 101.89133,
-      "waterlevel_msl": 81.02,
-      "storage_percent": 44.26,
+      "waterlevel_msl": 81.03,
+      "storage_percent": 44.45,
       "bankfull_msl": null,
-      "value_text": "81.02 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "81.03 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 33.930789681787886,
@@ -4780,11 +4647,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "บางมูลนาก",
       "lat": 16.00941,
       "lon": 100.3692,
-      "waterlevel_msl": 22.42,
-      "storage_percent": 43.85,
+      "waterlevel_msl": 22.45,
+      "storage_percent": 44.05,
       "bankfull_msl": null,
-      "value_text": "22.42 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "22.45 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 45.65222206392954,
@@ -4799,11 +4666,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "อุทัย",
       "lat": 14.344762,
       "lon": 100.670105,
-      "waterlevel_msl": 1.43,
-      "storage_percent": 42.96,
+      "waterlevel_msl": 1.46,
+      "storage_percent": 44.04,
       "bankfull_msl": null,
-      "value_text": "1.43 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "1.46 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 12.71905854693515,
@@ -4831,40 +4698,40 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "พนมสารคาม",
-      "station_code": "BPK004",
-      "province": "ฉะเชิงเทรา",
-      "district": "พนมสารคาม",
-      "lat": 13.72662,
-      "lon": 101.35298,
-      "waterlevel_msl": 1.3,
-      "storage_percent": 41.93,
-      "bankfull_msl": null,
-      "value_text": "1.3 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 12.70008602758719,
-      "nearest_estate": "นิคมอุตสาหกรรมเกตเวย์ ซิตี้",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
       "station": "ปากคลองพระองค์เจ้าฯ (บางน้ำเปรี้ยว)",
       "station_code": "BKK016",
       "province": "ฉะเชิงเทรา",
       "district": "บางน้ำเปรี้ยว",
       "lat": 13.83819,
       "lon": 100.9666,
-      "waterlevel_msl": -0.9,
-      "storage_percent": 41.86,
+      "waterlevel_msl": -0.88,
+      "storage_percent": 42.32,
       "bankfull_msl": null,
-      "value_text": "-0.9 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "-0.88 ม.รทก.",
+      "observed_at": "2026-12-31 04:30",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 20.69905378335247,
       "nearest_estate": "นิคมอุตสาหกรรมเอเซีย (สุวรรณภูมิ)",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สะพานคลองส่งน้ำชลประทาน บ้านสร่างโศก",
+      "station_code": "HDA011",
+      "province": "สระบุรี",
+      "district": "บ้านหมอ",
+      "lat": 14.650794,
+      "lon": 100.742775,
+      "waterlevel_msl": 6.98,
+      "storage_percent": 41.95,
+      "bankfull_msl": null,
+      "value_text": "6.98 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 23.932480429893243,
+      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
       "agency": "สสน."
     },
     {
@@ -4876,34 +4743,15 @@ window.IEAT_THAIWATER_DATA = {
       "lat": 17.182448,
       "lon": 102.431941,
       "waterlevel_msl": 206.1,
-      "storage_percent": 41.76,
+      "storage_percent": 41.74,
       "bankfull_msl": null,
       "value_text": "206.1 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 48.77565416025865,
       "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
       "agency": "กฟผ."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สะพานคลองส่งน้ำชลประทาน บ้านสร่างโศก",
-      "station_code": "HDA011",
-      "province": "สระบุรี",
-      "district": "บ้านหมอ",
-      "lat": 14.650794,
-      "lon": 100.742775,
-      "waterlevel_msl": 6.96,
-      "storage_percent": 41.7,
-      "bankfull_msl": null,
-      "value_text": "6.96 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 23.932480429893243,
-      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
-      "agency": "สสน."
     },
     {
       "kind": "waterlevel",
@@ -4936,7 +4784,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 41.2,
       "bankfull_msl": null,
       "value_text": "2.06 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 26.22916357558414,
@@ -4964,6 +4812,25 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
+      "station": "โพธาราม",
+      "station_code": "RAJ001",
+      "province": "ราชบุรี",
+      "district": "โพธาราม",
+      "lat": 13.63308,
+      "lon": 99.8164,
+      "waterlevel_msl": 0.59,
+      "storage_percent": 40.89,
+      "bankfull_msl": null,
+      "value_text": "0.59 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 3.6632876362743403,
+      "nearest_estate": "นิคมอุตสาหกรรมราชบุรี",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
       "station": "บ้านหล่ายแก้ว",
       "station_code": "P.85",
       "province": "ลำพูน",
@@ -4983,6 +4850,25 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
+      "station": "พนมสารคาม",
+      "station_code": "BPK004",
+      "province": "ฉะเชิงเทรา",
+      "district": "พนมสารคาม",
+      "lat": 13.72662,
+      "lon": 101.35298,
+      "waterlevel_msl": 1.2,
+      "storage_percent": 40.47,
+      "bankfull_msl": null,
+      "value_text": "1.2 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 12.70008602758719,
+      "nearest_estate": "นิคมอุตสาหกรรมเกตเวย์ ซิตี้",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
       "station": "คลองห้วยยาง",
       "station_code": "KIZ003",
       "province": "ปราจีนบุรี",
@@ -4993,11 +4879,30 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 40.41,
       "bankfull_msl": null,
       "value_text": "31.45 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 19.603460352265568,
       "nearest_estate": "นิคมอุตสาหกรรมบ่อทอง 33",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "เมืองพิษณุโลก",
+      "station_code": "NAN012",
+      "province": "พิษณุโลก",
+      "district": "เมืองพิษณุโลก",
+      "lat": 16.86469,
+      "lon": 100.24476,
+      "waterlevel_msl": 37.61,
+      "storage_percent": 39.55,
+      "bankfull_msl": null,
+      "value_text": "37.61 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 33.75107369201308,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
       "agency": "สสน."
     },
     {
@@ -5021,40 +4926,40 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "เมืองพิษณุโลก",
-      "station_code": "NAN012",
-      "province": "พิษณุโลก",
-      "district": "เมืองพิษณุโลก",
-      "lat": 16.86469,
-      "lon": 100.24476,
-      "waterlevel_msl": 37.55,
-      "storage_percent": 39.1,
-      "bankfull_msl": null,
-      "value_text": "37.55 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 33.75107369201308,
-      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
       "station": "เมืองอ่างทอง",
       "station_code": "CPY008",
       "province": "อ่างทอง",
       "district": "เมืองอ่างทอง",
       "lat": 14.5765,
       "lon": 100.44852,
-      "waterlevel_msl": 0.69,
-      "storage_percent": 38.64,
+      "waterlevel_msl": 0.66,
+      "storage_percent": 38.39,
       "bankfull_msl": null,
-      "value_text": "0.69 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.66 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 18.573455402215103,
       "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ตะพานหิน",
+      "station_code": "NAN007",
+      "province": "พิจิตร",
+      "district": "ตะพานหิน",
+      "lat": 16.27034,
+      "lon": 100.41396,
+      "waterlevel_msl": 26.47,
+      "storage_percent": 38.31,
+      "bankfull_msl": null,
+      "value_text": "26.47 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 44.15118819719544,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
       "agency": "สสน."
     },
     {
@@ -5075,25 +4980,6 @@ window.IEAT_THAIWATER_DATA = {
       "distance_km": 38.92182499163512,
       "nearest_estate": "นิคมอุตสาหกรรมบ่อทอง 33",
       "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "ตะพานหิน",
-      "station_code": "NAN007",
-      "province": "พิจิตร",
-      "district": "ตะพานหิน",
-      "lat": 16.27034,
-      "lon": 100.41396,
-      "waterlevel_msl": 26.44,
-      "storage_percent": 38.09,
-      "bankfull_msl": null,
-      "value_text": "26.44 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 44.15118819719544,
-      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
-      "agency": "สสน."
     },
     {
       "kind": "waterlevel",
@@ -5145,7 +5031,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 36.87,
       "bankfull_msl": null,
       "value_text": "28.97 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 22.687603002407986,
@@ -5161,10 +5047,10 @@ window.IEAT_THAIWATER_DATA = {
       "lat": 17.38925,
       "lon": 103.08734,
       "waterlevel_msl": 164.05,
-      "storage_percent": 36.42,
+      "storage_percent": 36.47,
       "bankfull_msl": null,
       "value_text": "164.05 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 24.660308412072265,
@@ -5255,15 +5141,34 @@ window.IEAT_THAIWATER_DATA = {
       "district": "เมืองลำพูน",
       "lat": 18.471687,
       "lon": 98.95513,
-      "waterlevel_msl": 303.73,
-      "storage_percent": 35.78,
+      "waterlevel_msl": 303.72,
+      "storage_percent": 35.46,
       "bankfull_msl": null,
-      "value_text": "303.73 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "303.72 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 16.36387841872487,
       "nearest_estate": "นิคมอุตสาหกรรมภาคเหนือ",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ป้อมพระจุลจอมเกล้า",
+      "station_code": "GLF001",
+      "province": "สมุทรปราการ",
+      "district": "พระสมุทรเจดีย์",
+      "lat": 13.57378,
+      "lon": 100.57396,
+      "waterlevel_msl": -0.36,
+      "storage_percent": 35.43,
+      "bankfull_msl": null,
+      "value_text": "-0.36 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 8.540324535327358,
+      "nearest_estate": "นิคมอุตสาหกรรมแพรกษา",
       "agency": "สสน."
     },
     {
@@ -5278,7 +5183,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 34.82,
       "bankfull_msl": null,
       "value_text": "167.3 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 21.725608707789945,
@@ -5350,11 +5255,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "คลองหอยโข่ง",
       "lat": 6.931234,
       "lon": 100.43985,
-      "waterlevel_msl": 2.48,
-      "storage_percent": 33.74,
+      "waterlevel_msl": 2.52,
+      "storage_percent": 34.13,
       "bankfull_msl": null,
-      "value_text": "2.48 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "2.52 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 12.304873258948597,
@@ -5407,16 +5312,35 @@ window.IEAT_THAIWATER_DATA = {
       "district": "เมืองพิษณุโลก",
       "lat": 16.80608,
       "lon": 100.24583,
-      "waterlevel_msl": 36.88,
-      "storage_percent": 33.19,
+      "waterlevel_msl": 36.94,
+      "storage_percent": 33.7,
       "bankfull_msl": null,
-      "value_text": "36.88 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "36.94 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 27.65220081641508,
       "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
       "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": " สะพานข้ามคลองโคน",
+      "station_code": "PTTEP1",
+      "province": "สมุทรสงคราม",
+      "district": "เมืองสมุทรสงคราม",
+      "lat": 13.3319,
+      "lon": 99.96896,
+      "waterlevel_msl": -0.54,
+      "storage_percent": 33.24,
+      "bankfull_msl": null,
+      "value_text": "-0.54 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 34.11919849605185,
+      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
+      "agency": "สสน."
     },
     {
       "kind": "waterlevel",
@@ -5468,11 +5392,30 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 32.83,
       "bankfull_msl": null,
       "value_text": "41.88 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 8.131766068445735,
       "nearest_estate": "นิคมอุตสาหกรรมสระแก้ว",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ปตร.บางแก้ว (ทุ่งผักไห่)",
+      "station_code": "TCP005",
+      "province": "พระนครศรีอยุธยา",
+      "district": "ผักไห่",
+      "lat": 14.436604,
+      "lon": 100.37149,
+      "waterlevel_msl": 1.59,
+      "storage_percent": 31.8,
+      "bankfull_msl": null,
+      "value_text": "1.59 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 24.845110037519646,
+      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
       "agency": "สสน."
     },
     {
@@ -5484,10 +5427,10 @@ window.IEAT_THAIWATER_DATA = {
       "lat": 7.37654,
       "lon": 100.10043,
       "waterlevel_msl": 16.44,
-      "storage_percent": 31.78,
+      "storage_percent": 31.72,
       "bankfull_msl": null,
       "value_text": "16.44 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 49.95749858969102,
@@ -5496,40 +5439,21 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "ปตร.บางแก้ว (ทุ่งผักไห่)",
-      "station_code": "TCP005",
-      "province": "พระนครศรีอยุธยา",
-      "district": "ผักไห่",
-      "lat": 14.436604,
-      "lon": 100.37149,
-      "waterlevel_msl": 1.57,
-      "storage_percent": 31.4,
+      "station": "ปากแม่น้ำท่าจีน",
+      "station_code": "GLF002",
+      "province": "สมุทรสาคร",
+      "district": "เมืองสมุทรสาคร",
+      "lat": 13.5178,
+      "lon": 100.27499,
+      "waterlevel_msl": 0.04,
+      "storage_percent": 31.48,
       "bankfull_msl": null,
-      "value_text": "1.57 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.04 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
-      "distance_km": 24.845110037519646,
-      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "คลองผันน้ำยม-น่าน4",
-      "station_code": "DIV004",
-      "province": "พิษณุโลก",
-      "district": "เมืองพิษณุโลก",
-      "lat": 16.67167,
-      "lon": 100.24581,
-      "waterlevel_msl": 37.17,
-      "storage_percent": 31.35,
-      "bankfull_msl": null,
-      "value_text": "37.17 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "เฝ้าระวัง",
-      "severity_score": 2,
-      "distance_km": 14.872698547385934,
-      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
+      "distance_km": 5.407063059099814,
+      "nearest_estate": "นิคมอุตสาหกรรมสมุทรสาคร",
       "agency": "สสน."
     },
     {
@@ -5540,16 +5464,35 @@ window.IEAT_THAIWATER_DATA = {
       "district": "จอมทอง",
       "lat": 18.507551,
       "lon": 98.66203,
-      "waterlevel_msl": 429.52,
-      "storage_percent": 30.17,
+      "waterlevel_msl": 429.53,
+      "storage_percent": 30.49,
       "bankfull_msl": null,
-      "value_text": "429.52 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "429.53 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "เฝ้าระวัง",
       "severity_score": 2,
       "distance_km": 40.927600919337834,
       "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "พพภ"
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองผันน้ำยม-น่าน4",
+      "station_code": "DIV004",
+      "province": "พิษณุโลก",
+      "district": "เมืองพิษณุโลก",
+      "lat": 16.67167,
+      "lon": 100.24581,
+      "waterlevel_msl": 37.09,
+      "storage_percent": 30.43,
+      "bankfull_msl": null,
+      "value_text": "37.09 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "เฝ้าระวัง",
+      "severity_score": 2,
+      "distance_km": 14.872698547385934,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
+      "agency": "สสน."
     },
     {
       "kind": "waterlevel",
@@ -5580,29 +5523,12 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.7945,
       "rainfall_mm": 6.0,
       "value_text": "6 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 8.967110872590503,
       "nearest_estate": "นิคมอุตสาหกรรมลาดกระบัง",
       "agency": "สสน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "บ้านปากช่อง",
-      "station_code": "STN0709",
-      "province": "สงขลา",
-      "district": "จะนะ",
-      "lat": 6.985409,
-      "lon": 100.644548,
-      "rainfall_mm": 4.5,
-      "value_text": "4.5 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 31.5286606078379,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ทน."
     },
     {
       "kind": "rainfall",
@@ -5614,7 +5540,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.916916,
       "rainfall_mm": 4.0,
       "value_text": "4 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.716709510122786,
@@ -5631,7 +5557,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.72962,
       "rainfall_mm": 2.2,
       "value_text": "2.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.06762398773943,
@@ -5648,7 +5574,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.862595,
       "rainfall_mm": 1.8,
       "value_text": "1.8 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.3732617114831,
@@ -5665,7 +5591,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.92199,
       "rainfall_mm": 1.6,
       "value_text": "1.6 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.700797070919295,
@@ -5674,139 +5600,54 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "rainfall",
-      "station": "บ้านควนไม้ไผ่",
-      "station_code": "STN0212",
+      "station": "บ้านคูนายสังข์",
+      "station_code": "STN0220",
       "province": "สงขลา",
       "district": "จะนะ",
-      "lat": 6.919856,
-      "lon": 100.643306,
-      "rainfall_mm": 1.0,
-      "value_text": "1 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "lat": 6.833787,
+      "lon": 100.617833,
+      "rainfall_mm": 1.5,
+      "value_text": "1.5 มม.",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 32.798940702128306,
+      "distance_km": 34.46182522235307,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "ทน."
     },
     {
       "kind": "rainfall",
-      "station": "บ้านตลาดนาทวี",
-      "station_code": "STN0845",
-      "province": "สงขลา",
-      "district": "นาทวี",
-      "lat": 6.741373,
-      "lon": 100.694815,
-      "rainfall_mm": 1.0,
-      "value_text": "1 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 38.16943500258247,
-      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
-      "agency": "ทน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "สถานี X.173A",
-      "station_code": "STN09",
-      "province": "สงขลา",
-      "district": "สะเดา",
-      "lat": 6.823388,
-      "lon": 100.438339,
-      "rainfall_mm": 1.0,
-      "value_text": "1 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 22.309935439438394,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "rainfall",
-      "station": "บ้านน้ำเชี่ยว",
-      "station_code": "STN1687",
-      "province": "สงขลา",
-      "district": "สะบ้าย้อย",
-      "lat": 6.466831,
-      "lon": 100.833499,
-      "rainfall_mm": 1.0,
-      "value_text": "1 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 47.13375242742401,
-      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
-      "agency": "ทน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "บ้านยางงาม (บ้านทุ่งปราบ)",
-      "station_code": "STN2214",
-      "province": "สงขลา",
-      "district": "ควนเนียง",
-      "lat": 7.160262,
-      "lon": 100.376721,
-      "rainfall_mm": 1.0,
-      "value_text": "1 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 17.00462535610129,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ทน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "ฝายท่าเชียด",
-      "station_code": "TX21A",
-      "province": "พัทลุง",
-      "district": "บางแก้ว",
-      "lat": 7.361018,
-      "lon": 100.1085,
-      "rainfall_mm": 1.0,
-      "value_text": "1 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 48.03374283041742,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "rainfall",
-      "station": "คลองตงตอนล่าง",
-      "station_code": "TSL38",
+      "station": "สะพานข้ามคลองอู่ตะเภา",
+      "station_code": "ONE037",
       "province": "สงขลา",
       "district": "หาดใหญ่",
-      "lat": 6.848806,
-      "lon": 100.471146,
-      "rainfall_mm": 1.0,
-      "value_text": "1 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "lat": 7.134997,
+      "lon": 100.45321,
+      "rainfall_mm": 1.4,
+      "value_text": "1.4 มม.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 21.57347033053051,
+      "distance_km": 17.45953341454558,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
+      "agency": "สสน."
     },
     {
       "kind": "rainfall",
-      "station": "อ.เมือง จ.พิษณุโลก",
-      "station_code": "TN.5A",
-      "province": "พิษณุโลก",
-      "district": "เมืองพิษณุโลก",
-      "lat": 16.814667,
-      "lon": 100.260028,
-      "rainfall_mm": 1.0,
-      "value_text": "1 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "station": "เหนือปตร.บางหยี",
+      "station_code": "HDY008",
+      "province": "สงขลา",
+      "district": "บางกล่ำ",
+      "lat": 7.123166,
+      "lon": 100.43369,
+      "rainfall_mm": 1.4,
+      "value_text": "1.4 มม.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 29.12109322046796,
-      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
-      "agency": "ชป."
+      "distance_km": 15.156698529524544,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "สสน."
     },
     {
       "kind": "rainfall",
@@ -5818,7 +5659,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.082,
       "rainfall_mm": 1.0,
       "value_text": "1 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.65685867509546,
@@ -5835,12 +5676,63 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.734254,
       "rainfall_mm": 1.0,
       "value_text": "1 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.219863971960265,
       "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
       "agency": "ทน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "สะพานสวนเฉลิมพระเกียรติ 72 พรรษามหาราชินี",
+      "station_code": "ONE038",
+      "province": "สงขลา",
+      "district": "สิงหนคร",
+      "lat": 7.182746,
+      "lon": 100.59448,
+      "rainfall_mm": 1.0,
+      "value_text": "1 มม.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 32.35698288447142,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "สสน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "บ้านน้ำเชี่ยว",
+      "station_code": "STN1687",
+      "province": "สงขลา",
+      "district": "สะบ้าย้อย",
+      "lat": 6.466831,
+      "lon": 100.833499,
+      "rainfall_mm": 1.0,
+      "value_text": "1 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 47.13375242742401,
+      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
+      "agency": "ทน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "อ.เมือง จ.พิษณุโลก",
+      "station_code": "TN.5A",
+      "province": "พิษณุโลก",
+      "district": "เมืองพิษณุโลก",
+      "lat": 16.814667,
+      "lon": 100.260028,
+      "rainfall_mm": 1.0,
+      "value_text": "1 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 29.12109322046796,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
+      "agency": "ชป."
     },
     {
       "kind": "rainfall",
@@ -5852,12 +5744,131 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.498648,
       "rainfall_mm": 1.0,
       "value_text": "1 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.593397363992267,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "ทน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "ฝายท่าเชียด",
+      "station_code": "TX21A",
+      "province": "พัทลุง",
+      "district": "บางแก้ว",
+      "lat": 7.361018,
+      "lon": 100.1085,
+      "rainfall_mm": 1.0,
+      "value_text": "1 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 48.03374283041742,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "rainfall",
+      "station": "บ้านตลาดนาทวี",
+      "station_code": "STN0845",
+      "province": "สงขลา",
+      "district": "นาทวี",
+      "lat": 6.741373,
+      "lon": 100.694815,
+      "rainfall_mm": 1.0,
+      "value_text": "1 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 38.16943500258247,
+      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
+      "agency": "ทน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "คลองตงตอนล่าง",
+      "station_code": "TSL38",
+      "province": "สงขลา",
+      "district": "หาดใหญ่",
+      "lat": 6.848806,
+      "lon": 100.471146,
+      "rainfall_mm": 1.0,
+      "value_text": "1 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 21.57347033053051,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "rainfall",
+      "station": "บ้านควนไม้ไผ่",
+      "station_code": "STN0212",
+      "province": "สงขลา",
+      "district": "จะนะ",
+      "lat": 6.919856,
+      "lon": 100.643306,
+      "rainfall_mm": 1.0,
+      "value_text": "1 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 32.798940702128306,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ทน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "บ้านเหล้า",
+      "station_code": "STN0707",
+      "province": "สงขลา",
+      "district": "เมืองสงขลา",
+      "lat": 7.129909,
+      "lon": 100.625486,
+      "rainfall_mm": 1.0,
+      "value_text": "1 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 32.287812728862335,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ทน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "บ้านยางงาม (บ้านทุ่งปราบ)",
+      "station_code": "STN2214",
+      "province": "สงขลา",
+      "district": "ควนเนียง",
+      "lat": 7.160262,
+      "lon": 100.376721,
+      "rainfall_mm": 1.0,
+      "value_text": "1 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 17.00462535610129,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ทน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "สถานี X.173A",
+      "station_code": "STN09",
+      "province": "สงขลา",
+      "district": "สะเดา",
+      "lat": 6.823388,
+      "lon": 100.438339,
+      "rainfall_mm": 1.0,
+      "value_text": "1 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 22.309935439438394,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
     },
     {
       "kind": "rainfall",
@@ -5869,7 +5880,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.68691,
       "rainfall_mm": 1.0,
       "value_text": "1 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.1117440926558,
@@ -5886,7 +5897,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.43394,
       "rainfall_mm": 1.0,
       "value_text": "1 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.162917520878327,
@@ -5903,7 +5914,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.57474,
       "rainfall_mm": 0.9,
       "value_text": "0.9 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.308980998149355,
@@ -5920,7 +5931,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.936035,
       "rainfall_mm": 0.8,
       "value_text": "0.8 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.6096254577221,
@@ -5937,7 +5948,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.69319,
       "rainfall_mm": 0.8,
       "value_text": "0.8 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.8139582811628,
@@ -5946,54 +5957,20 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "rainfall",
-      "station": "เหนือปตร.บางหยี",
-      "station_code": "HDY008",
+      "station": "ที่ทำการเขตรักษาพันธุ์สัตว์ป่าโตนงาช้าง",
+      "station_code": "MOU502",
       "province": "สงขลา",
-      "district": "บางกล่ำ",
-      "lat": 7.123166,
-      "lon": 100.43369,
-      "rainfall_mm": 0.8,
-      "value_text": "0.8 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "district": "หาดใหญ่",
+      "lat": 6.943634,
+      "lon": 100.250435,
+      "rainfall_mm": 0.6,
+      "value_text": "0.6 มม.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 15.156698529524544,
+      "distance_km": 14.04845477137316,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "สสน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "บ้านปลายคลอง",
-      "station_code": "STN1692",
-      "province": "สงขลา",
-      "district": "นาทวี",
-      "lat": 6.696497,
-      "lon": 100.586443,
-      "rainfall_mm": 0.5,
-      "value_text": "0.5 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 25.69356603018849,
-      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
-      "agency": "ทน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "สะพานหนองวัวซอ",
-      "station_code": "TKH.53A",
-      "province": "อุดรธานี",
-      "district": "หนองวัวซอ",
-      "lat": 17.282764,
-      "lon": 102.598086,
-      "rainfall_mm": 0.5,
-      "value_text": "0.5 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 29.37135598629465,
-      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
-      "agency": "ชป."
+      "agency": "พพภ"
     },
     {
       "kind": "rainfall",
@@ -6005,44 +5982,10 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.742996,
       "rainfall_mm": 0.5,
       "value_text": "0.5 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.67327840570694,
-      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
-      "agency": "ทน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "บ้านคลองทุเรียน",
-      "station_code": "STN0505",
-      "province": "สงขลา",
-      "district": "นาทวี",
-      "lat": 6.732478,
-      "lon": 100.800317,
-      "rainfall_mm": 0.5,
-      "value_text": "0.5 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 47.6828614219267,
-      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
-      "agency": "ทน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "บ้านวัด",
-      "station_code": "STN0292",
-      "province": "สงขลา",
-      "district": "นาทวี",
-      "lat": 6.487867,
-      "lon": 100.672471,
-      "rainfall_mm": 0.5,
-      "value_text": "0.5 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 29.22203897485744,
       "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
       "agency": "ทน."
     },
@@ -6056,7 +5999,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.554191,
       "rainfall_mm": 0.5,
       "value_text": "0.5 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.296569538044483,
@@ -6065,36 +6008,121 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "rainfall",
-      "station": "บ้านคูนายสังข์",
-      "station_code": "STN0220",
+      "station": "ปตร.ท่าช้าง-บางกล่ำ",
+      "station_code": "TSL28",
       "province": "สงขลา",
-      "district": "จะนะ",
-      "lat": 6.833787,
-      "lon": 100.617833,
+      "district": "บางกล่ำ",
+      "lat": 7.127928,
+      "lon": 100.433274,
       "rainfall_mm": 0.5,
       "value_text": "0.5 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 34.46182522235307,
+      "distance_km": 15.581715399865779,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "rainfall",
+      "station": "บ้านเขานา",
+      "station_code": "STN0708",
+      "province": "สงขลา",
+      "district": "นาทวี",
+      "lat": 6.788918,
+      "lon": 100.625724,
+      "rainfall_mm": 0.5,
+      "value_text": "0.5 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 36.10524516319903,
+      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
       "agency": "ทน."
     },
     {
       "kind": "rainfall",
-      "station": "ที่ทำการเขตรักษาพันธุ์สัตว์ป่าโตนงาช้าง",
-      "station_code": "MOU502",
+      "station": "บ้านวัด",
+      "station_code": "STN0292",
       "province": "สงขลา",
-      "district": "หาดใหญ่",
-      "lat": 6.943634,
-      "lon": 100.250435,
-      "rainfall_mm": 0.4,
-      "value_text": "0.4 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "district": "นาทวี",
+      "lat": 6.487867,
+      "lon": 100.672471,
+      "rainfall_mm": 0.5,
+      "value_text": "0.5 มม.",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 14.04845477137316,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "distance_km": 29.22203897485744,
+      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
+      "agency": "ทน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "บ้านคลองทุเรียน",
+      "station_code": "STN0505",
+      "province": "สงขลา",
+      "district": "นาทวี",
+      "lat": 6.732478,
+      "lon": 100.800317,
+      "rainfall_mm": 0.5,
+      "value_text": "0.5 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 47.6828614219267,
+      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
+      "agency": "ทน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "สะพานหนองวัวซอ",
+      "station_code": "TKH.53A",
+      "province": "อุดรธานี",
+      "district": "หนองวัวซอ",
+      "lat": 17.282764,
+      "lon": 102.598086,
+      "rainfall_mm": 0.5,
+      "value_text": "0.5 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 29.37135598629465,
+      "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
+      "agency": "ชป."
+    },
+    {
+      "kind": "rainfall",
+      "station": "บ้านปลายคลอง",
+      "station_code": "STN1692",
+      "province": "สงขลา",
+      "district": "นาทวี",
+      "lat": 6.696497,
+      "lon": 100.586443,
+      "rainfall_mm": 0.5,
+      "value_text": "0.5 มม.",
+      "observed_at": "2026-12-31 03:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 25.69356603018849,
+      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
+      "agency": "ทน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "รพ.สต.น้ำเชี่ยว",
+      "station_code": "FOP070",
+      "province": "สงขลา",
+      "district": "สะบ้าย้อย",
+      "lat": 6.48154,
+      "lon": 100.82659,
+      "rainfall_mm": 0.4,
+      "value_text": "0.4 มม.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 46.11596259561385,
+      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
       "agency": "พพภ"
     },
     {
@@ -6107,28 +6135,11 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.97308,
       "rainfall_mm": 0.4,
       "value_text": "0.4 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.509787632138606,
       "nearest_estate": "นิคมอุตสาหกรรมเอเชีย",
-      "agency": "พพภ"
-    },
-    {
-      "kind": "rainfall",
-      "station": "รพ.สต.น้ำเชี่ยว",
-      "station_code": "FOP070",
-      "province": "สงขลา",
-      "district": "สะบ้าย้อย",
-      "lat": 6.48154,
-      "lon": 100.82659,
-      "rainfall_mm": 0.4,
-      "value_text": "0.4 มม.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 46.11596259561385,
-      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
       "agency": "พพภ"
     },
     {
@@ -6141,7 +6152,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.60769,
       "rainfall_mm": 0.4,
       "value_text": "0.4 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.49404463391094,
@@ -6150,53 +6161,36 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "rainfall",
-      "station": "หน่วยจัดการต้นน้ำและพัฒนาชุมชนในพื้นที่ป่าอนุรักษ์คลองป่าพรุพ้อ",
-      "station_code": "MOU136",
-      "province": "พัทลุง",
-      "district": "ป่าบอน",
-      "lat": 7.162198,
-      "lon": 100.08452,
-      "rainfall_mm": 0.4,
-      "value_text": "0.4 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "station": "ชุมแสง",
+      "station_code": "NAN008",
+      "province": "นครสวรรค์",
+      "district": "ชุมแสง",
+      "lat": 15.86923,
+      "lon": 100.26481,
+      "rainfall_mm": 0.2,
+      "value_text": "0.2 มม.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 34.867398487093766,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "พพภ"
-    },
-    {
-      "kind": "rainfall",
-      "station": "อบต.หนองไม้กอง",
-      "station_code": "NMKO",
-      "province": "กำแพงเพชร",
-      "district": "ไทรงาม",
-      "lat": 16.43571,
-      "lon": 99.94509,
-      "rainfall_mm": 0.4,
-      "value_text": "0.4 มม.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 26.711193739908897,
-      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
+      "distance_km": 41.6003120453232,
+      "nearest_estate": "นิคมอุตสาหกรรมแอลพีพี นครสวรรค์",
       "agency": "สสน."
     },
     {
       "kind": "rainfall",
-      "station": "มูศ๊อลลา(มัสยิด)ชูฮาดา",
-      "station_code": "SWR038",
-      "province": "สตูล",
-      "district": "ควนกาหลง",
-      "lat": 6.96422,
-      "lon": 100.02687,
-      "rainfall_mm": 0.4,
-      "value_text": "0.4 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "station": "สันทราย",
+      "station_code": "CHM001",
+      "province": "เชียงใหม่",
+      "district": "สันทราย",
+      "lat": 19.00979,
+      "lon": 98.95975,
+      "rainfall_mm": 0.2,
+      "value_text": "0.2 มม.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 37.07076184699975,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "distance_km": 46.06728169191569,
+      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "สสน."
     },
     {
@@ -6209,62 +6203,11 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.65094,
       "rainfall_mm": 0.2,
       "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.68344096468531,
       "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
-      "agency": "สสน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "อบต.เขาพระ",
-      "station_code": "KAOP",
-      "province": "สงขลา",
-      "district": "รัตภูมิ",
-      "lat": 7.07915,
-      "lon": 100.19008,
-      "rainfall_mm": 0.2,
-      "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 20.321326804014046,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "สสน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "ทม.สะเดา",
-      "station_code": "TSDO",
-      "province": "สงขลา",
-      "district": "สะเดา",
-      "lat": 6.63837,
-      "lon": 100.42479,
-      "rainfall_mm": 0.2,
-      "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 10.803452650452002,
-      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
-      "agency": "สสน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "คลองอู่ตะเภา",
-      "station_code": "SLA003",
-      "province": "สงขลา",
-      "district": "สะเดา",
-      "lat": 6.796667,
-      "lon": 100.442406,
-      "rainfall_mm": 0.2,
-      "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 25.23310872749929,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "สสน."
     },
     {
@@ -6277,46 +6220,12 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.79428,
       "rainfall_mm": 0.2,
       "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.78040063937346,
       "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "พพภ"
-    },
-    {
-      "kind": "rainfall",
-      "station": "ชุมแสงสงคราม",
-      "station_code": "VLGE13",
-      "province": "พิษณุโลก",
-      "district": "บางระกำ",
-      "lat": 16.8586,
-      "lon": 100.05965,
-      "rainfall_mm": 0.2,
-      "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 32.89890323153971,
-      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
-      "agency": "สสน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "บ้านทาชมภู (วัด) หมู่ 4",
-      "station_code": "TE41",
-      "province": "ลำพูน",
-      "district": "แม่ทา",
-      "lat": 18.51201,
-      "lon": 99.21359,
-      "rainfall_mm": 0.2,
-      "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 21:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 19.873111363604046,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคเหนือ",
-      "agency": "ปภ."
     },
     {
       "kind": "rainfall",
@@ -6328,7 +6237,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.12811,
       "rainfall_mm": 0.2,
       "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.46776780508681,
@@ -6337,19 +6246,36 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "rainfall",
-      "station": "ฝ่ายส่งน้ำและบำรุงรักษาที่ 2",
-      "station_code": "TBW008",
-      "province": "เชียงใหม่",
-      "district": "สันทราย",
-      "lat": 18.88353,
-      "lon": 99.08182,
+      "station": "ชุมแสงสงคราม",
+      "station_code": "VLGE13",
+      "province": "พิษณุโลก",
+      "district": "บางระกำ",
+      "lat": 16.8586,
+      "lon": 100.05965,
       "rainfall_mm": 0.2,
       "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 31.649037474678174,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
+      "distance_km": 32.89890323153971,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
+      "agency": "สสน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "อบต.เขาพระ",
+      "station_code": "KAOP",
+      "province": "สงขลา",
+      "district": "รัตภูมิ",
+      "lat": 7.07915,
+      "lon": 100.19008,
+      "rainfall_mm": 0.2,
+      "value_text": "0.2 มม.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 20.321326804014046,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "สสน."
     },
     {
@@ -6362,7 +6288,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.22739,
       "rainfall_mm": 0.2,
       "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.40189804493517,
@@ -6379,7 +6305,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.8642,
       "rainfall_mm": 0.2,
       "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 28.865798450815927,
@@ -6396,7 +6322,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.93681,
       "rainfall_mm": 0.2,
       "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.224238503714474,
@@ -6405,53 +6331,53 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "rainfall",
-      "station": "อบต.หนองหล่ม",
-      "station_code": "HCTT",
-      "province": "ลำปาง",
-      "district": "ห้างฉัตร",
-      "lat": 18.33624,
-      "lon": 99.39992,
-      "rainfall_mm": 0.2,
-      "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 47.005244861689754,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคเหนือ",
-      "agency": "สสน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "ชุมแสง",
-      "station_code": "NAN008",
-      "province": "นครสวรรค์",
-      "district": "ชุมแสง",
-      "lat": 15.86923,
-      "lon": 100.26481,
-      "rainfall_mm": 0.2,
-      "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 41.6003120453232,
-      "nearest_estate": "นิคมอุตสาหกรรมแอลพีพี นครสวรรค์",
-      "agency": "สสน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "สะพานข้ามคลองอู่ตะเภา",
-      "station_code": "ONE037",
+      "station": "ทม.สะเดา",
+      "station_code": "TSDO",
       "province": "สงขลา",
-      "district": "หาดใหญ่",
-      "lat": 7.134997,
-      "lon": 100.45321,
+      "district": "สะเดา",
+      "lat": 6.63837,
+      "lon": 100.42479,
       "rainfall_mm": 0.2,
       "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 17.45953341454558,
+      "distance_km": 10.803452650452002,
+      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
+      "agency": "สสน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "คลองอู่ตะเภา",
+      "station_code": "SLA003",
+      "province": "สงขลา",
+      "district": "สะเดา",
+      "lat": 6.796667,
+      "lon": 100.442406,
+      "rainfall_mm": 0.2,
+      "value_text": "0.2 มม.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 25.23310872749929,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "สสน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "อบต.หนองไม้กอง",
+      "station_code": "NMKO",
+      "province": "กำแพงเพชร",
+      "district": "ไทรงาม",
+      "lat": 16.43571,
+      "lon": 99.94509,
+      "rainfall_mm": 0.2,
+      "value_text": "0.2 มม.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 26.711193739908897,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
       "agency": "สสน."
     },
     {
@@ -6464,7 +6390,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.49938,
       "rainfall_mm": 0.2,
       "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.973657272477844,
@@ -6473,18 +6399,35 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "rainfall",
-      "station": "สันทราย",
-      "station_code": "CHM001",
-      "province": "เชียงใหม่",
-      "district": "สันทราย",
-      "lat": 19.00979,
-      "lon": 98.95975,
+      "station": "อบต.หนองหล่ม",
+      "station_code": "HCTT",
+      "province": "ลำปาง",
+      "district": "ห้างฉัตร",
+      "lat": 18.33624,
+      "lon": 99.39992,
       "rainfall_mm": 0.2,
       "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 46.06728169191569,
+      "distance_km": 47.005244861689754,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคเหนือ",
+      "agency": "สสน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "ฝ่ายส่งน้ำและบำรุงรักษาที่ 2",
+      "station_code": "TBW008",
+      "province": "เชียงใหม่",
+      "district": "สันทราย",
+      "lat": 18.88353,
+      "lon": 99.08182,
+      "rainfall_mm": 0.2,
+      "value_text": "0.2 มม.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 31.649037474678174,
       "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "สสน."
     },
@@ -6498,46 +6441,12 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 103.30043,
       "rainfall_mm": 0.2,
       "value_text": "0.2 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.45760158424925,
       "nearest_estate": "นิคมอุตสาหกรรมอุดรธานี",
       "agency": "สสน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "TJ14 - ศูนย์ประสานงานการช่วยเหลือผู้ประสบภัย ทางทะเล หมู่ 1 ต.นาเกลือ อ.บางละมุง จ.ชลบุรี",
-      "station_code": "TJ14",
-      "province": "ชลบุรี",
-      "district": "บางละมุง",
-      "lat": 12.99171,
-      "lon": 100.92182,
-      "rainfall_mm": 0.1,
-      "value_text": "0.1 มม.",
-      "observed_at": "2026-12-30 21:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 8.884259043741018,
-      "nearest_estate": "นิคมอุตสาหกรรมโรจนะแหลมฉบัง",
-      "agency": "ปภ."
-    },
-    {
-      "kind": "rainfall",
-      "station": "บ้านประธานสภา หมู่ 5",
-      "station_code": "TD60",
-      "province": "เพชรบุรี",
-      "district": "บ้านแหลม",
-      "lat": 13.1272,
-      "lon": 100.04932,
-      "rainfall_mm": 0.1,
-      "value_text": "0.1 มม.",
-      "observed_at": "2026-12-30 21:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 48.88203537235225,
-      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
-      "agency": "ปภ."
     },
     {
       "kind": "rainfall",
@@ -6549,7 +6458,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.02984,
       "rainfall_mm": 0.1,
       "value_text": "0.1 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.987801807227864,
@@ -6566,11 +6475,62 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.43751,
       "rainfall_mm": 0.1,
       "value_text": "0.1 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.809877143401716,
       "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
+      "agency": "ปภ."
+    },
+    {
+      "kind": "rainfall",
+      "station": "TJ14 - ศูนย์ประสานงานการช่วยเหลือผู้ประสบภัย ทางทะเล หมู่ 1 ต.นาเกลือ อ.บางละมุง จ.ชลบุรี",
+      "station_code": "TJ14",
+      "province": "ชลบุรี",
+      "district": "บางละมุง",
+      "lat": 12.99171,
+      "lon": 100.92182,
+      "rainfall_mm": 0.1,
+      "value_text": "0.1 มม.",
+      "observed_at": "2026-12-31 03:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 8.884259043741018,
+      "nearest_estate": "นิคมอุตสาหกรรมโรจนะแหลมฉบัง",
+      "agency": "ปภ."
+    },
+    {
+      "kind": "rainfall",
+      "station": "บ้านทาชมภู (วัด) หมู่ 4",
+      "station_code": "TE41",
+      "province": "ลำพูน",
+      "district": "แม่ทา",
+      "lat": 18.51201,
+      "lon": 99.21359,
+      "rainfall_mm": 0.1,
+      "value_text": "0.1 มม.",
+      "observed_at": "2026-12-31 03:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 19.873111363604046,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคเหนือ",
+      "agency": "ปภ."
+    },
+    {
+      "kind": "rainfall",
+      "station": "บ้านประธานสภา หมู่ 5",
+      "station_code": "TD60",
+      "province": "เพชรบุรี",
+      "district": "บ้านแหลม",
+      "lat": 13.1272,
+      "lon": 100.04932,
+      "rainfall_mm": 0.1,
+      "value_text": "0.1 มม.",
+      "observed_at": "2026-12-31 03:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 48.88203537235225,
+      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
       "agency": "ปภ."
     },
     {
@@ -6583,7 +6543,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.43333,
       "rainfall_mm": 0.01,
       "value_text": "0.01 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.022193259139728,
@@ -6600,7 +6560,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.46322,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.834415195032278,
@@ -6617,7 +6577,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.57162,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.488954741504234,
@@ -6634,7 +6594,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.42788,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.910660310627168,
@@ -6651,7 +6611,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.42447,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.050330940229774,
@@ -6668,7 +6628,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.43985,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.304873258948597,
@@ -6685,7 +6645,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.06259,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.87220334815228,
@@ -6702,7 +6662,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.69195,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.79532822696729,
@@ -6719,7 +6679,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.831599,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.21491903883384,
@@ -6736,7 +6696,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.040808,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.332532128777713,
@@ -6753,7 +6713,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.135569,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.17227616803731,
@@ -6770,7 +6730,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.846683,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.367553202960405,
@@ -6787,7 +6747,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.784861,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.202805151690335,
@@ -6804,7 +6764,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.126529,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.810230158371521,
@@ -6821,7 +6781,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.321716,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.55428562754781,
@@ -6838,7 +6798,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.381608,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.538902464418241,
@@ -6855,7 +6815,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.370717,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 3.110870573297016,
@@ -6872,7 +6832,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.3988,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 8.338041526084151,
@@ -6889,7 +6849,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.399368,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.900892575962452,
@@ -6906,7 +6866,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.147927,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.44126425633825,
@@ -6923,7 +6883,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.891589,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.68961903666013,
@@ -6940,7 +6900,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.320856,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.33483835701839,
@@ -6957,7 +6917,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.304654,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.467051064439985,
@@ -6974,7 +6934,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.257092,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.357636704948185,
@@ -6991,7 +6951,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.42264,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.004598414131543,
@@ -7008,7 +6968,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.393412,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.83949113726908,
@@ -7025,7 +6985,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.465027,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.682767693819189,
@@ -7042,7 +7002,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.049221,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.51203972700152,
@@ -7059,7 +7019,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.556857,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.149694302703274,
@@ -7093,7 +7053,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.454595,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.00326202136592,
@@ -7110,7 +7070,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.443977,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.90200011806768,
@@ -7127,7 +7087,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.757113,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.631223481902786,
@@ -7144,7 +7104,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.849891,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.62875175543822,
@@ -7161,7 +7121,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.734217,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.21630688212356,
@@ -7178,7 +7138,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.609275,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.553046178242994,
@@ -7195,7 +7155,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.585779,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.68234331946828,
@@ -7212,7 +7172,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.880501,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.936440902782635,
@@ -7229,7 +7189,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.882083,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.95258634488175,
@@ -7246,7 +7206,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.809246,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.344812903403486,
@@ -7263,7 +7223,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.721861,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.13113552273412,
@@ -7280,7 +7240,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.830684,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 32.234807897344204,
@@ -7297,7 +7257,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.792621,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.89283428146734,
@@ -7314,7 +7274,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.873346,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.963610408910807,
@@ -7331,7 +7291,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.639008,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.54383835472897,
@@ -7348,7 +7308,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.713952,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.18333738835385,
@@ -7365,7 +7325,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.607522,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.2891962640767,
@@ -7382,7 +7342,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.815361,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.671061081165224,
@@ -7399,7 +7359,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.352648,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.31348022005833,
@@ -7416,7 +7376,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.264784,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.265462842626405,
@@ -7433,7 +7393,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.274436,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.22136732051762,
@@ -7450,7 +7410,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.259631,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.656128530441595,
@@ -7467,7 +7427,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.300301,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 27.790887330336005,
@@ -7484,7 +7444,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.301806,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.450437870816923,
@@ -7501,7 +7461,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.265204,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.339556195558867,
@@ -7518,7 +7478,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.080985,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.043784776286916,
@@ -7535,7 +7495,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.979967,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.841831729588574,
@@ -7552,7 +7512,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.960082,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.601379042586075,
@@ -7569,7 +7529,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.822322,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.234463351624534,
@@ -7586,7 +7546,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.891556,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.99454036398915,
@@ -7603,7 +7563,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.91515,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.30608381966317,
@@ -7620,7 +7580,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.466456,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-30 22:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.32557009291526,
@@ -7637,7 +7597,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.387656,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.972358863302844,
@@ -7654,7 +7614,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.418201,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.401074024916895,
@@ -7671,7 +7631,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.165629,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.48851735893484,
@@ -7688,7 +7648,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.216639,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.69943626602246,
@@ -7705,7 +7665,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.266721,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.664184881715943,
@@ -7722,7 +7682,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.249899,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.01883074973619,
@@ -7739,7 +7699,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.459417,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.956700247083184,
@@ -7756,7 +7716,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.471365,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.134987561246035,
@@ -7773,7 +7733,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.475075,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.42992494503993,
@@ -7790,7 +7750,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.459658,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.82903602115875,
@@ -7807,7 +7767,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.384523,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.00521210240413,
@@ -7824,7 +7784,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.558695,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.96607177882031,
@@ -7841,7 +7801,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.49674,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.738842906492124,
@@ -7858,7 +7818,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.499611,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.74914784453526,
@@ -7875,7 +7835,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.439887,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.533455547425596,
@@ -7892,28 +7852,11 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.420933,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.01515188945304,
       "nearest_estate": "นิคมอุตสาหกรรมราชบุรี",
-      "agency": "ทน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "บ้านเหล้า",
-      "station_code": "STN0707",
-      "province": "สงขลา",
-      "district": "เมืองสงขลา",
-      "lat": 7.129909,
-      "lon": 100.625486,
-      "rainfall_mm": 0.0,
-      "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 32.287812728862335,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "ทน."
     },
     {
@@ -7926,7 +7869,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.629514,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.08095907800218,
@@ -7935,19 +7878,19 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "rainfall",
-      "station": "บ้านเขานา",
-      "station_code": "STN0708",
+      "station": "บ้านปากช่อง",
+      "station_code": "STN0709",
       "province": "สงขลา",
-      "district": "นาทวี",
-      "lat": 6.788918,
-      "lon": 100.625724,
+      "district": "จะนะ",
+      "lat": 6.985409,
+      "lon": 100.644548,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 36.10524516319903,
-      "nearest_estate": "นิคมอุตสาหกรรมสงขลา",
+      "distance_km": 31.5286606078379,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "ทน."
     },
     {
@@ -7960,7 +7903,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.672797,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.048769895702318,
@@ -7977,7 +7920,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.12981,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 27.328031337886078,
@@ -7994,7 +7937,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.133067,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.10782949240627,
@@ -8011,7 +7954,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.134958,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.81516132713832,
@@ -8028,7 +7971,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.230542,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.64693605816949,
@@ -8045,7 +7988,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.318786,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.31500625009662,
@@ -8062,7 +8005,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.533575,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 27.323322558783495,
@@ -8079,7 +8022,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.938736,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.47346921003749,
@@ -8096,7 +8039,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.260772,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.991726336523053,
@@ -8113,7 +8056,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.536696,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.84017165230821,
@@ -8130,7 +8073,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.262261,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.27805357743103,
@@ -8147,7 +8090,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.328587,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.456427249901711,
@@ -8164,7 +8107,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.317857,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.9364122713410525,
@@ -8181,7 +8124,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.537102,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.922082679996798,
@@ -8198,7 +8141,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.592958,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.90713751571804,
@@ -8215,7 +8158,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.574471,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.429097174626868,
@@ -8232,7 +8175,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.112546,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.810369515188974,
@@ -8249,7 +8192,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.149164,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.598535167828565,
@@ -8266,7 +8209,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.148929,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 28.718757600649756,
@@ -8283,7 +8226,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.093935,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.728187231816047,
@@ -8300,7 +8243,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.95586,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.14752031785187,
@@ -8317,7 +8260,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.053089,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.210666100402584,
@@ -8334,7 +8277,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.091954,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.553411121017405,
@@ -8351,7 +8294,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.005066,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.84416942539745,
@@ -8368,7 +8311,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.431941,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.77565416025865,
@@ -8385,7 +8328,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.97694,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.84401032739771,
@@ -8402,7 +8345,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.03389,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 2.963768572718923,
@@ -8419,7 +8362,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.28333,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.600694785677696,
@@ -8436,7 +8379,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.8,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.040709798417693,
@@ -8453,7 +8396,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.42944,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.82618430363889,
@@ -8470,7 +8413,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.2793,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 28.07506465402116,
@@ -8487,7 +8430,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.2925,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.617720214020938,
@@ -8504,7 +8447,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.13236,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.260739188317785,
@@ -8521,7 +8464,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.53028,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.322537154648934,
@@ -8538,7 +8481,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.725,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.80312968515648,
@@ -8555,7 +8498,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.61667,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.329689656172745,
@@ -8572,7 +8515,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.76167,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.415115576731975,
@@ -8589,7 +8532,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.13889,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.2111914571275,
@@ -8606,7 +8549,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.645,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.91757270504817,
@@ -8623,7 +8566,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.7675,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.459434496401541,
@@ -8640,7 +8583,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.3693,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.97261818444056,
@@ -8657,7 +8600,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.33194,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.90605207349294,
@@ -8674,7 +8617,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.70722,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.389305560510971,
@@ -8691,7 +8634,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.03472,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.74777170386582,
@@ -8708,7 +8651,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.97,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.5977605723089,
@@ -8725,7 +8668,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.60611,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.193998319993636,
@@ -8759,7 +8702,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.56,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.574010437654685,
@@ -8776,7 +8719,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.605,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.74280568227024,
@@ -8810,7 +8753,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.45833,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.754779544208294,
@@ -8827,7 +8770,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.98333,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.497316424856503,
@@ -8844,7 +8787,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.80194,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.980585146406192,
@@ -8861,7 +8804,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.86944,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.933208442922655,
@@ -8878,7 +8821,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.50417,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.711485933246703,
@@ -8912,7 +8855,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.79239,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.594860632472948,
@@ -8929,7 +8872,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.98333,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.799008781419568,
@@ -8946,7 +8889,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.34075,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.26694804483545,
@@ -8963,7 +8906,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.135,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 1.4276244076373317,
@@ -8980,7 +8923,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.08333,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.41260863393544,
@@ -8997,7 +8940,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.5,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.499796057973093,
@@ -9014,7 +8957,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.39056,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 19:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.618419732349793,
@@ -9031,7 +8974,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.93736,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.7230236681225,
@@ -9048,10 +8991,27 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.93085,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.3665291807886,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "สสน."
+    },
+    {
+      "kind": "rainfall",
+      "station": "มูศ๊อลลา(มัสยิด)ชูฮาดา",
+      "station_code": "SWR038",
+      "province": "สตูล",
+      "district": "ควนกาหลง",
+      "lat": 6.96422,
+      "lon": 100.02687,
+      "rainfall_mm": 0.0,
+      "value_text": "0 มม.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 37.07076184699975,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "สสน."
     },
@@ -9065,7 +9025,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.21149,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.95593032816644,
@@ -9082,7 +9042,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.3252,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.97260499143264,
@@ -9099,7 +9059,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.168,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.44469256455542,
@@ -9116,7 +9076,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.03222,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.39908310017906,
@@ -9133,7 +9093,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.17281,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.983521249057052,
@@ -9150,7 +9110,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.2712,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.64308020943391,
@@ -9167,7 +9127,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.02351,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.38686527973776,
@@ -9184,7 +9144,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.72051,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.82661524391665,
@@ -9201,7 +9161,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.670105,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.71905854693515,
@@ -9218,7 +9178,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.61132,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.665867272460714,
@@ -9235,7 +9195,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.77581,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 32.73106564587656,
@@ -9252,7 +9212,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.861244,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.067160264056348,
@@ -9269,7 +9229,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.6057,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.444263793568823,
@@ -9286,7 +9246,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58441,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.820867390641911,
@@ -9303,7 +9263,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58354,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.423863607482492,
@@ -9320,7 +9280,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.60569,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.351085674133945,
@@ -9337,7 +9297,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.76205,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.47688068231695,
@@ -9354,7 +9314,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.76201,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.402327011407195,
@@ -9371,7 +9331,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.87117,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.441110103352378,
@@ -9388,7 +9348,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.89208,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.345810037612154,
@@ -9405,7 +9365,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.89392,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.48927154769707,
@@ -9422,7 +9382,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.62136,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.861758952956861,
@@ -9439,7 +9399,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.62075,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.862570238737058,
@@ -9456,7 +9416,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.41463,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.016853910614486,
@@ -9473,7 +9433,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.41498,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.934015748296225,
@@ -9490,7 +9450,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.37562,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.417880489980817,
@@ -9507,7 +9467,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.675121,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.311022604383211,
@@ -9524,7 +9484,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.198163,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.661901207133553,
@@ -9541,7 +9501,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.364047,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.67264192258456,
@@ -9558,7 +9518,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.96111,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.549117341880127,
@@ -9575,7 +9535,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.157814,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.122328135077066,
@@ -9592,7 +9552,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.862353,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.563895350759694,
@@ -9609,7 +9569,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.20137,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.23419610209725,
@@ -9626,7 +9586,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.233553,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.63343831896001,
@@ -9643,7 +9603,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.190144,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.888501123471872,
@@ -9660,7 +9620,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.746881,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.75880191684221,
@@ -9677,7 +9637,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.68158,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.18300787538574,
@@ -9694,7 +9654,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.918348,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.44331786385233,
@@ -9711,7 +9671,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.843028,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.190801822103584,
@@ -9728,7 +9688,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.829141,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.55859634773667,
@@ -9745,7 +9705,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.793065,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.37516196567731,
@@ -9762,7 +9722,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.848355,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.86122806015871,
@@ -9779,7 +9739,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.826486,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.828931996174894,
@@ -9796,7 +9756,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.399912,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.00329403647779,
@@ -9813,7 +9773,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.705829,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.53452242216833,
@@ -9830,7 +9790,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.316658,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.170721745745965,
@@ -9847,7 +9807,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.352307,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.98690670650098,
@@ -9864,7 +9824,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.651069,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.868608430478346,
@@ -9881,7 +9841,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.668225,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.995717215663674,
@@ -9915,7 +9875,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.037522,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.567648024216368,
@@ -9949,7 +9909,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.009942,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.338510512529137,
@@ -9966,7 +9926,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.243758,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.94354132561136,
@@ -9983,7 +9943,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.442372,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.32608351092006,
@@ -10000,7 +9960,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.313189,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.85921844276008,
@@ -10017,7 +9977,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.259893,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.91590554305922,
@@ -10034,7 +9994,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.863294,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.210566343383235,
@@ -10051,7 +10011,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.234264,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.18130339852194,
@@ -10068,7 +10028,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.787305,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.76274395790002,
@@ -10085,7 +10045,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.767551,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 28.458776686692346,
@@ -10102,7 +10062,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.097646,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.171450800629287,
@@ -10119,7 +10079,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.49872,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.668692824141836,
@@ -10136,7 +10096,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.51304,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.316675083071967,
@@ -10153,7 +10113,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.5096,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.126765528434046,
@@ -10170,7 +10130,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.52382,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.474201996035994,
@@ -10187,7 +10147,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.52641,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.740200263506118,
@@ -10204,7 +10164,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.50229,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.329549254086555,
@@ -10221,7 +10181,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.54222,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.914704910664362,
@@ -10238,7 +10198,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.5222,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.776769904148274,
@@ -10255,7 +10215,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.52032,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.14147852004877,
@@ -10272,7 +10232,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.53723,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.1015967847225,
@@ -10289,7 +10249,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.54287,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.682028190294115,
@@ -10306,7 +10266,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.57498,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.028365027734315,
@@ -10323,7 +10283,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.57893,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.460804009718917,
@@ -10340,7 +10300,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.59492,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.770226656005836,
@@ -10357,7 +10317,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.6609,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.214980123523015,
@@ -10374,7 +10334,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.59643,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.025021367475839,
@@ -10391,7 +10351,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.57906,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.904461005023975,
@@ -10408,7 +10368,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.60553,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.582296099373886,
@@ -10425,7 +10385,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.53405,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.093900280563854,
@@ -10442,7 +10402,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.60746,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.506541991010472,
@@ -10459,7 +10419,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.70424,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.2292787060274035,
@@ -10476,7 +10436,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.73122,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 3.0550379636610883,
@@ -10493,7 +10453,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.86259,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.429115496726427,
@@ -10510,7 +10470,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.37676,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.80053604740169,
@@ -10527,7 +10487,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.68545,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.422102178247681,
@@ -10544,7 +10504,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.69472,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 3.712356287955699,
@@ -10561,7 +10521,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.65154,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.817776556908689,
@@ -10578,7 +10538,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.66949,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.322191329718471,
@@ -10595,7 +10555,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58363,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.622483558110797,
@@ -10612,7 +10572,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.60197,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.565367575644187,
@@ -10629,7 +10589,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.48558,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.38274413372547,
@@ -10646,7 +10606,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.50947,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.97576127908981,
@@ -10663,7 +10623,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.46806,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.824798053927566,
@@ -10680,7 +10640,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.47622,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.32569309955743,
@@ -10697,7 +10657,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.50479,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.619881065140373,
@@ -10714,7 +10674,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.45653,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.976684605760305,
@@ -10731,7 +10691,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.43696,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.21767878315778,
@@ -10748,7 +10708,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.48427,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.04584842732186,
@@ -10765,7 +10725,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.50586,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.253233254850603,
@@ -10782,7 +10742,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.50878,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.26359221528617,
@@ -10799,7 +10759,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.35324,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.181928075803206,
@@ -10816,7 +10776,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.40919,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.089742890003475,
@@ -10833,7 +10793,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.36884,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.091764514096486,
@@ -10850,7 +10810,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.43531,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.115740127451417,
@@ -10867,7 +10827,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.34931,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.713296607390966,
@@ -10884,7 +10844,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.56383,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.103020636979398,
@@ -10901,7 +10861,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.62661,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.120530952585955,
@@ -10918,7 +10878,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.54175,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.04768201609291,
@@ -10935,7 +10895,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.54839,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.684575241934393,
@@ -10952,7 +10912,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.39555,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.523972872579073,
@@ -10969,7 +10929,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.55452,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.680965189215065,
@@ -10986,7 +10946,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.63447,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.27841554590092,
@@ -11003,7 +10963,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.68741,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.185615013754301,
@@ -11020,7 +10980,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.72909,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.7235499868940956,
@@ -11037,7 +10997,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58682,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.082207122972079,
@@ -11054,7 +11014,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58666,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.623496427628847,
@@ -11071,7 +11031,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.66131,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.921029125495858,
@@ -11088,7 +11048,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.74717,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.968156176661787,
@@ -11105,7 +11065,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.5105,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.028854444462862,
@@ -11122,7 +11082,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.74482,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.348991839506814,
@@ -11139,7 +11099,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.51848,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.119078638181172,
@@ -11156,7 +11116,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.70451,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 0.7278149096202271,
@@ -11173,7 +11133,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58933,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.50971316072592,
@@ -11190,7 +11150,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.50825,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.325835182555814,
@@ -11207,7 +11167,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.61525,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.74885345531913,
@@ -11224,7 +11184,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.5011,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.278550217368796,
@@ -11241,7 +11201,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.64773,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.506673544552091,
@@ -11258,7 +11218,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.5992,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.960947085424944,
@@ -11275,7 +11235,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.5964,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.490278275317493,
@@ -11292,7 +11252,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.51397,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.501796537656197,
@@ -11309,7 +11269,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.74979,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.732101082784837,
@@ -11326,7 +11286,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.68957,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.657600808675983,
@@ -11343,7 +11303,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.51496,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.130301137391854,
@@ -11360,7 +11320,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.6415,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.862193975373652,
@@ -11377,7 +11337,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.55457,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.734052145688665,
@@ -11394,7 +11354,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.59542,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.385776277527482,
@@ -11411,7 +11371,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58752,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.177135525245067,
@@ -11428,7 +11388,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58991,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.745121578932682,
@@ -11445,7 +11405,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.51643,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.695829061187716,
@@ -11462,7 +11422,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.59254,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.450900736461199,
@@ -11479,7 +11439,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58757,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.039485760093317,
@@ -11496,7 +11456,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.63942,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.886444442756885,
@@ -11513,7 +11473,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.59514,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.785508942064483,
@@ -11530,7 +11490,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.87292,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.05707608696276,
@@ -11547,7 +11507,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.54874,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.20267947425334,
@@ -11564,7 +11524,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.59068,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.648183429747382,
@@ -11581,7 +11541,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.54018,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.613144451758917,
@@ -11598,7 +11558,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.55723,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.196567014649045,
@@ -11615,7 +11575,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.53618,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.234356935135327,
@@ -11632,7 +11592,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.56745,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.974055444038342,
@@ -11649,7 +11609,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.79228,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.04108543228314,
@@ -11666,7 +11626,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.86244,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.00023306955477,
@@ -11683,7 +11643,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.86754,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.99334496666958,
@@ -11700,7 +11660,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.93742,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.12134025455313,
@@ -11717,7 +11677,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.78827,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.693135526894494,
@@ -11734,7 +11694,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.83524,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.222227954794016,
@@ -11751,7 +11711,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.78407,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 3.8532336394917612,
@@ -11768,7 +11728,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.85106,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.966702861644162,
@@ -11785,7 +11745,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.65375,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.918661909086296,
@@ -11802,7 +11762,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.32959,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 28.27120039664175,
@@ -11819,7 +11779,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.41609,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.223486680660308,
@@ -11836,7 +11796,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.465,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.03950565470488,
@@ -11853,7 +11813,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.42765,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.57867876124564,
@@ -11870,7 +11830,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.49012,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.237155999352623,
@@ -11887,7 +11847,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.46863,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.734626972974844,
@@ -11904,7 +11864,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.42622,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.004745225039777,
@@ -11921,7 +11881,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.49646,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.79927179304116,
@@ -11938,7 +11898,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.46491,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.626101148854588,
@@ -11955,7 +11915,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.48758,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.676003881917396,
@@ -11972,7 +11932,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.38097,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.636359529784876,
@@ -11989,7 +11949,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.44615,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.92519084481581,
@@ -12006,7 +11966,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.52097,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.57967418574798,
@@ -12023,7 +11983,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.50218,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.853917651412083,
@@ -12040,7 +12000,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.41311,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.08073217020337,
@@ -12057,7 +12017,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.39465,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 8.425228166177376,
@@ -12074,7 +12034,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.4394,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.742790242658376,
@@ -12091,7 +12051,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.49737,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.742971895994785,
@@ -12108,7 +12068,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.3707,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 28.605210804939905,
@@ -12125,7 +12085,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.45954,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.237164047087536,
@@ -12142,7 +12102,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.35351,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.69043347246569,
@@ -12159,7 +12119,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.37952,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.359501733895145,
@@ -12176,7 +12136,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.44763,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.161010502361608,
@@ -12193,7 +12153,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.84829,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.6505840052055,
@@ -12210,7 +12170,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.78661,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.107596883298854,
@@ -12227,7 +12187,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.554886,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.515461215669056,
@@ -12261,7 +12221,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58207,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.614992020981914,
@@ -12278,7 +12238,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58231,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.583760714839544,
@@ -12295,7 +12255,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.82089,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.53044041204005,
@@ -12312,7 +12272,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.69296,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.99370365700199,
@@ -12329,27 +12289,10 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.70691,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.97506055308093,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
-      "agency": "พพภ"
-    },
-    {
-      "kind": "rainfall",
-      "station": "หน่วยจัดการต้นน้ำและพัฒนาชุมชนในพื้นที่ป่าอนุรักษ์แม่นาไทร",
-      "station_code": "MOU007",
-      "province": "เชียงใหม่",
-      "district": "หางดง",
-      "lat": 18.794664,
-      "lon": 98.832344,
-      "rainfall_mm": 0.0,
-      "value_text": "0 มม.",
-      "observed_at": "2026-12-30 16:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 30.407156077101288,
       "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "พพภ"
     },
@@ -12363,7 +12306,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.826904,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.55447608245622,
@@ -12380,7 +12323,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.48531,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.524973504841466,
@@ -12397,7 +12340,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.27011,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.035988870280494,
@@ -12414,7 +12357,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.06447,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.384441677806887,
@@ -12431,7 +12374,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.07731,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.52263887180247,
@@ -12448,7 +12391,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.61505,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.656212216313946,
@@ -12465,7 +12408,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.42085,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.03611661451666,
@@ -12482,7 +12425,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.32789,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.807326663586515,
@@ -12499,7 +12442,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.562164,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 00:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.810791452117027,
@@ -12516,7 +12459,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 103.00368,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.05224532059065,
@@ -12533,7 +12476,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.69399,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.86109395066772,
@@ -12550,7 +12493,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.56056,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.49910624458178,
@@ -12567,7 +12510,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.70161,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.97780435600504,
@@ -12584,7 +12527,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.26519,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 28.89681274800726,
@@ -12618,7 +12561,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.93274,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.71665998706693,
@@ -12635,7 +12578,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.372604,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.57235873708247,
@@ -12652,7 +12595,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.43875,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.772552410745256,
@@ -12669,7 +12612,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.15418,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.210559976461311,
@@ -12686,7 +12629,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.11463,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.8525868457705155,
@@ -12703,10 +12646,27 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.33263,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.90254768279872,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "พพภ"
+    },
+    {
+      "kind": "rainfall",
+      "station": "หน่วยจัดการต้นน้ำและพัฒนาชุมชนในพื้นที่ป่าอนุรักษ์คลองป่าพรุพ้อ",
+      "station_code": "MOU136",
+      "province": "พัทลุง",
+      "district": "ป่าบอน",
+      "lat": 7.162198,
+      "lon": 100.08452,
+      "rainfall_mm": 0.0,
+      "value_text": "0 มม.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 34.867398487093766,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "พพภ"
     },
@@ -12720,7 +12680,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.16905,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 32.79114215034916,
@@ -12737,7 +12697,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58906,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.43381666900714,
@@ -12754,7 +12714,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.694658,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.91622759029636,
@@ -12771,7 +12731,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.11381,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.10951219609385,
@@ -12788,7 +12748,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.675214,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.810771135849365,
@@ -12805,7 +12765,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.402909,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.3125162204715,
@@ -12822,7 +12782,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.356088,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.59859365427491,
@@ -12839,7 +12799,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.528919,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.825842039437443,
@@ -12856,7 +12816,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.280666,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.194588131796827,
@@ -12873,7 +12833,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.377541,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 27.99937521772513,
@@ -12890,7 +12850,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.577395,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.322275019675324,
@@ -12907,7 +12867,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.146889,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.436234161755984,
@@ -12924,7 +12884,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.505896,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.819760116104607,
@@ -12941,7 +12901,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.837874,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.88540679282871,
@@ -12958,7 +12918,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.195938,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 32.032304015443806,
@@ -12975,7 +12935,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.07791,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.74499309017716,
@@ -12992,7 +12952,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.521218,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.819030100615226,
@@ -13009,7 +12969,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.007778,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.22878128002875,
@@ -13026,7 +12986,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.512131,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.009850932620274,
@@ -13043,7 +13003,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.734004,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.3995193108718,
@@ -13060,7 +13020,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.997221,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 02:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.41456729138937,
@@ -13077,7 +13037,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.167548,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 1.5535112929361043,
@@ -13094,7 +13054,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.038965,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.462268614614038,
@@ -13111,7 +13071,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.23584,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 0.7363282289368601,
@@ -13128,7 +13088,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.444685,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 2.9743283114886534,
@@ -13145,7 +13105,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.466628,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.886330492754643,
@@ -13162,7 +13122,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.779058,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.85174212688185,
@@ -13179,7 +13139,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.813667,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.51430061148113,
@@ -13196,7 +13156,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.619208,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.206033075933966,
@@ -13213,7 +13173,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.726321,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.05298427696326,
@@ -13230,7 +13190,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.306075,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.95365547083031,
@@ -13247,7 +13207,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.464418,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.37418896744573,
@@ -13264,7 +13224,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.422722,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.930225487273518,
@@ -13281,7 +13241,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.80361,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.482494504707358,
@@ -13298,7 +13258,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.49454,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.71375499022601,
@@ -13315,7 +13275,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.78802,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.690468831113463,
@@ -13332,7 +13292,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.76807,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.661566990988423,
@@ -13349,7 +13309,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.8214,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.727372111208721,
@@ -13366,7 +13326,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.80699,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.511528792919691,
@@ -13383,7 +13343,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.80563,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.5851746337789,
@@ -13400,7 +13360,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.07687,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.871180193723266,
@@ -13417,7 +13377,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.3774,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.527456272396115,
@@ -13434,7 +13394,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.37222,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.90620485120995,
@@ -13451,7 +13411,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.37094,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.34477948813859,
@@ -13468,7 +13428,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.4128,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.378957321579485,
@@ -13485,7 +13445,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.94108,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.5318997064484,
@@ -13502,7 +13462,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.90262,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.57972039805713,
@@ -13519,7 +13479,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.57362,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.613132823947964,
@@ -13536,7 +13496,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.12732,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 1.7683030605670476,
@@ -13553,7 +13513,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.44951,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.297411549262385,
@@ -13570,7 +13530,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.44012,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.59469414361081,
@@ -13587,7 +13547,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.47241,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.45840553015746,
@@ -13604,7 +13564,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.48497,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.150260325485704,
@@ -13621,7 +13581,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.24249,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.79034979844632,
@@ -13638,7 +13598,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.25123,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.61811695343895,
@@ -13655,7 +13615,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.01306,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.19909326804081,
@@ -13672,7 +13632,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.68253,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.70827731395123,
@@ -13689,7 +13649,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.80005,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.14720510943621,
@@ -13706,7 +13666,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.47444,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.425828817146817,
@@ -13723,7 +13683,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58728,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.94079121983301,
@@ -13740,7 +13700,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.57745,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.362732155627924,
@@ -13757,11 +13717,28 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.95172,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.362706902722444,
       "nearest_estate": "นิคมอุตสาหกรรมบ่อทอง 33",
+      "agency": "ปภ."
+    },
+    {
+      "kind": "rainfall",
+      "station": "บ้านเลขที่ 29/2 หมู่ 1",
+      "station_code": "TE92",
+      "province": "สุโขทัย",
+      "district": "กงไกรลาศ",
+      "lat": 16.907274,
+      "lon": 99.880561,
+      "rainfall_mm": 0.0,
+      "value_text": "0 มม.",
+      "observed_at": "2026-12-31 03:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 46.67781827632225,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
       "agency": "ปภ."
     },
     {
@@ -13774,7 +13751,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.86265,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.327016176383665,
@@ -13791,7 +13768,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.99888,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.82755324608657,
@@ -13808,7 +13785,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.00316,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.063463003458864,
@@ -13825,7 +13802,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.98863,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.660253033333774,
@@ -13842,7 +13819,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.00098,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.330839147941596,
@@ -13859,7 +13836,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.9824,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.474802589147924,
@@ -13876,7 +13853,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.981712,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.89211755848204,
@@ -13893,7 +13870,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.99815,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.08698645876541,
@@ -13910,7 +13887,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.9799,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.037579683999095,
@@ -13927,7 +13904,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.98772,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.881989836942026,
@@ -13944,7 +13921,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.40116,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.629065557313126,
@@ -13961,7 +13938,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.13267,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.28443791048643,
@@ -13978,7 +13955,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.366005,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.887388401638866,
@@ -13995,7 +13972,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.35738,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.22916357558414,
@@ -14012,7 +13989,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.37149,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.845110037519646,
@@ -14029,7 +14006,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.576515,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.67026197358812,
@@ -14046,7 +14023,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.405464,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.830034274183255,
@@ -14063,7 +14040,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.36825,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.509585135609612,
@@ -14080,27 +14057,10 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.27959,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.67365550525883,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "สสน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "สะพานสวนเฉลิมพระเกียรติ 72 พรรษามหาราชินี",
-      "station_code": "ONE038",
-      "province": "สงขลา",
-      "district": "สิงหนคร",
-      "lat": 7.182746,
-      "lon": 100.59448,
-      "rainfall_mm": 0.0,
-      "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 32.35698288447142,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "สสน."
     },
@@ -14131,7 +14091,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.99091,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.493648713330077,
@@ -14148,7 +14108,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.11684,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.817839662436686,
@@ -14165,7 +14125,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.03034,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.512657119107435,
@@ -14182,7 +14142,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.01052,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.625413383813196,
@@ -14199,7 +14159,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.413635,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.01185573221601,
@@ -14216,7 +14176,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.43794,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.889603296860976,
@@ -14233,7 +14193,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.65333,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.81915636894548,
@@ -14250,7 +14210,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.784584,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.50258179986661,
@@ -14267,7 +14227,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.66171,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.90814625497235,
@@ -14284,7 +14244,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.027664,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.106499164490682,
@@ -14301,7 +14261,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.20457,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.943096814769784,
@@ -14318,7 +14278,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.28505,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.16856990409531,
@@ -14335,7 +14295,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.60082,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.65472762753163,
@@ -14352,7 +14312,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.62484,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.223225531528975,
@@ -14369,7 +14329,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.779366,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.92913921048899,
@@ -14386,7 +14346,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.88441,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.475414165455161,
@@ -14403,7 +14363,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.60045,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.674009630615416,
@@ -14420,7 +14380,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.17208,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.349139542633666,
@@ -14437,7 +14397,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.290426,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.529741882433985,
@@ -14454,7 +14414,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.244718,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.15893541405464,
@@ -14471,7 +14431,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.65299,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.933600402440476,
@@ -14488,7 +14448,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.26722,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.82685133752198,
@@ -14505,7 +14465,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.897031,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.68882401014099,
@@ -14522,7 +14482,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.54531,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.240545830645339,
@@ -14539,7 +14499,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.412673,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.221752281247326,
@@ -14556,7 +14516,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.20292,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.42745390227255,
@@ -14590,28 +14550,11 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.72454,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.65416268665123,
       "nearest_estate": "นิคมอุตสาหกรรมหลักชัยเมืองยาง",
-      "agency": "พพภ"
-    },
-    {
-      "kind": "rainfall",
-      "station": "หน่วยจัดการต้นน้ำและพัฒนาชุมชนในพื้นที่ป่าอนุรักษ์คลองครก",
-      "station_code": "MOU480",
-      "province": "จันทบุรี",
-      "district": "แก่งหางแมว",
-      "lat": 13.1851,
-      "lon": 101.801,
-      "rainfall_mm": 0.0,
-      "value_text": "0 มม.",
-      "observed_at": "2026-12-30 15:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 43.75867825012914,
-      "nearest_estate": "นิคมอุตสาหกรรมยามาโตะ อินดัสทรีส์",
       "agency": "พพภ"
     },
     {
@@ -14624,7 +14567,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.66912,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.24698576206503,
@@ -14641,7 +14584,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.729318,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.41808696338698,
@@ -14658,7 +14601,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.77132,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.06590911252587,
@@ -14675,7 +14618,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.771099,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.043260588859773,
@@ -14692,7 +14635,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.631423,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.4696895239987,
@@ -14709,7 +14652,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.655523,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.194461805100175,
@@ -14726,7 +14669,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.420603,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.2052987960418,
@@ -14743,7 +14686,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.031146,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.89815350010758,
@@ -14760,7 +14703,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.030196,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.619354672165436,
@@ -14777,7 +14720,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.019556,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.66249817066509,
@@ -14794,7 +14737,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.980648,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.766895211963295,
@@ -14811,7 +14754,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.963794,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.31667259650628,
@@ -14828,7 +14771,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.91541,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.310005487503117,
@@ -14845,7 +14788,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.521952,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.561407857762894,
@@ -14862,7 +14805,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.82618,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.262733753883648,
@@ -14879,7 +14822,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.071511,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.596880131666625,
@@ -14896,7 +14839,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.47465,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.76805679540487,
@@ -14913,7 +14856,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.483582,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.76035745632954,
@@ -14930,7 +14873,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.012032,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.856253458853825,
@@ -14947,7 +14890,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.460953,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.0344717749169,
@@ -14964,7 +14907,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.198006,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.96825900252832,
@@ -14981,7 +14924,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.442957,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.275678327210088,
@@ -14998,7 +14941,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.06077,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.248179796434606,
@@ -15015,7 +14958,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.917802,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.801458400015285,
@@ -15032,7 +14975,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.60559,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.05288345425053,
@@ -15049,7 +14992,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.10043,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.95749858969102,
@@ -15066,7 +15009,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.5756,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.103241274278119,
@@ -15083,7 +15026,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.1237,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.843038269716814,
@@ -15100,7 +15043,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.20316,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.83250537963344,
@@ -15117,7 +15060,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.837494,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.03761805796871,
@@ -15134,7 +15077,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.857475,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.603460352265568,
@@ -15151,7 +15094,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.25007,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.197415007222318,
@@ -15168,7 +15111,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.95513,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.36387841872487,
@@ -15185,7 +15128,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.82355,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.00045685599943,
@@ -15202,7 +15145,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.841568,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.43748229741365,
@@ -15219,7 +15162,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.576556,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 8.415887264136062,
@@ -15236,7 +15179,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.579778,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.931875067749854,
@@ -15253,7 +15196,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.502528,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.507073433779725,
@@ -15270,28 +15213,11 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.549365,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.634273799694,
       "nearest_estate": "นิคมอุตสาหกรรมบางปะอิน",
-      "agency": "ชป."
-    },
-    {
-      "kind": "rainfall",
-      "station": "TC.22",
-      "station_code": "TC.22",
-      "province": "นนทบุรี",
-      "district": "ปากเกร็ด",
-      "lat": 13.896389,
-      "lon": 100.494167,
-      "rainfall_mm": 0.0,
-      "value_text": "0 มม.",
-      "observed_at": "2026-12-30 12:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 24.954412390609743,
-      "nearest_estate": "นิคมอุตสาหกรรมบางชัน",
       "agency": "ชป."
     },
     {
@@ -15304,7 +15230,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.494938,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.728437832155343,
@@ -15321,7 +15247,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.455139,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.85625363859412,
@@ -15338,7 +15264,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.741418,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.070370866432956,
@@ -15355,7 +15281,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.334167,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.67303898721316,
@@ -15372,7 +15298,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.596256,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.69166614464557,
@@ -15389,7 +15315,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.417662,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.74916932957479,
@@ -15406,7 +15332,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.598946,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.15369049501573,
@@ -15423,7 +15349,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.375495,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.435510867872697,
@@ -15440,7 +15366,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.509162,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.193894993834533,
@@ -15457,7 +15383,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.090205,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.384962279972882,
@@ -15474,7 +15400,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.085013,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.68534297875967,
@@ -15491,7 +15417,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.119957,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.16809110290915,
@@ -15508,7 +15434,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.014594,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.958961752754117,
@@ -15525,7 +15451,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.931485,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.394951271729203,
@@ -15542,7 +15468,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.55782,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.283656836824175,
@@ -15559,7 +15485,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.014474,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 0.7890787511913663,
@@ -15576,7 +15502,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.875548,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.841787350148198,
@@ -15593,7 +15519,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.93992,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.64150477147685,
@@ -15610,7 +15536,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.078566,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.245566345127584,
@@ -15627,7 +15553,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.21865,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.464851328237682,
@@ -15644,7 +15570,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.00995,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 3.7425265814109285,
@@ -15661,7 +15587,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.902161,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.60868138155647,
@@ -15678,7 +15604,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.127708,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.64000523472821,
@@ -15695,7 +15621,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.987948,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.170325905245045,
@@ -15712,7 +15638,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.959762,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.94734582105726,
@@ -15729,7 +15655,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.702804,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.51530649466649,
@@ -15746,7 +15672,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.083816,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 20:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.495627383523832,
@@ -15763,7 +15689,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.237049,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.475130715993295,
@@ -15780,7 +15706,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.235938,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.70966429560386,
@@ -15797,7 +15723,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.880613,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.798716145828315,
@@ -15814,7 +15740,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.466838,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.62214506278063,
@@ -15831,7 +15757,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.326625,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.708831039853074,
@@ -15848,7 +15774,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.316761,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.39494078518871,
@@ -15865,7 +15791,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.271461,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 32.23801708576194,
@@ -15882,7 +15808,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.843679,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.72949434307963,
@@ -15899,7 +15825,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.247163,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.1772366654261,
@@ -15916,7 +15842,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.02551,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.6529638557236,
@@ -15933,7 +15859,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.890301,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.7324180155879,
@@ -15950,7 +15876,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.8438,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.77735864308142,
@@ -15967,7 +15893,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.203704,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.447636378630097,
@@ -15984,7 +15910,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.264222,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.61587991533639,
@@ -16001,7 +15927,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.51197,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.12257022484412,
@@ -16018,7 +15944,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.330766,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.68559458565156,
@@ -16035,7 +15961,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.432851,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.87841900127066,
@@ -16052,7 +15978,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.98196,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.39764781236248,
@@ -16069,7 +15995,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.070917,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 8.413886475651438,
@@ -16086,7 +16012,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.080098,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.432141192408956,
@@ -16103,7 +16029,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.136945,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.09939112273897,
@@ -16120,7 +16046,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.401415,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.932995220382105,
@@ -16137,7 +16063,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.623779,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.33615660013522,
@@ -16154,7 +16080,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.141647,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.479976734366765,
@@ -16171,7 +16097,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.216475,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.38261214685205,
@@ -16188,7 +16114,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.512525,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.878766058468745,
@@ -16205,7 +16131,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.704769,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.50777352084145,
@@ -16222,7 +16148,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.138699,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.3540411127709,
@@ -16239,7 +16165,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.942453,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.73828437653031,
@@ -16256,7 +16182,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.162164,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.95410833234516,
@@ -16273,7 +16199,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.27419,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.90854411708874,
@@ -16290,7 +16216,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.110443,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.36607016195545,
@@ -16307,7 +16233,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.164453,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.739519127295512,
@@ -16324,7 +16250,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.131988,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.550575954707586,
@@ -16341,7 +16267,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.265193,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.48505998336849,
@@ -16358,7 +16284,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.42646,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 28.137859157261943,
@@ -16375,7 +16301,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.518579,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.27638078151886,
@@ -16392,7 +16318,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.592297,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.543674924810684,
@@ -16409,7 +16335,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.747066,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.918786058419883,
@@ -16426,7 +16352,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.880776,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.21889386727592,
@@ -16443,7 +16369,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.922737,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.760805488699319,
@@ -16460,7 +16386,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.838288,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.946998801387259,
@@ -16477,7 +16403,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.900566,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.084732908100303,
@@ -16494,7 +16420,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.141425,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.031713455246976,
@@ -16511,7 +16437,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.313423,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.059941584459803,
@@ -16528,7 +16454,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.053887,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.612646442096676,
@@ -16545,7 +16471,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.044993,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.79434555575572,
@@ -16562,7 +16488,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.177858,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.05199931078047,
@@ -16579,7 +16505,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.6415,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.10895337786582,
@@ -16596,7 +16522,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.982754,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.438133353034026,
@@ -16613,7 +16539,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.179057,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.10232557437147,
@@ -16630,7 +16556,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.223332,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.166988830996637,
@@ -16647,7 +16573,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.002321,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.251884144189916,
@@ -16664,7 +16590,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.8173,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.314460828297127,
@@ -16681,7 +16607,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.86531,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.59486055953551,
@@ -16698,7 +16624,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.9401,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.105129795715424,
@@ -16715,7 +16641,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.993,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 28.82839589804128,
@@ -16732,7 +16658,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.927311,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.381578695174895,
@@ -16749,7 +16675,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.4374,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.3689507943451,
@@ -16766,7 +16692,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.9445,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.178957036570175,
@@ -16783,7 +16709,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.94658,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.672783286378568,
@@ -16800,7 +16726,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.044,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.023939117114256,
@@ -16817,7 +16743,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.861115,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.614145910437777,
@@ -16834,7 +16760,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.864137,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.955513653555207,
@@ -16851,7 +16777,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.7221,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.52115827659869,
@@ -16868,7 +16794,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.706074,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.173352177117728,
@@ -16885,7 +16811,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 103.290848,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.24812830480604,
@@ -16902,7 +16828,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.797111,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.735949038125625,
@@ -16919,7 +16845,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.543788,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.144952484662454,
@@ -16936,7 +16862,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 103.098806,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.42692268951202,
@@ -16953,7 +16879,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.958432,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.07690450503529,
@@ -16970,7 +16896,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.854528,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.13408602290715,
@@ -16987,7 +16913,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.469746,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.94821302651197,
@@ -17004,7 +16930,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.599133,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.312998761667174,
@@ -17021,7 +16947,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.569536,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 35.26822323207563,
@@ -17038,7 +16964,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.80179,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 8.045697442693662,
@@ -17055,7 +16981,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 103.0233,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.628593181156308,
@@ -17072,7 +16998,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 103.16807,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.859115521629,
@@ -17089,7 +17015,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.45677,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.319514137571055,
@@ -17106,7 +17032,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.935987,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.62145726325911,
@@ -17123,7 +17049,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.911013,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.54217177724728,
@@ -17140,7 +17066,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.937038,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.75160249035965,
@@ -17157,7 +17083,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.38278,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 3.183177745060809,
@@ -17174,7 +17100,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.454271,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.923906869186597,
@@ -17191,7 +17117,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.467,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.225271780295483,
@@ -17208,7 +17134,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.456236,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.675724071578168,
@@ -17225,7 +17151,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.36767,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 3.7516262325205503,
@@ -17242,7 +17168,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.439582,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.30118926386854,
@@ -17259,7 +17185,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.515863,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.740743742646153,
@@ -17276,7 +17202,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.399158,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.457064560132796,
@@ -17293,7 +17219,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.433266,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.29739283152536,
@@ -17310,7 +17236,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.393967,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.616133350813561,
@@ -17327,7 +17253,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.324252,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.60231753811278,
@@ -17344,7 +17270,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.425,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.17421892887078,
@@ -17361,7 +17287,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.587907,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.007849785401035,
@@ -17378,7 +17304,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.05234,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.03277749359007,
@@ -17395,7 +17321,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.166455,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 18:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.903733239153052,
@@ -17412,7 +17338,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.225213,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.571654754896397,
@@ -17429,7 +17355,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.498853,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.78418570006038,
@@ -17446,7 +17372,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.462205,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.527643673342766,
@@ -17463,7 +17389,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.459,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.230736010416173,
@@ -17480,7 +17406,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.501117,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.666884388114095,
@@ -17497,27 +17423,10 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.442098,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.082132755141009,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "rainfall",
-      "station": "ปตร.ท่าช้าง-บางกล่ำ",
-      "station_code": "TSL28",
-      "province": "สงขลา",
-      "district": "บางกล่ำ",
-      "lat": 7.127928,
-      "lon": 100.433274,
-      "rainfall_mm": 0.0,
-      "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 15.581715399865779,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "ชป."
     },
@@ -17531,7 +17440,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.327591,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.34981741073019,
@@ -17548,7 +17457,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.094388,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.18610578740122,
@@ -17565,7 +17474,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.553952,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.138215549802513,
@@ -17582,7 +17491,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.558293,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.329694424387654,
@@ -17599,7 +17508,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.474043,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.82134403938696,
@@ -17616,7 +17525,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.221,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.581632172415926,
@@ -17633,7 +17542,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.377483,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.020798806607928,
@@ -17650,7 +17559,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.393748,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.22065215737866,
@@ -17667,7 +17576,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.501103,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.282739229159408,
@@ -17684,7 +17593,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.543605,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.151103093682016,
@@ -17701,7 +17610,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.644844,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.629371981357586,
@@ -17718,7 +17627,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.408585,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.8907144661931,
@@ -17735,7 +17644,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.36448,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.95975694360689,
@@ -17752,7 +17661,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.316765,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.86535432381292,
@@ -17769,7 +17678,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.44962,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.758642782654789,
@@ -17786,7 +17695,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.60633,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.9375086711988,
@@ -17803,28 +17712,11 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.742775,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.932480429893243,
       "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
-      "agency": "สสน."
-    },
-    {
-      "kind": "rainfall",
-      "station": "สะพานแมน้ำปาสัก บ้านนาโฉง",
-      "station_code": "HDA012",
-      "province": "สระบุรี",
-      "district": "เมืองสระบุรี",
-      "lat": 14.546983,
-      "lon": 100.88976,
-      "rainfall_mm": 0.0,
-      "value_text": "0 มม.",
-      "observed_at": "2026-12-30 15:00",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 15.387270610268398,
-      "nearest_estate": "นิคมอุตสาหกรรมแก่งคอย",
       "agency": "สสน."
     },
     {
@@ -17837,7 +17729,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.96896,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.11919849605185,
@@ -17854,7 +17746,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.0983,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.221869640809718,
@@ -17871,7 +17763,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.459465,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.271067024949225,
@@ -17888,7 +17780,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.404884,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 6.455301106484008,
@@ -17905,7 +17797,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.97773,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 8.505517398800027,
@@ -17922,7 +17814,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.75532,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.53868284110217,
@@ -17939,7 +17831,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.84176,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.6302054783819,
@@ -17956,7 +17848,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.33372,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.66529735667747,
@@ -17973,7 +17865,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.3785,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.696235786638894,
@@ -17990,7 +17882,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.89133,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.930789681787886,
@@ -18007,7 +17899,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.30604,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.95471174698642,
@@ -18024,7 +17916,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.04208,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.585106331078295,
@@ -18041,7 +17933,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.740107,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.409006009977226,
@@ -18058,7 +17950,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.862174,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.433888566535728,
@@ -18075,7 +17967,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.661228,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.11277293382128,
@@ -18092,7 +17984,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.640097,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.02413326233396,
@@ -18109,7 +18001,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.593349,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.26669642873633,
@@ -18126,7 +18018,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.864337,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.355302450614886,
@@ -18143,7 +18035,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.039334,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.68105996458992,
@@ -18160,7 +18052,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.430923,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.64241403638004,
@@ -18177,7 +18069,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.4683,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.954084799469323,
@@ -18194,7 +18086,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.504417,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.146651614165659,
@@ -18211,7 +18103,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.08232,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.72229243790302,
@@ -18228,7 +18120,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.456304,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.885850429897452,
@@ -18245,7 +18137,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.397919,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.649145159681108,
@@ -18262,7 +18154,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.51886,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 00:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.099733015190356,
@@ -18279,7 +18171,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.229454,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.604002556626014,
@@ -18296,7 +18188,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.14778,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.062517576185186,
@@ -18313,7 +18205,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.31434,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.47203362888489,
@@ -18330,7 +18222,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.2937,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 27.882094431002088,
@@ -18347,7 +18239,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.7307,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.79867579046488,
@@ -18364,7 +18256,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.66203,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.927600919337834,
@@ -18381,7 +18273,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.22465,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.987083635646336,
@@ -18398,7 +18290,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.46628,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.30543843174566,
@@ -18415,7 +18307,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.978264,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.833813912894552,
@@ -18432,7 +18324,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.9833,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.16459754740818,
@@ -18449,7 +18341,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.43958,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.6626087034943,
@@ -18466,7 +18358,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.18275,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.129143527401745,
@@ -18483,7 +18375,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.23496,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.84323641894764,
@@ -18500,7 +18392,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.24858,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.6247820990615,
@@ -18517,7 +18409,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.28488,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.049791706867936,
@@ -18534,7 +18426,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.51817,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.71187816567904,
@@ -18551,7 +18443,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.555,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.22265938238649,
@@ -18568,7 +18460,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.4258,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.68883060174405,
@@ -18585,7 +18477,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.66787,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.07201240323685,
@@ -18602,7 +18494,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.05002,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.15307849419893,
@@ -18619,7 +18511,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.23879,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:50",
+      "observed_at": "2026-12-31 03:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.781185552109186,
@@ -18636,7 +18528,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.58746,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.837600556856398,
@@ -18653,7 +18545,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.61601,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.689352461252378,
@@ -18670,7 +18562,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.79468,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 2.0362140416044405,
@@ -18687,7 +18579,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.49277,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.631190161803122,
@@ -18704,7 +18596,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.43863,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 28.741410424380156,
@@ -18721,7 +18613,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.63952,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.87492828233833,
@@ -18738,7 +18630,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.38127,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.633474059900415,
@@ -18755,7 +18647,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.80058,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.945006421763477,
@@ -18772,7 +18664,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.43626,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.93130739016791,
@@ -18789,7 +18681,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.31901,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.08855794765454,
@@ -18806,7 +18698,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.32209,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.076556482399493,
@@ -18823,7 +18715,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.53507,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.300920472922257,
@@ -18840,7 +18732,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.60262,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.095038483394372,
@@ -18857,7 +18749,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.75421,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.710907497810883,
@@ -18874,7 +18766,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.74476,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.195758700698022,
@@ -18891,7 +18783,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.77855,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.28296324638516,
@@ -18908,7 +18800,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.89168,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.479318846322684,
@@ -18925,7 +18817,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.77499,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 17.087742962577927,
@@ -18942,7 +18834,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.52861,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.195312328999318,
@@ -18959,7 +18851,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.71987,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.510084795335397,
@@ -18976,7 +18868,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.5864,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.687099448793155,
@@ -18993,7 +18885,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.48186,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.306312776039722,
@@ -19010,7 +18902,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.44071,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.586439945291232,
@@ -19027,7 +18919,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.56645,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.998524231584936,
@@ -19044,7 +18936,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.55605,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 8.11290468175869,
@@ -19061,7 +18953,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.35564,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.392967489256403,
@@ -19078,7 +18970,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.30725,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.819479632166193,
@@ -19095,7 +18987,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.37952,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.846600860267063,
@@ -19112,7 +19004,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.44852,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.573455402215103,
@@ -19129,7 +19021,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.29819,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 39.81336861580222,
@@ -19146,7 +19038,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.5996,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.153470420161305,
@@ -19163,7 +19055,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.9245,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.147470169810376,
@@ -19180,7 +19072,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.45184,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.93348365136987,
@@ -19197,7 +19089,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.07645,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.560304216545661,
@@ -19214,7 +19106,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.94521,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.432445197289608,
@@ -19231,7 +19123,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.14549,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 28.961853274234922,
@@ -19248,7 +19140,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.09782,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 0.8374957992377094,
@@ -19265,7 +19157,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.9762,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.209969273856109,
@@ -19282,7 +19174,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.65024,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.688334160220514,
@@ -19299,7 +19191,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.704124,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.947742929730865,
@@ -19316,7 +19208,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.300354,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.250183047104377,
@@ -19333,7 +19225,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.301346,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.6523093721227236,
@@ -19350,7 +19242,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.85303,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.337182080568624,
@@ -19367,7 +19259,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.07751,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.535304371354172,
@@ -19384,7 +19276,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.9666,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.69905378335247,
@@ -19401,7 +19293,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.14574,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.46042027634919,
@@ -19418,7 +19310,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.97028,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.480895715006135,
@@ -19435,7 +19327,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.00111,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 1.7752687912394733,
@@ -19452,7 +19344,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.35298,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 12.70008602758719,
@@ -19469,7 +19361,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.32512,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 7.652635856761577,
@@ -19486,7 +19378,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.80991,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.968176524129444,
@@ -19503,7 +19395,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.88693,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.445528831027715,
@@ -19520,7 +19412,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.72767,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.92980239014854,
@@ -19537,7 +19429,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.90556,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 27.657768692287558,
@@ -19554,7 +19446,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.14307,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.04088797676839,
@@ -19571,7 +19463,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.51893,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.337808011616087,
@@ -19588,7 +19480,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.65875,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.360027355574916,
@@ -19605,7 +19497,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.13746,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.22230027714344,
@@ -19622,7 +19514,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.27481,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 01:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.94713605347155,
@@ -19639,7 +19531,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.12879,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 27.092634302063587,
@@ -19656,7 +19548,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.35025,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.76029248076602,
@@ -19673,7 +19565,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.09028,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.253111123603006,
@@ -19690,7 +19582,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.01952,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 32.80225767760791,
@@ -19707,7 +19599,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.65064,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 31.46333033604034,
@@ -19724,7 +19616,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.18437,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.11645205473142,
@@ -19741,7 +19633,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.28413,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.503418956657505,
@@ -19758,7 +19650,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.57487,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 10.925507314908446,
@@ -19775,7 +19667,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.48168,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 8.131766068445735,
@@ -19792,7 +19684,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.45632,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.26659989385583,
@@ -19809,7 +19701,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.86537,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.02662947022679,
@@ -19826,7 +19718,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.59124,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.37359449364129,
@@ -19843,7 +19735,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.78866,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.369207077956524,
@@ -19860,7 +19752,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 102.79713,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.725608707789945,
@@ -19877,7 +19769,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 103.02154,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.466774895498872,
@@ -19894,7 +19786,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.96992,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.197406162559915,
@@ -19911,7 +19803,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.13227,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.878858104936317,
@@ -19928,7 +19820,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.86222,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 18.71260178716996,
@@ -19945,7 +19837,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.12771,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.28974776627312,
@@ -19962,7 +19854,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.05691,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 26.320357859744572,
@@ -19979,7 +19871,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.77524,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 27.638225132016643,
@@ -19996,7 +19888,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.01955,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 2.547808122729683,
@@ -20013,7 +19905,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.93948,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.798881544360018,
@@ -20030,7 +19922,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.26469,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 30.374606073549067,
@@ -20047,7 +19939,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.12381,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.28308700895721,
@@ -20064,7 +19956,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.59734,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.160641045515042,
@@ -20081,7 +19973,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.38288,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.6697105917741,
@@ -20098,7 +19990,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.47483,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 11.797913859926771,
@@ -20115,7 +20007,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.6572,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.970221220850517,
@@ -20132,7 +20024,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.18319,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.77788461109181,
@@ -20149,7 +20041,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.50282,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.65802972934656,
@@ -20166,7 +20058,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.80898,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 18:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.81373867868995,
@@ -20183,7 +20075,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.80269,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.74965940394183,
@@ -20200,7 +20092,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.95933,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.0367060718405,
@@ -20217,7 +20109,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.25992,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.152293848641293,
@@ -20234,7 +20126,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.24476,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 33.75107369201308,
@@ -20251,7 +20143,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.24581,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.872698547385934,
@@ -20268,7 +20160,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.17179,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.967810300867315,
@@ -20285,7 +20177,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.23858,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.569436005387221,
@@ -20302,7 +20194,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.36977,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.82531823296878,
@@ -20319,7 +20211,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.19216,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.83875240754259,
@@ -20336,7 +20228,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.12127,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.19110745038412,
@@ -20353,7 +20245,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.33734,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.05130379751956,
@@ -20370,7 +20262,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.43159,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.73752831943657,
@@ -20387,7 +20279,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.33195,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.112979181278362,
@@ -20404,7 +20296,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.53869,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.61576896150359,
@@ -20421,7 +20313,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.27173,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 32.2038263788759,
@@ -20438,7 +20330,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.41396,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 44.15118819719544,
@@ -20455,7 +20347,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.37354,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.34579668119612,
@@ -20472,7 +20364,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.05419,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.34532511144996,
@@ -20489,7 +20381,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.73281,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.30160634817812,
@@ -20506,7 +20398,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 101.02094,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 48.89260098235917,
@@ -20523,7 +20415,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.86508,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.232421477602117,
@@ -20540,7 +20432,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.8164,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 3.6632876362743403,
@@ -20557,7 +20449,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.67017,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.82680048251451,
@@ -20574,7 +20466,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.80394,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.4425024286866,
@@ -20608,7 +20500,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.19051,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 27.627858011376595,
@@ -20625,7 +20517,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.17979,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.05798711025778,
@@ -20642,7 +20534,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.29086,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.742377106873434,
@@ -20659,7 +20551,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.19817,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 27.81450504933709,
@@ -20693,7 +20585,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.23048,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.674934171316372,
@@ -20710,7 +20602,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.36587,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 4.60388187720373,
@@ -20727,7 +20619,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.19283,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 2.3780877670010234,
@@ -20744,7 +20636,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.27499,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.407063059099814,
@@ -20778,7 +20670,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.9836,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.19079991757201,
@@ -20795,7 +20687,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.95052,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.68430691375189,
@@ -20812,7 +20704,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.9418,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.45314445360332,
@@ -20829,7 +20721,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.2407,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.75334189255487,
@@ -20846,7 +20738,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.13795,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.381114432933025,
@@ -20863,7 +20755,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 98.89448,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 29.065979758135356,
@@ -20880,7 +20772,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.35545,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 37.515074180699685,
@@ -20897,7 +20789,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 99.80374,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.3918896494035,
@@ -20914,7 +20806,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 103.08734,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.660308412072265,
@@ -20931,7 +20823,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.761168,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 21:00",
+      "observed_at": "2026-12-31 03:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 19.365211116977594,
@@ -20948,7 +20840,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.52066,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 20.435200528780566,
@@ -20965,7 +20857,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.55069,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.726615671439497,
@@ -20982,7 +20874,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.51233,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.891893403807423,
@@ -20999,7 +20891,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.5013,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.681282131275738,
@@ -21016,7 +20908,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.4915,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.715837481067213,
@@ -21033,7 +20925,7 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.44635,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.612778936452026,
@@ -21050,12 +20942,31 @@ window.IEAT_THAIWATER_DATA = {
       "lon": 100.48182,
       "rainfall_mm": 0.0,
       "value_text": "0 มม.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.683538588783914,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สะพานห้วยแม่ตาช้าง",
+      "station_code": "MOU010",
+      "province": "เชียงใหม่",
+      "district": "หางดง",
+      "lat": 18.771976,
+      "lon": 98.862595,
+      "waterlevel_msl": 379.51,
+      "storage_percent": 29.92,
+      "bankfull_msl": null,
+      "value_text": "379.51 ม.รทก.",
+      "observed_at": "2026-12-31 04:40",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 26.3732617114831,
+      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
+      "agency": "พพภ"
     },
     {
       "kind": "waterlevel",
@@ -21075,25 +20986,6 @@ window.IEAT_THAIWATER_DATA = {
       "distance_km": 46.07280342162833,
       "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สะพานห้วยแม่ตาช้าง",
-      "station_code": "MOU010",
-      "province": "เชียงใหม่",
-      "district": "หางดง",
-      "lat": 18.771976,
-      "lon": 98.862595,
-      "waterlevel_msl": 379.5,
-      "storage_percent": 29.75,
-      "bankfull_msl": null,
-      "value_text": "379.5 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 26.3732617114831,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
-      "agency": "พพภ"
     },
     {
       "kind": "waterlevel",
@@ -21135,25 +21027,6 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "บ้านโป่ง",
-      "station_code": "RAJ002",
-      "province": "ราชบุรี",
-      "district": "บ้านโป่ง",
-      "lat": 13.81866,
-      "lon": 99.86508,
-      "waterlevel_msl": 2.88,
-      "storage_percent": 29.2,
-      "bankfull_msl": null,
-      "value_text": "2.88 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 20.232421477602117,
-      "nearest_estate": "นิคมอุตสาหกรรมราชบุรี",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
       "station": "สะพานบ้านคันแม่น้ำบน",
       "station_code": "SKT004",
       "province": "สุโขทัย",
@@ -21164,7 +21037,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 28.73,
       "bankfull_msl": null,
       "value_text": "45.29 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 45.3918896494035,
@@ -21259,7 +21132,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 27.92,
       "bankfull_msl": null,
       "value_text": "21.42 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 47.6096254577221,
@@ -21284,6 +21157,25 @@ window.IEAT_THAIWATER_DATA = {
       "distance_km": 42.886806906264724,
       "nearest_estate": "นิคมอุตสาหกรรมหนองแค",
       "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านโป่ง",
+      "station_code": "RAJ002",
+      "province": "ราชบุรี",
+      "district": "บ้านโป่ง",
+      "lat": 13.81866,
+      "lon": 99.86508,
+      "waterlevel_msl": 2.7,
+      "storage_percent": 27.28,
+      "bankfull_msl": null,
+      "value_text": "2.7 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 20.232421477602117,
+      "nearest_estate": "นิคมอุตสาหกรรมราชบุรี",
+      "agency": "สสน."
     },
     {
       "kind": "waterlevel",
@@ -21331,34 +21223,15 @@ window.IEAT_THAIWATER_DATA = {
       "district": "บางกระทุ่ม",
       "lat": 16.58046,
       "lon": 100.23858,
-      "waterlevel_msl": 32.0,
-      "storage_percent": 26.65,
+      "waterlevel_msl": 31.99,
+      "storage_percent": 26.61,
       "bankfull_msl": null,
-      "value_text": "32 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "31.99 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.569436005387221,
       "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "ปตร.ปลายคลองบางซอ (ทุ่งเจ้าเจ็ด)",
-      "station_code": "TCP002",
-      "province": "สุพรรณบุรี",
-      "district": "สองพี่น้อง",
-      "lat": 14.194874,
-      "lon": 100.13267,
-      "waterlevel_msl": 1.17,
-      "storage_percent": 26.59,
-      "bankfull_msl": null,
-      "value_text": "1.17 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 49.28443791048643,
-      "nearest_estate": "นิคมอุตสาหกรรมบางปะอิน",
       "agency": "สสน."
     },
     {
@@ -21373,7 +21246,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 26.5,
       "bankfull_msl": null,
       "value_text": "317.72 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 9.52263887180247,
@@ -21388,11 +21261,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "ชุมแสง",
       "lat": 15.86923,
       "lon": 100.26481,
-      "waterlevel_msl": 19.25,
-      "storage_percent": 25.91,
+      "waterlevel_msl": 19.29,
+      "storage_percent": 26.18,
       "bankfull_msl": null,
-      "value_text": "19.25 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "19.29 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 41.6003120453232,
@@ -21401,21 +21274,21 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "คลอง ร. 1 ขนส่ง 2 (ตลาดเกษตร)",
-      "station_code": "HDY007",
-      "province": "สงขลา",
-      "district": "หาดใหญ่",
-      "lat": 6.998513,
-      "lon": 100.44635,
-      "waterlevel_msl": 1.13,
-      "storage_percent": 24.91,
+      "station": "ปตร.ปลายคลองบางซอ (ทุ่งเจ้าเจ็ด)",
+      "station_code": "TCP002",
+      "province": "สุพรรณบุรี",
+      "district": "สองพี่น้อง",
+      "lat": 14.194874,
+      "lon": 100.13267,
+      "waterlevel_msl": 1.14,
+      "storage_percent": 25.91,
       "bankfull_msl": null,
-      "value_text": "1.13 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "1.14 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 9.612778936452026,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "distance_km": 49.28443791048643,
+      "nearest_estate": "นิคมอุตสาหกรรมบางปะอิน",
       "agency": "สสน."
     },
     {
@@ -21445,11 +21318,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "ดอยหล่อ",
       "lat": 18.435266,
       "lon": 98.740107,
-      "waterlevel_msl": 272.65,
-      "storage_percent": 24.32,
+      "waterlevel_msl": 272.66,
+      "storage_percent": 24.45,
       "bankfull_msl": null,
-      "value_text": "272.65 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "272.66 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 36.409006009977226,
@@ -21474,6 +21347,25 @@ window.IEAT_THAIWATER_DATA = {
       "distance_km": 24.47590252766334,
       "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลอง ร. 1 ขนส่ง 2 (ตลาดเกษตร)",
+      "station_code": "HDY007",
+      "province": "สงขลา",
+      "district": "หาดใหญ่",
+      "lat": 6.998513,
+      "lon": 100.44635,
+      "waterlevel_msl": 0.99,
+      "storage_percent": 23.4,
+      "bankfull_msl": null,
+      "value_text": "0.99 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 9.612778936452026,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "สสน."
     },
     {
       "kind": "waterlevel",
@@ -21521,11 +21413,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "สะเดา",
       "lat": 6.796667,
       "lon": 100.442406,
-      "waterlevel_msl": 11.91,
-      "storage_percent": 21.4,
+      "waterlevel_msl": 11.9,
+      "storage_percent": 21.23,
       "bankfull_msl": null,
-      "value_text": "11.91 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "11.9 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 25.23310872749929,
@@ -21540,11 +21432,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "ป่าโมก",
       "lat": 14.498074,
       "lon": 100.44962,
-      "waterlevel_msl": 0.67,
-      "storage_percent": 21.33,
+      "waterlevel_msl": 0.64,
+      "storage_percent": 21.01,
       "bankfull_msl": null,
-      "value_text": "0.67 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "0.64 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.758642782654789,
@@ -21559,34 +21451,15 @@ window.IEAT_THAIWATER_DATA = {
       "district": "วังทอง",
       "lat": 16.8222,
       "lon": 100.43159,
-      "waterlevel_msl": 40.63,
-      "storage_percent": 20.84,
+      "waterlevel_msl": 40.62,
+      "storage_percent": 20.76,
       "bankfull_msl": null,
-      "value_text": "40.63 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "40.62 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 40.73752831943657,
       "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สะพานเขานางบวช",
-      "station_code": "NYK008",
-      "province": "นครนายก",
-      "district": "เมืองนครนายก",
-      "lat": 14.245718,
-      "lon": 101.27481,
-      "waterlevel_msl": 3.94,
-      "storage_percent": 20.72,
-      "bankfull_msl": null,
-      "value_text": "3.94 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 42.94713605347155,
-      "nearest_estate": "นิคมอุตสาหกรรมหนองแค",
       "agency": "สสน."
     },
     {
@@ -21598,10 +21471,10 @@ window.IEAT_THAIWATER_DATA = {
       "lat": 17.39577,
       "lon": 103.30043,
       "waterlevel_msl": 163.78,
-      "storage_percent": 20.6,
+      "storage_percent": 20.68,
       "bankfull_msl": null,
       "value_text": "163.78 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.45760158424925,
@@ -21629,40 +21502,21 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "โพธิ์ประทับช้าง",
-      "station_code": "YOM009",
-      "province": "พิจิตร",
-      "district": "โพธิ์ประทับช้าง",
-      "lat": 16.31077,
-      "lon": 100.27173,
-      "waterlevel_msl": 27.83,
-      "storage_percent": 19.35,
+      "station": "สะพานเขานางบวช",
+      "station_code": "NYK008",
+      "province": "นครนายก",
+      "district": "เมืองนครนายก",
+      "lat": 14.245718,
+      "lon": 101.27481,
+      "waterlevel_msl": 3.9,
+      "storage_percent": 20.08,
       "bankfull_msl": null,
-      "value_text": "27.83 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "3.9 ม.รทก.",
+      "observed_at": "2026-12-31 01:20",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 32.2038263788759,
-      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "พรหมบุรี",
-      "station_code": "CPY007",
-      "province": "สิงห์บุรี",
-      "district": "พรหมบุรี",
-      "lat": 14.79091,
-      "lon": 100.45184,
-      "waterlevel_msl": 1.0,
-      "storage_percent": 18.92,
-      "bankfull_msl": null,
-      "value_text": "1 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 36.93348365136987,
-      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
+      "distance_km": 42.94713605347155,
+      "nearest_estate": "นิคมอุตสาหกรรมหนองแค",
       "agency": "สสน."
     },
     {
@@ -21686,6 +21540,44 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
+      "station": "โพธิ์ประทับช้าง",
+      "station_code": "YOM009",
+      "province": "พิจิตร",
+      "district": "โพธิ์ประทับช้าง",
+      "lat": 16.31077,
+      "lon": 100.27173,
+      "waterlevel_msl": 27.76,
+      "storage_percent": 18.49,
+      "bankfull_msl": null,
+      "value_text": "27.76 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 32.2038263788759,
+      "nearest_estate": "นิคมอุตสาหกรรมพิจิตร",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สะพานน้ำลำตะคอง",
+      "station_code": "MOU246",
+      "province": "นครราชสีมา",
+      "district": "ปากช่อง",
+      "lat": 14.550208,
+      "lon": 101.459465,
+      "waterlevel_msl": 344.96,
+      "storage_percent": 18.37,
+      "bankfull_msl": null,
+      "value_text": "344.96 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 49.271067024949225,
+      "nearest_estate": "นิคมอุตสาหกรรมแก่งคอย",
+      "agency": "พพภ"
+    },
+    {
+      "kind": "waterlevel",
       "station": "บ้านนาแขม",
       "station_code": "Kgt.43A",
       "province": "ปราจีนบุรี",
@@ -21702,6 +21594,25 @@ window.IEAT_THAIWATER_DATA = {
       "distance_km": 15.030592001081597,
       "nearest_estate": "นิคมอุตสาหกรรมบ่อทอง 33",
       "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "พรหมบุรี",
+      "station_code": "CPY007",
+      "province": "สิงห์บุรี",
+      "district": "พรหมบุรี",
+      "lat": 14.79091,
+      "lon": 100.45184,
+      "waterlevel_msl": 0.93,
+      "storage_percent": 18.34,
+      "bankfull_msl": null,
+      "value_text": "0.93 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 36.93348365136987,
+      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
+      "agency": "สสน."
     },
     {
       "kind": "waterlevel",
@@ -21724,55 +21635,17 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "สะพานน้ำลำตะคอง",
-      "station_code": "MOU246",
-      "province": "นครราชสีมา",
-      "district": "ปากช่อง",
-      "lat": 14.550208,
-      "lon": 101.459465,
-      "waterlevel_msl": 344.95,
-      "storage_percent": 18.13,
-      "bankfull_msl": null,
-      "value_text": "344.95 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 49.271067024949225,
-      "nearest_estate": "นิคมอุตสาหกรรมแก่งคอย",
-      "agency": "พพภ"
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บ้านค่าย",
-      "station_code": "RAY004",
-      "province": "ระยอง",
-      "district": "บ้านค่าย",
-      "lat": 12.706861,
-      "lon": 101.300354,
-      "waterlevel_msl": 0.71,
-      "storage_percent": 18.11,
-      "bankfull_msl": null,
-      "value_text": "0.71 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 13.250183047104377,
-      "nearest_estate": "นิคมอุตสาหกรรมซีพีจีซี",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
       "station": "บางระกำ",
       "station_code": "YOM008",
       "province": "พิษณุโลก",
       "district": "บางระกำ",
       "lat": 16.70818,
       "lon": 100.17179,
-      "waterlevel_msl": 31.46,
-      "storage_percent": 17.46,
+      "waterlevel_msl": 31.43,
+      "storage_percent": 17.18,
       "bankfull_msl": null,
-      "value_text": "31.46 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "31.43 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.967810300867315,
@@ -21791,7 +21664,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 16.96,
       "bankfull_msl": null,
       "value_text": "13.87 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 16.891893403807423,
@@ -21806,11 +21679,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "ผักไห่",
       "lat": 14.412405,
       "lon": 100.40116,
-      "waterlevel_msl": 1.59,
-      "storage_percent": 16.77,
+      "waterlevel_msl": 1.6,
+      "storage_percent": 16.92,
       "bankfull_msl": null,
-      "value_text": "1.59 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "1.6 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 22.629065557313126,
@@ -21848,7 +21721,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 16.38,
       "bankfull_msl": null,
       "value_text": "26.61 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 43.95471174698642,
@@ -21901,11 +21774,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "หาดใหญ่",
       "lat": 6.98642,
       "lon": 100.48182,
-      "waterlevel_msl": 5.22,
-      "storage_percent": 15.0,
+      "waterlevel_msl": 5.21,
+      "storage_percent": 14.87,
       "bankfull_msl": null,
-      "value_text": "5.22 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "5.21 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 13.683538588783914,
@@ -21921,10 +21794,10 @@ window.IEAT_THAIWATER_DATA = {
       "lat": 6.96051,
       "lon": 100.55069,
       "waterlevel_msl": 21.19,
-      "storage_percent": 14.72,
+      "storage_percent": 14.63,
       "bankfull_msl": null,
       "value_text": "21.19 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 21.726615671439497,
@@ -21990,25 +21863,6 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "สะพานอนุสรณ์ 100 ปีสิงห์บุรี (สะพานหลวงพ่อแพ 89)",
-      "station_code": "HDA006",
-      "province": "สิงห์บุรี",
-      "district": "เมืองสิงห์บุรี",
-      "lat": 14.870205,
-      "lon": 100.408585,
-      "waterlevel_msl": 1.57,
-      "storage_percent": 12.92,
-      "bankfull_msl": null,
-      "value_text": "1.57 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 46.8907144661931,
-      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
-      "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
       "station": "นาดี",
       "station_code": "PRC003",
       "province": "ปราจีนบุรี",
@@ -22019,11 +21873,30 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 12.76,
       "bankfull_msl": null,
       "value_text": "8.66 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 24.92980239014854,
       "nearest_estate": "นิคมอุตสาหกรรมบ่อทอง 33",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "สะพานอนุสรณ์ 100 ปีสิงห์บุรี (สะพานหลวงพ่อแพ 89)",
+      "station_code": "HDA006",
+      "province": "สิงห์บุรี",
+      "district": "เมืองสิงห์บุรี",
+      "lat": 14.870205,
+      "lon": 100.408585,
+      "waterlevel_msl": 1.55,
+      "storage_percent": 12.76,
+      "bankfull_msl": null,
+      "value_text": "1.55 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 46.8907144661931,
+      "nearest_estate": "นิคมอุตสาหกรรมนครหลวง",
       "agency": "สสน."
     },
     {
@@ -22091,15 +21964,34 @@ window.IEAT_THAIWATER_DATA = {
       "district": "ประจันตคาม",
       "lat": 14.070941,
       "lon": 101.51893,
-      "waterlevel_msl": 1.52,
-      "storage_percent": 10.6,
+      "waterlevel_msl": 1.57,
+      "storage_percent": 11.47,
       "bankfull_msl": null,
-      "value_text": "1.52 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "1.57 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.337808011616087,
       "nearest_estate": "นิคมอุตสาหกรรมไฮเทค กบินทร์",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านค่าย",
+      "station_code": "RAY004",
+      "province": "ระยอง",
+      "district": "บ้านค่าย",
+      "lat": 12.706861,
+      "lon": 101.300354,
+      "waterlevel_msl": 0.48,
+      "storage_percent": 10.93,
+      "bankfull_msl": null,
+      "value_text": "0.48 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 13.250183047104377,
+      "nearest_estate": "นิคมอุตสาหกรรมซีพีจีซี",
       "agency": "สสน."
     },
     {
@@ -22123,21 +22015,21 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "คลองภาษีเจริญ เพชรเกษม69",
-      "station_code": "BKK005",
-      "province": "กรุงเทพมหานคร",
-      "district": "บางแค",
-      "lat": 13.69158,
-      "lon": 100.38127,
-      "waterlevel_msl": -5.77,
-      "storage_percent": 10.36,
+      "station": "สันทราย",
+      "station_code": "CHM001",
+      "province": "เชียงใหม่",
+      "district": "สันทราย",
+      "lat": 19.00979,
+      "lon": 98.95975,
+      "waterlevel_msl": 313.93,
+      "storage_percent": 10.05,
       "bankfull_msl": null,
-      "value_text": "-5.77 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "313.93 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
-      "distance_km": 16.633474059900415,
-      "nearest_estate": "นิคมอุตสาหกรรมสินสาคร",
+      "distance_km": 46.06728169191569,
+      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
       "agency": "สสน."
     },
     {
@@ -22148,35 +22040,16 @@ window.IEAT_THAIWATER_DATA = {
       "district": "เมืองลำปาง",
       "lat": 18.474373,
       "lon": 99.46628,
-      "waterlevel_msl": 265.97,
-      "storage_percent": 10.12,
+      "waterlevel_msl": 265.96,
+      "storage_percent": 9.99,
       "bankfull_msl": null,
-      "value_text": "265.97 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "265.96 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 46.30543843174566,
       "nearest_estate": "นิคมอุตสาหกรรมภาคเหนือ",
       "agency": "พพภ"
-    },
-    {
-      "kind": "waterlevel",
-      "station": "สันทราย",
-      "station_code": "CHM001",
-      "province": "เชียงใหม่",
-      "district": "สันทราย",
-      "lat": 19.00979,
-      "lon": 98.95975,
-      "waterlevel_msl": 313.92,
-      "storage_percent": 9.94,
-      "bankfull_msl": null,
-      "value_text": "313.92 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 46.06728169191569,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
-      "agency": "สสน."
     },
     {
       "kind": "waterlevel",
@@ -22186,15 +22059,34 @@ window.IEAT_THAIWATER_DATA = {
       "district": "หาดใหญ่",
       "lat": 7.029,
       "lon": 100.4915,
-      "waterlevel_msl": 1.01,
-      "storage_percent": 9.85,
+      "waterlevel_msl": 1.0,
+      "storage_percent": 9.58,
       "bankfull_msl": null,
-      "value_text": "1.01 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "1 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 14.715837481067213,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "สสน."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "คลองภาษีเจริญ เพชรเกษม69",
+      "station_code": "BKK005",
+      "province": "กรุงเทพมหานคร",
+      "district": "บางแค",
+      "lat": 13.69158,
+      "lon": 100.38127,
+      "waterlevel_msl": -5.86,
+      "storage_percent": 9.33,
+      "bankfull_msl": null,
+      "value_text": "-5.86 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 16.633474059900415,
+      "nearest_estate": "นิคมอุตสาหกรรมสินสาคร",
       "agency": "สสน."
     },
     {
@@ -22228,12 +22120,31 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 8.94,
       "bankfull_msl": null,
       "value_text": "49.02 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "observed_at": "2026-12-31 04:00",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 49.03611661451666,
       "nearest_estate": "นิคมอุตสาหกรรมราชบุรี",
       "agency": "กฟผ."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ที่ทำการอุทยานแห่งชาติแม่ตะไคร้ ",
+      "station_code": "DNP077",
+      "province": "เชียงใหม่",
+      "district": "ดอยสะเก็ด",
+      "lat": 18.96566,
+      "lon": 99.2407,
+      "waterlevel_msl": 446.45,
+      "storage_percent": 8.9,
+      "bankfull_msl": null,
+      "value_text": "446.45 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
+      "status": "ปกติ",
+      "severity_score": 0,
+      "distance_km": 45.75334189255487,
+      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
+      "agency": "พพภ"
     },
     {
       "kind": "waterlevel",
@@ -22256,36 +22167,17 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "ที่ทำการอุทยานแห่งชาติแม่ตะไคร้ ",
-      "station_code": "DNP077",
-      "province": "เชียงใหม่",
-      "district": "ดอยสะเก็ด",
-      "lat": 18.96566,
-      "lon": 99.2407,
-      "waterlevel_msl": 446.45,
-      "storage_percent": 8.63,
-      "bankfull_msl": null,
-      "value_text": "446.45 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
-      "status": "ปกติ",
-      "severity_score": 0,
-      "distance_km": 45.75334189255487,
-      "nearest_estate": "นิคมอุตสาหกรรมเวิลด์ (ลำพูน)",
-      "agency": "พพภ"
-    },
-    {
-      "kind": "waterlevel",
       "station": "สะพานผูกประดู่",
       "station_code": "HDY002",
       "province": "สงขลา",
       "district": "นาทวี",
       "lat": 6.684695,
       "lon": 100.68691,
-      "waterlevel_msl": 24.73,
-      "storage_percent": 5.44,
+      "waterlevel_msl": 24.74,
+      "storage_percent": 5.62,
       "bankfull_msl": null,
-      "value_text": "24.73 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "24.74 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 34.1117440926558,
@@ -22304,7 +22196,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": 4.75,
       "bankfull_msl": null,
       "value_text": "11.49 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 15.681282131275738,
@@ -22319,11 +22211,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "สะเมิง",
       "lat": 18.7955,
       "lon": 98.7307,
-      "waterlevel_msl": 439.74,
-      "storage_percent": 4.25,
+      "waterlevel_msl": 439.73,
+      "storage_percent": 4.13,
       "bankfull_msl": null,
-      "value_text": "439.74 ม.รทก.",
-      "observed_at": "2026-12-30 22:30",
+      "value_text": "439.73 ม.รทก.",
+      "observed_at": "2026-12-31 04:30",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.79867579046488,
@@ -22338,11 +22230,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "เมืองสระแก้ว",
       "lat": 13.937348,
       "lon": 101.92199,
-      "waterlevel_msl": 10.47,
-      "storage_percent": 2.93,
+      "waterlevel_msl": 10.51,
+      "storage_percent": 3.35,
       "bankfull_msl": null,
-      "value_text": "10.47 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "10.51 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 5.700797070919295,
@@ -22380,7 +22272,7 @@ window.IEAT_THAIWATER_DATA = {
       "storage_percent": -0.31,
       "bankfull_msl": null,
       "value_text": "735.2 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 38.55447608245622,
@@ -22395,11 +22287,11 @@ window.IEAT_THAIWATER_DATA = {
       "district": "จะนะ",
       "lat": 6.916742,
       "lon": 100.72962,
-      "waterlevel_msl": 2.33,
-      "storage_percent": -17.33,
+      "waterlevel_msl": 2.32,
+      "storage_percent": -17.81,
       "bankfull_msl": null,
-      "value_text": "2.33 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "2.32 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 42.06762398773943,
@@ -22414,54 +22306,16 @@ window.IEAT_THAIWATER_DATA = {
       "district": "เสนา",
       "lat": 14.327773,
       "lon": 100.405464,
-      "waterlevel_msl": -1.41,
-      "storage_percent": -47.0,
+      "waterlevel_msl": -1.46,
+      "storage_percent": -48.67,
       "bankfull_msl": null,
-      "value_text": "-1.41 ม.รทก.",
-      "observed_at": "2026-12-30 22:50",
+      "value_text": "-1.46 ม.รทก.",
+      "observed_at": "2026-12-31 04:50",
       "status": "ปกติ",
       "severity_score": 0,
       "distance_km": 23.830034274183255,
       "nearest_estate": "นิคมอุตสาหกรรมบ้านหว้า",
       "agency": "สสน."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บ้านคลองแห",
-      "station_code": "X.181",
-      "province": "สงขลา",
-      "district": "บางกล่ำ",
-      "lat": 7.05997,
-      "lon": 100.453194,
-      "waterlevel_msl": 0.63,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "0.63 ม.รทก.",
-      "observed_at": "2026-12-29 15:00",
-      "status": "ไม่มีข้อมูล",
-      "severity_score": 0,
-      "distance_km": 11.80161601309584,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
-    },
-    {
-      "kind": "waterlevel",
-      "station": "บ้านหูแร่",
-      "station_code": "X.240",
-      "province": "สงขลา",
-      "district": "หาดใหญ่",
-      "lat": 6.98306,
-      "lon": 100.328331,
-      "waterlevel_msl": 18.23,
-      "storage_percent": null,
-      "bankfull_msl": null,
-      "value_text": "18.23 ม.รทก.",
-      "observed_at": "2026-12-29 15:00",
-      "status": "ไม่มีข้อมูล",
-      "severity_score": 0,
-      "distance_km": 4.463048298170036,
-      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
-      "agency": "ชป."
     },
     {
       "kind": "waterlevel",
@@ -22490,15 +22344,34 @@ window.IEAT_THAIWATER_DATA = {
       "district": "บางปะกง",
       "lat": 13.474833,
       "lon": 100.98196,
-      "waterlevel_msl": -0.2,
+      "waterlevel_msl": -1.37,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "-0.2 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "-1.37 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
       "status": "ไม่มีข้อมูล",
       "severity_score": 0,
       "distance_km": 6.39764781236248,
       "nearest_estate": "นิคมอุตสาหกรรมอมตะซิตี้ ชลบุรี",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "ปตร.คลอง 1ซ-ร1",
+      "station_code": "TSL27",
+      "province": "สงขลา",
+      "district": "หาดใหญ่",
+      "lat": 7.008409,
+      "lon": 100.442098,
+      "waterlevel_msl": -9.99,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "-9.99 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ไม่มีข้อมูล",
+      "severity_score": 0,
+      "distance_km": 9.082132755141009,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "ชป."
     },
     {
@@ -22522,20 +22395,77 @@ window.IEAT_THAIWATER_DATA = {
     },
     {
       "kind": "waterlevel",
-      "station": "ปตร.คลอง 1ซ-ร1",
-      "station_code": "TSL27",
+      "station": "บ้านหูแร่",
+      "station_code": "X.240",
       "province": "สงขลา",
       "district": "หาดใหญ่",
-      "lat": 7.008409,
-      "lon": 100.442098,
-      "waterlevel_msl": -9.99,
+      "lat": 6.98306,
+      "lon": 100.328331,
+      "waterlevel_msl": 18.23,
       "storage_percent": null,
       "bankfull_msl": null,
-      "value_text": "-9.99 ม.รทก.",
-      "observed_at": "2026-12-30 22:00",
+      "value_text": "18.23 ม.รทก.",
+      "observed_at": "2026-12-29 15:00",
       "status": "ไม่มีข้อมูล",
       "severity_score": 0,
-      "distance_km": 9.082132755141009,
+      "distance_km": 4.463048298170036,
+      "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านแหลม",
+      "station_code": "TPB15",
+      "province": "เพชรบุรี",
+      "district": "บ้านแหลม",
+      "lat": 13.212777,
+      "lon": 99.982754,
+      "waterlevel_msl": -0.53,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "-0.53 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ไม่มีข้อมูล",
+      "severity_score": 0,
+      "distance_km": 43.438133353034026,
+      "nearest_estate": "นิคมอุตสาหกรรมมหาราชนคร",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "วัดท่ากระบือ",
+      "station_code": "TTC09",
+      "province": "สมุทรสาคร",
+      "district": "กระทุ่มแบน",
+      "lat": 13.662052,
+      "lon": 100.223332,
+      "waterlevel_msl": -0.02,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "-0.02 ม.รทก.",
+      "observed_at": "2026-12-31 04:00",
+      "status": "ไม่มีข้อมูล",
+      "severity_score": 0,
+      "distance_km": 13.166988830996637,
+      "nearest_estate": "นิคมอุตสาหกรรมสมุทรสาคร",
+      "agency": "ชป."
+    },
+    {
+      "kind": "waterlevel",
+      "station": "บ้านคลองแห",
+      "station_code": "X.181",
+      "province": "สงขลา",
+      "district": "บางกล่ำ",
+      "lat": 7.05997,
+      "lon": 100.453194,
+      "waterlevel_msl": 0.63,
+      "storage_percent": null,
+      "bankfull_msl": null,
+      "value_text": "0.63 ม.รทก.",
+      "observed_at": "2026-12-29 15:00",
+      "status": "ไม่มีข้อมูล",
+      "severity_score": 0,
+      "distance_km": 11.80161601309584,
       "nearest_estate": "นิคมอุตสาหกรรมภาคใต้จังหวัดสงขลา",
       "agency": "ชป."
     }
@@ -22543,15 +22473,15 @@ window.IEAT_THAIWATER_DATA = {
   "summary": {
     "estate_total": 70,
     "estate_count": 54,
-    "station_count": 1209,
-    "alert_station_count": 120,
+    "station_count": 1205,
+    "alert_station_count": 119,
     "heavy_rain_estate_count": 0,
     "rain_alert_estate_count": 0,
     "water_alert_estate_count": 54,
-    "critical_count": 69,
-    "rain_station_count": 911,
-    "waterlevel_station_count": 298,
-    "waterlevel_alert_count": 120,
+    "critical_count": 65,
+    "rain_station_count": 908,
+    "waterlevel_station_count": 297,
+    "waterlevel_alert_count": 119,
     "max_rainfall_mm": 6.0,
     "risk_level": "ล้นตลิ่ง",
     "storm_count": 0,
@@ -22559,7 +22489,7 @@ window.IEAT_THAIWATER_DATA = {
     "flood_watch_provinces": [],
     "flood_watch_province_count": 0,
     "flash_flood_24h_area_count": 0,
-    "flash_flood_48h_area_count": 0,
+    "flash_flood_48h_area_count": 1,
     "warning_title": "กรมอุตุนิยมวิทยา | ประกาศเตือนภัยลักษณะอากาศ",
     "warning_summary": "",
     "warning_url": "https://tmd.go.th/warning-and-events/warning-storm"
@@ -22567,30 +22497,12499 @@ window.IEAT_THAIWATER_DATA = {
   "errors": [],
   "coverage": {
     "stations_complete": true,
-    "station_count": 1209,
+    "station_count": 1205,
     "estate_location_source": "ArcGIS geometry in EPSG:4326"
   },
   "flash_flood": {
     "24h": {
       "period": "24h",
       "status": "ok",
-      "date": "2026-12-30",
-      "time": "23:00:00",
+      "date": "2026-12-31",
+      "time": "05:00:00",
       "type": "แผนที่แสดงพื้นที่เสี่ยงน้ำท่วมฉับพลัน (รายตำบล)ใน 24 ชม. ข้างหน้า จากปริมาณฝนสะสมที่สถานีโทรมาตร",
       "areas": [],
       "area_nearby": [],
-      "risk_map": "https://api.hii.or.th/v2/proxy-image/3days_riskmap_30_12_2026.png?1798646878",
+      "risk_map": "https://api.hii.or.th/v2/proxy-image/3days_riskmap_30_12_2026.png?1798668498",
       "source_url": "https://api.hii.or.th/v2/4UQaYnf0Bx4fXPYyCdDRbqHyXH9Ixvd2nVUjaN1cLBY=/warning/flashflood-24h"
     },
     "48h": {
       "period": "48h",
       "status": "ok",
-      "date": "2026-12-30",
-      "time": "23:00:00",
+      "date": "2026-12-31",
+      "time": "05:00:00",
       "type": "พื้นที่เฝ้าระวังพิเศษ ล่วงหน้า 48 ชม. เสี่ยงน้ำท่วมจากฝนตกสะสม",
-      "areas": [],
-      "area_nearby": [],
-      "risk_map": "https://api.hii.or.th/v2/proxy-image/3days_riskmap_30_12_2026.png?1798646890",
+      "areas": [
+        {
+          "geocode": "760806",
+          "tambon": "ต.ห้วยแม่เพรียง",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "หน่วยพิทักษ์อุทยานแห่งชาติแก่งกระจาน 10",
+          "latitude": 12.97823,
+          "longitude": 99.37312,
+          "sum_rainfall_mm": 140.39999999999998,
+          "observed_at": "2026-12-31T03:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.43044,
+                  13.0673
+                ],
+                [
+                  99.43239,
+                  13.06566
+                ],
+                [
+                  99.43586,
+                  13.06652
+                ],
+                [
+                  99.43396,
+                  13.0642
+                ],
+                [
+                  99.43408,
+                  13.06114
+                ],
+                [
+                  99.43682,
+                  13.0598
+                ],
+                [
+                  99.43616,
+                  13.05824
+                ],
+                [
+                  99.43954,
+                  13.05538
+                ],
+                [
+                  99.43868,
+                  13.05002
+                ],
+                [
+                  99.43581,
+                  13.05061
+                ],
+                [
+                  99.43236,
+                  13.04888
+                ],
+                [
+                  99.43198,
+                  13.04758
+                ],
+                [
+                  99.43634,
+                  13.04645
+                ],
+                [
+                  99.4369,
+                  13.0432
+                ],
+                [
+                  99.44056,
+                  13.04476
+                ],
+                [
+                  99.44033,
+                  13.04066
+                ],
+                [
+                  99.44319,
+                  13.03693
+                ],
+                [
+                  99.44841,
+                  13.03712
+                ],
+                [
+                  99.44883,
+                  13.03431
+                ],
+                [
+                  99.44497,
+                  13.03251
+                ],
+                [
+                  99.44706,
+                  13.03045
+                ],
+                [
+                  99.44712,
+                  13.02483
+                ],
+                [
+                  99.44837,
+                  13.02446
+                ],
+                [
+                  99.4504,
+                  13.02637
+                ],
+                [
+                  99.45374,
+                  13.02631
+                ],
+                [
+                  99.45431,
+                  13.02362
+                ],
+                [
+                  99.45739,
+                  13.02039
+                ],
+                [
+                  99.45573,
+                  13.01867
+                ],
+                [
+                  99.45568,
+                  13.01593
+                ],
+                [
+                  99.45846,
+                  13.01546
+                ],
+                [
+                  99.4582,
+                  13.01324
+                ],
+                [
+                  99.46092,
+                  13.00972
+                ],
+                [
+                  99.4642,
+                  13.00964
+                ],
+                [
+                  99.46192,
+                  13.00701
+                ],
+                [
+                  99.46265,
+                  13.00548
+                ],
+                [
+                  99.46586,
+                  13.00484
+                ],
+                [
+                  99.46419,
+                  13.0025
+                ],
+                [
+                  99.46425,
+                  12.99934
+                ],
+                [
+                  99.4598,
+                  13.00026
+                ],
+                [
+                  99.45789,
+                  12.99837
+                ],
+                [
+                  99.45803,
+                  12.99619
+                ],
+                [
+                  99.45522,
+                  12.99428
+                ],
+                [
+                  99.45903,
+                  12.99147
+                ],
+                [
+                  99.46171,
+                  12.99094
+                ],
+                [
+                  99.46246,
+                  12.98692
+                ],
+                [
+                  99.46582,
+                  12.98378
+                ],
+                [
+                  99.46304,
+                  12.98059
+                ],
+                [
+                  99.46916,
+                  12.9777
+                ],
+                [
+                  99.47182,
+                  12.97973
+                ],
+                [
+                  99.4746,
+                  12.97984
+                ],
+                [
+                  99.47464,
+                  12.97798
+                ],
+                [
+                  99.47054,
+                  12.97621
+                ],
+                [
+                  99.4704,
+                  12.97319
+                ],
+                [
+                  99.47419,
+                  12.9755
+                ],
+                [
+                  99.48085,
+                  12.97386
+                ],
+                [
+                  99.48315,
+                  12.97451
+                ],
+                [
+                  99.48429,
+                  12.97011
+                ],
+                [
+                  99.48722,
+                  12.96865
+                ],
+                [
+                  99.48702,
+                  12.96518
+                ],
+                [
+                  99.48368,
+                  12.96564
+                ],
+                [
+                  99.48316,
+                  12.96274
+                ],
+                [
+                  99.48558,
+                  12.96121
+                ],
+                [
+                  99.48284,
+                  12.95765
+                ],
+                [
+                  99.48344,
+                  12.95563
+                ],
+                [
+                  99.48712,
+                  12.95274
+                ],
+                [
+                  99.48669,
+                  12.95175
+                ],
+                [
+                  99.4843,
+                  12.95174
+                ],
+                [
+                  99.4863,
+                  12.94873
+                ],
+                [
+                  99.48326,
+                  12.94731
+                ],
+                [
+                  99.47984,
+                  12.94873
+                ],
+                [
+                  99.47829,
+                  12.94806
+                ],
+                [
+                  99.47787,
+                  12.94582
+                ],
+                [
+                  99.48014,
+                  12.94156
+                ],
+                [
+                  99.47892,
+                  12.939
+                ],
+                [
+                  99.47776,
+                  12.93945
+                ],
+                [
+                  99.47719,
+                  12.94286
+                ],
+                [
+                  99.47049,
+                  12.94431
+                ],
+                [
+                  99.46875,
+                  12.94221
+                ],
+                [
+                  99.47322,
+                  12.93878
+                ],
+                [
+                  99.47374,
+                  12.93624
+                ],
+                [
+                  99.4716,
+                  12.9351
+                ],
+                [
+                  99.46527,
+                  12.93619
+                ],
+                [
+                  99.46563,
+                  12.93542
+                ],
+                [
+                  99.48764,
+                  12.9169
+                ],
+                [
+                  99.49864,
+                  12.91018
+                ],
+                [
+                  99.50309,
+                  12.90845
+                ],
+                [
+                  99.51825,
+                  12.90655
+                ],
+                [
+                  99.52862,
+                  12.89966
+                ],
+                [
+                  99.53695,
+                  12.90121
+                ],
+                [
+                  99.54501,
+                  12.8956
+                ],
+                [
+                  99.55553,
+                  12.87759
+                ],
+                [
+                  99.57837,
+                  12.86023
+                ],
+                [
+                  99.57263,
+                  12.85546
+                ],
+                [
+                  99.56037,
+                  12.84027
+                ],
+                [
+                  99.56323,
+                  12.83235
+                ],
+                [
+                  99.56834,
+                  12.82336
+                ],
+                [
+                  99.5782,
+                  12.8131
+                ],
+                [
+                  99.58558,
+                  12.8031
+                ],
+                [
+                  99.58898,
+                  12.79612
+                ],
+                [
+                  99.59187,
+                  12.79264
+                ],
+                [
+                  99.59766,
+                  12.79002
+                ],
+                [
+                  99.61118,
+                  12.78664
+                ],
+                [
+                  99.62238,
+                  12.78554
+                ],
+                [
+                  99.64475,
+                  12.78789
+                ],
+                [
+                  99.64114,
+                  12.78291
+                ],
+                [
+                  99.64,
+                  12.77906
+                ],
+                [
+                  99.64133,
+                  12.77594
+                ],
+                [
+                  99.64833,
+                  12.76988
+                ],
+                [
+                  99.64781,
+                  12.76321
+                ],
+                [
+                  99.64433,
+                  12.75839
+                ],
+                [
+                  99.63543,
+                  12.75629
+                ],
+                [
+                  99.63309,
+                  12.75363
+                ],
+                [
+                  99.63032,
+                  12.75554
+                ],
+                [
+                  99.62801,
+                  12.75463
+                ],
+                [
+                  99.62526,
+                  12.7561
+                ],
+                [
+                  99.62527,
+                  12.75366
+                ],
+                [
+                  99.62171,
+                  12.75586
+                ],
+                [
+                  99.61719,
+                  12.75474
+                ],
+                [
+                  99.61386,
+                  12.75733
+                ],
+                [
+                  99.61116,
+                  12.75423
+                ],
+                [
+                  99.60687,
+                  12.75177
+                ],
+                [
+                  99.60575,
+                  12.74724
+                ],
+                [
+                  99.60633,
+                  12.74281
+                ],
+                [
+                  99.60513,
+                  12.73942
+                ],
+                [
+                  99.59696,
+                  12.73884
+                ],
+                [
+                  99.58965,
+                  12.73973
+                ],
+                [
+                  99.58419,
+                  12.7421
+                ],
+                [
+                  99.54536,
+                  12.76719
+                ],
+                [
+                  99.53096,
+                  12.75381
+                ],
+                [
+                  99.52851,
+                  12.74959
+                ],
+                [
+                  99.52831,
+                  12.73921
+                ],
+                [
+                  99.52256,
+                  12.73146
+                ],
+                [
+                  99.51492,
+                  12.72602
+                ],
+                [
+                  99.48837,
+                  12.71783
+                ],
+                [
+                  99.4713,
+                  12.70741
+                ],
+                [
+                  99.446,
+                  12.70745
+                ],
+                [
+                  99.43176,
+                  12.70577
+                ],
+                [
+                  99.41485,
+                  12.70152
+                ],
+                [
+                  99.38677,
+                  12.6922
+                ],
+                [
+                  99.37822,
+                  12.69544
+                ],
+                [
+                  99.36644,
+                  12.6959
+                ],
+                [
+                  99.35619,
+                  12.69966
+                ],
+                [
+                  99.35384,
+                  12.69891
+                ],
+                [
+                  99.34984,
+                  12.69514
+                ],
+                [
+                  99.34907,
+                  12.68776
+                ],
+                [
+                  99.34768,
+                  12.6848
+                ],
+                [
+                  99.3369,
+                  12.6777
+                ],
+                [
+                  99.33446,
+                  12.67465
+                ],
+                [
+                  99.33234,
+                  12.66508
+                ],
+                [
+                  99.32548,
+                  12.66705
+                ],
+                [
+                  99.32337,
+                  12.66867
+                ],
+                [
+                  99.31829,
+                  12.66935
+                ],
+                [
+                  99.31332,
+                  12.66689
+                ],
+                [
+                  99.30868,
+                  12.66783
+                ],
+                [
+                  99.3075,
+                  12.671
+                ],
+                [
+                  99.29793,
+                  12.67702
+                ],
+                [
+                  99.29535,
+                  12.67759
+                ],
+                [
+                  99.2959,
+                  12.68145
+                ],
+                [
+                  99.29907,
+                  12.68405
+                ],
+                [
+                  99.30011,
+                  12.68991
+                ],
+                [
+                  99.29407,
+                  12.69717
+                ],
+                [
+                  99.28939,
+                  12.69894
+                ],
+                [
+                  99.29039,
+                  12.70626
+                ],
+                [
+                  99.28851,
+                  12.70994
+                ],
+                [
+                  99.2905,
+                  12.71377
+                ],
+                [
+                  99.28996,
+                  12.71566
+                ],
+                [
+                  99.28432,
+                  12.71535
+                ],
+                [
+                  99.27828,
+                  12.71758
+                ],
+                [
+                  99.2757,
+                  12.72233
+                ],
+                [
+                  99.27143,
+                  12.72526
+                ],
+                [
+                  99.27033,
+                  12.72934
+                ],
+                [
+                  99.26444,
+                  12.72572
+                ],
+                [
+                  99.26006,
+                  12.7262
+                ],
+                [
+                  99.25273,
+                  12.72386
+                ],
+                [
+                  99.24931,
+                  12.72006
+                ],
+                [
+                  99.24455,
+                  12.71989
+                ],
+                [
+                  99.2396,
+                  12.72414
+                ],
+                [
+                  99.23431,
+                  12.73517
+                ],
+                [
+                  99.23439,
+                  12.73795
+                ],
+                [
+                  99.23127,
+                  12.74151
+                ],
+                [
+                  99.22814,
+                  12.74307
+                ],
+                [
+                  99.22762,
+                  12.7442
+                ],
+                [
+                  99.22892,
+                  12.74681
+                ],
+                [
+                  99.23222,
+                  12.7482
+                ],
+                [
+                  99.23401,
+                  12.75173
+                ],
+                [
+                  99.23456,
+                  12.75483
+                ],
+                [
+                  99.23255,
+                  12.77035
+                ],
+                [
+                  99.23466,
+                  12.77796
+                ],
+                [
+                  99.2338,
+                  12.78227
+                ],
+                [
+                  99.23114,
+                  12.78383
+                ],
+                [
+                  99.22828,
+                  12.79113
+                ],
+                [
+                  99.22906,
+                  12.79856
+                ],
+                [
+                  99.22721,
+                  12.80143
+                ],
+                [
+                  99.22475,
+                  12.81121
+                ],
+                [
+                  99.22521,
+                  12.81334
+                ],
+                [
+                  99.22306,
+                  12.81427
+                ],
+                [
+                  99.22273,
+                  12.82373
+                ],
+                [
+                  99.21924,
+                  12.82356
+                ],
+                [
+                  99.21791,
+                  12.82851
+                ],
+                [
+                  99.2116,
+                  12.82634
+                ],
+                [
+                  99.20711,
+                  12.8319
+                ],
+                [
+                  99.20644,
+                  12.83587
+                ],
+                [
+                  99.20435,
+                  12.83874
+                ],
+                [
+                  99.19868,
+                  12.84047
+                ],
+                [
+                  99.19741,
+                  12.8451
+                ],
+                [
+                  99.18961,
+                  12.84591
+                ],
+                [
+                  99.1885,
+                  12.84844
+                ],
+                [
+                  99.18607,
+                  12.85032
+                ],
+                [
+                  99.1873,
+                  12.85572
+                ],
+                [
+                  99.18525,
+                  12.86211
+                ],
+                [
+                  99.18756,
+                  12.86882
+                ],
+                [
+                  99.18739,
+                  12.8772
+                ],
+                [
+                  99.18877,
+                  12.8797
+                ],
+                [
+                  99.18544,
+                  12.88385
+                ],
+                [
+                  99.18242,
+                  12.88482
+                ],
+                [
+                  99.18113,
+                  12.88706
+                ],
+                [
+                  99.18092,
+                  12.88888
+                ],
+                [
+                  99.18356,
+                  12.89285
+                ],
+                [
+                  99.18338,
+                  12.90121
+                ],
+                [
+                  99.18171,
+                  12.90703
+                ],
+                [
+                  99.18312,
+                  12.91021
+                ],
+                [
+                  99.17893,
+                  12.91719
+                ],
+                [
+                  99.17485,
+                  12.9213
+                ],
+                [
+                  99.16594,
+                  12.92477
+                ],
+                [
+                  99.16317,
+                  12.92776
+                ],
+                [
+                  99.1679,
+                  12.93015
+                ],
+                [
+                  99.16829,
+                  12.93303
+                ],
+                [
+                  99.17119,
+                  12.93537
+                ],
+                [
+                  99.17225,
+                  12.94252
+                ],
+                [
+                  99.18469,
+                  12.94466
+                ],
+                [
+                  99.18626,
+                  12.94843
+                ],
+                [
+                  99.18841,
+                  12.94933
+                ],
+                [
+                  99.1886,
+                  12.95184
+                ],
+                [
+                  99.19362,
+                  12.95357
+                ],
+                [
+                  99.19542,
+                  12.95639
+                ],
+                [
+                  99.19542,
+                  12.96018
+                ],
+                [
+                  99.19335,
+                  12.96563
+                ],
+                [
+                  99.18987,
+                  12.96769
+                ],
+                [
+                  99.18718,
+                  12.9763
+                ],
+                [
+                  99.19523,
+                  12.97606
+                ],
+                [
+                  99.19616,
+                  12.97769
+                ],
+                [
+                  99.19815,
+                  12.97823
+                ],
+                [
+                  99.20801,
+                  12.99121
+                ],
+                [
+                  99.2083,
+                  12.99444
+                ],
+                [
+                  99.21009,
+                  12.99535
+                ],
+                [
+                  99.21208,
+                  13.00058
+                ],
+                [
+                  99.2155,
+                  13.00039
+                ],
+                [
+                  99.22014,
+                  13.00506
+                ],
+                [
+                  99.22402,
+                  13.00668
+                ],
+                [
+                  99.22789,
+                  13.00639
+                ],
+                [
+                  99.22773,
+                  13.00843
+                ],
+                [
+                  99.23066,
+                  13.01113
+                ],
+                [
+                  99.23075,
+                  13.01231
+                ],
+                [
+                  99.2297,
+                  13.01213
+                ],
+                [
+                  99.23137,
+                  13.01479
+                ],
+                [
+                  99.23866,
+                  13.01827
+                ],
+                [
+                  99.2395,
+                  13.02016
+                ],
+                [
+                  99.24406,
+                  13.02362
+                ],
+                [
+                  99.2454,
+                  13.02582
+                ],
+                [
+                  99.24569,
+                  13.03017
+                ],
+                [
+                  99.2405,
+                  13.03806
+                ],
+                [
+                  99.24257,
+                  13.03803
+                ],
+                [
+                  99.24997,
+                  13.03413
+                ],
+                [
+                  99.25967,
+                  13.03353
+                ],
+                [
+                  99.26234,
+                  13.03196
+                ],
+                [
+                  99.26681,
+                  13.03139
+                ],
+                [
+                  99.27074,
+                  13.03299
+                ],
+                [
+                  99.27397,
+                  13.03794
+                ],
+                [
+                  99.2756,
+                  13.04315
+                ],
+                [
+                  99.27178,
+                  13.04117
+                ],
+                [
+                  99.27273,
+                  13.04619
+                ],
+                [
+                  99.27155,
+                  13.04666
+                ],
+                [
+                  99.2711,
+                  13.04523
+                ],
+                [
+                  99.2699,
+                  13.04524
+                ],
+                [
+                  99.26881,
+                  13.04773
+                ],
+                [
+                  99.27213,
+                  13.05092
+                ],
+                [
+                  99.26792,
+                  13.05089
+                ],
+                [
+                  99.26128,
+                  13.0541
+                ],
+                [
+                  99.26286,
+                  13.05709
+                ],
+                [
+                  99.26158,
+                  13.05993
+                ],
+                [
+                  99.25801,
+                  13.05982
+                ],
+                [
+                  99.25714,
+                  13.06094
+                ],
+                [
+                  99.25971,
+                  13.06336
+                ],
+                [
+                  99.2543,
+                  13.0687
+                ],
+                [
+                  99.25221,
+                  13.06949
+                ],
+                [
+                  99.25279,
+                  13.07079
+                ],
+                [
+                  99.25521,
+                  13.07165
+                ],
+                [
+                  99.25161,
+                  13.07314
+                ],
+                [
+                  99.25257,
+                  13.07569
+                ],
+                [
+                  99.2519,
+                  13.07724
+                ],
+                [
+                  99.24792,
+                  13.07719
+                ],
+                [
+                  99.24892,
+                  13.07991
+                ],
+                [
+                  99.24634,
+                  13.08314
+                ],
+                [
+                  99.241,
+                  13.085
+                ],
+                [
+                  99.24125,
+                  13.08969
+                ],
+                [
+                  99.24441,
+                  13.09169
+                ],
+                [
+                  99.24853,
+                  13.0909
+                ],
+                [
+                  99.24943,
+                  13.09314
+                ],
+                [
+                  99.25369,
+                  13.09302
+                ],
+                [
+                  99.2552,
+                  13.09744
+                ],
+                [
+                  99.26141,
+                  13.10207
+                ],
+                [
+                  99.27324,
+                  13.10022
+                ],
+                [
+                  99.27718,
+                  13.10626
+                ],
+                [
+                  99.28139,
+                  13.10908
+                ],
+                [
+                  99.29018,
+                  13.11231
+                ],
+                [
+                  99.2905,
+                  13.11404
+                ],
+                [
+                  99.293,
+                  13.115
+                ],
+                [
+                  99.29655,
+                  13.12089
+                ],
+                [
+                  99.3047,
+                  13.1232
+                ],
+                [
+                  99.31153,
+                  13.13041
+                ],
+                [
+                  99.32093,
+                  13.13326
+                ],
+                [
+                  99.3273,
+                  13.13729
+                ],
+                [
+                  99.33065,
+                  13.13672
+                ],
+                [
+                  99.33412,
+                  13.13863
+                ],
+                [
+                  99.33642,
+                  13.14332
+                ],
+                [
+                  99.33901,
+                  13.14334
+                ],
+                [
+                  99.3422,
+                  13.1413
+                ],
+                [
+                  99.3427,
+                  13.13799
+                ],
+                [
+                  99.34599,
+                  13.13494
+                ],
+                [
+                  99.34923,
+                  13.13674
+                ],
+                [
+                  99.35008,
+                  13.13474
+                ],
+                [
+                  99.35224,
+                  13.13538
+                ],
+                [
+                  99.35289,
+                  13.13103
+                ],
+                [
+                  99.35409,
+                  13.13016
+                ],
+                [
+                  99.3558,
+                  13.13086
+                ],
+                [
+                  99.36081,
+                  13.12709
+                ],
+                [
+                  99.3594,
+                  13.12554
+                ],
+                [
+                  99.36476,
+                  13.12181
+                ],
+                [
+                  99.3664,
+                  13.122
+                ],
+                [
+                  99.36691,
+                  13.12013
+                ],
+                [
+                  99.36908,
+                  13.11951
+                ],
+                [
+                  99.37024,
+                  13.1173
+                ],
+                [
+                  99.37168,
+                  13.11792
+                ],
+                [
+                  99.37614,
+                  13.11401
+                ],
+                [
+                  99.37542,
+                  13.11037
+                ],
+                [
+                  99.38003,
+                  13.10923
+                ],
+                [
+                  99.38036,
+                  13.10514
+                ],
+                [
+                  99.38438,
+                  13.10498
+                ],
+                [
+                  99.38434,
+                  13.10354
+                ],
+                [
+                  99.38591,
+                  13.10341
+                ],
+                [
+                  99.3844,
+                  13.10047
+                ],
+                [
+                  99.38762,
+                  13.10034
+                ],
+                [
+                  99.38813,
+                  13.10227
+                ],
+                [
+                  99.38974,
+                  13.10245
+                ],
+                [
+                  99.39107,
+                  13.10103
+                ],
+                [
+                  99.39227,
+                  13.09745
+                ],
+                [
+                  99.39142,
+                  13.09472
+                ],
+                [
+                  99.39286,
+                  13.09327
+                ],
+                [
+                  99.39495,
+                  13.09407
+                ],
+                [
+                  99.39821,
+                  13.08694
+                ],
+                [
+                  99.3974,
+                  13.08442
+                ],
+                [
+                  99.39908,
+                  13.08009
+                ],
+                [
+                  99.39817,
+                  13.07797
+                ],
+                [
+                  99.40158,
+                  13.07628
+                ],
+                [
+                  99.39924,
+                  13.07499
+                ],
+                [
+                  99.39969,
+                  13.07258
+                ],
+                [
+                  99.39816,
+                  13.07041
+                ],
+                [
+                  99.40147,
+                  13.0704
+                ],
+                [
+                  99.40174,
+                  13.0664
+                ],
+                [
+                  99.40535,
+                  13.06849
+                ],
+                [
+                  99.40504,
+                  13.06595
+                ],
+                [
+                  99.40749,
+                  13.06733
+                ],
+                [
+                  99.40955,
+                  13.06572
+                ],
+                [
+                  99.417,
+                  13.0677
+                ],
+                [
+                  99.41717,
+                  13.06982
+                ],
+                [
+                  99.41935,
+                  13.06952
+                ],
+                [
+                  99.4206,
+                  13.07082
+                ],
+                [
+                  99.42311,
+                  13.06912
+                ],
+                [
+                  99.42334,
+                  13.07099
+                ],
+                [
+                  99.42699,
+                  13.06673
+                ],
+                [
+                  99.43044,
+                  13.0673
+                ]
+              ]
+            ]
+          }
+        }
+      ],
+      "area_nearby": [
+        {
+          "geocode": "760801",
+          "tambon": "ต.แก่งกระจาน",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "บ้านแม่คะเมย",
+          "latitude": 12.9996,
+          "longitude": 99.586,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-31T04:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.62483,
+                  13.04015
+                ],
+                [
+                  99.62164,
+                  13.03887
+                ],
+                [
+                  99.62114,
+                  13.03638
+                ],
+                [
+                  99.64127,
+                  13.01688
+                ],
+                [
+                  99.6589,
+                  13.00175
+                ],
+                [
+                  99.65924,
+                  12.99929
+                ],
+                [
+                  99.66328,
+                  12.99352
+                ],
+                [
+                  99.66596,
+                  12.9865
+                ],
+                [
+                  99.66549,
+                  12.97501
+                ],
+                [
+                  99.66376,
+                  12.96931
+                ],
+                [
+                  99.66864,
+                  12.96638
+                ],
+                [
+                  99.67656,
+                  12.96447
+                ],
+                [
+                  99.67912,
+                  12.95816
+                ],
+                [
+                  99.6776,
+                  12.95117
+                ],
+                [
+                  99.68019,
+                  12.94655
+                ],
+                [
+                  99.68126,
+                  12.94132
+                ],
+                [
+                  99.68394,
+                  12.94096
+                ],
+                [
+                  99.68773,
+                  12.93775
+                ],
+                [
+                  99.69247,
+                  12.93585
+                ],
+                [
+                  99.70795,
+                  12.93554
+                ],
+                [
+                  99.70967,
+                  12.93428
+                ],
+                [
+                  99.71735,
+                  12.9257
+                ],
+                [
+                  99.71778,
+                  12.92058
+                ],
+                [
+                  99.72367,
+                  12.90476
+                ],
+                [
+                  99.72342,
+                  12.89999
+                ],
+                [
+                  99.72568,
+                  12.90028
+                ],
+                [
+                  99.72957,
+                  12.89792
+                ],
+                [
+                  99.74055,
+                  12.89571
+                ],
+                [
+                  99.73573,
+                  12.88582
+                ],
+                [
+                  99.7341,
+                  12.87931
+                ],
+                [
+                  99.74173,
+                  12.87177
+                ],
+                [
+                  99.74352,
+                  12.86818
+                ],
+                [
+                  99.75032,
+                  12.86558
+                ],
+                [
+                  99.75144,
+                  12.86416
+                ],
+                [
+                  99.75378,
+                  12.85967
+                ],
+                [
+                  99.7561,
+                  12.84931
+                ],
+                [
+                  99.76173,
+                  12.84259
+                ],
+                [
+                  99.75366,
+                  12.83513
+                ],
+                [
+                  99.75065,
+                  12.83432
+                ],
+                [
+                  99.7497,
+                  12.83503
+                ],
+                [
+                  99.74715,
+                  12.84156
+                ],
+                [
+                  99.7458,
+                  12.84173
+                ],
+                [
+                  99.74335,
+                  12.83816
+                ],
+                [
+                  99.73761,
+                  12.844
+                ],
+                [
+                  99.73365,
+                  12.84428
+                ],
+                [
+                  99.72898,
+                  12.83714
+                ],
+                [
+                  99.72217,
+                  12.83406
+                ],
+                [
+                  99.72351,
+                  12.829
+                ],
+                [
+                  99.72263,
+                  12.82474
+                ],
+                [
+                  99.71956,
+                  12.82329
+                ],
+                [
+                  99.71502,
+                  12.81885
+                ],
+                [
+                  99.7136,
+                  12.81915
+                ],
+                [
+                  99.71279,
+                  12.83224
+                ],
+                [
+                  99.70271,
+                  12.84853
+                ],
+                [
+                  99.6995,
+                  12.85889
+                ],
+                [
+                  99.69927,
+                  12.86387
+                ],
+                [
+                  99.70163,
+                  12.87067
+                ],
+                [
+                  99.69113,
+                  12.87556
+                ],
+                [
+                  99.68608,
+                  12.87938
+                ],
+                [
+                  99.68052,
+                  12.88576
+                ],
+                [
+                  99.67412,
+                  12.88599
+                ],
+                [
+                  99.64954,
+                  12.88126
+                ],
+                [
+                  99.64751,
+                  12.882
+                ],
+                [
+                  99.64593,
+                  12.88527
+                ],
+                [
+                  99.64357,
+                  12.88591
+                ],
+                [
+                  99.63565,
+                  12.8799
+                ],
+                [
+                  99.63094,
+                  12.87952
+                ],
+                [
+                  99.62573,
+                  12.88675
+                ],
+                [
+                  99.61371,
+                  12.89004
+                ],
+                [
+                  99.60252,
+                  12.89559
+                ],
+                [
+                  99.59617,
+                  12.89677
+                ],
+                [
+                  99.58236,
+                  12.89417
+                ],
+                [
+                  99.5694,
+                  12.89905
+                ],
+                [
+                  99.56126,
+                  12.90494
+                ],
+                [
+                  99.55609,
+                  12.90524
+                ],
+                [
+                  99.5521,
+                  12.90832
+                ],
+                [
+                  99.54842,
+                  12.908
+                ],
+                [
+                  99.54461,
+                  12.9091
+                ],
+                [
+                  99.54234,
+                  12.91177
+                ],
+                [
+                  99.54416,
+                  12.91158
+                ],
+                [
+                  99.5452,
+                  12.91432
+                ],
+                [
+                  99.54253,
+                  12.91531
+                ],
+                [
+                  99.54218,
+                  12.91676
+                ],
+                [
+                  99.5395,
+                  12.91459
+                ],
+                [
+                  99.53887,
+                  12.9122
+                ],
+                [
+                  99.53507,
+                  12.90995
+                ],
+                [
+                  99.53535,
+                  12.91257
+                ],
+                [
+                  99.5371,
+                  12.91283
+                ],
+                [
+                  99.53787,
+                  12.9142
+                ],
+                [
+                  99.53474,
+                  12.91618
+                ],
+                [
+                  99.53705,
+                  12.92394
+                ],
+                [
+                  99.53643,
+                  12.92787
+                ],
+                [
+                  99.53366,
+                  12.92824
+                ],
+                [
+                  99.52924,
+                  12.92464
+                ],
+                [
+                  99.52466,
+                  12.92599
+                ],
+                [
+                  99.52417,
+                  12.92687
+                ],
+                [
+                  99.52588,
+                  12.92998
+                ],
+                [
+                  99.52455,
+                  12.9309
+                ],
+                [
+                  99.52037,
+                  12.93013
+                ],
+                [
+                  99.51921,
+                  12.93326
+                ],
+                [
+                  99.51608,
+                  12.93163
+                ],
+                [
+                  99.50759,
+                  12.93375
+                ],
+                [
+                  99.50079,
+                  12.9332
+                ],
+                [
+                  99.49687,
+                  12.94258
+                ],
+                [
+                  99.49166,
+                  12.94388
+                ],
+                [
+                  99.48984,
+                  12.9494
+                ],
+                [
+                  99.4883,
+                  12.95025
+                ],
+                [
+                  99.48633,
+                  12.94913
+                ],
+                [
+                  99.48429,
+                  12.95116
+                ],
+                [
+                  99.48712,
+                  12.95274
+                ],
+                [
+                  99.4829,
+                  12.95704
+                ],
+                [
+                  99.48558,
+                  12.96121
+                ],
+                [
+                  99.48316,
+                  12.96274
+                ],
+                [
+                  99.48357,
+                  12.96535
+                ],
+                [
+                  99.48702,
+                  12.96518
+                ],
+                [
+                  99.48722,
+                  12.96865
+                ],
+                [
+                  99.48429,
+                  12.97011
+                ],
+                [
+                  99.48354,
+                  12.97412
+                ],
+                [
+                  99.47419,
+                  12.9755
+                ],
+                [
+                  99.4704,
+                  12.97319
+                ],
+                [
+                  99.4707,
+                  12.97643
+                ],
+                [
+                  99.4744,
+                  12.97778
+                ],
+                [
+                  99.47504,
+                  12.97927
+                ],
+                [
+                  99.47182,
+                  12.97973
+                ],
+                [
+                  99.46916,
+                  12.9777
+                ],
+                [
+                  99.46362,
+                  12.97984
+                ],
+                [
+                  99.46307,
+                  12.98122
+                ],
+                [
+                  99.46594,
+                  12.98354
+                ],
+                [
+                  99.46246,
+                  12.98692
+                ],
+                [
+                  99.46171,
+                  12.99094
+                ],
+                [
+                  99.45903,
+                  12.99147
+                ],
+                [
+                  99.45522,
+                  12.99428
+                ],
+                [
+                  99.45803,
+                  12.99619
+                ],
+                [
+                  99.45789,
+                  12.99837
+                ],
+                [
+                  99.4598,
+                  13.00026
+                ],
+                [
+                  99.46404,
+                  12.99912
+                ],
+                [
+                  99.46419,
+                  13.0025
+                ],
+                [
+                  99.46592,
+                  13.00434
+                ],
+                [
+                  99.46531,
+                  13.00539
+                ],
+                [
+                  99.46224,
+                  13.00595
+                ],
+                [
+                  99.46208,
+                  13.00757
+                ],
+                [
+                  99.4642,
+                  13.00964
+                ],
+                [
+                  99.46092,
+                  13.00972
+                ],
+                [
+                  99.4582,
+                  13.01324
+                ],
+                [
+                  99.45846,
+                  13.01546
+                ],
+                [
+                  99.45568,
+                  13.01593
+                ],
+                [
+                  99.45585,
+                  13.01798
+                ],
+                [
+                  99.45908,
+                  13.01805
+                ],
+                [
+                  99.46251,
+                  13.02031
+                ],
+                [
+                  99.46503,
+                  13.01789
+                ],
+                [
+                  99.46884,
+                  13.02006
+                ],
+                [
+                  99.46784,
+                  13.02189
+                ],
+                [
+                  99.47065,
+                  13.02499
+                ],
+                [
+                  99.47676,
+                  13.02692
+                ],
+                [
+                  99.4765,
+                  13.03022
+                ],
+                [
+                  99.47841,
+                  13.03072
+                ],
+                [
+                  99.47845,
+                  13.03216
+                ],
+                [
+                  99.48838,
+                  13.03355
+                ],
+                [
+                  99.49683,
+                  13.02998
+                ],
+                [
+                  99.49942,
+                  13.03383
+                ],
+                [
+                  99.50632,
+                  13.03526
+                ],
+                [
+                  99.51014,
+                  13.03771
+                ],
+                [
+                  99.50918,
+                  13.04074
+                ],
+                [
+                  99.51028,
+                  13.04337
+                ],
+                [
+                  99.51457,
+                  13.04749
+                ],
+                [
+                  99.51773,
+                  13.04906
+                ],
+                [
+                  99.52504,
+                  13.04957
+                ],
+                [
+                  99.52781,
+                  13.04724
+                ],
+                [
+                  99.53225,
+                  13.04639
+                ],
+                [
+                  99.53829,
+                  13.05065
+                ],
+                [
+                  99.53976,
+                  13.05407
+                ],
+                [
+                  99.55158,
+                  13.06107
+                ],
+                [
+                  99.55775,
+                  13.06263
+                ],
+                [
+                  99.56018,
+                  13.06191
+                ],
+                [
+                  99.56031,
+                  13.05586
+                ],
+                [
+                  99.56233,
+                  13.05198
+                ],
+                [
+                  99.55938,
+                  13.04772
+                ],
+                [
+                  99.56467,
+                  13.04611
+                ],
+                [
+                  99.56885,
+                  13.04283
+                ],
+                [
+                  99.56845,
+                  13.03987
+                ],
+                [
+                  99.57142,
+                  13.03924
+                ],
+                [
+                  99.56889,
+                  13.03486
+                ],
+                [
+                  99.57214,
+                  13.03174
+                ],
+                [
+                  99.57186,
+                  13.02819
+                ],
+                [
+                  99.57281,
+                  13.02728
+                ],
+                [
+                  99.57382,
+                  13.02704
+                ],
+                [
+                  99.57498,
+                  13.0325
+                ],
+                [
+                  99.57808,
+                  13.03296
+                ],
+                [
+                  99.57839,
+                  13.03907
+                ],
+                [
+                  99.58193,
+                  13.04076
+                ],
+                [
+                  99.58611,
+                  13.04729
+                ],
+                [
+                  99.5965,
+                  13.05226
+                ],
+                [
+                  99.59591,
+                  13.05513
+                ],
+                [
+                  99.60048,
+                  13.05714
+                ],
+                [
+                  99.60121,
+                  13.06141
+                ],
+                [
+                  99.60704,
+                  13.06607
+                ],
+                [
+                  99.60963,
+                  13.06541
+                ],
+                [
+                  99.61129,
+                  13.06039
+                ],
+                [
+                  99.61481,
+                  13.05785
+                ],
+                [
+                  99.615,
+                  13.05119
+                ],
+                [
+                  99.61962,
+                  13.04904
+                ],
+                [
+                  99.62069,
+                  13.04512
+                ],
+                [
+                  99.6248,
+                  13.04252
+                ],
+                [
+                  99.62483,
+                  13.04015
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "geocode": "760801",
+          "tambon": "ต.แก่งกระจาน",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "บ้านหนองเกตุ",
+          "latitude": 12.948548,
+          "longitude": 99.669796,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-31T03:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.62483,
+                  13.04015
+                ],
+                [
+                  99.62164,
+                  13.03887
+                ],
+                [
+                  99.62114,
+                  13.03638
+                ],
+                [
+                  99.64127,
+                  13.01688
+                ],
+                [
+                  99.6589,
+                  13.00175
+                ],
+                [
+                  99.65924,
+                  12.99929
+                ],
+                [
+                  99.66328,
+                  12.99352
+                ],
+                [
+                  99.66596,
+                  12.9865
+                ],
+                [
+                  99.66549,
+                  12.97501
+                ],
+                [
+                  99.66376,
+                  12.96931
+                ],
+                [
+                  99.66864,
+                  12.96638
+                ],
+                [
+                  99.67656,
+                  12.96447
+                ],
+                [
+                  99.67912,
+                  12.95816
+                ],
+                [
+                  99.6776,
+                  12.95117
+                ],
+                [
+                  99.68019,
+                  12.94655
+                ],
+                [
+                  99.68126,
+                  12.94132
+                ],
+                [
+                  99.68394,
+                  12.94096
+                ],
+                [
+                  99.68773,
+                  12.93775
+                ],
+                [
+                  99.69247,
+                  12.93585
+                ],
+                [
+                  99.70795,
+                  12.93554
+                ],
+                [
+                  99.70967,
+                  12.93428
+                ],
+                [
+                  99.71735,
+                  12.9257
+                ],
+                [
+                  99.71778,
+                  12.92058
+                ],
+                [
+                  99.72367,
+                  12.90476
+                ],
+                [
+                  99.72342,
+                  12.89999
+                ],
+                [
+                  99.72568,
+                  12.90028
+                ],
+                [
+                  99.72957,
+                  12.89792
+                ],
+                [
+                  99.74055,
+                  12.89571
+                ],
+                [
+                  99.73573,
+                  12.88582
+                ],
+                [
+                  99.7341,
+                  12.87931
+                ],
+                [
+                  99.74173,
+                  12.87177
+                ],
+                [
+                  99.74352,
+                  12.86818
+                ],
+                [
+                  99.75032,
+                  12.86558
+                ],
+                [
+                  99.75144,
+                  12.86416
+                ],
+                [
+                  99.75378,
+                  12.85967
+                ],
+                [
+                  99.7561,
+                  12.84931
+                ],
+                [
+                  99.76173,
+                  12.84259
+                ],
+                [
+                  99.75366,
+                  12.83513
+                ],
+                [
+                  99.75065,
+                  12.83432
+                ],
+                [
+                  99.7497,
+                  12.83503
+                ],
+                [
+                  99.74715,
+                  12.84156
+                ],
+                [
+                  99.7458,
+                  12.84173
+                ],
+                [
+                  99.74335,
+                  12.83816
+                ],
+                [
+                  99.73761,
+                  12.844
+                ],
+                [
+                  99.73365,
+                  12.84428
+                ],
+                [
+                  99.72898,
+                  12.83714
+                ],
+                [
+                  99.72217,
+                  12.83406
+                ],
+                [
+                  99.72351,
+                  12.829
+                ],
+                [
+                  99.72263,
+                  12.82474
+                ],
+                [
+                  99.71956,
+                  12.82329
+                ],
+                [
+                  99.71502,
+                  12.81885
+                ],
+                [
+                  99.7136,
+                  12.81915
+                ],
+                [
+                  99.71279,
+                  12.83224
+                ],
+                [
+                  99.70271,
+                  12.84853
+                ],
+                [
+                  99.6995,
+                  12.85889
+                ],
+                [
+                  99.69927,
+                  12.86387
+                ],
+                [
+                  99.70163,
+                  12.87067
+                ],
+                [
+                  99.69113,
+                  12.87556
+                ],
+                [
+                  99.68608,
+                  12.87938
+                ],
+                [
+                  99.68052,
+                  12.88576
+                ],
+                [
+                  99.67412,
+                  12.88599
+                ],
+                [
+                  99.64954,
+                  12.88126
+                ],
+                [
+                  99.64751,
+                  12.882
+                ],
+                [
+                  99.64593,
+                  12.88527
+                ],
+                [
+                  99.64357,
+                  12.88591
+                ],
+                [
+                  99.63565,
+                  12.8799
+                ],
+                [
+                  99.63094,
+                  12.87952
+                ],
+                [
+                  99.62573,
+                  12.88675
+                ],
+                [
+                  99.61371,
+                  12.89004
+                ],
+                [
+                  99.60252,
+                  12.89559
+                ],
+                [
+                  99.59617,
+                  12.89677
+                ],
+                [
+                  99.58236,
+                  12.89417
+                ],
+                [
+                  99.5694,
+                  12.89905
+                ],
+                [
+                  99.56126,
+                  12.90494
+                ],
+                [
+                  99.55609,
+                  12.90524
+                ],
+                [
+                  99.5521,
+                  12.90832
+                ],
+                [
+                  99.54842,
+                  12.908
+                ],
+                [
+                  99.54461,
+                  12.9091
+                ],
+                [
+                  99.54234,
+                  12.91177
+                ],
+                [
+                  99.54416,
+                  12.91158
+                ],
+                [
+                  99.5452,
+                  12.91432
+                ],
+                [
+                  99.54253,
+                  12.91531
+                ],
+                [
+                  99.54218,
+                  12.91676
+                ],
+                [
+                  99.5395,
+                  12.91459
+                ],
+                [
+                  99.53887,
+                  12.9122
+                ],
+                [
+                  99.53507,
+                  12.90995
+                ],
+                [
+                  99.53535,
+                  12.91257
+                ],
+                [
+                  99.5371,
+                  12.91283
+                ],
+                [
+                  99.53787,
+                  12.9142
+                ],
+                [
+                  99.53474,
+                  12.91618
+                ],
+                [
+                  99.53705,
+                  12.92394
+                ],
+                [
+                  99.53643,
+                  12.92787
+                ],
+                [
+                  99.53366,
+                  12.92824
+                ],
+                [
+                  99.52924,
+                  12.92464
+                ],
+                [
+                  99.52466,
+                  12.92599
+                ],
+                [
+                  99.52417,
+                  12.92687
+                ],
+                [
+                  99.52588,
+                  12.92998
+                ],
+                [
+                  99.52455,
+                  12.9309
+                ],
+                [
+                  99.52037,
+                  12.93013
+                ],
+                [
+                  99.51921,
+                  12.93326
+                ],
+                [
+                  99.51608,
+                  12.93163
+                ],
+                [
+                  99.50759,
+                  12.93375
+                ],
+                [
+                  99.50079,
+                  12.9332
+                ],
+                [
+                  99.49687,
+                  12.94258
+                ],
+                [
+                  99.49166,
+                  12.94388
+                ],
+                [
+                  99.48984,
+                  12.9494
+                ],
+                [
+                  99.4883,
+                  12.95025
+                ],
+                [
+                  99.48633,
+                  12.94913
+                ],
+                [
+                  99.48429,
+                  12.95116
+                ],
+                [
+                  99.48712,
+                  12.95274
+                ],
+                [
+                  99.4829,
+                  12.95704
+                ],
+                [
+                  99.48558,
+                  12.96121
+                ],
+                [
+                  99.48316,
+                  12.96274
+                ],
+                [
+                  99.48357,
+                  12.96535
+                ],
+                [
+                  99.48702,
+                  12.96518
+                ],
+                [
+                  99.48722,
+                  12.96865
+                ],
+                [
+                  99.48429,
+                  12.97011
+                ],
+                [
+                  99.48354,
+                  12.97412
+                ],
+                [
+                  99.47419,
+                  12.9755
+                ],
+                [
+                  99.4704,
+                  12.97319
+                ],
+                [
+                  99.4707,
+                  12.97643
+                ],
+                [
+                  99.4744,
+                  12.97778
+                ],
+                [
+                  99.47504,
+                  12.97927
+                ],
+                [
+                  99.47182,
+                  12.97973
+                ],
+                [
+                  99.46916,
+                  12.9777
+                ],
+                [
+                  99.46362,
+                  12.97984
+                ],
+                [
+                  99.46307,
+                  12.98122
+                ],
+                [
+                  99.46594,
+                  12.98354
+                ],
+                [
+                  99.46246,
+                  12.98692
+                ],
+                [
+                  99.46171,
+                  12.99094
+                ],
+                [
+                  99.45903,
+                  12.99147
+                ],
+                [
+                  99.45522,
+                  12.99428
+                ],
+                [
+                  99.45803,
+                  12.99619
+                ],
+                [
+                  99.45789,
+                  12.99837
+                ],
+                [
+                  99.4598,
+                  13.00026
+                ],
+                [
+                  99.46404,
+                  12.99912
+                ],
+                [
+                  99.46419,
+                  13.0025
+                ],
+                [
+                  99.46592,
+                  13.00434
+                ],
+                [
+                  99.46531,
+                  13.00539
+                ],
+                [
+                  99.46224,
+                  13.00595
+                ],
+                [
+                  99.46208,
+                  13.00757
+                ],
+                [
+                  99.4642,
+                  13.00964
+                ],
+                [
+                  99.46092,
+                  13.00972
+                ],
+                [
+                  99.4582,
+                  13.01324
+                ],
+                [
+                  99.45846,
+                  13.01546
+                ],
+                [
+                  99.45568,
+                  13.01593
+                ],
+                [
+                  99.45585,
+                  13.01798
+                ],
+                [
+                  99.45908,
+                  13.01805
+                ],
+                [
+                  99.46251,
+                  13.02031
+                ],
+                [
+                  99.46503,
+                  13.01789
+                ],
+                [
+                  99.46884,
+                  13.02006
+                ],
+                [
+                  99.46784,
+                  13.02189
+                ],
+                [
+                  99.47065,
+                  13.02499
+                ],
+                [
+                  99.47676,
+                  13.02692
+                ],
+                [
+                  99.4765,
+                  13.03022
+                ],
+                [
+                  99.47841,
+                  13.03072
+                ],
+                [
+                  99.47845,
+                  13.03216
+                ],
+                [
+                  99.48838,
+                  13.03355
+                ],
+                [
+                  99.49683,
+                  13.02998
+                ],
+                [
+                  99.49942,
+                  13.03383
+                ],
+                [
+                  99.50632,
+                  13.03526
+                ],
+                [
+                  99.51014,
+                  13.03771
+                ],
+                [
+                  99.50918,
+                  13.04074
+                ],
+                [
+                  99.51028,
+                  13.04337
+                ],
+                [
+                  99.51457,
+                  13.04749
+                ],
+                [
+                  99.51773,
+                  13.04906
+                ],
+                [
+                  99.52504,
+                  13.04957
+                ],
+                [
+                  99.52781,
+                  13.04724
+                ],
+                [
+                  99.53225,
+                  13.04639
+                ],
+                [
+                  99.53829,
+                  13.05065
+                ],
+                [
+                  99.53976,
+                  13.05407
+                ],
+                [
+                  99.55158,
+                  13.06107
+                ],
+                [
+                  99.55775,
+                  13.06263
+                ],
+                [
+                  99.56018,
+                  13.06191
+                ],
+                [
+                  99.56031,
+                  13.05586
+                ],
+                [
+                  99.56233,
+                  13.05198
+                ],
+                [
+                  99.55938,
+                  13.04772
+                ],
+                [
+                  99.56467,
+                  13.04611
+                ],
+                [
+                  99.56885,
+                  13.04283
+                ],
+                [
+                  99.56845,
+                  13.03987
+                ],
+                [
+                  99.57142,
+                  13.03924
+                ],
+                [
+                  99.56889,
+                  13.03486
+                ],
+                [
+                  99.57214,
+                  13.03174
+                ],
+                [
+                  99.57186,
+                  13.02819
+                ],
+                [
+                  99.57281,
+                  13.02728
+                ],
+                [
+                  99.57382,
+                  13.02704
+                ],
+                [
+                  99.57498,
+                  13.0325
+                ],
+                [
+                  99.57808,
+                  13.03296
+                ],
+                [
+                  99.57839,
+                  13.03907
+                ],
+                [
+                  99.58193,
+                  13.04076
+                ],
+                [
+                  99.58611,
+                  13.04729
+                ],
+                [
+                  99.5965,
+                  13.05226
+                ],
+                [
+                  99.59591,
+                  13.05513
+                ],
+                [
+                  99.60048,
+                  13.05714
+                ],
+                [
+                  99.60121,
+                  13.06141
+                ],
+                [
+                  99.60704,
+                  13.06607
+                ],
+                [
+                  99.60963,
+                  13.06541
+                ],
+                [
+                  99.61129,
+                  13.06039
+                ],
+                [
+                  99.61481,
+                  13.05785
+                ],
+                [
+                  99.615,
+                  13.05119
+                ],
+                [
+                  99.61962,
+                  13.04904
+                ],
+                [
+                  99.62069,
+                  13.04512
+                ],
+                [
+                  99.6248,
+                  13.04252
+                ],
+                [
+                  99.62483,
+                  13.04015
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "geocode": "760801",
+          "tambon": "ต.แก่งกระจาน",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "บ้านแม่คะเมย",
+          "latitude": 12.999495,
+          "longitude": 99.586067,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-31T03:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.62483,
+                  13.04015
+                ],
+                [
+                  99.62164,
+                  13.03887
+                ],
+                [
+                  99.62114,
+                  13.03638
+                ],
+                [
+                  99.64127,
+                  13.01688
+                ],
+                [
+                  99.6589,
+                  13.00175
+                ],
+                [
+                  99.65924,
+                  12.99929
+                ],
+                [
+                  99.66328,
+                  12.99352
+                ],
+                [
+                  99.66596,
+                  12.9865
+                ],
+                [
+                  99.66549,
+                  12.97501
+                ],
+                [
+                  99.66376,
+                  12.96931
+                ],
+                [
+                  99.66864,
+                  12.96638
+                ],
+                [
+                  99.67656,
+                  12.96447
+                ],
+                [
+                  99.67912,
+                  12.95816
+                ],
+                [
+                  99.6776,
+                  12.95117
+                ],
+                [
+                  99.68019,
+                  12.94655
+                ],
+                [
+                  99.68126,
+                  12.94132
+                ],
+                [
+                  99.68394,
+                  12.94096
+                ],
+                [
+                  99.68773,
+                  12.93775
+                ],
+                [
+                  99.69247,
+                  12.93585
+                ],
+                [
+                  99.70795,
+                  12.93554
+                ],
+                [
+                  99.70967,
+                  12.93428
+                ],
+                [
+                  99.71735,
+                  12.9257
+                ],
+                [
+                  99.71778,
+                  12.92058
+                ],
+                [
+                  99.72367,
+                  12.90476
+                ],
+                [
+                  99.72342,
+                  12.89999
+                ],
+                [
+                  99.72568,
+                  12.90028
+                ],
+                [
+                  99.72957,
+                  12.89792
+                ],
+                [
+                  99.74055,
+                  12.89571
+                ],
+                [
+                  99.73573,
+                  12.88582
+                ],
+                [
+                  99.7341,
+                  12.87931
+                ],
+                [
+                  99.74173,
+                  12.87177
+                ],
+                [
+                  99.74352,
+                  12.86818
+                ],
+                [
+                  99.75032,
+                  12.86558
+                ],
+                [
+                  99.75144,
+                  12.86416
+                ],
+                [
+                  99.75378,
+                  12.85967
+                ],
+                [
+                  99.7561,
+                  12.84931
+                ],
+                [
+                  99.76173,
+                  12.84259
+                ],
+                [
+                  99.75366,
+                  12.83513
+                ],
+                [
+                  99.75065,
+                  12.83432
+                ],
+                [
+                  99.7497,
+                  12.83503
+                ],
+                [
+                  99.74715,
+                  12.84156
+                ],
+                [
+                  99.7458,
+                  12.84173
+                ],
+                [
+                  99.74335,
+                  12.83816
+                ],
+                [
+                  99.73761,
+                  12.844
+                ],
+                [
+                  99.73365,
+                  12.84428
+                ],
+                [
+                  99.72898,
+                  12.83714
+                ],
+                [
+                  99.72217,
+                  12.83406
+                ],
+                [
+                  99.72351,
+                  12.829
+                ],
+                [
+                  99.72263,
+                  12.82474
+                ],
+                [
+                  99.71956,
+                  12.82329
+                ],
+                [
+                  99.71502,
+                  12.81885
+                ],
+                [
+                  99.7136,
+                  12.81915
+                ],
+                [
+                  99.71279,
+                  12.83224
+                ],
+                [
+                  99.70271,
+                  12.84853
+                ],
+                [
+                  99.6995,
+                  12.85889
+                ],
+                [
+                  99.69927,
+                  12.86387
+                ],
+                [
+                  99.70163,
+                  12.87067
+                ],
+                [
+                  99.69113,
+                  12.87556
+                ],
+                [
+                  99.68608,
+                  12.87938
+                ],
+                [
+                  99.68052,
+                  12.88576
+                ],
+                [
+                  99.67412,
+                  12.88599
+                ],
+                [
+                  99.64954,
+                  12.88126
+                ],
+                [
+                  99.64751,
+                  12.882
+                ],
+                [
+                  99.64593,
+                  12.88527
+                ],
+                [
+                  99.64357,
+                  12.88591
+                ],
+                [
+                  99.63565,
+                  12.8799
+                ],
+                [
+                  99.63094,
+                  12.87952
+                ],
+                [
+                  99.62573,
+                  12.88675
+                ],
+                [
+                  99.61371,
+                  12.89004
+                ],
+                [
+                  99.60252,
+                  12.89559
+                ],
+                [
+                  99.59617,
+                  12.89677
+                ],
+                [
+                  99.58236,
+                  12.89417
+                ],
+                [
+                  99.5694,
+                  12.89905
+                ],
+                [
+                  99.56126,
+                  12.90494
+                ],
+                [
+                  99.55609,
+                  12.90524
+                ],
+                [
+                  99.5521,
+                  12.90832
+                ],
+                [
+                  99.54842,
+                  12.908
+                ],
+                [
+                  99.54461,
+                  12.9091
+                ],
+                [
+                  99.54234,
+                  12.91177
+                ],
+                [
+                  99.54416,
+                  12.91158
+                ],
+                [
+                  99.5452,
+                  12.91432
+                ],
+                [
+                  99.54253,
+                  12.91531
+                ],
+                [
+                  99.54218,
+                  12.91676
+                ],
+                [
+                  99.5395,
+                  12.91459
+                ],
+                [
+                  99.53887,
+                  12.9122
+                ],
+                [
+                  99.53507,
+                  12.90995
+                ],
+                [
+                  99.53535,
+                  12.91257
+                ],
+                [
+                  99.5371,
+                  12.91283
+                ],
+                [
+                  99.53787,
+                  12.9142
+                ],
+                [
+                  99.53474,
+                  12.91618
+                ],
+                [
+                  99.53705,
+                  12.92394
+                ],
+                [
+                  99.53643,
+                  12.92787
+                ],
+                [
+                  99.53366,
+                  12.92824
+                ],
+                [
+                  99.52924,
+                  12.92464
+                ],
+                [
+                  99.52466,
+                  12.92599
+                ],
+                [
+                  99.52417,
+                  12.92687
+                ],
+                [
+                  99.52588,
+                  12.92998
+                ],
+                [
+                  99.52455,
+                  12.9309
+                ],
+                [
+                  99.52037,
+                  12.93013
+                ],
+                [
+                  99.51921,
+                  12.93326
+                ],
+                [
+                  99.51608,
+                  12.93163
+                ],
+                [
+                  99.50759,
+                  12.93375
+                ],
+                [
+                  99.50079,
+                  12.9332
+                ],
+                [
+                  99.49687,
+                  12.94258
+                ],
+                [
+                  99.49166,
+                  12.94388
+                ],
+                [
+                  99.48984,
+                  12.9494
+                ],
+                [
+                  99.4883,
+                  12.95025
+                ],
+                [
+                  99.48633,
+                  12.94913
+                ],
+                [
+                  99.48429,
+                  12.95116
+                ],
+                [
+                  99.48712,
+                  12.95274
+                ],
+                [
+                  99.4829,
+                  12.95704
+                ],
+                [
+                  99.48558,
+                  12.96121
+                ],
+                [
+                  99.48316,
+                  12.96274
+                ],
+                [
+                  99.48357,
+                  12.96535
+                ],
+                [
+                  99.48702,
+                  12.96518
+                ],
+                [
+                  99.48722,
+                  12.96865
+                ],
+                [
+                  99.48429,
+                  12.97011
+                ],
+                [
+                  99.48354,
+                  12.97412
+                ],
+                [
+                  99.47419,
+                  12.9755
+                ],
+                [
+                  99.4704,
+                  12.97319
+                ],
+                [
+                  99.4707,
+                  12.97643
+                ],
+                [
+                  99.4744,
+                  12.97778
+                ],
+                [
+                  99.47504,
+                  12.97927
+                ],
+                [
+                  99.47182,
+                  12.97973
+                ],
+                [
+                  99.46916,
+                  12.9777
+                ],
+                [
+                  99.46362,
+                  12.97984
+                ],
+                [
+                  99.46307,
+                  12.98122
+                ],
+                [
+                  99.46594,
+                  12.98354
+                ],
+                [
+                  99.46246,
+                  12.98692
+                ],
+                [
+                  99.46171,
+                  12.99094
+                ],
+                [
+                  99.45903,
+                  12.99147
+                ],
+                [
+                  99.45522,
+                  12.99428
+                ],
+                [
+                  99.45803,
+                  12.99619
+                ],
+                [
+                  99.45789,
+                  12.99837
+                ],
+                [
+                  99.4598,
+                  13.00026
+                ],
+                [
+                  99.46404,
+                  12.99912
+                ],
+                [
+                  99.46419,
+                  13.0025
+                ],
+                [
+                  99.46592,
+                  13.00434
+                ],
+                [
+                  99.46531,
+                  13.00539
+                ],
+                [
+                  99.46224,
+                  13.00595
+                ],
+                [
+                  99.46208,
+                  13.00757
+                ],
+                [
+                  99.4642,
+                  13.00964
+                ],
+                [
+                  99.46092,
+                  13.00972
+                ],
+                [
+                  99.4582,
+                  13.01324
+                ],
+                [
+                  99.45846,
+                  13.01546
+                ],
+                [
+                  99.45568,
+                  13.01593
+                ],
+                [
+                  99.45585,
+                  13.01798
+                ],
+                [
+                  99.45908,
+                  13.01805
+                ],
+                [
+                  99.46251,
+                  13.02031
+                ],
+                [
+                  99.46503,
+                  13.01789
+                ],
+                [
+                  99.46884,
+                  13.02006
+                ],
+                [
+                  99.46784,
+                  13.02189
+                ],
+                [
+                  99.47065,
+                  13.02499
+                ],
+                [
+                  99.47676,
+                  13.02692
+                ],
+                [
+                  99.4765,
+                  13.03022
+                ],
+                [
+                  99.47841,
+                  13.03072
+                ],
+                [
+                  99.47845,
+                  13.03216
+                ],
+                [
+                  99.48838,
+                  13.03355
+                ],
+                [
+                  99.49683,
+                  13.02998
+                ],
+                [
+                  99.49942,
+                  13.03383
+                ],
+                [
+                  99.50632,
+                  13.03526
+                ],
+                [
+                  99.51014,
+                  13.03771
+                ],
+                [
+                  99.50918,
+                  13.04074
+                ],
+                [
+                  99.51028,
+                  13.04337
+                ],
+                [
+                  99.51457,
+                  13.04749
+                ],
+                [
+                  99.51773,
+                  13.04906
+                ],
+                [
+                  99.52504,
+                  13.04957
+                ],
+                [
+                  99.52781,
+                  13.04724
+                ],
+                [
+                  99.53225,
+                  13.04639
+                ],
+                [
+                  99.53829,
+                  13.05065
+                ],
+                [
+                  99.53976,
+                  13.05407
+                ],
+                [
+                  99.55158,
+                  13.06107
+                ],
+                [
+                  99.55775,
+                  13.06263
+                ],
+                [
+                  99.56018,
+                  13.06191
+                ],
+                [
+                  99.56031,
+                  13.05586
+                ],
+                [
+                  99.56233,
+                  13.05198
+                ],
+                [
+                  99.55938,
+                  13.04772
+                ],
+                [
+                  99.56467,
+                  13.04611
+                ],
+                [
+                  99.56885,
+                  13.04283
+                ],
+                [
+                  99.56845,
+                  13.03987
+                ],
+                [
+                  99.57142,
+                  13.03924
+                ],
+                [
+                  99.56889,
+                  13.03486
+                ],
+                [
+                  99.57214,
+                  13.03174
+                ],
+                [
+                  99.57186,
+                  13.02819
+                ],
+                [
+                  99.57281,
+                  13.02728
+                ],
+                [
+                  99.57382,
+                  13.02704
+                ],
+                [
+                  99.57498,
+                  13.0325
+                ],
+                [
+                  99.57808,
+                  13.03296
+                ],
+                [
+                  99.57839,
+                  13.03907
+                ],
+                [
+                  99.58193,
+                  13.04076
+                ],
+                [
+                  99.58611,
+                  13.04729
+                ],
+                [
+                  99.5965,
+                  13.05226
+                ],
+                [
+                  99.59591,
+                  13.05513
+                ],
+                [
+                  99.60048,
+                  13.05714
+                ],
+                [
+                  99.60121,
+                  13.06141
+                ],
+                [
+                  99.60704,
+                  13.06607
+                ],
+                [
+                  99.60963,
+                  13.06541
+                ],
+                [
+                  99.61129,
+                  13.06039
+                ],
+                [
+                  99.61481,
+                  13.05785
+                ],
+                [
+                  99.615,
+                  13.05119
+                ],
+                [
+                  99.61962,
+                  13.04904
+                ],
+                [
+                  99.62069,
+                  13.04512
+                ],
+                [
+                  99.6248,
+                  13.04252
+                ],
+                [
+                  99.62483,
+                  13.04015
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "geocode": "760801",
+          "tambon": "ต.แก่งกระจาน",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "วัดคะเมยกาญจนผลาราม",
+          "latitude": 13.00169,
+          "longitude": 99.5863,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-31T04:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.62483,
+                  13.04015
+                ],
+                [
+                  99.62164,
+                  13.03887
+                ],
+                [
+                  99.62114,
+                  13.03638
+                ],
+                [
+                  99.64127,
+                  13.01688
+                ],
+                [
+                  99.6589,
+                  13.00175
+                ],
+                [
+                  99.65924,
+                  12.99929
+                ],
+                [
+                  99.66328,
+                  12.99352
+                ],
+                [
+                  99.66596,
+                  12.9865
+                ],
+                [
+                  99.66549,
+                  12.97501
+                ],
+                [
+                  99.66376,
+                  12.96931
+                ],
+                [
+                  99.66864,
+                  12.96638
+                ],
+                [
+                  99.67656,
+                  12.96447
+                ],
+                [
+                  99.67912,
+                  12.95816
+                ],
+                [
+                  99.6776,
+                  12.95117
+                ],
+                [
+                  99.68019,
+                  12.94655
+                ],
+                [
+                  99.68126,
+                  12.94132
+                ],
+                [
+                  99.68394,
+                  12.94096
+                ],
+                [
+                  99.68773,
+                  12.93775
+                ],
+                [
+                  99.69247,
+                  12.93585
+                ],
+                [
+                  99.70795,
+                  12.93554
+                ],
+                [
+                  99.70967,
+                  12.93428
+                ],
+                [
+                  99.71735,
+                  12.9257
+                ],
+                [
+                  99.71778,
+                  12.92058
+                ],
+                [
+                  99.72367,
+                  12.90476
+                ],
+                [
+                  99.72342,
+                  12.89999
+                ],
+                [
+                  99.72568,
+                  12.90028
+                ],
+                [
+                  99.72957,
+                  12.89792
+                ],
+                [
+                  99.74055,
+                  12.89571
+                ],
+                [
+                  99.73573,
+                  12.88582
+                ],
+                [
+                  99.7341,
+                  12.87931
+                ],
+                [
+                  99.74173,
+                  12.87177
+                ],
+                [
+                  99.74352,
+                  12.86818
+                ],
+                [
+                  99.75032,
+                  12.86558
+                ],
+                [
+                  99.75144,
+                  12.86416
+                ],
+                [
+                  99.75378,
+                  12.85967
+                ],
+                [
+                  99.7561,
+                  12.84931
+                ],
+                [
+                  99.76173,
+                  12.84259
+                ],
+                [
+                  99.75366,
+                  12.83513
+                ],
+                [
+                  99.75065,
+                  12.83432
+                ],
+                [
+                  99.7497,
+                  12.83503
+                ],
+                [
+                  99.74715,
+                  12.84156
+                ],
+                [
+                  99.7458,
+                  12.84173
+                ],
+                [
+                  99.74335,
+                  12.83816
+                ],
+                [
+                  99.73761,
+                  12.844
+                ],
+                [
+                  99.73365,
+                  12.84428
+                ],
+                [
+                  99.72898,
+                  12.83714
+                ],
+                [
+                  99.72217,
+                  12.83406
+                ],
+                [
+                  99.72351,
+                  12.829
+                ],
+                [
+                  99.72263,
+                  12.82474
+                ],
+                [
+                  99.71956,
+                  12.82329
+                ],
+                [
+                  99.71502,
+                  12.81885
+                ],
+                [
+                  99.7136,
+                  12.81915
+                ],
+                [
+                  99.71279,
+                  12.83224
+                ],
+                [
+                  99.70271,
+                  12.84853
+                ],
+                [
+                  99.6995,
+                  12.85889
+                ],
+                [
+                  99.69927,
+                  12.86387
+                ],
+                [
+                  99.70163,
+                  12.87067
+                ],
+                [
+                  99.69113,
+                  12.87556
+                ],
+                [
+                  99.68608,
+                  12.87938
+                ],
+                [
+                  99.68052,
+                  12.88576
+                ],
+                [
+                  99.67412,
+                  12.88599
+                ],
+                [
+                  99.64954,
+                  12.88126
+                ],
+                [
+                  99.64751,
+                  12.882
+                ],
+                [
+                  99.64593,
+                  12.88527
+                ],
+                [
+                  99.64357,
+                  12.88591
+                ],
+                [
+                  99.63565,
+                  12.8799
+                ],
+                [
+                  99.63094,
+                  12.87952
+                ],
+                [
+                  99.62573,
+                  12.88675
+                ],
+                [
+                  99.61371,
+                  12.89004
+                ],
+                [
+                  99.60252,
+                  12.89559
+                ],
+                [
+                  99.59617,
+                  12.89677
+                ],
+                [
+                  99.58236,
+                  12.89417
+                ],
+                [
+                  99.5694,
+                  12.89905
+                ],
+                [
+                  99.56126,
+                  12.90494
+                ],
+                [
+                  99.55609,
+                  12.90524
+                ],
+                [
+                  99.5521,
+                  12.90832
+                ],
+                [
+                  99.54842,
+                  12.908
+                ],
+                [
+                  99.54461,
+                  12.9091
+                ],
+                [
+                  99.54234,
+                  12.91177
+                ],
+                [
+                  99.54416,
+                  12.91158
+                ],
+                [
+                  99.5452,
+                  12.91432
+                ],
+                [
+                  99.54253,
+                  12.91531
+                ],
+                [
+                  99.54218,
+                  12.91676
+                ],
+                [
+                  99.5395,
+                  12.91459
+                ],
+                [
+                  99.53887,
+                  12.9122
+                ],
+                [
+                  99.53507,
+                  12.90995
+                ],
+                [
+                  99.53535,
+                  12.91257
+                ],
+                [
+                  99.5371,
+                  12.91283
+                ],
+                [
+                  99.53787,
+                  12.9142
+                ],
+                [
+                  99.53474,
+                  12.91618
+                ],
+                [
+                  99.53705,
+                  12.92394
+                ],
+                [
+                  99.53643,
+                  12.92787
+                ],
+                [
+                  99.53366,
+                  12.92824
+                ],
+                [
+                  99.52924,
+                  12.92464
+                ],
+                [
+                  99.52466,
+                  12.92599
+                ],
+                [
+                  99.52417,
+                  12.92687
+                ],
+                [
+                  99.52588,
+                  12.92998
+                ],
+                [
+                  99.52455,
+                  12.9309
+                ],
+                [
+                  99.52037,
+                  12.93013
+                ],
+                [
+                  99.51921,
+                  12.93326
+                ],
+                [
+                  99.51608,
+                  12.93163
+                ],
+                [
+                  99.50759,
+                  12.93375
+                ],
+                [
+                  99.50079,
+                  12.9332
+                ],
+                [
+                  99.49687,
+                  12.94258
+                ],
+                [
+                  99.49166,
+                  12.94388
+                ],
+                [
+                  99.48984,
+                  12.9494
+                ],
+                [
+                  99.4883,
+                  12.95025
+                ],
+                [
+                  99.48633,
+                  12.94913
+                ],
+                [
+                  99.48429,
+                  12.95116
+                ],
+                [
+                  99.48712,
+                  12.95274
+                ],
+                [
+                  99.4829,
+                  12.95704
+                ],
+                [
+                  99.48558,
+                  12.96121
+                ],
+                [
+                  99.48316,
+                  12.96274
+                ],
+                [
+                  99.48357,
+                  12.96535
+                ],
+                [
+                  99.48702,
+                  12.96518
+                ],
+                [
+                  99.48722,
+                  12.96865
+                ],
+                [
+                  99.48429,
+                  12.97011
+                ],
+                [
+                  99.48354,
+                  12.97412
+                ],
+                [
+                  99.47419,
+                  12.9755
+                ],
+                [
+                  99.4704,
+                  12.97319
+                ],
+                [
+                  99.4707,
+                  12.97643
+                ],
+                [
+                  99.4744,
+                  12.97778
+                ],
+                [
+                  99.47504,
+                  12.97927
+                ],
+                [
+                  99.47182,
+                  12.97973
+                ],
+                [
+                  99.46916,
+                  12.9777
+                ],
+                [
+                  99.46362,
+                  12.97984
+                ],
+                [
+                  99.46307,
+                  12.98122
+                ],
+                [
+                  99.46594,
+                  12.98354
+                ],
+                [
+                  99.46246,
+                  12.98692
+                ],
+                [
+                  99.46171,
+                  12.99094
+                ],
+                [
+                  99.45903,
+                  12.99147
+                ],
+                [
+                  99.45522,
+                  12.99428
+                ],
+                [
+                  99.45803,
+                  12.99619
+                ],
+                [
+                  99.45789,
+                  12.99837
+                ],
+                [
+                  99.4598,
+                  13.00026
+                ],
+                [
+                  99.46404,
+                  12.99912
+                ],
+                [
+                  99.46419,
+                  13.0025
+                ],
+                [
+                  99.46592,
+                  13.00434
+                ],
+                [
+                  99.46531,
+                  13.00539
+                ],
+                [
+                  99.46224,
+                  13.00595
+                ],
+                [
+                  99.46208,
+                  13.00757
+                ],
+                [
+                  99.4642,
+                  13.00964
+                ],
+                [
+                  99.46092,
+                  13.00972
+                ],
+                [
+                  99.4582,
+                  13.01324
+                ],
+                [
+                  99.45846,
+                  13.01546
+                ],
+                [
+                  99.45568,
+                  13.01593
+                ],
+                [
+                  99.45585,
+                  13.01798
+                ],
+                [
+                  99.45908,
+                  13.01805
+                ],
+                [
+                  99.46251,
+                  13.02031
+                ],
+                [
+                  99.46503,
+                  13.01789
+                ],
+                [
+                  99.46884,
+                  13.02006
+                ],
+                [
+                  99.46784,
+                  13.02189
+                ],
+                [
+                  99.47065,
+                  13.02499
+                ],
+                [
+                  99.47676,
+                  13.02692
+                ],
+                [
+                  99.4765,
+                  13.03022
+                ],
+                [
+                  99.47841,
+                  13.03072
+                ],
+                [
+                  99.47845,
+                  13.03216
+                ],
+                [
+                  99.48838,
+                  13.03355
+                ],
+                [
+                  99.49683,
+                  13.02998
+                ],
+                [
+                  99.49942,
+                  13.03383
+                ],
+                [
+                  99.50632,
+                  13.03526
+                ],
+                [
+                  99.51014,
+                  13.03771
+                ],
+                [
+                  99.50918,
+                  13.04074
+                ],
+                [
+                  99.51028,
+                  13.04337
+                ],
+                [
+                  99.51457,
+                  13.04749
+                ],
+                [
+                  99.51773,
+                  13.04906
+                ],
+                [
+                  99.52504,
+                  13.04957
+                ],
+                [
+                  99.52781,
+                  13.04724
+                ],
+                [
+                  99.53225,
+                  13.04639
+                ],
+                [
+                  99.53829,
+                  13.05065
+                ],
+                [
+                  99.53976,
+                  13.05407
+                ],
+                [
+                  99.55158,
+                  13.06107
+                ],
+                [
+                  99.55775,
+                  13.06263
+                ],
+                [
+                  99.56018,
+                  13.06191
+                ],
+                [
+                  99.56031,
+                  13.05586
+                ],
+                [
+                  99.56233,
+                  13.05198
+                ],
+                [
+                  99.55938,
+                  13.04772
+                ],
+                [
+                  99.56467,
+                  13.04611
+                ],
+                [
+                  99.56885,
+                  13.04283
+                ],
+                [
+                  99.56845,
+                  13.03987
+                ],
+                [
+                  99.57142,
+                  13.03924
+                ],
+                [
+                  99.56889,
+                  13.03486
+                ],
+                [
+                  99.57214,
+                  13.03174
+                ],
+                [
+                  99.57186,
+                  13.02819
+                ],
+                [
+                  99.57281,
+                  13.02728
+                ],
+                [
+                  99.57382,
+                  13.02704
+                ],
+                [
+                  99.57498,
+                  13.0325
+                ],
+                [
+                  99.57808,
+                  13.03296
+                ],
+                [
+                  99.57839,
+                  13.03907
+                ],
+                [
+                  99.58193,
+                  13.04076
+                ],
+                [
+                  99.58611,
+                  13.04729
+                ],
+                [
+                  99.5965,
+                  13.05226
+                ],
+                [
+                  99.59591,
+                  13.05513
+                ],
+                [
+                  99.60048,
+                  13.05714
+                ],
+                [
+                  99.60121,
+                  13.06141
+                ],
+                [
+                  99.60704,
+                  13.06607
+                ],
+                [
+                  99.60963,
+                  13.06541
+                ],
+                [
+                  99.61129,
+                  13.06039
+                ],
+                [
+                  99.61481,
+                  13.05785
+                ],
+                [
+                  99.615,
+                  13.05119
+                ],
+                [
+                  99.61962,
+                  13.04904
+                ],
+                [
+                  99.62069,
+                  13.04512
+                ],
+                [
+                  99.6248,
+                  13.04252
+                ],
+                [
+                  99.62483,
+                  13.04015
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "geocode": "760804",
+          "tambon": "ต.ป่าเด็ง",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "หน่วยจัดการต้นน้ำและพัฒนาชุมชนในพื้นที่ป่าอนุรักษ์ปราณบุรี",
+          "latitude": 12.611995,
+          "longitude": 99.54675,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-31T04:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.58092,
+                  12.74471
+                ],
+                [
+                  99.58965,
+                  12.73973
+                ],
+                [
+                  99.59696,
+                  12.73884
+                ],
+                [
+                  99.60513,
+                  12.73942
+                ],
+                [
+                  99.60261,
+                  12.7331
+                ],
+                [
+                  99.60264,
+                  12.72416
+                ],
+                [
+                  99.60848,
+                  12.72151
+                ],
+                [
+                  99.61637,
+                  12.71527
+                ],
+                [
+                  99.61603,
+                  12.71122
+                ],
+                [
+                  99.61756,
+                  12.70525
+                ],
+                [
+                  99.61547,
+                  12.69359
+                ],
+                [
+                  99.61784,
+                  12.68091
+                ],
+                [
+                  99.61616,
+                  12.6635
+                ],
+                [
+                  99.61633,
+                  12.65361
+                ],
+                [
+                  99.61696,
+                  12.64025
+                ],
+                [
+                  99.61872,
+                  12.6371
+                ],
+                [
+                  99.61898,
+                  12.623
+                ],
+                [
+                  99.61759,
+                  12.61961
+                ],
+                [
+                  99.61791,
+                  12.60992
+                ],
+                [
+                  99.62835,
+                  12.60001
+                ],
+                [
+                  99.62628,
+                  12.59879
+                ],
+                [
+                  99.62577,
+                  12.59503
+                ],
+                [
+                  99.62277,
+                  12.59201
+                ],
+                [
+                  99.62163,
+                  12.58699
+                ],
+                [
+                  99.61594,
+                  12.58198
+                ],
+                [
+                  99.59036,
+                  12.57047
+                ],
+                [
+                  99.58731,
+                  12.56794
+                ],
+                [
+                  99.58515,
+                  12.56856
+                ],
+                [
+                  99.58416,
+                  12.57286
+                ],
+                [
+                  99.57903,
+                  12.57923
+                ],
+                [
+                  99.5759,
+                  12.57707
+                ],
+                [
+                  99.57335,
+                  12.57678
+                ],
+                [
+                  99.56816,
+                  12.57833
+                ],
+                [
+                  99.55931,
+                  12.57779
+                ],
+                [
+                  99.5482,
+                  12.57991
+                ],
+                [
+                  99.54054,
+                  12.57858
+                ],
+                [
+                  99.53666,
+                  12.58111
+                ],
+                [
+                  99.53976,
+                  12.57504
+                ],
+                [
+                  99.53584,
+                  12.57293
+                ],
+                [
+                  99.53446,
+                  12.56947
+                ],
+                [
+                  99.53227,
+                  12.56764
+                ],
+                [
+                  99.52603,
+                  12.56554
+                ],
+                [
+                  99.52337,
+                  12.56181
+                ],
+                [
+                  99.5201,
+                  12.56158
+                ],
+                [
+                  99.51182,
+                  12.56831
+                ],
+                [
+                  99.50586,
+                  12.56943
+                ],
+                [
+                  99.49856,
+                  12.57417
+                ],
+                [
+                  99.49687,
+                  12.5936
+                ],
+                [
+                  99.49447,
+                  12.59076
+                ],
+                [
+                  99.49191,
+                  12.5899
+                ],
+                [
+                  99.4879,
+                  12.59078
+                ],
+                [
+                  99.48448,
+                  12.58874
+                ],
+                [
+                  99.47919,
+                  12.59028
+                ],
+                [
+                  99.47303,
+                  12.58886
+                ],
+                [
+                  99.46844,
+                  12.58613
+                ],
+                [
+                  99.4642,
+                  12.58559
+                ],
+                [
+                  99.46104,
+                  12.58163
+                ],
+                [
+                  99.45449,
+                  12.57913
+                ],
+                [
+                  99.44498,
+                  12.58149
+                ],
+                [
+                  99.44147,
+                  12.58088
+                ],
+                [
+                  99.43655,
+                  12.58585
+                ],
+                [
+                  99.43395,
+                  12.5908
+                ],
+                [
+                  99.43118,
+                  12.5913
+                ],
+                [
+                  99.42817,
+                  12.59456
+                ],
+                [
+                  99.42503,
+                  12.5956
+                ],
+                [
+                  99.4229,
+                  12.60269
+                ],
+                [
+                  99.42044,
+                  12.60512
+                ],
+                [
+                  99.42023,
+                  12.60855
+                ],
+                [
+                  99.41781,
+                  12.60982
+                ],
+                [
+                  99.41235,
+                  12.61595
+                ],
+                [
+                  99.40466,
+                  12.61388
+                ],
+                [
+                  99.39815,
+                  12.61391
+                ],
+                [
+                  99.39197,
+                  12.61488
+                ],
+                [
+                  99.38995,
+                  12.61673
+                ],
+                [
+                  99.3863,
+                  12.61779
+                ],
+                [
+                  99.37934,
+                  12.61539
+                ],
+                [
+                  99.37751,
+                  12.6222
+                ],
+                [
+                  99.37091,
+                  12.62214
+                ],
+                [
+                  99.36594,
+                  12.62493
+                ],
+                [
+                  99.36703,
+                  12.63314
+                ],
+                [
+                  99.36618,
+                  12.63443
+                ],
+                [
+                  99.35661,
+                  12.63597
+                ],
+                [
+                  99.35467,
+                  12.63737
+                ],
+                [
+                  99.35423,
+                  12.6405
+                ],
+                [
+                  99.35097,
+                  12.64038
+                ],
+                [
+                  99.34775,
+                  12.63875
+                ],
+                [
+                  99.34648,
+                  12.63965
+                ],
+                [
+                  99.34362,
+                  12.64213
+                ],
+                [
+                  99.34501,
+                  12.64815
+                ],
+                [
+                  99.33875,
+                  12.65914
+                ],
+                [
+                  99.33867,
+                  12.66137
+                ],
+                [
+                  99.33234,
+                  12.66508
+                ],
+                [
+                  99.33446,
+                  12.67465
+                ],
+                [
+                  99.3369,
+                  12.6777
+                ],
+                [
+                  99.34768,
+                  12.6848
+                ],
+                [
+                  99.34907,
+                  12.68776
+                ],
+                [
+                  99.34984,
+                  12.69514
+                ],
+                [
+                  99.35384,
+                  12.69891
+                ],
+                [
+                  99.35619,
+                  12.69966
+                ],
+                [
+                  99.36644,
+                  12.6959
+                ],
+                [
+                  99.37822,
+                  12.69544
+                ],
+                [
+                  99.38708,
+                  12.69223
+                ],
+                [
+                  99.41485,
+                  12.70152
+                ],
+                [
+                  99.43176,
+                  12.70577
+                ],
+                [
+                  99.446,
+                  12.70745
+                ],
+                [
+                  99.47057,
+                  12.7071
+                ],
+                [
+                  99.48837,
+                  12.71783
+                ],
+                [
+                  99.51492,
+                  12.72602
+                ],
+                [
+                  99.52256,
+                  12.73146
+                ],
+                [
+                  99.52694,
+                  12.73642
+                ],
+                [
+                  99.52831,
+                  12.73921
+                ],
+                [
+                  99.52851,
+                  12.74959
+                ],
+                [
+                  99.53096,
+                  12.75381
+                ],
+                [
+                  99.54536,
+                  12.76719
+                ],
+                [
+                  99.58092,
+                  12.74471
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "geocode": "760804",
+          "tambon": "ต.ป่าเด็ง",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "รร.ตชด. นเรศวรบ้านห้วยโสก",
+          "latitude": 12.66014,
+          "longitude": 99.53867,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-31T04:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.58092,
+                  12.74471
+                ],
+                [
+                  99.58965,
+                  12.73973
+                ],
+                [
+                  99.59696,
+                  12.73884
+                ],
+                [
+                  99.60513,
+                  12.73942
+                ],
+                [
+                  99.60261,
+                  12.7331
+                ],
+                [
+                  99.60264,
+                  12.72416
+                ],
+                [
+                  99.60848,
+                  12.72151
+                ],
+                [
+                  99.61637,
+                  12.71527
+                ],
+                [
+                  99.61603,
+                  12.71122
+                ],
+                [
+                  99.61756,
+                  12.70525
+                ],
+                [
+                  99.61547,
+                  12.69359
+                ],
+                [
+                  99.61784,
+                  12.68091
+                ],
+                [
+                  99.61616,
+                  12.6635
+                ],
+                [
+                  99.61633,
+                  12.65361
+                ],
+                [
+                  99.61696,
+                  12.64025
+                ],
+                [
+                  99.61872,
+                  12.6371
+                ],
+                [
+                  99.61898,
+                  12.623
+                ],
+                [
+                  99.61759,
+                  12.61961
+                ],
+                [
+                  99.61791,
+                  12.60992
+                ],
+                [
+                  99.62835,
+                  12.60001
+                ],
+                [
+                  99.62628,
+                  12.59879
+                ],
+                [
+                  99.62577,
+                  12.59503
+                ],
+                [
+                  99.62277,
+                  12.59201
+                ],
+                [
+                  99.62163,
+                  12.58699
+                ],
+                [
+                  99.61594,
+                  12.58198
+                ],
+                [
+                  99.59036,
+                  12.57047
+                ],
+                [
+                  99.58731,
+                  12.56794
+                ],
+                [
+                  99.58515,
+                  12.56856
+                ],
+                [
+                  99.58416,
+                  12.57286
+                ],
+                [
+                  99.57903,
+                  12.57923
+                ],
+                [
+                  99.5759,
+                  12.57707
+                ],
+                [
+                  99.57335,
+                  12.57678
+                ],
+                [
+                  99.56816,
+                  12.57833
+                ],
+                [
+                  99.55931,
+                  12.57779
+                ],
+                [
+                  99.5482,
+                  12.57991
+                ],
+                [
+                  99.54054,
+                  12.57858
+                ],
+                [
+                  99.53666,
+                  12.58111
+                ],
+                [
+                  99.53976,
+                  12.57504
+                ],
+                [
+                  99.53584,
+                  12.57293
+                ],
+                [
+                  99.53446,
+                  12.56947
+                ],
+                [
+                  99.53227,
+                  12.56764
+                ],
+                [
+                  99.52603,
+                  12.56554
+                ],
+                [
+                  99.52337,
+                  12.56181
+                ],
+                [
+                  99.5201,
+                  12.56158
+                ],
+                [
+                  99.51182,
+                  12.56831
+                ],
+                [
+                  99.50586,
+                  12.56943
+                ],
+                [
+                  99.49856,
+                  12.57417
+                ],
+                [
+                  99.49687,
+                  12.5936
+                ],
+                [
+                  99.49447,
+                  12.59076
+                ],
+                [
+                  99.49191,
+                  12.5899
+                ],
+                [
+                  99.4879,
+                  12.59078
+                ],
+                [
+                  99.48448,
+                  12.58874
+                ],
+                [
+                  99.47919,
+                  12.59028
+                ],
+                [
+                  99.47303,
+                  12.58886
+                ],
+                [
+                  99.46844,
+                  12.58613
+                ],
+                [
+                  99.4642,
+                  12.58559
+                ],
+                [
+                  99.46104,
+                  12.58163
+                ],
+                [
+                  99.45449,
+                  12.57913
+                ],
+                [
+                  99.44498,
+                  12.58149
+                ],
+                [
+                  99.44147,
+                  12.58088
+                ],
+                [
+                  99.43655,
+                  12.58585
+                ],
+                [
+                  99.43395,
+                  12.5908
+                ],
+                [
+                  99.43118,
+                  12.5913
+                ],
+                [
+                  99.42817,
+                  12.59456
+                ],
+                [
+                  99.42503,
+                  12.5956
+                ],
+                [
+                  99.4229,
+                  12.60269
+                ],
+                [
+                  99.42044,
+                  12.60512
+                ],
+                [
+                  99.42023,
+                  12.60855
+                ],
+                [
+                  99.41781,
+                  12.60982
+                ],
+                [
+                  99.41235,
+                  12.61595
+                ],
+                [
+                  99.40466,
+                  12.61388
+                ],
+                [
+                  99.39815,
+                  12.61391
+                ],
+                [
+                  99.39197,
+                  12.61488
+                ],
+                [
+                  99.38995,
+                  12.61673
+                ],
+                [
+                  99.3863,
+                  12.61779
+                ],
+                [
+                  99.37934,
+                  12.61539
+                ],
+                [
+                  99.37751,
+                  12.6222
+                ],
+                [
+                  99.37091,
+                  12.62214
+                ],
+                [
+                  99.36594,
+                  12.62493
+                ],
+                [
+                  99.36703,
+                  12.63314
+                ],
+                [
+                  99.36618,
+                  12.63443
+                ],
+                [
+                  99.35661,
+                  12.63597
+                ],
+                [
+                  99.35467,
+                  12.63737
+                ],
+                [
+                  99.35423,
+                  12.6405
+                ],
+                [
+                  99.35097,
+                  12.64038
+                ],
+                [
+                  99.34775,
+                  12.63875
+                ],
+                [
+                  99.34648,
+                  12.63965
+                ],
+                [
+                  99.34362,
+                  12.64213
+                ],
+                [
+                  99.34501,
+                  12.64815
+                ],
+                [
+                  99.33875,
+                  12.65914
+                ],
+                [
+                  99.33867,
+                  12.66137
+                ],
+                [
+                  99.33234,
+                  12.66508
+                ],
+                [
+                  99.33446,
+                  12.67465
+                ],
+                [
+                  99.3369,
+                  12.6777
+                ],
+                [
+                  99.34768,
+                  12.6848
+                ],
+                [
+                  99.34907,
+                  12.68776
+                ],
+                [
+                  99.34984,
+                  12.69514
+                ],
+                [
+                  99.35384,
+                  12.69891
+                ],
+                [
+                  99.35619,
+                  12.69966
+                ],
+                [
+                  99.36644,
+                  12.6959
+                ],
+                [
+                  99.37822,
+                  12.69544
+                ],
+                [
+                  99.38708,
+                  12.69223
+                ],
+                [
+                  99.41485,
+                  12.70152
+                ],
+                [
+                  99.43176,
+                  12.70577
+                ],
+                [
+                  99.446,
+                  12.70745
+                ],
+                [
+                  99.47057,
+                  12.7071
+                ],
+                [
+                  99.48837,
+                  12.71783
+                ],
+                [
+                  99.51492,
+                  12.72602
+                ],
+                [
+                  99.52256,
+                  12.73146
+                ],
+                [
+                  99.52694,
+                  12.73642
+                ],
+                [
+                  99.52831,
+                  12.73921
+                ],
+                [
+                  99.52851,
+                  12.74959
+                ],
+                [
+                  99.53096,
+                  12.75381
+                ],
+                [
+                  99.54536,
+                  12.76719
+                ],
+                [
+                  99.58092,
+                  12.74471
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "geocode": "760805",
+          "tambon": "ต.พุสวรรค์",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "อบต.พุสวรรค์",
+          "latitude": 13.00646,
+          "longitude": 99.7397,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-31T04:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.72732,
+                  13.03185
+                ],
+                [
+                  99.72811,
+                  13.03065
+                ],
+                [
+                  99.72992,
+                  13.03094
+                ],
+                [
+                  99.73448,
+                  13.02911
+                ],
+                [
+                  99.74084,
+                  13.02216
+                ],
+                [
+                  99.74264,
+                  13.01745
+                ],
+                [
+                  99.75145,
+                  13.01273
+                ],
+                [
+                  99.77159,
+                  12.99763
+                ],
+                [
+                  99.78,
+                  12.98445
+                ],
+                [
+                  99.78325,
+                  12.97578
+                ],
+                [
+                  99.77007,
+                  12.96834
+                ],
+                [
+                  99.76598,
+                  12.96752
+                ],
+                [
+                  99.76132,
+                  12.96939
+                ],
+                [
+                  99.76018,
+                  12.9725
+                ],
+                [
+                  99.75205,
+                  12.9756
+                ],
+                [
+                  99.74327,
+                  12.97692
+                ],
+                [
+                  99.73494,
+                  12.97224
+                ],
+                [
+                  99.73333,
+                  12.97241
+                ],
+                [
+                  99.73027,
+                  12.97654
+                ],
+                [
+                  99.72837,
+                  12.97691
+                ],
+                [
+                  99.72551,
+                  12.97623
+                ],
+                [
+                  99.72113,
+                  12.97283
+                ],
+                [
+                  99.71743,
+                  12.9738
+                ],
+                [
+                  99.71199,
+                  12.97349
+                ],
+                [
+                  99.70885,
+                  12.97798
+                ],
+                [
+                  99.70532,
+                  12.97891
+                ],
+                [
+                  99.69901,
+                  12.97804
+                ],
+                [
+                  99.69343,
+                  12.97999
+                ],
+                [
+                  99.68847,
+                  12.98537
+                ],
+                [
+                  99.68592,
+                  12.98638
+                ],
+                [
+                  99.67996,
+                  12.98786
+                ],
+                [
+                  99.67179,
+                  12.98587
+                ],
+                [
+                  99.66941,
+                  12.98699
+                ],
+                [
+                  99.66588,
+                  12.98674
+                ],
+                [
+                  99.66209,
+                  12.99578
+                ],
+                [
+                  99.65924,
+                  12.99929
+                ],
+                [
+                  99.6589,
+                  13.00175
+                ],
+                [
+                  99.64127,
+                  13.01688
+                ],
+                [
+                  99.62287,
+                  13.03454
+                ],
+                [
+                  99.62104,
+                  13.03788
+                ],
+                [
+                  99.62754,
+                  13.04122
+                ],
+                [
+                  99.63849,
+                  13.04121
+                ],
+                [
+                  99.66038,
+                  13.0297
+                ],
+                [
+                  99.67595,
+                  13.03035
+                ],
+                [
+                  99.68519,
+                  13.02872
+                ],
+                [
+                  99.70978,
+                  13.02756
+                ],
+                [
+                  99.72165,
+                  13.02889
+                ],
+                [
+                  99.72732,
+                  13.03185
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "geocode": "760802",
+          "tambon": "ต.สองพี่น้อง",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "อบต.สองพี่น้อง",
+          "latitude": 12.87273,
+          "longitude": 99.6842,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-31T04:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.49687,
+                  12.94258
+                ],
+                [
+                  99.50103,
+                  12.93309
+                ],
+                [
+                  99.50759,
+                  12.93375
+                ],
+                [
+                  99.51608,
+                  12.93163
+                ],
+                [
+                  99.51921,
+                  12.93326
+                ],
+                [
+                  99.52037,
+                  12.93013
+                ],
+                [
+                  99.52455,
+                  12.9309
+                ],
+                [
+                  99.52588,
+                  12.92998
+                ],
+                [
+                  99.52417,
+                  12.92687
+                ],
+                [
+                  99.52466,
+                  12.92599
+                ],
+                [
+                  99.52924,
+                  12.92464
+                ],
+                [
+                  99.53366,
+                  12.92824
+                ],
+                [
+                  99.53622,
+                  12.92806
+                ],
+                [
+                  99.53709,
+                  12.92424
+                ],
+                [
+                  99.53474,
+                  12.91618
+                ],
+                [
+                  99.53787,
+                  12.9142
+                ],
+                [
+                  99.5371,
+                  12.91283
+                ],
+                [
+                  99.53535,
+                  12.91257
+                ],
+                [
+                  99.53507,
+                  12.90995
+                ],
+                [
+                  99.53887,
+                  12.9122
+                ],
+                [
+                  99.5395,
+                  12.91459
+                ],
+                [
+                  99.54218,
+                  12.91676
+                ],
+                [
+                  99.54253,
+                  12.91531
+                ],
+                [
+                  99.5452,
+                  12.91432
+                ],
+                [
+                  99.54416,
+                  12.91158
+                ],
+                [
+                  99.5424,
+                  12.91214
+                ],
+                [
+                  99.54409,
+                  12.90937
+                ],
+                [
+                  99.54842,
+                  12.908
+                ],
+                [
+                  99.5521,
+                  12.90832
+                ],
+                [
+                  99.55609,
+                  12.90524
+                ],
+                [
+                  99.56152,
+                  12.90484
+                ],
+                [
+                  99.5694,
+                  12.89905
+                ],
+                [
+                  99.57767,
+                  12.89552
+                ],
+                [
+                  99.58318,
+                  12.89411
+                ],
+                [
+                  99.5959,
+                  12.89675
+                ],
+                [
+                  99.60134,
+                  12.89597
+                ],
+                [
+                  99.614,
+                  12.88993
+                ],
+                [
+                  99.62546,
+                  12.8869
+                ],
+                [
+                  99.63094,
+                  12.87952
+                ],
+                [
+                  99.63565,
+                  12.8799
+                ],
+                [
+                  99.64357,
+                  12.88591
+                ],
+                [
+                  99.64593,
+                  12.88527
+                ],
+                [
+                  99.64751,
+                  12.882
+                ],
+                [
+                  99.64954,
+                  12.88126
+                ],
+                [
+                  99.67412,
+                  12.88599
+                ],
+                [
+                  99.68052,
+                  12.88576
+                ],
+                [
+                  99.68608,
+                  12.87938
+                ],
+                [
+                  99.69113,
+                  12.87556
+                ],
+                [
+                  99.70163,
+                  12.87067
+                ],
+                [
+                  99.69927,
+                  12.86387
+                ],
+                [
+                  99.6995,
+                  12.85889
+                ],
+                [
+                  99.70271,
+                  12.84853
+                ],
+                [
+                  99.71279,
+                  12.83224
+                ],
+                [
+                  99.7136,
+                  12.81915
+                ],
+                [
+                  99.71201,
+                  12.81957
+                ],
+                [
+                  99.70871,
+                  12.8174
+                ],
+                [
+                  99.70109,
+                  12.82207
+                ],
+                [
+                  99.6968,
+                  12.82123
+                ],
+                [
+                  99.69211,
+                  12.81638
+                ],
+                [
+                  99.6863,
+                  12.81347
+                ],
+                [
+                  99.6833,
+                  12.81344
+                ],
+                [
+                  99.67955,
+                  12.8009
+                ],
+                [
+                  99.67707,
+                  12.79744
+                ],
+                [
+                  99.67815,
+                  12.79506
+                ],
+                [
+                  99.6696,
+                  12.79453
+                ],
+                [
+                  99.66328,
+                  12.78998
+                ],
+                [
+                  99.65695,
+                  12.78737
+                ],
+                [
+                  99.65492,
+                  12.7876
+                ],
+                [
+                  99.65146,
+                  12.79116
+                ],
+                [
+                  99.64912,
+                  12.79188
+                ],
+                [
+                  99.64475,
+                  12.78789
+                ],
+                [
+                  99.62238,
+                  12.78554
+                ],
+                [
+                  99.60836,
+                  12.78708
+                ],
+                [
+                  99.59187,
+                  12.79264
+                ],
+                [
+                  99.5782,
+                  12.8131
+                ],
+                [
+                  99.56834,
+                  12.82336
+                ],
+                [
+                  99.56323,
+                  12.83235
+                ],
+                [
+                  99.56037,
+                  12.84027
+                ],
+                [
+                  99.57263,
+                  12.85546
+                ],
+                [
+                  99.57837,
+                  12.86023
+                ],
+                [
+                  99.55553,
+                  12.87759
+                ],
+                [
+                  99.54655,
+                  12.89377
+                ],
+                [
+                  99.53788,
+                  12.90086
+                ],
+                [
+                  99.52862,
+                  12.89966
+                ],
+                [
+                  99.51825,
+                  12.90655
+                ],
+                [
+                  99.50309,
+                  12.90845
+                ],
+                [
+                  99.49864,
+                  12.91018
+                ],
+                [
+                  99.4893,
+                  12.91572
+                ],
+                [
+                  99.47778,
+                  12.92457
+                ],
+                [
+                  99.46527,
+                  12.93619
+                ],
+                [
+                  99.47008,
+                  12.93502
+                ],
+                [
+                  99.47374,
+                  12.93624
+                ],
+                [
+                  99.47322,
+                  12.93878
+                ],
+                [
+                  99.46875,
+                  12.94221
+                ],
+                [
+                  99.47136,
+                  12.9447
+                ],
+                [
+                  99.47719,
+                  12.94286
+                ],
+                [
+                  99.47776,
+                  12.93945
+                ],
+                [
+                  99.47963,
+                  12.93945
+                ],
+                [
+                  99.47986,
+                  12.94274
+                ],
+                [
+                  99.47783,
+                  12.94608
+                ],
+                [
+                  99.4793,
+                  12.94872
+                ],
+                [
+                  99.48394,
+                  12.94738
+                ],
+                [
+                  99.4883,
+                  12.95025
+                ],
+                [
+                  99.49012,
+                  12.94904
+                ],
+                [
+                  99.49166,
+                  12.94388
+                ],
+                [
+                  99.49687,
+                  12.94258
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "geocode": "760806",
+          "tambon": "ต.ห้วยแม่เพรียง",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "บ้านพุไทร",
+          "latitude": 12.857866,
+          "longitude": 99.552015,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-29T14:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.43044,
+                  13.0673
+                ],
+                [
+                  99.43239,
+                  13.06566
+                ],
+                [
+                  99.43586,
+                  13.06652
+                ],
+                [
+                  99.43396,
+                  13.0642
+                ],
+                [
+                  99.43408,
+                  13.06114
+                ],
+                [
+                  99.43682,
+                  13.0598
+                ],
+                [
+                  99.43616,
+                  13.05824
+                ],
+                [
+                  99.43954,
+                  13.05538
+                ],
+                [
+                  99.43868,
+                  13.05002
+                ],
+                [
+                  99.43581,
+                  13.05061
+                ],
+                [
+                  99.43236,
+                  13.04888
+                ],
+                [
+                  99.43198,
+                  13.04758
+                ],
+                [
+                  99.43634,
+                  13.04645
+                ],
+                [
+                  99.4369,
+                  13.0432
+                ],
+                [
+                  99.44056,
+                  13.04476
+                ],
+                [
+                  99.44033,
+                  13.04066
+                ],
+                [
+                  99.44319,
+                  13.03693
+                ],
+                [
+                  99.44841,
+                  13.03712
+                ],
+                [
+                  99.44883,
+                  13.03431
+                ],
+                [
+                  99.44497,
+                  13.03251
+                ],
+                [
+                  99.44706,
+                  13.03045
+                ],
+                [
+                  99.44712,
+                  13.02483
+                ],
+                [
+                  99.44837,
+                  13.02446
+                ],
+                [
+                  99.4504,
+                  13.02637
+                ],
+                [
+                  99.45374,
+                  13.02631
+                ],
+                [
+                  99.45431,
+                  13.02362
+                ],
+                [
+                  99.45739,
+                  13.02039
+                ],
+                [
+                  99.45573,
+                  13.01867
+                ],
+                [
+                  99.45568,
+                  13.01593
+                ],
+                [
+                  99.45846,
+                  13.01546
+                ],
+                [
+                  99.4582,
+                  13.01324
+                ],
+                [
+                  99.46092,
+                  13.00972
+                ],
+                [
+                  99.4642,
+                  13.00964
+                ],
+                [
+                  99.46192,
+                  13.00701
+                ],
+                [
+                  99.46265,
+                  13.00548
+                ],
+                [
+                  99.46586,
+                  13.00484
+                ],
+                [
+                  99.46419,
+                  13.0025
+                ],
+                [
+                  99.46425,
+                  12.99934
+                ],
+                [
+                  99.4598,
+                  13.00026
+                ],
+                [
+                  99.45789,
+                  12.99837
+                ],
+                [
+                  99.45803,
+                  12.99619
+                ],
+                [
+                  99.45522,
+                  12.99428
+                ],
+                [
+                  99.45903,
+                  12.99147
+                ],
+                [
+                  99.46171,
+                  12.99094
+                ],
+                [
+                  99.46246,
+                  12.98692
+                ],
+                [
+                  99.46582,
+                  12.98378
+                ],
+                [
+                  99.46304,
+                  12.98059
+                ],
+                [
+                  99.46916,
+                  12.9777
+                ],
+                [
+                  99.47182,
+                  12.97973
+                ],
+                [
+                  99.4746,
+                  12.97984
+                ],
+                [
+                  99.47464,
+                  12.97798
+                ],
+                [
+                  99.47054,
+                  12.97621
+                ],
+                [
+                  99.4704,
+                  12.97319
+                ],
+                [
+                  99.47419,
+                  12.9755
+                ],
+                [
+                  99.48085,
+                  12.97386
+                ],
+                [
+                  99.48315,
+                  12.97451
+                ],
+                [
+                  99.48429,
+                  12.97011
+                ],
+                [
+                  99.48722,
+                  12.96865
+                ],
+                [
+                  99.48702,
+                  12.96518
+                ],
+                [
+                  99.48368,
+                  12.96564
+                ],
+                [
+                  99.48316,
+                  12.96274
+                ],
+                [
+                  99.48558,
+                  12.96121
+                ],
+                [
+                  99.48284,
+                  12.95765
+                ],
+                [
+                  99.48344,
+                  12.95563
+                ],
+                [
+                  99.48712,
+                  12.95274
+                ],
+                [
+                  99.48669,
+                  12.95175
+                ],
+                [
+                  99.4843,
+                  12.95174
+                ],
+                [
+                  99.4863,
+                  12.94873
+                ],
+                [
+                  99.48326,
+                  12.94731
+                ],
+                [
+                  99.47984,
+                  12.94873
+                ],
+                [
+                  99.47829,
+                  12.94806
+                ],
+                [
+                  99.47787,
+                  12.94582
+                ],
+                [
+                  99.48014,
+                  12.94156
+                ],
+                [
+                  99.47892,
+                  12.939
+                ],
+                [
+                  99.47776,
+                  12.93945
+                ],
+                [
+                  99.47719,
+                  12.94286
+                ],
+                [
+                  99.47049,
+                  12.94431
+                ],
+                [
+                  99.46875,
+                  12.94221
+                ],
+                [
+                  99.47322,
+                  12.93878
+                ],
+                [
+                  99.47374,
+                  12.93624
+                ],
+                [
+                  99.4716,
+                  12.9351
+                ],
+                [
+                  99.46527,
+                  12.93619
+                ],
+                [
+                  99.46563,
+                  12.93542
+                ],
+                [
+                  99.48764,
+                  12.9169
+                ],
+                [
+                  99.49864,
+                  12.91018
+                ],
+                [
+                  99.50309,
+                  12.90845
+                ],
+                [
+                  99.51825,
+                  12.90655
+                ],
+                [
+                  99.52862,
+                  12.89966
+                ],
+                [
+                  99.53695,
+                  12.90121
+                ],
+                [
+                  99.54501,
+                  12.8956
+                ],
+                [
+                  99.55553,
+                  12.87759
+                ],
+                [
+                  99.57837,
+                  12.86023
+                ],
+                [
+                  99.57263,
+                  12.85546
+                ],
+                [
+                  99.56037,
+                  12.84027
+                ],
+                [
+                  99.56323,
+                  12.83235
+                ],
+                [
+                  99.56834,
+                  12.82336
+                ],
+                [
+                  99.5782,
+                  12.8131
+                ],
+                [
+                  99.58558,
+                  12.8031
+                ],
+                [
+                  99.58898,
+                  12.79612
+                ],
+                [
+                  99.59187,
+                  12.79264
+                ],
+                [
+                  99.59766,
+                  12.79002
+                ],
+                [
+                  99.61118,
+                  12.78664
+                ],
+                [
+                  99.62238,
+                  12.78554
+                ],
+                [
+                  99.64475,
+                  12.78789
+                ],
+                [
+                  99.64114,
+                  12.78291
+                ],
+                [
+                  99.64,
+                  12.77906
+                ],
+                [
+                  99.64133,
+                  12.77594
+                ],
+                [
+                  99.64833,
+                  12.76988
+                ],
+                [
+                  99.64781,
+                  12.76321
+                ],
+                [
+                  99.64433,
+                  12.75839
+                ],
+                [
+                  99.63543,
+                  12.75629
+                ],
+                [
+                  99.63309,
+                  12.75363
+                ],
+                [
+                  99.63032,
+                  12.75554
+                ],
+                [
+                  99.62801,
+                  12.75463
+                ],
+                [
+                  99.62526,
+                  12.7561
+                ],
+                [
+                  99.62527,
+                  12.75366
+                ],
+                [
+                  99.62171,
+                  12.75586
+                ],
+                [
+                  99.61719,
+                  12.75474
+                ],
+                [
+                  99.61386,
+                  12.75733
+                ],
+                [
+                  99.61116,
+                  12.75423
+                ],
+                [
+                  99.60687,
+                  12.75177
+                ],
+                [
+                  99.60575,
+                  12.74724
+                ],
+                [
+                  99.60633,
+                  12.74281
+                ],
+                [
+                  99.60513,
+                  12.73942
+                ],
+                [
+                  99.59696,
+                  12.73884
+                ],
+                [
+                  99.58965,
+                  12.73973
+                ],
+                [
+                  99.58419,
+                  12.7421
+                ],
+                [
+                  99.54536,
+                  12.76719
+                ],
+                [
+                  99.53096,
+                  12.75381
+                ],
+                [
+                  99.52851,
+                  12.74959
+                ],
+                [
+                  99.52831,
+                  12.73921
+                ],
+                [
+                  99.52256,
+                  12.73146
+                ],
+                [
+                  99.51492,
+                  12.72602
+                ],
+                [
+                  99.48837,
+                  12.71783
+                ],
+                [
+                  99.4713,
+                  12.70741
+                ],
+                [
+                  99.446,
+                  12.70745
+                ],
+                [
+                  99.43176,
+                  12.70577
+                ],
+                [
+                  99.41485,
+                  12.70152
+                ],
+                [
+                  99.38677,
+                  12.6922
+                ],
+                [
+                  99.37822,
+                  12.69544
+                ],
+                [
+                  99.36644,
+                  12.6959
+                ],
+                [
+                  99.35619,
+                  12.69966
+                ],
+                [
+                  99.35384,
+                  12.69891
+                ],
+                [
+                  99.34984,
+                  12.69514
+                ],
+                [
+                  99.34907,
+                  12.68776
+                ],
+                [
+                  99.34768,
+                  12.6848
+                ],
+                [
+                  99.3369,
+                  12.6777
+                ],
+                [
+                  99.33446,
+                  12.67465
+                ],
+                [
+                  99.33234,
+                  12.66508
+                ],
+                [
+                  99.32548,
+                  12.66705
+                ],
+                [
+                  99.32337,
+                  12.66867
+                ],
+                [
+                  99.31829,
+                  12.66935
+                ],
+                [
+                  99.31332,
+                  12.66689
+                ],
+                [
+                  99.30868,
+                  12.66783
+                ],
+                [
+                  99.3075,
+                  12.671
+                ],
+                [
+                  99.29793,
+                  12.67702
+                ],
+                [
+                  99.29535,
+                  12.67759
+                ],
+                [
+                  99.2959,
+                  12.68145
+                ],
+                [
+                  99.29907,
+                  12.68405
+                ],
+                [
+                  99.30011,
+                  12.68991
+                ],
+                [
+                  99.29407,
+                  12.69717
+                ],
+                [
+                  99.28939,
+                  12.69894
+                ],
+                [
+                  99.29039,
+                  12.70626
+                ],
+                [
+                  99.28851,
+                  12.70994
+                ],
+                [
+                  99.2905,
+                  12.71377
+                ],
+                [
+                  99.28996,
+                  12.71566
+                ],
+                [
+                  99.28432,
+                  12.71535
+                ],
+                [
+                  99.27828,
+                  12.71758
+                ],
+                [
+                  99.2757,
+                  12.72233
+                ],
+                [
+                  99.27143,
+                  12.72526
+                ],
+                [
+                  99.27033,
+                  12.72934
+                ],
+                [
+                  99.26444,
+                  12.72572
+                ],
+                [
+                  99.26006,
+                  12.7262
+                ],
+                [
+                  99.25273,
+                  12.72386
+                ],
+                [
+                  99.24931,
+                  12.72006
+                ],
+                [
+                  99.24455,
+                  12.71989
+                ],
+                [
+                  99.2396,
+                  12.72414
+                ],
+                [
+                  99.23431,
+                  12.73517
+                ],
+                [
+                  99.23439,
+                  12.73795
+                ],
+                [
+                  99.23127,
+                  12.74151
+                ],
+                [
+                  99.22814,
+                  12.74307
+                ],
+                [
+                  99.22762,
+                  12.7442
+                ],
+                [
+                  99.22892,
+                  12.74681
+                ],
+                [
+                  99.23222,
+                  12.7482
+                ],
+                [
+                  99.23401,
+                  12.75173
+                ],
+                [
+                  99.23456,
+                  12.75483
+                ],
+                [
+                  99.23255,
+                  12.77035
+                ],
+                [
+                  99.23466,
+                  12.77796
+                ],
+                [
+                  99.2338,
+                  12.78227
+                ],
+                [
+                  99.23114,
+                  12.78383
+                ],
+                [
+                  99.22828,
+                  12.79113
+                ],
+                [
+                  99.22906,
+                  12.79856
+                ],
+                [
+                  99.22721,
+                  12.80143
+                ],
+                [
+                  99.22475,
+                  12.81121
+                ],
+                [
+                  99.22521,
+                  12.81334
+                ],
+                [
+                  99.22306,
+                  12.81427
+                ],
+                [
+                  99.22273,
+                  12.82373
+                ],
+                [
+                  99.21924,
+                  12.82356
+                ],
+                [
+                  99.21791,
+                  12.82851
+                ],
+                [
+                  99.2116,
+                  12.82634
+                ],
+                [
+                  99.20711,
+                  12.8319
+                ],
+                [
+                  99.20644,
+                  12.83587
+                ],
+                [
+                  99.20435,
+                  12.83874
+                ],
+                [
+                  99.19868,
+                  12.84047
+                ],
+                [
+                  99.19741,
+                  12.8451
+                ],
+                [
+                  99.18961,
+                  12.84591
+                ],
+                [
+                  99.1885,
+                  12.84844
+                ],
+                [
+                  99.18607,
+                  12.85032
+                ],
+                [
+                  99.1873,
+                  12.85572
+                ],
+                [
+                  99.18525,
+                  12.86211
+                ],
+                [
+                  99.18756,
+                  12.86882
+                ],
+                [
+                  99.18739,
+                  12.8772
+                ],
+                [
+                  99.18877,
+                  12.8797
+                ],
+                [
+                  99.18544,
+                  12.88385
+                ],
+                [
+                  99.18242,
+                  12.88482
+                ],
+                [
+                  99.18113,
+                  12.88706
+                ],
+                [
+                  99.18092,
+                  12.88888
+                ],
+                [
+                  99.18356,
+                  12.89285
+                ],
+                [
+                  99.18338,
+                  12.90121
+                ],
+                [
+                  99.18171,
+                  12.90703
+                ],
+                [
+                  99.18312,
+                  12.91021
+                ],
+                [
+                  99.17893,
+                  12.91719
+                ],
+                [
+                  99.17485,
+                  12.9213
+                ],
+                [
+                  99.16594,
+                  12.92477
+                ],
+                [
+                  99.16317,
+                  12.92776
+                ],
+                [
+                  99.1679,
+                  12.93015
+                ],
+                [
+                  99.16829,
+                  12.93303
+                ],
+                [
+                  99.17119,
+                  12.93537
+                ],
+                [
+                  99.17225,
+                  12.94252
+                ],
+                [
+                  99.18469,
+                  12.94466
+                ],
+                [
+                  99.18626,
+                  12.94843
+                ],
+                [
+                  99.18841,
+                  12.94933
+                ],
+                [
+                  99.1886,
+                  12.95184
+                ],
+                [
+                  99.19362,
+                  12.95357
+                ],
+                [
+                  99.19542,
+                  12.95639
+                ],
+                [
+                  99.19542,
+                  12.96018
+                ],
+                [
+                  99.19335,
+                  12.96563
+                ],
+                [
+                  99.18987,
+                  12.96769
+                ],
+                [
+                  99.18718,
+                  12.9763
+                ],
+                [
+                  99.19523,
+                  12.97606
+                ],
+                [
+                  99.19616,
+                  12.97769
+                ],
+                [
+                  99.19815,
+                  12.97823
+                ],
+                [
+                  99.20801,
+                  12.99121
+                ],
+                [
+                  99.2083,
+                  12.99444
+                ],
+                [
+                  99.21009,
+                  12.99535
+                ],
+                [
+                  99.21208,
+                  13.00058
+                ],
+                [
+                  99.2155,
+                  13.00039
+                ],
+                [
+                  99.22014,
+                  13.00506
+                ],
+                [
+                  99.22402,
+                  13.00668
+                ],
+                [
+                  99.22789,
+                  13.00639
+                ],
+                [
+                  99.22773,
+                  13.00843
+                ],
+                [
+                  99.23066,
+                  13.01113
+                ],
+                [
+                  99.23075,
+                  13.01231
+                ],
+                [
+                  99.2297,
+                  13.01213
+                ],
+                [
+                  99.23137,
+                  13.01479
+                ],
+                [
+                  99.23866,
+                  13.01827
+                ],
+                [
+                  99.2395,
+                  13.02016
+                ],
+                [
+                  99.24406,
+                  13.02362
+                ],
+                [
+                  99.2454,
+                  13.02582
+                ],
+                [
+                  99.24569,
+                  13.03017
+                ],
+                [
+                  99.2405,
+                  13.03806
+                ],
+                [
+                  99.24257,
+                  13.03803
+                ],
+                [
+                  99.24997,
+                  13.03413
+                ],
+                [
+                  99.25967,
+                  13.03353
+                ],
+                [
+                  99.26234,
+                  13.03196
+                ],
+                [
+                  99.26681,
+                  13.03139
+                ],
+                [
+                  99.27074,
+                  13.03299
+                ],
+                [
+                  99.27397,
+                  13.03794
+                ],
+                [
+                  99.2756,
+                  13.04315
+                ],
+                [
+                  99.27178,
+                  13.04117
+                ],
+                [
+                  99.27273,
+                  13.04619
+                ],
+                [
+                  99.27155,
+                  13.04666
+                ],
+                [
+                  99.2711,
+                  13.04523
+                ],
+                [
+                  99.2699,
+                  13.04524
+                ],
+                [
+                  99.26881,
+                  13.04773
+                ],
+                [
+                  99.27213,
+                  13.05092
+                ],
+                [
+                  99.26792,
+                  13.05089
+                ],
+                [
+                  99.26128,
+                  13.0541
+                ],
+                [
+                  99.26286,
+                  13.05709
+                ],
+                [
+                  99.26158,
+                  13.05993
+                ],
+                [
+                  99.25801,
+                  13.05982
+                ],
+                [
+                  99.25714,
+                  13.06094
+                ],
+                [
+                  99.25971,
+                  13.06336
+                ],
+                [
+                  99.2543,
+                  13.0687
+                ],
+                [
+                  99.25221,
+                  13.06949
+                ],
+                [
+                  99.25279,
+                  13.07079
+                ],
+                [
+                  99.25521,
+                  13.07165
+                ],
+                [
+                  99.25161,
+                  13.07314
+                ],
+                [
+                  99.25257,
+                  13.07569
+                ],
+                [
+                  99.2519,
+                  13.07724
+                ],
+                [
+                  99.24792,
+                  13.07719
+                ],
+                [
+                  99.24892,
+                  13.07991
+                ],
+                [
+                  99.24634,
+                  13.08314
+                ],
+                [
+                  99.241,
+                  13.085
+                ],
+                [
+                  99.24125,
+                  13.08969
+                ],
+                [
+                  99.24441,
+                  13.09169
+                ],
+                [
+                  99.24853,
+                  13.0909
+                ],
+                [
+                  99.24943,
+                  13.09314
+                ],
+                [
+                  99.25369,
+                  13.09302
+                ],
+                [
+                  99.2552,
+                  13.09744
+                ],
+                [
+                  99.26141,
+                  13.10207
+                ],
+                [
+                  99.27324,
+                  13.10022
+                ],
+                [
+                  99.27718,
+                  13.10626
+                ],
+                [
+                  99.28139,
+                  13.10908
+                ],
+                [
+                  99.29018,
+                  13.11231
+                ],
+                [
+                  99.2905,
+                  13.11404
+                ],
+                [
+                  99.293,
+                  13.115
+                ],
+                [
+                  99.29655,
+                  13.12089
+                ],
+                [
+                  99.3047,
+                  13.1232
+                ],
+                [
+                  99.31153,
+                  13.13041
+                ],
+                [
+                  99.32093,
+                  13.13326
+                ],
+                [
+                  99.3273,
+                  13.13729
+                ],
+                [
+                  99.33065,
+                  13.13672
+                ],
+                [
+                  99.33412,
+                  13.13863
+                ],
+                [
+                  99.33642,
+                  13.14332
+                ],
+                [
+                  99.33901,
+                  13.14334
+                ],
+                [
+                  99.3422,
+                  13.1413
+                ],
+                [
+                  99.3427,
+                  13.13799
+                ],
+                [
+                  99.34599,
+                  13.13494
+                ],
+                [
+                  99.34923,
+                  13.13674
+                ],
+                [
+                  99.35008,
+                  13.13474
+                ],
+                [
+                  99.35224,
+                  13.13538
+                ],
+                [
+                  99.35289,
+                  13.13103
+                ],
+                [
+                  99.35409,
+                  13.13016
+                ],
+                [
+                  99.3558,
+                  13.13086
+                ],
+                [
+                  99.36081,
+                  13.12709
+                ],
+                [
+                  99.3594,
+                  13.12554
+                ],
+                [
+                  99.36476,
+                  13.12181
+                ],
+                [
+                  99.3664,
+                  13.122
+                ],
+                [
+                  99.36691,
+                  13.12013
+                ],
+                [
+                  99.36908,
+                  13.11951
+                ],
+                [
+                  99.37024,
+                  13.1173
+                ],
+                [
+                  99.37168,
+                  13.11792
+                ],
+                [
+                  99.37614,
+                  13.11401
+                ],
+                [
+                  99.37542,
+                  13.11037
+                ],
+                [
+                  99.38003,
+                  13.10923
+                ],
+                [
+                  99.38036,
+                  13.10514
+                ],
+                [
+                  99.38438,
+                  13.10498
+                ],
+                [
+                  99.38434,
+                  13.10354
+                ],
+                [
+                  99.38591,
+                  13.10341
+                ],
+                [
+                  99.3844,
+                  13.10047
+                ],
+                [
+                  99.38762,
+                  13.10034
+                ],
+                [
+                  99.38813,
+                  13.10227
+                ],
+                [
+                  99.38974,
+                  13.10245
+                ],
+                [
+                  99.39107,
+                  13.10103
+                ],
+                [
+                  99.39227,
+                  13.09745
+                ],
+                [
+                  99.39142,
+                  13.09472
+                ],
+                [
+                  99.39286,
+                  13.09327
+                ],
+                [
+                  99.39495,
+                  13.09407
+                ],
+                [
+                  99.39821,
+                  13.08694
+                ],
+                [
+                  99.3974,
+                  13.08442
+                ],
+                [
+                  99.39908,
+                  13.08009
+                ],
+                [
+                  99.39817,
+                  13.07797
+                ],
+                [
+                  99.40158,
+                  13.07628
+                ],
+                [
+                  99.39924,
+                  13.07499
+                ],
+                [
+                  99.39969,
+                  13.07258
+                ],
+                [
+                  99.39816,
+                  13.07041
+                ],
+                [
+                  99.40147,
+                  13.0704
+                ],
+                [
+                  99.40174,
+                  13.0664
+                ],
+                [
+                  99.40535,
+                  13.06849
+                ],
+                [
+                  99.40504,
+                  13.06595
+                ],
+                [
+                  99.40749,
+                  13.06733
+                ],
+                [
+                  99.40955,
+                  13.06572
+                ],
+                [
+                  99.417,
+                  13.0677
+                ],
+                [
+                  99.41717,
+                  13.06982
+                ],
+                [
+                  99.41935,
+                  13.06952
+                ],
+                [
+                  99.4206,
+                  13.07082
+                ],
+                [
+                  99.42311,
+                  13.06912
+                ],
+                [
+                  99.42334,
+                  13.07099
+                ],
+                [
+                  99.42699,
+                  13.06673
+                ],
+                [
+                  99.43044,
+                  13.0673
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "geocode": "760806",
+          "tambon": "ต.ห้วยแม่เพรียง",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "บ้านห้วยไผ่",
+          "latitude": 12.760391,
+          "longitude": 99.61231,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-31T03:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.43044,
+                  13.0673
+                ],
+                [
+                  99.43239,
+                  13.06566
+                ],
+                [
+                  99.43586,
+                  13.06652
+                ],
+                [
+                  99.43396,
+                  13.0642
+                ],
+                [
+                  99.43408,
+                  13.06114
+                ],
+                [
+                  99.43682,
+                  13.0598
+                ],
+                [
+                  99.43616,
+                  13.05824
+                ],
+                [
+                  99.43954,
+                  13.05538
+                ],
+                [
+                  99.43868,
+                  13.05002
+                ],
+                [
+                  99.43581,
+                  13.05061
+                ],
+                [
+                  99.43236,
+                  13.04888
+                ],
+                [
+                  99.43198,
+                  13.04758
+                ],
+                [
+                  99.43634,
+                  13.04645
+                ],
+                [
+                  99.4369,
+                  13.0432
+                ],
+                [
+                  99.44056,
+                  13.04476
+                ],
+                [
+                  99.44033,
+                  13.04066
+                ],
+                [
+                  99.44319,
+                  13.03693
+                ],
+                [
+                  99.44841,
+                  13.03712
+                ],
+                [
+                  99.44883,
+                  13.03431
+                ],
+                [
+                  99.44497,
+                  13.03251
+                ],
+                [
+                  99.44706,
+                  13.03045
+                ],
+                [
+                  99.44712,
+                  13.02483
+                ],
+                [
+                  99.44837,
+                  13.02446
+                ],
+                [
+                  99.4504,
+                  13.02637
+                ],
+                [
+                  99.45374,
+                  13.02631
+                ],
+                [
+                  99.45431,
+                  13.02362
+                ],
+                [
+                  99.45739,
+                  13.02039
+                ],
+                [
+                  99.45573,
+                  13.01867
+                ],
+                [
+                  99.45568,
+                  13.01593
+                ],
+                [
+                  99.45846,
+                  13.01546
+                ],
+                [
+                  99.4582,
+                  13.01324
+                ],
+                [
+                  99.46092,
+                  13.00972
+                ],
+                [
+                  99.4642,
+                  13.00964
+                ],
+                [
+                  99.46192,
+                  13.00701
+                ],
+                [
+                  99.46265,
+                  13.00548
+                ],
+                [
+                  99.46586,
+                  13.00484
+                ],
+                [
+                  99.46419,
+                  13.0025
+                ],
+                [
+                  99.46425,
+                  12.99934
+                ],
+                [
+                  99.4598,
+                  13.00026
+                ],
+                [
+                  99.45789,
+                  12.99837
+                ],
+                [
+                  99.45803,
+                  12.99619
+                ],
+                [
+                  99.45522,
+                  12.99428
+                ],
+                [
+                  99.45903,
+                  12.99147
+                ],
+                [
+                  99.46171,
+                  12.99094
+                ],
+                [
+                  99.46246,
+                  12.98692
+                ],
+                [
+                  99.46582,
+                  12.98378
+                ],
+                [
+                  99.46304,
+                  12.98059
+                ],
+                [
+                  99.46916,
+                  12.9777
+                ],
+                [
+                  99.47182,
+                  12.97973
+                ],
+                [
+                  99.4746,
+                  12.97984
+                ],
+                [
+                  99.47464,
+                  12.97798
+                ],
+                [
+                  99.47054,
+                  12.97621
+                ],
+                [
+                  99.4704,
+                  12.97319
+                ],
+                [
+                  99.47419,
+                  12.9755
+                ],
+                [
+                  99.48085,
+                  12.97386
+                ],
+                [
+                  99.48315,
+                  12.97451
+                ],
+                [
+                  99.48429,
+                  12.97011
+                ],
+                [
+                  99.48722,
+                  12.96865
+                ],
+                [
+                  99.48702,
+                  12.96518
+                ],
+                [
+                  99.48368,
+                  12.96564
+                ],
+                [
+                  99.48316,
+                  12.96274
+                ],
+                [
+                  99.48558,
+                  12.96121
+                ],
+                [
+                  99.48284,
+                  12.95765
+                ],
+                [
+                  99.48344,
+                  12.95563
+                ],
+                [
+                  99.48712,
+                  12.95274
+                ],
+                [
+                  99.48669,
+                  12.95175
+                ],
+                [
+                  99.4843,
+                  12.95174
+                ],
+                [
+                  99.4863,
+                  12.94873
+                ],
+                [
+                  99.48326,
+                  12.94731
+                ],
+                [
+                  99.47984,
+                  12.94873
+                ],
+                [
+                  99.47829,
+                  12.94806
+                ],
+                [
+                  99.47787,
+                  12.94582
+                ],
+                [
+                  99.48014,
+                  12.94156
+                ],
+                [
+                  99.47892,
+                  12.939
+                ],
+                [
+                  99.47776,
+                  12.93945
+                ],
+                [
+                  99.47719,
+                  12.94286
+                ],
+                [
+                  99.47049,
+                  12.94431
+                ],
+                [
+                  99.46875,
+                  12.94221
+                ],
+                [
+                  99.47322,
+                  12.93878
+                ],
+                [
+                  99.47374,
+                  12.93624
+                ],
+                [
+                  99.4716,
+                  12.9351
+                ],
+                [
+                  99.46527,
+                  12.93619
+                ],
+                [
+                  99.46563,
+                  12.93542
+                ],
+                [
+                  99.48764,
+                  12.9169
+                ],
+                [
+                  99.49864,
+                  12.91018
+                ],
+                [
+                  99.50309,
+                  12.90845
+                ],
+                [
+                  99.51825,
+                  12.90655
+                ],
+                [
+                  99.52862,
+                  12.89966
+                ],
+                [
+                  99.53695,
+                  12.90121
+                ],
+                [
+                  99.54501,
+                  12.8956
+                ],
+                [
+                  99.55553,
+                  12.87759
+                ],
+                [
+                  99.57837,
+                  12.86023
+                ],
+                [
+                  99.57263,
+                  12.85546
+                ],
+                [
+                  99.56037,
+                  12.84027
+                ],
+                [
+                  99.56323,
+                  12.83235
+                ],
+                [
+                  99.56834,
+                  12.82336
+                ],
+                [
+                  99.5782,
+                  12.8131
+                ],
+                [
+                  99.58558,
+                  12.8031
+                ],
+                [
+                  99.58898,
+                  12.79612
+                ],
+                [
+                  99.59187,
+                  12.79264
+                ],
+                [
+                  99.59766,
+                  12.79002
+                ],
+                [
+                  99.61118,
+                  12.78664
+                ],
+                [
+                  99.62238,
+                  12.78554
+                ],
+                [
+                  99.64475,
+                  12.78789
+                ],
+                [
+                  99.64114,
+                  12.78291
+                ],
+                [
+                  99.64,
+                  12.77906
+                ],
+                [
+                  99.64133,
+                  12.77594
+                ],
+                [
+                  99.64833,
+                  12.76988
+                ],
+                [
+                  99.64781,
+                  12.76321
+                ],
+                [
+                  99.64433,
+                  12.75839
+                ],
+                [
+                  99.63543,
+                  12.75629
+                ],
+                [
+                  99.63309,
+                  12.75363
+                ],
+                [
+                  99.63032,
+                  12.75554
+                ],
+                [
+                  99.62801,
+                  12.75463
+                ],
+                [
+                  99.62526,
+                  12.7561
+                ],
+                [
+                  99.62527,
+                  12.75366
+                ],
+                [
+                  99.62171,
+                  12.75586
+                ],
+                [
+                  99.61719,
+                  12.75474
+                ],
+                [
+                  99.61386,
+                  12.75733
+                ],
+                [
+                  99.61116,
+                  12.75423
+                ],
+                [
+                  99.60687,
+                  12.75177
+                ],
+                [
+                  99.60575,
+                  12.74724
+                ],
+                [
+                  99.60633,
+                  12.74281
+                ],
+                [
+                  99.60513,
+                  12.73942
+                ],
+                [
+                  99.59696,
+                  12.73884
+                ],
+                [
+                  99.58965,
+                  12.73973
+                ],
+                [
+                  99.58419,
+                  12.7421
+                ],
+                [
+                  99.54536,
+                  12.76719
+                ],
+                [
+                  99.53096,
+                  12.75381
+                ],
+                [
+                  99.52851,
+                  12.74959
+                ],
+                [
+                  99.52831,
+                  12.73921
+                ],
+                [
+                  99.52256,
+                  12.73146
+                ],
+                [
+                  99.51492,
+                  12.72602
+                ],
+                [
+                  99.48837,
+                  12.71783
+                ],
+                [
+                  99.4713,
+                  12.70741
+                ],
+                [
+                  99.446,
+                  12.70745
+                ],
+                [
+                  99.43176,
+                  12.70577
+                ],
+                [
+                  99.41485,
+                  12.70152
+                ],
+                [
+                  99.38677,
+                  12.6922
+                ],
+                [
+                  99.37822,
+                  12.69544
+                ],
+                [
+                  99.36644,
+                  12.6959
+                ],
+                [
+                  99.35619,
+                  12.69966
+                ],
+                [
+                  99.35384,
+                  12.69891
+                ],
+                [
+                  99.34984,
+                  12.69514
+                ],
+                [
+                  99.34907,
+                  12.68776
+                ],
+                [
+                  99.34768,
+                  12.6848
+                ],
+                [
+                  99.3369,
+                  12.6777
+                ],
+                [
+                  99.33446,
+                  12.67465
+                ],
+                [
+                  99.33234,
+                  12.66508
+                ],
+                [
+                  99.32548,
+                  12.66705
+                ],
+                [
+                  99.32337,
+                  12.66867
+                ],
+                [
+                  99.31829,
+                  12.66935
+                ],
+                [
+                  99.31332,
+                  12.66689
+                ],
+                [
+                  99.30868,
+                  12.66783
+                ],
+                [
+                  99.3075,
+                  12.671
+                ],
+                [
+                  99.29793,
+                  12.67702
+                ],
+                [
+                  99.29535,
+                  12.67759
+                ],
+                [
+                  99.2959,
+                  12.68145
+                ],
+                [
+                  99.29907,
+                  12.68405
+                ],
+                [
+                  99.30011,
+                  12.68991
+                ],
+                [
+                  99.29407,
+                  12.69717
+                ],
+                [
+                  99.28939,
+                  12.69894
+                ],
+                [
+                  99.29039,
+                  12.70626
+                ],
+                [
+                  99.28851,
+                  12.70994
+                ],
+                [
+                  99.2905,
+                  12.71377
+                ],
+                [
+                  99.28996,
+                  12.71566
+                ],
+                [
+                  99.28432,
+                  12.71535
+                ],
+                [
+                  99.27828,
+                  12.71758
+                ],
+                [
+                  99.2757,
+                  12.72233
+                ],
+                [
+                  99.27143,
+                  12.72526
+                ],
+                [
+                  99.27033,
+                  12.72934
+                ],
+                [
+                  99.26444,
+                  12.72572
+                ],
+                [
+                  99.26006,
+                  12.7262
+                ],
+                [
+                  99.25273,
+                  12.72386
+                ],
+                [
+                  99.24931,
+                  12.72006
+                ],
+                [
+                  99.24455,
+                  12.71989
+                ],
+                [
+                  99.2396,
+                  12.72414
+                ],
+                [
+                  99.23431,
+                  12.73517
+                ],
+                [
+                  99.23439,
+                  12.73795
+                ],
+                [
+                  99.23127,
+                  12.74151
+                ],
+                [
+                  99.22814,
+                  12.74307
+                ],
+                [
+                  99.22762,
+                  12.7442
+                ],
+                [
+                  99.22892,
+                  12.74681
+                ],
+                [
+                  99.23222,
+                  12.7482
+                ],
+                [
+                  99.23401,
+                  12.75173
+                ],
+                [
+                  99.23456,
+                  12.75483
+                ],
+                [
+                  99.23255,
+                  12.77035
+                ],
+                [
+                  99.23466,
+                  12.77796
+                ],
+                [
+                  99.2338,
+                  12.78227
+                ],
+                [
+                  99.23114,
+                  12.78383
+                ],
+                [
+                  99.22828,
+                  12.79113
+                ],
+                [
+                  99.22906,
+                  12.79856
+                ],
+                [
+                  99.22721,
+                  12.80143
+                ],
+                [
+                  99.22475,
+                  12.81121
+                ],
+                [
+                  99.22521,
+                  12.81334
+                ],
+                [
+                  99.22306,
+                  12.81427
+                ],
+                [
+                  99.22273,
+                  12.82373
+                ],
+                [
+                  99.21924,
+                  12.82356
+                ],
+                [
+                  99.21791,
+                  12.82851
+                ],
+                [
+                  99.2116,
+                  12.82634
+                ],
+                [
+                  99.20711,
+                  12.8319
+                ],
+                [
+                  99.20644,
+                  12.83587
+                ],
+                [
+                  99.20435,
+                  12.83874
+                ],
+                [
+                  99.19868,
+                  12.84047
+                ],
+                [
+                  99.19741,
+                  12.8451
+                ],
+                [
+                  99.18961,
+                  12.84591
+                ],
+                [
+                  99.1885,
+                  12.84844
+                ],
+                [
+                  99.18607,
+                  12.85032
+                ],
+                [
+                  99.1873,
+                  12.85572
+                ],
+                [
+                  99.18525,
+                  12.86211
+                ],
+                [
+                  99.18756,
+                  12.86882
+                ],
+                [
+                  99.18739,
+                  12.8772
+                ],
+                [
+                  99.18877,
+                  12.8797
+                ],
+                [
+                  99.18544,
+                  12.88385
+                ],
+                [
+                  99.18242,
+                  12.88482
+                ],
+                [
+                  99.18113,
+                  12.88706
+                ],
+                [
+                  99.18092,
+                  12.88888
+                ],
+                [
+                  99.18356,
+                  12.89285
+                ],
+                [
+                  99.18338,
+                  12.90121
+                ],
+                [
+                  99.18171,
+                  12.90703
+                ],
+                [
+                  99.18312,
+                  12.91021
+                ],
+                [
+                  99.17893,
+                  12.91719
+                ],
+                [
+                  99.17485,
+                  12.9213
+                ],
+                [
+                  99.16594,
+                  12.92477
+                ],
+                [
+                  99.16317,
+                  12.92776
+                ],
+                [
+                  99.1679,
+                  12.93015
+                ],
+                [
+                  99.16829,
+                  12.93303
+                ],
+                [
+                  99.17119,
+                  12.93537
+                ],
+                [
+                  99.17225,
+                  12.94252
+                ],
+                [
+                  99.18469,
+                  12.94466
+                ],
+                [
+                  99.18626,
+                  12.94843
+                ],
+                [
+                  99.18841,
+                  12.94933
+                ],
+                [
+                  99.1886,
+                  12.95184
+                ],
+                [
+                  99.19362,
+                  12.95357
+                ],
+                [
+                  99.19542,
+                  12.95639
+                ],
+                [
+                  99.19542,
+                  12.96018
+                ],
+                [
+                  99.19335,
+                  12.96563
+                ],
+                [
+                  99.18987,
+                  12.96769
+                ],
+                [
+                  99.18718,
+                  12.9763
+                ],
+                [
+                  99.19523,
+                  12.97606
+                ],
+                [
+                  99.19616,
+                  12.97769
+                ],
+                [
+                  99.19815,
+                  12.97823
+                ],
+                [
+                  99.20801,
+                  12.99121
+                ],
+                [
+                  99.2083,
+                  12.99444
+                ],
+                [
+                  99.21009,
+                  12.99535
+                ],
+                [
+                  99.21208,
+                  13.00058
+                ],
+                [
+                  99.2155,
+                  13.00039
+                ],
+                [
+                  99.22014,
+                  13.00506
+                ],
+                [
+                  99.22402,
+                  13.00668
+                ],
+                [
+                  99.22789,
+                  13.00639
+                ],
+                [
+                  99.22773,
+                  13.00843
+                ],
+                [
+                  99.23066,
+                  13.01113
+                ],
+                [
+                  99.23075,
+                  13.01231
+                ],
+                [
+                  99.2297,
+                  13.01213
+                ],
+                [
+                  99.23137,
+                  13.01479
+                ],
+                [
+                  99.23866,
+                  13.01827
+                ],
+                [
+                  99.2395,
+                  13.02016
+                ],
+                [
+                  99.24406,
+                  13.02362
+                ],
+                [
+                  99.2454,
+                  13.02582
+                ],
+                [
+                  99.24569,
+                  13.03017
+                ],
+                [
+                  99.2405,
+                  13.03806
+                ],
+                [
+                  99.24257,
+                  13.03803
+                ],
+                [
+                  99.24997,
+                  13.03413
+                ],
+                [
+                  99.25967,
+                  13.03353
+                ],
+                [
+                  99.26234,
+                  13.03196
+                ],
+                [
+                  99.26681,
+                  13.03139
+                ],
+                [
+                  99.27074,
+                  13.03299
+                ],
+                [
+                  99.27397,
+                  13.03794
+                ],
+                [
+                  99.2756,
+                  13.04315
+                ],
+                [
+                  99.27178,
+                  13.04117
+                ],
+                [
+                  99.27273,
+                  13.04619
+                ],
+                [
+                  99.27155,
+                  13.04666
+                ],
+                [
+                  99.2711,
+                  13.04523
+                ],
+                [
+                  99.2699,
+                  13.04524
+                ],
+                [
+                  99.26881,
+                  13.04773
+                ],
+                [
+                  99.27213,
+                  13.05092
+                ],
+                [
+                  99.26792,
+                  13.05089
+                ],
+                [
+                  99.26128,
+                  13.0541
+                ],
+                [
+                  99.26286,
+                  13.05709
+                ],
+                [
+                  99.26158,
+                  13.05993
+                ],
+                [
+                  99.25801,
+                  13.05982
+                ],
+                [
+                  99.25714,
+                  13.06094
+                ],
+                [
+                  99.25971,
+                  13.06336
+                ],
+                [
+                  99.2543,
+                  13.0687
+                ],
+                [
+                  99.25221,
+                  13.06949
+                ],
+                [
+                  99.25279,
+                  13.07079
+                ],
+                [
+                  99.25521,
+                  13.07165
+                ],
+                [
+                  99.25161,
+                  13.07314
+                ],
+                [
+                  99.25257,
+                  13.07569
+                ],
+                [
+                  99.2519,
+                  13.07724
+                ],
+                [
+                  99.24792,
+                  13.07719
+                ],
+                [
+                  99.24892,
+                  13.07991
+                ],
+                [
+                  99.24634,
+                  13.08314
+                ],
+                [
+                  99.241,
+                  13.085
+                ],
+                [
+                  99.24125,
+                  13.08969
+                ],
+                [
+                  99.24441,
+                  13.09169
+                ],
+                [
+                  99.24853,
+                  13.0909
+                ],
+                [
+                  99.24943,
+                  13.09314
+                ],
+                [
+                  99.25369,
+                  13.09302
+                ],
+                [
+                  99.2552,
+                  13.09744
+                ],
+                [
+                  99.26141,
+                  13.10207
+                ],
+                [
+                  99.27324,
+                  13.10022
+                ],
+                [
+                  99.27718,
+                  13.10626
+                ],
+                [
+                  99.28139,
+                  13.10908
+                ],
+                [
+                  99.29018,
+                  13.11231
+                ],
+                [
+                  99.2905,
+                  13.11404
+                ],
+                [
+                  99.293,
+                  13.115
+                ],
+                [
+                  99.29655,
+                  13.12089
+                ],
+                [
+                  99.3047,
+                  13.1232
+                ],
+                [
+                  99.31153,
+                  13.13041
+                ],
+                [
+                  99.32093,
+                  13.13326
+                ],
+                [
+                  99.3273,
+                  13.13729
+                ],
+                [
+                  99.33065,
+                  13.13672
+                ],
+                [
+                  99.33412,
+                  13.13863
+                ],
+                [
+                  99.33642,
+                  13.14332
+                ],
+                [
+                  99.33901,
+                  13.14334
+                ],
+                [
+                  99.3422,
+                  13.1413
+                ],
+                [
+                  99.3427,
+                  13.13799
+                ],
+                [
+                  99.34599,
+                  13.13494
+                ],
+                [
+                  99.34923,
+                  13.13674
+                ],
+                [
+                  99.35008,
+                  13.13474
+                ],
+                [
+                  99.35224,
+                  13.13538
+                ],
+                [
+                  99.35289,
+                  13.13103
+                ],
+                [
+                  99.35409,
+                  13.13016
+                ],
+                [
+                  99.3558,
+                  13.13086
+                ],
+                [
+                  99.36081,
+                  13.12709
+                ],
+                [
+                  99.3594,
+                  13.12554
+                ],
+                [
+                  99.36476,
+                  13.12181
+                ],
+                [
+                  99.3664,
+                  13.122
+                ],
+                [
+                  99.36691,
+                  13.12013
+                ],
+                [
+                  99.36908,
+                  13.11951
+                ],
+                [
+                  99.37024,
+                  13.1173
+                ],
+                [
+                  99.37168,
+                  13.11792
+                ],
+                [
+                  99.37614,
+                  13.11401
+                ],
+                [
+                  99.37542,
+                  13.11037
+                ],
+                [
+                  99.38003,
+                  13.10923
+                ],
+                [
+                  99.38036,
+                  13.10514
+                ],
+                [
+                  99.38438,
+                  13.10498
+                ],
+                [
+                  99.38434,
+                  13.10354
+                ],
+                [
+                  99.38591,
+                  13.10341
+                ],
+                [
+                  99.3844,
+                  13.10047
+                ],
+                [
+                  99.38762,
+                  13.10034
+                ],
+                [
+                  99.38813,
+                  13.10227
+                ],
+                [
+                  99.38974,
+                  13.10245
+                ],
+                [
+                  99.39107,
+                  13.10103
+                ],
+                [
+                  99.39227,
+                  13.09745
+                ],
+                [
+                  99.39142,
+                  13.09472
+                ],
+                [
+                  99.39286,
+                  13.09327
+                ],
+                [
+                  99.39495,
+                  13.09407
+                ],
+                [
+                  99.39821,
+                  13.08694
+                ],
+                [
+                  99.3974,
+                  13.08442
+                ],
+                [
+                  99.39908,
+                  13.08009
+                ],
+                [
+                  99.39817,
+                  13.07797
+                ],
+                [
+                  99.40158,
+                  13.07628
+                ],
+                [
+                  99.39924,
+                  13.07499
+                ],
+                [
+                  99.39969,
+                  13.07258
+                ],
+                [
+                  99.39816,
+                  13.07041
+                ],
+                [
+                  99.40147,
+                  13.0704
+                ],
+                [
+                  99.40174,
+                  13.0664
+                ],
+                [
+                  99.40535,
+                  13.06849
+                ],
+                [
+                  99.40504,
+                  13.06595
+                ],
+                [
+                  99.40749,
+                  13.06733
+                ],
+                [
+                  99.40955,
+                  13.06572
+                ],
+                [
+                  99.417,
+                  13.0677
+                ],
+                [
+                  99.41717,
+                  13.06982
+                ],
+                [
+                  99.41935,
+                  13.06952
+                ],
+                [
+                  99.4206,
+                  13.07082
+                ],
+                [
+                  99.42311,
+                  13.06912
+                ],
+                [
+                  99.42334,
+                  13.07099
+                ],
+                [
+                  99.42699,
+                  13.06673
+                ],
+                [
+                  99.43044,
+                  13.0673
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "geocode": "760806",
+          "tambon": "ต.ห้วยแม่เพรียง",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "บ้านหนองน้ำดำ",
+          "latitude": 12.784578,
+          "longitude": 99.568753,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-31T03:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.43044,
+                  13.0673
+                ],
+                [
+                  99.43239,
+                  13.06566
+                ],
+                [
+                  99.43586,
+                  13.06652
+                ],
+                [
+                  99.43396,
+                  13.0642
+                ],
+                [
+                  99.43408,
+                  13.06114
+                ],
+                [
+                  99.43682,
+                  13.0598
+                ],
+                [
+                  99.43616,
+                  13.05824
+                ],
+                [
+                  99.43954,
+                  13.05538
+                ],
+                [
+                  99.43868,
+                  13.05002
+                ],
+                [
+                  99.43581,
+                  13.05061
+                ],
+                [
+                  99.43236,
+                  13.04888
+                ],
+                [
+                  99.43198,
+                  13.04758
+                ],
+                [
+                  99.43634,
+                  13.04645
+                ],
+                [
+                  99.4369,
+                  13.0432
+                ],
+                [
+                  99.44056,
+                  13.04476
+                ],
+                [
+                  99.44033,
+                  13.04066
+                ],
+                [
+                  99.44319,
+                  13.03693
+                ],
+                [
+                  99.44841,
+                  13.03712
+                ],
+                [
+                  99.44883,
+                  13.03431
+                ],
+                [
+                  99.44497,
+                  13.03251
+                ],
+                [
+                  99.44706,
+                  13.03045
+                ],
+                [
+                  99.44712,
+                  13.02483
+                ],
+                [
+                  99.44837,
+                  13.02446
+                ],
+                [
+                  99.4504,
+                  13.02637
+                ],
+                [
+                  99.45374,
+                  13.02631
+                ],
+                [
+                  99.45431,
+                  13.02362
+                ],
+                [
+                  99.45739,
+                  13.02039
+                ],
+                [
+                  99.45573,
+                  13.01867
+                ],
+                [
+                  99.45568,
+                  13.01593
+                ],
+                [
+                  99.45846,
+                  13.01546
+                ],
+                [
+                  99.4582,
+                  13.01324
+                ],
+                [
+                  99.46092,
+                  13.00972
+                ],
+                [
+                  99.4642,
+                  13.00964
+                ],
+                [
+                  99.46192,
+                  13.00701
+                ],
+                [
+                  99.46265,
+                  13.00548
+                ],
+                [
+                  99.46586,
+                  13.00484
+                ],
+                [
+                  99.46419,
+                  13.0025
+                ],
+                [
+                  99.46425,
+                  12.99934
+                ],
+                [
+                  99.4598,
+                  13.00026
+                ],
+                [
+                  99.45789,
+                  12.99837
+                ],
+                [
+                  99.45803,
+                  12.99619
+                ],
+                [
+                  99.45522,
+                  12.99428
+                ],
+                [
+                  99.45903,
+                  12.99147
+                ],
+                [
+                  99.46171,
+                  12.99094
+                ],
+                [
+                  99.46246,
+                  12.98692
+                ],
+                [
+                  99.46582,
+                  12.98378
+                ],
+                [
+                  99.46304,
+                  12.98059
+                ],
+                [
+                  99.46916,
+                  12.9777
+                ],
+                [
+                  99.47182,
+                  12.97973
+                ],
+                [
+                  99.4746,
+                  12.97984
+                ],
+                [
+                  99.47464,
+                  12.97798
+                ],
+                [
+                  99.47054,
+                  12.97621
+                ],
+                [
+                  99.4704,
+                  12.97319
+                ],
+                [
+                  99.47419,
+                  12.9755
+                ],
+                [
+                  99.48085,
+                  12.97386
+                ],
+                [
+                  99.48315,
+                  12.97451
+                ],
+                [
+                  99.48429,
+                  12.97011
+                ],
+                [
+                  99.48722,
+                  12.96865
+                ],
+                [
+                  99.48702,
+                  12.96518
+                ],
+                [
+                  99.48368,
+                  12.96564
+                ],
+                [
+                  99.48316,
+                  12.96274
+                ],
+                [
+                  99.48558,
+                  12.96121
+                ],
+                [
+                  99.48284,
+                  12.95765
+                ],
+                [
+                  99.48344,
+                  12.95563
+                ],
+                [
+                  99.48712,
+                  12.95274
+                ],
+                [
+                  99.48669,
+                  12.95175
+                ],
+                [
+                  99.4843,
+                  12.95174
+                ],
+                [
+                  99.4863,
+                  12.94873
+                ],
+                [
+                  99.48326,
+                  12.94731
+                ],
+                [
+                  99.47984,
+                  12.94873
+                ],
+                [
+                  99.47829,
+                  12.94806
+                ],
+                [
+                  99.47787,
+                  12.94582
+                ],
+                [
+                  99.48014,
+                  12.94156
+                ],
+                [
+                  99.47892,
+                  12.939
+                ],
+                [
+                  99.47776,
+                  12.93945
+                ],
+                [
+                  99.47719,
+                  12.94286
+                ],
+                [
+                  99.47049,
+                  12.94431
+                ],
+                [
+                  99.46875,
+                  12.94221
+                ],
+                [
+                  99.47322,
+                  12.93878
+                ],
+                [
+                  99.47374,
+                  12.93624
+                ],
+                [
+                  99.4716,
+                  12.9351
+                ],
+                [
+                  99.46527,
+                  12.93619
+                ],
+                [
+                  99.46563,
+                  12.93542
+                ],
+                [
+                  99.48764,
+                  12.9169
+                ],
+                [
+                  99.49864,
+                  12.91018
+                ],
+                [
+                  99.50309,
+                  12.90845
+                ],
+                [
+                  99.51825,
+                  12.90655
+                ],
+                [
+                  99.52862,
+                  12.89966
+                ],
+                [
+                  99.53695,
+                  12.90121
+                ],
+                [
+                  99.54501,
+                  12.8956
+                ],
+                [
+                  99.55553,
+                  12.87759
+                ],
+                [
+                  99.57837,
+                  12.86023
+                ],
+                [
+                  99.57263,
+                  12.85546
+                ],
+                [
+                  99.56037,
+                  12.84027
+                ],
+                [
+                  99.56323,
+                  12.83235
+                ],
+                [
+                  99.56834,
+                  12.82336
+                ],
+                [
+                  99.5782,
+                  12.8131
+                ],
+                [
+                  99.58558,
+                  12.8031
+                ],
+                [
+                  99.58898,
+                  12.79612
+                ],
+                [
+                  99.59187,
+                  12.79264
+                ],
+                [
+                  99.59766,
+                  12.79002
+                ],
+                [
+                  99.61118,
+                  12.78664
+                ],
+                [
+                  99.62238,
+                  12.78554
+                ],
+                [
+                  99.64475,
+                  12.78789
+                ],
+                [
+                  99.64114,
+                  12.78291
+                ],
+                [
+                  99.64,
+                  12.77906
+                ],
+                [
+                  99.64133,
+                  12.77594
+                ],
+                [
+                  99.64833,
+                  12.76988
+                ],
+                [
+                  99.64781,
+                  12.76321
+                ],
+                [
+                  99.64433,
+                  12.75839
+                ],
+                [
+                  99.63543,
+                  12.75629
+                ],
+                [
+                  99.63309,
+                  12.75363
+                ],
+                [
+                  99.63032,
+                  12.75554
+                ],
+                [
+                  99.62801,
+                  12.75463
+                ],
+                [
+                  99.62526,
+                  12.7561
+                ],
+                [
+                  99.62527,
+                  12.75366
+                ],
+                [
+                  99.62171,
+                  12.75586
+                ],
+                [
+                  99.61719,
+                  12.75474
+                ],
+                [
+                  99.61386,
+                  12.75733
+                ],
+                [
+                  99.61116,
+                  12.75423
+                ],
+                [
+                  99.60687,
+                  12.75177
+                ],
+                [
+                  99.60575,
+                  12.74724
+                ],
+                [
+                  99.60633,
+                  12.74281
+                ],
+                [
+                  99.60513,
+                  12.73942
+                ],
+                [
+                  99.59696,
+                  12.73884
+                ],
+                [
+                  99.58965,
+                  12.73973
+                ],
+                [
+                  99.58419,
+                  12.7421
+                ],
+                [
+                  99.54536,
+                  12.76719
+                ],
+                [
+                  99.53096,
+                  12.75381
+                ],
+                [
+                  99.52851,
+                  12.74959
+                ],
+                [
+                  99.52831,
+                  12.73921
+                ],
+                [
+                  99.52256,
+                  12.73146
+                ],
+                [
+                  99.51492,
+                  12.72602
+                ],
+                [
+                  99.48837,
+                  12.71783
+                ],
+                [
+                  99.4713,
+                  12.70741
+                ],
+                [
+                  99.446,
+                  12.70745
+                ],
+                [
+                  99.43176,
+                  12.70577
+                ],
+                [
+                  99.41485,
+                  12.70152
+                ],
+                [
+                  99.38677,
+                  12.6922
+                ],
+                [
+                  99.37822,
+                  12.69544
+                ],
+                [
+                  99.36644,
+                  12.6959
+                ],
+                [
+                  99.35619,
+                  12.69966
+                ],
+                [
+                  99.35384,
+                  12.69891
+                ],
+                [
+                  99.34984,
+                  12.69514
+                ],
+                [
+                  99.34907,
+                  12.68776
+                ],
+                [
+                  99.34768,
+                  12.6848
+                ],
+                [
+                  99.3369,
+                  12.6777
+                ],
+                [
+                  99.33446,
+                  12.67465
+                ],
+                [
+                  99.33234,
+                  12.66508
+                ],
+                [
+                  99.32548,
+                  12.66705
+                ],
+                [
+                  99.32337,
+                  12.66867
+                ],
+                [
+                  99.31829,
+                  12.66935
+                ],
+                [
+                  99.31332,
+                  12.66689
+                ],
+                [
+                  99.30868,
+                  12.66783
+                ],
+                [
+                  99.3075,
+                  12.671
+                ],
+                [
+                  99.29793,
+                  12.67702
+                ],
+                [
+                  99.29535,
+                  12.67759
+                ],
+                [
+                  99.2959,
+                  12.68145
+                ],
+                [
+                  99.29907,
+                  12.68405
+                ],
+                [
+                  99.30011,
+                  12.68991
+                ],
+                [
+                  99.29407,
+                  12.69717
+                ],
+                [
+                  99.28939,
+                  12.69894
+                ],
+                [
+                  99.29039,
+                  12.70626
+                ],
+                [
+                  99.28851,
+                  12.70994
+                ],
+                [
+                  99.2905,
+                  12.71377
+                ],
+                [
+                  99.28996,
+                  12.71566
+                ],
+                [
+                  99.28432,
+                  12.71535
+                ],
+                [
+                  99.27828,
+                  12.71758
+                ],
+                [
+                  99.2757,
+                  12.72233
+                ],
+                [
+                  99.27143,
+                  12.72526
+                ],
+                [
+                  99.27033,
+                  12.72934
+                ],
+                [
+                  99.26444,
+                  12.72572
+                ],
+                [
+                  99.26006,
+                  12.7262
+                ],
+                [
+                  99.25273,
+                  12.72386
+                ],
+                [
+                  99.24931,
+                  12.72006
+                ],
+                [
+                  99.24455,
+                  12.71989
+                ],
+                [
+                  99.2396,
+                  12.72414
+                ],
+                [
+                  99.23431,
+                  12.73517
+                ],
+                [
+                  99.23439,
+                  12.73795
+                ],
+                [
+                  99.23127,
+                  12.74151
+                ],
+                [
+                  99.22814,
+                  12.74307
+                ],
+                [
+                  99.22762,
+                  12.7442
+                ],
+                [
+                  99.22892,
+                  12.74681
+                ],
+                [
+                  99.23222,
+                  12.7482
+                ],
+                [
+                  99.23401,
+                  12.75173
+                ],
+                [
+                  99.23456,
+                  12.75483
+                ],
+                [
+                  99.23255,
+                  12.77035
+                ],
+                [
+                  99.23466,
+                  12.77796
+                ],
+                [
+                  99.2338,
+                  12.78227
+                ],
+                [
+                  99.23114,
+                  12.78383
+                ],
+                [
+                  99.22828,
+                  12.79113
+                ],
+                [
+                  99.22906,
+                  12.79856
+                ],
+                [
+                  99.22721,
+                  12.80143
+                ],
+                [
+                  99.22475,
+                  12.81121
+                ],
+                [
+                  99.22521,
+                  12.81334
+                ],
+                [
+                  99.22306,
+                  12.81427
+                ],
+                [
+                  99.22273,
+                  12.82373
+                ],
+                [
+                  99.21924,
+                  12.82356
+                ],
+                [
+                  99.21791,
+                  12.82851
+                ],
+                [
+                  99.2116,
+                  12.82634
+                ],
+                [
+                  99.20711,
+                  12.8319
+                ],
+                [
+                  99.20644,
+                  12.83587
+                ],
+                [
+                  99.20435,
+                  12.83874
+                ],
+                [
+                  99.19868,
+                  12.84047
+                ],
+                [
+                  99.19741,
+                  12.8451
+                ],
+                [
+                  99.18961,
+                  12.84591
+                ],
+                [
+                  99.1885,
+                  12.84844
+                ],
+                [
+                  99.18607,
+                  12.85032
+                ],
+                [
+                  99.1873,
+                  12.85572
+                ],
+                [
+                  99.18525,
+                  12.86211
+                ],
+                [
+                  99.18756,
+                  12.86882
+                ],
+                [
+                  99.18739,
+                  12.8772
+                ],
+                [
+                  99.18877,
+                  12.8797
+                ],
+                [
+                  99.18544,
+                  12.88385
+                ],
+                [
+                  99.18242,
+                  12.88482
+                ],
+                [
+                  99.18113,
+                  12.88706
+                ],
+                [
+                  99.18092,
+                  12.88888
+                ],
+                [
+                  99.18356,
+                  12.89285
+                ],
+                [
+                  99.18338,
+                  12.90121
+                ],
+                [
+                  99.18171,
+                  12.90703
+                ],
+                [
+                  99.18312,
+                  12.91021
+                ],
+                [
+                  99.17893,
+                  12.91719
+                ],
+                [
+                  99.17485,
+                  12.9213
+                ],
+                [
+                  99.16594,
+                  12.92477
+                ],
+                [
+                  99.16317,
+                  12.92776
+                ],
+                [
+                  99.1679,
+                  12.93015
+                ],
+                [
+                  99.16829,
+                  12.93303
+                ],
+                [
+                  99.17119,
+                  12.93537
+                ],
+                [
+                  99.17225,
+                  12.94252
+                ],
+                [
+                  99.18469,
+                  12.94466
+                ],
+                [
+                  99.18626,
+                  12.94843
+                ],
+                [
+                  99.18841,
+                  12.94933
+                ],
+                [
+                  99.1886,
+                  12.95184
+                ],
+                [
+                  99.19362,
+                  12.95357
+                ],
+                [
+                  99.19542,
+                  12.95639
+                ],
+                [
+                  99.19542,
+                  12.96018
+                ],
+                [
+                  99.19335,
+                  12.96563
+                ],
+                [
+                  99.18987,
+                  12.96769
+                ],
+                [
+                  99.18718,
+                  12.9763
+                ],
+                [
+                  99.19523,
+                  12.97606
+                ],
+                [
+                  99.19616,
+                  12.97769
+                ],
+                [
+                  99.19815,
+                  12.97823
+                ],
+                [
+                  99.20801,
+                  12.99121
+                ],
+                [
+                  99.2083,
+                  12.99444
+                ],
+                [
+                  99.21009,
+                  12.99535
+                ],
+                [
+                  99.21208,
+                  13.00058
+                ],
+                [
+                  99.2155,
+                  13.00039
+                ],
+                [
+                  99.22014,
+                  13.00506
+                ],
+                [
+                  99.22402,
+                  13.00668
+                ],
+                [
+                  99.22789,
+                  13.00639
+                ],
+                [
+                  99.22773,
+                  13.00843
+                ],
+                [
+                  99.23066,
+                  13.01113
+                ],
+                [
+                  99.23075,
+                  13.01231
+                ],
+                [
+                  99.2297,
+                  13.01213
+                ],
+                [
+                  99.23137,
+                  13.01479
+                ],
+                [
+                  99.23866,
+                  13.01827
+                ],
+                [
+                  99.2395,
+                  13.02016
+                ],
+                [
+                  99.24406,
+                  13.02362
+                ],
+                [
+                  99.2454,
+                  13.02582
+                ],
+                [
+                  99.24569,
+                  13.03017
+                ],
+                [
+                  99.2405,
+                  13.03806
+                ],
+                [
+                  99.24257,
+                  13.03803
+                ],
+                [
+                  99.24997,
+                  13.03413
+                ],
+                [
+                  99.25967,
+                  13.03353
+                ],
+                [
+                  99.26234,
+                  13.03196
+                ],
+                [
+                  99.26681,
+                  13.03139
+                ],
+                [
+                  99.27074,
+                  13.03299
+                ],
+                [
+                  99.27397,
+                  13.03794
+                ],
+                [
+                  99.2756,
+                  13.04315
+                ],
+                [
+                  99.27178,
+                  13.04117
+                ],
+                [
+                  99.27273,
+                  13.04619
+                ],
+                [
+                  99.27155,
+                  13.04666
+                ],
+                [
+                  99.2711,
+                  13.04523
+                ],
+                [
+                  99.2699,
+                  13.04524
+                ],
+                [
+                  99.26881,
+                  13.04773
+                ],
+                [
+                  99.27213,
+                  13.05092
+                ],
+                [
+                  99.26792,
+                  13.05089
+                ],
+                [
+                  99.26128,
+                  13.0541
+                ],
+                [
+                  99.26286,
+                  13.05709
+                ],
+                [
+                  99.26158,
+                  13.05993
+                ],
+                [
+                  99.25801,
+                  13.05982
+                ],
+                [
+                  99.25714,
+                  13.06094
+                ],
+                [
+                  99.25971,
+                  13.06336
+                ],
+                [
+                  99.2543,
+                  13.0687
+                ],
+                [
+                  99.25221,
+                  13.06949
+                ],
+                [
+                  99.25279,
+                  13.07079
+                ],
+                [
+                  99.25521,
+                  13.07165
+                ],
+                [
+                  99.25161,
+                  13.07314
+                ],
+                [
+                  99.25257,
+                  13.07569
+                ],
+                [
+                  99.2519,
+                  13.07724
+                ],
+                [
+                  99.24792,
+                  13.07719
+                ],
+                [
+                  99.24892,
+                  13.07991
+                ],
+                [
+                  99.24634,
+                  13.08314
+                ],
+                [
+                  99.241,
+                  13.085
+                ],
+                [
+                  99.24125,
+                  13.08969
+                ],
+                [
+                  99.24441,
+                  13.09169
+                ],
+                [
+                  99.24853,
+                  13.0909
+                ],
+                [
+                  99.24943,
+                  13.09314
+                ],
+                [
+                  99.25369,
+                  13.09302
+                ],
+                [
+                  99.2552,
+                  13.09744
+                ],
+                [
+                  99.26141,
+                  13.10207
+                ],
+                [
+                  99.27324,
+                  13.10022
+                ],
+                [
+                  99.27718,
+                  13.10626
+                ],
+                [
+                  99.28139,
+                  13.10908
+                ],
+                [
+                  99.29018,
+                  13.11231
+                ],
+                [
+                  99.2905,
+                  13.11404
+                ],
+                [
+                  99.293,
+                  13.115
+                ],
+                [
+                  99.29655,
+                  13.12089
+                ],
+                [
+                  99.3047,
+                  13.1232
+                ],
+                [
+                  99.31153,
+                  13.13041
+                ],
+                [
+                  99.32093,
+                  13.13326
+                ],
+                [
+                  99.3273,
+                  13.13729
+                ],
+                [
+                  99.33065,
+                  13.13672
+                ],
+                [
+                  99.33412,
+                  13.13863
+                ],
+                [
+                  99.33642,
+                  13.14332
+                ],
+                [
+                  99.33901,
+                  13.14334
+                ],
+                [
+                  99.3422,
+                  13.1413
+                ],
+                [
+                  99.3427,
+                  13.13799
+                ],
+                [
+                  99.34599,
+                  13.13494
+                ],
+                [
+                  99.34923,
+                  13.13674
+                ],
+                [
+                  99.35008,
+                  13.13474
+                ],
+                [
+                  99.35224,
+                  13.13538
+                ],
+                [
+                  99.35289,
+                  13.13103
+                ],
+                [
+                  99.35409,
+                  13.13016
+                ],
+                [
+                  99.3558,
+                  13.13086
+                ],
+                [
+                  99.36081,
+                  13.12709
+                ],
+                [
+                  99.3594,
+                  13.12554
+                ],
+                [
+                  99.36476,
+                  13.12181
+                ],
+                [
+                  99.3664,
+                  13.122
+                ],
+                [
+                  99.36691,
+                  13.12013
+                ],
+                [
+                  99.36908,
+                  13.11951
+                ],
+                [
+                  99.37024,
+                  13.1173
+                ],
+                [
+                  99.37168,
+                  13.11792
+                ],
+                [
+                  99.37614,
+                  13.11401
+                ],
+                [
+                  99.37542,
+                  13.11037
+                ],
+                [
+                  99.38003,
+                  13.10923
+                ],
+                [
+                  99.38036,
+                  13.10514
+                ],
+                [
+                  99.38438,
+                  13.10498
+                ],
+                [
+                  99.38434,
+                  13.10354
+                ],
+                [
+                  99.38591,
+                  13.10341
+                ],
+                [
+                  99.3844,
+                  13.10047
+                ],
+                [
+                  99.38762,
+                  13.10034
+                ],
+                [
+                  99.38813,
+                  13.10227
+                ],
+                [
+                  99.38974,
+                  13.10245
+                ],
+                [
+                  99.39107,
+                  13.10103
+                ],
+                [
+                  99.39227,
+                  13.09745
+                ],
+                [
+                  99.39142,
+                  13.09472
+                ],
+                [
+                  99.39286,
+                  13.09327
+                ],
+                [
+                  99.39495,
+                  13.09407
+                ],
+                [
+                  99.39821,
+                  13.08694
+                ],
+                [
+                  99.3974,
+                  13.08442
+                ],
+                [
+                  99.39908,
+                  13.08009
+                ],
+                [
+                  99.39817,
+                  13.07797
+                ],
+                [
+                  99.40158,
+                  13.07628
+                ],
+                [
+                  99.39924,
+                  13.07499
+                ],
+                [
+                  99.39969,
+                  13.07258
+                ],
+                [
+                  99.39816,
+                  13.07041
+                ],
+                [
+                  99.40147,
+                  13.0704
+                ],
+                [
+                  99.40174,
+                  13.0664
+                ],
+                [
+                  99.40535,
+                  13.06849
+                ],
+                [
+                  99.40504,
+                  13.06595
+                ],
+                [
+                  99.40749,
+                  13.06733
+                ],
+                [
+                  99.40955,
+                  13.06572
+                ],
+                [
+                  99.417,
+                  13.0677
+                ],
+                [
+                  99.41717,
+                  13.06982
+                ],
+                [
+                  99.41935,
+                  13.06952
+                ],
+                [
+                  99.4206,
+                  13.07082
+                ],
+                [
+                  99.42311,
+                  13.06912
+                ],
+                [
+                  99.42334,
+                  13.07099
+                ],
+                [
+                  99.42699,
+                  13.06673
+                ],
+                [
+                  99.43044,
+                  13.0673
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "geocode": "760806",
+          "tambon": "ต.ห้วยแม่เพรียง",
+          "amphoe": "อ.แก่งกระจาน",
+          "province": "จ.เพชรบุรี",
+          "region_id": "5",
+          "region_name": "ภาคตะวันตก",
+          "station": "หน่วยพิทักษ์อุทยานแห่งชาติที่ 6 (เขามะเร็ว)",
+          "latitude": 12.8701,
+          "longitude": 99.53721,
+          "sum_rainfall_mm": 0.0,
+          "observed_at": "2026-12-31T04:00:00+07:00",
+          "geometry": {
+            "rings": [
+              [
+                [
+                  99.43044,
+                  13.0673
+                ],
+                [
+                  99.43239,
+                  13.06566
+                ],
+                [
+                  99.43586,
+                  13.06652
+                ],
+                [
+                  99.43396,
+                  13.0642
+                ],
+                [
+                  99.43408,
+                  13.06114
+                ],
+                [
+                  99.43682,
+                  13.0598
+                ],
+                [
+                  99.43616,
+                  13.05824
+                ],
+                [
+                  99.43954,
+                  13.05538
+                ],
+                [
+                  99.43868,
+                  13.05002
+                ],
+                [
+                  99.43581,
+                  13.05061
+                ],
+                [
+                  99.43236,
+                  13.04888
+                ],
+                [
+                  99.43198,
+                  13.04758
+                ],
+                [
+                  99.43634,
+                  13.04645
+                ],
+                [
+                  99.4369,
+                  13.0432
+                ],
+                [
+                  99.44056,
+                  13.04476
+                ],
+                [
+                  99.44033,
+                  13.04066
+                ],
+                [
+                  99.44319,
+                  13.03693
+                ],
+                [
+                  99.44841,
+                  13.03712
+                ],
+                [
+                  99.44883,
+                  13.03431
+                ],
+                [
+                  99.44497,
+                  13.03251
+                ],
+                [
+                  99.44706,
+                  13.03045
+                ],
+                [
+                  99.44712,
+                  13.02483
+                ],
+                [
+                  99.44837,
+                  13.02446
+                ],
+                [
+                  99.4504,
+                  13.02637
+                ],
+                [
+                  99.45374,
+                  13.02631
+                ],
+                [
+                  99.45431,
+                  13.02362
+                ],
+                [
+                  99.45739,
+                  13.02039
+                ],
+                [
+                  99.45573,
+                  13.01867
+                ],
+                [
+                  99.45568,
+                  13.01593
+                ],
+                [
+                  99.45846,
+                  13.01546
+                ],
+                [
+                  99.4582,
+                  13.01324
+                ],
+                [
+                  99.46092,
+                  13.00972
+                ],
+                [
+                  99.4642,
+                  13.00964
+                ],
+                [
+                  99.46192,
+                  13.00701
+                ],
+                [
+                  99.46265,
+                  13.00548
+                ],
+                [
+                  99.46586,
+                  13.00484
+                ],
+                [
+                  99.46419,
+                  13.0025
+                ],
+                [
+                  99.46425,
+                  12.99934
+                ],
+                [
+                  99.4598,
+                  13.00026
+                ],
+                [
+                  99.45789,
+                  12.99837
+                ],
+                [
+                  99.45803,
+                  12.99619
+                ],
+                [
+                  99.45522,
+                  12.99428
+                ],
+                [
+                  99.45903,
+                  12.99147
+                ],
+                [
+                  99.46171,
+                  12.99094
+                ],
+                [
+                  99.46246,
+                  12.98692
+                ],
+                [
+                  99.46582,
+                  12.98378
+                ],
+                [
+                  99.46304,
+                  12.98059
+                ],
+                [
+                  99.46916,
+                  12.9777
+                ],
+                [
+                  99.47182,
+                  12.97973
+                ],
+                [
+                  99.4746,
+                  12.97984
+                ],
+                [
+                  99.47464,
+                  12.97798
+                ],
+                [
+                  99.47054,
+                  12.97621
+                ],
+                [
+                  99.4704,
+                  12.97319
+                ],
+                [
+                  99.47419,
+                  12.9755
+                ],
+                [
+                  99.48085,
+                  12.97386
+                ],
+                [
+                  99.48315,
+                  12.97451
+                ],
+                [
+                  99.48429,
+                  12.97011
+                ],
+                [
+                  99.48722,
+                  12.96865
+                ],
+                [
+                  99.48702,
+                  12.96518
+                ],
+                [
+                  99.48368,
+                  12.96564
+                ],
+                [
+                  99.48316,
+                  12.96274
+                ],
+                [
+                  99.48558,
+                  12.96121
+                ],
+                [
+                  99.48284,
+                  12.95765
+                ],
+                [
+                  99.48344,
+                  12.95563
+                ],
+                [
+                  99.48712,
+                  12.95274
+                ],
+                [
+                  99.48669,
+                  12.95175
+                ],
+                [
+                  99.4843,
+                  12.95174
+                ],
+                [
+                  99.4863,
+                  12.94873
+                ],
+                [
+                  99.48326,
+                  12.94731
+                ],
+                [
+                  99.47984,
+                  12.94873
+                ],
+                [
+                  99.47829,
+                  12.94806
+                ],
+                [
+                  99.47787,
+                  12.94582
+                ],
+                [
+                  99.48014,
+                  12.94156
+                ],
+                [
+                  99.47892,
+                  12.939
+                ],
+                [
+                  99.47776,
+                  12.93945
+                ],
+                [
+                  99.47719,
+                  12.94286
+                ],
+                [
+                  99.47049,
+                  12.94431
+                ],
+                [
+                  99.46875,
+                  12.94221
+                ],
+                [
+                  99.47322,
+                  12.93878
+                ],
+                [
+                  99.47374,
+                  12.93624
+                ],
+                [
+                  99.4716,
+                  12.9351
+                ],
+                [
+                  99.46527,
+                  12.93619
+                ],
+                [
+                  99.46563,
+                  12.93542
+                ],
+                [
+                  99.48764,
+                  12.9169
+                ],
+                [
+                  99.49864,
+                  12.91018
+                ],
+                [
+                  99.50309,
+                  12.90845
+                ],
+                [
+                  99.51825,
+                  12.90655
+                ],
+                [
+                  99.52862,
+                  12.89966
+                ],
+                [
+                  99.53695,
+                  12.90121
+                ],
+                [
+                  99.54501,
+                  12.8956
+                ],
+                [
+                  99.55553,
+                  12.87759
+                ],
+                [
+                  99.57837,
+                  12.86023
+                ],
+                [
+                  99.57263,
+                  12.85546
+                ],
+                [
+                  99.56037,
+                  12.84027
+                ],
+                [
+                  99.56323,
+                  12.83235
+                ],
+                [
+                  99.56834,
+                  12.82336
+                ],
+                [
+                  99.5782,
+                  12.8131
+                ],
+                [
+                  99.58558,
+                  12.8031
+                ],
+                [
+                  99.58898,
+                  12.79612
+                ],
+                [
+                  99.59187,
+                  12.79264
+                ],
+                [
+                  99.59766,
+                  12.79002
+                ],
+                [
+                  99.61118,
+                  12.78664
+                ],
+                [
+                  99.62238,
+                  12.78554
+                ],
+                [
+                  99.64475,
+                  12.78789
+                ],
+                [
+                  99.64114,
+                  12.78291
+                ],
+                [
+                  99.64,
+                  12.77906
+                ],
+                [
+                  99.64133,
+                  12.77594
+                ],
+                [
+                  99.64833,
+                  12.76988
+                ],
+                [
+                  99.64781,
+                  12.76321
+                ],
+                [
+                  99.64433,
+                  12.75839
+                ],
+                [
+                  99.63543,
+                  12.75629
+                ],
+                [
+                  99.63309,
+                  12.75363
+                ],
+                [
+                  99.63032,
+                  12.75554
+                ],
+                [
+                  99.62801,
+                  12.75463
+                ],
+                [
+                  99.62526,
+                  12.7561
+                ],
+                [
+                  99.62527,
+                  12.75366
+                ],
+                [
+                  99.62171,
+                  12.75586
+                ],
+                [
+                  99.61719,
+                  12.75474
+                ],
+                [
+                  99.61386,
+                  12.75733
+                ],
+                [
+                  99.61116,
+                  12.75423
+                ],
+                [
+                  99.60687,
+                  12.75177
+                ],
+                [
+                  99.60575,
+                  12.74724
+                ],
+                [
+                  99.60633,
+                  12.74281
+                ],
+                [
+                  99.60513,
+                  12.73942
+                ],
+                [
+                  99.59696,
+                  12.73884
+                ],
+                [
+                  99.58965,
+                  12.73973
+                ],
+                [
+                  99.58419,
+                  12.7421
+                ],
+                [
+                  99.54536,
+                  12.76719
+                ],
+                [
+                  99.53096,
+                  12.75381
+                ],
+                [
+                  99.52851,
+                  12.74959
+                ],
+                [
+                  99.52831,
+                  12.73921
+                ],
+                [
+                  99.52256,
+                  12.73146
+                ],
+                [
+                  99.51492,
+                  12.72602
+                ],
+                [
+                  99.48837,
+                  12.71783
+                ],
+                [
+                  99.4713,
+                  12.70741
+                ],
+                [
+                  99.446,
+                  12.70745
+                ],
+                [
+                  99.43176,
+                  12.70577
+                ],
+                [
+                  99.41485,
+                  12.70152
+                ],
+                [
+                  99.38677,
+                  12.6922
+                ],
+                [
+                  99.37822,
+                  12.69544
+                ],
+                [
+                  99.36644,
+                  12.6959
+                ],
+                [
+                  99.35619,
+                  12.69966
+                ],
+                [
+                  99.35384,
+                  12.69891
+                ],
+                [
+                  99.34984,
+                  12.69514
+                ],
+                [
+                  99.34907,
+                  12.68776
+                ],
+                [
+                  99.34768,
+                  12.6848
+                ],
+                [
+                  99.3369,
+                  12.6777
+                ],
+                [
+                  99.33446,
+                  12.67465
+                ],
+                [
+                  99.33234,
+                  12.66508
+                ],
+                [
+                  99.32548,
+                  12.66705
+                ],
+                [
+                  99.32337,
+                  12.66867
+                ],
+                [
+                  99.31829,
+                  12.66935
+                ],
+                [
+                  99.31332,
+                  12.66689
+                ],
+                [
+                  99.30868,
+                  12.66783
+                ],
+                [
+                  99.3075,
+                  12.671
+                ],
+                [
+                  99.29793,
+                  12.67702
+                ],
+                [
+                  99.29535,
+                  12.67759
+                ],
+                [
+                  99.2959,
+                  12.68145
+                ],
+                [
+                  99.29907,
+                  12.68405
+                ],
+                [
+                  99.30011,
+                  12.68991
+                ],
+                [
+                  99.29407,
+                  12.69717
+                ],
+                [
+                  99.28939,
+                  12.69894
+                ],
+                [
+                  99.29039,
+                  12.70626
+                ],
+                [
+                  99.28851,
+                  12.70994
+                ],
+                [
+                  99.2905,
+                  12.71377
+                ],
+                [
+                  99.28996,
+                  12.71566
+                ],
+                [
+                  99.28432,
+                  12.71535
+                ],
+                [
+                  99.27828,
+                  12.71758
+                ],
+                [
+                  99.2757,
+                  12.72233
+                ],
+                [
+                  99.27143,
+                  12.72526
+                ],
+                [
+                  99.27033,
+                  12.72934
+                ],
+                [
+                  99.26444,
+                  12.72572
+                ],
+                [
+                  99.26006,
+                  12.7262
+                ],
+                [
+                  99.25273,
+                  12.72386
+                ],
+                [
+                  99.24931,
+                  12.72006
+                ],
+                [
+                  99.24455,
+                  12.71989
+                ],
+                [
+                  99.2396,
+                  12.72414
+                ],
+                [
+                  99.23431,
+                  12.73517
+                ],
+                [
+                  99.23439,
+                  12.73795
+                ],
+                [
+                  99.23127,
+                  12.74151
+                ],
+                [
+                  99.22814,
+                  12.74307
+                ],
+                [
+                  99.22762,
+                  12.7442
+                ],
+                [
+                  99.22892,
+                  12.74681
+                ],
+                [
+                  99.23222,
+                  12.7482
+                ],
+                [
+                  99.23401,
+                  12.75173
+                ],
+                [
+                  99.23456,
+                  12.75483
+                ],
+                [
+                  99.23255,
+                  12.77035
+                ],
+                [
+                  99.23466,
+                  12.77796
+                ],
+                [
+                  99.2338,
+                  12.78227
+                ],
+                [
+                  99.23114,
+                  12.78383
+                ],
+                [
+                  99.22828,
+                  12.79113
+                ],
+                [
+                  99.22906,
+                  12.79856
+                ],
+                [
+                  99.22721,
+                  12.80143
+                ],
+                [
+                  99.22475,
+                  12.81121
+                ],
+                [
+                  99.22521,
+                  12.81334
+                ],
+                [
+                  99.22306,
+                  12.81427
+                ],
+                [
+                  99.22273,
+                  12.82373
+                ],
+                [
+                  99.21924,
+                  12.82356
+                ],
+                [
+                  99.21791,
+                  12.82851
+                ],
+                [
+                  99.2116,
+                  12.82634
+                ],
+                [
+                  99.20711,
+                  12.8319
+                ],
+                [
+                  99.20644,
+                  12.83587
+                ],
+                [
+                  99.20435,
+                  12.83874
+                ],
+                [
+                  99.19868,
+                  12.84047
+                ],
+                [
+                  99.19741,
+                  12.8451
+                ],
+                [
+                  99.18961,
+                  12.84591
+                ],
+                [
+                  99.1885,
+                  12.84844
+                ],
+                [
+                  99.18607,
+                  12.85032
+                ],
+                [
+                  99.1873,
+                  12.85572
+                ],
+                [
+                  99.18525,
+                  12.86211
+                ],
+                [
+                  99.18756,
+                  12.86882
+                ],
+                [
+                  99.18739,
+                  12.8772
+                ],
+                [
+                  99.18877,
+                  12.8797
+                ],
+                [
+                  99.18544,
+                  12.88385
+                ],
+                [
+                  99.18242,
+                  12.88482
+                ],
+                [
+                  99.18113,
+                  12.88706
+                ],
+                [
+                  99.18092,
+                  12.88888
+                ],
+                [
+                  99.18356,
+                  12.89285
+                ],
+                [
+                  99.18338,
+                  12.90121
+                ],
+                [
+                  99.18171,
+                  12.90703
+                ],
+                [
+                  99.18312,
+                  12.91021
+                ],
+                [
+                  99.17893,
+                  12.91719
+                ],
+                [
+                  99.17485,
+                  12.9213
+                ],
+                [
+                  99.16594,
+                  12.92477
+                ],
+                [
+                  99.16317,
+                  12.92776
+                ],
+                [
+                  99.1679,
+                  12.93015
+                ],
+                [
+                  99.16829,
+                  12.93303
+                ],
+                [
+                  99.17119,
+                  12.93537
+                ],
+                [
+                  99.17225,
+                  12.94252
+                ],
+                [
+                  99.18469,
+                  12.94466
+                ],
+                [
+                  99.18626,
+                  12.94843
+                ],
+                [
+                  99.18841,
+                  12.94933
+                ],
+                [
+                  99.1886,
+                  12.95184
+                ],
+                [
+                  99.19362,
+                  12.95357
+                ],
+                [
+                  99.19542,
+                  12.95639
+                ],
+                [
+                  99.19542,
+                  12.96018
+                ],
+                [
+                  99.19335,
+                  12.96563
+                ],
+                [
+                  99.18987,
+                  12.96769
+                ],
+                [
+                  99.18718,
+                  12.9763
+                ],
+                [
+                  99.19523,
+                  12.97606
+                ],
+                [
+                  99.19616,
+                  12.97769
+                ],
+                [
+                  99.19815,
+                  12.97823
+                ],
+                [
+                  99.20801,
+                  12.99121
+                ],
+                [
+                  99.2083,
+                  12.99444
+                ],
+                [
+                  99.21009,
+                  12.99535
+                ],
+                [
+                  99.21208,
+                  13.00058
+                ],
+                [
+                  99.2155,
+                  13.00039
+                ],
+                [
+                  99.22014,
+                  13.00506
+                ],
+                [
+                  99.22402,
+                  13.00668
+                ],
+                [
+                  99.22789,
+                  13.00639
+                ],
+                [
+                  99.22773,
+                  13.00843
+                ],
+                [
+                  99.23066,
+                  13.01113
+                ],
+                [
+                  99.23075,
+                  13.01231
+                ],
+                [
+                  99.2297,
+                  13.01213
+                ],
+                [
+                  99.23137,
+                  13.01479
+                ],
+                [
+                  99.23866,
+                  13.01827
+                ],
+                [
+                  99.2395,
+                  13.02016
+                ],
+                [
+                  99.24406,
+                  13.02362
+                ],
+                [
+                  99.2454,
+                  13.02582
+                ],
+                [
+                  99.24569,
+                  13.03017
+                ],
+                [
+                  99.2405,
+                  13.03806
+                ],
+                [
+                  99.24257,
+                  13.03803
+                ],
+                [
+                  99.24997,
+                  13.03413
+                ],
+                [
+                  99.25967,
+                  13.03353
+                ],
+                [
+                  99.26234,
+                  13.03196
+                ],
+                [
+                  99.26681,
+                  13.03139
+                ],
+                [
+                  99.27074,
+                  13.03299
+                ],
+                [
+                  99.27397,
+                  13.03794
+                ],
+                [
+                  99.2756,
+                  13.04315
+                ],
+                [
+                  99.27178,
+                  13.04117
+                ],
+                [
+                  99.27273,
+                  13.04619
+                ],
+                [
+                  99.27155,
+                  13.04666
+                ],
+                [
+                  99.2711,
+                  13.04523
+                ],
+                [
+                  99.2699,
+                  13.04524
+                ],
+                [
+                  99.26881,
+                  13.04773
+                ],
+                [
+                  99.27213,
+                  13.05092
+                ],
+                [
+                  99.26792,
+                  13.05089
+                ],
+                [
+                  99.26128,
+                  13.0541
+                ],
+                [
+                  99.26286,
+                  13.05709
+                ],
+                [
+                  99.26158,
+                  13.05993
+                ],
+                [
+                  99.25801,
+                  13.05982
+                ],
+                [
+                  99.25714,
+                  13.06094
+                ],
+                [
+                  99.25971,
+                  13.06336
+                ],
+                [
+                  99.2543,
+                  13.0687
+                ],
+                [
+                  99.25221,
+                  13.06949
+                ],
+                [
+                  99.25279,
+                  13.07079
+                ],
+                [
+                  99.25521,
+                  13.07165
+                ],
+                [
+                  99.25161,
+                  13.07314
+                ],
+                [
+                  99.25257,
+                  13.07569
+                ],
+                [
+                  99.2519,
+                  13.07724
+                ],
+                [
+                  99.24792,
+                  13.07719
+                ],
+                [
+                  99.24892,
+                  13.07991
+                ],
+                [
+                  99.24634,
+                  13.08314
+                ],
+                [
+                  99.241,
+                  13.085
+                ],
+                [
+                  99.24125,
+                  13.08969
+                ],
+                [
+                  99.24441,
+                  13.09169
+                ],
+                [
+                  99.24853,
+                  13.0909
+                ],
+                [
+                  99.24943,
+                  13.09314
+                ],
+                [
+                  99.25369,
+                  13.09302
+                ],
+                [
+                  99.2552,
+                  13.09744
+                ],
+                [
+                  99.26141,
+                  13.10207
+                ],
+                [
+                  99.27324,
+                  13.10022
+                ],
+                [
+                  99.27718,
+                  13.10626
+                ],
+                [
+                  99.28139,
+                  13.10908
+                ],
+                [
+                  99.29018,
+                  13.11231
+                ],
+                [
+                  99.2905,
+                  13.11404
+                ],
+                [
+                  99.293,
+                  13.115
+                ],
+                [
+                  99.29655,
+                  13.12089
+                ],
+                [
+                  99.3047,
+                  13.1232
+                ],
+                [
+                  99.31153,
+                  13.13041
+                ],
+                [
+                  99.32093,
+                  13.13326
+                ],
+                [
+                  99.3273,
+                  13.13729
+                ],
+                [
+                  99.33065,
+                  13.13672
+                ],
+                [
+                  99.33412,
+                  13.13863
+                ],
+                [
+                  99.33642,
+                  13.14332
+                ],
+                [
+                  99.33901,
+                  13.14334
+                ],
+                [
+                  99.3422,
+                  13.1413
+                ],
+                [
+                  99.3427,
+                  13.13799
+                ],
+                [
+                  99.34599,
+                  13.13494
+                ],
+                [
+                  99.34923,
+                  13.13674
+                ],
+                [
+                  99.35008,
+                  13.13474
+                ],
+                [
+                  99.35224,
+                  13.13538
+                ],
+                [
+                  99.35289,
+                  13.13103
+                ],
+                [
+                  99.35409,
+                  13.13016
+                ],
+                [
+                  99.3558,
+                  13.13086
+                ],
+                [
+                  99.36081,
+                  13.12709
+                ],
+                [
+                  99.3594,
+                  13.12554
+                ],
+                [
+                  99.36476,
+                  13.12181
+                ],
+                [
+                  99.3664,
+                  13.122
+                ],
+                [
+                  99.36691,
+                  13.12013
+                ],
+                [
+                  99.36908,
+                  13.11951
+                ],
+                [
+                  99.37024,
+                  13.1173
+                ],
+                [
+                  99.37168,
+                  13.11792
+                ],
+                [
+                  99.37614,
+                  13.11401
+                ],
+                [
+                  99.37542,
+                  13.11037
+                ],
+                [
+                  99.38003,
+                  13.10923
+                ],
+                [
+                  99.38036,
+                  13.10514
+                ],
+                [
+                  99.38438,
+                  13.10498
+                ],
+                [
+                  99.38434,
+                  13.10354
+                ],
+                [
+                  99.38591,
+                  13.10341
+                ],
+                [
+                  99.3844,
+                  13.10047
+                ],
+                [
+                  99.38762,
+                  13.10034
+                ],
+                [
+                  99.38813,
+                  13.10227
+                ],
+                [
+                  99.38974,
+                  13.10245
+                ],
+                [
+                  99.39107,
+                  13.10103
+                ],
+                [
+                  99.39227,
+                  13.09745
+                ],
+                [
+                  99.39142,
+                  13.09472
+                ],
+                [
+                  99.39286,
+                  13.09327
+                ],
+                [
+                  99.39495,
+                  13.09407
+                ],
+                [
+                  99.39821,
+                  13.08694
+                ],
+                [
+                  99.3974,
+                  13.08442
+                ],
+                [
+                  99.39908,
+                  13.08009
+                ],
+                [
+                  99.39817,
+                  13.07797
+                ],
+                [
+                  99.40158,
+                  13.07628
+                ],
+                [
+                  99.39924,
+                  13.07499
+                ],
+                [
+                  99.39969,
+                  13.07258
+                ],
+                [
+                  99.39816,
+                  13.07041
+                ],
+                [
+                  99.40147,
+                  13.0704
+                ],
+                [
+                  99.40174,
+                  13.0664
+                ],
+                [
+                  99.40535,
+                  13.06849
+                ],
+                [
+                  99.40504,
+                  13.06595
+                ],
+                [
+                  99.40749,
+                  13.06733
+                ],
+                [
+                  99.40955,
+                  13.06572
+                ],
+                [
+                  99.417,
+                  13.0677
+                ],
+                [
+                  99.41717,
+                  13.06982
+                ],
+                [
+                  99.41935,
+                  13.06952
+                ],
+                [
+                  99.4206,
+                  13.07082
+                ],
+                [
+                  99.42311,
+                  13.06912
+                ],
+                [
+                  99.42334,
+                  13.07099
+                ],
+                [
+                  99.42699,
+                  13.06673
+                ],
+                [
+                  99.43044,
+                  13.0673
+                ]
+              ]
+            ]
+          }
+        }
+      ],
+      "risk_map": "https://api.hii.or.th/v2/proxy-image/3days_riskmap_30_12_2026.png?1798668497",
       "source_url": "https://api.hii.or.th/v2/4UQaYnf0Bx4fXPYyCdDRbqHyXH9Ixvd2nVUjaN1cLBY=/warning/flashflood-48h"
     }
   }
