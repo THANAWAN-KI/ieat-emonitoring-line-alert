@@ -3,13 +3,82 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-30T02:42:38.414585+00:00",
+    "fetchedAt": "2026-12-30T11:54:39.771523+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1798478868000,
-    "latestEvent": 1798591365000
+    "oldestEvent": 1798538950000,
+    "latestEvent": 1798630785000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17643",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.677,
+          16.88,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 2.0,
+        "place": "ต.แม่กาษา อ.แม่สอด จ.ตาก",
+        "time": 1798630785000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17643",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17642",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.974,
+          19.596,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.9,
+        "place": "ต.ห้วยโก๋น อ.เฉลิมพระเกียรติ จ.น่าน",
+        "time": 1798620072000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17642",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17641",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.895,
+          15.199,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 4.6,
+        "place": "ประเทศเวียดนาม",
+        "time": 1798615461000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17641",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17640",
@@ -164,75 +233,6 @@
         "place": "ประเทศลาว",
         "time": 1798538950000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17634",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17633",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          99.358,
-          23.165,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 4.1,
-        "place": "พรมแดนประเทศเมียนมา - ประเทศจีน",
-        "time": 1798521499000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17633",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17632",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.833,
-          20.525,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 1.7,
-        "place": "ประเทศเมียนมา",
-        "time": 1798489564000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17632",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17631",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.621,
-          9.106,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.1,
-        "place": "ต.เขาพัง อ.บ้านตาขุน จ.สุราษฎร์ธานี",
-        "time": 1798478868000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17631",
         "source": "TMD",
         "types": "",
         "detail": null,
