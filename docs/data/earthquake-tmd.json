@@ -3,13 +3,82 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-29T21:14:01.171703+00:00",
+    "fetchedAt": "2026-12-30T02:42:38.414585+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1798416482000,
-    "latestEvent": 1798561305000
+    "oldestEvent": 1798478868000,
+    "latestEvent": 1798591365000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17640",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.237,
+          24.719,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 3.7,
+        "place": "มณฑลยูนนาน, ประเทศจีน",
+        "time": 1798591365000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17640",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17639",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.658,
+          14.875,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 3.5,
+        "place": "ประเทศเวียดนาม",
+        "time": 1798587746000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17639",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17638",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.047,
+          19.961,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.7,
+        "place": "ประเทศเมียนมา",
+        "time": 1798579970000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17638",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17637",
@@ -164,75 +233,6 @@
         "place": "ต.เขาพัง อ.บ้านตาขุน จ.สุราษฎร์ธานี",
         "time": 1798478868000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17631",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17630",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          101.001,
-          19.895,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.1,
-        "place": "ประเทศลาว",
-        "time": 1798454961000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17630",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17629",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.319,
-          20.797,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.8,
-        "place": "ประเทศเมียนมา",
-        "time": 1798444525000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17629",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17628",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          96.661,
-          18.378,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 3.5,
-        "place": "ประเทศเมียนมา",
-        "time": 1798416482000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17628",
         "source": "TMD",
         "types": "",
         "detail": null,
