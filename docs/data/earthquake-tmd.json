@@ -3,13 +3,36 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2026-12-31T17:55:05.760493+00:00",
+    "fetchedAt": "2026-12-31T23:38:05.576178+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1798538950000,
-    "latestEvent": 1798630785000
+    "oldestEvent": 1798543782000,
+    "latestEvent": 1798754416000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17644",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.055,
+          18.488,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.4,
+        "place": "ต.น้ำมวบ อ.เวียงสา จ.น่าน",
+        "time": 1798754416000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17644",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17643",
@@ -210,29 +233,6 @@
         "place": "มณฑลยูนนาน, ประเทศจีน",
         "time": 1798543782000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17635",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17634",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          102.846,
-          19.143,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.1,
-        "place": "ประเทศลาว",
-        "time": 1798538950000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17634",
         "source": "TMD",
         "types": "",
         "detail": null,
