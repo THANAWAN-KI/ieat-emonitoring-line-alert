@@ -3,13 +3,82 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2027-01-01T16:43:18.311984+00:00",
+    "fetchedAt": "2027-01-01T23:40:09.938887+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1798615461000,
-    "latestEvent": 1798818885000
+    "oldestEvent": 1798754416000,
+    "latestEvent": 1798841434000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17653",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.984,
+          20.023,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.5,
+        "place": "ประเทศเมียนมา",
+        "time": 1798841434000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17653",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17652",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.953,
+          20.079,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.9,
+        "place": "ประเทศเมียนมา",
+        "time": 1798832001000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17652",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tmd-17651",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.944,
+          20.033,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 2.1,
+        "place": "ประเทศเมียนมา",
+        "time": 1798823663000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17651",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17650",
@@ -164,75 +233,6 @@
         "place": "ต.น้ำมวบ อ.เวียงสา จ.น่าน",
         "time": 1798754416000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17644",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17643",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          98.677,
-          16.88,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 2.0,
-        "place": "ต.แม่กาษา อ.แม่สอด จ.ตาก",
-        "time": 1798630785000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17643",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17642",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          100.974,
-          19.596,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 1.9,
-        "place": "ต.ห้วยโก๋น อ.เฉลิมพระเกียรติ จ.น่าน",
-        "time": 1798620072000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17642",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17641",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          107.895,
-          15.199,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 4.6,
-        "place": "ประเทศเวียดนาม",
-        "time": 1798615461000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17641",
         "source": "TMD",
         "types": "",
         "detail": null,
