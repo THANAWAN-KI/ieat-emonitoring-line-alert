@@ -3,13 +3,36 @@
   "metadata": {
     "source": "TMD RSS",
     "url": "https://earthquake.tmd.go.th/feed/rss_inside.xml",
-    "fetchedAt": "2027-01-01T23:40:09.938887+00:00",
+    "fetchedAt": "2027-01-02T06:21:38.928249+00:00",
     "coverage": "Recent RSS items only, not a complete historical catalog",
     "count": 10,
-    "oldestEvent": 1798754416000,
-    "latestEvent": 1798841434000
+    "oldestEvent": 1798803017000,
+    "latestEvent": 1798860863000
   },
   "features": [
+    {
+      "type": "Feature",
+      "id": "tmd-17654",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.051,
+          19.916,
+          null
+        ]
+      },
+      "properties": {
+        "mag": 1.9,
+        "place": "ประเทศเมียนมา",
+        "time": 1798860863000,
+        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17654",
+        "source": "TMD",
+        "types": "",
+        "detail": null,
+        "status": "published",
+        "magType": null
+      }
+    },
     {
       "type": "Feature",
       "id": "tmd-17653",
@@ -210,29 +233,6 @@
         "place": "ประเทศเมียนมา",
         "time": 1798803017000,
         "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17645",
-        "source": "TMD",
-        "types": "",
-        "detail": null,
-        "status": "published",
-        "magType": null
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "tmd-17644",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          101.055,
-          18.488,
-          null
-        ]
-      },
-      "properties": {
-        "mag": 1.4,
-        "place": "ต.น้ำมวบ อ.เวียงสา จ.น่าน",
-        "time": 1798754416000,
-        "url": "https://earthquake.tmd.go.th/inside-info.html?earthquake=17644",
         "source": "TMD",
         "types": "",
         "detail": null,
